@@ -1,0 +1,52 @@
+openapi: 3.1.0
+info:
+  title: AK Design — lecture de la bibliothèque
+  description: >-
+    Lit n'importe quel fichier public de la bibliothèque AK Design de Brice Jacotet (Alpha Korner),
+    hébergée sur GitHub Pages. Lecture seule, sans authentification. Sert à ouvrir le contexte
+    (llms-full.txt), les catalogues, puis le code exact des sites flash et composants, partie par partie.
+  version: 1.0.0
+servers:
+  - url: https://alphakorner.github.io/akdesign
+paths:
+  /{fichier}:
+    get:
+      operationId: lireFichierAK
+      summary: Lire un fichier de la bibliothèque AK Design
+      description: >-
+        Renvoie le texte brut du fichier demandé. Exemples de valeurs pour fichier :
+        llms-full.txt ; catalogue.txt ; catalogue-p2.txt ; catalogue-flash.txt ;
+        catalogue-composants-fonds.txt ; comp-aceternity-3d-card-demo.txt ;
+        comp-aceternity-3d-card-demo-p2.txt ; flash-alphakorner-orbit-studio.txt ;
+        icones-fleches.txt ; PROTOCOLE.md ; CONTEXTE-PRATIQUES.md.
+        Utilise le nom de fichier exact tel qu'il apparaît à la fin des URL
+        https://alphakorner.github.io/akdesign/… données dans les catalogues et dans
+        les lignes « SUITE OBLIGATOIRE » / « Partie suivante ». Si le texte affiche une
+        version plus ancienne que llms-full.txt, rappelle avec v=1 puis v=2.
+      x-openai-isConsequential: false
+      parameters:
+        - name: fichier
+          in: path
+          required: true
+          description: Nom exact du fichier, sans dossier (ex. catalogue-composants-fonds-p2.txt).
+          schema:
+            type: string
+            pattern: "^[A-Za-z0-9._-]+$"
+        - name: v
+          in: query
+          required: false
+          description: Facultatif. Numéro anti-cache (1, 2…) si une ancienne version est renvoyée.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Contenu texte du fichier.
+          content:
+            text/plain:
+              schema:
+                type: string
+            text/markdown:
+              schema:
+                type: string
+        "404":
+          description: Fichier introuvable (vérifier le nom exact dans le catalogue).
