@@ -1,57 +1,69 @@
-# AK DESIGN — SITE FLASH Thumbnails That Convert — PARTIE 17/30 (suite directe de flash-mindset-changer-emzxylv-p16.txt)
+# AK DESIGN — SITE FLASH Thumbnails That Convert — PARTIE 17/34 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p16.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p18.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center">
-        <div className="text-center mb-10 relative z-20 animate-fade-in-up">
-          <h2 className="text-6xl md:text-8xl lg:text-9xl tracking-tighter leading-[0.85] text-white">
-            <span className="font-black uppercase block">Blessing</span>
-            <span className="font-display font-light italic text-brand-green block -mt-2 md:-mt-4">Boy</span>
-          </h2>
-          <p className="text-zinc-500 text-[10px] md:text-xs font-black uppercase tracking-[0.8em] mt-6">Mastering Visual Narrative</p>
+      {count.toLocaleString()}
+    </span>
+  );
+};
+
+const Marquee = ({ items, direction = 'normal' }) => {
+  const animationClass = direction === 'reverse' ? 'animate-reverse-infinite-scroll' : 'animate-infinite-scroll';
+  
+  const renderCard = (item, idx, suffix) => (
+    <li key={`${item.id}-${suffix}-${idx}`} className="h-full shrink-0 list-none">
+      <div className="relative h-full rounded-2xl border border-white/10 p-1.5 bg-brand-surface/90 hover:border-brand-green/50 hover:shadow-[0_0_30px_rgba(0,220,130,0.15)] transition-all duration-500 w-[240px] sm:w-[300px] md:w-[380px] group overflow-hidden">
+        <div className="overflow-hidden rounded-xl shadow-[0_0px_0px_1px_rgba(255,255,255,.05)] aspect-video relative">
+          <img 
+            src={item.src} 
+            alt={item.alt} 
+            className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" 
+            loading="lazy" 
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        </div>
+      </div>
+    </li>
+  );
+
+  return (
+    <div className="mask-l-t-r relative w-full overflow-hidden flex flex-nowrap py-2">
+      <ul className={`flex items-center gap-4 ${animationClass}`}>
+        {items.map((item, idx) => renderCard(item, idx, '1'))}
+      </ul>
+      <ul className={`flex items-center gap-4 ${animationClass}`} aria-hidden="true">
+        {items.map((item, idx) => renderCard(item, idx, '2'))}
+      </ul>
+    </div>
+  );
+};
+
+const Hero = ({ onBookClick }) => {
+  const mid = Math.ceil(THUMBNAILS.length / 2);
+  const row1 = THUMBNAILS.slice(0, mid);
+  const row2 = THUMBNAILS.slice(mid);
+
+  return (
+    <section className="relative pt-32 pb-20 overflow-hidden bg-brand-black" id="project">
+      <div className="absolute inset-0 z-[5] pointer-events-none overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-48 bg-gradient-to-b from-black via-black/40 to-transparent"></div>
+        <div className="absolute bottom-0 left-0 w-full h-80 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
+        <div className="absolute inset-0 shadow-[inset_0_0_250px_rgba(0,0,0,1)]"></div>
+        <div className="absolute bottom-0 left-0 w-full h-32 backdrop-blur-[2px] opacity-30"></div>
+      </div>
+
+      <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden">
+        <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[90vw] h-[600px] bg-brand-green/5 blur-[140px] rounded-full"></div>
+        <div className="absolute top-[30%] left-1/2 -translate-x-1/2 w-[60%] h-[400px] bg-brand-green/10 blur-[120px] rounded-full z-0 pointer-events-none animate-pulse-slow"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center mb-16">
+        <div className="flex flex-col items-center justify-center gap-4 mb-10 animate-fade-in-up">
+          <div className="duration-300 flex gap-1 justify-center sm:text-base text-sm items-center sm:w-[240px] w-[210px] rounded-full hover:bg-white/10 bg-white/5 shadow-[inset_0px_0px_16px_rgba(255,255,255,.1),inset_0px_0px_0px_1px_rgba(255,255,255,.05)] py-2 text-white border border-white/5 backdrop-blur-md">
+            Trusted by <TrustedUserCounter /> Users
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-0 items-center w-full max-w-7xl mx-auto mt-4">
-          <div className="md:col-span-3 md:col-start-1 lg:col-span-3 lg:col-start-2 order-2 md:order-1 flex justify-center md:justify-end relative z-30">
-            <div className="backdrop-blur-xl bg-white/5 border border-white/10 p-6 rounded-2xl w-[280px] shadow-[0_30px_60px_-10px_rgba(0,0,0,0.9)] hover:scale-105 transition-transform duration-300 md:mr-[-40px] lg:mr-[-60px] md:mt-20 transform md:scale-90 lg:scale-100 origin-right">
-              <div className="flex items-center gap-3 mb-4">
-                 <div className="flex -space-x-3">
-                    {[1, 2, 3].map((i) => (
-                        <img key={i} src={`https://picsum.photos/seed/client_${i}/100/100`} className="w-10 h-10 rounded-full border-2 border-brand-surface object-cover grayscale" alt="Client"/>
-                    ))}
-                 </div>
-                 <div>
-                    <div className="text-2xl font-bold text-white leading-none">1200+</div>
-                    <div className="text-[10px] font-bold text-brand-green uppercase tracking-wide mt-1">Happy Clients</div>
-                 </div>
-              </div>
-              <p className="text-xs text-gray-300 leading-relaxed font-medium">
-                Trusted by over 1200+ happy clients across residential and commercial projects.
-              </p>
-            </div>
-          </div>
-
-          <div className="md:col-span-6 md:col-start-4 lg:col-span-4 lg:col-start-5 order-1 md:order-2 flex justify-center relative z-10" id="profile-card">
-            <div className="relative w-full max-w-sm md:max-w-md mx-auto transform transition-transform duration-500 hover:scale-[1.01]">
-               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-brand-green/20 blur-[80px] rounded-full -z-10 opacity-60 animate-pulse-slow"></div>
-               <div className="aspect-[4/5] relative rounded-[3rem] overflow-hidden border border-white/5 bg-brand-surface/20 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.9)]">
-                    <img 
-                    src="https://iili.io/fybzagp.md.jpg" 
-                    alt="Blessing Boy" 
-                    className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-500"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-brand-black via-brand-black/50 to-transparent opacity-80"></div>
-               </div>
-            </div>
-          </div>
-
-          <div className="md:col-span-3 md:col-start-10 lg:col-span-3 lg:col-start-9 order-3 md:order-3 flex flex-col items-center md:items-start text-center md:text-left relative z-30 md:pl-4 lg:pl-8">
-            <div className="max-w-[280px] md:ml-[-40px] lg:ml-[-60px] md:mt-20 transform md:scale-90 lg:scale-100 origin-left">
-              <p className="text-gray-300 text-base mb-8 leading-relaxed font-medium">
-                Passionate designer crafting intuitive, <span className="text-white font-bold">high-converting thumbnails</span> that deliver real value.
-              </p>
-              <button 
-                onClick={onBookClick} 
-                className="btn-call origin-left shadow-[0_20px_50px_rgba(0,0,0,0.5)]" 
+        <div className="relative inline-block mb-6">
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p18.txt

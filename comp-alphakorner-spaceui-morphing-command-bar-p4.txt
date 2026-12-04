@@ -1,6 +1,9 @@
-# AK DESIGN — COMPOSANT Barre de commande morphante — PARTIE 4/4 (suite directe de comp-alphakorner-spaceui-morphing-command-bar-p3.txt)
+# AK DESIGN — COMPOSANT Barre de commande morphante — PARTIE 4/4 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-morphing-command-bar-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+<p style="text-align:center;color:var(--muted-foreground);font-size:12px;margin:4px 0 0;">Cliquez dans le champ : la barre se déploie, un menu de commandes apparaît, et le bouton d'envoi se détache par effet gluant.</p>
+</div>
+</div>
 </div><script>(function(){"use strict";var root=document.getElementById("mcb-1"),input=document.getElementById("mcb-input"),sendBtn=document.getElementById("mcb-send"),menu=document.getElementById("mcb-menu");function updateExpanded(){var expanded=document.activeElement===input||!!input.value.trim();root.setAttribute("data-expanded",expanded?"true":"false"),root.setAttribute("data-has-text",input.value.trim()?"true":"false")}function updateMenu(show){root.setAttribute("data-menu",show?"true":"false")}input.addEventListener("focus",function(){updateExpanded(),updateMenu(!0)}),input.addEventListener("blur",function(){setTimeout(function(){updateExpanded(),updateMenu(!1)},140)}),input.addEventListener("input",updateExpanded),input.addEventListener("keydown",function(e){e.key==="Enter"&&input.value.trim()&&(alert("Commande envoy\xE9e : "+input.value.trim()),input.value="",updateExpanded()),e.key==="Escape"&&(input.value="",updateExpanded(),input.blur())}),sendBtn.addEventListener("click",function(){input.value.trim()&&(alert("Commande envoy\xE9e : "+input.value.trim()),input.value="",updateExpanded(),input.focus())}),Array.prototype.forEach.call(menu.querySelectorAll(".su-mcb-menu-item"),function(item){item.addEventListener("mousedown",function(e){e.preventDefault(),input.value=item.getAttribute("data-cmd"),updateExpanded(),input.focus()})}),updateExpanded()})();
 </script></body>
 </html>

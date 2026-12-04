@@ -1,0 +1,77 @@
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 36/39 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p35.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p37.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+                else { document.documentElement.classList.remove('dark'); }
+                localStorage.setItem('theme', theme);
+            }, [theme]);
+
+            const toggleTheme = () => setTheme(prev => prev === 'light' ? 'dark' : 'light');
+            const goToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+            const showToast = (message, type = 'success') => setToast({ message, type });
+
+            const handleNavigate = (page) => { 
+                if (currentPage !== page) setNavigationHistory(prev => [...prev, currentPage]);
+                setSelectedProduct(null); 
+                setCurrentPage(page); 
+                window.scrollTo(0, 0); 
+            };
+
+            const handleBack = () => {
+                if (navigationHistory.length === 0) return;
+                const newHistory = [...navigationHistory];
+                const lastPage = newHistory.pop();
+                setNavigationHistory(newHistory);
+                if (lastPage) setCurrentPage(lastPage);
+            };
+
+            // Auth Functions
+            const handleAuthAction = async (data, isLogin) => {
+                setAuthError('');
+                setLoading(true);
+                try {
+                    if (isLogin) {
+                        await signInWithEmailAndPassword(auth, data.email, data.password);
+                    } else {
+                        const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
+                        await updateProfile(userCredential.user, { displayName: data.name });
+                        
+                        // Create User Doc in Firestore for persistent profile data
+                        await setDoc(doc(db, "users", userCredential.user.uid), {
+                            email: data.email,
+                            name: data.name,
+                            joined: serverTimestamp(),
+                            role: 'customer'
+                        });
+                    }
+                    handleNavigate('home');
+                    showToast(`Welcome ${data.name || ''}!`);
+                } catch (error) {
+                    console.error("Auth error", error);
+                    let msg = "Authentication failed";
+                    if(error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found' || error.code === "auth/invalid-credential") msg = "Invalid email or password.";
+                    else if(error.code === 'auth/email-already-in-use') msg = "Email already in use.";
+                    setAuthError(msg);
+                } finally {
+                    setLoading(false);
+                }
+            };
+            
+            const handleSignOut = async () => { 
+                await signOut(auth);
+                setUser(null); setCart([]); setWishlist([]); 
+                showToast('You have been signed out.'); 
+                handleNavigate('home'); 
+            };
+            
+            const updateUserProfile = async (data) => {
+                try {
+                    if (auth.currentUser) {
+                        await updateProfile(auth.currentUser, { 
+                            displayName: data.name,
+                            photoURL: data.profilePicture 
+                        });
+                        // Update state to reflect changes immediately
+                        setUser(prev => ({ ...prev, name: data.name, profilePicture: data.profilePicture }));
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p37.txt

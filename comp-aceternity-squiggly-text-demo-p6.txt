@@ -1,6 +1,78 @@
-# AK DESIGN — COMPOSANT Texte souligné ondulé — PARTIE 6/6 (suite directe de comp-aceternity-squiggly-text-demo-p5.txt)
+# AK DESIGN — COMPOSANT Texte souligné ondulé — PARTIE 6/7 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-squiggly-text-demo-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-squiggly-text-demo-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+  const reactId = useId();
+  // useId can produce ":" / "_" which aren't valid in CSS url(#…) refs.
+  const safeId = reactId.replace(/[:_]/g, "");
+  const filterId = (i: number) => `squiggly-${safeId}-${i}`;
+
+  const filters = React.useMemo(
+    () => Array.from({ length: steps }, (_, i) => `url(#${filterId(i)})`),
+    // filterId is stable per render
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [steps, safeId],
+  );
+
+  const time = useTime();
+  const filter = useTransform(
+    time,
+    (t) => filters[Math.floor(t / stepDuration) % filters.length],
+  );
+
+  const scaleAt = (i: number) =>
+    Array.isArray(scale) ? scale[i % scale.length] : scale;
+
+  const Wrapper = as === "div" ? motion.div : motion.span;
+
+  return (
+    <Wrapper
+      style={{ filter, ...style }}
+      className={cn("inline-block", className)}
+    >
+      <svg
+        aria-hidden
+        className="pointer-events-none absolute h-0 w-0 overflow-hidden"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          {Array.from({ length: steps }).map((_, i) => (
+            <filter id={filterId(i)} key={i}>
+              <feTurbulence
+                baseFrequency={baseFrequency}
+                numOctaves={numOctaves}
+                result="noise"
+                seed={i}
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="noise"
+                scale={scaleAt(i)}
+              />
+            </filter>
+          ))}
+        </defs>
+      </svg>
+      {children}
+    </Wrapper>
+  );
+}
+
+
+
+function SquigglyTextDemo() {
+  return (
+    <div className="flex h-[40rem] w-full items-center justify-center">
+      <h1 className="text-center text-5xl leading-tight font-bold text-neutral-900 md:text-7xl lg:text-8xl dark:text-neutral-100">
+        How many{" "}
+        <SquigglyText
+          stepDuration={70}
+          scale={[6, 9]}
+          className="text-amber-500"
+        >
+          drinks
+        </SquigglyText>{" "}
+        <br />
         are <SquigglyText scale={5}>too many</SquigglyText> drinks?
       </h1>
     </div>
@@ -33,9 +105,5 @@ try {
   document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
   console.error(e);
 }
-</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-squiggly-text-demo-p7.txt

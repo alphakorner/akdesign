@@ -1,7 +1,46 @@
-# AK DESIGN — SITE FLASH Landing MacBook Scroll — PARTIE 5/11 (suite directe de flash-aceternity-macbook-scroll-demo-p4.txt)
+# AK DESIGN — SITE FLASH Landing MacBook Scroll — PARTIE 5/13 (suite directe de https://alphakorner.github.io/akdesign/flash-aceternity-macbook-scroll-demo-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-aceternity-macbook-scroll-demo-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+    if (typeof a === "object" && a !== null) return Object.keys(a).filter(function(k){return a[k];}).join(" ");
+    return "";
+  }).join(" ").split(" ").filter(Boolean);
+  // Minimal tailwind-merge-like conflict resolution: within mutually-exclusive
+  // utility groups (position, inset/top/right/bottom/left, display, h-/w-/min-h-/
+  // min-w-/max-h-/max-w-, z-index, overflow), the LAST class wins, matching
+  // real tailwind-merge/cn() semantics instead of relying on generated-CSS
+  // source order (which silently breaks absolute-positioned overlays).
+  var groups = [
+    /^(static|fixed|absolute|relative|sticky)$/,
+    /^inset-/, /^inset-(x|y)-/,
+    /^top-/, /^right-/, /^bottom-/, /^left-/,
+    /^(hidden|block|inline|inline-block|flex|inline-flex|grid|inline-grid|table|contents)$/,
+    /^h-/, /^min-h-/, /^max-h-/,
+    /^w-/, /^min-w-/, /^max-w-/,
+    /^z-/,
+    /^overflow-/, /^overflow-x-/, /^overflow-y-/,
+  ];
+  var seen = {};
+  var order = [];
+  for (var ci = 0; ci < classes.length; ci++) {
+    var c = classes[ci];
+    var m = c.match(/^([a-z0-9-]+:)+/i);
+    var prefix = m ? m[0] : "";
+    var base = c.slice(prefix.length);
+    var gi = null;
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].test(base)) { gi = i; break; }
+    }
+    var key = gi !== null ? (prefix + "#g" + gi) : c;
+    if (gi !== null && seen.hasOwnProperty(key)) {
+      order[seen[key]] = c;
+    } else {
+      seen[key] = order.length;
+      order.push(c);
+    }
+  }
+  return order.join(" ");
+}
 const createGlobe = (window.__shims && window.__shims.createGlobe) || null;
 const createNoise3D = (window.__shims && window.__shims.createNoise3D) || null;
 const DottedMap = (window.__shims && window.__shims.DottedMap) || null;
@@ -64,71 +103,6 @@ const MacbookScroll = ({
         style={{
           translateY: textTransform,
           opacity: textOpacity,
-        }}
-        className="mb-20 text-center text-3xl font-bold text-neutral-800 dark:text-white"
-      >
-        {title || (
-          <span>
-            This Macbook is built with Tailwindcss. <br /> No kidding.
-          </span>
-        )}
-      </motion.h2>
-      {/* Lid */}
-      <Lid
-        src={src}
-        scaleX={scaleX}
-        scaleY={scaleY}
-        rotate={rotate}
-        translate={translate}
-      />
-      {/* Base area */}
-      <div className="relative -z-10 h-[22rem] w-[32rem] overflow-hidden rounded-2xl bg-gray-200 dark:bg-[#272729]">
-        {/* above keyboard bar */}
-        <div className="relative h-10 w-full">
-          <div className="absolute inset-x-0 mx-auto h-4 w-[80%] bg-[#050505]" />
-        </div>
-        <div className="relative flex">
-          <div className="mx-auto h-full w-[10%] overflow-hidden">
-            <SpeakerGrid />
-          </div>
-          <div className="mx-auto h-full w-[80%]">
-            <Keypad />
-          </div>
-          <div className="mx-auto h-full w-[10%] overflow-hidden">
-            <SpeakerGrid />
-          </div>
-        </div>
-        <Trackpad />
-        <div className="absolute inset-x-0 bottom-0 mx-auto h-2 w-20 rounded-tl-3xl rounded-tr-3xl bg-gradient-to-t from-[#272729] to-[#050505]" />
-        {showGradient && (
-          <div className="absolute inset-x-0 bottom-0 z-50 h-40 w-full bg-gradient-to-t from-white via-white to-transparent dark:from-black dark:via-black"></div>
-        )}
-        {badge && <div className="absolute bottom-4 left-4">{badge}</div>}
-      </div>
-    </div>
-  );
-};
-
-const Lid = ({
-  scaleX,
-  scaleY,
-  rotate,
-  translate,
-  src,
-}: {
-  scaleX: MotionValue<number>;
-  scaleY: MotionValue<number>;
-  rotate: MotionValue<number>;
-  translate: MotionValue<number>;
-  src?: string;
-}) => {
-  return (
-    <div className="relative [perspective:800px]">
-      <div
-        style={{
-          transform: "perspective(800px) rotateX(-25deg) translateZ(0px)",
-          transformOrigin: "bottom",
-          transformStyle: "preserve-3d",
         }}
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-aceternity-macbook-scroll-demo-p6.txt

@@ -1,7 +1,14 @@
-# AK DESIGN — COMPOSANT Galerie de loaders — PARTIE 4/5 (suite directe de comp-alphakorner-kokonut-loader-p3.txt)
+# AK DESIGN — COMPOSANT Galerie de loaders — PARTIE 4/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-loader-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-loader-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<div class="kok-ld-box"><div class="kld-circle" style="width:40px;height:40px;--kld-w:3px;"></div></div>
+<div style="text-align:center;">
+<div style="font-weight:600;font-size:15px;">Configuration de votre compte…</div>
+<div style="color:var(--muted-foreground);font-size:13px;margin-top:2px;">Merci de patienter pendant que nous préparons tout</div>
+</div>
+</div>
+</div>
 </div><script>(function(){"use strict";var SIZES={sm:{box:56,circle:26,dot:6,bars:1.2,ring:56},md:{box:80,circle:38,dot:9,bars:1.6,ring:80},lg:{box:104,circle:52,dot:12,bars:2,ring:104},xl:{box:130,circle:66,dot:15,bars:2.4,ring:130}},COLORS={fg:"var(--foreground)",blue:"#2563eb",violet:"#7c3aed",orange:"#ea580c",green:"#16a34a"},VARIANTS=[{key:"circle",label:"Cercle"},{key:"dots",label:"Points"},{key:"bars",label:"Barres"},{key:"ring",label:"Anneau segment\xE9"},{key:"pulse",label:"Pulsation"}],gallery=document.getElementById("kld-gallery"),ctlSize=document.getElementById("kld-ctl-size"),ctlColor=document.getElementById("kld-ctl-color");function markup(key,sz){var s=SIZES[sz];return key==="circle"?'<div class="kld-circle" style="width:'+s.circle+"px;height:"+s.circle+"px;--kld-w:"+Math.max(2,Math.round(s.circle*.09))+'px;"></div>':key==="dots"?'<div class="kld-dots" style="--kld-dot:'+s.dot+'px;"><span></span><span></span><span></span></div>':key==="bars"?'<div class="kld-bars" style="height:'+s.circle*.9+"px;transform:scale("+s.bars+');"><span></span><span></span><span></span><span></span><span></span></div>':key==="ring"?'<div class="kld-ring" style="width:'+s.ring+"px;height:"+s.ring+'px;"></div>':key==="pulse"?'<div class="kld-pulse" style="width:'+s.circle+"px;height:"+s.circle+'px;"></div>':""}var LOADER_CSS=`.kok-ld-box{display:flex;align-items:center;justify-content:center;}
 .kok-ld-box *{color:inherit;}
 .kld-circle{border-radius:50%;border:var(--kld-w,3px) solid color-mix(in srgb, currentColor 18%, transparent);border-top-color:currentColor;animation:kld-spin .8s linear infinite;}
@@ -19,20 +26,5 @@
 .kld-ring{background:conic-gradient(currentColor 0deg 70deg, transparent 90deg 180deg, color-mix(in srgb, currentColor 45%, transparent) 200deg 270deg, transparent 290deg 360deg);}
 .kld-ring::before{content:"";position:absolute;inset:22%;border-radius:50%;background:#fff;}
 .kld-pulse{border-radius:50%;background:currentColor;animation:kld-pulse 1.4s ease-in-out infinite;}
-@keyframes kld-pulse{0%{transform:scale(.55);opacity:1;}70%{transform:scale(1.15);opacity:0;}100%{transform:scale(.55);opacity:0;}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;}}
-`;function standaloneLoaderDoc(v,sz,color){return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loader \u2014 `+v.label+`</title>
-<style>
-body{margin:0;padding:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;color:#0a0a0a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
-`+LOADER_CSS+`</style>
-</head>
-<body>
-<div class="kok-ld-box" style="color:`+color+';">'+markup(v.key,sz)+`</div>
-</body>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-loader-p5.txt

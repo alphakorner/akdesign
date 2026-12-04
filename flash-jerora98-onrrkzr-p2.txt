@@ -1,6 +1,18 @@
-# AK DESIGN — SITE FLASH Scrolling Zoom in Text Animation with Back — PARTIE 2/2 (suite directe de flash-jerora98-onrrkzr.txt)
+# AK DESIGN — SITE FLASH Scrolling Zoom in Text Animation with Back — PARTIE 2/2 (suite directe de https://alphakorner.github.io/akdesign/flash-jerora98-onrrkzr.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+  const txtAdventure = document.getElementById('txtAdventure');
+
+  if (!container || !transitionArea || !background1 || !background2 || !backgroundText || !txtAdventure) {
+    console.error('Ein oder mehrere Elemente wurden nicht gefunden. Überprüfen Sie die IDs in Ihrem HTML.');
+    return;
+  }
+
+  function onScroll() {
+    const containerRect = container.getBoundingClientRect();
+    const transitionAreaRect = transitionArea.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
+
     const scrollProgress = Math.min(Math.max((window.scrollY - transitionArea.offsetTop) / (transitionArea.offsetHeight - viewportHeight), 0), 1);
 
     if (transitionAreaRect.top <= 0 && transitionAreaRect.bottom >= viewportHeight) {

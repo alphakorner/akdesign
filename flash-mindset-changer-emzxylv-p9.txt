@@ -1,7 +1,80 @@
-# AK DESIGN — SITE FLASH Thumbnails That Convert — PARTIE 9/30 (suite directe de flash-mindset-changer-emzxylv-p8.txt)
+# AK DESIGN — SITE FLASH Thumbnails That Convert — PARTIE 9/34 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p8.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p10.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+      const isCopy = (e.ctrlKey || e.metaKey) && (e.key === 'C' || e.key === 'c');
+      const isCut = (e.ctrlKey || e.metaKey) && (e.key === 'X' || e.key === 'x');
+      const isPrint = (e.ctrlKey || e.metaKey) && (e.key === 'P' || e.key === 'p');
+
+      if (isF12 || isInspect || isViewSource || isSelectElement || isCopy || isCut || isPrint) {
+        e.preventDefault();
+        const msg = (isCopy || isCut) ? 'Security: Copying is restricted.' : 'Security: Interface protection active.';
+        triggerToast(msg);
+        return false;
+      }
+    };
+
+    const checkAdBlocker = async () => {
+      try {
+        const url = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+        await fetch(new Request(url), { method: 'HEAD', mode: 'no-cors' });
+        setIsAdBlockerDetected(false);
+      } catch (error) {
+        setIsAdBlockerDetected(true);
+      }
+    };
+
+    const clearConsole = () => {
+      console.log('%cSecurity: Blessing Boy Visual Protection Active', 'color: #00dc82; font-size: 20px; font-weight: bold;');
+      console.log('%cContent is protected. Unauthorized copying is restricted.', 'color: white; font-size: 14px;');
+    };
+
+    window.addEventListener('contextmenu', handleContextMenu);
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('copy', handleCopy);
+    window.addEventListener('selectstart', handleSelectStart);
+    
+    checkAdBlocker();
+    clearConsole();
+
+    return () => {
+      window.removeEventListener('contextmenu', handleContextMenu);
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('copy', handleCopy);
+      window.removeEventListener('selectstart', handleSelectStart);
+      document.body.style.userSelect = 'auto';
+      document.body.style.webkitUserSelect = 'auto';
+    };
+  }, []);
+
+  const triggerToast = (msg) => {
+    setToastMessage(msg);
+    setShowToast(true);
+    setTimeout(() => setShowToast(false), 3000);
+  };
+
+  return (
+    <>
+      <div 
+        className={`fixed bottom-10 left-1/2 -translate-x-1/2 z-[200] px-6 py-3 bg-brand-dark/95 border border-brand-green/30 backdrop-blur-xl rounded-full shadow-[0_20px_40px_rgba(0,0,0,0.5)] flex items-center gap-3 transition-all duration-500 ${
+          showToast ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-10 opacity-0 scale-95 pointer-events-none'
+        }`}
+      >
+        <span className="material-symbols-outlined text-brand-green text-[18px]">verified_user</span>
+        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white">{toastMessage}</span>
+      </div>
+
+      {isAdBlockerDetected && (
+        <div className="fixed inset-x-0 top-0 z-[150] bg-brand-green py-2 px-4 flex items-center justify-center gap-4 animate-fade-in-up">
+          <span className="material-symbols-outlined text-black text-[18px]">warning</span>
+          <p className="text-[9px] md:text-[11px] font-black uppercase tracking-widest text-black">
+            AdBlocker detected! Please consider disabling it to support the site.
+          </p>
+          <button 
+            onClick={() => setIsAdBlockerDetected(false)}
+            className="text-[10px] font-bold text-black border border-black/20 px-2 py-0.5 rounded hover:bg-black/10"
+          >
+            DISMISS
           </button>
         </div>
       )}
@@ -11,95 +84,5 @@
 
 // --- SocialDock.tsx ---
 const DOCK_ITEMS = [
-  { label: 'YouTube', href: 'http://www.youtube.com/@BlessingBoyVisual', icon: 'https://cdn-icons-png.flaticon.com/512/174/174883.png' },
-  { label: 'Instagram', href: 'https://www.instagram.com/blessingboyvisual', icon: 'https://cdn-icons-png.flaticon.com/512/15713/15713420.png' },
-  { label: 'Telegram', href: 'https://t.me/blessingboyvisual', icon: 'https://cdn-icons-png.flaticon.com/512/2504/2504941.png' },
-  { label: 'Pinterest', href: 'https://in.pinterest.com/blessingboyvisual/', icon: 'https://cdn-icons-png.flaticon.com/512/2504/2504932.png' },
-  { label: 'Twitter', href: 'https://twitter.com/BlessingBoyPSD', icon: 'https://cdn-icons-png.flaticon.com/512/733/733579.png' }, // Placeholder icon for Twitter
-  { label: 'Behance', href: 'https://www.behance.net/blessingboyvisual', icon: 'https://cdn-icons-png.flaticon.com/512/2504/2504888.png' },
-];
-
-const SocialDock = ({ className = "" }) => {
-  const [hoveredIndex, setHoveredIndex] = useState(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const dockRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect(); 
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (dockRef.current) {
-      observer.observe(dockRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  const getMagnificationClass = (index) => {
-    if (hoveredIndex === null) return '';
-    if (index === hoveredIndex) return 'hover';
-    if (Math.abs(index - hoveredIndex) === 1) return 'sibling-close';
-    if (Math.abs(index - hoveredIndex) === 2) return 'sibling-far';
-    return '';
-  };
-
-  return (
-    <div ref={dockRef} className={`flex justify-center w-full overflow-visible ${className}`}>
-      <nav className="bg-white/[0.03] backdrop-blur-2xl border border-white/[0.08] rounded-[2.5rem] sm:rounded-[4rem] px-4 sm:px-10 py-3 sm:py-4 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.8)]">
-        <ul className="flex items-end justify-center list-none p-0 m-0 gap-1 sm:gap-2">
-          {DOCK_ITEMS.map((item, index) => (
-            <li
-              key={item.label}
-              className={`nav-item ${getMagnificationClass(index)} cursor-pointer ${isVisible ? 'animate-stagger-slide' : 'opacity-0'}`}
-              style={{ 
-                animationDelay: `${index * 80}ms`,
-              }}
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              <a 
-                href={item.href} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="nav-item__link z-10 w-full h-full p-2 flex items-center justify-center transition-all"
-              >
-                <div className="image-container bg-white/[0.05] border border-white/5 rounded-2xl group transition-all duration-500">
-                  <img 
-                    src={item.icon} 
-                    alt={`${item.label} icon`} 
-                    className="w-full h-full object-contain pointer-events-none drop-shadow-md group-hover:scale-110 transition-transform duration-500" 
-                    loading="eager" 
-                  />
-                </div>
-              </a>
-              <div className="nav-item__tooltip">
-                {item.label}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
-  );
-};
-
-// --- BookingModal.tsx ---
-const BookingModal = ({ isOpen, onClose }) => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-
-  useEffect(() => {
-    const handleEsc = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p10.txt

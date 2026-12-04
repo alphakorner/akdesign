@@ -1,7 +1,128 @@
-# AK DESIGN — SITE FLASH Movie Website Landing Page Example — PARTIE 6/15 (suite directe de flash-leonam-silva-de-souza-grvrwrj-p5.txt)
+# AK DESIGN — SITE FLASH Movie Website Landing Page Example — PARTIE 6/17 (suite directe de https://alphakorner.github.io/akdesign/flash-leonam-silva-de-souza-grvrwrj-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-leonam-silva-de-souza-grvrwrj-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+        align-items: flex-start;
+        padding-left: var(--padding-x);
+        border-bottom: 1px solid var(--oxford-blue);
+    }
+
+        .navbar-nav li:not(:last-child){
+            margin-right: 0;
+            margin-bottom: 30px;
+        }
+    
+    .navbar-form{
+        position: absolute;
+        top: 100%;
+        left: var(--padding-x);
+        right: var(--padding-x);
+        height: 100%;
+        background: var(--rich-blank-fogra-29);
+        margin-right: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+    }
+
+        .navbar-form.active{ top: 0;}
+    
+    .navbar-form-search{ margin-right: 40px;}
+
+    .navbar-form-btn{ right: 80px;}
+
+    .navbar-form-close{
+        display: block;
+        padding-top: 4px;
+        opacity: .8;
+    }
+
+        .navbar-form-close:hover{ opacity: 1;}
+
+        .navbar-form-close ion-icon{
+            font-size: 30px;
+            color: var(--light-azure);
+        }
+
+    .navbar-search-btn{
+        display: block;
+        margin-right: 100px;
+        padding-top: 5px;
+    }
+
+    .banner{ margin-top: 100px;}
+
+    .banner-card .card-title{ font-size: 2.5em;}
+
+    .category-grid{ grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));}
+
+    .footer-content{ flex-direction: column;}
+
+    .footer-brand{
+        margin-right: 0;
+        margin-bottom: 60px;
+    }
+
+    .footer-links{ grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));}
+    
+}
+
+@media screen and (max-width: 1200px){
+    :root{
+        --padding-x: 60px;
+    }
+
+    .banner-card .card-content{
+        bottom: 40px;
+        left: 60px;
+        right: 60px;
+    }
+}
+
+@media screen and (max-width: 768px){
+    :root{
+        --padding-x: 40px;
+    }
+
+    .banner{ display: none;}
+
+    .movies{ margin-top: 120px;}
+
+    .filter-bar{
+        flex-direction: column;
+        align-items: center;
+    }
+
+        .filter-bar select{margin-bottom: 20px;}
+
+}
+
+@media screen and (max-width: 575px){
+    :root{
+        --padding-x: 20px;
+        --section-heading: 32px;
+        --font-size-large: 20px;
+    }
+
+    .navbar-search-btn{ margin-right: 20px;}
+
+    .navbar-form-search { margin-right: 20px;}
+
+    .navbar-form-btn{ right: 55px;}
+
+    .footer-copyright{ flex-direction: column-reverse;}
+
+    .wrapper{ margin-bottom: 20px;}
+}
+</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Responsive Movie Website</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -28,73 +149,5 @@
                 </nav>
 
                 <div class="navbar-actions">
-                    <form action="#" class="navbar-form">
-                        <input type="text" name="search" placeholder="I'm looking for..." class="navbar-form-search">
-
-                        <button class="navbar-form-btn">
-                            <ion-icon name="search"></ion-icon>
-                        </button>
-    
-                        <button class="navbar-form-close">
-                            <ion-icon name="close-circle-outline"></ion-icon>
-                        </button>
-                    </form>
-
-                    <button class="navbar-search-btn">
-                        <ion-icon name="search"></ion-icon>
-                    </button>
-
-                    <a href="#" class="navbar-signin">
-                        <span>Sign In</span>
-                        <ion-icon name="log-in"></ion-icon>
-                    </a>
-                </div>
-            </div>
-        </header>
-
-        <main>
-            <section class="banner">
-                <div class="banner-card">
-                    <img src="https://i.postimg.cc/Y9SMdz0P/John-Wick-3.jpg" alt="banner" class="banner-img">
-
-                    <div class="card-content">
-                        <div class="card-info">
-                            <div class="genre">
-                                <ion-icon name="film"></ion-icon>
-                                <span>Action/Thriller</span>
-                            </div>
-
-                            <div class="year">
-                                <ion-icon name="calendar"></ion-icon>
-                                <span>2019</span>
-                            </div>
-
-                            <div class="duration">
-                                <ion-icon name="time"></ion-icon>
-                                <span>2h 11min</span>
-                            </div>
-
-                            <div class="quality">4k</div>
-                        </div>
-                        <h2 class="card-title">John Wick: Chapter 3 - Parabellum</h2>
-                    </div>
-                </div>
-
-            </section>
-
-            <section class="movies">
-                <div class="filter-bar">
-                    <div class="filter-dropdowns">
-                        <select name="genre" class="genre">
-                            <option value="all genres">All Genres</option>
-                            <option value="action">Action</option>
-                            <option value="adventure">Adventure</option>
-                            <option value="animal">Animal</option>
-                            <option value="animation">Animation</option>
-                            <option value="biography">Biography</option>
-                            <option value="drama">Drama</option>
-                            <option value="fantasy">Fantasy</option>
-                            <option value="horror">Horror</option>
-                            <option value="scifi">Sci-fi</option>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-leonam-silva-de-souza-grvrwrj-p7.txt

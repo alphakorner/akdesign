@@ -1,38 +1,49 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 27/34 (suite directe de flash-mindset-changer-ypwejrm-p26.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 27/39 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p26.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p28.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                                            <div className="flex items-center justify-between md:justify-center mt-4 md:mt-0 pt-4 md:pt-0 border-t md:border-none border-gray-100"><span className="md:hidden text-sm text-gray-500 font-medium">Quantity</span><div className="flex items-center border border-gray-300 rounded-lg bg-white"><button onClick={() => onUpdateQuantity(product.id, quantity - 1)} className="px-3 py-1.5 hover:bg-gray-50 text-gray-600 rounded-l-lg disabled:opacity-50" aria-label="Decrease quantity"><MinusIcon c="w-4 h-4" /></button><span className="w-10 text-center font-medium text-gray-900" aria-label={`Quantity: ${quantity}`}>{quantity}</span><button onClick={() => onUpdateQuantity(product.id, quantity + 1)} className="px-3 py-1.5 hover:bg-gray-50 text-gray-600 rounded-r-lg" aria-label="Increase quantity"><PlusIcon c="w-4 h-4" /></button></div></div>
-                                            <div className="flex items-center justify-between md:justify-end md:gap-4 mt-2 md:mt-0"><span className="md:hidden text-sm text-gray-500 font-medium">Subtotal</span><div className="text-right"><span className="font-bold text-gray-900 md:text-base">₹{(product.price * quantity).toLocaleString('en-IN')}</span><button onClick={() => onRemoveItem(product.id)} className="hidden md:flex items-center gap-1 text-red-500 text-sm mt-1 hover:text-red-700 ml-auto transition-colors" aria-label={`Remove ${product.name} from cart`}><TrashIcon c="w-4 h-4" /> Remove</button></div></div>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                            {cartItems.length > 0 && <button onClick={() => onNavigate('shop')} className="text-orange-600 font-medium mt-8 flex items-center hover:text-orange-700 transition-colors"><span className="mr-2">←</span> Continue Shopping</button>}
-                        </div>
-                        <div className="bg-gray-50 rounded-2xl p-6 h-fit border border-gray-100">
-                            <h2 className="text-xl font-bold text-gray-900 mb-6 border-b pb-4">Order Summary</h2>
-                            <div className="space-y-3 border-t border-gray-200 pt-4"><div className="flex justify-between text-gray-600"><span>Subtotal</span><span>₹{subtotal.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div><div className="flex justify-between text-gray-600"><span>Shipping</span><span className="text-green-600 font-medium">Free</span></div><div className="flex justify-between text-gray-600"><span>Tax (2%)</span><span>₹{tax.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div><div className="flex justify-between text-xl font-bold text-gray-900 border-t border-gray-200 pt-4 mt-2"><span>Total</span><span>₹{total.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div></div>
-                            <div className="mt-8 flex justify-center"><OrderButton onClick={handleCheckout} disabled={cartItems.length === 0} /></div>
-                        </div>
+                    ) : ( <div className="text-green-600 dark:text-green-400 font-medium text-lg animate-fadeIn">Thank you for subscribing! Check your email for the code.</div> )}
+                </section>
+            );
+        };
+        
+        const HomePage = (props) => (
+            <main className="max-w-screen-xl mx-auto px-4 pb-8">
+                <Hero products={props.products} onProductSelect={props.onProductSelect} />
+                <PopularProducts {...props} />
+                <FeaturedProducts />
+                <GamingExperience />
+                <Subscribe />
+            </main>
+        );
+
+        const BuyNowModal = ({ product, onClose, onPlaceOrder }) => {
+            const total = (product.price * 1.02);
+            return (
+                <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
+                    <div className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl relative p-6" onClick={e => e.stopPropagation()}>
+                        <button onClick={onClose} className="absolute top-4 right-4 text-gray-500 hover:text-black"><CloseIcon /></button>
+                        <h2 className="text-xl font-bold text-gray-900 mb-6">Express Checkout</h2>
+                        <div className="flex gap-4 mb-6 border-b pb-6"><div className="w-20 h-20 bg-gray-100 rounded-lg p-2 border border-gray-200"><img src={product.imageUrl} className="w-full h-full object-contain mix-blend-multiply" alt={product.name} /></div><div><h3 className="font-semibold text-gray-900 line-clamp-2">{product.name}</h3><p className="text-orange-600 font-bold mt-1">₹{product.price.toLocaleString('en-IN')}</p></div></div>
+                        <div className="space-y-3 mb-8"><div className="flex justify-between text-gray-600 text-sm"><span>Subtotal</span><span>₹{product.price.toLocaleString('en-IN')}</span></div><div className="flex justify-between text-gray-600 text-sm"><span>Tax (2%)</span><span>₹{(product.price * 0.02).toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div><div className="flex justify-between text-lg font-bold text-gray-900 pt-2 border-t"><span>Total</span><span>₹{total.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div></div>
+                        <div className="flex justify-center"><OrderButton onClick={() => onPlaceOrder(product)} /></div>
                     </div>
-                </main>
+                </div>
             );
         };
 
-        const LoginPage = ({ onLogin, onNavigate, errorMsg }) => {
-            const [isLogin, setIsLogin] = useState(true);
-            const [email, setEmail] = useState('');
-            const [password, setPassword] = useState('');
-            const [name, setName] = useState('');
-            const handleSubmit = (e) => { 
-                e.preventDefault(); 
-                const userData = { email, password, name }; 
-                onLogin(userData, isLogin); // Trigger Firebase auth flow in parent
-            };
+        const ProductDetail = ({ product, onAddToCart, onToggleWishlist, wishlist, onProductSelect, onPlaceOrder }) => {
+            const isInWishlist = wishlist.some(item => item.id === product.id);
+            const gallery = product.gallery && product.gallery.length > 0 ? product.gallery : [product.imageUrl];
+            const [selectedImage, setSelectedImage] = useState(gallery[0]);
+            const [showBuyNowModal, setShowBuyNowModal] = useState(false);
+            
+            const handleOrderClick = () => setShowBuyNowModal(true);
+            const confirmOrder = (item) => { onPlaceOrder([ {product: item, quantity: 1} ]); setShowBuyNowModal(false); }
 
-            return (
-                <main className="max-w-screen-xl mx-auto px-4 my-12 flex items-center justify-center min-h-[60vh]">
-                    <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+             const ZoomableImage = ({ src, alt }) => {
+                const [zoomParams, setZoomParams] = useState({ x: 0, y: 0, show: false });
+                const handleMouseMove = (e) => {
+                    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p28.txt

@@ -1,45 +1,26 @@
-# AK DESIGN — COMPOSANT Sonner — PARTIE 3/8 (suite directe de comp-alphakorner-reui-sonner-p2.txt)
+# AK DESIGN — COMPOSANT Sonner — PARTIE 3/10 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-sonner-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-sonner-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes toast-out{0%{opacity:1}to{opacity:0;transform:translate(30px)}}@media(prefers-reduced-motion:reduce){.reui-toast{animation:none}.reui-toast.leaving{animation:none;opacity:0}}.reui-toast .icon{flex-shrink:0;width:18px;height:18px;margin-top:1px}.reui-toast .body{flex:1;display:flex;flex-direction:column;gap:2px}.reui-toast .title{font-weight:500}.reui-toast .desc{color:var(--muted-foreground);font-size:12.5px}.reui-toast.invert{background:var(--invert);color:var(--invert-foreground);border-color:transparent}.reui-toast.invert .desc{color:color-mix(in srgb,var(--invert-foreground) 70%,transparent)}.reui-toast .close{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:99px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted-foreground)}.reui-toast .actions{display:flex;gap:8px;margin-top:8px}.reui-toast .actions button{border:1px solid var(--border);background:transparent;color:inherit;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:500;cursor:pointer}.reui-toast .actions button.primary{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}.reui-toast .badge-dot{width:8px;height:8px;border-radius:99px;flex-shrink:0;margin-top:5px}.reui-toast .accent-left{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:10px 0 0 10px}.reui-toast .avatar{width:36px;height:36px;border-radius:99px;background:var(--muted);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--muted-foreground)}.reui-toast .progress-bar{height:4px;border-radius:99px;background:var(--muted);width:100%;margin-top:6px;overflow:hidden}.reui-toast .progress-bar>div{height:100%;background:var(--foreground);transition:width .1s linear}footer.note{margin-top:60px;font-size:12px;color:var(--muted-foreground);text-align:center}.reui-variant-block{display:flex;flex-direction:column;align-items:stretch;gap:8px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:20px}.reui-variant-footer{display:flex;align-items:center;justify-content:center}.reui-variant-copy-btn{font-size:11px;padding:5px 8px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;width:100%}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+<div><h1>Sonner</h1></div>
+<button class="theme-btn" id="themeToggle" type="button">Basculer le thème</button>
+</header>
+<p class="sub">Système de notifications toast empilées avec disparition automatique, positions configurables, et types succès / erreur / info / avertissement / chargement / personnalisé. Implémentation vanilla, aucune dépendance à la librairie sonner.</p>
+<section>
+<h2 class="section-title">Position de la pile</h2>
+<div class="controls">
+<div class="control">
+<label for="ctrlPos">Position</label>
+<select id="ctrlPos">
+<option value="bottom-right" selected>bottom-right</option>
 <option value="top-right">top-right</option>
 <option value="top-center">top-center</option>
 <option value="bottom-center">bottom-center</option>
 <option value="top-left">top-left</option>
-<option value="bottom-left">bottom-left</option>
-</select>
-</div>
-</div>
-</section>
-<section>
-<h2 class="section-title">Cas d'usage notables</h2>
-<p class="section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis (clic sur le bouton du dessus pour prévisualiser le toast).</p>
-<div class="demo-grid" id="cas-usage-grid">
-<div class="reui-variant-block" data-variant-name="Toast simple" data-trigger-id="t1">
-<div class="reui-variant-demo"><button class="btn" id="t1">Toast simple</button></div>
-<div class="reui-variant-footer"><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Avec description" data-trigger-id="t2">
-<div class="reui-variant-demo"><button class="btn" id="t2">Avec description</button></div>
-<div class="reui-variant-footer"><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Succès" data-trigger-id="t3">
-<div class="reui-variant-demo"><button class="btn" id="t3">Succès</button></div>
-<div class="reui-variant-footer"><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Erreur" data-trigger-id="t4">
-<div class="reui-variant-demo"><button class="btn" id="t4">Erreur</button></div>
-<div class="reui-variant-footer"><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Avertissement" data-trigger-id="t5">
-<div class="reui-variant-demo"><button class="btn" id="t5">Avertissement</button></div>
-<div class="reui-variant-footer"><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Info" data-trigger-id="t6">
-<div class="reui-variant-demo"><button class="btn" id="t6">Info</button></div>
-<div class="reui-variant-footer"><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Chargement → succès" data-trigger-id="t7">
-<div class="reui-variant-demo"><button class="btn" id="t7">Chargement → succès</button></div>
-<div class="reui-variant-footer"><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Avec bouton de fermeture" data-trigger-id="t8">
-<div class="reui-variant-demo"><button class="btn" id="t8">Avec bouton de fermeture</button></div>
-<div class="reui-variant-footer"><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Icône personnalisée" data-trigger-id="t9">
-<div class="reui-variant-demo"><button class="btn" id="t9">Icône personnalisée</button></div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-sonner-p4.txt

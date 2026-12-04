@@ -1,6 +1,109 @@
-# AK DESIGN — COMPOSANT Shader de ciel nuageux (bloc) — PARTIE 8/8 (suite directe de comp-aceternity-cloud-shader-demo-p7.txt)
+# AK DESIGN — COMPOSANT Shader de ciel nuageux (bloc) — PARTIE 8/9 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-cloud-shader-demo-p7.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-cloud-shader-demo-p9.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+    let frame = 0;
+    let running = true;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const w = Math.max(1, Math.floor(width * dpr));
+      const h = Math.max(1, Math.floor(height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(loc.res, w, h);
+    };
+
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    resize();
+
+    const start = performance.now();
+    const draw = (now: number) => {
+      if (!running) return;
+      const p = paramsRef.current;
+      const elapsed = reduceMotion ? 0 : ((now - start) / 1000) * p.speed;
+      const cloud = parseHex(p.cloudColor);
+      const skyTop = parseHex(p.skyTopColor);
+      const skyBottom = parseHex(p.skyBottomColor);
+
+      gl.uniform1f(loc.time, elapsed);
+      gl.uniform1f(loc.count, Math.min(6, Math.max(1, p.count)));
+      gl.uniform3f(loc.cloud, cloud[0], cloud[1], cloud[2]);
+      gl.uniform3f(loc.skyTop, skyTop[0], skyTop[1], skyTop[2]);
+      gl.uniform3f(loc.skyBottom, skyBottom[0], skyBottom[1], skyBottom[2]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      frame = requestAnimationFrame(draw);
+    };
+
+    frame = requestAnimationFrame(draw);
+
+    return () => {
+      running = false;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+      gl.deleteShader(vert);
+      gl.deleteShader(frag);
+    };
+  }, []);
+
+  return (
+    <div
+      className={cn(
+        "relative h-full min-h-80 w-full overflow-hidden",
+        className,
+      )}
+    >
+      <canvas
+        ref={canvasRef}
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      />
+      {children ? (
+        <div className="relative z-10 flex h-full w-full items-center justify-center">
+          {children}
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
+
+
+
+function CloudShaderDemo() {
+  return (
+    <CloudShader className="h-[40rem] w-full" />
+  );
+}
+
+const __DemoDefault__ = CloudShaderDemo;
+
+
+const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
+const root = ReactDOM.createRoot(document.getElementById("root"));
+try {
+  root.render(React.createElement(RootComp));
+  setTimeout(function() {
+    var r = document.getElementById("root");
+    if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
+      var first = r.firstElementChild;
+      var cls = (first && first.className) || "";
+      var isFull = /min-h-screen|h-screen|w-screen|fixed|absolute/.test(String(cls));
+      if (!isFull) {
+        r.style.display = "flex";
+        r.style.alignItems = "center";
+        r.style.justifyContent = "center";
+        r.style.minHeight = "100vh";
         r.style.padding = "2rem";
       }
     }
@@ -9,9 +112,5 @@
   document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
   console.error(e);
 }
-</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-cloud-shader-demo-p9.txt

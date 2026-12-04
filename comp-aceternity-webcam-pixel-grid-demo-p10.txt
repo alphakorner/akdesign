@@ -1,60 +1,105 @@
-# AK DESIGN — COMPOSANT Fond webcam en grille de pixels — PARTIE 10/10 (suite directe de comp-aceternity-webcam-pixel-grid-demo-p9.txt)
+# AK DESIGN — COMPOSANT Fond webcam en grille de pixels — PARTIE 10/11 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-webcam-pixel-grid-demo-p9.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-webcam-pixel-grid-demo-p11.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
-              </svg>
-            </button>
-            <button className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 text-base font-medium text-white backdrop-blur-sm transition-all hover:bg-white/10 hover:border-white/30">
-              View Documentation
-            </button>
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+                  />
+                </svg>
+                Enable Camera
+              </button>
+            </div>
           </div>
         </div>
+      )}
 
-        {/* Scroll indicator */}
-        
-      </div>
+      {/* Minimized error indicator */}
+      {error && !showErrorPopup && (
+        <button
+          onClick={() => setShowErrorPopup(true)}
+          className="fixed top-4 right-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white/50 shadow-lg backdrop-blur-xl transition-all hover:scale-105 hover:bg-black/80 hover:text-white/80"
+          title="Camera access required"
+        >
+          <svg
+            className="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+            />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M3 3l18 18"
+              className="text-red-400"
+              stroke="currentColor"
+            />
+          </svg>
+        </button>
+      )}
     </div>
   );
-}
-const __DemoDefault__ = WebcamPixelGridDemo;
+};
+
+WebcamPixelGrid;
 
 
-const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
-const root = ReactDOM.createRoot(document.getElementById("root"));
-try {
-  root.render(React.createElement(RootComp));
-  setTimeout(function() {
-    var r = document.getElementById("root");
-    if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
-      var first = r.firstElementChild;
-      var cls = (first && first.className) || "";
-      var isFull = /min-h-screen|h-screen|w-screen|fixed|absolute/.test(String(cls));
-      if (!isFull) {
-        r.style.display = "flex";
-        r.style.alignItems = "center";
-        r.style.justifyContent = "center";
-        r.style.minHeight = "100vh";
-        r.style.padding = "2rem";
-      }
-    }
-  }, 50);
-} catch (e) {
-  document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
-  console.error(e);
-}
-</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+
+function WebcamPixelGridDemo() {
+  return (
+    <div className="relative h-screen w-screen bg-black overflow-hidden">
+     
+
+      {/* Webcam pixel grid background */}
+      <div className="absolute inset-0">
+        <WebcamPixelGrid
+          gridCols={60}
+          gridRows={40}
+          maxElevation={50}
+          motionSensitivity={0.25}
+          elevationSmoothing={0.2}
+          colorMode="webcam"
+          backgroundColor="#030303"
+          mirror={true}
+          gapRatio={0.05}
+          invertColors={false}
+          darken={0.6}
+          borderColor="#ffffff"
+          borderOpacity={0.06}
+          className="w-full h-full"
+          onWebcamReady={() => console.log("Webcam ready!")}
+          onWebcamError={(err) => console.error("Webcam error:", err)}
+        />
+      </div>
+
+      {/* Gradient overlay for better text readability */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60 pointer-events-none" />
+
+      {/* Hero content */}
+      <div className="relative z-10 flex h-full flex-col items-center justify-center px-4">
+        <div className="max-w-4xl text-center">
+          {/* Badge */}
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-white/70 backdrop-blur-sm">
+            Introducing AI SaaS Template &rarr;
+          </div>
+
+          {/* Title */}
+          <h1 className="mb-6 text-xl font-bold tracking-tight text-white sm:text-6xl md:text-8xl">
+          Ship stunning landing pages faster.
+          </h1>
+
+          {/* Description */}
+          <p className="mx-auto mb-10 max-w-2xl text-base text-white/60 sm:text-xl">
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-webcam-pixel-grid-demo-p11.txt

@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Galerie Rotative — PARTIE 1/6
+# AK DESIGN — COMPOSANT Galerie Rotative — PARTIE 1/8
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-originkit-rotating-gallery-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -7,7 +7,7 @@
 # catégorie : premium
 # description : Carrousel 3D en colonne avec distorsion de cartes au scroll/drag et mise au point au clic, en WebGL pur.
 # dépendances CDN : aucune
-# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs de marque. Effets et animations strictement identiques : ne simplifie, n'allège, ne réécris rien. Aucune limite sur le nombre d'effets.
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir https://alphakorner.github.io/akdesign/AGENTS.md), puis adapte textes, images et couleurs de marque. Effets et animations strictement identiques : ne simplifie, n'allège, ne réécris rien. Aucune limite sur le nombre d'effets.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
 
@@ -22,6 +22,5 @@
 <body>
 <div id="root">
 <canvas id="canvas"></canvas>
-</div><script>(function(){"use strict";var DEFAULT_IMAGES=[{image:{src:"https://images.unsplash.com/photo-1631700010907-eeca2d4f2a39?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjA5fHxVc2VyJTIwcHJvZmlsZSUyMGltYWdlJTIwdmlicmFudHxlbnwwfDB8MHx8fDI%3D",alt:""},offsetY:0},{image:{src:"https://images.unsplash.com/photo-1758600433359-fbac540190c4?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjE2fHxVc2VyJTIwcHJvZmlsZSUyMGltYWdlJTIwdmlicmFudHxlbnwwfDB8MHx8fDI%3D",alt:""},offsetY:0},{image:{src:"https://images.unsplash.com/photo-1564564295391-7f24f26f568b?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjQ3fHxVc2VyJTIwcHJvZmlsZSUyMGltYWdlJTIwdmlicmFudHxlbnwwfDB8MHx8fDI%3D",alt:""},offsetY:0},{image:{src:"https://images.unsplash.com/photo-1504207742709-f7e8858f8a73?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzE0fHxVc2VyJTIwcHJvZmlsZSUyMGltYWdlJTIwdmlicmFudHxlbnwwfDB8MHx8fDI%3D",alt:""},offsetY:0},{image:{src:"https://images.unsplash.com/photo-1601724381920-b02fd5193b8b?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzE5fHxVc2VyJTIwcHJvZmlsZSUyMGltYWdlJTIwdmlicmFudHxlbnwwfDB8MHx8fDI%3D",alt:""},offsetY:0},{image:{src:"https://images.unsplash.com/photo-1649864731714-1363b5c4456c?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzI1fHxVc2VyJTIwcHJvZmlsZSUyMGltYWdlJTIwdmlicmFudHxlbnwwfDB8MHx8fDI%3D",alt:""},offsetY:0},{image:{src:"https://images.unsplash.com/photo-1758600588113-c4861529a9a6?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzMxfHxVc2VyJTIwcHJvZmlsZSUyMGltYWdlJTIwdmlicmFudHxlbnwwfDB8MHx8fDI%3D",alt:""},offsetY:0},{image:{src:"https://images.unsplash.com/photo-1777146464379-c527ae8c92f0?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzQ1fHxVc2VyJTIwcHJvZmlsZSUyMGltYWdlJTIwdmlicmFudHxlbnwwfDB8MHx8fDI%3D",alt:""},offsetY:0},{image:{src:"https://images.unsplash.com/photo-1702571186188-fa38b53570e3?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzkxfHxVc2VyJTIwcHJvZmlsZSUyMGltYWdlJTIwdmlicmFudHxlbnwwfDB8MHx8fDI%3D",alt:""},offsetY:0},{image:{src:"https://images.unsplash.com/photo-1654944989879-b3ef6a3f69a3?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTE4fHxVc2VyJTIwcHJvZmlsZSUyMGltYWdlJTIwdmlicmFudHxlbnwwfDB8MHx8fDI%3D",alt:""},offsetY:0}],DEFAULT_BACKGROUND="#000000",DEFAULT_SPACING=16,DEFAULT_CARD_WIDTH=400,DEFAULT_CARD_HEIGHT=300,DEFAULT_RADIUS=16,DEFAULT_TAP=!0,DEFAULT_SCROLL_LOCK=!0,DEFAULT_HOLD=10,DEFAULT_SCROLL_SENSITIVITY=10,DEFAULT_SMOOTHING=0,DEFAULT_DRAG=!0,DEFAULT_DRAG_SENSITIV
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-originkit-rotating-gallery-p2.txt

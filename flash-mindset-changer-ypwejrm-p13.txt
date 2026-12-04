@@ -1,62 +1,16 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 13/34 (suite directe de flash-mindset-changer-ypwejrm-p12.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 13/39 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p12.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p14.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-        const Modal = ({ title, children, onClose }) => (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={onClose}>
-                <div className="bg-white rounded-lg shadow-xl w-full max-w-md" onClick={(e) => e.stopPropagation()}>
-                    <div className="flex justify-between items-center p-4 border-b">
-                        <h3 id="modal-title" className="text-lg font-semibold">{title}</h3>
-                        <button onClick={onClose} aria-label="Close modal"><CloseIcon c="w-5 h-5" /></button>
-                    </div>
-                    {children}
-                </div>
-            </div>
-        );
-
-        // Updated for Firebase compatibility
-        const UpdateProfileModal = ({ user, onClose, onSave, showToast }) => {
-            const [name, setName] = useState(user.name);
-            const [profilePicture, setProfilePicture] = useState(user.profilePicture);
-
-            const handleSave = () => { onSave({ name, profilePicture }); onClose(); }; // onSave is now updateUserProfile
-            
-            // Note: Uploading files properly requires Firebase Storage references. 
-            // For this snippet we use a base64 string or keep it as URL text input to be safe for a single file demo.
-            const handleFileChange = (e) => { 
-                const file = e.target.files?.[0]; 
-                if (file) { 
-                    const reader = new FileReader(); 
-                    reader.onloadend = () => setProfilePicture(reader.result); 
-                    reader.readAsDataURL(file); 
-                } 
-            };
-
-            return (
-                <Modal title="Update profile" onClose={onClose}>
-                    <div className="p-6 space-y-4">
-                        <div className="flex flex-col items-center gap-4">
-                            <ProfileIcon c="w-24 h-24" src={profilePicture} />
-                            <input type="file" aria-label="Upload profile picture" accept="image/*" onChange={handleFileChange} className="text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100" />
-                        </div>
-                        <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Full Name" aria-label="Full Name" className="w-full p-2 border rounded" />
-                        <button onClick={handleSave} className="w-full py-2 bg-orange-600 text-white rounded">Save Changes</button>
-                    </div>
-                </Modal>
-            );
-        };
-
-        const UpdatePasswordModal = ({ onClose, showToast }) => {
-            const [showPasswords, setShowPasswords] = useState(false);
-            const handleSave = () => { showToast('Password updated successfully! (Function not connected for demo)'); onClose(); };
-            return (
-                <Modal title="Update password" onClose={onClose}>
-                    <div className="p-6 space-y-4">
-                        <input type={showPasswords ? 'text' : 'password'} placeholder="New password" aria-label="New password" className="w-full p-2 border rounded" />
-                        <input type={showPasswords ? 'text' : 'password'} placeholder="Confirm new password" aria-label="Confirm new password" className="w-full p-2 border rounded" />
-                        <div className="flex items-center">
-                            <input type="checkbox" id="showpass" checked={showPasswords} onChange={(e) => setShowPasswords(e.target.checked)} className="h-4 w-4 rounded" />
-                            <label htmlFor="showpass" className="ml-2 text-sm text-gray-600">Show passwords</label>
-                        </div>
+        const SpinnerIcon = ({ c = "w-6 h-6" }) => <svg aria-hidden="true" className={`${c} animate-spin text-orange-500`} fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" /></svg>;
+        const ErrorIcon = ({ c = "w-12 h-12" }) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>;
+        const ChevronUpIcon = ({ c = "w-6 h-6" }) => <svg aria-hidden="true" className={c} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 15l7-7 7 7" /></svg>;
+        const ChevronRightIcon = ({ c = 'w-5 h-5' }) => <svg aria-hidden="true" className={c} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>;
+        const UserCircleIcon = ({c="w-5 h-5"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>;
+        const ShieldCheckIcon = ({c="w-5 h-5"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.286Zm0 13.036h.008v.008h-.008v-.008Z" /></svg>;
+        const CloseIcon = ({c="w-6 h-6"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>;
+        const DesktopComputerIcon = ({c="w-6 h-6"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-1.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /></svg>;
+        const ArrowLeftIcon = ({c="w-5 h-5"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" /></svg>;
+        const MenuIcon = ({c="w-6 h-6"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>;
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p14.txt

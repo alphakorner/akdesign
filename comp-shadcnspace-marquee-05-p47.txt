@@ -1,0 +1,26 @@
+# AK DESIGN — COMPOSANT Défilement de Cours Boursiers — PARTIE 47/48 (suite directe de https://alphakorner.github.io/akdesign/comp-shadcnspace-marquee-05-p46.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-shadcnspace-marquee-05-p48.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+            animation: marquee var(--duration) linear infinite;
+          }
+ 
+          .animate-marquee-vertical {
+            animation: marquee-vertical var(--duration) linear infinite;
+          }
+ 
+          .animate-reverse {
+            animation-direction: reverse !important;
+          }
+ 
+          .pause-on-hover:hover .animate-marquee,
+          .pause-on-hover:hover .animate-marquee-vertical {
+            animation-play-state: paused !important;
+          }
+ 
+          .animate-scroll {
+            animation: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite;
+          }
+        `}),(0,import_jsx_runtime.jsx)("div",{...props,className:cn("group flex gap-(--gap) overflow-hidden p-2 [--duration:40s] [--gap:1rem]",{"flex-row":!vertical,"flex-col":vertical,"pause-on-hover":pauseOnHover},className),children:Array(repeat).fill(0).map((_,i)=>(0,import_jsx_runtime.jsx)("div",{className:cn("flex shrink-0 justify-around gap-(--gap)",{"animate-marquee flex-row":!vertical,"animate-marquee-vertical flex-col":vertical,"animate-reverse":reverse}),children},i))})]})}var import_jsx_runtime2=__toESM(require_jsx_runtime()),stocks=[{symbol:"AAPL",name:"Apple",price:227.48,change:1.24,logoClass:"bg-blue-500"},{symbol:"MSFT",name:"Microsoft",price:418.92,change:-.63,logoClass:"bg-sky-400"},{symbol:"NVDA",name:"NVIDIA",price:131.76,change:3.41,logoClass:"bg-teal-400"},{symbol:"TSLA",name:"Tesla",price:248.5,change:-2.18,logoClass:"bg-red-500"},{symbol:"AMZN",name:"Amazon",price:186.3,change:.87,logoClass:"bg-orange-400"},{symbol:"GOOGL",name:"Alphabet",price:165.12,change:1.05,logoClass:"bg-amber-300"},{symbol:"META",name:"Meta",price:512.74,change:-1.32,logoClass:"bg-blue-500"},{symbol:"NFLX",name:"Netflix",price:689.05,change:2.76,logoClass:"bg-sky-400"}],StockItem=({symbol,name,price,change,logoClass})=>{const isUp=change>=0,TrendIcon=isUp?TrendingUp:TrendingDown;return(0,import_jsx_runtime2.jsxs)("div",{className:"flex items-center gap-3 px-6",children:[(0,import_jsx_runtime2.jsx)("div",{className:cn("flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white",logoClass),children:symbol.charAt(0)}),(0,import_jsx_runtime2.jsx)("p",{className:"text-sm font-medium text-foreground",children:name}),(0,import_jsx_runtime2.jsxs)("p",{className:"text-sm text-muted-foreground",children:["$",price.toFixed(2)]}),(0,import_jsx_runtime2.jsxs)("p",{className:cn("flex items-center gap-1 text-sm font-medium",isUp?"text-emerald-600 dark:text-emerald-400":"text-red-600 dark:text-red-400"),children:[(0,import_jsx_runtime2.jsx)(TrendIcon,{className:"size-4","aria-hidden":"true"}),isUp?"+":"",change.toFixed(2),"%"]})]})};function TrendingStocksMarqueeDemo(){return(0,import_jsx_runtime2.jsx)("div",{className:"w-full overflow-hidden rounded-xl border border-border bg-card",children:(0,import_jsx_runtime2.jsx)(Marquee,{pauseOnHover:!0,className:"py-4 [--duration:30s] [--gap:0rem]",children:stocks.map(stock=>(0,import_jsx_runtime2.jsx)(StockItem,{...stock},stock.symbol))})})}var import_jsx_runtime3=__toESM(require_jsx_runtime());function Shell(){return(0,import_jsx_runtime3.jsx)("div",{className:"min-h-screen w-full flex items-center justify-center bg-background",children:(0,import_jsx_runtime3.jsx)(TrendingStocksMarqueeDemo,{})})}var root=import_client.default.createRoot(document.getElementById("root"));root.render(import_react4.default.createElement(Shell))})();/*! Bundled license information:
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-shadcnspace-marquee-05-p48.txt

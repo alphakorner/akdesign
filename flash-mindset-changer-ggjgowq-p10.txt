@@ -1,99 +1,67 @@
-# AK DESIGN — SITE FLASH Michael Smith — Portfolio '26 — PARTIE 10/11 (suite directe de flash-mindset-changer-ggjgowq-p9.txt)
+# AK DESIGN — SITE FLASH Michael Smith — Portfolio '26 — PARTIE 10/13 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ggjgowq-p9.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ggjgowq-p11.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-            const wordsContainer = document.getElementById('loading-words');
-            const loadingLabel = document.getElementById('loading-label');
-            const words = wordsContainer.querySelectorAll('span');
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            <video id="footer-video" class="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover -translate-x-1/2 -translate-y-1/2 scale-y-[-1]" autoplay muted loop playsinline></video>
+            <div class="absolute inset-0 bg-black/60"></div>
+        </div>
+
+        <div class="relative z-10 flex flex-col items-center">
             
-            let currentWord = 0;
-            const DURATION = 2700; 
-            const startTime = performance.now();
+            <div class="w-full overflow-hidden flex whitespace-nowrap mb-16 opacity-30 select-none">
+                <div class="marquee-track flex font-display italic text-7xl md:text-9xl tracking-tight">
+                    <span class="px-4">BUILDING THE FUTURE • BUILDING THE FUTURE • BUILDING THE FUTURE • BUILDING THE FUTURE • BUILDING THE FUTURE • </span>
+                    <span class="px-4">BUILDING THE FUTURE • BUILDING THE FUTURE • BUILDING THE FUTURE • BUILDING THE FUTURE • BUILDING THE FUTURE • </span>
+                </div>
+            </div>
 
-            // Word cycler function
-            function cycleWords() {
-                words.forEach((w, i) => {
-                    w.className = 'word-start';
-                    if (i === currentWord) {
-                        w.className = 'word-enter';
-                    } else if (i === (currentWord - 1 + words.length) % words.length && performance.now() - startTime > 100) {
-                        w.className = 'word-leave';
-                    }
-                });
-                currentWord = (currentWord + 1) % words.length;
-            }
+            <div class="text-center px-4 mb-24">
+                <h2 class="text-4xl md:text-6xl font-light mb-8">Got an idea? Let's talk.</h2>
+                <a href="mailto:hello@michaelsmith.com" class="inline-block accent-border-ring rounded-full group">
+                    <div class="bg-surface border border-stroke text-text-primary rounded-full px-8 md:px-12 py-4 md:py-5 text-lg md:text-xl relative z-10 font-medium group-hover:bg-bg transition-colors shadow-2xl">
+                        hello@michaelsmith.com
+                    </div>
+                </a>
+            </div>
 
-            // Initial UI entrances
-            setTimeout(() => {
-                loadingLabel.style.opacity = '1';
-                loadingLabel.style.transform = 'translateY(0)';
-                cycleWords();
-            }, 100);
-
-            const wordInterval = setInterval(cycleWords, 900);
-
-            // Counter and Progress Bar Loop
-            function updateLoader(currentTime) {
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / DURATION, 1);
-                const count = Math.floor(progress * 100);
-
-                counterEl.innerText = String(count).padStart(3, "0");
-                progressEl.style.transform = `scaleX(${progress})`;
-
-                if (progress < 1) {
-                    requestAnimationFrame(updateLoader);
-                } else {
-                    clearInterval(wordInterval);
-                    finishLoading();
-                }
-            }
-            requestAnimationFrame(updateLoader);
-
-            function finishLoading() {
-                setTimeout(() => {
-                    loadingScreen.style.opacity = '0';
-                    setTimeout(() => {
-                        loadingScreen.style.display = 'none';
-                        initHeroAnimations();
-                    }, 500);
-                }, 400);
-            }
-
-
-            /* ========================================================
-               2. HERO ANIMATIONS & ROLE CYCLER
-               ======================================================== */
-            function initHeroAnimations() {
-                const tl = gsap.timeline();
-                tl.to(".name-reveal", { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" }, 0.1)
-                  .to(".blur-in", { opacity: 1, filter: "blur(0px)", y: 0, duration: 1, stagger: 0.1, ease: "power3.out" }, 0.3);
-            }
-
-            // Roles cycler
-            const roles = ["Creative", "Fullstack", "Founder", "Scholar"];
-            let roleIndex = 0;
-            const roleEl = document.getElementById('role-text');
-            
-            setInterval(() => {
-                roleIndex = (roleIndex + 1) % roles.length;
+            <div class="w-full max-w-[1200px] mx-auto px-6 md:px-10 flex flex-col md:flex-row items-center justify-between gap-6 border-t border-stroke/50 pt-8 text-sm text-muted">
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-text-primary transition-colors">Twitter</a>
+                    <a href="#" class="hover:text-text-primary transition-colors">LinkedIn</a>
+                    <a href="#" class="hover:text-text-primary transition-colors">Dribbble</a>
+                    <a href="#" class="hover:text-text-primary transition-colors">GitHub</a>
+                </div>
                 
-                // Remove animation class, change text, force reflow, add class again to retrigger
-                roleEl.classList.remove('animate-role-fade');
-                void roleEl.offsetWidth; 
-                roleEl.innerText = roles[roleIndex];
-                roleEl.classList.add('animate-role-fade');
-            }, 2000);
+                <div class="flex items-center gap-3 bg-surface/50 px-4 py-2 rounded-full border border-stroke backdrop-blur-sm">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    <span>Available for projects</span>
+                </div>
+
+                <div class="hidden md:block">
+                    &copy; 2026 Michael Smith. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </section>
 
 
-            /* ========================================================
-               3. HLS VIDEO SETUP
-               ======================================================== */
-            const videoUrl = "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8";
-            function setupVideo(selector) {
-                const video = document.querySelector(selector);
-                if (!video) return;
-                if (Hls.isSupported()) {
-                    const hls = new Hls();
+    
+</body>
+</html>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        bg: "hsl(var(--bg))",
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ggjgowq-p11.txt

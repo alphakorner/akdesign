@@ -1,0 +1,69 @@
+# AK DESIGN — SITE FLASH Smart Lighting Landing Page — PARTIE 13/13 (suite directe de https://alphakorner.github.io/akdesign/flash-jerora98-zxobxwg-p12.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+    counterEl.textContent = base.toLocaleString();
+  }
+}, 8000);
+
+/* ─── FORM SUBMIT ─── */
+function handleSubmit(e, form) {
+  e.preventDefault();
+  const successId =
+  form.closest("section,main") === document.querySelector("main") ?
+  "hero-success" :
+  "cta-success";
+  const successEl = document.getElementById(successId);
+  if (successEl) {
+    successEl.classList.add("show");
+  }
+  form.querySelector("input").value = "";
+  base += Math.floor(Math.random() * 3) + 1;
+  counterEl.textContent = base.toLocaleString();
+}
+
+/* ─── MOBILE MENU ─── */
+const mobileNav = document.getElementById("mobileNav");
+let menuOpen = false;
+
+function toggleMenu(btn) {
+  menuOpen = !menuOpen;
+  const spans = btn.querySelectorAll("span");
+  if (menuOpen) {
+    mobileNav.style.display = "flex";
+    requestAnimationFrame(() => mobileNav.classList.add("open"));
+    spans[0].style.transform = "rotate(45deg) translate(4px, 4px)";
+    spans[1].style.opacity = "0";
+    spans[2].style.transform = "rotate(-45deg) translate(4px, -4px)";
+    document.body.style.overflow = "hidden";
+  } else {
+    closeMobileNav();
+  }
+}
+
+function closeMobileNav() {
+  menuOpen = false;
+  mobileNav.classList.remove("open");
+  setTimeout(() => {
+    mobileNav.style.display = "none";
+  }, 300);
+  document.body.style.overflow = "";
+  const spans = document.querySelector(".hamburger").querySelectorAll("span");
+  spans[0].style.transform = "";
+  spans[1].style.opacity = "";
+  spans[2].style.transform = "";
+}
+
+/* ─── PARALLAX on hero glow ─── */
+document.addEventListener("mousemove", e => {
+  const glow = document.querySelector(".hero-glow");
+  if (!glow) return;
+  const x = (e.clientX / window.innerWidth - 0.5) * 20;
+  const y = (e.clientY / window.innerHeight - 0.5) * 20;
+  glow.style.transform = `translate(calc(-50% + ${x}px), calc(-55% + ${y}px))`;
+});
+//# sourceURL=pen.js
+</script>
+</body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

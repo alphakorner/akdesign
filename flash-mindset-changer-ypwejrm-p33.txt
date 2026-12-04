@@ -1,47 +1,40 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 33/34 (suite directe de flash-mindset-changer-ypwejrm-p32.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 33/39 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p32.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p34.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                         userName: user.name,
-                         items: items.map(i => ({ 
-                             id: i.product.id, 
-                             name: i.product.name, 
-                             price: i.product.price, 
-                             quantity: i.quantity 
-                         })),
-                         amount: total,
-                         status: 'Pending',
-                         createdAt: serverTimestamp()
-                     });
-                     
-                     setCart([]); // Clear cart
-                     showToast("Order placed successfully!");
-                     handleNavigate('orders');
-                 } catch(e) {
-                     showToast("Failed to place order: " + e.message, "error");
-                 } finally {
-                     setLoading(false);
-                 }
-            };
+                                    <button onClick={() => setActiveTab('orders')} className={`px-6 py-4 text-left font-medium flex items-center gap-3 transition-colors ${activeTab === 'orders' ? 'bg-orange-50 dark:bg-gray-700 text-orange-600' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}>
+                                        <ShoppingBagIcon /> Orders
+                                    </button>
+                                    <button onClick={() => setActiveTab('settings')} className={`px-6 py-4 text-left font-medium flex items-center gap-3 transition-colors ${activeTab === 'settings' ? 'bg-orange-50 dark:bg-gray-700 text-orange-600' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}>
+                                        <GearIcon /> Settings
+                                    </button>
+                                </nav>
+                            </div>
+                        </div>
 
-            const handleUpdateQuantity = (productId, quantity) => setCart(prev => quantity <= 0 ? prev.filter(i => i.product.id !== productId) : prev.map(i => i.product.id === productId ? { ...i, quantity } : i));
-            const handleRemoveItem = (productId) => setCart(prev => prev.filter(i => i.product.id !== productId));
-            const handleToggleWishlist = (product) => setWishlist(prev => { const exist = prev.some(i => i.id === product.id); if (exist) { showToast(`${product.name} removed from wishlist!`); return prev.filter(i => i.id !== product.id); } else { showToast(`${product.name} added to wishlist!`); return [...prev, product]; } });
-
-
-            const renderPage = () => {
-                const BackButton = () => (navigationHistory.length > 0 && <button onClick={handleBack} className="mb-8 flex items-center text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white" aria-label="Go back"><ArrowLeftIcon c="w-4 h-4 mr-2" />Back</button>);
-                let content;
-                switch (currentPage) {
-                    case 'product': content = selectedProduct && <ProductDetail product={selectedProduct} onAddToCart={handleAddToCart} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} onProductSelect={handleProductSelect} onPlaceOrder={handlePlaceOrder} />; break;
-                    case 'shop': content = <ShopPage products={products} onProductSelect={handleProductSelect} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} />; break;
-                    case 'about': content = <AboutPage seedDatabase={seedDatabase} />; break;
-                    case 'contact': content = <ContactPage />; break;
-                    case 'cart': content = <CartPage cartItems={cart} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onNavigate={handleNavigate} onPlaceOrder={handlePlaceOrder} />; break;
-                    case 'wishlist': content = <WishlistPage wishlist={wishlist} onToggleWishlist={handleToggleWishlist} onProductSelect={handleProductSelect} />; break;
-                    case 'account': content = (deviceInfo && user) ? <AccountPage onNavigate={handleNavigate} user={user} onUpdateUser={updateUserProfile} showToast={showToast} deviceInfo={deviceInfo} onDeleteAccount={handleDeleteAccount} /> : <LoginPage onLogin={handleAuthAction} onNavigate={handleNavigate} errorMsg={authError} />; break;
-                    case 'orders': content = (deviceInfo && user) ? <AccountPage onNavigate={handleNavigate} user={user} onUpdateUser={updateUserProfile} showToast={showToast} deviceInfo={deviceInfo} onDeleteAccount={handleDeleteAccount} initialTab="orders" /> : <LoginPage onLogin={handleAuthAction} onNavigate={handleNavigate} errorMsg={authError} />; break;
-                    case 'search': content = <SearchPage products={products} onProductSelect={handleProductSelect} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} />; break;
-                    case 'login': content = <LoginPage onLogin={handleAuthAction} onNavigate={handleNavigate} errorMsg={authError} />; break;
+                        {/* Content Area */}
+                        <div className="flex-1">
+                            {activeTab === 'profile' && (
+                                <div className="space-y-6">
+                                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+                                        <div className="flex items-center gap-6 mb-6">
+                                            <ProfileIcon c="w-20 h-20" src={user.profilePicture} />
+                                            <div>
+                                                <h2 className="text-xl font-bold text-gray-900 dark:text-white">{user.name}</h2>
+                                                <p className="text-gray-500 dark:text-gray-400">{user.email}</p>
+                                            </div>
+                                        </div>
+                                        <button onClick={() => setShowProfileModal(true)} className="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors">Edit Profile</button>
+                                    </div>
+                                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+                                        <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Device Information</h3>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg flex items-center gap-3">
+                                                <DesktopComputerIcon c="w-6 h-6 text-gray-500" />
+                                                <div><p className="text-sm text-gray-500 dark:text-gray-400">Operating System</p><p className="font-medium text-gray-900 dark:text-white">{deviceInfo.os}</p></div>
+                                            </div>
+                                            <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg flex items-center gap-3">
+                                                <ShieldCheckIcon c="w-6 h-6 text-gray-500" />
+                                                <div><p className="text-sm text-gray-500 dark:text-gray-400">Browser</p><p className="font-medium text-gray-900 dark:text-white">{deviceInfo.browser}</p></div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p34.txt

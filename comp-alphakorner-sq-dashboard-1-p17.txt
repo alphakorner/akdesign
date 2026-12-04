@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Dashboard — PARTIE 17/17 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-sq-dashboard-1-p16.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+st.email=this.value,st.page=0,renderTable()}),$("prev").onclick=function(){st.page--,renderTable()},$("next").onclick=function(){st.page++,renderTable()};function isF(s){return st.status?st.status.indexOf(s)>-1:!0}$("fBtn").onclick=function(){var h='<div class="dlab">Filter by Status</div>'+SEP+cit("active",'<div style="display:flex;align-items:center;gap:8px">'+I("CheckCircle2","i35 c-green")+"Active</div>",isF("active"))+cit("offline",'<div style="display:flex;align-items:center;gap:8px">'+I("CircleDashed","i35 muted")+"Offline</div>",isF("offline"))+cit("away",'<div style="display:flex;align-items:center;gap:8px">'+I("Calendar","i35 c-yellow")+"Away</div>",isF("away"));(st.email||st.status)&&(h+=SEP+it("clear","Clear filters","dest")),dd(this,h,{w:"12rem",on:function(a){if(a==="clear")st.status=null,st.email="",$("fEmail").value="";else{var cur=st.status,nf=cur?cur.indexOf(a)>-1?cur.filter(function(x){return x!==a}):cur.concat([a]):[a];st.status=nf.length?nf:null}st.page=0,renderTable()}})},$("colBtn").onclick=function(){dd(this,COLS.map(function(c){return cit(c,c,!!st.vis[c],"cap")}).join(""),{align:"end",on:function(a){st.vis[a]=st.vis[a]?0:1,renderTable()}})},renderTable()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

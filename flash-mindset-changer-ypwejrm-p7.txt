@@ -1,38 +1,81 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 7/34 (suite directe de flash-mindset-changer-ypwejrm-p6.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 7/39 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p6.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+        @keyframes lines { 0%, 30% { opacity: 0; transform: scaleY(0.7) translateX(0); } 35%, 65% { opacity: 1; } 70% { opacity: 0; } 100% { transform: scaleY(0.7) translateX(-400px); } }
+        @keyframes light { 0%, 30% { opacity: 0; transform: perspective(2px) rotateY(-15deg) scaleX(0.88); } 40%, 100% { opacity: 1; transform: perspective(2px) rotateY(-15deg) scaleX(0.94); } }
+        @keyframes door1 { 30%, 50% { transform: rotate(32deg); } }
+        @keyframes door2 { 30%, 50% { transform: rotate(-32deg); } }
+        @keyframes box { 8%, 10% { transform: translateX(40px); opacity: 1; } 25% { transform: translateX(112px); opacity: 1; } 26% { transform: translateX(112px); opacity: 0; } 27%, 100% { transform: translateX(0px); opacity: 0; } }
+    </style>
+    
+    <!-- FIREBASE IMPORTMAP -->
+    
+</head>
+<body>
+    <div id="root"></div>
+
+    
+</body>
+</html>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+tailwind.config = {
+          darkMode: 'class',
+          theme: {
+            extend: {
+              fontFamily: {
+                 sans: ['Outfit', 'sans-serif'],
+              }
+            }
+          }
+        }
+
+{
+          "imports": {
+            "react": "https://esm.sh/react@18.2.0",
+            "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+            "firebase/app": "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js",
+            "firebase/auth": "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js",
+            "firebase/firestore": "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js",
+            "firebase/storage": "https://www.gstatic.com/firebasejs/9.23.0/firebase-storage.js"
+          }
+        }
+
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+        import ReactDOM from 'react-dom/client';
+        
+        // --- FIREBASE CONFIGURATION & INITIALIZATION ---
+        import { initializeApp } from "firebase/app";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, updatePassword as updateFirebasePassword, deleteUser } from "firebase/auth";
+        import { getFirestore, collection, getDocs, doc, setDoc, addDoc, updateDoc, getDoc, serverTimestamp } from "firebase/firestore";
+
+        // IMPORTANT: Replace this with your own Firebase Config from the console
+        const firebaseConfig = {
+  apiKey: "AIzaSyCThUyIhJRvFavNeuoiAi0mELb2-fKohSE",
+  authDomain: "quicke-commerce.firebaseapp.com",
+  databaseURL: "https://quicke-commerce-default-rtdb.firebaseio.com",
+  projectId: "quicke-commerce",
+  storageBucket: "quicke-commerce.firebasestorage.app",
+  messagingSenderId: "458373799389",
+  appId: "1:458373799389:web:eccdaa1c9f130a8b24aa34"
+};
+
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // --- UTILS ---
+        const getDeviceDetails = () => {
+            const ua = navigator.userAgent;
+            let os = "Unknown OS";
+            if (ua.indexOf("Win") !== -1) os = "Windows";
+            if (ua.indexOf("Mac") !== -1) os = "macOS";
+            if (ua.indexOf("Linux") !== -1) os = "Linux";
+            if (ua.indexOf("Android") !== -1) os = "Android";
+            if (ua.indexOf("like Mac") !== -1) os = "iOS";
             
-            let browser = "Unknown Browser";
-            if (ua.indexOf("Chrome") > -1 && ua.indexOf("Safari") > -1 && ua.indexOf("Edg") === -1) browser = "Chrome";
-            else if (ua.indexOf("Firefox") > -1) browser = "Firefox";
-            else if (ua.indexOf("Safari") > -1 && ua.indexOf("Chrome") === -1) browser = "Safari";
-            else if (ua.indexOf("Edg") > -1) browser = "Edge";
-
-            const now = new Date();
-            const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-            const date = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-
-            return { os, browser, lastSeen: `${date} at ${time}` };
-        };
-
-        // --- CONSTANTS ---
-        // We will use this to Seed your database if it's empty
-        const MOCK_PRODUCTS_SEED = [
-          { id: '1', name: 'Apple AirPods Pro 2nd gen', description: 'Apple AirPods Pro (2nd gen) with M...', longDescription: 'Apple AirPods Pro (2nd Gen) with MagSafe Case (USB-C) provide excellent sound, active noise cancellation, and a comfortable fit. The USB-C case ensures quick charging, and they pair seamlessly with Apple devices for an effortless audio experience.', price: 24900, originalPrice: 29900, rating: 4.5, imageUrl: 'https://m.media-amazon.com/images/I/61sRKTAfrhL._SX569_.jpg',
-           gallery: ['https://m.media-amazon.com/images/I/51emillNpWL._SX569_.jpg', 'https://m.media-amazon.com/images/I/5121OBX4JIL._SX569_.jpg', 'https://m.media-amazon.com/images/I/51aHwMRyg7L._SX569_.jpg'], specs: { brand: 'Generic', color: 'Multi', category: 'Earphone' },
-           reviews: [
-             { id: 1, userName: "John Doe", rating: 5, comment: "Amazing sound quality and noise cancellation!", date: "2023-10-15" }
-           ]
-          },
-          { id: '2', name: 'Canon EOS R5', description: 'The Canon EOS R5 is a game-chan...', longDescription: 'The Canon EOS R5 is a game-changing full-frame mirrorless camera, boasting a 45MP CMOS sensor, 8K video recording, and advanced Dual Pixel CMOS AF II.', price: 335990, rating: 4.8, imageUrl: 'https://m.media-amazon.com/images/I/51VJY3OFEBL._SX300_SY300_QL70_FMwebp_.jpg', 
-           gallery: ['https://m.media-amazon.com/images/I/51VJY3OFEBL._SX300_SY300_QL70_FMwebp_.jpg', 'https://m.media-amazon.com/images/I/71fESxcNJLL._SX450_.jpg' , 'https://m.media-amazon.com/images/I/61d3xeLiwxL._SX679_.jpg' , 'https://m.media-amazon.com/images/I/71WyvqHG27L._SX679_.jpg'], specs: { brand: 'Canon', color: 'Black', category: 'Camera' },
-           reviews: []
-          },
-          { id: '3', name: 'PlayStation 5', description: 'The PlayStation 5 takes gaming to t...', longDescription: 'Experience lightning-fast loading with an ultra-high-speed SSD, deeper immersion with support for haptic feedback, adaptive triggers, and 3D Audio.', price: 54990, rating: 4.9, imageUrl: 'https://quickcart.greatstack.in/_next/static/media/header_playstation_image.f40d654c.png', 
-           gallery: ['https://m.media-amazon.com/images/I/719sr21VHxL._SX679_.jpg','https://m.media-amazon.com/images/I/71-UWlkOzxL._SX679_.jpg','https://m.media-amazon.com/images/I/71YxOBqn+ZL._SX679_.jpg'], specs: { brand: 'Sony', color: 'White', category: 'Gaming' },
-           reviews: []
-          },
-          { id: '4', name: 'Samsung Galaxy S23', description: 'The Samsung Galaxy S23 offers an...', longDescription: 'The Samsung Galaxy S23 features a stunning Dynamic AMOLED 2X display and a pro-grade camera system to capture life\'s moments in breathtaking detail.', price: 74999, rating: 4.6, imageUrl: 'https://m.media-amazon.com/images/I/71RnJXDexML._SX569_.jpg', 
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p8.txt

@@ -1,8 +1,74 @@
-# AK DESIGN — COMPOSANT Scroll Area — PARTIE 6/6 (suite directe de comp-alphakorner-reui-scroll-area-p5.txt)
+# AK DESIGN — COMPOSANT Scroll Area — PARTIE 6/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-scroll-area-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-scroll-area-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),clone=demo.cloneNode(!0);clone.querySelectorAll(".reui-scroll-area-viewport, .reui-scroll-area-scrollbar").forEach(function(el){el.remove()});var srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,clone.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn2){var block=btn2.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn2.textContent;btn2.textContent="\u2713 Copi\xE9 !",btn2.classList.add("copied"),setTimeout(function(){btn2.textContent=old,btn2.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+getElementById("themeToggle");try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}btn.addEventListener("click",function(){var next=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});var SA_ENGINE_JS=buildScrollArea.toString(),VARIANT_MOUNTS={"Liste verticale":`buildScrollArea(document.getElementById("demoList"), {
+  orientation:"vertical",
+  buildContent:function(content){
+    content.style.padding = "16px";
+    var h = document.createElement("h4");
+    h.textContent = "Releases";
+    h.style.margin = "0 0 12px"; h.style.fontSize="13px"; h.style.fontWeight="500";
+    content.appendChild(h);
+    for(var i=30;i>=1;i--){
+      var row = document.createElement("div");
+      row.className = "release-row";
+      row.textContent = "v1.2.0-beta." + i;
+      content.appendChild(row);
+    }
+  }
+});`,"Galerie horizontale":`buildScrollArea(document.getElementById("demoGallery"), {
+  orientation:"horizontal",
+  buildContent:function(content){
+    content.style.display="flex"; content.style.gap="14px"; content.style.padding="16px"; content.style.width="max-content";
+    for(var i=1;i<=10;i++){
+      var card = document.createElement("div");
+      card.className = "img-card";
+      card.style.width="150px"; card.style.height="130px";
+      card.textContent = "Image " + i;
+      content.appendChild(card);
+    }
+  }
+});`,"Tableau avec scroll horizontal":`buildScrollArea(document.getElementById("demoTable"), {
+  orientation:"horizontal",
+  buildContent:function(content){
+    var cols = ["Plan","Prix","Stockage","Utilisateurs","Support","API","Sauvegardes","Analytics"];
+    var rows = [
+      ["Starter","9\u20AC/mo","10GB","1","Email","Limit\xE9e","Hebdo","Basique"],
+      ["Pro","29\u20AC/mo","100GB","5","Prioritaire","Standard","Quotidienne","Avanc\xE9e"],
+      ["Business","79\u20AC/mo","500GB","20","D\xE9di\xE9","Compl\xE8te","Temps r\xE9el","Premium"]
+    ];
+    var table = document.createElement("table");
+    table.className = "pricing";
+    var thead = "<thead><tr>" + cols.map(function(c){return "<th>"+c+"</th>";}).join("") + "</tr></thead>";
+    var tbody = "<tbody>" + rows.map(function(r){ return "<tr>" + r.map(function(c){return "<td>"+c+"</td>";}).join("") + "</tr>"; }).join("") + "</tbody>";
+    table.innerHTML = thead+tbody;
+    content.appendChild(table);
+  }
+});`,"Fondu sur les bords (mask)":`var fadeContainer = document.getElementById("demoFade");
+var fadeSA = buildScrollArea(fadeContainer, {
+  orientation:"vertical",
+  buildContent:function(content){
+    content.style.display="flex"; content.style.flexDirection="column"; content.style.gap="14px"; content.style.padding="16px";
+    for(var i=1;i<=10;i++){
+      var card = document.createElement("div");
+      card.className = "img-card";
+      card.style.width="150px"; card.style.height="120px";
+      card.textContent = "Photo " + i;
+      content.appendChild(card);
+    }
+  }
+});
+function applyFade(){
+  var v = fadeSA.viewport;
+  var top = v.scrollTop > 4;
+  var bottom = v.scrollTop < v.scrollHeight - v.clientHeight - 4;
+  var mask = "linear-gradient(to bottom," +
+    (top? "transparent, black 24px" : "black") + " , black " +
+    (bottom ? "calc(100% - 24px), transparent" : "100%") + ")";
+  v.style.maskImage = mask;
+  v.style.webkitMaskImage = mask;
+}
+fadeSA.viewport.addEventListener("scroll", applyFade);
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-scroll-area-p7.txt

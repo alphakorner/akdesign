@@ -1,6 +1,18 @@
-# AK DESIGN — COMPOSANT Stats Dashboard with Progress Bars — PARTIE 5/5 (suite directe de comp-alphakorner-blocks-stats-11-p4.txt)
+# AK DESIGN — COMPOSANT Stats Dashboard with Progress Bars — PARTIE 5/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-stats-11-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+<div class="blk-dialog" role="dialog" aria-modal="true" aria-labelledby="blkDialogTitle">
+<h3 id="blkDialogTitle">Mettre à jour le budget</h3>
+<p>Lorsque votre coût mensuel atteint le budget maximum, nous envoyons un e-mail et limitons votre base de données. Vous ne serez pas facturé au-delà du budget défini pour cette base.</p>
+<div class="blk-field">
+<label for="budgetInput">Budget maximum par mois</label>
+<input id="budgetInput" type="number" value="150" placeholder="150">
+</div>
+<div class="blk-dialog-foot">
+<button class="blk-btn" id="budgetCancel" type="button">Annuler</button>
+<button class="blk-btn primary" id="budgetUpdate" type="button">Mettre à jour</button>
+</div>
+</div>
 </div><script>(function(){"use strict";var root=document.documentElement,themeBtn=document.getElementById("themeBtn");try{var saved=localStorage.getItem("blk-theme");saved&&root.setAttribute("data-theme",saved)}catch{}themeBtn.addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current?current==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("blk-theme",next)}catch{}});var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,writesPct=11276493/13825414*100,readsPct=2548921/13825414*100,targets={"fill-writes":writesPct,"fill-storage":7.4,"fill-cost":48.95};function animate(id,pct,delay){var el=document.getElementById(id);if(el){if(reduceMotion){el.style.width=pct+"%";return}setTimeout(function(){el.style.width=pct+"%"},delay)}}animate("fill-writes",writesPct,100),animate("fill-bw",94,100),animate("fill-storage",7.4,100),animate("fill-cost",48.95,100);var readsEl=document.getElementById("fill-reads");readsEl&&(reduceMotion?(readsEl.style.left=writesPct+"%",readsEl.style.width=readsPct+"%"):setTimeout(function(){readsEl.style.transition="left .8s cubic-bezier(.22,1,.36,1), width .8s cubic-bezier(.22,1,.36,1)",readsEl.style.left=writesPct+"%",readsEl.style.width=readsPct+"%"},100));var overlay=document.getElementById("blkOverlay"),budgetBtn=document.getElementById("budgetBtn"),budgetCancel=document.getElementById("budgetCancel"),budgetUpdate=document.getElementById("budgetUpdate");function openDialog(){overlay.classList.add("open"),document.getElementById("budgetInput").focus()}function closeDialog(){overlay.classList.remove("open")}budgetBtn.addEventListener("click",openDialog),budgetCancel.addEventListener("click",closeDialog),budgetUpdate.addEventListener("click",closeDialog),overlay.addEventListener("click",function(e){e.target===overlay&&closeDialog()}),document.addEventListener("keydown",function(e){e.key==="Escape"&&closeDialog()})})();
 </script></body>
 </html>

@@ -1,6 +1,19 @@
-# AK DESIGN — COMPOSANT Badge de tendance hausse/baisse — PARTIE 5/5 (suite directe de comp-alphakorner-oxygen-trend-badge-p4.txt)
+# AK DESIGN — COMPOSANT Badge de tendance hausse/baisse — PARTIE 5/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-trend-badge-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+</div><script>(function(){"use strict";var UP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',DOWN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>',liveBadge=document.getElementById("live-badge");function render(){var trend=document.getElementById("ctl-trend").value,text=document.getElementById("ctl-text").value,isUp=trend==="up";liveBadge.className="oxy-trend "+(isUp?"oxy-trend-up":"oxy-trend-down"),liveBadge.innerHTML=(isUp?UP:DOWN)+(text?"<span>"+text.replace(/</g,"&lt;")+"</span>":"")}["ctl-trend","ctl-text"].forEach(function(id){document.getElementById(id).addEventListener("input",render),document.getElementById(id).addEventListener("change",render)}),render();function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
 </html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
 </script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
 </body>

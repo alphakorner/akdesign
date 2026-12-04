@@ -1,6 +1,13 @@
-# AK DESIGN — COMPOSANT Navbar à morphing liquide — PARTIE 3/3 (suite directe de comp-alphakorner-kokonut-morphic-navbar-p2.txt)
+# AK DESIGN — COMPOSANT Navbar à morphing liquide — PARTIE 3/3 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-morphic-navbar-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+<button class="kok-nav-item kok-active" data-path="/" type="button">accueil</button>
+<button class="kok-nav-item" data-path="/works" type="button">réalisations</button>
+<button class="kok-nav-item" data-path="/blog" type="button">blog</button>
+<button class="kok-nav-item" data-path="/about" type="button">à propos</button>
+</nav>
+</div>
+</div>
 </div><script>(function(){"use strict";var nav=document.getElementById("kok-nav"),pill=document.getElementById("kok-nav-pill"),items=nav.querySelectorAll(".kok-nav-item");function movePill(target){var navRect=nav.getBoundingClientRect(),r=target.getBoundingClientRect();pill.style.width=r.width+"px",pill.style.transform="translateX("+(r.left-navRect.left-5)+"px)"}function setActive(target){items.forEach(function(i){i.classList.remove("kok-active")}),target.classList.add("kok-active"),movePill(target)}items.forEach(function(item){item.addEventListener("click",function(){setActive(item)})}),window.addEventListener("resize",function(){var active=nav.querySelector(".kok-nav-item.kok-active");active&&movePill(active)}),requestAnimationFrame(function(){pill.style.transition="none",movePill(nav.querySelector(".kok-nav-item.kok-active")),requestAnimationFrame(function(){pill.style.transition="transform .45s cubic-bezier(.65,0,.35,1), width .45s cubic-bezier(.65,0,.35,1)"})})})();
 </script></body>
 </html>

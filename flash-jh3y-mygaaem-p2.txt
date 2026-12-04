@@ -1,7 +1,24 @@
-# AK DESIGN — SITE FLASH you can scroll. — PARTIE 2/5 (suite directe de flash-jh3y-mygaaem.txt)
+# AK DESIGN — SITE FLASH you can scroll. — PARTIE 2/5 (suite directe de https://alphakorner.github.io/akdesign/flash-jh3y-mygaaem.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jh3y-mygaaem-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+        -webkit-animation-name: brighten;
+                animation-name: brighten;
+
+        &:first-of-type {
+          --start-opacity: 1;
+        }
+        &:last-of-type {
+          --brightness: 1;
+          --end-opacity: 1;
+        }
+        -webkit-animation-fill-mode: both;
+                animation-fill-mode: both;
+        -webkit-animation-timing-function: linear;
+                animation-timing-function: linear;
+        animation-range: cover calc(50% - 1lh) calc(50% + 1lh);
+        animation-timeline: view();
+      }
     }
 
     @-webkit-keyframes brighten {
@@ -158,43 +175,5 @@
     );
     --fluid-type: clamp(
       (var(--fluid-min) / 16) * 1rem,
-      ((var(--fluid-min) / 16) * 1rem) -
-        (((var(--fluid-preferred) * var(--font-width-min)) / 16) * 1rem) +
-        (var(--fluid-preferred) * var(--variable-unit, 100vi)),
-      (var(--fluid-max) / 16) * 1rem
-    );
-    font-size: var(--fluid-type);
-  }
-
-  *,
-  *:after,
-  *:before {
-    box-sizing: border-box;
-  }
-
-  body {
-    display: grid;
-    place-items: center;
-    background: light-dark(white, black);
-    min-height: 100vh;
-    font-family: 'Geist', 'SF Pro Text', 'SF Pro Icons', 'AOS Icons',
-      'Helvetica Neue', Helvetica, Arial, sans-serif, system-ui;
-  }
-
-  body::before {
-    --size: 45px;
-    --line: color-mix(in hsl, canvasText, transparent 70%);
-    content: '';
-    height: 100vh;
-    width: 100vw;
-    position: fixed;
-    background: linear-gradient(
-          90deg,
-          var(--line) 1px,
-          transparent 1px var(--size)
-        )
-        50% 50% / var(--size) var(--size),
-      linear-gradient(var(--line) 1px, transparent 1px var(--size)) 50% 50% /
-        var(--size) var(--size);
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-jh3y-mygaaem-p3.txt

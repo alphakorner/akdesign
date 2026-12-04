@@ -1,8 +1,19 @@
-# AK DESIGN — COMPOSANT Compteur animé — PARTIE 6/6 (suite directe de comp-alphakorner-rareui-animated-counter-p5.txt)
+# AK DESIGN — COMPOSANT Compteur animé — PARTIE 6/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-animated-counter-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-animated-counter-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+box,wheel,current:cell.digit,mark:!1},digitEls[cell.key]=entry,wheel.style.transform="translateY("+-cell.digit*100/11+"%)"}}),Object.keys(digitEls).forEach(function(key){seenKeys[key]||(digitEls[key].el.remove(),delete digitEls[key])})}var previous=value;return render(value,1),{setValue:function(next){var dir=next>=previous?1:-1;previous=next,render(next,dir)}}}var liveEl=document.createElement("span");document.getElementById("ac-live").appendChild(liveEl);var counter=null;function rebuild(){var val=parseFloat(document.getElementById("ac-value").value)||0;counter=createCounter(liveEl,{value:val,decimals:parseInt(document.getElementById("ac-decimals").value,10),grouping:document.getElementById("ac-grouping").value})}rebuild(),["ac-decimals","ac-grouping"].forEach(function(id){document.getElementById(id).addEventListener("change",rebuild)}),document.getElementById("ac-value").addEventListener("change",rebuild),document.getElementById("ac-inc").addEventListener("click",function(){var v=parseFloat(document.getElementById("ac-value").value)||0;v+=1337,document.getElementById("ac-value").value=v,counter.setValue(v)}),document.getElementById("ac-dec").addEventListener("click",function(){var v=parseFloat(document.getElementById("ac-value").value)||0;v=Math.max(0,v-842),document.getElementById("ac-value").value=v,counter.setValue(v)}),document.getElementById("ac-random").addEventListener("click",function(){var v=Math.floor(Math.random()*98e3)+200;document.getElementById("ac-value").value=v,counter.setValue(v)});var priceEl=document.createElement("span");document.getElementById("ac-price").appendChild(priceEl);var price=createCounter(priceEl,{value:49.9,decimals:2,prefix:"",suffix:" \u20AC"});setInterval(function(){price.setValue(Math.round((20+Math.random()*80)*100)/100)},3200);var suffixEl=document.createElement("span");document.getElementById("ac-suffix").appendChild(suffixEl);var suffixCounter=createCounter(suffixEl,{value:87,suffix:" %"});setInterval(function(){suffixCounter.setValue(Math.floor(Math.random()*100))},3600);var followersEl=document.createElement("span");document.getElementById("ac-followers").appendChild(followersEl);var followers=createCounter(followersEl,{value:12480});setInterval(function(){followers.setValue(12480+Math.floor(Math.random()*4e3))},4e3);function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-animated-counter-p7.txt

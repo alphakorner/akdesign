@@ -57,11 +57,11 @@ Cette règle s'étend à tous les projets : **zéro contenu inventé présenté 
 
 ## 6. Procédure standard pour créer un site (résumé)
 
-1. Lire `CONTEXTE-*.md` (6 fichiers) + `PROTOCOLE.md` + `AGENTS.md`.
+1. Lire `CONTEXTE-*.md` (6 fichiers) + `https://alphakorner.github.io/akdesign/PROTOCOLE.md` + `https://alphakorner.github.io/akdesign/AGENTS.md`.
 2. Fiche projet (type, cible, profil de style, ambiance, sections, contraintes).
-3. Charger la bibliothèque AK Design : sans terminal → `catalogue.txt`, puis `catalogue-flash.txt` (chercher d'abord un site flash qui sert de base) et les `catalogue-composants-<famille>.txt` utiles, lus EN ENTIER ; avec terminal → `akdesign.py` (build → fams → list → search).
-4. Short-list 20–30 candidats par section, notation /100, n°1 + réserves n°2/n°3 (voir `PROTOCOLE.md`).
-5. Extraire le vrai code : ouvrir le `flash-<id>.txt` ou `comp-<id>.txt` (ou `get` avec le script), intégrer (une section = un composant, CSS préfixé, JS isolé).
+3. Charger la bibliothèque AK Design : sans terminal → `https://alphakorner.github.io/akdesign/catalogue.txt`, puis `https://alphakorner.github.io/akdesign/catalogue-flash.txt` (chercher d'abord un site flash qui sert de base) et les catalogues de famille utiles (URL complètes listées dans https://alphakorner.github.io/akdesign/catalogue.txt), lus EN ENTIER ; avec terminal → `https://alphakorner.github.io/akdesign/akdesign.py` (build → fams → list → search).
+4. Short-list 20–30 candidats par section, notation /100, n°1 + réserves n°2/n°3 (voir `https://alphakorner.github.io/akdesign/PROTOCOLE.md`).
+5. Extraire le vrai code : ouvrir l'URL de code donnée par la ligne du catalogue (ou `get` avec le script), intégrer (une section = un composant, CSS préfixé, JS isolé).
 6. Contenu réel du client, SEO complet (title, meta, OG, canonical, sitemap, robots, llms.txt).
 7. Validation (section 2), livraison à plat, changelog.
 
@@ -69,5 +69,5 @@ Cette règle s'étend à tous les projets : **zéro contenu inventé présenté 
 
 REPRISE STRICTEMENT IDENTIQUE : code, animations, effets, durées, easing, shaders, particules, interactions et structure sont recopiés à l'identique, sans simplification, allègement, « optimisation » ni réécriture, et sans limite sur le nombre d'effets. On ne change que le contenu du client (textes, images, logo, liens, langue) et ses couleurs de marque.
 
-**Tous les composants, effets, sites complets et icônes viennent UNIQUEMENT de la bibliothèque AK Design** (https://github.com/alphakorner/akdesign). Interdit : CodePen externe, shadcn, Aceternity, Tailwind UI, Dribbble, mémoire du modèle, ou « un effet dans le même esprit ». Détails : `PROTOCOLE.md` section 1.
+**Tous les composants, effets, sites complets et icônes viennent UNIQUEMENT de la bibliothèque AK Design** (https://github.com/alphakorner/akdesign). Interdit : CodePen externe, shadcn, Aceternity, Tailwind UI, Dribbble, mémoire du modèle, ou « un effet dans le même esprit ». Détails : `https://alphakorner.github.io/akdesign/PROTOCOLE.md` section 1.
 Si rien dans la bibliothèque ne répond au besoin : le dire et proposer le plus proche. Ne rien créer en douce.

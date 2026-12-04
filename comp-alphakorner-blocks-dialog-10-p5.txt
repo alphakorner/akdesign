@@ -1,7 +1,40 @@
-# AK DESIGN — COMPOSANT Dialogue avec calendrier et sélecteur d'heure — PARTIE 5/6 (suite directe de comp-alphakorner-blocks-dialog-10-p4.txt)
+# AK DESIGN — COMPOSANT Dialogue avec calendrier et sélecteur d'heure — PARTIE 5/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-10-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-10-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Dialogue avec calendrier et sélecteur d'heure</h1>
+<p>Port du dialogue de planification de réunion : mini calendrier mensuel généré et navigable en JavaScript (mois précédent/suivant, sélection de jour), sélecteur d'heure par pas de 30 minutes, et formulaire complet.</p>
+</div>
+<div class="reui-section">
+<h2>Aperçu interactif</h2>
+<p class="reui-section-desc">Cliquez pour ouvrir le dialogue de planification.</p>
+<div class="reui-panel">
+<button class="reui-btn solid" id="open-d10" type="button">Planifier une réunion</button>
+</div>
+</div>
+</div>
+<dialog class="blk-dialog" data-wide id="dlg-10" aria-labelledby="d10-title">
+<div class="blk-dialog-header bordered">
+<h3 class="blk-dialog-title" id="d10-title">Planifier une réunion</h3>
+</div>
+<form id="d10-form" novalidate>
+<div class="blk-dialog-body">
+<div class="blk-field">
+<label class="blk-label" for="d10-titre">Titre de la réunion</label>
+<input class="blk-input" id="d10-titre" placeholder="ex. Lancement du projet">
+</div>
+<div class="blk-field">
+<label class="blk-label" for="d10-attendees">Participants</label>
+<input class="blk-input" id="d10-attendees" placeholder="personne1@exemple.com, personne2@exemple.com">
+<p class="blk-help">Saisissez les adresses e-mail séparées par des virgules.</p>
+</div>
+<div class="blk-d10-grid">
+<div class="blk-field" style="margin-bottom:0;">
+<label class="blk-label">Date</label>
 <div class="blk-cal" id="d10-cal">
 <div class="blk-cal-head">
 <button type="button" class="blk-cal-nav" id="d10-cal-prev" aria-label="Mois précédent"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>

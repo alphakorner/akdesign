@@ -1,6 +1,79 @@
-# AK DESIGN — COMPOSANT Carte Comet (effet 3D + traînée) — PARTIE 6/6 (suite directe de comp-aceternity-comet-card-demo-p5.txt)
+# AK DESIGN — COMPOSANT Carte Comet (effet 3D + traînée) — PARTIE 6/7 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-comet-card-demo-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-comet-card-demo-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+
+    const xPct = mouseX / width - 0.5;
+    const yPct = mouseY / height - 0.5;
+
+    x.set(xPct);
+    y.set(yPct);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <div className={cn("perspective-distant transform-3d", className)}>
+      <motion.div
+        ref={ref}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          rotateX,
+          rotateY,
+          translateX,
+          translateY,
+          boxShadow:
+            "rgba(0, 0, 0, 0.01) 0px 520px 146px 0px, rgba(0, 0, 0, 0.04) 0px 333px 133px 0px, rgba(0, 0, 0, 0.26) 0px 83px 83px 0px, rgba(0, 0, 0, 0.29) 0px 21px 46px 0px",
+        }}
+        initial={{ scale: 1, z: 0 }}
+        whileHover={{
+          scale: 1.05,
+          z: 50,
+          transition: { duration: 0.2 },
+        }}
+        className="relative rounded-2xl"
+      >
+        {children}
+        <motion.div
+          className="pointer-events-none absolute inset-0 z-50 h-full w-full rounded-[16px] mix-blend-overlay"
+          style={{
+            background: glareBackground,
+            opacity: 0.6,
+          }}
+          transition={{ duration: 0.2 }}
+        />
+      </motion.div>
+    </div>
+  );
+};
+
+
+
+function CometCardDemo() {
+  return (
+    <CometCard>
+      <button
+        type="button"
+        className="my-10 flex w-80 cursor-pointer flex-col items-stretch rounded-[16px] border-0 bg-[#1F2121] p-2 saturate-0 md:my-20 md:p-4"
+        aria-label="View invite F7RA"
+        style={{
+          transformStyle: "preserve-3d",
+          transform: "none",
+          opacity: 1,
+        }}
+      >
+        <div className="mx-2 flex-1">
+          <div className="relative mt-2 aspect-[3/4] w-full">
+            <img
+              loading="lazy"
+              className="absolute inset-0 h-full w-full rounded-[16px] bg-[#000000] object-cover contrast-75"
+              alt="Invite background"
               src="https://images.unsplash.com/photo-1505506874110-6a7a69069a08?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
               style={{
                 boxShadow: "rgba(0, 0, 0, 0.05) 0px 5px 6px 0px",
@@ -41,12 +114,5 @@ try {
     }
   }, 50);
 } catch (e) {
-  document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
-  console.error(e);
-}
-</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-comet-card-demo-p7.txt

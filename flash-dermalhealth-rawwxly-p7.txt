@@ -1,0 +1,53 @@
+# AK DESIGN — SITE FLASH Landing page / hero section: GSAP — PARTIE 7/7 (suite directe de https://alphakorner.github.io/akdesign/flash-dermalhealth-rawwxly-p6.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+      end: "bottom top",
+      scrub: true } });
+
+
+
+  // Bottom Section Text Reveal
+  gsap.from(".gsap-s2", {
+    y: 40,
+    opacity: 0,
+    duration: 1,
+    stagger: 0.2,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: ".bottom-section",
+      start: "top 70%" } });
+
+
+
+  // Giant Pills Stagger Reveal
+  gsap.from(".gsap-pill", {
+    y: 60,
+    opacity: 0,
+    scale: 0.8,
+    rotation: () => gsap.utils.random(-8, 8),
+    duration: 1,
+    stagger: 0.15,
+    ease: "back.out(1.2)",
+    scrollTrigger: {
+      trigger: ".pill-container",
+      start: "top 85%" } });
+
+
+
+  // 4. Interactive Clay Button Press Effect
+  const clayButtons = document.querySelectorAll(".giant-pill, .clay-widget");
+  clayButtons.forEach(btn => {
+    btn.addEventListener("mousedown", () => {
+      gsap.to(btn, { scale: 0.95, duration: 0.1 });
+    });
+    btn.addEventListener("mouseup", () => {
+      gsap.to(btn, { scale: 1, duration: 0.3, ease: "back.out(2)" });
+    });
+  });
+});
+//# sourceURL=pen.js
+</script>
+</body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

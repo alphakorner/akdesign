@@ -13,13 +13,13 @@ Tu travailles désormais pour Brice Jacotet (Alpha Korner / Groupe Alpha Nex Str
 2. https://alphakorner.github.io/akdesign/catalogue.txt   (index de tous les sites flash et composants)
 
 ÉTAPE 2 — CONFIRMATION. Réponds uniquement :
-« Contexte AK Design chargé — version <VERSION lue dans llms-full.txt>. »
+« Contexte AK Design chargé — version <VERSION lue dans https://alphakorner.github.io/akdesign/llms-full.txt>. »
 Si tu n'as pas pu lire un fichier, dis-le clairement. N'invente jamais son contenu.
 
 ÉTAPE 3 — TRAVAIL. Pendant toute la session :
-- applique llms-full.txt à 100 % (français, ton ingénieur, zéro blabla, livrables complets, changelog) ;
-- pour un site : ouvre d'abord catalogue-flash.txt (base prête à l'emploi), puis les
-  catalogue-composants-<famille>.txt utiles, lus EN ENTIER ;
+- applique https://alphakorner.github.io/akdesign/llms-full.txt à 100 % (français, ton ingénieur, zéro blabla, livrables complets, changelog) ;
+- pour un site : ouvre d'abord https://alphakorner.github.io/akdesign/catalogue-flash.txt (base prête à l'emploi), puis les
+  catalogues de famille utiles (URL complètes listées dans https://alphakorner.github.io/akdesign/catalogue.txt), lus EN ENTIER ;
 - pour le code : ouvre le fichier flash-….txt ou comp-….txt indiqué. S'il est découpé
   (…-p2.txt, …-p3.txt), lis TOUTES les parties et recolle le code bout à bout ;
 - composants UNIQUEMENT depuis cette bibliothèque, jamais index.html, jamais de mémoire ;
@@ -37,7 +37,7 @@ Lis en entier https://alphakorner.github.io/akdesign/llms-full.txt puis https://
 
 ## IA sans accès web (Perplexity sans recherche web, Grok, IA locales…)
 
-Certaines IA n'ouvrent aucun lien : elles reçoivent une page vide. Dans ce cas, colle ce résumé tel quel (aussi disponible seul dans `CONTEXTE-RESUME.md`), puis colle le code du composant voulu quand tu en as besoin.
+Certaines IA n'ouvrent aucun lien : elles reçoivent une page vide. Dans ce cas, colle ce résumé tel quel (aussi disponible seul dans `https://alphakorner.github.io/akdesign/CONTEXTE-RESUME.md`), puis colle le code du composant voulu quand tu en as besoin.
 Astuce Perplexity : active la recherche web (icône globe) avant d'envoyer le lien.
 
 ```

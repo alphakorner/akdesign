@@ -1,24 +1,36 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 8/34 (suite directe de flash-mindset-changer-ypwejrm-p7.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 8/39 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p7.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p9.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-           gallery: ['https://m.media-amazon.com/images/I/71RnJXDexML._SX569_.jpg','https://m.media-amazon.com/images/I/61JW7tAxBML._SX569_.jpg','https://m.media-amazon.com/images/I/71Tas55dVKL._SX569_.jpg','https://m.media-amazon.com/images/I/6168dvBwOdL._SX569_.jpg'], specs: { brand: 'Samsung', color: 'Phantom Black', category: 'Smartphone' },
-           reviews: []
-          },
-          { id: '5', name: 'ASUS ROG Zephyrus G16', description: 'The ASUS ROG Zephyrus G16 gamin...', longDescription: 'The ASUS ROG Zephyrus G16 is a powerhouse gaming laptop that blends performance and portability, featuring the latest Intel Core processor and NVIDIA GeForce RTX graphics.', price: 189990, rating: 4.7, imageUrl: 'https://m.media-amazon.com/images/I/41m4ehdXGAL._SY300_SX300_QL70_FMwebp_.jpg', 
-           gallery: ['https://m.media-amazon.com/images/I/81Kh0zzEQtL._SX569_.jpg','https://m.media-amazon.com/images/I/81n7juJr-rL._SX569_.jpg','https://m.media-amazon.com/images/I/81jsPeTd+rL._SX569_.jpg','https://m.media-amazon.com/images/I/81tOcArigOL._SL1500_.jpg','https://m.media-amazon.com/images/I/81sxOXZAF6L._SL1500_.jpg','https://m.media-amazon.com/images/I/81cBLzpF8jL._SL1500_.jpg'], specs: { brand: 'ASUS', color: 'Eclipse Gray', category: 'Laptop' },
-           reviews: []
-          },
-          { id: '6', name: 'Garmin Venu 2', description: 'Garmin Venu 2 smartwatch ble...', longDescription: 'The Garmin Venu 2 is a GPS smartwatch designed to help you live healthier. It features advanced health monitoring and fitness features on a bright AMOLED display.', price: 34990, rating: 4.5, imageUrl: 'https://m.media-amazon.com/images/I/61r9rN086yS._SX679_.jpg', 
-           gallery: ['https://m.media-amazon.com/images/I/61r9rN086yS._SX679_.jpg','https://m.media-amazon.com/images/I/61pnIeZEoSS._SY879_.jpg','https://m.media-amazon.com/images/I/61EmkCJ05dS._SX679_.jpg','https://m.media-amazon.com/images/I/71seDeiM9bS._SX679_.jpg'], specs: { brand: 'Garmin', color: 'Black', category: 'Smartwatch' },
-           reviews: []
-          },
-          { id: '7', name: 'Sony WF-1000XM5', description: 'Sony WF-1000XM5 true wireless ea...', longDescription: 'The Sony WF-1000XM5 earbuds offer industry-leading noise cancellation and breathtaking sound quality in a compact, comfortable design.', price: 24990, rating: 4.8, imageUrl: 'https://m.media-amazon.com/images/I/61GJAFdM9pL._SX450_.jpg', 
-           gallery: ['https://m.media-amazon.com/images/I/61BbQ-2SsmL._SL1500_.jpg','https://m.media-amazon.com/images/I/61GJAFdM9pL._SX450_.jpg','https://m.media-amazon.com/images/I/51lgV-3qMLL._SY450_.jpg'], specs: { brand: 'Sony', color: 'Black', category: 'Earphone' },
-           reviews: []
-          }
-        ];
+            let browser = "Unknown Browser";
+            if (ua.indexOf("Chrome") > -1 && ua.indexOf("Safari") > -1 && ua.indexOf("Edg") === -1) browser = "Chrome";
+            else if (ua.indexOf("Firefox") > -1) browser = "Firefox";
+            else if (ua.indexOf("Safari") > -1 && ua.indexOf("Chrome") === -1) browser = "Safari";
+            else if (ua.indexOf("Edg") > -1) browser = "Edge";
 
-        const oldFeaturedProductsData = [ { title: "Unparalleled Sound", description: "Experience crystal-clear audio with premium headphones.", imageUrl: "https://quickcart.greatstack.in/_next/static/media/girl_with_headphone_image.8cdb8255.png" }, { title: "Stay Connected", description: "Compact and stylish earphones for every occasion.", imageUrl: "https://quickcart.greatstack.in/_next/static/media/girl_with_earphone_image.604badd7.png" }, { title: "Power in Every Pixel", description: "Shop the latest laptops for work, gaming, and more.", imageUrl: "https://quickcart.greatstack.in/_next/static/media/boy_with_laptop_image.19edbd3e.png" } ];
+            const now = new Date();
+            const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+            const date = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+
+            return { os, browser, lastSeen: `${date} at ${time}` };
+        };
+
+        // --- CONSTANTS ---
+        // We will use this to Seed your database if it's empty
+        const MOCK_PRODUCTS_SEED = [
+          { id: '1', name: 'Apple AirPods Pro 2nd gen', description: 'Apple AirPods Pro (2nd gen) with M...', longDescription: 'Apple AirPods Pro (2nd Gen) with MagSafe Case (USB-C) provide excellent sound, active noise cancellation, and a comfortable fit. The USB-C case ensures quick charging, and they pair seamlessly with Apple devices for an effortless audio experience.', price: 24900, originalPrice: 29900, rating: 4.5, imageUrl: 'https://m.media-amazon.com/images/I/61sRKTAfrhL._SX569_.jpg',
+           gallery: ['https://m.media-amazon.com/images/I/51emillNpWL._SX569_.jpg', 'https://m.media-amazon.com/images/I/5121OBX4JIL._SX569_.jpg', 'https://m.media-amazon.com/images/I/51aHwMRyg7L._SX569_.jpg'], specs: { brand: 'Generic', color: 'Multi', category: 'Earphone' },
+           reviews: [
+             { id: 1, userName: "John Doe", rating: 5, comment: "Amazing sound quality and noise cancellation!", date: "2023-10-15" }
+           ]
+          },
+          { id: '2', name: 'Canon EOS R5', description: 'The Canon EOS R5 is a game-chan...', longDescription: 'The Canon EOS R5 is a game-changing full-frame mirrorless camera, boasting a 45MP CMOS sensor, 8K video recording, and advanced Dual Pixel CMOS AF II.', price: 335990, rating: 4.8, imageUrl: 'https://m.media-amazon.com/images/I/51VJY3OFEBL._SX300_SY300_QL70_FMwebp_.jpg', 
+           gallery: ['https://m.media-amazon.com/images/I/51VJY3OFEBL._SX300_SY300_QL70_FMwebp_.jpg', 'https://m.media-amazon.com/images/I/71fESxcNJLL._SX450_.jpg' , 'https://m.media-amazon.com/images/I/61d3xeLiwxL._SX679_.jpg' , 'https://m.media-amazon.com/images/I/71WyvqHG27L._SX679_.jpg'], specs: { brand: 'Canon', color: 'Black', category: 'Camera' },
+           reviews: []
+          },
+          { id: '3', name: 'PlayStation 5', description: 'The PlayStation 5 takes gaming to t...', longDescription: 'Experience lightning-fast loading with an ultra-high-speed SSD, deeper immersion with support for haptic feedback, adaptive triggers, and 3D Audio.', price: 54990, rating: 4.9, imageUrl: 'https://quickcart.greatstack.in/_next/static/media/header_playstation_image.f40d654c.png', 
+           gallery: ['https://m.media-amazon.com/images/I/719sr21VHxL._SX679_.jpg','https://m.media-amazon.com/images/I/71-UWlkOzxL._SX679_.jpg','https://m.media-amazon.com/images/I/71YxOBqn+ZL._SX679_.jpg'], specs: { brand: 'Sony', color: 'White', category: 'Gaming' },
+           reviews: []
+          },
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p9.txt

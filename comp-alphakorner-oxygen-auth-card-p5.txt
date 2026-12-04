@@ -1,6 +1,14 @@
-# AK DESIGN — COMPOSANT Carte d'authentification wallet — PARTIE 5/5 (suite directe de comp-alphakorner-oxygen-auth-card-p4.txt)
+# AK DESIGN — COMPOSANT Carte d'authentification wallet — PARTIE 5/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-auth-card-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Le bouton affiche "Continuing..." et tous les champs/boutons sont désactivés le temps de la requête — testez la case "pending" ci-dessus.</p>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Accessibilité</div>
+<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Titre relié via <code>aria-labelledby</code>, label email masqué visuellement mais lu au lecteur d'écran, anneau de focus visible au clavier sur chaque contrôle.</p>
+</div>
+</div>
+</div>
+<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
 </div><script>(function(){"use strict";var ctlTitle=document.getElementById("ctl-title"),ctlError=document.getElementById("ctl-error"),ctlPending=document.getElementById("ctl-pending"),titleEl=document.getElementById("live-auth-title"),emailInput=document.getElementById("live-auth-email"),errorMsg=document.getElementById("live-auth-error"),submitBtn=document.getElementById("live-auth-submit"),form=document.getElementById("live-auth-form"),socialBtns=document.querySelectorAll("#live-auth .oxy-auth-social-btn");function syncState(){titleEl.textContent=ctlTitle.value;var hasError=ctlError.checked,pending=ctlPending.checked;emailInput.classList.toggle("error",hasError),errorMsg.style.display=hasError?"block":"none",emailInput.disabled=pending,submitBtn.disabled=pending,submitBtn.textContent=pending?"Continuing...":"Continue with Email",socialBtns.forEach(function(b){b.disabled=pending})}[ctlTitle,ctlError,ctlPending].forEach(function(el){el.addEventListener("change",syncState)}),syncState(),form.addEventListener("submit",function(e){e.preventDefault();var trimmed=emailInput.value.trim();trimmed&&(ctlPending.checked=!0,syncState(),setTimeout(function(){ctlPending.checked=!1,syncState()},1400))}),socialBtns.forEach(function(btn){btn.addEventListener("click",function(){var old=btn.querySelector("span").textContent;btn.querySelector("span").textContent="...",setTimeout(function(){btn.querySelector("span").textContent=old},900)})})})();
 </script></body>
 </html>

@@ -1,6 +1,8 @@
-# AK DESIGN — COMPOSANT Chargeur en Treillis — PARTIE 3/3 (suite directe de comp-reactbits-lattice-loader-p2.txt)
+# AK DESIGN — COMPOSANT Chargeur en Treillis — PARTIE 3/3 (suite directe de https://alphakorner.github.io/akdesign/comp-reactbits-lattice-loader-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+<span class="lattice-loader__timer">0.9s</span>
+</span>
 </div><script>const PATTERNS={orbit:{3:{cells:[0,1,2,7,null,3,6,5,4],loop:8,scale:1.2}},snake:{3:{cells:[0,1,2,5,4,3,6,7,8],loop:9,scale:1,lit:.35}},pulse:{4:{cells:[2,1,1,2,1,0,0,1,1,0,0,1,2,1,1,2],loop:2.4,scale:2.5,lit:.45}}},MARKS={3:{done:[2,3,5,7],error:[0,2,4,6,8]},4:{done:[7,8,10,13],error:[0,3,5,6,9,10,12,15]}};function buildGrid(runEl,markEl,pattern,grid,markType,step){const pat=pattern,d=step*pat.scale;runEl.innerHTML="",pat.cells.forEach((unit,i)=>{const cell=document.createElement("span");cell.className="lattice-loader__cell",unit==null?cell.dataset.hole="":(pat.lit&&pat.lit!==.62&&(cell.dataset.lit=Math.round(pat.lit*100)),cell.style.animationDelay=`${Math.round(unit*d)}ms`),runEl.appendChild(cell)}),markEl.innerHTML="";const marks=MARKS[grid];pat.cells.forEach((_,i)=>{const cell=document.createElement("span");cell.className="lattice-loader__cell",marks[markType].includes(i)&&(cell.dataset.on=""),markEl.appendChild(cell)})}buildGrid(document.getElementById("run-1"),document.getElementById("mark-1"),PATTERNS.orbit[3],3,"done",90),buildGrid(document.getElementById("run-2"),document.getElementById("mark-2"),PATTERNS.snake[3],3,"done",90),buildGrid(document.getElementById("run-3"),document.getElementById("mark-3"),PATTERNS.pulse[4],4,"error",90);let ds=0;const timerEl=document.getElementById("timer-1");setInterval(()=>{ds++,timerEl.textContent=ds<600?`${(ds/10).toFixed(1)}s`:`${Math.floor(ds/600)}m ${(ds%600/10).toFixed(1)}s`},100);
 </script></body>
 </html>

@@ -1,7 +1,46 @@
-# AK DESIGN — COMPOSANT Champ de recherche effet gooey — PARTIE 5/7 (suite directe de comp-aceternity-gooey-input-demo-p4.txt)
+# AK DESIGN — COMPOSANT Champ de recherche effet gooey — PARTIE 5/8 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-gooey-input-demo-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-gooey-input-demo-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+    if (typeof a === "object" && a !== null) return Object.keys(a).filter(function(k){return a[k];}).join(" ");
+    return "";
+  }).join(" ").split(" ").filter(Boolean);
+  // Minimal tailwind-merge-like conflict resolution: within mutually-exclusive
+  // utility groups (position, inset/top/right/bottom/left, display, h-/w-/min-h-/
+  // min-w-/max-h-/max-w-, z-index, overflow), the LAST class wins, matching
+  // real tailwind-merge/cn() semantics instead of relying on generated-CSS
+  // source order (which silently breaks absolute-positioned overlays).
+  var groups = [
+    /^(static|fixed|absolute|relative|sticky)$/,
+    /^inset-/, /^inset-(x|y)-/,
+    /^top-/, /^right-/, /^bottom-/, /^left-/,
+    /^(hidden|block|inline|inline-block|flex|inline-flex|grid|inline-grid|table|contents)$/,
+    /^h-/, /^min-h-/, /^max-h-/,
+    /^w-/, /^min-w-/, /^max-w-/,
+    /^z-/,
+    /^overflow-/, /^overflow-x-/, /^overflow-y-/,
+  ];
+  var seen = {};
+  var order = [];
+  for (var ci = 0; ci < classes.length; ci++) {
+    var c = classes[ci];
+    var m = c.match(/^([a-z0-9-]+:)+/i);
+    var prefix = m ? m[0] : "";
+    var base = c.slice(prefix.length);
+    var gi = null;
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].test(base)) { gi = i; break; }
+    }
+    var key = gi !== null ? (prefix + "#g" + gi) : c;
+    if (gi !== null && seen.hasOwnProperty(key)) {
+      order[seen[key]] = c;
+    } else {
+      seen[key] = order.length;
+      order.push(c);
+    }
+  }
+  return order.join(" ");
+}
 const createGlobe = (window.__shims && window.__shims.createGlobe) || null;
 const createNoise3D = (window.__shims && window.__shims.createNoise3D) || null;
 const DottedMap = (window.__shims && window.__shims.DottedMap) || null;
@@ -76,80 +115,5 @@ interface GooeyInputClassNames {
   trigger?: string;
   input?: string;
   bubble?: string;
-  bubbleSurface?: string;
-}
-
-interface GooeyInputProps {
-  placeholder?: string;
-  className?: string;
-  classNames?: GooeyInputClassNames;
-  /** Collapsed control width in px */
-  collapsedWidth?: number;
-  /** Expanded control width in px */
-  expandedWidth?: number;
-  /** Horizontal offset when expanded (px), aligns detached bubble */
-  expandedOffset?: number;
-  /** Gaussian blur amount for the gooey SVG filter */
-  gooeyBlur?: number;
-  value?: string;
-  defaultValue?: string;
-  onValueChange?: (value: string) => void;
-  onOpenChange?: (open: boolean) => void;
-  disabled?: boolean;
-}
-
-function GooeyInput({
-  placeholder = "Type to search...",
-  className,
-  classNames,
-  collapsedWidth = 115,
-  expandedWidth = 200,
-  expandedOffset = 50,
-  gooeyBlur = 5,
-  value: valueProp,
-  defaultValue = "",
-  onValueChange,
-  onOpenChange,
-  disabled = false,
-}: GooeyInputProps) {
-  const reactId = useId();
-  const safeId = reactId.replace(/:/g, "");
-  const filterId = `gooey-filter-${safeId}`;
-  const iconLayoutId = `gooey-input-icon-${safeId}`;
-  const inputLayoutId = `gooey-input-field-${safeId}`;
-
-  const inputRef = useRef<HTMLInputElement>(null);
-  const prevExpandedRef = useRef(false);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
-
-  const isControlled = valueProp !== undefined;
-  const searchText = isControlled ? valueProp : uncontrolledValue;
-
-  const setSearchText = useCallback(
-    (next: string) => {
-      if (!isControlled) {
-        setUncontrolledValue(next);
-      }
-      onValueChange?.(next);
-    },
-    [isControlled, onValueChange],
-  );
-
-  const setExpanded = useCallback(
-    (next: boolean) => {
-      setIsExpanded(next);
-      onOpenChange?.(next);
-    },
-    [onOpenChange],
-  );
-
-  useEffect(() => {
-    if (isExpanded) {
-      inputRef.current?.focus();
-    } else if (prevExpandedRef.current) {
-      setSearchText("");
-    }
-    prevExpandedRef.current = isExpanded;
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-gooey-input-demo-p6.txt

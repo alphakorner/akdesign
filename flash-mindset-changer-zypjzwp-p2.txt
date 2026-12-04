@@ -1,7 +1,23 @@
-# AK DESIGN — SITE FLASH Egg Runner — Game UI — PARTIE 2/8 (suite directe de flash-mindset-changer-zypjzwp.txt)
+# AK DESIGN — SITE FLASH Egg Runner — Game UI — PARTIE 2/9 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+dirLight.name = 'dirLight';
+dirLight.position.set(5, 15, 10);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.set(2048, 2048);
+dirLight.shadow.camera.left = -20;
+dirLight.shadow.camera.right = 20;
+dirLight.shadow.camera.top = 20;
+dirLight.shadow.camera.bottom = -20;
+dirLight.shadow.bias = -0.001;
+dirLight.shadow.normalBias = 0.02;
+scene.add(dirLight);
+
+const hemiLight = new THREE.HemisphereLight(0x87CEEB, 0x98D98E, 0.4);
+hemiLight.name = 'hemiLight';
+scene.add(hemiLight);
+
 // ============== MATERIALS ==============
 const matBody = new THREE.MeshStandardMaterial({ color: 0xFFF5E1, roughness: 0.4 });
 const matEyeWhite = new THREE.MeshStandardMaterial({ color: 0xffffff });
@@ -69,35 +85,5 @@ function createEggCharacter() {
   rightBlush.name = 'rightBlush';
   rightBlush.position.set(0.35, 0.65, 0.4);
   rightBlush.scale.set(1.5, 1, 0.5);
-  group.add(rightBlush);
-
-  // Mouth - cute smile
-  const mouthGeo = new THREE.TorusGeometry(0.08, 0.025, 8, 16, Math.PI);
-  const mouth = new THREE.Mesh(mouthGeo, matMouth);
-  mouth.name = 'eggMouth';
-  mouth.position.set(0, 0.62, 0.5);
-  mouth.rotation.x = Math.PI;
-  group.add(mouth);
-
-  // Legs
-  const legGeo = new THREE.CapsuleGeometry(0.1, 0.15, 8, 8);
-  const leftLeg = new THREE.Mesh(legGeo, matBody);
-  leftLeg.name = 'leftLeg';
-  leftLeg.position.set(-0.2, 0.1, 0);
-  group.add(leftLeg);
-
-  const rightLeg = new THREE.Mesh(legGeo, matBody);
-  rightLeg.name = 'rightLeg';
-  rightLeg.position.set(0.2, 0.1, 0);
-  group.add(rightLeg);
-
-  // Feet
-  const footGeo = new THREE.SphereGeometry(0.12, 12, 12);
-  const leftFoot = new THREE.Mesh(footGeo, new THREE.MeshStandardMaterial({ color: 0xFFB347 }));
-  leftFoot.name = 'leftFoot';
-  leftFoot.position.set(-0.2, 0.0, 0.05);
-  leftFoot.scale.set(1, 0.6, 1.3);
-  group.add(leftFoot);
-
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p3.txt

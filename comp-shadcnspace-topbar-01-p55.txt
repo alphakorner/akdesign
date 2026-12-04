@@ -1,43 +1,7 @@
-# AK DESIGN — COMPOSANT Barre de Navigation Simple — PARTIE 55/91 (suite directe de comp-shadcnspace-topbar-01-p54.txt)
+# AK DESIGN — COMPOSANT Barre de Navigation Simple — PARTIE 55/103 (suite directe de https://alphakorner.github.io/akdesign/comp-shadcnspace-topbar-01-p54.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-shadcnspace-topbar-01-p56.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-t.body),left=cs[gapMode==="padding"?"paddingLeft":"marginLeft"],top=cs[gapMode==="padding"?"paddingTop":"marginTop"],right=cs[gapMode==="padding"?"paddingRight":"marginRight"];return[parse(left),parse(top),parse(right)]},getGapWidth=function(gapMode){if(gapMode===void 0&&(gapMode="margin"),typeof window>"u")return zeroGap;var offsets=getOffset(gapMode),documentWidth=document.documentElement.clientWidth,windowWidth=window.innerWidth;return{left:offsets[0],top:offsets[1],right:offsets[2],gap:Math.max(0,windowWidth-documentWidth+offsets[2]-offsets[0])}},Style=styleSingleton(),lockAttribute="data-scroll-locked",getStyles=function(_a,allowRelative,gapMode,important){var left=_a.left,top=_a.top,right=_a.right,gap=_a.gap;return gapMode===void 0&&(gapMode="margin"),`
-  .`.concat(noScrollbarsClassName,` {
-   overflow: hidden `).concat(important,`;
-   padding-right: `).concat(gap,"px ").concat(important,`;
-  }
-  body[`).concat(lockAttribute,`] {
-    overflow: hidden `).concat(important,`;
-    overscroll-behavior: contain;
-    `).concat([allowRelative&&"position: relative ".concat(important,";"),gapMode==="margin"&&`
-    padding-left: `.concat(left,`px;
-    padding-top: `).concat(top,`px;
-    padding-right: `).concat(right,`px;
-    margin-left:0;
-    margin-top:0;
-    margin-right: `).concat(gap,"px ").concat(important,`;
-    `),gapMode==="padding"&&"padding-right: ".concat(gap,"px ").concat(important,";")].filter(Boolean).join(""),`
-  }
-  
-  .`).concat(zeroRightClassName,` {
-    right: `).concat(gap,"px ").concat(important,`;
-  }
-  
-  .`).concat(fullWidthClassName,` {
-    margin-right: `).concat(gap,"px ").concat(important,`;
-  }
-  
-  .`).concat(zeroRightClassName," .").concat(zeroRightClassName,` {
-    right: 0 `).concat(important,`;
-  }
-  
-  .`).concat(fullWidthClassName," .").concat(fullWidthClassName,` {
-    margin-right: 0 `).concat(important,`;
-  }
-  
-  body[`).concat(lockAttribute,`] {
-    `).concat(removedBarSizeVariable,": ").concat(gap,`px;
-  }
-<<<FIN
+)=>__defProp14(target,"name",{value,configurable:!0}),CONTEXT_UPDATE="dismissableLayer.update",POINTER_DOWN_OUTSIDE="dismissableLayer.pointerDownOutside",FOCUS_OUTSIDE="dismissableLayer.focusOutside",originalBodyPointerEvents,DismissableLayerContext=React13.createContext({layers:new Set,layersWithOutsidePointerEventsDisabled:new Set,branches:new Set,dismissableSurfaces:new Set}),DismissableLayer=React13.forwardRef(__name13(function(props,forwardedRef){const{disableOutsidePointerEvents=!1,deferPointerDownOutside=!1,onEscapeKeyDown,onPointerDownOutside,onFocusOutside,onInteractOutside,onDismiss,...layerProps}=props,context=React13.useContext(DismissableLayerContext),[node,setNode]=React13.useState(null),ownerDocument=node?.ownerDocument??globalThis?.document,[,force]=React13.useState({}),composedRefs=useComposedRefs(forwardedRef,setNode),layers=Array.from(context.layers),[highestLayerWithOutsidePointerEventsDisabled]=[...context.layersWithOutsidePointerEventsDisabled].slice(-1),highestLayerWithOutsidePointerEventsDisabledIndex=highestLayerWithOutsidePointerEventsDisabled?layers.indexOf(highestLayerWithOutsidePointerEventsDisabled):-1,index2=node?layers.indexOf(node):-1,isBodyPointerEventsDisabled=context.layersWithOutsidePointerEventsDisabled.size>0,isPointerEventsEnabled=index2>=highestLayerWithOutsidePointerEventsDisabledIndex,isDeferredPointerDownOutsideRef=React13.useRef(!1),pointerDownOutside=usePointerDownOutside(event=>{onPointerDownOutside?.(event),onInteractOutside?.(event),event.defaultPrevented||onDismiss?.()},{ownerDocument,deferPointerDownOutside,isDeferredPointerDownOutsideRef,dismissableSurfaces:context.dismissableSurfaces,shouldHandlePointerDownOutside:React13.useCallback(target=>{if(!(target instanceof Node))return!1;const isPointerDownOnBranch=[...context.branches].some(branch=>branch.contains(target));return isPointerEventsEnabled&&!isPointerDownOnBranch},[context.branches,isPointerEventsEnabled])}),focusOutside=useFocusOutside(event=>{if(deferPointerDownOutside&&isDeferredPointerDownOutsideRef.current)return;const target=event.target;[...context.branches].some(branch=>branch.contains(target))||(onFocusOutside?.(event),onInteractOutside?.(event),event.defaultPrevented||onDismiss?.())},ownerDocument),isHighestLayer=node?index2===layers.length-1:!1,handleKeyDown=useCallbackRef(event=>{event.key==="Escape"&&(onEscapeKeyDown?.(event),!event.defaultPrevented&&onDismiss&&(event.preventDefault(),onDismiss()))});return React13.useEffect(()=>{if(isHighestLayer)return ownerDocument.addEventListener("keydown",handleKeyDown,{capture:!0}),()=>ownerDocument.removeEventListener("keydown",handleKeyDown,{capture:!0})},[ownerDocument,isHighestLayer,handleKeyDown]),React13.useEffect(()=>{if(node)return disableOutsidePointerEvents&&(context.layersWithOutsidePointerEventsDisabled.size===0&&(originalBodyPointerEvents=ownerDocument.body.style.pointerEvents,ownerDocument.body.style.pointerEvents="none"),context.layersWithOutsidePointerEventsDisabled.add(node)),context.layers.add(node),dispatchUpdate(),()=>{disableOutsidePointerEvents&&(context.layersWithOutsidePointerEventsDisabled.delete(node),context.layersWithOutsidePointerEventsDisabled.size===0&&(ownerDocument.body.style.pointerEvents=originalBodyPointerEvents))}},[node,ownerDocument,disableOutsidePointerEvents,context]),React13.useEffect(()=>()=>{node&&(context.layers.delete(node),context.layersWithOutsidePointerEventsDisabled.delete(node),dispatchUpdate())},[node,context]),React13.useEf
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-shadcnspace-topbar-01-p56.txt

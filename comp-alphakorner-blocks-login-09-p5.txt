@@ -1,6 +1,32 @@
-# AK DESIGN — COMPOSANT Login Signup with Role Selection — PARTIE 5/5 (suite directe de comp-alphakorner-blocks-login-09-p4.txt)
+# AK DESIGN — COMPOSANT Login Signup with Role Selection — PARTIE 5/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-login-09-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+<label class="blk-label" for="l09-email">Adresse email</label>
+<input class="blk-input" id="l09-email" type="email">
+<p class="blk-err" id="l09-err-email">Email invalide.</p>
+</div>
+<div class="blk-field">
+<label class="blk-label" for="l09-pw">Mot de passe</label>
+<div class="blk-relative">
+<input class="blk-input" id="l09-pw" type="password">
+<button class="blk-pw-toggle" type="button" id="l09-toggle" aria-label="Afficher le mot de passe">
+<svg id="l09-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+</div>
+<p class="blk-err" id="l09-err-pw">8 caractères minimum requis.</p>
+</div>
+<div class="blk-check-row">
+<input class="blk-checkbox" id="l09-terms" type="checkbox">
+<label for="l09-terms">J'accepte les <a href="#">conditions d'utilisation</a> et les <a href="#">conditions générales</a></label>
+</div>
+<button class="blk-btn" type="submit">Créer un compte gratuit</button>
+</form>
+</div>
+<div class="blk-card-foot">Vous avez déjà un compte ? <a href="#">Se connecter</a></div>
+</div>
+</div>
+</div>
+</div>
 </div><script>(function(){"use strict";function isValidEmail(v){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}var roles=document.querySelectorAll(".blk-role-card");roles.forEach(function(card){card.addEventListener("click",function(){selectRole(card)}),card.addEventListener("keydown",function(e){(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),selectRole(card))})});function selectRole(card){roles.forEach(function(c){c.setAttribute("aria-checked",c===card?"true":"false"),c.setAttribute("tabindex",c===card?"0":"-1")}),card.focus()}var form=document.getElementById("l09-form");function setErr(input,errId,ok){input.setAttribute("aria-invalid",ok?"false":"true"),document.getElementById(errId).setAttribute("data-show",ok?"false":"true")}form.addEventListener("submit",function(e){e.preventDefault(),setErr(document.getElementById("l09-first"),"l09-err-first",document.getElementById("l09-first").value.trim().length>0),setErr(document.getElementById("l09-last"),"l09-err-last",document.getElementById("l09-last").value.trim().length>0),setErr(document.getElementById("l09-username"),"l09-err-username",document.getElementById("l09-username").value.trim().length>0),setErr(document.getElementById("l09-email"),"l09-err-email",isValidEmail(document.getElementById("l09-email").value.trim())),setErr(document.getElementById("l09-pw"),"l09-err-pw",document.getElementById("l09-pw").value.length>=8)});var toggle=document.getElementById("l09-toggle"),eye=document.getElementById("l09-eye"),pwInput=document.getElementById("l09-pw");toggle.addEventListener("click",function(){var show=pwInput.type==="password";pwInput.type=show?"text":"password",toggle.setAttribute("aria-label",show?"Masquer le mot de passe":"Afficher le mot de passe"),eye.innerHTML=show?'<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.6 21.6 0 0 1 5.06-6.06M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.6 21.6 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>':'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/>'})})();
 </script></body>
 </html>

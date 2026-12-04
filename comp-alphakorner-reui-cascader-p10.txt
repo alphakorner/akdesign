@@ -1,6 +1,38 @@
-# AK DESIGN — COMPOSANT Cascader — PARTIE 10/10 (suite directe de comp-alphakorner-reui-cascader-p9.txt)
+# AK DESIGN — COMPOSANT Cascader — PARTIE 10/11 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-cascader-p9.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-cascader-p11.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+});`,"Recherche profonde":`var searchHost=document.getElementById("g-search");
+buildCascader(searchHost, {});
+setTimeout(function(){ var inp=searchHost.querySelector("input"); if(inp){ inp.value="chaussures"; inp.dispatchEvent(new Event("input")); } },0);`,"Lignes personnalis\xE9es, avatars et badges":`buildCascader(document.getElementById("g-avatar"), {
+  data:[{value:"team",label:"\xC9quipe",children:[
+    {value:"bj",label:"Brice Jacotet"},{value:"yb",label:"Yanis BGH"},{value:"cl",label:"Chlo\xE9 Lang"}
+  ]}],
+  rowExtra:function(n){ return n.children ? {} : {avatar:n.label.split(" ").map(function(w){return w[0];}).join("").slice(0,2), badge: n.value==="bj"?"Admin":"Membre"}; }
+});`,"Option d\xE9sactiv\xE9e":`buildCascader(document.getElementById("g-disabled"), {
+  data:[{value:"plan",label:"Forfaits",children:[
+    {value:"free",label:"Gratuit"},{value:"pro",label:"Pro"},{value:"enterprise",label:"Entreprise",disabled:true}
+  ]}]
+});`,"Libell\xE9s traduits (FR/EN)":`var i18nHost=document.getElementById("g-i18n");
+var dataFR=[{value:"clothing",label:"V\xEAtements",children:[{value:"men",label:"Homme"},{value:"women",label:"Femme"}]}];
+var dataEN=[{value:"clothing",label:"Clothing",children:[{value:"men",label:"Men"},{value:"women",label:"Women"}]}];
+var i18nCtl=buildCascader(i18nHost, {data:dataFR});
+var i18nIsEN=false;
+document.getElementById("i18nToggle").addEventListener("click", function(){
+  i18nIsEN=!i18nIsEN;
+  this.textContent = i18nIsEN ? "\u{1F310} FR" : "\u{1F310} EN";
+  i18nCtl=buildCascader(i18nHost, {data:i18nIsEN?dataEN:dataFR});
+});`,"Puces amovibles (rendu externe)":`var chipsHost=document.getElementById("g-chips");
+var chipsDisplay=document.getElementById("g-chips-host");
+function renderChips(values, allData){
+  chipsDisplay.innerHTML="";
+  values.forEach(function(v){
+    var node=null; (function find(nodes){ nodes.forEach(function(n){ if(n.value===v) node=n; if(n.children) find(n.children); }); })(allData);
+    if(!node) return;
+    var chip=document.createElement("span");
+    chip.className="reui-casc-chip";
+    chip.innerHTML="<span>"+node.label+"</span><button data-v=\\""+v+"\\">"+iconCheck().replace("20 6 9 17l-5-5","18 6 6 18M6 6l12 12")+"</button>";
+    chip.querySelector("button").addEventListener("click", function(){
       var next=chipsCtl.getSelected().filter(function(x){return x!==v;});
       chipsCtl.setSelected(next);
       renderChips(next, allData);
@@ -31,8 +63,5 @@ var chipsCtl=buildCascader(chipsHost, {multi:true, selectableAny:true, data:chip
 `+mountScript+`
 <\/script>
 </body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),clone=demo.cloneNode(!0);clone.querySelectorAll(".reui-casc, .reui-casc-chip").forEach(function(el){el.remove()});var srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,clone.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-cascader-p11.txt

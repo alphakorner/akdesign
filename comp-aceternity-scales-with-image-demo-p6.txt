@@ -1,6 +1,63 @@
-# AK DESIGN — COMPOSANT Illustration avec échelle de mesure — PARTIE 6/6 (suite directe de comp-aceternity-scales-with-image-demo-p5.txt)
+# AK DESIGN — COMPOSANT Illustration avec échelle de mesure — PARTIE 6/7 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-scales-with-image-demo-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-scales-with-image-demo-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+  containerClassName,
+  color,
+}: ScalesContainerProps) => {
+  return (
+    <div className={cn("relative", containerClassName)}>
+      <Scales
+        orientation={orientation}
+        size={size}
+        className={className}
+        color={color}
+      />
+      <div className="relative z-10">{children}</div>
+    </div>
+  );
+};
+
+Scales;
+
+
+
+function ScalesWithImageDemo() {
+  return (
+    <div className="relative mx-auto flex w-full items-center justify-center overflow-hidden py-10 md:py-20">
+      <div className="relative h-80 w-72 rounded-lg bg-gray-100 dark:bg-neutral-800/50">
+        <div className="absolute -inset-y-[30%] -left-10 h-[160%] w-8 mask-t-from-90% mask-b-from-90%">
+          <Scales size={8} className="rounded-lg" />
+        </div>
+        <div className="absolute -inset-y-[30%] -right-10 h-[160%] w-8 mask-t-from-90% mask-b-from-90%">
+          <Scales size={8} className="rounded-lg" />
+        </div>
+        <div className="absolute -inset-x-[30%] -top-10 h-8 w-[160%] mask-r-from-90% mask-l-from-90%">
+          <Scales size={8} className="rounded-lg" />
+        </div>
+        <div className="absolute -inset-x-[30%] -bottom-10 h-8 w-[160%] mask-r-from-90% mask-l-from-90%">
+          <Scales size={8} className="rounded-lg" />
+        </div>
+        <div className="relative z-10 h-full w-full overflow-hidden rounded-none bg-white shadow-sm ring-1 shadow-black/10 ring-black/5 dark:bg-neutral-800">
+          <img
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1288&auto=format&fit=crop"
+            alt="Portrait"
+            className="h-full w-full object-cover filter"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const __DemoDefault__ = ScalesWithImageDemo;
+
+
+const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
+const root = ReactDOM.createRoot(document.getElementById("root"));
+try {
+  root.render(React.createElement(RootComp));
+  setTimeout(function() {
     var r = document.getElementById("root");
     if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
       var first = r.firstElementChild;
@@ -20,8 +77,5 @@
   console.error(e);
 }
 </script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-scales-with-image-demo-p7.txt

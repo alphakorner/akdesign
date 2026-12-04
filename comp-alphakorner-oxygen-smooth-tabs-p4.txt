@@ -1,7 +1,27 @@
-# AK DESIGN — COMPOSANT Onglets à transition fluide — PARTIE 4/6 (suite directe de comp-alphakorner-oxygen-smooth-tabs-p3.txt)
+# AK DESIGN — COMPOSANT Onglets à transition fluide — PARTIE 4/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-smooth-tabs-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-smooth-tabs-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<div class="oxy-tabs-panels">
+<div class="oxy-tabs-panel active" data-value="overview" role="tabpanel">
+<div class="oxy-tabs-demo-body"><h4>Aperçu du portefeuille</h4><p>Solde total, répartition des actifs et performance sur 30 jours.</p></div>
+</div>
+<div class="oxy-tabs-panel" data-value="activity" role="tabpanel">
+<div class="oxy-tabs-demo-body"><h4>Activité récente</h4><p>Historique des transferts, swaps et transactions de staking.</p></div>
+</div>
+<div class="oxy-tabs-panel" data-value="settings" role="tabpanel">
+<div class="oxy-tabs-demo-body"><h4>Réglages du compte</h4><p>Sécurité, notifications et préférences d'affichage.</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Variantes</h2>
+<p class="reui-section-desc">Chaque exemple ci-dessous est copiable indépendamment.</p>
+<div class="reui-variant-block" data-variant-name="2 onglets, contenu simple">
+<div class="reui-variant-demo">
+<div class="oxy-tabs oxy-demo-tabs" style="width:100%;max-width:360px;">
 <div class="oxy-tabs-list" role="tablist">
 <button class="oxy-tabs-tab active" role="tab" data-value="a" aria-selected="true"><span class="oxy-tabs-pill"></span><span class="oxy-tabs-tab-label">Acheter</span></button>
 <button class="oxy-tabs-tab" role="tab" data-value="b" aria-selected="false"><span class="oxy-tabs-tab-label">Vendre</span></button>
@@ -33,30 +53,5 @@
 .oxy-tabs-pill{position:absolute;inset:0;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08);z-index:0;transition:transform .32s cubic-bezier(0.22,1,0.36,1);}
 .oxy-tabs-tab-label{position:relative;z-index:1;}
 .oxy-tabs-panels{position:relative;overflow:hidden;margin-top:12px;min-height:50px;}
-.oxy-tabs-panel{opacity:0;transform:translateX(24px);filter:blur(4px);transition:all .3s cubic-bezier(0.22,1,0.36,1);position:absolute;inset:0;pointer-events:none;}
-.oxy-tabs-panel.active{opacity:1;transform:translateX(0);filter:blur(0);position:relative;pointer-events:auto;}
-&lt;/style&gt;
-&lt;script&gt;
-document.querySelectorAll('[data-oxy-tabs]').forEach(function(root){
-  var list = root.querySelector('.oxy-tabs-list');
-  var panelsWrap = root.querySelector('.oxy-tabs-panels');
-  list.querySelectorAll('.oxy-tabs-tab').forEach(function(tab, i, tabs){
-    tab.addEventListener('click', function(){
-      var value = tab.dataset.value;
-      tabs.forEach(function(t){ t.classList.toggle('active', t === tab); t.setAttribute('aria-selected', t === tab); });
-      panelsWrap.querySelectorAll('.oxy-tabs-panel').forEach(function(p){
-        p.classList.toggle('active', p.dataset.value === value);
-      });
-    });
-  });
-});
-&lt;/script&gt;
-      </script></div>
-<div class="reui-variant-block" data-variant-name="4 onglets, décalage large">
-<div class="reui-variant-demo">
-<div class="oxy-tabs oxy-demo-tabs" style="width:100%;max-width:420px;">
-<div class="oxy-tabs-list" role="tablist">
-<button class="oxy-tabs-tab active" role="tab" data-value="home" aria-selected="true"><span class="oxy-tabs-pill"></span><span class="oxy-tabs-tab-label">Accueil</span></button>
-<button class="oxy-tabs-tab" role="tab" data-value="trade" aria-selected="false"><span class="oxy-tabs-tab-label">Trade</span></button>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-smooth-tabs-p5.txt

@@ -1,72 +1,7 @@
-# AK DESIGN — COMPOSANT Rating — PARTIE 3/6 (suite directe de comp-alphakorner-reui-rating-p2.txt)
+# AK DESIGN — COMPOSANT Rating — PARTIE 3/8 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-rating-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-rating-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-hite-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
-</style></head>
-<body>
-<div class="wrap">
-<header class="top">
-<div>
-<h1>Rating</h1>
-</div>
-<button class="theme-btn" id="themeToggle" type="button">Basculer le thème</button>
-</header>
-<p class="sub">Composant d'évaluation par étoiles — support des demi-étoiles, tailles, mode éditable et valeur affichée. Port HTML/CSS/JS autonome, aucune dépendance.</p>
-<section>
-<h2 class="section-title">Variantes en direct</h2>
-<p class="section-desc">Toutes les combinaisons de la variante CVA <code>size</code> (sm / default / lg) plus les options rating / maxRating / showValue / editable.</p>
-<div class="panel">
-<div id="liveRating"></div>
-<div class="controls">
-<div class="control">
-<label for="ctrlSize">size</label>
-<select id="ctrlSize">
-<option value="sm">sm</option>
-<option value="default" selected>default</option>
-<option value="lg">lg</option>
-</select>
-</div>
-<div class="control">
-<label for="ctrlRating">rating</label>
-<input type="number" id="ctrlRating" min="0" max="5" step="0.5" value="3.5">
-</div>
-<div class="control">
-<label for="ctrlMax">maxRating</label>
-<input type="number" id="ctrlMax" min="1" max="10" step="1" value="5">
-</div>
-<div class="control">
-<label class="checkbox-row"><input type="checkbox" id="ctrlShowValue" checked> showValue</label>
-</div>
-<div class="control">
-<label class="checkbox-row"><input type="checkbox" id="ctrlEditable"> editable</label>
-</div>
-</div>
-</div>
-</section>
-<section>
-<h2 class="section-title">Cas d'usage notables</h2>
-<p class="section-desc">Compositions tirées des démos officielles.</p>
-<div class="demo-grid" id="cas-usage-grid">
-<div class="demo-card reui-variant-block" data-variant-name="Simple">
-<h3>Simple</h3>
-<div class="reui-variant-demo"><div class="reui-rating" data-size="default" data-static-rating="4"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Simple</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Demi-étoile">
-<h3>Demi-étoile</h3>
-<div class="reui-variant-demo"><div class="reui-rating" data-size="default" data-static-rating="3.5"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Demi-étoile</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Avec valeur">
-<h3>Avec valeur</h3>
-<div class="reui-variant-demo"><div class="reui-rating" data-size="default" data-static-rating="4.5" data-static-show-value="true"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Avec valeur</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Tailles">
-<h3>Tailles</h3>
-<div class="reui-variant-demo"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-<div class="reui-rating" data-size="sm" data-static-rating="4"></div>
-<div class="reui-rating" data-size="default" data-static-rating="4"></div>
-<div class="reui-rating" data-size="lg" data-static-rating="4"></div>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Tailles</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+ze:12px;font-weight:600;margin:0;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em}.reui-rating{display:inline-flex;align-items:center;gap:.625rem}.reui-rating[data-size=sm]{gap:.5rem}.reui-rating[data-size=lg]{gap:.75rem}.reui-rating-stars{display:flex;align-items:center}.reui-rating-star{position:relative;width:1.25rem;height:1.25rem}.reui-rating[data-size=sm] .reui-rating-star{width:1rem;height:1rem}.reui-rating[data-size=lg] .reui-rating-star{width:1.5rem;height:1.5rem}.reui-rating[data-editable=true] .reui-rating-star{cursor:pointer}.reui-rating-star svg{position:absolute;inset:0;width:100%;height:100%}.reui-rating-star .star-empty{color:var(--star-empty);fill:var(--star-empty)}.reui-rating-star .star-fill-wrap{position:absolute;inset:0;overflow:hidden;width:0}.reui-rating-star .star-fill{color:var(--star-fill);fill:var(--star-fill);width:1.25rem;height:1.25rem}.reui-rating[data-size=sm] .star-fill{width:1rem;height:1rem}.reui-rating[data-size=lg] .star-fill{width:1.5rem;height:1.5rem}.reui-rating-value{color:var(--muted-foreground);font-size:.875rem;width:1.25rem}.reui-rating[data-size=sm] .reui-rating-value{font-size:.75rem}.reui-rating[data-size=lg] .reui-rating-value{font-size:1rem}.progress-track{height:6px;border-radius:99px;background:var(--muted);flex:1;overflow:hidden}.progress-fill{height:100%;border-radius:99px;background:var(--star-fill)}.sep-h{height:1px;background:var(--border);width:100%}.btn{border:1px solid var(--border);background:var(--primary);color:var(--primary-foreground);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:500;cursor:pointer;width:100%}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.outline{background:transparent;color:var(--foreground)}textarea{width:100%;border:1px solid var(--input);border-radius:8px;background:var(--background);color:var(--foreground);padding:8px 10px;font-size:13px;font-family:inherit;resize:vertical}.card-box{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;width:280px;display:flex;flex-direction:column;gap:14px}.emoji-row{display:flex;gap:8px}.emoji-btn{width:2.5rem;height:2.5rem;border-radius:10px;border:2px solid transparent;background:none;font-size:1.4rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s}.emoji-btn:hover{background:var(--muted)}.emoji-btn.selected{border-color:var(--border);background:var(--muted);transform:scale(1.1)}footer.note{margin-top:60px;font-size:12px;color:var(--muted-foreground);text-align:center}@media(prefers-reduced-motion:reduce){.emoji-btn{transition:none}}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px;flex-direction:column;gap:8px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);width:100%}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-rating-p4.txt

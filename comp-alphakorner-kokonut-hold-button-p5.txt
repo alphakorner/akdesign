@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Bouton à maintenir — PARTIE 5/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-hold-button-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+</div><script>(function(){"use strict";var buttons=document.querySelectorAll(".kok-hold");Array.prototype.forEach.call(buttons,function(btn){var fill=btn.querySelector(".kok-hold-fill"),duration=parseInt(btn.getAttribute("data-duration"),10)||1500,holding=!1,startTime=0,raf=null,doneTimer=null;function frame(){if(holding){var elapsed=Date.now()-startTime,pct=Math.min(100,elapsed/duration*100);if(fill.style.width=pct+"%",pct>=100){complete();return}raf=requestAnimationFrame(frame)}}function start(){btn.classList.contains("kok-show-done")||(holding=!0,startTime=Date.now(),fill.style.transition="none",fill.style.width="0%",raf=requestAnimationFrame(frame))}function cancel(){holding&&(holding=!1,cancelAnimationFrame(raf),fill.style.transition="width .18s ease-out",fill.style.width="0%")}function complete(){holding=!1,cancelAnimationFrame(raf),btn.classList.add("kok-show-done"),setTimeout(function(){btn.classList.remove("kok-show-done"),fill.style.transition="width .18s ease-out",fill.style.width="0%"},1400)}btn.addEventListener("mousedown",start),btn.addEventListener("mouseup",cancel),btn.addEventListener("mouseleave",cancel),btn.addEventListener("touchstart",function(e){e.preventDefault(),start()},{passive:!1}),btn.addEventListener("touchend",cancel),btn.addEventListener("touchcancel",cancel),btn.addEventListener("contextmenu",function(e){e.preventDefault()})})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

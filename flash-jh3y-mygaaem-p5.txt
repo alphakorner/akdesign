@@ -1,6 +1,112 @@
-# AK DESIGN — SITE FLASH you can scroll. — PARTIE 5/5 (suite directe de flash-jh3y-mygaaem-p4.txt)
+# AK DESIGN — SITE FLASH you can scroll. — PARTIE 5/5 (suite directe de https://alphakorner.github.io/akdesign/flash-jh3y-mygaaem-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+    chromaEntry.scrollTrigger.enable(true, true);
+    chromaExit.scrollTrigger.enable(true, true);
+  }
+};
+
+const sync = event => {
+  if (
+  !document.startViewTransition ||
+  event.target.controller.view.labelElement.innerText !== 'Theme')
+
+  return update();
+  document.startViewTransition(() => update());
+};
+ctrl.addBinding(config, 'animate', {
+  label: 'Animate' });
+
+ctrl.addBinding(config, 'snap', {
+  label: 'Snap' });
+
+ctrl.addBinding(config, 'start', {
+  label: 'Hue Start',
+  min: 0,
+  max: 1000,
+  step: 1 });
+
+ctrl.addBinding(config, 'end', {
+  label: 'Hue End',
+  min: 0,
+  max: 1000,
+  step: 1 });
+
+ctrl.addBinding(config, 'scroll', {
+  label: 'Scrollbar' });
+
+ctrl.addBinding(config, 'debug', {
+  label: 'Debug' });
+
+
+ctrl.addBinding(config, 'theme', {
+  label: 'Theme',
+  options: {
+    System: 'system',
+    Light: 'light',
+    Dark: 'dark' } });
+
+
+
+ctrl.on('change', sync);
+
+// backfill the scroll functionality with GSAP
+if (
+!CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)'))
+{
+  gsap.registerPlugin(ScrollTrigger);
+
+  // animate the items with GSAP if there's no CSS support
+  items = gsap.utils.toArray('ul li');
+
+  gsap.set(items, { opacity: i => i !== 0 ? 0.2 : 1 });
+
+  const dimmer = gsap.
+  timeline().
+  to(items.slice(1), {
+    opacity: 1,
+    stagger: 0.5 }).
+
+  to(
+  items.slice(0, items.length - 1),
+  {
+    opacity: 0.2,
+    stagger: 0.5 },
+
+  0);
+
+
+  dimmerScrub = ScrollTrigger.create({
+    trigger: items[0],
+    endTrigger: items[items.length - 1],
+    start: 'center center',
+    end: 'center center',
+    animation: dimmer,
+    scrub: 0.2 });
+
+
+  // register scrollbar changer
+  const scroller = gsap.timeline().fromTo(
+  document.documentElement,
+  {
+    '--hue': config.start },
+
+  {
+    '--hue': config.end,
+    ease: 'none' });
+
+
+
+  scrollerScrub = ScrollTrigger.create({
+    trigger: items[0],
+    endTrigger: items[items.length - 1],
+    start: 'center center',
+    end: 'center center',
+    animation: scroller,
+    scrub: 0.2 });
+
+
+  chromaEntry = gsap.fromTo(
   document.documentElement,
   {
     '--chroma': 0 },

@@ -1,8 +1,32 @@
-# AK DESIGN — COMPOSANT Scrollspy — PARTIE 3/3 (suite directe de comp-alphakorner-reui-scrollspy-p2.txt)
+# AK DESIGN — COMPOSANT Scrollspy — PARTIE 3/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-scrollspy-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-scrollspy-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</div><script>(function(){"use strict";function makeThumb(viewport,bar,thumb){function update(){var ratio=viewport.clientHeight/viewport.scrollHeight,trackH=bar.clientHeight,thumbH=Math.max(24,ratio*trackH),maxTravel=trackH-thumbH,scrollRatio=viewport.scrollTop/(viewport.scrollHeight-viewport.clientHeight||1);thumb.style.height=thumbH+"px",thumb.style.transform="translateY("+scrollRatio*maxTravel+"px)",bar.style.display=ratio>=1?"none":"flex"}viewport.addEventListener("scroll",update),window.addEventListener("resize",update),setTimeout(update,30)}function buildScrollspy(opts){var navContainer=opts.navContainer,contentContainer=opts.contentContainer,scrollElement=opts.scrollElement,sections=opts.sections,offset=opts.offset||40;sections.forEach(function(s){var btn2=document.createElement("button");btn2.type="button",btn2.className="spy-btn",btn2.textContent=s.label,btn2.setAttribute("data-spy-anchor",s.id),navContainer.appendChild(btn2);var block=document.createElement("div");block.id=s.id,block.style.marginBottom="28px",block.innerHTML='<h3 class="section-heading">'+s.label+'</h3><div class="section-block">Contenu de '+s.label+"</div>",contentContainer.appendChild(block)});var buttons=Array.prototype.slice.call(navContainer.querySelectorAll("[data-spy-anchor]"));function setActive(id){buttons.forEach(function(b){b.setAttribute("data-active",b.getAttribute("data-spy-anchor")===id?"true":"false")})}function handleScroll(){var scrollTop=scrollElement.scrollTop,activeIdx=0,minDelta=1/0;sections.forEach(function(s,idx){var el=document.getElementById(s.id);if(el){var top=el.offsetTop-offset,delta=Math.abs(top-scrollTop);top<=scrollTop&&delta<minDelta&&(minDelta=delta,activeIdx=idx)}}),scrollTop+scrollElement.clientHeight>=scrollElement.scrollHeight-2&&(activeIdx=sections.length-1),setActive(sections[activeIdx].id)}scrollElement.addEventListener("scroll",handleScroll),buttons.forEach(function(btn2,idx){btn2.addEventListener("click",function(){var el=document.getElementById(sections[idx].id);scrollElement.scrollTo({top:el.offsetTop-offset,behavior:"smooth"})})}),setTimeout(handleScroll,50)}var sectionsData=[{id:"v-section-1",label:"Section 1"},{id:"v-section-2",label:"Section 2"},{id:"v-section-3",label:"Section 3"},{id:"v-section-4",label:"Section 4"},{id:"v-section-5",label:"Section 5"}];buildScrollspy({navContainer:document.getElementById("spyNavV"),contentContainer:document.getElementById("spyContentV"),scrollElement:document.getElementById("spyViewportV"),sections:sectionsData,offset:16}),makeThumb(document.getElementById("spyViewportV"),document.getElementById("spyScrollV").querySelector(".reui-scroll-area-scrollbar"),document.getElementById("spyThumbV"));var sectionsDataH=[{id:"h-section-1",label:"Aper\xE7u"},{id:"h-section-2",label:"Fonctionnalit\xE9s"},{id:"h-section-3",label:"Tarifs"},{id:"h-section-4",label:"FAQ"},{id:"h-section-5",label:"Contact"}];buildScrollspy({navContainer:document.getElementById("spyNavH"),contentContainer:document.getElementById("spyContentH"),scrollElement:document.getElementById("spyViewportH"),sections:sectionsDataH,offset:16}),makeThumb(document.getElementById("spyViewportH"),document.getElementById("spyScrollH").querySelector(".reui-scroll-area-scrollbar"),document.getElementById("spyThumbH")),document.getElementById("spyNavH").style.display="flex",document.getElementById("spyNavH").querySelectorAll(".spy-btn").forEach(function(b){b.style.flexShrink="0"});var root=document.documentElement,btn=document.getElementById("themeToggle");try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}btn.addEventListener("click",function(){var next=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<p class="sub">Met en évidence le lien de navigation actif selon la section visible au défilement. Implémentation vanilla via <code>IntersectionObserver</code> + fallback sur la position de scroll, sans dépendance React.</p>
+<section>
+<h2 class="section-title">Navigation verticale</h2>
+<p class="section-desc">Sidebar de navigation synchronisée avec une zone de contenu scrollable (comme le composant original couplé à ScrollArea).</p>
+<div class="layout-v">
+<div class="spy-nav-v" id="spyNavV"></div>
+<div class="reui-scroll-area" style="height:420px;flex:1;" id="spyScrollV">
+<div class="reui-scroll-area-viewport" id="spyViewportV">
+<div style="padding:0 20px;" id="spyContentV"></div>
+</div>
+<div class="reui-scroll-area-scrollbar"><div class="reui-scroll-area-thumb" id="spyThumbV"></div></div>
+</div>
+</div>
+</section>
+<section>
+<h2 class="section-title">Navigation horizontale</h2>
+<p class="section-desc">Onglets horizontaux qui suivent le défilement d'une même zone.</p>
+<div class="spy-nav-h" id="spyNavH"></div>
+<div class="reui-scroll-area" style="height:340px;width:100%;margin-top:14px;" id="spyScrollH">
+<div class="reui-scroll-area-viewport" id="spyViewportH">
+<div style="padding:0 20px;" id="spyContentH"></div>
+</div>
+<div class="reui-scroll-area-scrollbar"><div class="reui-scroll-area-thumb" id="spyThumbH"></div></div>
+</div>
+</section>
+<footer class="note">@ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</footer>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-scrollspy-p4.txt

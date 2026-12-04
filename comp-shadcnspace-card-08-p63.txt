@@ -1,7 +1,41 @@
-# AK DESIGN — COMPOSANT Carte Invitation Équipe — PARTIE 63/88 (suite directe de comp-shadcnspace-card-08-p62.txt)
+# AK DESIGN — COMPOSANT Carte Invitation Équipe — PARTIE 63/100 (suite directe de https://alphakorner.github.io/akdesign/comp-shadcnspace-card-08-p62.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-shadcnspace-card-08-p64.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-is=getSideAxis(placement),mainAxis=getOppositeAxis(crossAxis);let mainAxisCoord=coords[mainAxis],crossAxisCoord=coords[crossAxis];const clampCoord=(axis,coord)=>clamp(coord+overflow[axis==="y"?"top":"left"],coord,coord-overflow[axis==="y"?"bottom":"right"]);checkMainAxis&&(mainAxisCoord=clampCoord(mainAxis,mainAxisCoord)),checkCrossAxis&&(crossAxisCoord=clampCoord(crossAxis,crossAxisCoord));const limitedCoords=limiter.fn({...state,[mainAxis]:mainAxisCoord,[crossAxis]:crossAxisCoord});return{...limitedCoords,data:{x:limitedCoords.x-x,y:limitedCoords.y-y,enabled:{[mainAxis]:checkMainAxis,[crossAxis]:checkCrossAxis}}}}}},limitShift=function(options2){return options2===void 0&&(options2={}),{options:options2,fn(state){var _rawOffset$mainAxis,_rawOffset$crossAxis;const{x,y,placement,rects,middlewareData}=state,{offset:offset4=0,mainAxis:checkMainAxis=!0,crossAxis:checkCrossAxis=!0}=evaluate(options2,state),coords={x,y},crossAxis=getSideAxis(placement),mainAxis=getOppositeAxis(crossAxis);let mainAxisCoord=coords[mainAxis],crossAxisCoord=coords[crossAxis];const rawOffset=evaluate(offset4,state),computedOffset=typeof rawOffset=="number"?{mainAxis:rawOffset,crossAxis:0}:{mainAxis:(_rawOffset$mainAxis=rawOffset.mainAxis)!=null?_rawOffset$mainAxis:0,crossAxis:(_rawOffset$crossAxis=rawOffset.crossAxis)!=null?_rawOffset$crossAxis:0};if(checkMainAxis){const len=mainAxis==="y"?"height":"width",limitMin=rects.reference[mainAxis]-rects.floating[len]+computedOffset.mainAxis,limitMax=rects.reference[mainAxis]+rects.reference[len]-computedOffset.mainAxis;mainAxisCoord<limitMin?mainAxisCoord=limitMin:mainAxisCoord>limitMax&&(mainAxisCoord=limitMax)}if(checkCrossAxis){var _middlewareData$offse,_middlewareData$offse2;const len=mainAxis==="y"?"width":"height",isOriginSide=originSides.has(getSide(placement)),limitMin=rects.reference[crossAxis]-rects.floating[len]+(isOriginSide&&((_middlewareData$offse=middlewareData.offset)==null?void 0:_middlewareData$offse[crossAxis])||0)+(isOriginSide?0:computedOffset.crossAxis),limitMax=rects.reference[crossAxis]+rects.reference[len]+(isOriginSide?0:((_middlewareData$offse2=middlewareData.offset)==null?void 0:_middlewareData$offse2[crossAxis])||0)-(isOriginSide?computedOffset.crossAxis:0);crossAxisCoord<limitMin?crossAxisCoord=limitMin:crossAxisCoord>limitMax&&(crossAxisCoord=limitMax)}return{[mainAxis]:mainAxisCoord,[crossAxis]:crossAxisCoord}}}},size=function(options2){return options2===void 0&&(options2={}),{name:"size",options:options2,async fn(state){const{placement,rects,platform:platform2,elements}=state,{apply=()=>{},...detectOverflowOptions}=evaluate(options2,state),overflow=await platform2.detectOverflow(state,detectOverflowOptions),side=getSide(placement),alignment=getAlignment(placement),isYAxis=getSideAxis(placement)==="y",{width,height}=rects.floating;let heightSide,widthSide;side==="top"||side==="bottom"?(heightSide=side,widthSide=alignment===(await(platform2.isRTL==null?void 0:platform2.isRTL(elements.floating))?"start":"end")?"left":"right"):(widthSide=side,heightSide=alignment==="end"?"top":"bottom");const maximumClippingHeight=height-overflow.top-overflow.bottom,maximumClippingWidth=width-overflow.left-overflow.right,overflowAvailableHeight=min(height-overflow[heightSide],maximumClippingHeight),overflowAvailableWidth=min(width-overflow[widthSide],maximumClippingWidth),shiftData=state.middlewareData.shift,noShift=!shiftData;let availableHeight=overflowAvailableHeight,availableWidth=overflowAvailableWidth;shiftData!=null&&shiftData.enabled.x&&(availableWidth=maximumClippingWidth),shiftData!=null&&shiftData.enabled.y&&(availableHeight=maximumClippingHeight),noShift&&!alignment&&(isYAxis?availableWidth=width-2*max(overflow.left,overflow.right):availableHeight=height-2*max(overflow.top,overflow.bottom)),await apply({...state,availableWidth,availableHeight});const nextDimensions=await platform2.getDimensions(elements.floating);return width!==nextDimensions.width||height!==nextDimensions.height?{reset:
+   padding-right: `).concat(gap,"px ").concat(important,`;
+  }
+  body[`).concat(lockAttribute,`] {
+    overflow: hidden `).concat(important,`;
+    overscroll-behavior: contain;
+    `).concat([allowRelative&&"position: relative ".concat(important,";"),gapMode==="margin"&&`
+    padding-left: `.concat(left,`px;
+    padding-top: `).concat(top,`px;
+    padding-right: `).concat(right,`px;
+    margin-left:0;
+    margin-top:0;
+    margin-right: `).concat(gap,"px ").concat(important,`;
+    `),gapMode==="padding"&&"padding-right: ".concat(gap,"px ").concat(important,";")].filter(Boolean).join(""),`
+  }
+  
+  .`).concat(zeroRightClassName,` {
+    right: `).concat(gap,"px ").concat(important,`;
+  }
+  
+  .`).concat(fullWidthClassName,` {
+    margin-right: `).concat(gap,"px ").concat(important,`;
+  }
+  
+  .`).concat(zeroRightClassName," .").concat(zeroRightClassName,` {
+    right: 0 `).concat(important,`;
+  }
+  
+  .`).concat(fullWidthClassName," .").concat(fullWidthClassName,` {
+    margin-right: 0 `).concat(important,`;
+  }
+  
+  body[`).concat(lockAttribute,`] {
+    `).concat(removedBarSizeVariable,": ").concat(gap,`px;
+  }
+`)},getCurrentUseCounter=function(){var counter=parseInt(document.body.getAttribute(lockAttribute)||"0",10);return isFinite(counter)?counter:0},useLockAttribute=function(){React25.useEffect(function(){return document.body.setAttribute(lockAttribute,(getCurrentUseCounter()+1).toString()),function(){var newCounter=getCurrentUseCounter()-1;newCounter<=0?document.body.removeAttribute(lockAttribute):document.body.setAttribute(lockAttribute,newCounter.toString())}},[])},RemoveScrollBar=function(_a){var noRelative=_a.noRelative,noImportant=_a.noImportant,_b=_a.gapMode,gapMode=_b===void 0?"margin":_b;useLockAttribute();var gap=React25.useMemo(function(){return getGapWidth(gapMode)},[gapMode]);return React25.createElement(Style,{styles:getStyles(gap,!noRelative,gapMode,noImportant?"":"!important")})},passiveSupported=!1;if(typeof window<"u")try{options=Object.defineProperty({},"passive",{get:function(){return passiveSupported=!0,!0}}),window.addEventListener("test",options,options),window.removeEventListener("test",options,options)}catch{passiveSupported=!1}var options,nonPassive=passiveSupported?{passive:!1}:!1,alwaysContainsScroll=function(node){return node.tagName==="TEXTAREA"},elementCanBeScrolled=function(node,overflow){if(!(node instanceof Element))return!1;var styles=window.getComputedStyle(node);return styles[overflow]!=="hidden"&&!(styles.overflowY===styles.overflowX&&!alwaysContainsScroll(node)&&styles[overflow]==="visible")},elementCouldBeVScrolled=function(node){return elementCanBeScrolled(node,"overflowY")},elementCouldBeHScrolled=function(node){return elementCanBeScrolled(node,"overflowX")},locationCouldBeScrolled=function(axis,node){var ownerDocument=node.ownerDocument,current=node;do{typeof ShadowRoot<"u"&&current instanceof ShadowRoot&&(current=current.host);var isScrollable=elementCouldBeScrolled(axis,current);if(isScrollable){var _a=getScrollVariables(axis,current),scrollHeight=_a[1],clientHeight=_a[2];if(scrollHeight>clientHeight)return!0}current=current.parentNode}while(current&&current!==ownerDocument.body);return!1},getVScrollVariables=function(_a){var scrollTop=_a.scrollTop,scrollHeight=_a.scrollHeight,clientHeight=_a.clientHeight;return[scrollTop,scrollHeight,clientHeight]},getHScrollVariables=function(_a){var scrollLeft=_a.scrollLeft,scrollWidth=_a.scrollWidth,clientWidth=_a.clientWidth;return[scrollLeft,scrollWid
 <<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-shadcnspace-card-08-p64.txt

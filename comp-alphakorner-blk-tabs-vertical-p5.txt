@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Onglets verticaux animés — PARTIE 5/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-blk-tabs-vertical-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+</section><script>(function(){var root=document.querySelector(".ak-tbv"),list=root.querySelector(".ak-tbv__list"),ind=root.querySelector(".ak-tbv__ind"),tabs=[].slice.call(root.querySelectorAll(".ak-tbv__tab")),mq=matchMedia("(max-width:760px)");function place(t){ind.style.setProperty("--y",t.offsetTop+"px"),ind.style.setProperty("--h",t.offsetHeight+"px"),ind.style.setProperty("--x",t.offsetLeft+"px"),ind.style.setProperty("--w",t.offsetWidth+"px")}function select(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute("aria-selected",on),x.tabIndex=on?0:-1,document.getElementById(x.getAttribute("aria-controls")).hidden=!on}),root.style.setProperty("--c",t.dataset.c),place(t),focus&&t.focus(),mq.matches&&t.scrollIntoView({block:"nearest",inline:"nearest"})}tabs.forEach(function(t,i){t.addEventListener("click",function(){select(t)}),t.addEventListener("keydown",function(e){var k=e.key,n=null;k==="ArrowDown"||k==="ArrowRight"?n=tabs[(i+1)%tabs.length]:k==="ArrowUp"||k==="ArrowLeft"?n=tabs[(i-1+tabs.length)%tabs.length]:k==="Home"?n=tabs[0]:k==="End"&&(n=tabs[tabs.length-1]),n&&(e.preventDefault(),select(n,!0))})});function sync(){list.setAttribute("aria-orientation",mq.matches?"horizontal":"vertical"),place(root.querySelector('[aria-selected="true"]'))}window.addEventListener("resize",sync),document.fonts&&document.fonts.ready&&document.fonts.ready.then(sync),sync()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

@@ -1,7 +1,87 @@
-# AK DESIGN — SITE FLASH Smart Lighting Landing Page — PARTIE 4/11 (suite directe de flash-jerora98-zxobxwg-p3.txt)
+# AK DESIGN — SITE FLASH Smart Lighting Landing Page — PARTIE 4/13 (suite directe de https://alphakorner.github.io/akdesign/flash-jerora98-zxobxwg-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jerora98-zxobxwg-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+	transform: translateX(-50%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	color: var(--text-dim);
+	font-size: 10px;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	opacity: 0;
+	animation: fade-up 0.6s 1.2s forwards;
+	z-index: 2;
+}
+.scroll-line {
+	width: 1px;
+	height: 48px;
+	background: linear-gradient(to bottom, var(--amber-dim), transparent);
+	animation: scroll-line 2s ease-in-out infinite;
+}
+@keyframes scroll-line {
+	0%,
+	100% {
+		opacity: 0.4;
+		transform: scaleY(1);
+	}
+	50% {
+		opacity: 1;
+		transform: scaleY(0.6);
+	}
+}
+
+/* ─── MARQUEE STRIP ─── */
+.marquee-strip {
+	overflow: hidden;
+	border-top: 1px solid var(--border);
+	border-bottom: 1px solid var(--border);
+	padding: 14px 0;
+	background: var(--bg2);
+}
+.marquee-inner {
+	display: flex;
+	gap: 0;
+	white-space: nowrap;
+	animation: marquee 22s linear infinite;
+}
+.marquee-inner span {
+	font-size: 11px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--text-dim);
+	padding: 0 40px;
+}
+.marquee-inner span.accent {
+	color: var(--amber);
+}
+@keyframes marquee {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+/* ─── SECTION COMMONS ─── */
+section {
+	padding: 120px 24px;
+}
+.container {
+	max-width: 1100px;
+	margin: 0 auto;
+}
+.section-label {
+	font-size: 10px;
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+	color: var(--amber);
+	margin-bottom: 16px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.section-label::before {
 	content: "";
 	width: 20px;
 	height: 1px;
@@ -117,113 +197,5 @@
 	height: 32px;
 	stroke: var(--amber);
 	fill: none;
-	stroke-width: 1.2;
-}
-.preview-card h3 {
-	font-family: "Syne", sans-serif;
-	font-size: 18px;
-	font-weight: 600;
-	color: var(--warm);
-	margin-bottom: 12px;
-	letter-spacing: 0.02em;
-}
-.preview-card p {
-	font-size: 13px;
-	line-height: 1.7;
-	color: var(--text-dim);
-}
-
-/* ─── FEATURES ─── */
-.features-section {
-	background: var(--bg);
-}
-.features-list {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 1px;
-	border: 1px solid var(--border);
-}
-.feat {
-	padding: 40px 36px;
-	background: var(--bg2);
-	border-right: 1px solid var(--border);
-	transition: background 0.3s;
-}
-.feat:nth-child(3n) {
-	border-right: none;
-}
-.feat:hover {
-	background: var(--bg3);
-}
-.feat-tag {
-	display: inline-block;
-	padding: 3px 10px;
-	border: 1px solid var(--border);
-	font-size: 9px;
-	letter-spacing: 0.15em;
-	text-transform: uppercase;
-	color: var(--text-dim);
-	margin-bottom: 20px;
-	border-radius: 2px;
-}
-.feat h3 {
-	font-family: "Syne", sans-serif;
-	font-size: 16px;
-	font-weight: 600;
-	color: var(--warm);
-	margin-bottom: 10px;
-}
-.feat p {
-	font-size: 12px;
-	line-height: 1.7;
-	color: var(--text-dim);
-}
-.feat-icon {
-	font-size: 24px;
-	margin-bottom: 16px;
-	line-height: 1;
-}
-
-/* ─── SPECS ─── */
-.specs-section {
-	background: var(--bg2);
-}
-.specs-layout {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 80px;
-	align-items: start;
-}
-.specs-text p {
-	font-size: 14px;
-	line-height: 1.8;
-	color: var(--text-dim);
-	margin-bottom: 28px;
-}
-.specs-text .specs-cta {
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	font-size: 12px;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--amber);
-	text-decoration: none;
-	transition: gap 0.2s;
-}
-.specs-text .specs-cta:hover {
-	gap: 16px;
-}
-.specs-text .specs-cta::after {
-	content: "→";
-}
-.specs-table {
-	border: 1px solid var(--border);
-}
-.spec-row {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding: 16px 24px;
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-jerora98-zxobxwg-p5.txt

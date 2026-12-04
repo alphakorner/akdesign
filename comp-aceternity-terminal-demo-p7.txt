@@ -1,7 +1,128 @@
-# AK DESIGN — COMPOSANT Terminal animé — PARTIE 7/9 (suite directe de comp-aceternity-terminal-demo-p6.txt)
+# AK DESIGN — COMPOSANT Terminal animé — PARTIE 7/10 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-terminal-demo-p6.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-terminal-demo-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+  return inView;
+}
+
+type TokenType =
+  | "command"
+  | "flag"
+  | "string"
+  | "number"
+  | "operator"
+  | "path"
+  | "variable"
+  | "comment"
+  | "default";
+
+interface Token {
+  type: TokenType;
+  value: string;
+}
+
+function tokenizeBash(text: string): Token[] {
+  const tokens: Token[] = [];
+  const words = text.split(/(\s+)/);
+
+  let isFirstWord = true;
+
+  for (const word of words) {
+    if (/^\s+$/.test(word)) {
+      tokens.push({ type: "default", value: word });
+      continue;
+    }
+
+    if (word.startsWith("#")) {
+      tokens.push({ type: "comment", value: word });
+      continue;
+    }
+
+    if (word.startsWith("$")) {
+      tokens.push({ type: "variable", value: word });
+      isFirstWord = false;
+      continue;
+    }
+
+    if (word.startsWith("--") || word.startsWith("-")) {
+      tokens.push({ type: "flag", value: word });
+      isFirstWord = false;
+      continue;
+    }
+
+    if (/^["'].*["']$/.test(word)) {
+      tokens.push({ type: "string", value: word });
+      isFirstWord = false;
+      continue;
+    }
+
+    if (/^\d+$/.test(word)) {
+      tokens.push({ type: "number", value: word });
+      isFirstWord = false;
+      continue;
+    }
+
+    if (/^[|>&<]+$/.test(word)) {
+      tokens.push({ type: "operator", value: word });
+      isFirstWord = true;
+      continue;
+    }
+
+    if (word.includes("/") || word.startsWith(".") || word.startsWith("~")) {
+      tokens.push({ type: "path", value: word });
+      isFirstWord = false;
+      continue;
+    }
+
+    if (isFirstWord) {
+      tokens.push({ type: "command", value: word });
+      isFirstWord = false;
+      continue;
+    }
+
+    tokens.push({ type: "default", value: word });
+  }
+
+  return tokens;
+}
+
+const tokenColors: Record<TokenType, string> = {
+  command: "text-emerald-400",
+  flag: "text-sky-400",
+  string: "text-amber-300",
+  number: "text-purple-400",
+  operator: "text-red-400",
+  path: "text-cyan-300",
+  variable: "text-pink-400",
+  comment: "text-neutral-500",
+  default: "text-neutral-300",
+};
+
+function SyntaxHighlightedText({ text }: { text: string }) {
+  const tokens = tokenizeBash(text);
+
+  return (
+    <>
+      {tokens.map((token, i) => (
+        <span key={i} className={tokenColors[token.type]}>
+          {token.value}
+        </span>
+      ))}
+    </>
+  );
+}
+
+interface TerminalLine {
+  type: "command" | "output";
+  content: string;
+}
+
+interface TerminalProps {
+  commands: string[];
+  outputs?: Record<number, string[]>;
+  username?: string;
+  className?: string;
+  typingSpeed?: number;
   delayBetweenCommands?: number;
   initialDelay?: number;
   enableSound?: boolean;
@@ -32,110 +153,5 @@ function Terminal({
   >("idle");
   const [cursorVisible, setCursorVisible] = useState(true);
 
-  const currentCommand = commands[commandIdx] || "";
-  const currentOutputs = useMemo(
-    () => outputs[commandIdx] || [],
-    [outputs, commandIdx],
-  );
-  const isLastCommand = commandIdx === commands.length - 1;
-
-  useEffect(() => {
-    if (!inView || phase !== "idle") return;
-    const t = setTimeout(() => setPhase("typing"), initialDelay);
-    return () => clearTimeout(t);
-  }, [inView, phase, initialDelay]);
-
-  useEffect(() => {
-    if (phase !== "typing") return;
-
-    if (charIdx < currentCommand.length) {
-      const char = currentCommand[charIdx];
-      down(char);
-      const t = setTimeout(
-        () => {
-          up(char);
-          setCurrentText(currentCommand.slice(0, charIdx + 1));
-          setCharIdx((c) => c + 1);
-        },
-        typingSpeed + Math.random() * 30,
-      );
-      return () => clearTimeout(t);
-    } else {
-      down("Enter");
-      const t = setTimeout(() => {
-        up("Enter");
-        setPhase("executing");
-      }, 80);
-      return () => clearTimeout(t);
-    }
-  }, [phase, charIdx, currentCommand, typingSpeed, down, up]);
-
-  useEffect(() => {
-    if (phase !== "executing") return;
-
-    setLines((prev) => [...prev, { type: "command", content: currentCommand }]);
-    setCurrentText("");
-
-    if (currentOutputs.length > 0) {
-      setOutputIdx(0);
-      setPhase("outputting");
-    } else if (isLastCommand) {
-      setPhase("done");
-    } else {
-      setPhase("pausing");
-    }
-  }, [phase, currentCommand, currentOutputs.length, isLastCommand]);
-
-  useEffect(() => {
-    if (phase !== "outputting") return;
-
-    if (outputIdx >= 0 && outputIdx < currentOutputs.length) {
-      const t = setTimeout(() => {
-        setLines((prev) => [
-          ...prev,
-          { type: "output", content: currentOutputs[outputIdx] },
-        ]);
-        setOutputIdx((i) => i + 1);
-      }, 150);
-      return () => clearTimeout(t);
-    } else if (outputIdx >= currentOutputs.length) {
-      const t = setTimeout(() => {
-        if (isLastCommand) {
-          setPhase("done");
-        } else {
-          setPhase("pausing");
-        }
-      }, 300);
-      return () => clearTimeout(t);
-    }
-  }, [phase, outputIdx, currentOutputs, isLastCommand]);
-
-  useEffect(() => {
-    if (phase !== "pausing") return;
-    const t = setTimeout(() => {
-      setCharIdx(0);
-      setOutputIdx(-1);
-      setCommandIdx((c) => c + 1);
-      setPhase("typing");
-    }, delayBetweenCommands);
-    return () => clearTimeout(t);
-  }, [phase, delayBetweenCommands]);
-
-  useEffect(() => {
-    const interval = setInterval(() => setCursorVisible((v) => !v), 530);
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    if (contentRef.current) {
-      contentRef.current.scrollTop = contentRef.current.scrollHeight;
-    }
-  }, [lines, phase]);
-
-  const prompt = (
-    <span className="text-neutral-500">
-      <span className="text-sky-500">{username}</span>
-      <span className="text-emerald-600">:</span>
-      <span className="text-sky-400">~</span>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-terminal-demo-p8.txt

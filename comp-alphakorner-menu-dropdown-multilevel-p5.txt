@@ -1,10 +1,25 @@
-# AK DESIGN — COMPOSANT Menu déroulant multi-niveaux — PARTIE 5/5 (suite directe de comp-alphakorner-menu-dropdown-multilevel-p4.txt)
+# AK DESIGN — COMPOSANT Menu déroulant multi-niveaux — PARTIE 5/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-menu-dropdown-multilevel-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-menu-dropdown-multilevel-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<ul class="ak-ml-menu" role="menu" aria-label="Ressources">
+<li role="none"><a class="ak-ml-item" href="#" role="menuitem"><span class="ak-ml-ic"><svg viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7"/></svg></span><span class="ak-ml-lbl">Documentation<small>Guides et API</small></span></a></li>
+<li class="ak-ml-has" role="none"><button class="ak-ml-item" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false"><span class="ak-ml-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z"/></svg></span><span class="ak-ml-lbl">Apprendre<small>Vidéos et ateliers</small></span><svg class="ak-ml-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<ul class="ak-ml-menu" role="menu" aria-label="Apprendre">
+<li role="none"><a class="ak-ml-item" href="#" role="menuitem"><i class="ak-ml-dot"></i><span class="ak-ml-lbl">Débutant</span></a></li>
+<li role="none"><a class="ak-ml-item" href="#" role="menuitem"><i class="ak-ml-dot"></i><span class="ak-ml-lbl">Avancé</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="ak-ml-hide-m"><a href="#">Tarifs</a></li>
+<li class="ak-ml-hide-m"><a href="#">Contact</a></li>
+</ul>
+<button class="ak-ml-cta" type="button">Essai gratuit</button>
+</nav>
+<section class="ak-ml-hero">
+<h1>Tout votre catalogue, trois clics au plus.</h1>
 <p>Survol avec intention, clic, ou clavier : Entrée/Espace pour ouvrir, flèches ↑ ↓ → ← pour naviguer entre niveaux, Échap pour refermer.</p>
 </section>
-</div><script>(function(){var root=document.getElementById("ak-ml-root"),fine=matchMedia("(hover:hover) and (min-width:721px)"),timers=new WeakMap;function trig(li){return li.querySelector(":scope>button")}function setOpen(li,o){li.classList.toggle("is-open",o);var b=trig(li);b&&b.setAttribute("aria-expanded",o),o||[].forEach.call(li.querySelectorAll(".is-open"),function(x){setOpen(x,!1)})}function openOnly(li){[].forEach.call(li.parentNode.children,function(s){s!==li&&s.classList.contains("is-open")&&setOpen(s,!1)}),setOpen(li,!0)}function closeAll(){[].forEach.call(root.children,function(li){setOpen(li,!1)})}function items(ul){return[].slice.call(ul.querySelectorAll(":scope>li>.ak-ml-item"))}[].forEach.call(root.querySelectorAll(".ak-ml-has"),function(li){var b=trig(li),sub=li.querySelector(":scope>.ak-ml-menu");li.addEventListener("mouseenter",function(){fine.matches&&(clearTimeout(timers.get(li)),openOnly(li))}),li.addEventListener("mouseleave",function(){fine.matches&&timers.set(li,setTimeout(function(){setOpen(li,!1)},260))}),b.addEventListener("click",function(e){e.stopPropagation(),li.classList.contains("is-open")&&!fine.matches?setOpen(li,!1):openOnly(li)}),b.addEventListener("keydown",function(e){var top=li.parentNode===root;if(top&&e.key==="ArrowDown"||!top&&e.key==="ArrowRight"){e.preventDefault(),e.stopPropagation(),openOnly(li);var f=items(sub)[0];f&&requestAnimationFrame(function(){f.focus()})}})}),root.addEventListener("keydown",function(e){var el=document.activeElement;if(el.classList.contains("ak-ml-item")){var ul=el.closest(".ak-ml-menu"),list=items(ul),i=list.indexOf(el);if(e.key==="ArrowDown")e.preventDefault(),list[(i+1)%list.length].focus();else if(e.key==="ArrowUp")e.preventDefault(),list[(i-1+list.length)%list.length].focus();else if(e.key==="ArrowLeft"||e.key==="Escape"){e.preventDefault();var p=ul.parentNode;setOpen(p,!1),trig(p).focus()}}}),document.addEventListener("keydown",function(e){e.key==="Escape"&&!root.contains(document.activeElement)&&closeAll()}),document.addEventListener("click",function(e){root.contains(e.target)||closeAll()}),setTimeout(function(){var d=document.getElementById("ak-ml-demo");openOnly(d),setTimeout(function(){var a=d.querySelector(".ak-ml-menu>.ak-ml-has");openOnly(a),setTimeout(function(){openOnly(a.querySelector(".ak-ml-menu .ak-ml-has"))},260)},260)},500)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-menu-dropdown-multilevel-p6.txt

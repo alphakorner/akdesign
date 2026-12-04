@@ -1,6 +1,13 @@
-# AK DESIGN — COMPOSANT Dialogue de confirmation — PARTIE 5/5 (suite directe de comp-alphakorner-reui-alert-dialog-p4.txt)
+# AK DESIGN — COMPOSANT Dialogue de confirmation — PARTIE 5/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-alert-dialog-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-alert-dialog-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<div class="cn-ad-header"><div class="cn-ad-title">Êtes-vous sûr ?</div><div class="cn-ad-desc">Cette action ne peut pas être annulée.</div></div>
+<div class="cn-ad-footer"><button class="reui-btn" data-close>Annuler</button><button class="reui-btn solid" data-close>Continuer</button></div>
+</dialog></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Dialog imbriqué</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
 </div><script>(function(){"use strict";function wire(dialog){dialog.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){dialog.close()})}),dialog.addEventListener("click",function(e){var rect=dialog.getBoundingClientRect(),inside=e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom;inside||dialog.close()})}document.querySelectorAll("dialog.cn-alert-dialog").forEach(wire),document.getElementById("open-live").addEventListener("click",function(){var d=document.getElementById("live-dialog");d.setAttribute("data-size",document.getElementById("ctl-size").value),d.showModal()}),document.getElementById("open-usb").addEventListener("click",function(){document.getElementById("dlg-usb").showModal()}),document.getElementById("open-discard").addEventListener("click",function(){document.getElementById("dlg-discard").showModal()}),document.getElementById("open-delete").addEventListener("click",function(){document.getElementById("dlg-delete").showModal()}),document.getElementById("open-parent").addEventListener("click",function(){document.getElementById("dlg-parent").showModal()}),document.getElementById("open-nested").addEventListener("click",function(){document.getElementById("dlg-nested").showModal()});var DIALOG_ENGINE="(function(){function wire(dialog){dialog.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){dialog.close();});});dialog.addEventListener('click',function(e){var rect=dialog.getBoundingClientRect();var inside=e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom;if(!inside)dialog.close();});}document.querySelectorAll('dialog.cn-alert-dialog').forEach(wire);var OPEN_MAP=[['open-usb','dlg-usb'],['open-discard','dlg-discard'],['open-delete','dlg-delete'],['open-parent','dlg-parent'],['open-nested','dlg-nested']];OPEN_MAP.forEach(function(pair){var btn=document.getElementById(pair[0]),dlg=document.getElementById(pair[1]);if(btn&&dlg)btn.addEventListener('click',function(){dlg.showModal();});});})();";function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -17,8 +24,5 @@
 `+DIALOG_ENGINE+`
 <\/script>
 </body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-alert-dialog-p6.txt

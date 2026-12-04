@@ -1,65 +1,108 @@
-# AK DESIGN — SITE FLASH Hero Hublot d'avion — PARTIE 8/13 (suite directe de flash-aceternity-cloud-shader-plane-window-demo-p7.txt)
+# AK DESIGN — SITE FLASH Hero Hublot d'avion — PARTIE 8/15 (suite directe de https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-plane-window-demo-p7.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-plane-window-demo-p9.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+    let frame = 0;
+    let running = true;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const w = Math.max(1, Math.floor(width * dpr));
+      const h = Math.max(1, Math.floor(height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(loc.res, w, h);
+    };
+
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    resize();
+
+    const start = performance.now();
+    const draw = (now: number) => {
+      if (!running) return;
+      const p = paramsRef.current;
+      const elapsed = reduceMotion ? 0 : ((now - start) / 1000) * p.speed;
+      const cloud = parseHex(p.cloudColor);
+      const skyTop = parseHex(p.skyTopColor);
+      const skyBottom = parseHex(p.skyBottomColor);
+
+      gl.uniform1f(loc.time, elapsed);
+      gl.uniform1f(loc.count, Math.min(6, Math.max(1, p.count)));
+      gl.uniform3f(loc.cloud, cloud[0], cloud[1], cloud[2]);
+      gl.uniform3f(loc.skyTop, skyTop[0], skyTop[1], skyTop[2]);
+      gl.uniform3f(loc.skyBottom, skyBottom[0], skyBottom[1], skyBottom[2]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      frame = requestAnimationFrame(draw);
+    };
+
+    frame = requestAnimationFrame(draw);
+
+    return () => {
+      running = false;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+      gl.deleteShader(vert);
+      gl.deleteShader(frag);
+    };
+  }, []);
+
+  return (
+    <div
+      className={cn(
+        "relative h-full min-h-80 w-full overflow-hidden",
+        className,
+      )}
+    >
+      <canvas
+        ref={canvasRef}
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      />
+      {children ? (
+        <div className="relative z-10 flex h-full w-full items-center justify-center">
+          {children}
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
+
+
+
+
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return isMobile;
+}
+
+function CloudShaderPlaneWindowDemo() {
+  const isMobile = useIsMobile();
+
+  return (
+    <div className="relative h-dvh w-full overflow-hidden bg-linear-to-r from-neutral-900 via-neutral-700 to-neutral-900 px-2 pt-6 md:px-8 md:pt-10">
+      {/* plane window: black shell → dark bezel → light bezel → the view.
+          full width, rounded at the top, the bottom runs past the viewport */}
       <div className="h-[105dvh] w-full rounded-t-[56px] bg-neutral-950 p-0.5 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.9),0_12px_32px_rgba(0,0,0,0.6)] md:rounded-t-[200px]">
         <div className="relative h-full overflow-hidden rounded-t-[54px] bg-neutral-900 p-4 shadow-[inset_0_2px_4px_rgba(255,255,255,0.12),inset_0_-8px_20px_rgba(0,0,0,0.55)] md:rounded-t-[198px] md:p-8">
           {/* four dotted walls, one per edge, each rotated into the page.
                 the mitred triangle clip sits on an untransformed wrapper, so
-                the seams meet exactly in screen space — no gaps, no overlap.
-                the rotated planes inside are oversized to keep the triangles
-                covered after the perspective shrink */}
-          <div aria-hidden className="absolute inset-0">
-            <div className="absolute inset-0 [clip-path:polygon(0_0,100%_0,50%_50%)] [perspective:2000px]">
-              <div className="absolute -inset-x-1/4 inset-y-0 origin-top [transform:rotateX(-40deg)] bg-[radial-gradient(circle,rgba(255,255,255,0.2)_1px,transparent_1px)] bg-[size:16px_16px]" />
-            </div>
-            <div className="absolute inset-0 [clip-path:polygon(0_100%,100%_100%,50%_50%)] [perspective:2000px]">
-              <div className="absolute -inset-x-1/4 inset-y-0 origin-bottom [transform:rotateX(40deg)] bg-[radial-gradient(circle,rgba(255,255,255,0.2)_1px,transparent_1px)] bg-[size:16px_16px]" />
-            </div>
-            <div className="absolute inset-0 [clip-path:polygon(0_0,0_100%,50%_50%)] [perspective:2000px]">
-              <div className="absolute inset-x-0 -inset-y-1/4 origin-left [transform:rotateY(40deg)] bg-[radial-gradient(circle,rgba(255,255,255,0.2)_1px,transparent_1px)] bg-[size:16px_16px]" />
-            </div>
-            <div className="absolute inset-0 [clip-path:polygon(100%_0,100%_100%,50%_50%)] [perspective:2000px]">
-              <div className="absolute inset-x-0 -inset-y-1/4 origin-right [transform:rotateY(-40deg)] bg-[radial-gradient(circle,rgba(255,255,255,0.2)_1px,transparent_1px)] bg-[size:16px_16px]" />
-            </div>
-          </div>
-          <div className="relative h-full overflow-hidden rounded-t-[38px] bg-linear-to-t from-[#8cbfe8] to-[#3876ba] md:rounded-t-[166px]">
-            {/* clouds drift left to right; fewer clouds on phones to keep the
-                fragment shader cheap. the sky fades in softly on mount */}
-            <motion.div
-              className="absolute inset-0"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1.4, ease: "easeOut" }}
-            >
-              {/* the shader renders at half size and upscales 2x — the clouds
-                  are soft so nothing visible is lost, and the GPU does a
-                  quarter of the fragment work, which keeps the drift smooth */}
-              <div className="absolute h-1/2 w-1/2 origin-top-left scale-[2]">
-                <CloudShader
-                  speed={1}
-                  count={isMobile ? 3 : 6}
-                  className="absolute inset-0"
-                />
-              </div>
-            </motion.div>
-
-            {/* the window glass — liquid glass over the view, so the rim
-                  refraction follows the window corners. content sits above.
-                  aberration/frost stay 0 — extra filter passes over an
-                  animated backdrop are too expensive. skipped entirely on
-                  phones: a full-screen SVG backdrop filter over an animated
-                  canvas is too heavy for mobile GPUs */}
-            {!isMobile && (
-              <LiquidGlassLayer
-                className="absolute inset-0 z-[15]"
-                radius={166}
-                bevelDepth={44}
-                aberration={0}
-                frost={0}
-              />
-            )}
-
-            {/* navbar */}
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-plane-window-demo-p9.txt

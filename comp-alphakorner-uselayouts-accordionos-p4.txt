@@ -1,7 +1,25 @@
-# AK DESIGN — COMPOSANT Accordéon galerie AccordionOS — PARTIE 4/5 (suite directe de comp-alphakorner-uselayouts-accordionos-p3.txt)
+# AK DESIGN — COMPOSANT Accordéon galerie AccordionOS — PARTIE 4/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-accordionos-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-accordionos-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+r-radius:22px}.usl-sidebar{width:100%;height:auto}.usl-pill{max-width:100%}.usl-pill.is-open{width:100%}}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>AccordionOS</h1>
+<p>Port HTML/CSS/JS autonome de <code>accordionos.tsx</code> — accordéon numéroté dont chaque ligne ouverte change une grande image, avec autoplay optionnel et navigation clavier.</p>
+</div>
+<div class="reui-section">
+<h2>Démo</h2>
+<p class="reui-section-desc">Cliquez une ligne pour l'ouvrir (une seule à la fois) ; l'image de droite change en fondu. Flèches ↑/↓ ou touches 1-5 pour naviguer, Échap pour tout fermer.</p>
+<div class="reui-panel" style="display:flex;flex-direction:column;align-items:center;">
+<div class="usl-root" id="usl-root">
+<div class="usl-card">
+<div class="usl-sidebar">
+<div class="usl-items" id="usl-items"></div>
+<div class="usl-bottom-deck">
+<div class="usl-nav-stack" id="usl-nav">
 <button type="button" class="usl-nav-btn" id="usl-prev" aria-label="Précédent">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
@@ -20,6 +38,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var ITEMS=[{title:"Centrage",badge:"01",claim:"Enfoncez l'argile au centre exact du tour. Tant qu'elle vacille, rien d'autre ne tiendra.",grad:"linear-gradient(135deg,#d9c8a9,#b98d5b)"},{title:"\xC9tirage",badge:"02",claim:"Deux doigts \xE0 l'int\xE9rieur, un \xE0 l'ext\xE9rieur. Tirez lentement et r\xE9guli\xE8rement \u2014 la paroi monte ou s'effondre.",grad:"linear-gradient(135deg,#c9b6d8,#7a5a9e)"},{title:"Pr\xE9paration \xE9mail",badge:"03",claim:"Oxydes m\xE9lang\xE9s dans de petits bols, test\xE9s sur \xE9clats de carreau. Le four d\xE9cide si votre recette \xE9tait la bonne.",grad:"linear-gradient(135deg,#a9d8c8,#3f8e73)"},{title:"Tournassage",badge:"04",claim:"Le pied est taill\xE9 pendant que le bol est encore cuir-dur. Une coupe trop profonde et des mois de travail finissent au seau.",grad:"linear-gradient(135deg,#e0b8a0,#b0562e)"},{title:"Pi\xE8ces finies",badge:"05",claim:"Craquelure du refroidissement, couvercles ajust\xE9s, anses assez \xE9paisses pour le th\xE9 chaud. Le four a valid\xE9.",grad:"linear-gradient(135deg,#cfd6e0,#5c7290)"}],STATIC_GRAD="linear-gradient(135deg,#e6d8c3,#9c7b4f)",AUTOPLAY_MS=3500,itemsEl=document.getElementById("usl-items"),visualEl=document.getElementById("usl-visual"),navEl=document.getElementById("usl-nav"),counterEl=document.getElementById("usl-counter"),prevBtn=document.getElementById("usl-prev"),nextBtn=document.getElementById("usl-next"),autoplayBtn=document.getElementById("usl-autoplay"),rootEl=document.getElementById("usl-root"),activeIndex=0,autoplayOn=!0,timer=null,hovered=!1;function buildPill(item,idx){var pill=document.createElement("div");return pill.className="usl-pill",pill.tabIndex=0,pill.setAttribute("role","button"),pill.setAttribute("aria-expanded","false"),pill.innerHTML='<div class="usl-title-row"><div class="usl-icon-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div class="usl-title-wrap"><span class="usl-title-text">'+item.title+'</span><span class="usl-badge">'+item.badge+'</span></div></div><div class="usl-claim"><p>'+item.claim+"</p></div>",pill.addEventListener("click",function(){toggle(idx)}),pill.addEventListener("keydown",function(e){(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),toggle(idx))}),pill}ITEMS.forEach(function(item,idx){itemsEl.appendChild(buildPill(item,idx));var layer=document.createElement("div");layer.className="usl-img-layer",layer.dataset.index=idx;var ph=document.createElement("div");ph.className="usl-img-ph",ph.style.background=item.grad,layer.appendChild(ph),visualEl.appendChild(layer)});var staticLayer=document.createElement("div");staticLayer.className="usl-img-layer is-static";var staticPh=document.createElement("div");staticPh.className="usl-img-ph",staticPh.style.background=STATIC_GRAD,staticLayer.appendChild(staticPh),visualEl.insertBefore(staticLayer,visualEl.firstChild);function render(){var pills=itemsEl.querySelectorAll(".usl-pill");pills.forEa
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-accordionos-p5.txt

@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Dashboard 2 — PARTIE 20/20 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-sq-dashboard-2-p19.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+n(){var act=ds.stage!=="all"||ds.owner!=="all"||ds.val!=="all",h=lab("Filter by Stage")+cit("s:all","All Stages",ds.stage==="all")+STG.map(function(s){return cit("s:"+s,s,ds.stage===s)}).join("")+SEP+lab("Filter by Owner")+cit("o:all","All Owners",ds.owner==="all")+OWN.map(function(o){return cit("o:"+o[0],o[0],ds.owner===o[0])}).join("")+SEP+lab("Filter by Value")+VR.map(function(v){return cit("v:"+v[1],v[0].replace("<","&lt;"),ds.val===v[1])}).join("")+(act?SEP+it("clear",I("X","mr")+"Clear all filters","dest"):"");dd(this,h,{align:"end",w:"220px",on:function(a){if(a==="clear"){ds.q="",ds.stage=ds.owner=ds.val="all",$("dsearch").value="",ds.page=1,renderDeals();return}var k={s:"stage",o:"owner",v:"val"}[a[0]];setF(k,a.slice(2))}})},$("impBtn").onclick=function(){dd(this,it("a",mi("FileSpreadsheet","Import from CSV"))+it("b",mi("FileText","Import from Excel"))+it("c",mi("Database","Import from CRM")),{align:"end"})},$("psBtn").onclick=function(){dd(this,[10,20,30,50].map(function(n){return'<button class="di sel" data-a="'+n+'">'+n+(ds.size===n?'<span class="rchk">'+I("Check")+"</span>":"")+"</button>"}).join(""),{on:function(a){setF("size",+a)}}),openDD&&(openDD.el.style.minWidth=this.offsetWidth+"px")},renderDeals()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

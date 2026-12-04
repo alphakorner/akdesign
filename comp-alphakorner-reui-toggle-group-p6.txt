@@ -1,6 +1,23 @@
-# AK DESIGN — COMPOSANT Toggle Group reui — groupe de bascules complet — PARTIE 6/6 (suite directe de comp-alphakorner-reui-toggle-group-p5.txt)
+# AK DESIGN — COMPOSANT Toggle Group reui — groupe de bascules complet — PARTIE 6/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-toggle-group-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+<div class="reui-toggle-group" data-variant="outline" data-size="lg" data-spacing="2" role="group">
+<button type="button" class="reui-tg-item" aria-pressed="true" data-value="monthly">Mensuel</button>
+<button type="button" class="reui-tg-item" aria-pressed="false" data-value="yearly">Annuel <span class="save-pill">-20%</span></button>
+</div>
+</div>
+<div class="card">
+<p class="card-title">Filtre statut</p>
+<div class="reui-toggle-group" data-variant="outline" data-size="sm" data-spacing="2" role="group">
+<button type="button" class="reui-tg-item" aria-pressed="false" data-value="all">Tous</button>
+<button type="button" class="reui-tg-item" aria-pressed="true" data-value="active">Actifs</button>
+<button type="button" class="reui-tg-item" aria-pressed="false" data-value="done">Terminés</button>
+<button type="button" class="reui-tg-item" aria-pressed="false" data-value="archived">Archivés</button>
+</div>
+</div>
+</div>
+</section>
+<footer>reui — port statique HTML/CSS/JS · composant Toggle Group</footer>
 </div><script>(function(){"use strict";var root=document.documentElement;document.getElementById("themeBtn").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current?current==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}document.querySelectorAll(".reui-toggle-group").forEach(function(group){var multiple=group.getAttribute("data-multiple")==="true",items=Array.prototype.slice.call(group.querySelectorAll(".reui-tg-item"));items.forEach(function(item,idx){item.addEventListener("click",function(){if(multiple){var pressed=item.getAttribute("aria-pressed")==="true";item.setAttribute("aria-pressed",String(!pressed))}else items.forEach(function(i){i.setAttribute("aria-pressed",String(i===item))})}),item.addEventListener("keydown",function(e){var vertical=group.getAttribute("data-orientation")==="vertical",nextKey=vertical?"ArrowDown":"ArrowRight",prevKey=vertical?"ArrowUp":"ArrowLeft",newIdx=null;e.key===nextKey?newIdx=(idx+1)%items.length:e.key===prevKey&&(newIdx=(idx-1+items.length)%items.length),newIdx!==null&&(e.preventDefault(),items[newIdx].focus())})})});var playGroup=document.getElementById("playGroup");document.getElementById("variantSeg").addEventListener("click",function(e){var b=e.target.closest("button");b&&(this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))}),playGroup.setAttribute("data-variant",b.dataset.v))}),document.getElementById("sizeSeg").addEventListener("click",function(e){var b=e.target.closest("button");b&&(this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))}),playGroup.setAttribute("data-size",b.dataset.s))}),document.getElementById("spacingSeg").addEventListener("click",function(e){var b=e.target.closest("button");b&&(this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))}),playGroup.setAttribute("data-spacing",b.dataset.sp))})})();
 </script></body>
 </html>

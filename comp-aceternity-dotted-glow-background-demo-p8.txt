@@ -1,6 +1,107 @@
-# AK DESIGN — COMPOSANT Fond à points lumineux — PARTIE 8/8 (suite directe de comp-aceternity-dotted-glow-background-demo-p7.txt)
+# AK DESIGN — COMPOSANT Fond à points lumineux — PARTIE 8/9 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-dotted-glow-background-demo-p7.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-dotted-glow-background-demo-p9.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+      regenThrottled();
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.1 },
+    );
+    observer.observe(container);
+
+    window.addEventListener("resize", handleResize);
+    raf = requestAnimationFrame(draw);
+
+    return () => {
+      stopped = true;
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", handleResize);
+      observer.disconnect();
+      ro.disconnect();
+    };
+  }, [
+    gap,
+    radius,
+    resolvedColor,
+    resolvedGlowColor,
+    opacity,
+    backgroundOpacity,
+    speedMin,
+    speedMax,
+    speedScale,
+  ]);
+
+  return (
+    <div
+      ref={containerRef}
+      className={className}
+      style={{ position: "absolute", inset: 0 }}
+    >
+      <canvas
+        ref={canvasRef}
+        style={{ display: "block", width: "100%", height: "100%" }}
+      />
+    </div>
+  );
+};
+
+
+
+function DottedGlowBackgroundDemo() {
+  return (
+    <div className="relative flex size-60 items-end justify-end overflow-hidden rounded-md rounded-tl-3xl rounded-br-3xl rounded-bl-3xl border border-transparent px-4 shadow ring-1 shadow-black/10 ring-black/5 md:size-100 dark:shadow-white/10 dark:ring-white/5">
+      <img
+        src="https://assets.aceternity.com/logos/calcom.png"
+        alt="Cal.com logo"
+        className="absolute inset-0 z-20 m-auto size-10 md:size-20 dark:invert dark:filter"
+      />
+      <div className="relative z-20 flex w-full justify-between px-2 py-3 backdrop-blur-[2px] md:px-4">
+        <p className="text-xs font-normal text-neutral-600 md:text-sm dark:text-neutral-400">
+          The modern call scheduling app
+        </p>
+        <p className="text-xs font-normal text-neutral-600 md:text-sm dark:text-neutral-400">
+          &rarr;
+        </p>
+      </div>
+      <DottedGlowBackground
+        className="pointer-events-none mask-radial-to-90% mask-radial-at-center"
+        opacity={1}
+        gap={10}
+        radius={1.6}
+        colorLightVar="--color-neutral-500"
+        glowColorLightVar="--color-neutral-600"
+        colorDarkVar="--color-neutral-500"
+        glowColorDarkVar="--color-sky-800"
+        backgroundOpacity={0}
+        speedMin={0.3}
+        speedMax={1.6}
+        speedScale={1}
+      />
+    </div>
+  );
+}
+
+const __DemoDefault__ = DottedGlowBackgroundDemo;
+
+
+const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
+const root = ReactDOM.createRoot(document.getElementById("root"));
+try {
+  root.render(React.createElement(RootComp));
+  setTimeout(function() {
+    var r = document.getElementById("root");
+    if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
+      var first = r.firstElementChild;
+      var cls = (first && first.className) || "";
+      var isFull = /min-h-screen|h-screen|w-screen|fixed|absolute/.test(String(cls));
+      if (!isFull) {
+        r.style.display = "flex";
+        r.style.alignItems = "center";
+        r.style.justifyContent = "center";
         r.style.minHeight = "100vh";
         r.style.padding = "2rem";
       }
@@ -10,9 +111,5 @@
   document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
   console.error(e);
 }
-</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-dotted-glow-background-demo-p9.txt

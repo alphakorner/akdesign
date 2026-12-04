@@ -1,6 +1,14 @@
-# AK DESIGN — COMPOSANT Menu radial circulaire — PARTIE 4/4 (suite directe de comp-alphakorner-menu-radial-p3.txt)
+# AK DESIGN — COMPOSANT Menu radial circulaire — PARTIE 4/4 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-menu-radial-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+<li role="none"><button class="ak-rd-item" role="menuitem" style="--i:5" aria-label="Lien" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></li>
+</ul>
+<button class="ak-rd-fab" id="ak-rd-fab" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="ak-rd-menu" aria-label="Ouvrir les actions rapides">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+<span class="ak-rd-label" id="ak-rd-label" aria-hidden="true"></span>
+</div>
+<p class="ak-rd-status" id="ak-rd-status" role="status" aria-live="polite"></p>
 </main><script>(function(){var rd=document.getElementById("ak-rd"),fab=document.getElementById("ak-rd-fab"),hl=document.getElementById("ak-rd-hl"),label=document.getElementById("ak-rd-label"),status=document.getElementById("ak-rd-status"),items=[].slice.call(rd.querySelectorAll(".ak-rd-item")),n=items.length;function set(o,focus){rd.classList.toggle("is-open",o),fab.setAttribute("aria-expanded",o),fab.setAttribute("aria-label",o?"Fermer les actions rapides":"Ouvrir les actions rapides"),items.forEach(function(b){b.tabIndex=o?0:-1}),o||rd.classList.remove("has-hot"),o&&focus&&setTimeout(function(){items[0].focus()},120)}function hot(i){rd.classList.add("has-hot"),label.textContent=items[i].getAttribute("aria-label"),hl.style.transform="rotate("+(i*360/n-90-180/n)+"deg)"}fab.addEventListener("click",function(){set(!rd.classList.contains("is-open"),!1)}),fab.addEventListener("keydown",function(e){(e.key==="ArrowDown"||e.key==="ArrowRight")&&!rd.classList.contains("is-open")&&(e.preventDefault(),set(!0,!0))}),items.forEach(function(b,i){b.addEventListener("mouseenter",function(){hot(i)}),b.addEventListener("focus",function(){hot(i)}),b.addEventListener("mouseleave",function(){document.activeElement!==b&&rd.classList.remove("has-hot")}),b.addEventListener("click",function(){status.textContent="\xAB "+b.getAttribute("aria-label")+" \xBB cr\xE9\xE9(e) \u2713",set(!1),fab.focus()}),b.addEventListener("keydown",function(e){e.key==="ArrowRight"||e.key==="ArrowDown"?(e.preventDefault(),items[(i+1)%n].focus()):(e.key==="ArrowLeft"||e.key==="ArrowUp")&&(e.preventDefault(),items[(i-1+n)%n].focus())})}),document.addEventListener("keydown",function(e){e.key==="Escape"&&rd.classList.contains("is-open")&&(set(!1),fab.focus())}),document.addEventListener("pointerdown",function(e){rd.contains(e.target)||set(!1)}),setTimeout(function(){set(!0),setTimeout(function(){rd.matches(":hover")||hot(2)},700)},500)})();
 </script></body>
 </html>

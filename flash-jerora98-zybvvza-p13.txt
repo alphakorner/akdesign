@@ -1,117 +1,126 @@
-# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 13/16 (suite directe de flash-jerora98-zybvvza-p12.txt)
+# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 13/18 (suite directe de https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p12.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p14.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <path d="M16 10a4 4 0 01-8 0"/>
-        </svg>
-        Add to Cart
-      </button>
-    </div>
-  </div>
-</article>`;
-}
+  "https://images.unsplash.com/photo-1521304243632-16b1b1d1cb51?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80",
+  thumb:
+  "https://images.unsplash.com/photo-1521304243632-16b1b1d1cb51?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=80&q=60",
+  description:
+  "Your initial. Bold as you. Filter, single shot body strong single origin caffeine grounds wings milk. Aroma in cup white barista espresso medium pumpkin spice macchiato.",
+  options: [
+  {
+    id: "letter",
+    label: "Your Letter",
+    type: "text",
+    placeholder: "A",
+    maxlength: 1 }],
 
-function cartItemHTML(item) {
-  const optsText = Object.entries(item.options).
-  map(([k, v]) => `${k}: ${v}`).
-  join(" · ");
-  return `
-<li class="cart-item" data-uid="${item.uid}">
-  <div class="cart-item__img"><img src="${item.img}" alt="${item.name}"></div>
-  <div class="cart-item__info">
-    <strong>${item.name}</strong>
-    ${optsText ? `<span class="cart-item__opts">${optsText}</span>` : ""}
-    <div class="cart-item__controls">
-      <button class="qty-btn" data-uid="${item.uid}" data-delta="-1">−</button>
-      <span class="qty-val">${item.qty}</span>
-      <button class="qty-btn" data-uid="${item.uid}" data-delta="1">+</button>
-    </div>
-  </div>
-  <div class="cart-item__right">
-    <span class="cart-item__price">$${(item.price * item.qty).toFixed(2)}</span>
-    <button class="cart-item__remove" data-uid="${
-  item.uid
-  }" aria-label="Remove">✕</button>
-  </div>
-</li>`;
-}
 
-function syncCartUI(items, total, count) {
-  const badge = document.getElementById("cart-badge");
-  if (badge) {
-    badge.textContent = count;
-    badge.classList.toggle("hidden", count === 0);
-    badge.classList.remove("pop");
-    void badge.offsetWidth;
-    badge.classList.add("pop");
+  tags: ["personalised", "monogram", "gift"] },
+
+{
+  id: 8,
+  name: "The Traveler",
+  slug: "the-traveler",
+  category: "travel",
+  price: 25,
+  shipping: "standard",
+  badge: null,
+  img:
+  "https://images.unsplash.com/photo-1666779484261-1e171bc19dcd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80",
+  thumb:
+  "https://images.unsplash.com/photo-1666779484261-1e171bc19dcd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=80&q=60",
+  description:
+  "Your coffee. Your road. Your rules. Spoon seasonal cream sit froth cup half and half chicory irish cinnamon shop organic cup body. Mazagran, froth grinder filter a aroma caffeine, cup extraction dark.",
+  options: [
+  {
+    id: "finish",
+    label: "Finish",
+    type: "select",
+    choices: [
+    { value: "coppertone", label: "Coppertone" },
+    { value: "silvertone", label: "Silvertone" },
+    { value: "matte-black", label: "Matte Black" }] }],
+
+
+
+  tags: ["travel", "insulated", "everyday"] }];
+
+
+
+// ── CART STATE ────────────────────────────────────────────────────
+const Cart = (() => {
+  const state = { items: [], listeners: [] };
+
+  const getItems = () => [...state.items];
+  const getTotal = () => state.items.reduce((s, i) => s + i.price * i.qty, 0);
+  const getCount = () => state.items.reduce((s, i) => s + i.qty, 0);
+
+  function addItem(product, selectedOptions = {}) {
+    const optKey = JSON.stringify(selectedOptions);
+    const existing = state.items.find(
+    i => i.id === product.id && JSON.stringify(i.options) === optKey);
+
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      state.items.push({
+        uid: `${product.id}-${Date.now()}`,
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        img: product.thumb,
+        options: selectedOptions,
+        qty: 1 });
+
+    }
+    notify();
   }
-  const empty = document.getElementById("drawer-empty");
-  const list = document.getElementById("drawer-items");
-  const foot = document.getElementById("drawer-foot");
-  const dc = document.getElementById("drawer-count");
-  const dtotal = document.getElementById("drawer-total");
-  if (!list) return;
-  if (dc) dc.textContent = count;
-  if (dtotal) dtotal.textContent = `$${total.toFixed(2)}`;
-  if (items.length === 0) {
-    empty.style.display = "flex";
-    list.style.display = "none";
-    if (foot) foot.style.display = "none";
-  } else {
-    empty.style.display = "none";
-    list.style.display = "block";
-    if (foot) foot.style.display = "flex";
-    list.innerHTML = items.map(cartItemHTML).join("");
-    document.querySelectorAll(".qty-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const uid = btn.dataset.uid,
-        delta = parseInt(btn.dataset.delta);
-        const item = Cart.getItems().find(i => i.uid === uid);
-        if (item) Cart.updateQty(uid, item.qty + delta);
-      });
-    });
-    document.querySelectorAll(".cart-item__remove").forEach(btn => {
-      btn.addEventListener("click", () => Cart.removeItem(btn.dataset.uid));
-    });
-  }
-}
 
-function showToast(msg) {
-  const existing = document.querySelector(".toast");
-  if (existing) existing.remove();
-  const t = document.createElement("div");
-  t.className = "toast";
-  t.textContent = msg;
-  document.body.appendChild(t);
-  requestAnimationFrame(() => t.classList.add("toast--in"));
-  setTimeout(() => {
-    t.classList.remove("toast--in");
-    setTimeout(() => t.remove(), 400);
-  }, 2200);
-}
-
-function renderModal(product) {
-  const opts = product.options.map(o => optionHTML(o, product.id)).join("");
-  return `
-<div id="modal-backdrop" class="modal-backdrop">
-  <div class="modal" role="dialog" aria-label="${product.name}">
-    <button class="modal__close" id="modal-close" aria-label="Close">✕</button>
-    <div class="modal__img">
-      <img src="${product.img}" alt="${product.name}">${badgeHTML(
-  product.badge)
+  function removeItem(uid) {
+    state.items = state.items.filter(i => i.uid !== uid);
+    notify();
   }
-    </div>
-    <div class="modal__body">
-      <span class="modal__cat">${product.category}</span>
-      <h2 class="modal__name">${product.name}</h2>
-      <p class="modal__desc">${product.description}</p>
-      <div class="modal__tags">${product.tags.
-  map(t => `<span class="tag">#${t}</span>`).
-  join("")}</div>
-      ${opts ? `<div class="modal__opts">${opts}</div>` : ""}
-      <div class="modal__footer">
+
+  function updateQty(uid, qty) {
+    const item = state.items.find(i => i.uid === uid);
+    if (!item) return;
+    if (qty < 1) removeItem(uid);else
+    {
+      item.qty = qty;
+      notify();
+    }
+  }
+
+  function clearCart() {
+    state.items = [];
+    notify();
+  }
+
+  function subscribe(fn) {
+    state.listeners.push(fn);
+  }
+
+  function notify() {
+    state.listeners.forEach(fn => fn(getItems(), getTotal(), getCount()));
+  }
+
+  return {
+    getItems,
+    getTotal,
+    getCount,
+    addItem,
+    removeItem,
+    updateQty,
+    clearCart,
+    subscribe };
+
+})();
+
+// ── UI HELPERS ────────────────────────────────────────────────────
+function badgeHTML(badge) {
+  if (!badge) return "";
+  let cls = "badge";
+  if (badge.includes("Free")) cls += " badge--free";else
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p14.txt

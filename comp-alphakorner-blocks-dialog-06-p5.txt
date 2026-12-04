@@ -1,6 +1,23 @@
-# AK DESIGN — COMPOSANT Dialogue avec bascule de confidentialité — PARTIE 5/5 (suite directe de comp-alphakorner-blocks-dialog-06-p4.txt)
+# AK DESIGN — COMPOSANT Dialogue avec bascule de confidentialité — PARTIE 5/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-06-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+<input class="blk-input" id="d6-name" name="workspace-name" type="text" placeholder="Mon espace de travail" required>
+<p class="blk-error-text" id="d6-error">Le nom de l'espace de travail est requis.</p>
+</div>
+<button class="reui-btn solid" type="submit" style="width:100%;margin-top:4px;">Créer l'espace de travail</button>
+</div>
+</form>
+<div class="blk-d6-band">
+<div class="blk-switch-row">
+<button type="button" class="blk-switch" id="d6-switch" role="switch" aria-checked="false" aria-labelledby="d6-switch-label">
+<span class="blk-switch-knob"></span>
+</button>
+<div class="blk-switch-text">
+<strong id="d6-switch-label">Rendre l'espace de travail privé</strong>
+<p>Seules les personnes invitées peuvent y accéder ou le consulter.</p>
+</div>
+</div>
+</div>
 </dialog><script>(function(){"use strict";function blkWireDialog(dialog,opts){opts=opts||{};function reduceMotion(){return window.matchMedia("(prefers-reduced-motion: reduce)").matches}function open(){typeof dialog.showModal=="function"&&dialog.showModal(),requestAnimationFrame(function(){requestAnimationFrame(function(){dialog.classList.add("show")})}),opts.onOpen&&opts.onOpen()}function close(){dialog.classList.remove("show");var delay=reduceMotion()?0:160;setTimeout(function(){try{dialog.close()}catch{}},delay),opts.onClose&&opts.onClose()}return dialog.querySelectorAll("[data-close]").forEach(function(btn){btn.addEventListener("click",function(e){e.preventDefault(),close()})}),dialog.addEventListener("cancel",function(e){e.preventDefault(),close()}),dialog.addEventListener("click",function(e){var rect=dialog.getBoundingClientRect(),inside=e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom;inside||close()}),{open,close}}var d6=document.getElementById("dlg-6"),d6switch=document.getElementById("d6-switch");d6switch.addEventListener("click",function(){var checked=d6switch.getAttribute("aria-checked")==="true";d6switch.setAttribute("aria-checked",checked?"false":"true")});var w6=blkWireDialog(d6,{onOpen:function(){document.getElementById("d6-name").value="",document.getElementById("d6-name").classList.remove("err"),document.getElementById("d6-error").classList.remove("show"),d6switch.setAttribute("aria-checked","false")}});document.getElementById("open-d6").addEventListener("click",w6.open),document.getElementById("d6-form").addEventListener("submit",function(e){e.preventDefault();var input=document.getElementById("d6-name"),err=document.getElementById("d6-error");if(input.value.trim().length===0){input.classList.add("err"),err.classList.add("show"),input.focus();return}input.classList.remove("err"),err.classList.remove("show"),w6.close()})})();
 </script></body>
 </html>

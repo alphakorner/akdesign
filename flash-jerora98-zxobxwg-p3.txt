@@ -1,7 +1,63 @@
-# AK DESIGN — SITE FLASH Smart Lighting Landing Page — PARTIE 3/11 (suite directe de flash-jerora98-zxobxwg-p2.txt)
+# AK DESIGN — SITE FLASH Smart Lighting Landing Page — PARTIE 3/13 (suite directe de https://alphakorner.github.io/akdesign/flash-jerora98-zxobxwg-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jerora98-zxobxwg-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+	left: 50%;
+	width: 8px;
+	height: 8px;
+	background: var(--amber);
+	border-radius: 50%;
+	transform: translateX(-50%);
+}
+.hero-ring-2 {
+	position: absolute;
+	top: 60%;
+	left: 50%;
+	width: 520px;
+	height: 520px;
+	border: 1px dashed rgba(245, 201, 122, 0.05);
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+	animation: rotate-ring 60s linear infinite reverse;
+	pointer-events: none;
+	z-index: 1;
+}
+@keyframes rotate-ring {
+	to {
+		transform: translate(-50%, -50%) rotate(360deg);
+	}
+}
+
+/* Particle dots */
+.particles {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+}
+.particle {
+	position: absolute;
+	width: 2px;
+	height: 2px;
+	background: var(--amber);
+	border-radius: 50%;
+	opacity: 0;
+	animation: float-particle linear infinite;
+}
+@keyframes float-particle {
+	0% {
+		opacity: 0;
+		transform: translateY(0) scale(0);
+	}
+	10% {
+		opacity: 0.6;
+		transform: translateY(-10px) scale(1);
+	}
+	90% {
+		opacity: 0.3;
+	}
+	100% {
+		opacity: 0;
 		transform: translateY(-200px) scale(0.5);
 	}
 }
@@ -129,85 +185,5 @@ main p {
 	position: absolute;
 	bottom: 36px;
 	left: 50%;
-	transform: translateX(-50%);
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 8px;
-	color: var(--text-dim);
-	font-size: 10px;
-	letter-spacing: 0.15em;
-	text-transform: uppercase;
-	opacity: 0;
-	animation: fade-up 0.6s 1.2s forwards;
-	z-index: 2;
-}
-.scroll-line {
-	width: 1px;
-	height: 48px;
-	background: linear-gradient(to bottom, var(--amber-dim), transparent);
-	animation: scroll-line 2s ease-in-out infinite;
-}
-@keyframes scroll-line {
-	0%,
-	100% {
-		opacity: 0.4;
-		transform: scaleY(1);
-	}
-	50% {
-		opacity: 1;
-		transform: scaleY(0.6);
-	}
-}
-
-/* ─── MARQUEE STRIP ─── */
-.marquee-strip {
-	overflow: hidden;
-	border-top: 1px solid var(--border);
-	border-bottom: 1px solid var(--border);
-	padding: 14px 0;
-	background: var(--bg2);
-}
-.marquee-inner {
-	display: flex;
-	gap: 0;
-	white-space: nowrap;
-	animation: marquee 22s linear infinite;
-}
-.marquee-inner span {
-	font-size: 11px;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
-	color: var(--text-dim);
-	padding: 0 40px;
-}
-.marquee-inner span.accent {
-	color: var(--amber);
-}
-@keyframes marquee {
-	to {
-		transform: translateX(-50%);
-	}
-}
-
-/* ─── SECTION COMMONS ─── */
-section {
-	padding: 120px 24px;
-}
-.container {
-	max-width: 1100px;
-	margin: 0 auto;
-}
-.section-label {
-	font-size: 10px;
-	letter-spacing: 0.3em;
-	text-transform: uppercase;
-	color: var(--amber);
-	margin-bottom: 16px;
-	display: flex;
-	align-items: center;
-	gap: 12px;
-}
-.section-label::before {
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-jerora98-zxobxwg-p4.txt

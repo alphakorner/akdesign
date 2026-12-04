@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Gantt — PARTIE 7/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-gantt-p6.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+-drag.origWidth,newLeft=Math.min(Math.max(drag.origLeft+deltaX,0),maxLeft);drag.bar.style.left=newLeft+"px",drag.liveLeft=newLeft}else{var newWidth=Math.max(pxPerDay(),drag.origWidth+deltaX);drag.bar.style.width=newWidth+"px",drag.liveWidth=newWidth}}}),document.addEventListener("pointerup",function(){if(drag){var task=drag.task;if(drag.type==="move"&&typeof drag.liveLeft=="number"){var dayDelta=Math.round((drag.liveLeft-drag.origLeft)/pxPerDay());dayDelta!==0&&(task.start=addDays(task.start,dayDelta),task.end=addDays(task.end,dayDelta))}else if(drag.type==="resize"&&typeof drag.liveWidth=="number"){var durationDays=Math.max(1,Math.round(drag.liveWidth/pxPerDay()));task.end=addDays(task.start,durationDays-1)}drag.bar.classList.remove("is-dragging"),drag=null,render()}}),document.getElementById("kib-gantt-scale").addEventListener("click",function(e){var btn=e.target.closest("button[data-scale]");btn&&(currentScale=btn.getAttribute("data-scale"),this.querySelectorAll("button").forEach(function(b){b.classList.toggle("is-active",b===btn)}),render())}),render()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

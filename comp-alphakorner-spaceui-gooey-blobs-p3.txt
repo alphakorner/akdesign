@@ -1,6 +1,15 @@
-# AK DESIGN — COMPOSANT Formes gluantes déplaçables — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-gooey-blobs-p2.txt)
+# AK DESIGN — COMPOSANT Formes gluantes déplaçables — PARTIE 3/3 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-gooey-blobs-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+<p>Port HTML/CSS/JS autonome de <code>su__gooey-blobs.tsx</code> — deux formes fusionnent visuellement grâce à un filtre SVG gooey (flou gaussien + matrice de couleur à fort contraste alpha). La grande forme se déploie automatiquement ; les deux blobs restent déplaçables à la souris/au doigt et reviennent élastiquement à leur position.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<div class="reui-panel">
+<div class="su-gooey-stage" id="gooey-1">
+<svg class="su-gooey-stage" style="position:absolute;width:0;height:0;" aria-hidden="true">
+<filter id="gooFilter1">
+<feGaussianBlur in="SourceGraphic" stdDeviation="4.4" result="blur"/>
 <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -7" result="goo"/>
 <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
 </filter>

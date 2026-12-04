@@ -1,49 +1,38 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 29/34 (suite directe de flash-mindset-changer-ypwejrm-p28.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 29/39 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p28.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p30.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                                    <button onClick={() => setActiveTab('orders')} className={`px-6 py-4 text-left font-medium flex items-center gap-3 transition-colors ${activeTab === 'orders' ? 'bg-orange-50 dark:bg-gray-700 text-orange-600' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}>
-                                        <ShoppingBagIcon /> Orders
-                                    </button>
-                                    <button onClick={() => setActiveTab('settings')} className={`px-6 py-4 text-left font-medium flex items-center gap-3 transition-colors ${activeTab === 'settings' ? 'bg-orange-50 dark:bg-gray-700 text-orange-600' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}>
-                                        <GearIcon /> Settings
-                                    </button>
-                                </nav>
+                            <div className="grid grid-cols-2 gap-4 mb-8 p-4 bg-gray-50 rounded-xl border border-gray-100"><div><span className="block text-sm text-gray-500 mb-1">Brand</span><span className="font-medium text-gray-900">{product.specs?.brand || 'Generic'}</span></div><div><span className="block text-sm text-gray-500 mb-1">Color</span><span className="font-medium text-gray-900">{product.specs?.color || 'Standard'}</span></div></div>
+                            <div className="flex flex-col gap-4">
+                                 <div className="w-full"><SlideButton onClick={() => onAddToCart(product, 1)} initialLabel="Slide to Add to Cart" successLabel="Added to Cart!" /></div>
+                                 <div className="flex gap-4"><button onClick={handleOrderClick} className="flex-1 bg-black text-white font-bold h-[64px] rounded-xl hover:bg-gray-800 transition-colors shadow-lg shadow-gray-200">Buy Now</button><button onClick={() => onToggleWishlist(product)} className={`px-4 py-3 h-[64px] w-[64px] border-2 rounded-xl flex items-center justify-center gap-2 font-medium transition-all ${isInWishlist ? 'border-red-200 bg-red-50 text-red-600' : 'border-gray-200 hover:border-gray-300 text-gray-700'}`}><HeartIcon c="w-6 h-6" f={isInWishlist} /></button></div>
                             </div>
                         </div>
+                    </div>
+                    <ReviewsSection reviews={product.reviews} />
+                    {/* Assuming FeaturedProductsSection relies on static 'popular' array - would need passing all products */}
+                     <div className="mt-16 md:mt-24">
+                        <div className="flex flex-col items-start mb-8"><p className="text-2xl md:text-3xl font-bold text-gray-900">Related Products</p><div className="w-20 h-1 bg-orange-600 mt-3 rounded-full" /></div>
+                    </div>
+                    {showBuyNowModal && <BuyNowModal product={product} onClose={() => setShowBuyNowModal(false)} onPlaceOrder={confirmOrder} />}
+                </main>
+            );
+        };
 
-                        {/* Content Area */}
-                        <div className="flex-1">
-                            {activeTab === 'profile' && (
-                                <div className="space-y-6">
-                                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-                                        <div className="flex items-center gap-6 mb-6">
-                                            <ProfileIcon c="w-20 h-20" src={user.profilePicture} />
-                                            <div>
-                                                <h2 className="text-xl font-bold text-gray-900 dark:text-white">{user.name}</h2>
-                                                <p className="text-gray-500 dark:text-gray-400">{user.email}</p>
-                                            </div>
-                                        </div>
-                                        <button onClick={() => setShowProfileModal(true)} className="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors">Edit Profile</button>
-                                    </div>
-                                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-                                        <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Device Information</h3>
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                            <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg flex items-center gap-3">
-                                                <DesktopComputerIcon c="w-6 h-6 text-gray-500" />
-                                                <div><p className="text-sm text-gray-500 dark:text-gray-400">Operating System</p><p className="font-medium text-gray-900 dark:text-white">{deviceInfo.os}</p></div>
-                                            </div>
-                                            <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg flex items-center gap-3">
-                                                <ShieldCheckIcon c="w-6 h-6 text-gray-500" />
-                                                <div><p className="text-sm text-gray-500 dark:text-gray-400">Browser</p><p className="font-medium text-gray-900 dark:text-white">{deviceInfo.browser}</p></div>
-                                            </div>
-                                        </div>
-                                        <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">Last seen: {deviceInfo.lastSeen}</p>
-                                    </div>
-                                </div>
-                            )}
+        const CartPage = ({ cartItems, onUpdateQuantity, onRemoveItem, onNavigate, onPlaceOrder }) => {
+            const subtotal = cartItems.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
+            const tax = subtotal * 0.02;
+            const total = subtotal + tax;
+            const totalItems = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+            
+            const handleCheckout = () => { onPlaceOrder(cartItems); };
 
-                            {activeTab === 'orders' && (
-                                <div className="space-y-4">
+            return (
+                <main className="max-w-screen-xl mx-auto px-4 my-8 md:my-12">
+                    <div className="grid lg:grid-cols-3 gap-8 md:gap-12">
+                        <div className="lg:col-span-2">
+                            <div className="flex justify-between items-baseline border-b pb-4 mb-6"><h1 className="text-2xl md:text-3xl font-bold text-gray-900">Your <span className="text-orange-600">Cart</span></h1><span className="text-gray-500 font-medium">{totalItems} Items</span></div>
+                            <div className="hidden md:grid grid-cols-6 text-gray-500 font-medium text-sm mb-4 px-2"><h2 className="col-span-3">Product Details</h2><h2 className="text-center">Price</h2><h2 className="text-center">Quantity</h2><h2 className="text-right">Subtotal</h2></div>
+                            {cartItems.length === 0 ? (
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p30.txt

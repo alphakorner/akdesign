@@ -1,6 +1,19 @@
-# AK DESIGN — COMPOSANT Anneau de Progression — PARTIE 5/5 (suite directe de comp-alphakorner-oxygen-progress-ring-p4.txt)
+# AK DESIGN — COMPOSANT Anneau de Progression — PARTIE 5/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-progress-ring-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+c.className="reui-variant-source",src.textContent=`<div class="oxy-ring-wrap" style="width:140px;height:140px;">
+  <svg class="oxy-ring-svg" width="140" height="140">
+    <circle class="oxy-ring-track" cx="70" cy="70" r="60" stroke-width="10"/>
+    <circle class="oxy-ring-bar" cx="70" cy="70" r="60" stroke-width="10" stroke="`+COLORS[name].stroke+'" stroke-dasharray="377" stroke-dashoffset="'+(377-values[i]/100*377)+`"/>
+  </svg>
+  <div class="oxy-ring-center">
+    <span class="oxy-ring-percent oxy-in">`+values[i]+`%</span>
+    <span class="oxy-ring-label">Epoch Sync</span>
+  </div>
+</div>
+<style>
+.oxy-ring-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;}
+.oxy-ring-svg{transform:rotate(-90deg);}
 .oxy-ring-track{fill:none;stroke:#e4e4e7;}
 .oxy-ring-bar{fill:none;stroke-linecap:round;}
 .oxy-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}

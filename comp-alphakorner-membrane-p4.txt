@@ -1,7 +1,24 @@
-# AK DESIGN — COMPOSANT Membrane — PARTIE 4/5 (suite directe de comp-alphakorner-membrane-p3.txt)
+# AK DESIGN — COMPOSANT Membrane — PARTIE 4/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-membrane-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-membrane-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<ellipse cx="6"  cy="24" rx="3.4" ry="7.2" transform="rotate(-38 6 24)"/>
+<ellipse cx="14" cy="21" rx="3"   ry="6.4" transform="rotate(28 14 21)"/>
+<ellipse cx="8"  cy="36" rx="3.4" ry="7.2" transform="rotate(-52 8 36)"/>
+<ellipse cx="16" cy="33" rx="3"   ry="6.4" transform="rotate(20 16 33)"/>
+<ellipse cx="13" cy="47" rx="3.2" ry="7"   transform="rotate(-62 13 47)"/>
+<ellipse cx="21" cy="44" rx="2.8" ry="6"   transform="rotate(12 21 44)"/>
+<ellipse cx="22" cy="57" rx="3"   ry="6.4" transform="rotate(-72 22 57)"/>
+<ellipse cx="29" cy="53" rx="2.6" ry="5.6" transform="rotate(4 29 53)"/>
+</svg>
+</div>
+<!-- Titre -->
+<h1 class="title" data-reveal style="--i:1">Touch the <span class="title__hl">invisible</span></h1>
+<!-- Sous-titre -->
+<p class="subtitle" data-reveal style="--i:2">A living surface that responds to your presence. Move your cursor. Click to press deeper.</p>
+<!-- Boutons -->
+<div class="actions" data-reveal style="--i:3">
+<a class="btn btn--primary" href="#" aria-label="Get this section">Get this section</a>
 <a class="btn btn--secondary" href="#" aria-label="View code">View code</a>
 </div>
 <!-- Preuve sociale (photos distantes + dégradé de repli) -->
@@ -16,6 +33,5 @@
 <span><strong>2,400+</strong> creators joined</span>
 </div>
 </div>
-</main><script>(function(){"use strict";var COLS=50,ROWS=30,SPRING=.025,DAMPING=.93,SPREAD=.18,HOVER_RADIUS=130,HOVER_FORCE=15,PRESS_RADIUS=200,PRESS_FORCE=30,STEP=1e3/60,hero=document.getElementById("hero"),canvas=document.getElementById("mesh"),ctx=canvas.getContext("2d"),mq=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null,reduced=!!(mq&&mq.matches),W=0,H=0,dpr=1,verts=[],maxDist=1,mouse={x:-9999,y:-9999,inside:!1,pressing:!1},frame=0,raf=0,last=0,acc=0;function forceScale(){return reduced?.4:1}function buildGrid(){verts=new Array(COLS*ROWS);for(var sx=W/(COLS-1),sy=H/(ROWS-1),r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){var x=c*sx,y=r*sy;verts[r*COLS+c]={x,y,restX:x,restY:y,vx:0,vy:0,offsetZ:0,velZ:0,col:c,row:r}}maxDist=Math.hypot(W/2,H/2)||1}function resize(){var w=hero.clientWidth,h=hero.clientHeight;!w||!h||(dpr=Math.min(window.devicePixelRatio||1,2),!(w===W&&h===H&&canvas.width===Math.round(w*dpr))&&(W=w,H=h,canvas.width=Math.round(W*dpr),canvas.height=Math.round(H*dpr),ctx.setTransform(dpr,0,0,dpr,0,0),buildGrid(),reduced&&draw()))}function step(){var t=frame/60,fs=forceScale(),radius=mouse.pressing?PRESS_RADIUS:HOVER_RADIUS,strength=(mouse.pressing?PRESS_FORCE:HOVER_FORCE)*fs,n=verts.length,i,v;for(i=0;i<n;i++){v=verts[i];var breathe=Math.sin(t*.6+v.col*.15+v.row*.12)*2;v.velZ+=(breathe-v.offsetZ)*.002;var dx=v.x-mouse.x,dy=v.y-mouse.y,d2=dx*dx+dy*dy;if(d2<radius*radius&&d2>1e-4){var dist=Math.sqrt(d2),force=(1-dist/radius)*strength;v.vx+=dx/dist*force*.12,v.vy+=dy/dist*force*.12,v.velZ+=force*.4}v.vx+=(v.restX-v.x)*SPRING,v.vy+=(v.restY-v.y)*SPRING,v.velZ-=v.offsetZ*SPRING*1.5,v.vx*=DAMPING,v.vy*=DAMPING,v.velZ*=DAMPING,v.x+=v.vx,v.y+=v.vy,v.offsetZ+=v.velZ}for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){v=verts[r*COLS+c];var z=v.offsetZ,acc2=0;c>0&&(acc2+=verts[r*COLS+c-1].offsetZ-z),c<COLS-1&&(acc2+=verts[r*COLS+c+1].offsetZ-z),r>0&&(acc2+=verts[(r-1)*COLS+c].offsetZ-z),r<ROWS-1&&(acc2+=verts[(r+1)*COLS+c].offsetZ-z),v.velZ+=acc2*SPREAD}frame++}function draw(){ctx.clearRect(0,0,W,H);var cx=W/2,cy=H/2,zoneW=W*.35,zoneH=H*.35,r,c,v,i;for(ctx.lineWidth=.5,ctx.strokeStyle="rgba(255,255,255,0.018)",ctx.beginPath(),r=0;r<ROWS;r++)for(c=0;c<COLS;c++){v=verts[r*COLS+c];var sy=v.y-v.offsetZ*.3;if(c<COLS-1){var h=verts[r*COLS+c+1];ctx.moveTo(v.x,sy),ctx.lineTo(h.x,h.y-h.offsetZ*.3)}if(r<ROWS-1){var b=verts[(r+1)*COLS+c];ctx.moveTo(v.x,sy),ctx.lineTo(b.x,b.y-b.offsetZ*.3)}}ctx.stroke();var dim=mouse.inside;for(i=0;i<verts.length;i++){v=verts[i];var px=v.x,py=v.y-v.offsetZ*.3,ddx=v.x-v.restX,ddy=v.y-v.restY,disp=Math.sqrt(ddx*ddx+ddy*ddy+v.offsetZ*v.offsetZ),dc=Math.hypot(v.restX-cx,v.restY-cy),cf=Math.pow(1-Math.min(1,dc/maxDist*1.4),1.5),cr=130+115*cf,cg=130+105*cf,cb=140+70*cf;if(disp>3){var k=Math.min(
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-membrane-p5.txt

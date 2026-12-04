@@ -1,6 +1,75 @@
-# AK DESIGN — SITE FLASH Get Inspired — Showcase — PARTIE 7/7 (suite directe de flash-mindset-changer-lerrgmr-p6.txt)
+# AK DESIGN — SITE FLASH Get Inspired — Showcase — PARTIE 7/8 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-lerrgmr-p6.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-lerrgmr-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+                        secondary: "hsl(var(--secondary))",
+                        "secondary-foreground": "hsl(var(--secondary-foreground))",
+                        muted: "hsl(var(--muted))",
+                        "muted-foreground": "hsl(var(--muted-foreground))",
+                        accent: "hsl(var(--accent))",
+                        "accent-foreground": "hsl(var(--accent-foreground))",
+                        border: "hsl(var(--border))",
+                        input: "hsl(var(--input))",
+                        ring: "hsl(var(--ring))",
+                        "hero-subtitle": "hsl(var(--hero-subtitle))",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Instrument Serif', 'serif'],
+                    }
+                }
+            }
+        }
+
+document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Fade Up Animations (Intersection Observer)
+            const fadeElements = document.querySelectorAll('.fade-up');
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        fadeObserver.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -100px 0px', threshold: 0.1 });
+            
+            fadeElements.forEach(el => fadeObserver.observe(el));
+
+            // 2. Scroll-Driven Word-by-Word Reveal
+            const prepareRevealText = (selector, highlightWords) => {
+                const el = document.querySelector(selector);
+                if (!el) return;
+                
+                const text = el.innerText;
+                el.innerHTML = '';
+                const words = text.split(' ');
+                
+                words.forEach(word => {
+                    const span = document.createElement('span');
+                    // Remove punctuation for exact word matching
+                    const cleanWord = word.replace(/[.,—]/g, ''); 
+                    
+                    span.textContent = word + ' ';
+                    span.className = 'reveal-word opacity-15 inline-block';
+                    
+                    if (highlightWords.includes(cleanWord)) {
+                        span.style.color = 'hsl(var(--foreground))';
+                    }
+                    
+                    el.appendChild(span);
+                });
+            };
+
+            // Prepare paragraphs based on instructions
+            prepareRevealText('#reveal-text-1', ['curiosity', 'meets', 'clarity']);
+            prepareRevealText('#reveal-text-2', []);
+
+            const container = document.querySelector('.scroll-reveal-container');
+            const allWords = container.querySelectorAll('.reveal-word');
+
+            window.addEventListener('scroll', () => {
+                const rect = container.getBoundingClientRect();
                 const windowHeight = window.innerHeight;
                 
                 // Calculate progress mapping (start revealing when element enters view)
@@ -10,33 +79,5 @@
                 let progress = (start - rect.top) / (start - end);
                 progress = Math.max(0, Math.min(1, progress));
 
-                const wordsToReveal = Math.floor(progress * allWords.length);
-
-                allWords.forEach((word, index) => {
-                    if (index < wordsToReveal) {
-                        word.style.opacity = '1';
-                    } else {
-                        word.style.opacity = '0.15';
-                    }
-                });
-            });
-
-            // 3. Initialize HLS.js for CTA Background Video
-            const video = document.getElementById('cta-video');
-            const videoSrc = 'https://stream.mux.com/8wrHPCX2dC3msyYU9ObwqNdm00u3ViXvOSHUMRYSEe5Q.m3u8';
-            
-            if (Hls.isSupported()) {
-                const hls = new Hls();
-                hls.loadSource(videoSrc);
-                hls.attachMedia(video);
-            }
-            // Fallback for native HLS support (Safari)
-            else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-                video.src = videoSrc;
-            }
-        });
-</script>
-</body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-lerrgmr-p8.txt

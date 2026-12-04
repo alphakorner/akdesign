@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Event Calendar — PARTIE 6/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-event-calendar-p5.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+r(function(ev){return ev.end>=today}).sort(function(a,b){return a.start-b.start}).slice(0,6);upcoming.forEach(function(ev){var row=document.createElement("div");row.className="reui-agenda-row";var dateLabel=ev.start.getDate()+" "+MONTHS[ev.start.getMonth()].slice(0,3);dayDiff(ev.start,ev.end)>0&&(dateLabel+=" \u2192 "+ev.end.getDate()+" "+MONTHS[ev.end.getMonth()].slice(0,3)),row.innerHTML='<span class="reui-agenda-dot" style="background:'+ev.color+';"></span><span class="reui-agenda-date">'+dateLabel+'</span><span class="reui-agenda-title-txt">'+ev.title+"</span>",host.appendChild(row)}),upcoming.length||(host.innerHTML='<p style="font-size:12px;color:var(--muted-foreground);">Aucun \xE9v\xE9nement \xE0 venir.</p>')}document.getElementById("calPrev").addEventListener("click",function(){viewDate=new Date(viewDate.getFullYear(),viewDate.getMonth()-1,1),renderMonth()}),document.getElementById("calNext").addEventListener("click",function(){viewDate=new Date(viewDate.getFullYear(),viewDate.getMonth()+1,1),renderMonth()}),document.getElementById("calToday").addEventListener("click",function(){viewDate=new Date(today.getFullYear(),today.getMonth(),1),renderMonth()}),renderWeekdayHeader(),renderLegend(),renderMonth(),renderAgenda()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

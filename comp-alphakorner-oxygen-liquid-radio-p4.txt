@@ -1,7 +1,29 @@
-# AK DESIGN — COMPOSANT Sélecteur radio liquide — PARTIE 4/6 (suite directe de comp-alphakorner-oxygen-liquid-radio-p3.txt)
+# AK DESIGN — COMPOSANT Sélecteur radio liquide — PARTIE 4/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-liquid-radio-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-liquid-radio-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise" />
+<feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="12" xChannelSelector="R" yChannelSelector="B" result="displaced" />
+</filter>
+</defs>
+</svg>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Token sélectionné</label>
+<select id="ctl-token">
+<option value="sol" selected>SOL</option>
+<option value="usdc">USDC</option>
+<option value="bonk">BONK</option>
+</select>
+</div>
+</div>
+<div class="reui-panel oxy-demo-card">
+<div class="oxy-liquid-outer">
+<div class="oxy-liquid-group" id="live-liquid" data-state="sol">
+<div class="oxy-liquid-fill"></div>
+<label class="oxy-liquid-label active" data-value="sol">SOL<input type="radio" name="live-liquid-token" value="sol" checked></label>
+<label class="oxy-liquid-label" data-value="usdc">USDC<input type="radio" name="live-liquid-token" value="usdc"></label>
 <label class="oxy-liquid-label" data-value="bonk">BONK<input type="radio" name="live-liquid-token" value="bonk"></label>
 </div>
 </div>
@@ -40,24 +62,5 @@
     &lt;div class="oxy-liquid-fill"&gt;&lt;/div&gt;
     &lt;label class="oxy-liquid-label active" data-value="sol" onclick="oxyLiquidSelect(this)"&gt;SOL&lt;input type="radio" name="liquid-token" value="sol" checked&gt;&lt;/label&gt;
     &lt;label class="oxy-liquid-label" data-value="usdc" onclick="oxyLiquidSelect(this)"&gt;USDC&lt;input type="radio" name="liquid-token" value="usdc"&gt;&lt;/label&gt;
-    &lt;label class="oxy-liquid-label" data-value="bonk" onclick="oxyLiquidSelect(this)"&gt;BONK&lt;input type="radio" name="liquid-token" value="bonk"&gt;&lt;/label&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;style&gt;
-.oxy-liquid-outer{display:inline-flex;height:36px;border-radius:10px;background:rgba(228,228,231,.5);padding:2px;}
-.oxy-liquid-group{position:relative;display:inline-grid;grid-template-columns:repeat(3,1fr);align-items:center;font-size:12px;font-weight:700;}
-.oxy-liquid-fill{position:absolute;inset-block:0;width:33.333%;left:0;border-radius:8px;background:rgba(255,255,255,.8);transition:transform .35s cubic-bezier(0.16,1,0.3,1);filter:url(#oxy-radio-glass);box-shadow:0 2px 6px rgba(0,0,0,.08);}
-.oxy-liquid-group[data-state="usdc"] .oxy-liquid-fill{transform:translateX(100%);}
-.oxy-liquid-group[data-state="bonk"] .oxy-liquid-fill{transform:translateX(200%);}
-.oxy-liquid-label{position:relative;z-index:2;display:inline-flex;height:100%;min-width:2.5rem;cursor:pointer;align-items:center;justify-content:center;padding:0 14px;color:rgba(113,113,122,.7);user-select:none;}
-.oxy-liquid-label.active{color:#0a0a0a;}
-.oxy-liquid-label input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
-&lt;/style&gt;
-&lt;script&gt;
-function oxyLiquidSelect(label){
-  var group = label.closest('.oxy-liquid-group');
-  group.setAttribute('data-state', label.dataset.value);
-  group.querySelectorAll('.oxy-liquid-label').forEach(function(l){
-    l.classList.toggle('active', l === label);
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-liquid-radio-p5.txt

@@ -1,7 +1,13 @@
-# AK DESIGN — COMPOSANT Champ de gravité (Gravity Letters) — PARTIE 3/5 (suite directe de comp-alphakorner-rareui-gravity-letters-p2.txt)
+# AK DESIGN — COMPOSANT Champ de gravité (Gravity Letters) — PARTIE 3/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-gravity-letters-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-gravity-letters-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.rui-gl-btn{height:32px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font-size:12.5px;font-weight:600;cursor:pointer}.rui-gl-btn:hover{background:var(--muted)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Gravity Letters</h1>
 <p>Port HTML/CSS/JS autonome d'un champ de gravité ludique — clique ou glisse dans la zone pour faire tomber des lettres/chiffres/emoji qui s'empilent réellement, avec un petit moteur physique (gravité, rebond, glissement sur les tas) en JS vanilla.</p>
 </div>
 <div class="reui-section">
@@ -33,6 +39,5 @@
 <button class="rui-gl-btn" id="gl-burst">Averse (20 glyphes)</button>
 <button class="rui-gl-btn" id="gl-clear">Vider</button>
 </div>
-</div><script>(function(){"use strict";var POOLS={letters:"ABCDEFGHIJKLMNOPQRSTUVWXYZ",numbers:"0123456789",both:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",emoji:"\u{1F600}\u{1F525}\u2B50\uFE0F\u{1F680}\u{1F48E}\u{1F340}\u{1F388}\u{1F355}"},COL=8,CLEARANCE=24,SLOPE=.35,TILT=26,BOUNCE=.22,reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,rand=function(a,b){return a+Math.random()*(b-a)},clamp=function(v,a,b){return Math.min(Math.max(v,a),b)},stage=document.getElementById("gl-stage"),hint=document.getElementById("gl-hint"),typeSel=document.getElementById("gl-type"),gravitySel=document.getElementById("gl-gravity"),heights=[],bodies=[],idSeq=0,rafId=0,lastT=0;function cols(){return Math.max(1,Math.ceil(stage.clientWidth/COL))}function rebuildHeights(){var n=cols(),next=new Array(n).fill(0);heights=next,bodies.forEach(function(b){b.done&&depositAt(b.x,b.w,b.h,b.restRot,b.y)})}function spanOf(x,w){var n=heights.length,from=Math.max(0,Math.floor(x/COL)),to=Math.min(n-1,Math.max(from,Math.ceil((x+w)/COL)-1));return[from,to]}function windowTop(from,to){if(from<0||to>=heights.length)return 1/0;for(var top=0,i=from;i<=to;i++)top=Math.max(top,heights[i]);return top}function groundTilt(x,w){var span=spanOf(x,w),from=span[0],to=span[1];if(to<=from)return 0;var mid=Math.ceil((from+to)/2),hl=windowTop(from,mid-1),hr=windowTop(mid,to);if(!isFinite(hl)||!isFinite(hr))return 0;var run=Math.max((to-from+1)/2*COL,1);return Math.atan2(hl-hr,run)*180/Math.PI}function restY(x,w,h,rot,stageH){for(var span=spanOf(x,w),from=span[0],to=span[1],tan=Math.tan(Math.abs(rot)*Math.PI/180),y=1/0,i=from;i<=to;i++){var cx=clamp((i+.5)*COL-x,0,w),edge=Math.min((rot>=0?w-cx:cx)*tan,h-1);y=Math.min(y,stageH-heights[i]-h+edge)}return y}function depositAt(x,w,h,rot,y){for(var span=spanOf(x,w),from=span[0],to=span[1],tan=Math.tan(Math.abs(rot)*Math.PI/180),stageH=stage.clientHeight,i=from;i<=to;i++){var cx=clamp((i+.5)*COL-x,0,w),edge=Math.min((rot>=0?cx:w-cx)*tan,h-1);heights[i]=Math.max(heights[i],stageH-y-edge)}}function findRestX(x,w,h,maxX){for(var cur=clamp(x,0,maxX),drop=h*SLOPE,step2=Math.max(COL,Math.round(w/3)),i=0;i<48;i++){var span=spanOf(cur,w),from=span[0],to=span[1],sp=to-from+1,top=windowTop(from,to),dl=top-windowTop(from-sp,from-1),dr=top-windowTop(to+1,to+sp),next=cur;if(dl>drop&&dl>=dr?next=Math.max(cur-step2,0):dr>drop&&(next=Math.min(cur+step2,maxX)),next===cur)break;cur=next}return cur}function pickContent(type){var pool=POOLS[type]||POOLS.letters,chars=Array.from(pool);return chars[Math.floor(Math.random()*chars.length)]}function spawn(clientX,clientY){var rect=stage.getBoundingClientRect(),x=clamp(clientX-rect.left,0,rec
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-gravity-letters-p4.txt

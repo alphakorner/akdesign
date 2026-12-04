@@ -1,41 +1,28 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 28/34 (suite directe de flash-mindset-changer-ypwejrm-p27.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 28/39 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p27.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p29.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                        <div className="text-center mb-8"><h1 className="text-3xl font-bold text-gray-900 mb-2">{isLogin ? 'Welcome Back' : 'Create Account'}</h1><p className="text-gray-500">{isLogin ? 'Enter your credentials to access your account' : 'Sign up to start shopping'}</p></div>
-                         {errorMsg && <div className="mb-4 text-center text-red-500 text-sm bg-red-50 p-2 rounded">{errorMsg}</div>}
-                        <form onSubmit={handleSubmit} className="space-y-4">
-                            {!isLogin && (<div><label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label><input type="text" value={name} onChange={(e) => setName(e.target.value)} className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none transition-all" placeholder="John Doe" required={!isLogin} /></div>)}
-                            <div><label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none transition-all" placeholder="name@example.com" required /></div>
-                            <div><label className="block text-sm font-medium text-gray-700 mb-1">Password</label><input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none transition-all" placeholder="••••••••" required /></div>
-                            <button type="submit" className="w-full py-3 bg-orange-600 text-white font-bold rounded-lg hover:bg-orange-700 transition-colors shadow-md mt-4">{isLogin ? 'Sign In' : 'Create Account'}</button>
-                        </form>
-                        <div className="mt-6 text-center text-sm text-gray-600">{isLogin ? "Don't have an account? " : "Already have an account? "}<button onClick={() => { setIsLogin(!isLogin); }} className="text-orange-600 font-semibold hover:underline">{isLogin ? 'Sign Up' : 'Log In'}</button></div>
+                    const x = ((e.clientX - left) / width) * 100;
+                    const y = ((e.clientY - top) / height) * 100;
+                    setZoomParams({ x, y, show: true });
+                };
+                return (
+                    <div className="w-full h-full relative overflow-hidden cursor-crosshair rounded-2xl flex items-center justify-center bg-white" onMouseMove={handleMouseMove} onMouseLeave={() => setZoomParams(p => ({ ...p, show: false }))}>
+                        <img src={src} alt={alt} className="max-w-full max-h-full object-contain mix-blend-multiply transition-transform duration-100 ease-linear origin-center block pointer-events-none" style={{ transformOrigin: `${zoomParams.x}% ${zoomParams.y}%`, transform: zoomParams.show ? 'scale(2.5)' : 'scale(1)' }} />
+                        {!zoomParams.show && <div className="absolute bottom-4 right-4 bg-gray-900/10 text-gray-500 px-3 py-1 rounded-full text-xs font-medium pointer-events-none backdrop-blur-sm">Hover to zoom</div>}
                     </div>
-                </main>
-            );
-        };
-
-        // --- UPDATED ACCOUNT PAGE ---
-        // Includes delete user handling logic linked to firebase
-        const AccountPage = ({ onNavigate, user, onUpdateUser, showToast, deviceInfo, onDeleteAccount, initialTab = 'profile' }) => {
-            const [activeTab, setActiveTab] = useState(initialTab);
-            const [showProfileModal, setShowProfileModal] = useState(false);
-            const [showPasswordModal, setShowPasswordModal] = useState(false);
-            const [showDeleteModal, setShowDeleteModal] = useState(false);
-
-            useEffect(() => setActiveTab(initialTab), [initialTab]);
+                );
+            };
 
             return (
-                <main className="max-w-screen-xl mx-auto px-4 my-8">
-                    <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">My Account</h1>
-                    <div className="flex flex-col md:flex-row gap-8">
-                        {/* Sidebar */}
-                        <div className="w-full md:w-64 flex-shrink-0">
-                            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-                                <nav className="flex flex-col">
-                                    <button onClick={() => setActiveTab('profile')} className={`px-6 py-4 text-left font-medium flex items-center gap-3 transition-colors ${activeTab === 'profile' ? 'bg-orange-50 dark:bg-gray-700 text-orange-600' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}>
-                                        <UserCircleIcon /> Profile
-                                    </button>
+                <main className="max-w-screen-xl mx-auto px-4 my-8 md:my-12">
+                    <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
+                        <div className="space-y-4">
+                            <div className="border rounded-2xl p-6 md:p-10 flex items-center justify-center aspect-square bg-white relative overflow-hidden"><ZoomableImage src={selectedImage} alt={product.name} /></div>
+                            <div className="grid grid-cols-4 gap-4">{gallery.map((img, i) => <button key={i} onClick={() => setSelectedImage(img)} className={`border rounded-xl p-2 aspect-square flex items-center justify-center transition-all ${selectedImage === img ? 'border-orange-600 ring-2 ring-orange-100' : 'border-gray-200 hover:border-orange-300'}`}><img src={img} alt="" className="w-full h-full object-contain mix-blend-multiply" /></button>)}</div>
+                        </div>
+                        <div>
+                            <div className="mb-6"><span className="text-sm text-orange-600 font-medium tracking-wider uppercase">{product.specs?.category || 'General'}</span><h1 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">{product.name}</h1><div className="flex items-center gap-4 mb-6"><div className="flex text-orange-500" aria-label={`Rating: ${product.rating} stars`}>{[...Array(5)].map((_, i) => <React.Fragment key={i}><StarIcon c="w-5 h-5" f={i < Math.round(product.rating)} /></React.Fragment>)}</div><span className="text-gray-500">({product.reviews?.length || 0} reviews)</span></div><div className="flex items-baseline gap-4 mb-8"><span className="text-4xl font-bold text-gray-900">₹{product.price.toLocaleString('en-IN')}</span>{product.originalPrice && <span className="text-xl text-gray-400 line-through">₹{product.originalPrice.toLocaleString('en-IN')}</span>}</div></div>
+                            <p className="text-gray-600 text-lg leading-relaxed mb-8">{product.longDescription || product.description}</p>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p29.txt

@@ -1,7 +1,105 @@
-# AK DESIGN — COMPOSANT Hero Hublot d'avion — PARTIE 7/13 (suite directe de comp-aceternity-cloud-shader-plane-window-demo-p6.txt)
+# AK DESIGN — COMPOSANT Hero Hublot d'avion — PARTIE 7/15 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-cloud-shader-plane-window-demo-p6.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-cloud-shader-plane-window-demo-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+    color = cloudPass(color, sky, p, aspect, t, 0.008, 0.62, 0.73, vec2(0.24, 0.12), 71.3, 0.85);
+  }
+
+  // middle layer
+  if (u_count > 3.5) {
+    color = cloudPass(color, sky, p, aspect, t, 0.011, 0.33, 0.60, vec2(0.34, 0.16), 17.3, 0.55);
+  }
+  if (u_count > 2.5) {
+    color = cloudPass(color, sky, p, aspect, t, 0.013, 0.80, 0.47, vec2(0.30, 0.15), 29.9, 0.45);
+  }
+
+  // near layer: big, low, fast
+  if (u_count > 1.5) {
+    color = cloudPass(color, sky, p, aspect, t, 0.016, 0.05, 0.35, vec2(0.46, 0.20), 91.1, 0.15);
+  }
+  color = cloudPass(color, sky, p, aspect, t, 0.020, 0.48, 0.20, vec2(0.56, 0.24), 57.2, 0.0);
+
+  gl_FragColor = vec4(color, 1.0);
+}
+`;
+
+function parseHex(color: string): [number, number, number] {
+  const value = color.trim();
+  if (value.startsWith("#")) {
+    const hex = value.slice(1);
+    if (hex.length === 3) {
+      return [
+        parseInt(hex[0] + hex[0], 16) / 255,
+        parseInt(hex[1] + hex[1], 16) / 255,
+        parseInt(hex[2] + hex[2], 16) / 255,
+      ];
+    }
+    return [
+      parseInt(hex.slice(0, 2), 16) / 255,
+      parseInt(hex.slice(2, 4), 16) / 255,
+      parseInt(hex.slice(4, 6), 16) / 255,
+    ];
+  }
+  const rgb = value.match(/[\d.]+/g);
+  if (rgb && rgb.length >= 3) {
+    return [Number(rgb[0]) / 255, Number(rgb[1]) / 255, Number(rgb[2]) / 255];
+  }
+  return [0.95, 0.95, 0.95];
+}
+
+function compile(gl: WebGLRenderingContext, type: number, source: string) {
+  const shader = gl.createShader(type);
+  if (!shader) return null;
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    gl.deleteShader(shader);
+    return null;
+  }
+  return shader;
+}
+
+const CloudShader = ({
+  className,
+  children,
+  speed = 1,
+  count = 6,
+  cloudColor = "#fbf8f2",
+  skyTopColor = "#3876ba",
+  skyBottomColor = "#8cbfe8",
+}: CloudShaderProps) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const paramsRef = useRef({
+    speed,
+    count,
+    cloudColor,
+    skyTopColor,
+    skyBottomColor,
+  });
+
+  paramsRef.current = {
+    speed,
+    count,
+    cloudColor,
+    skyTopColor,
+    skyBottomColor,
+  };
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const gl = canvas.getContext("webgl", {
+      alpha: false,
+      antialias: false,
+      premultipliedAlpha: false,
+    });
+    if (!gl) return;
+
+    const vert = compile(gl, gl.VERTEX_SHADER, VERT);
+    const frag = compile(gl, gl.FRAGMENT_SHADER, FRAG);
+    if (!vert || !frag) return;
+
     const program = gl.createProgram();
     if (!program) return;
     gl.attachShader(program, vert);
@@ -30,103 +128,5 @@
       skyBottom: gl.getUniformLocation(program, "u_skyBottom"),
     };
 
-    let frame = 0;
-    let running = true;
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-      const w = Math.max(1, Math.floor(width * dpr));
-      const h = Math.max(1, Math.floor(height * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
-      gl.viewport(0, 0, w, h);
-      gl.uniform2f(loc.res, w, h);
-    };
-
-    const observer = new ResizeObserver(resize);
-    observer.observe(canvas);
-    resize();
-
-    const start = performance.now();
-    const draw = (now: number) => {
-      if (!running) return;
-      const p = paramsRef.current;
-      const elapsed = reduceMotion ? 0 : ((now - start) / 1000) * p.speed;
-      const cloud = parseHex(p.cloudColor);
-      const skyTop = parseHex(p.skyTopColor);
-      const skyBottom = parseHex(p.skyBottomColor);
-
-      gl.uniform1f(loc.time, elapsed);
-      gl.uniform1f(loc.count, Math.min(6, Math.max(1, p.count)));
-      gl.uniform3f(loc.cloud, cloud[0], cloud[1], cloud[2]);
-      gl.uniform3f(loc.skyTop, skyTop[0], skyTop[1], skyTop[2]);
-      gl.uniform3f(loc.skyBottom, skyBottom[0], skyBottom[1], skyBottom[2]);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      frame = requestAnimationFrame(draw);
-    };
-
-    frame = requestAnimationFrame(draw);
-
-    return () => {
-      running = false;
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      gl.deleteBuffer(buffer);
-      gl.deleteProgram(program);
-      gl.deleteShader(vert);
-      gl.deleteShader(frag);
-    };
-  }, []);
-
-  return (
-    <div
-      className={cn(
-        "relative h-full min-h-80 w-full overflow-hidden",
-        className,
-      )}
-    >
-      <canvas
-        ref={canvasRef}
-        className="pointer-events-none absolute inset-0 h-full w-full"
-      />
-      {children ? (
-        <div className="relative z-10 flex h-full w-full items-center justify-center">
-          {children}
-        </div>
-      ) : null}
-    </div>
-  );
-};
-
-
-
-
-
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-  return isMobile;
-}
-
-function CloudShaderPlaneWindowDemo() {
-  const isMobile = useIsMobile();
-
-  return (
-    <div className="relative h-dvh w-full overflow-hidden bg-linear-to-r from-neutral-900 via-neutral-700 to-neutral-900 px-2 pt-6 md:px-8 md:pt-10">
-      {/* plane window: black shell → dark bezel → light bezel → the view.
-          full width, rounded at the top, the bottom runs past the viewport */}
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-cloud-shader-plane-window-demo-p8.txt

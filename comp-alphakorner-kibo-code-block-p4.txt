@@ -1,6 +1,10 @@
-# AK DESIGN — COMPOSANT Bloc de code multi-fichiers — PARTIE 4/4 (suite directe de comp-alphakorner-kibo-code-block-p3.txt)
+# AK DESIGN — COMPOSANT Bloc de code multi-fichiers — PARTIE 4/4 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-code-block-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+`),html="";lines.forEach(function(line,i){html+='<div class="kib-code-line"><span class="kib-code-num">'+(i+1)+'</span><span class="kib-code-content">'+highlightLine(line,f.lang)+"</span></div>"}),container.querySelector(".kib-codeblock-body").innerHTML=html}function renderTabs(){var tabsHtml="";files.forEach(function(f,i){tabsHtml+='<button type="button" class="kib-codeblock-tab'+(i===active?" kib-active":"")+'" data-idx="'+i+'">'+fileIcon(f.lang)+esc(f.name)+"</button>"}),container.querySelector(".kib-codeblock-header").innerHTML=tabsHtml+'<button type="button" class="kib-codeblock-copy" aria-label="Copier"><svg viewBox="0 0 24 24" class="icon-copy"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>',container.querySelectorAll(".kib-codeblock-tab").forEach(function(tab){tab.addEventListener("click",function(){active=parseInt(tab.getAttribute("data-idx"),10),renderTabs(),renderBody()})});var copyBtn=container.querySelector(".kib-codeblock-copy");copyBtn.addEventListener("click",function(){var code=files[active].code,done=function(){copyBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>',setTimeout(function(){copyBtn.innerHTML='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'},1600)};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(code).then(done,done):done()})}container.innerHTML='<div class="kib-codeblock-header"></div><div class="kib-codeblock-body"></div>',renderTabs(),renderBody()}var files1=[{name:"app.tsx",lang:"tsx",code:`import { useState } from "react";
+
+// Composant principal de la page
+export function App() {
   const [count, setCount] = useState(0);
 
   return (

@@ -23,7 +23,8 @@ ak = importlib.util.module_from_spec(spec); spec.loader.exec_module(ak)
 
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()).strip("-")
 
-LIMIT = 4000  # octets par fichier : certains outils web des IA coupent vers 5 Ko (Exa), Gemini vers 14 Ko
+LIMIT = 3500
+VER = os.environ.get("AK_VERSION") or __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%d %H:%M UTC")  # octets par fichier : certains outils web des IA coupent vers 5 Ko (Exa), Gemini vers 14 Ko
 
 def emit(fn, text, title):
     """Écrit text dans fn ; s'il dépasse LIMIT, le découpe en parties chaînées fn, fn-p2, fn-p3…"""
@@ -44,9 +45,9 @@ def emit(fn, text, title):
     names = [fn] + [f"{base}-p{k}.txt" for k in range(2, n + 1)]
     for k, ((chunk, hard), name) in enumerate(zip(parts, names), 1):
         if n == 1:
-            out = chunk
+            out = (f"# AK DESIGN — version {VER}\n" if fn.startswith("catalogue") else "") + chunk
         else:
-            top = f"# AK DESIGN — {title} — PARTIE {k}/{n}" + (f" (suite directe de {names[k-2]})" if k > 1 else "") + "\n"
+            top = f"# AK DESIGN — {title} — PARTIE {k}/{n}" + (f" (suite directe de {SITE}{names[k-2]})" if k > 1 else "") + (f" — version {VER}" if fn.startswith("catalogue") else "") + "\n"
             top += "# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.\n"
             if k < n:
                 top += f"# SUITE OBLIGATOIRE : {SITE}{names[k]}  (lis TOUTES les parties avant d'utiliser le code)\n"
@@ -76,7 +77,7 @@ KIND = {
     "flash": ("SITE FLASH", "Site complet PRÊT À L'EMPLOI. Reprends-le À L'IDENTIQUE comme base du site (structure, effets, animations, style) "
               "et modifie uniquement les contenus du client : textes, images, logo, couleurs de marque, liens. Effets et animations strictement identiques, rien de simplifié ni retiré."),
     "comp": ("COMPOSANT", "Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS "
-             "(voir AGENTS.md), puis adapte textes, images et couleurs de marque. Effets et animations strictement identiques : ne simplifie, n'allège, ne réécris rien. Aucune limite sur le nombre d'effets."),
+             "(voir " + SITE + "AGENTS.md), puis adapte textes, images et couleurs de marque. Effets et animations strictement identiques : ne simplifie, n'allège, ne réécris rien. Aucune limite sur le nombre d'effets."),
 }
 written = {}
 parts = {}
@@ -151,10 +152,10 @@ I = [f"# AK DESIGN — CATALOGUE GÉNÉRAL\n# Bibliothèque de Brice Jacotet · 
      "# COMMENT TRAVAILLER (toute IA, même sans terminal)\n"
      "# 1. Pour un site : commence par les SITES FLASH. S'il en existe un proche du besoin, il sert de BASE, repris à l'identique puis personnalisé.\n"
      "# 2. Pour enrichir ou construire section par section : les COMPOSANTS, à ajouter dans le site.\n"
-     "# 3. Lis le catalogue concerné EN ENTIER (toutes les lignes), applique PROTOCOLE.md (short-list, notation /100, n°1 + réserves).\n"
+     "# 3. Lis le catalogue concerné EN ENTIER (toutes les lignes), applique " + SITE + "PROTOCOLE.md (short-list, notation /100, n°1 + réserves).\n"
      "# 4. Ouvre le fichier « code » choisi : prompt qui décrit le rendu visuel + code HTML+CSS+JS complet. Copie à l'identique.\n"
-     "# 5bis. Fichiers longs : découpés en parties de 4,5 Ko (…-p2.txt, -p3…), chaque partie donne le lien de la suivante. Lis-les TOUTES et recolle le code bout à bout.\n"
-     "# 5. Jamais index.html (21 Mo compressé), jamais un effet recréé de mémoire, jamais une source externe.\n\n",
+     "# 5bis. Fichiers longs : découpés en parties de 4 Ko (…-p2.txt, -p3…), chaque partie donne le lien de la suivante. Lis-les TOUTES et recolle le code bout à bout.\n"
+     "# 5. Jamais l'index.html de la bibliothèque (21 Mo compressé), jamais un effet recréé de mémoire, jamais une source externe.\n\n",
      f"## A. SITES FLASH — sites complets prêts à l'emploi, à reprendre à l'identique et personnaliser ({len(flash)})\n",
      f"- Tous les sites flash, par catégorie : {SITE}catalogue-flash.txt\n"]
 I += [f"  - {cat} : {len(l)}\n" for cat, l in bycat.items()]

@@ -1,6 +1,25 @@
-# AK DESIGN — COMPOSANT Multi-Step Form — PARTIE 4/4 (suite directe de comp-alphakorner-uselayouts-multi-step-form-p3.txt)
+# AK DESIGN — COMPOSANT Multi-Step Form — PARTIE 4/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-multi-step-form-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-multi-step-form-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<select class="usl-select"><option>Sélectionner</option><option>Basse</option><option>Moyenne</option><option>Haute</option><option>Critique</option></select>
+</div>
+</div>
+<div class="usl-msf-field">
+<label>Étiquettes</label>
+<div class="usl-tags" id="usl-tags"></div>
+<input class="usl-input" id="usl-tag-input" placeholder="ex. Design, Marketing (Entrée pour ajouter)">
+</div>
+</div>
+<div class="usl-msf-step" data-step="2" style="display:none">
+<div class="usl-mood-box">
+<div class="usl-mood-row" id="usl-mood-row">
+<button class="usl-mood-btn" data-mood="anxieux" type="button" title="Anxieux">😰</button>
+<button class="usl-mood-btn" data-mood="inquiet" type="button" title="Inquiet">😟</button>
+<button class="usl-mood-btn" data-mood="neutre" type="button" title="Neutre">😐</button>
+<button class="usl-mood-btn" data-mood="bien" type="button" title="Bien">🙂</button>
+<button class="usl-mood-btn" data-mood="enthousiaste" type="button" title="Enthousiaste">🤩</button>
+</div><textarea class="usl-mood-comment" placeholder="Ajouter un commentaire..."></textarea></div>
 <p class="usl-msf-hint">Votre ressenti nous aide à comprendre l'ambiance de lancement du projet.</p>
 </div>
 </div>
@@ -18,8 +37,5 @@ Continuer
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var STEPS=[{title:"Nouveau projet",desc:"Commencez par les informations essentielles de votre espace de travail."},{title:"Configuration",desc:"D\xE9finissez l'acc\xE8s de l'\xE9quipe et la priorit\xE9 du projet."},{title:"Ambiance de lancement",desc:"\xC0 quel point \xEAtes-vous confiant pour ce nouveau projet ?"}],current=0,tags=[],reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,title=document.getElementById("usl-msf-title"),desc=document.getElementById("usl-msf-desc"),bodyWrap=document.getElementById("usl-msf-body-wrap"),steps=document.querySelectorAll(".usl-msf-step"),dots=document.querySelectorAll("[data-dot]"),backBtn=document.getElementById("usl-msf-back"),nextBtn=document.getElementById("usl-msf-next");function measure(){var visible=document.querySelector('.usl-msf-step[data-step="'+current+'"]');bodyWrap.style.height=visible.parentElement.getBoundingClientRect().height+"px"}function render(direction){title.textContent=STEPS[current].title,desc.textContent=STEPS[current].desc,dots.forEach(function(d,i){d.classList.toggle("active",i===current)}),steps.forEach(function(s){var idx=parseInt(s.getAttribute("data-step"),10);idx===current?(s.style.display="",!reduceMotion&&direction&&(s.style.transition="none",s.style.transform="translateX("+(direction>0?"40px":"-40px")+")",s.style.opacity="0",requestAnimationFrame(function(){s.style.transition="transform .4s cubic-bezier(.32,.72,0,1), opacity .4s cubic-bezier(.32,.72,0,1)",s.style.transform="translateX(0)",s.style.opacity="1"}))):s.style.display="none"}),backBtn.disabled=current===0,nextBtn.innerHTML=current===STEPS.length-1?'Terminer <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>':'Continuer <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>',requestAnimationFrame(measure)}nextBtn.addEventListener("click",function(){if(current===STEPS.length-1){nextBtn.textContent="Envoy\xE9 \u2713",setTimeout(function(){current=0,render(-1)},1200);return}current++,render(1)}),backBtn.addEventListener("click",function(){current!==0&&(current--,render(-1))});var tagsWrap=document.getElementById("usl-tags");function renderTags(){tagsWrap.innerHTML="",tags.forEach(function(t,i){var el=document.createElement("span");el.className="usl-tag",el.innerHTML=t+' <button type="button" data-idx="'+i+'">\xD7</button>',tagsWrap.appendChild(el)}),tagsWrap.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){tags.splice(parseInt(b.getAttribute("data-idx"),10),1),renderTags(),measure()})})}document.getElementById("usl-tag-input").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var val=e.target.value.trim();val&&tags.indexOf(val)===-1&&(tags.push(val),renderTags(),measure()),e.target.value=""}}),document.getElementById("usl-mood-row").querySelectorAll(".usl-mood-btn").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".usl-mood-btn").forEach(function(x){x.classList.remove("selected")}),b.classList.add("selected")})}),window.addEventListener("resize",measure),render(0)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-multi-step-form-p5.txt

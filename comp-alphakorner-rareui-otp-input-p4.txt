@@ -1,12 +1,25 @@
-# AK DESIGN — COMPOSANT Saisie de code OTP — PARTIE 4/6 (suite directe de comp-alphakorner-rareui-otp-input-p3.txt)
+# AK DESIGN — COMPOSANT Saisie de code OTP — PARTIE 4/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-otp-input-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-otp-input-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<label class="reui-control chk"><input type="checkbox" id="otp-mask"> Masquer (mot de passe)</label>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div id="otp-mount"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Succès (anneau tracé)"><div class="reui-mini-label">Succès (anneau tracé)</div>
+<div class="reui-variant-demo"><div id="otp-mount-success"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Succès</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Erreur (secousse)"><div class="reui-mini-label">Erreur (secousse)</div>
+<div class="reui-variant-demo"><div id="otp-mount-error"></div></div>
 <div class="reui-variant-footer"><span class="reui-variant-label">Erreur</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
 <div class="reui-variant-block" data-variant-name="Code masqué"><div class="reui-mini-label">Code masqué</div>
 <div class="reui-variant-demo"><div id="otp-mount-mask"></div></div>
 <div class="reui-variant-footer"><span class="reui-variant-label">Masqué</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
 </div>
-</div><script>(function(){"use strict";var PATTERNS={numbers:/^[0-9]$/,letters:/^[a-zA-Z]$/,both:/^[a-zA-Z0-9]$/},SIZES={sm:{px:40,radius:10},md:{px:48,radius:12},lg:{px:56,radius:16}},reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function toSlots(code,length){for(var out=[],i=0;i<length;i++)out.push(code[i]||"");return out}function createOtp(target,opts){var length=opts.length||6,type=opts.type||"numbers",size=opts.size||"md",status=opts.status||"idle",mask=!!opts.mask,onComplete=opts.onComplete||function(){},slots=toSlots(opts.defaultValue||"",length),inputs=[],cells=[],caretIndex=null,root=document.createElement("div");root.className="rui-otp",root.setAttribute("data-status",status);var row=document.createElement("div");row.className="rui-otp-row rui-otp-sz-"+size,root.appendChild(row);var caret=document.createElement("span");caret.className="rui-otp-caret",caret.style.display="none";var scale=SIZES[size];caret.style.height=Math.round(scale.px*.5)+"px";for(var i=0;i<length;i++)(function(index){var cell=document.createElement("div");cell.className="rui-otp-cell";var input=document.createElement("input");input.type=mask?"password":"text",input.className="rui-otp-slot",input.setAttribute("inputmode",type==="numbers"?"numeric":"text"),input.setAttribute("autocomplete",index===0?"one-time-code":"off"),input.setAttribute("aria-label",(type==="numbers"?"Chiffre ":"Caract\xE8re ")+(index+1)+" sur "+length),input.value=slots[index];var charLayer=document.createElement("span");charLayer.className="rui-otp-char";var charSpan=document.createElement("span");charSpan.textContent="",charLayer.appendChild(charSpan);var ringSvg=null;ringSvg=document.createElementNS("http://www.w3.org/2000/svg","svg"),ringSvg.setAttribute("viewBox","0 0 "+scale.px+" "+scale.px),ringSvg.setAttribute("class","rui-otp-ring");var rect=document.createElementNS("http://www.w3.org/2000/svg","rect");rect.setAttribute("x",1),rect.setAttribute("y",1),rect.setAttribute("width",scale.px-2),rect.setAttribute("height",scale.px-2),rect.setAttribute("rx",scale.radius-1),rect.setAttribute("fill","none"),rect.setAttribute("stroke","#34C759"),rect.setAttribute("stroke-width","2"),rect.setAttribute("pathLength","1"),ringSvg.appendChild(rect),cell.appendChild(input),cell.appendChild(charLayer),ringSvg&&cell.appendChild(ringSvg),row.appendChild(cell),inputs.push(input),cells.push(cell);function refreshChar(){var v=slots[index];charSpan.textContent=mask?v?"\u2022":"":v,charLayer.classList.toggle("is-filled",!!v)}refreshChar();function commit(){var code=slots.join("");opts.onChange&&opts.onChange(code),slots.every(Boolean)&&onComplete(code)}function setAt(idx,ch){slots[idx]=ch,refreshChar(),commit()}function focusAt(idx){var el=inputs[Math.min(Math.max(idx,0),length-1)];el.focus(),el.select(),moveCaret(idx)}function moveCaret(idx){caretIndex=idx;var c=cells[idx];caret.style.left=c.offsetLeft+c.offsetWidth/2-1+"px",caret.style.display=slots[idx]?"none":"block"}input.addEventListener("focus",function(){moveCaret(index)}),input.addEventListener("blur",function(){setTimeout(function(){row.contains(document.activeElement)||(caret.style.display="none")},0)}),input.addEventListener("pointerdown",function(e){var firstEmpty=slots.findIndex(
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-otp-input-p5.txt

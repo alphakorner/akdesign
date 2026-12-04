@@ -1,13 +1,41 @@
-# AK DESIGN — COMPOSANT Sélecteur Long/Short — PARTIE 6/6 (suite directe de comp-alphakorner-oxygen-trade-buttons-p5.txt)
+# AK DESIGN — COMPOSANT Sélecteur Long/Short — PARTIE 6/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-trade-buttons-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-trade-buttons-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+.oxy-trade-btn .oxy-trade-fill{position:absolute;inset:0;border-radius:12px;z-index:0;transition:transform .25s cubic-bezier(0.34,1.56,0.64,1),opacity .2s ease;opacity:0;transform:scale(.9);}
+.oxy-trade-btn.active .oxy-trade-fill{opacity:1;transform:scale(1);}
+.oxy-trade-btn .oxy-trade-label{position:relative;z-index:1;}
+.oxy-trade-btn.active{color:#fff;}
+.oxy-trade-btn.long .oxy-trade-fill{background:#10b981;box-shadow:0 1px 8px rgba(16,185,129,.3);}
+.oxy-trade-btn.short .oxy-trade-fill{background:#f43f5e;box-shadow:0 1px 8px rgba(244,63,94,.3);}
+</style>
+      </script></div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-grid-3">
+<div class="reui-panel"><div class="reui-mini-label">Dans un formulaire d'ordre</div>
+<div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+<div class="oxy-trade oxy-demo-trade" style="max-width:100%;">
+<button type="button" role="radio" class="oxy-trade-btn long active" aria-checked="true"><span class="oxy-trade-fill"></span><span class="oxy-trade-label">Long</span></button>
+<button type="button" role="radio" class="oxy-trade-btn short" aria-checked="false"><span class="oxy-trade-fill"></span><span class="oxy-trade-label">Short</span></button>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted-foreground);">
+<span>Levier</span><span>10x</span>
+</div>
+</div>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Taille compacte</div>
+<div class="oxy-trade oxy-demo-trade" style="max-width:180px;padding:2px;">
+<button type="button" role="radio" class="oxy-trade-btn long active" aria-checked="true" style="padding:5px 10px;font-size:11px;"><span class="oxy-trade-fill"></span><span class="oxy-trade-label">Long</span></button>
+<button type="button" role="radio" class="oxy-trade-btn short" aria-checked="false" style="padding:5px 10px;font-size:11px;"><span class="oxy-trade-fill"></span><span class="oxy-trade-label">Short</span></button>
+</div>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Clavier (Tab puis flèches ou clic)</div>
 <p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Chaque bouton a <code>role="radio"</code> et <code>aria-checked</code> ; le remplissage coloré se déplace avec une transition à ressort entre Long et Short.</p>
 </div>
 </div>
 </div>
 <p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</div><script>(function(){"use strict";function oxyTradeSelect(btn,value){var group=btn.closest(".oxy-trade");group.querySelectorAll(".oxy-trade-btn").forEach(function(b){var active=b===btn;b.classList.toggle("active",active),b.setAttribute("aria-checked",active?"true":"false")})}window.oxyTradeSelect=oxyTradeSelect,document.querySelectorAll(".oxy-demo-trade").forEach(function(group){group.querySelectorAll(".oxy-trade-btn").forEach(function(btn){btn.addEventListener("click",function(){oxyTradeSelect(btn)})})});var liveGroup=document.getElementById("live-trade"),liveLong=document.getElementById("live-trade-long"),liveShort=document.getElementById("live-trade-short"),liveLongLabel=document.getElementById("live-trade-long-label"),liveShortLabel=document.getElementById("live-trade-short-label"),liveStatus=document.getElementById("live-trade-status"),ctlDefault=document.getElementById("ctl-default"),ctlLabels=document.getElementById("ctl-labels");function selectLive(value){var isLong=value==="long";liveLong.classList.toggle("active",isLong),liveLong.setAttribute("aria-checked",isLong?"true":"false"),liveShort.classList.toggle("active",!isLong),liveShort.setAttribute("aria-checked",isLong?"false":"true"),liveStatus.textContent=value}liveLong.addEventListener("click",function(){selectLive("long")}),liveShort.addEventListener("click",function(){selectLive("short")});function applyLabels(){var parts=ctlLabels.value.split(",");liveLongLabel.textContent=parts[0],liveShortLabel.textContent=parts[1]}ctlLabels.addEventListener("change",applyLabels),ctlDefault.addEventListener("change",function(){selectLive(ctlDefault.value)}),applyLabels(),selectLive(ctlDefault.value)})();function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}function akxCopyVariant(btn){var block=btn.closest(".reui-variant-block"),src=block.querySelector(".reui-variant-source"),code=src.textContent.trim().replace(/&lt;(\/?)script&gt;/g,"<$1script>");akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-trade-buttons-p7.txt

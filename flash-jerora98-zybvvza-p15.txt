@@ -1,120 +1,103 @@
-# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 15/16 (suite directe de flash-jerora98-zybvvza-p14.txt)
+# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 15/18 (suite directe de https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p14.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p16.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-  products = products.filter(p => p.category === activeFilter);
-  if (searchQuery)
-  products = products.filter(
-  (p) =>
-  p.name.toLowerCase().includes(searchQuery) ||
-  p.description.toLowerCase().includes(searchQuery) ||
-  p.tags.some(t => t.includes(searchQuery)));
-
-  if (activeSort === "price-asc") products.sort((a, b) => a.price - b.price);
-  if (activeSort === "price-desc") products.sort((a, b) => b.price - a.price);
-  if (activeSort === "name")
-  products.sort((a, b) => a.name.localeCompare(b.name));
-
-  const grid = document.getElementById("grid");
-  const count = document.getElementById("results-count");
-  if (count)
-  count.textContent = `${products.length} item${
-  products.length !== 1 ? "s" : ""
-  }`;
-
-  if (products.length === 0) {
-    grid.innerHTML = `<div class="no-results">
-      <span>Nothing found for "<em>${searchQuery || activeFilter}</em>"</span>
-      <button onclick="location.removedByCodePen()">Reset</button>
-    </div>`;
-    return;
+function syncCartUI(items, total, count) {
+  const badge = document.getElementById("cart-badge");
+  if (badge) {
+    badge.textContent = count;
+    badge.classList.toggle("hidden", count === 0);
+    badge.classList.remove("pop");
+    void badge.offsetWidth;
+    badge.classList.add("pop");
   }
-
-  grid.innerHTML = products.map((p, i) => renderCard(p, i)).join("");
-  bindCardEvents(products);
-
-  // reveal animation
-  const obs = new IntersectionObserver(
-  entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add("revealed");
-        obs.unobserve(e.target);
-      }
+  const empty = document.getElementById("drawer-empty");
+  const list = document.getElementById("drawer-items");
+  const foot = document.getElementById("drawer-foot");
+  const dc = document.getElementById("drawer-count");
+  const dtotal = document.getElementById("drawer-total");
+  if (!list) return;
+  if (dc) dc.textContent = count;
+  if (dtotal) dtotal.textContent = `$${total.toFixed(2)}`;
+  if (items.length === 0) {
+    empty.style.display = "flex";
+    list.style.display = "none";
+    if (foot) foot.style.display = "none";
+  } else {
+    empty.style.display = "none";
+    list.style.display = "block";
+    if (foot) foot.style.display = "flex";
+    list.innerHTML = items.map(cartItemHTML).join("");
+    document.querySelectorAll(".qty-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const uid = btn.dataset.uid,
+        delta = parseInt(btn.dataset.delta);
+        const item = Cart.getItems().find(i => i.uid === uid);
+        if (item) Cart.updateQty(uid, item.qty + delta);
+      });
     });
-  },
-  { threshold: 0.06 });
-
-  document.
-  querySelectorAll(".card:not(.revealed)").
-  forEach(el => obs.observe(el));
+    document.querySelectorAll(".cart-item__remove").forEach(btn => {
+      btn.addEventListener("click", () => Cart.removeItem(btn.dataset.uid));
+    });
+  }
 }
 
-// ── CARD EVENTS ───────────────────────────────────────────────────
-function collectOptions(container, product) {
-  const opts = {};
-  if (!container) return opts;
-  product.options.forEach(o => {
-    const el = container.querySelector(`[data-opt="${o.id}"]`);
-    if (el && el.value) opts[o.label] = el.value;
-  });
-  return opts;
-}
-
-function bindCardEvents(products) {
-  document.querySelectorAll(".btn-atc:not(.btn-atc--modal)").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const product = products.find(p => p.id === parseInt(btn.dataset.id));
-      if (!product) return;
-      const opts = collectOptions(btn.closest(".card"), product);
-      Cart.addItem(product, opts);
-      showToast(`${product.name} added to cart`);
-      openCart();
-      const orig = btn.innerHTML;
-      btn.innerHTML = "✓ Added!";
-      btn.disabled = true;
-      setTimeout(() => {
-        btn.innerHTML = orig;
-        btn.disabled = false;
-      }, 1800);
-    });
-  });
-
-  document.querySelectorAll(".btn-zoom").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const product = products.find(p => p.id === parseInt(btn.dataset.id));
-      if (product) openModal(product, products);
-    });
-  });
-}
-
-// ── MODAL ─────────────────────────────────────────────────────────
-function openModal(product, products) {
-  const existing = document.getElementById("modal-backdrop");
+function showToast(msg) {
+  const existing = document.querySelector(".toast");
   if (existing) existing.remove();
-  document.body.insertAdjacentHTML("beforeend", renderModal(product));
-  document.body.style.overflow = "hidden";
-  const backdrop = document.getElementById("modal-backdrop");
-  requestAnimationFrame(() => backdrop.classList.add("open"));
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.textContent = msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(() => t.classList.add("toast--in"));
+  setTimeout(() => {
+    t.classList.remove("toast--in");
+    setTimeout(() => t.remove(), 400);
+  }, 2200);
+}
 
-  function close() {
-    backdrop.classList.remove("open");
-    setTimeout(() => {
-      backdrop.remove();
-      document.body.style.overflow = "";
-    }, 300);
+function renderModal(product) {
+  const opts = product.options.map(o => optionHTML(o, product.id)).join("");
+  return `
+<div id="modal-backdrop" class="modal-backdrop">
+  <div class="modal" role="dialog" aria-label="${product.name}">
+    <button class="modal__close" id="modal-close" aria-label="Close">✕</button>
+    <div class="modal__img">
+      <img src="${product.img}" alt="${product.name}">${badgeHTML(
+  product.badge)
   }
-  document.getElementById("modal-close").addEventListener("click", close);
-  backdrop.addEventListener("click", e => {
-    if (e.target === backdrop) close();
-  });
-  document.addEventListener("keydown", function esc(e) {
-    if (e.key === "Escape") {
-      close();
-      document.removeEventListener("keydown", esc);
-    }
-  });
-  backdrop.querySelector(".btn-atc--modal").addEventListener("click", () => {
-    const opts = collectOptions(backdrop.querySelector(".modal"), product);
+    </div>
+    <div class="modal__body">
+      <span class="modal__cat">${product.category}</span>
+      <h2 class="modal__name">${product.name}</h2>
+      <p class="modal__desc">${product.description}</p>
+      <div class="modal__tags">${product.tags.
+  map(t => `<span class="tag">#${t}</span>`).
+  join("")}</div>
+      ${opts ? `<div class="modal__opts">${opts}</div>` : ""}
+      <div class="modal__footer">
+        <span class="modal__price">$${product.price} <small>USD</small></span>
+        <button class="btn-atc btn-atc--modal" data-id="${
+  product.id
+  }">Add to Cart</button>
+      </div>
+      ${
+  product.shipping === "free" ?
+  '<p class="modal__free">✦ Free shipping on this item</p>' :
+  ""
+  }
+    </div>
+  </div>
+</div>`;
+}
+
+// ── CART DRAWER SETUP ─────────────────────────────────────────────
+function injectCartDrawer() {
+  document.body.insertAdjacentHTML(
+  "afterbegin",
+  `
+<div id="cart-backdrop"></div>
+<aside id="cart-drawer" role="dialog" aria-label="Shopping Cart">
+  <div class="drawer__head">
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p16.txt

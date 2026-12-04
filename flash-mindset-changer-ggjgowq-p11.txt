@@ -1,91 +1,91 @@
-# AK DESIGN — SITE FLASH Michael Smith — Portfolio '26 — PARTIE 11/11 (suite directe de flash-mindset-changer-ggjgowq-p10.txt)
+# AK DESIGN — SITE FLASH Michael Smith — Portfolio '26 — PARTIE 11/13 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ggjgowq-p10.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ggjgowq-p12.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                    hls.loadSource(videoUrl);
-                    hls.attachMedia(video);
-                } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-                    video.src = videoUrl;
+                        surface: "hsl(var(--surface))",
+                        "text-primary": "hsl(var(--text))",
+                        muted: "hsl(var(--muted))",
+                        stroke: "hsl(var(--stroke))",
+                        accent: "hsl(var(--accent))",
+                    },
+                    fontFamily: {
+                        body: ['Inter', 'sans-serif'],
+                        display: ['Instrument Serif', 'serif'],
+                    }
                 }
             }
-            setupVideo('#hero-video');
-            setupVideo('#footer-video');
+        }
+
+document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            /* ========================================================
+               1. LOADING SCREEN LOGIC
+               ======================================================== */
+            const loadingScreen = document.getElementById('loading-screen');
+            const counterEl = document.getElementById('loading-counter');
+            const progressEl = document.getElementById('loading-progress');
+            const wordsContainer = document.getElementById('loading-words');
+            const loadingLabel = document.getElementById('loading-label');
+            const words = wordsContainer.querySelectorAll('span');
+            
+            let currentWord = 0;
+            const DURATION = 2700; 
+            const startTime = performance.now();
+
+            // Word cycler function
+            function cycleWords() {
+                words.forEach((w, i) => {
+                    w.className = 'word-start';
+                    if (i === currentWord) {
+                        w.className = 'word-enter';
+                    } else if (i === (currentWord - 1 + words.length) % words.length && performance.now() - startTime > 100) {
+                        w.className = 'word-leave';
+                    }
+                });
+                currentWord = (currentWord + 1) % words.length;
+            }
+
+            // Initial UI entrances
+            setTimeout(() => {
+                loadingLabel.style.opacity = '1';
+                loadingLabel.style.transform = 'translateY(0)';
+                cycleWords();
+            }, 100);
+
+            const wordInterval = setInterval(cycleWords, 900);
+
+            // Counter and Progress Bar Loop
+            function updateLoader(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / DURATION, 1);
+                const count = Math.floor(progress * 100);
+
+                counterEl.innerText = String(count).padStart(3, "0");
+                progressEl.style.transform = `scaleX(${progress})`;
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateLoader);
+                } else {
+                    clearInterval(wordInterval);
+                    finishLoading();
+                }
+            }
+            requestAnimationFrame(updateLoader);
+
+            function finishLoading() {
+                setTimeout(() => {
+                    loadingScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                        initHeroAnimations();
+                    }, 500);
+                }, 400);
+            }
 
 
             /* ========================================================
-               4. SCROLL INTERACTIONS (GSAP)
+               2. HERO ANIMATIONS & ROLE CYCLER
                ======================================================== */
-            
-            // Navbar drop shadow on scroll
-            const navPill = document.getElementById('nav-pill');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 100) {
-                    navPill.classList.add('shadow-md', 'shadow-black/20');
-                } else {
-                    navPill.classList.remove('shadow-md', 'shadow-black/20');
-                }
-            });
-
-            // Fade Up elements on scroll
-            gsap.utils.toArray('.gsap-fade-up').forEach(element => {
-                gsap.fromTo(element, 
-                    { opacity: 0, y: 30 },
-                    { 
-                        opacity: 1, 
-                        y: 0, 
-                        duration: 1, 
-                        ease: "power3.out",
-                        scrollTrigger: {
-                            trigger: element,
-                            start: "top bottom-=100px",
-                            toggleActions: "play none none none"
-                        }
-                    }
-                );
-            });
-
-            // Parallax Section (Desktop only)
-            if (window.matchMedia("(min-width: 768px)").matches) {
-                ScrollTrigger.create({
-                    trigger: "#parallax-section",
-                    pin: "#parallax-center",
-                    start: "top top",
-                    end: "bottom bottom",
-                    pinSpacing: false
-                });
-
-                gsap.to(".parallax-col-1", {
-                    y: "-150vh",
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: "#parallax-section",
-                        start: "top top",
-                        end: "bottom top",
-                        scrub: true
-                    }
-                });
-
-                gsap.to(".parallax-col-2", {
-                    y: "-100vh",
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: "#parallax-section",
-                        start: "top top",
-                        end: "bottom top",
-                        scrub: true
-                    }
-                });
-            }
-
-            // Marquee Animation
-            gsap.to(".marquee-track", {
-                xPercent: -50,
-                ease: "none",
-                duration: 20,
-                repeat: -1
-            });
-        });
-</script>
-</body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ggjgowq-p12.txt

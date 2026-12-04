@@ -1,4 +1,4 @@
-# PROTOCOLE OBLIGATOIRE AK DESIGN — PARTIE 2/2 (suite de PROTOCOLE.md)
+# PROTOCOLE OBLIGATOIRE AK DESIGN — PARTIE 2/2 (suite de https://alphakorner.github.io/akdesign/PROTOCOLE.md)
 
 ## 3. Profils de style : quoi chercher selon le client
 

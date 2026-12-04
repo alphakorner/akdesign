@@ -1,80 +1,58 @@
-# AK DESIGN — SITE FLASH Thumbnails That Convert — PARTIE 15/30 (suite directe de flash-mindset-changer-emzxylv-p14.txt)
+# AK DESIGN — SITE FLASH Thumbnails That Convert — PARTIE 15/34 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p14.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p16.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-const StatCounter = ({ end, suffix, label }) => {
-  const { nodeRef, display } = useCountUp(end, 2000, suffix);
-  return (
-    <div className="text-center group">
-      <div className="text-4xl md:text-5xl font-bold text-white mb-2 group-hover:text-brand-green transition-colors duration-300">
-        <span ref={nodeRef}>{display}</span>
-        <span className="text-brand-green group-hover:text-white transition-colors duration-300">+</span>
-      </div>
-      <div className="text-gray-500 text-sm uppercase tracking-wider font-semibold">{label}</div>
-    </div>
-  );
-};
+                  href={item.href} 
+                  onClick={(e) => handleLinkClick(e, item.href)}
+                  className="text-[12px] lg:text-[13px] uppercase tracking-wider opacity-80 hover:opacity-100 hover:text-white py-2 px-3 lg:px-5 rounded-full hover:bg-white/10 text-gray-300 transition-all font-bold whitespace-nowrap"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
 
-const TrustedUserCounter = () => {
-  const { count, nodeRef } = useCountUp(640839, 2500);
-  return (
-    <span ref={nodeRef} className="font-semibold opacity-100 text-brand-green tabular-nums inline-block min-w-[60px] text-center">
-      {count.toLocaleString()}
-    </span>
-  );
-};
-
-const Marquee = ({ items, direction = 'normal' }) => {
-  const animationClass = direction === 'reverse' ? 'animate-reverse-infinite-scroll' : 'animate-infinite-scroll';
-  
-  const renderCard = (item, idx, suffix) => (
-    <li key={`${item.id}-${suffix}-${idx}`} className="h-full shrink-0 list-none">
-      <div className="relative h-full rounded-2xl border border-white/10 p-1.5 bg-brand-surface/90 hover:border-brand-green/50 hover:shadow-[0_0_30px_rgba(0,220,130,0.15)] transition-all duration-500 w-[240px] sm:w-[300px] md:w-[380px] group overflow-hidden">
-        <div className="overflow-hidden rounded-xl shadow-[0_0px_0px_1px_rgba(255,255,255,.05)] aspect-video relative">
-          <img 
-            src={item.src} 
-            alt={item.alt} 
-            className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" 
-            loading="lazy" 
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div className="flex-1 flex items-center justify-end gap-2 sm:gap-4">
+            <button 
+              onClick={toggleMobileMenu}
+              className="relative flex flex-col gap-1.5 items-center justify-center w-10 h-10 md:hidden z-[110] focus:outline-none bg-white/5 rounded-full border border-white/10 hover:bg-white/10 transition-colors"
+              aria-label="Toggle Menu"
+            >
+              <div className={`w-5 h-0.5 bg-white rounded-full transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></div>
+              <div className={`w-5 h-0.5 bg-white rounded-full transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'opacity-0' : ''}`}></div>
+              <div className={`w-5 h-0.5 bg-white rounded-full transition-all duration-300 ease-in-out ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></div>
+            </button>
+          </div>
         </div>
-      </div>
-    </li>
-  );
+      </nav>
 
-  return (
-    <div className="mask-l-t-r relative w-full overflow-hidden flex flex-nowrap py-2">
-      <ul className={`flex items-center gap-4 ${animationClass}`}>
-        {items.map((item, idx) => renderCard(item, idx, '1'))}
-      </ul>
-      <ul className={`flex items-center gap-4 ${animationClass}`} aria-hidden="true">
-        {items.map((item, idx) => renderCard(item, idx, '2'))}
-      </ul>
-    </div>
-  );
-};
+      <div className={`fixed inset-0 z-[150] md:hidden transition-opacity duration-500 ${isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
+        <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setIsMobileMenuOpen(false)} />
+        <div 
+          className={`absolute top-0 right-0 h-full w-[80%] max-w-sm bg-brand-black border-l border-white/10 shadow-[-20px_0_60px_rgba(0,0,0,0.8)] transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] flex flex-col ${
+            isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
+        >
+          <div className="p-8 border-b border-white/5 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <img src="https://yt3.googleusercontent.com/ODv9KAc6AK-1c75FI98WV8ifgoOAikYdZ4tyUhLYY0VGe-t4lHUTz-5S4tl1BuBJZcuJKIPhSNc=s160-c-k-c0x00ffffff-no-rj" alt="Logo" className="h-8 w-8 rounded-full border border-white/10" />
+              <span className="font-bold text-white text-sm tracking-tight font-serif italic">
+                Blessing Boy <span className="text-brand-green not-italic font-sans">Visual</span>
+              </span>
+            </div>
+            <button onClick={() => setIsMobileMenuOpen(false)} className="text-zinc-500 hover:text-white transition-colors">
+               <span className="material-symbols-outlined">close</span>
+            </button>
+          </div>
 
-const Hero = ({ onBookClick }) => {
-  const mid = Math.ceil(THUMBNAILS.length / 2);
-  const row1 = THUMBNAILS.slice(0, mid);
-  const row2 = THUMBNAILS.slice(mid);
-
-  return (
-    <section className="relative pt-32 pb-20 overflow-hidden bg-brand-black" id="project">
-      <div className="absolute inset-0 z-[5] pointer-events-none overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-48 bg-gradient-to-b from-black via-black/40 to-transparent"></div>
-        <div className="absolute bottom-0 left-0 w-full h-80 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
-        <div className="absolute inset-0 shadow-[inset_0_0_250px_rgba(0,0,0,1)]"></div>
-        <div className="absolute bottom-0 left-0 w-full h-32 backdrop-blur-[2px] opacity-30"></div>
-      </div>
-
-      <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden">
-        <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[90vw] h-[600px] bg-brand-green/5 blur-[140px] rounded-full"></div>
-        <div className="absolute top-[30%] left-1/2 -translate-x-1/2 w-[60%] h-[400px] bg-brand-green/10 blur-[120px] rounded-full z-0 pointer-events-none animate-pulse-slow"></div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center mb-16">
-        <div className="flex flex-col items-center justify-center gap-4 mb-10 animate-fade-in-up">
+          <div className="flex-1 overflow-y-auto py-8 px-6 space-y-2">
+            {NAV_LINKS.map((item, idx) => (
+              <a 
+                key={item.label}
+                href={item.href}
+                onClick={(e) => handleLinkClick(e, item.href)}
+                style={{ transitionDelay: `${idx * 50}ms` }}
+                className={`flex items-center justify-between px-6 py-5 rounded-2xl text-sm font-bold uppercase tracking-[0.2em] transition-all duration-300 ${
+                  isMobileMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-12 opacity-0'
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p16.txt

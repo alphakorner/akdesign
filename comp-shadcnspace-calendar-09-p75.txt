@@ -1,20 +1,7 @@
-# AK DESIGN — COMPOSANT Calendrier Plage de Dates — PARTIE 75/75 (suite directe de comp-shadcnspace-calendar-09-p74.txt)
+# AK DESIGN — COMPOSANT Calendrier Plage de Dates — PARTIE 75/85 (suite directe de https://alphakorner.github.io/akdesign/comp-shadcnspace-calendar-09-p74.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-shadcnspace-calendar-09-p76.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-lucide-react/dist/esm/Icon.mjs:
-lucide-react/dist/esm/createLucideIcon.mjs:
-lucide-react/dist/esm/icons/chevron-down.mjs:
-lucide-react/dist/esm/icons/chevron-left.mjs:
-lucide-react/dist/esm/icons/chevron-right.mjs:
-lucide-react/dist/esm/lucide-react.mjs:
-  (**
-   * @license lucide-react v1.49.0 - ISC
-   *
-   * This source code is licensed under the ISC license.
-   * See the LICENSE file in the root directory of this source tree.
-   *)
-*/}catch(e){document.getElementById("root").innerHTML='<pre style="color:#dc2626;padding:2rem;white-space:pre-wrap;">'+(e&&e.stack||e)+"</pre>",console.error(e)}
-</script></body>
-</html>
-===== FIN DU CODE =====
-<<<FIN
+cted,required,onSelect}=props,[internallySelected,setSelected]=useControlledValue(initiallySelected,onSelect?initiallySelected:void 0),selected=onSelect?initiallySelected:internallySelected,{isSameDay:isSameDay2}=dateLib;return{selected,select:(triggerDate,modifiers,e)=>{let newDate=triggerDate;return!required&&selected&&selected&&isSameDay2(triggerDate,selected)&&(newDate=void 0),onSelect||setSelected(newDate),onSelect?.(newDate,triggerDate,modifiers,e),newDate},isSelected:compareDate=>selected?isSameDay2(selected,compareDate):!1}}function useSelection(props,dateLib){const single=useSingle(props,dateLib),multi=useMulti(props,dateLib),range=useRange(props,dateLib);switch(props.mode){case"single":return single;case"multiple":return multi;case"range":return range;default:return}}function toTimeZone(date,timeZone){return date instanceof TZDate&&date.timeZone===timeZone?date:new TZDate(date,timeZone)}function toZoneNoon(date,timeZone,noonSafe){if(!noonSafe)return toTimeZone(date,timeZone);const zoned=toTimeZone(date,timeZone),noonZoned=new TZDate(zoned.getFullYear(),zoned.getMonth(),zoned.getDate(),12,0,0,timeZone);return new Date(noonZoned.getTime())}function convertMatcher(matcher,timeZone,noonSafe){return typeof matcher=="boolean"||typeof matcher=="function"?matcher:matcher instanceof Date?toZoneNoon(matcher,timeZone,noonSafe):Array.isArray(matcher)?matcher.map(value=>value instanceof Date?toZoneNoon(value,timeZone,noonSafe):value):isDateRange(matcher)?{...matcher,from:matcher.from?toTimeZone(matcher.from,timeZone):matcher.from,to:matcher.to?toTimeZone(matcher.to,timeZone):matcher.to}:isDateInterval(matcher)?{before:toZoneNoon(matcher.before,timeZone,noonSafe),after:toZoneNoon(matcher.after,timeZone,noonSafe)}:isDateAfterType(matcher)?{after:toZoneNoon(matcher.after,timeZone,noonSafe)}:isDateBeforeType(matcher)?{before:toZoneNoon(matcher.before,timeZone,noonSafe)}:matcher}function convertMatchersToTimeZone(matchers,timeZone,noonSafe){return matchers&&(Array.isArray(matchers)?matchers.map(matcher=>convertMatcher(matcher,timeZone,noonSafe)):convertMatcher(matchers,timeZone,noonSafe))}function DayPicker(initialProps){let props=initialProps;const timeZone=props.timeZone;if(timeZone&&(props={...initialProps,timeZone},props.today&&(props.today=toTimeZone(props.today,timeZone)),props.month&&(props.month=toTimeZone(props.month,timeZone)),props.defaultMonth&&(props.defaultMonth=toTimeZone(props.defaultMonth,timeZone)),props.startMonth&&(props.startMonth=toTimeZone(props.startMonth,timeZone)),props.endMonth&&(props.endMonth=toTimeZone(props.endMonth,timeZone)),props.mode==="single"&&props.selected?props.selected=toTimeZone(props.selected,timeZone):props.mode==="multiple"&&props.selected?props.selected=props.selected?.map(date=>toTimeZone(date,timeZone)):props.mode==="range"&&props.selected&&(props.selected={from:props.selected.from?toTimeZone(props.selected.from,timeZone):props.selected.from,to:props.selected.to?toTimeZone(props.selected.to,timeZone):props.selected.to}),props.disabled!==void 0&&(props.disabled=convertMatchersToTimeZone(props.disabled,timeZone)),props.hidden!==void 0&&(props.hidden=convertMatchersToTimeZone(props.hidden,timeZone)),props.modifiers)){const nextModifiers={};Object.keys(props.modifiers).forEach(key=>{nextModifiers[key]=convertMatchersToTimeZone(props.modifiers?.[key],timeZone)}),props.modifiers=nextModifiers}const{components,formatters:formatters2,labels,dateLib,locale,classNames}=(0,import_react34.useMemo)(()=>{const 
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-shadcnspace-calendar-09-p76.txt

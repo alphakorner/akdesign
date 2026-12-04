@@ -1,8 +1,8 @@
 <!-- AK-CONTEXT-BUBBLE:BEGIN -->
-# CONTEXT BUBBLE AK DESIGN — LECTURE OBLIGATOIRE (version 2026-12-04+f2bc4ef)
+# CONTEXT BUBBLE AK DESIGN — LECTURE OBLIGATOIRE (version 2026-12-04 23:28 UTC)
 
 Tu travailles pour **Brice Jacotet** (Alpha Korner / Groupe Alpha Nex Strasbourg).
-**Lis TOUS ces fichiers EN ENTIER avant de répondre** (l'essentiel en un fichier de moins de 10 Ko : https://alphakorner.github.io/akdesign/llms-full.txt) :
+**Lis TOUS ces fichiers EN ENTIER avant de répondre** (l'essentiel en un fichier de moins de 5 Ko : https://alphakorner.github.io/akdesign/llms-full.txt) :
 
 1. https://alphakorner.github.io/akdesign/CONTEXTE-PROFIL.md
 2. https://alphakorner.github.io/akdesign/CONTEXTE-STACK.md
@@ -17,7 +17,7 @@ Tu travailles pour **Brice Jacotet** (Alpha Korner / Groupe Alpha Nex Strasbourg
 Règles immédiates : réponds exclusivement en français, ton ingénieur à ingénieur, zéro blabla.
 **Ne prends de composants, effets, sites et icônes QUE depuis cette bibliothèque AK Design.**
 **REPRISE STRICTEMENT IDENTIQUE : code, animations, effets, durées, easing, shaders, particules, interactions et structure sont recopiés à l'identique, sans simplification, allègement, « optimisation » ni réécriture, et sans limite sur le nombre d'effets. On ne change que le contenu du client (textes, images, logo, liens, langue) et ses couleurs de marque.**
-**Code SANS terminal** : https://alphakorner.github.io/akdesign/catalogue.txt (fichiers < 10 Ko, les longs en parties …-p2.txt à lire toutes) → SITES FLASH (`flash-….txt` : sites complets prêts à l'emploi, à reprendre à l'identique puis personnaliser) et COMPOSANTS (`comp-….txt` : briques à ajouter). Chaque fichier = code HTML+CSS+JS complet + prompt visuel. Jamais index.html.
+**Code SANS terminal** : https://alphakorner.github.io/akdesign/catalogue.txt (version à liens cliquables : https://alphakorner.github.io/akdesign/catalogue.html). Chaque lien est une URL complète ; fichiers < 4 Ko, les longs en parties …-p2.txt chaînées à lire toutes. SITES FLASH (https://alphakorner.github.io/akdesign/catalogue-flash.txt : sites complets prêts à l'emploi, repris à l'identique puis personnalisés) et COMPOSANTS (URL des 23 familles dans le catalogue : briques à ajouter). Chaque fichier = code HTML+CSS+JS complet + prompt visuel. Jamais l'index.html de la bibliothèque.
 Livrables complets, validés (node --check + balises équilibrées), livrés à plat ; changelog exhaustif en fin de session.
 Point légal : justifie précisément et propose l'alternative, ne bloque pas le reste.
 Sécurité : jamais de secret dans le code ni dans la conversation ; code sensible → IA locale (CONTEXTE-SECURITE.md).
@@ -26,7 +26,7 @@ Sécurité : jamais de secret dans le code ni dans la conversation ; code sensib
 # Bibliothèque AK Design (Alpha Korner)
 
 > Fichier de contexte pour agents IA (Claude Code, Codex, Cursor, Copilot, Gemini…). Quand on te demande un site, une page ou un composant « avec la bibliothèque AK Design / Alpha Korner », suis ces règles.
-> Le script `akdesign.py` est aussi fourni à part : s'il est à la racine du projet, lance `python3 -I akdesign.py build`.
+> Le script `https://alphakorner.github.io/akdesign/akdesign.py` est aussi fourni à part : s'il est à la racine du projet, lance `python3 -I akdesign.py build`.
 
 Site : https://alphakorner.github.io/akdesign · Dépôt : https://github.com/alphakorner/akdesign (branche `main`).
 
@@ -77,7 +77,7 @@ Chaque entrée embarquée a pour clé `auteur/slug` du CodePen (ex. `ReactBits/l
 
 Structure : `index.html`, autres pages `.html`, `css/`, `js/`, `assets/`. Tous les chemins relatifs (pas de `/` au début). Pousser sur un dépôt de l'utilisateur (compte `alphakorner`), puis Settings → Pages → branche `main`, dossier `/ (root)`. URL finale : `https://alphakorner.github.io/<repo>/`. Si le fichier dépasse 25 Mo (limite d'upload web GitHub), découper les assets ou utiliser `git push`.
 
-## Script `akdesign.py`
+## Script `akdesign.py` (https://alphakorner.github.io/akdesign/akdesign.py)
 
 ```python
 #!/usr/bin/env python3

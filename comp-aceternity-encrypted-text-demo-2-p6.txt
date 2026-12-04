@@ -1,6 +1,71 @@
-# AK DESIGN — COMPOSANT Texte chiffré/décodage — PARTIE 6/6 (suite directe de comp-aceternity-encrypted-text-demo-2-p5.txt)
+# AK DESIGN — COMPOSANT Texte chiffré/décodage — PARTIE 6/7 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-encrypted-text-demo-2-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-encrypted-text-demo-2-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+  flipDelayMs = 50,
+  encryptedClassName,
+  revealedClassName,
+}) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true });
+
+  const [revealCount, setRevealCount] = useState<number>(0);
+  const animationFrameRef = useRef<number | null>(null);
+  const startTimeRef = useRef<number>(0);
+  const lastFlipTimeRef = useRef<number>(0);
+  const scrambleCharsRef = useRef<string[]>(
+    text ? generateGibberishPreservingSpaces(text, charset).split("") : [],
+  );
+
+  useEffect(() => {
+    if (!isInView) return;
+
+    // Reset state for a fresh animation whenever dependencies change
+    const initial = text
+      ? generateGibberishPreservingSpaces(text, charset)
+      : "";
+    scrambleCharsRef.current = initial.split("");
+    startTimeRef.current = performance.now();
+    lastFlipTimeRef.current = startTimeRef.current;
+    setRevealCount(0);
+
+    let isCancelled = false;
+
+    const update = (now: number) => {
+      if (isCancelled) return;
+
+      const elapsedMs = now - startTimeRef.current;
+      const totalLength = text.length;
+      const currentRevealCount = Math.min(
+        totalLength,
+        Math.floor(elapsedMs / Math.max(1, revealDelayMs)),
+      );
+
+      setRevealCount(currentRevealCount);
+
+      if (currentRevealCount >= totalLength) {
+        return;
+      }
+
+      // Re-randomize unrevealed scramble characters on an interval
+      const timeSinceLastFlip = now - lastFlipTimeRef.current;
+      if (timeSinceLastFlip >= Math.max(0, flipDelayMs)) {
+        for (let index = 0; index < totalLength; index += 1) {
+          if (index >= currentRevealCount) {
+            if (text[index] !== " ") {
+              scrambleCharsRef.current[index] =
+                generateRandomCharacter(charset);
+            } else {
+              scrambleCharsRef.current[index] = " ";
+            }
+          }
+        }
+        lastFlipTimeRef.current = now;
+      }
+
+      animationFrameRef.current = requestAnimationFrame(update);
+    };
+
     animationFrameRef.current = requestAnimationFrame(update);
 
     return () => {
@@ -63,29 +128,5 @@ const __DemoDefault__ = EncryptedTextDemoSecond;
 const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
 const root = ReactDOM.createRoot(document.getElementById("root"));
 try {
-  root.render(React.createElement(RootComp));
-  setTimeout(function() {
-    var r = document.getElementById("root");
-    if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
-      var first = r.firstElementChild;
-      var cls = (first && first.className) || "";
-      var isFull = /min-h-screen|h-screen|w-screen|fixed|absolute/.test(String(cls));
-      if (!isFull) {
-        r.style.display = "flex";
-        r.style.alignItems = "center";
-        r.style.justifyContent = "center";
-        r.style.minHeight = "100vh";
-        r.style.padding = "2rem";
-      }
-    }
-  }, 50);
-} catch (e) {
-  document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
-  console.error(e);
-}
-</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-encrypted-text-demo-2-p7.txt

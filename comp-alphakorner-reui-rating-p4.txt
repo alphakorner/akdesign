@@ -1,44 +1,69 @@
-# AK DESIGN — COMPOSANT Rating — PARTIE 4/6 (suite directe de comp-alphakorner-reui-rating-p3.txt)
+# AK DESIGN — COMPOSANT Rating — PARTIE 4/8 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-rating-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-rating-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-<div class="demo-card reui-variant-block" data-variant-name="Répartition des avis" style="grid-column:span 2;min-width:280px;">
-<h3>Répartition des avis</h3>
-<div class="reui-variant-demo"><div style="width:100%;max-width:260px;display:flex;flex-direction:column;align-items:center;gap:10px;">
-<span style="font-size:28px;font-weight:600;">4.6</span>
-<div class="reui-rating" data-size="sm" data-static-rating="4.6"></div>
-<span style="color:var(--muted-foreground);font-size:12px;">Basé sur 200 avis</span>
-<div class="sep-h"></div>
-<div id="distribution" style="width:100%;display:flex;flex-direction:column;gap:8px;"></div>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Répartition</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Éditable">
-<h3>Éditable</h3>
-<div class="reui-variant-demo"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-<div class="reui-rating" id="editableDemo" data-size="default" data-editable="true" data-static-rating="3.5"></div>
-<p style="font-size:13px;color:var(--muted-foreground);margin:0;">Votre note : <strong id="editableVal" style="color:var(--foreground);">3.5</strong> / 5</p>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Éditable</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Emoji rating">
-<h3>Emoji rating</h3>
-<div class="reui-variant-demo"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-<p style="font-size:13px;font-weight:500;margin:0;">Comment était votre expérience ?</p>
-<div class="emoji-row" id="emojiRow"></div>
-<p id="emojiLabel" style="font-size:13px;color:var(--muted-foreground);margin:0;min-height:16px;"></p>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Emoji</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Formulaire d'avis">
-<h3>Formulaire d'avis</h3>
-<div class="reui-variant-demo"><div class="card-box" style="width:100%;">
-<div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-<h3 style="text-transform:none;font-size:13px;font-weight:600;color:var(--foreground);">Laisser un avis</h3>
-<div class="reui-rating" id="reviewRating" data-size="default" data-editable="true" data-static-rating="0"></div>
-<p id="reviewHint" style="font-size:12px;color:var(--muted-foreground);margin:0;min-height:14px;"></p>
-</div><textarea rows="3" placeholder="Dites-nous ce que vous pensez..."></textarea><button class="btn" id="reviewSubmit" disabled>Envoyer l'avis</button>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Formulaire</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+<div>
+<h1>Rating</h1>
+</div>
+<button class="theme-btn" id="themeToggle" type="button">Basculer le thème</button>
+</header>
+<p class="sub">Composant d'évaluation par étoiles — support des demi-étoiles, tailles, mode éditable et valeur affichée. Port HTML/CSS/JS autonome, aucune dépendance.</p>
+<section>
+<h2 class="section-title">Variantes en direct</h2>
+<p class="section-desc">Toutes les combinaisons de la variante CVA <code>size</code> (sm / default / lg) plus les options rating / maxRating / showValue / editable.</p>
+<div class="panel">
+<div id="liveRating"></div>
+<div class="controls">
+<div class="control">
+<label for="ctrlSize">size</label>
+<select id="ctrlSize">
+<option value="sm">sm</option>
+<option value="default" selected>default</option>
+<option value="lg">lg</option>
+</select>
+</div>
+<div class="control">
+<label for="ctrlRating">rating</label>
+<input type="number" id="ctrlRating" min="0" max="5" step="0.5" value="3.5">
+</div>
+<div class="control">
+<label for="ctrlMax">maxRating</label>
+<input type="number" id="ctrlMax" min="1" max="10" step="1" value="5">
+</div>
+<div class="control">
+<label class="checkbox-row"><input type="checkbox" id="ctrlShowValue" checked> showValue</label>
+</div>
+<div class="control">
+<label class="checkbox-row"><input type="checkbox" id="ctrlEditable"> editable</label>
+</div>
+</div>
 </div>
 </section>
-<footer class="note">@ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</footer>
+<section>
+<h2 class="section-title">Cas d'usage notables</h2>
+<p class="section-desc">Compositions tirées des démos officielles.</p>
+<div class="demo-grid" id="cas-usage-grid">
+<div class="demo-card reui-variant-block" data-variant-name="Simple">
+<h3>Simple</h3>
+<div class="reui-variant-demo"><div class="reui-rating" data-size="default" data-static-rating="4"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Simple</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Demi-étoile">
+<h3>Demi-étoile</h3>
+<div class="reui-variant-demo"><div class="reui-rating" data-size="default" data-static-rating="3.5"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Demi-étoile</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Avec valeur">
+<h3>Avec valeur</h3>
+<div class="reui-variant-demo"><div class="reui-rating" data-size="default" data-static-rating="4.5" data-static-show-value="true"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Avec valeur</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Tailles">
+<h3>Tailles</h3>
+<div class="reui-variant-demo"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+<div class="reui-rating" data-size="sm" data-static-rating="4"></div>
+<div class="reui-rating" data-size="default" data-static-rating="4"></div>
+<div class="reui-rating" data-size="lg" data-static-rating="4"></div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-rating-p5.txt

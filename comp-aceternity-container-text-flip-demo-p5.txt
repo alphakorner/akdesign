@@ -1,7 +1,46 @@
-# AK DESIGN — COMPOSANT Texte flip dans conteneur — PARTIE 5/6 (suite directe de comp-aceternity-container-text-flip-demo-p4.txt)
+# AK DESIGN — COMPOSANT Texte flip dans conteneur — PARTIE 5/7 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-container-text-flip-demo-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-container-text-flip-demo-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+    if (typeof a === "object" && a !== null) return Object.keys(a).filter(function(k){return a[k];}).join(" ");
+    return "";
+  }).join(" ").split(" ").filter(Boolean);
+  // Minimal tailwind-merge-like conflict resolution: within mutually-exclusive
+  // utility groups (position, inset/top/right/bottom/left, display, h-/w-/min-h-/
+  // min-w-/max-h-/max-w-, z-index, overflow), the LAST class wins, matching
+  // real tailwind-merge/cn() semantics instead of relying on generated-CSS
+  // source order (which silently breaks absolute-positioned overlays).
+  var groups = [
+    /^(static|fixed|absolute|relative|sticky)$/,
+    /^inset-/, /^inset-(x|y)-/,
+    /^top-/, /^right-/, /^bottom-/, /^left-/,
+    /^(hidden|block|inline|inline-block|flex|inline-flex|grid|inline-grid|table|contents)$/,
+    /^h-/, /^min-h-/, /^max-h-/,
+    /^w-/, /^min-w-/, /^max-w-/,
+    /^z-/,
+    /^overflow-/, /^overflow-x-/, /^overflow-y-/,
+  ];
+  var seen = {};
+  var order = [];
+  for (var ci = 0; ci < classes.length; ci++) {
+    var c = classes[ci];
+    var m = c.match(/^([a-z0-9-]+:)+/i);
+    var prefix = m ? m[0] : "";
+    var base = c.slice(prefix.length);
+    var gi = null;
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].test(base)) { gi = i; break; }
+    }
+    var key = gi !== null ? (prefix + "#g" + gi) : c;
+    if (gi !== null && seen.hasOwnProperty(key)) {
+      order[seen[key]] = c;
+    } else {
+      seen[key] = order.length;
+      order.push(c);
+    }
+  }
+  return order.join(" ");
+}
 const createGlobe = (window.__shims && window.__shims.createGlobe) || null;
 const createNoise3D = (window.__shims && window.__shims.createNoise3D) || null;
 const DottedMap = (window.__shims && window.__shims.DottedMap) || null;
@@ -60,74 +99,5 @@ function ContainerTextFlip({
       // Width will be updated in the effect that depends on currentWordIndex
     }, interval);
 
-    return () => clearInterval(intervalId);
-  }, [words, interval]);
-
-  return (
-    <motion.p
-      layout
-      layoutId={`words-here-${id}`}
-      animate={{ width }}
-      transition={{ duration: animationDuration / 2000 }}
-      className={cn(
-        "relative inline-block rounded-lg pt-2 pb-3 text-center text-4xl font-bold text-black md:text-7xl dark:text-white",
-        "[background:linear-gradient(to_bottom,#f3f4f6,#e5e7eb)]",
-        "shadow-[inset_0_-1px_#d1d5db,inset_0_0_0_1px_#d1d5db,_0_4px_8px_#d1d5db]",
-        "dark:[background:linear-gradient(to_bottom,#374151,#1f2937)]",
-        "dark:shadow-[inset_0_-1px_#10171e,inset_0_0_0_1px_hsla(205,89%,46%,.24),_0_4px_8px_#00000052]",
-        className,
-      )}
-      key={words[currentWordIndex]}
-    >
-      <motion.div
-        transition={{
-          duration: animationDuration / 1000,
-          ease: "easeInOut",
-        }}
-        className={cn("inline-block", textClassName)}
-        ref={textRef}
-        layoutId={`word-div-${words[currentWordIndex]}-${id}`}
-      >
-        <motion.div className="inline-block">
-          {words[currentWordIndex].split("").map((letter, index) => (
-            <motion.span
-              key={index}
-              initial={{
-                opacity: 0,
-                filter: "blur(10px)",
-              }}
-              animate={{
-                opacity: 1,
-                filter: "blur(0px)",
-              }}
-              transition={{
-                delay: index * 0.02,
-              }}
-            >
-              {letter}
-            </motion.span>
-          ))}
-        </motion.div>
-      </motion.div>
-    </motion.p>
-  );
-}
-
-
-
-function ContainerTextFlipDemo() {
-  return (
-    <ContainerTextFlip
-      words={["better", "modern", "Tyler Durden", "awesome"]}
-    />
-  );
-}
-
-const __DemoDefault__ = ContainerTextFlipDemo;
-
-
-const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
-const root = ReactDOM.createRoot(document.getElementById("root"));
-try {
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-container-text-flip-demo-p6.txt

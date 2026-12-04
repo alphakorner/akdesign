@@ -1,6 +1,44 @@
-# AK DESIGN — SITE FLASH Hero Capturing moments gallery carousel: G — PARTIE 4/4 (suite directe de flash-dermalhealth-kwnxwzb-p3.txt)
+# AK DESIGN — SITE FLASH Hero Capturing moments gallery carousel: G — PARTIE 4/5 (suite directe de https://alphakorner.github.io/akdesign/flash-dermalhealth-kwnxwzb-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-dermalhealth-kwnxwzb-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+"https://cdn.shopify.com/s/files/1/0185/5999/1872/files/cc-dp.jpg?v=1764280792",
+"https://cdn.shopify.com/s/files/1/0185/5999/1872/files/cc-serum.jpg?v=1764279474",
+"https://cdn.shopify.com/s/files/1/0185/5999/1872/files/cc-col-square.webp?v=1762416360",
+"https://cdn.shopify.com/s/files/1/0185/5999/1872/files/dp-bag-square-01-01.webp?v=1757416671",
+"https://cdn.shopify.com/s/files/1/0185/5999/1872/files/dermd-products.png?v=1753033534",
+"https://cdn.shopify.com/s/files/1/0185/5999/1872/files/candle-square-05-01.webp?v=1750833640",
+"https://cdn.shopify.com/s/files/1/0185/5999/1872/files/cps-square-01-01.webp?v=1748419375",
+"https://cdn.shopify.com/s/files/1/0185/5999/1872/files/exf-square-02.jpg?v=1750856965",
+"https://cdn.shopify.com/s/files/1/0185/5999/1872/files/fes-square-02.webp?v=1748941779"];
+
+
+// Duplicate to create a full dense sphere
+const galleryItems = [...images, ...images, ...images].slice(0, 24);
+
+const textContent = [
+{
+  title: "Running Through Reflection",
+  desc:
+  "One photo was taken on a rainy day at a running track. It is a tape of water covered the surface..." },
+
+{
+  title: "Elegance in Boldness",
+  desc:
+  "This photo was captured in a controlled studio environment, emphasizing strong features and deep contrast." },
+
+{
+  title: "Dynamic Moments",
+  desc:
+  "Capturing the pure essence of speed and raw emotion in a split-second frame." },
+
+{
+  title: "Abstract Movement",
+  desc:
+  "The flow of time expressed visually through long exposures and deliberate camera movement." }];
+
+
+
 const sphere = document.getElementById("sphere");
 const radius = window.innerWidth < 768 ? 200 : 380;
 
@@ -60,67 +98,5 @@ function updateActiveCard(progress) {
     // Fade out/in effect for text
     gsap.to([titleEl, descEl], {
       opacity: 0,
-      duration: 0.2,
-      onComplete: () => {
-        titleEl.innerText = textContent[textIndex].title;
-        descEl.innerText = textContent[textIndex].desc;
-        gsap.to([titleEl, descEl], { opacity: 1, duration: 0.2 });
-      } });
-
-  }
-
-  // Highlight a few cards simulating coming to the front focus
-  const focusIndex = Math.floor(progress * galleryItems.length);
-  allCards.forEach((card, idx) => {
-    if (Math.abs(idx - focusIndex) < 2) {
-      card.classList.add("active-card");
-    } else {
-      card.classList.remove("active-card");
-    }
-  });
-}
-
-// 4. Generate Scatter/Constellation in Journey Section
-const constellation = document.getElementById("constellation");
-const scatterPositions = [
-{ top: "10%", left: "15%" },
-{ top: "20%", left: "80%" },
-{ top: "60%", left: "10%" },
-{ top: "75%", left: "85%" },
-{ top: "85%", left: "30%" },
-{ top: "15%", left: "50%" }];
-
-
-scatterPositions.forEach((pos, i) => {
-  const card = document.createElement("div");
-  card.classList.add("clay-card", "constellation-card");
-  card.style.top = pos.top;
-  card.style.left = pos.left;
-
-  // Add varying rotation for messy scatter look
-  const rot = (Math.random() - 0.5) * 40;
-  card.style.transform = `rotate(${rot}deg) scale(0.8)`;
-
-  const img = document.createElement("img");
-  img.src = images[i % images.length];
-  card.appendChild(img);
-
-  constellation.appendChild(card);
-});
-
-// Parallax effect for scattered cards
-gsap.to(".constellation-card", {
-  y: -100,
-  ease: "none",
-  stagger: 0.1,
-  scrollTrigger: {
-    trigger: ".journey-section",
-    start: "top bottom",
-    end: "bottom top",
-    scrub: true } });
-//# sourceURL=pen.js
-</script>
-</body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-dermalhealth-kwnxwzb-p5.txt

@@ -1,6 +1,19 @@
-# AK DESIGN — COMPOSANT Avatar & groupe — PARTIE 6/6 (suite directe de comp-alphakorner-reui-avatar-p5.txt)
+# AK DESIGN — COMPOSANT Avatar & groupe — PARTIE 6/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-avatar-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+</div><script>(function(){"use strict";var SIZES=["sm","default","lg"],SHAPES=["circle","square"],IMGS=[32,44,50,60],i=0;function pravatar(){return i++,"https://i.pravatar.cc/96?img="+(IMGS[i%IMGS.length]+i*3%50)}var live=document.getElementById("live-avatar");function render(){var s=document.getElementById("ctl-size").value,shape=document.getElementById("ctl-shape").value,status=document.getElementById("ctl-status").value,src=document.getElementById("ctl-src").value;live.className="cn-avatar av-sz-"+s+(shape==="square"?" shape-square":"");var inner=src==="image"?'<img src="https://i.pravatar.cc/96?img=32" alt="">':'<span class="fb">MR</span>',badge=status==="none"?"":'<span class="cn-avatar-badge status-'+status+'"></span>';live.innerHTML=inner+badge}["ctl-size","ctl-shape","ctl-status","ctl-src"].forEach(function(id){document.getElementById(id).addEventListener("change",render)}),render();var m=document.getElementById("matrix");SHAPES.forEach(function(shape){SIZES.forEach(function(s){var wrap=document.createElement("div");wrap.style.textAlign="center";var av=document.createElement("span");av.className="cn-avatar av-sz-"+s+(shape==="square"?" shape-square":""),av.innerHTML='<img src="'+pravatar()+'" alt="">';var label=document.createElement("div");label.style.fontSize="10.5px",label.style.color="var(--muted-foreground)",label.style.marginTop="6px",label.textContent=s+" / "+shape,wrap.appendChild(av),wrap.appendChild(label),m.appendChild(wrap)})});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
 </html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
 </script></body>
 </html>

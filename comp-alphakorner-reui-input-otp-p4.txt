@@ -1,7 +1,38 @@
-# AK DESIGN — COMPOSANT Input OTP — PARTIE 4/5 (suite directe de comp-alphakorner-reui-input-otp-p3.txt)
+# AK DESIGN — COMPOSANT Input OTP — PARTIE 4/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-input-otp-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-input-otp-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<div class="reui-section">
+<p class="reui-section-title">Playground — longueur & séparateur</p>
+<div class="reui-panel">
+<div class="reui-controls">
+<div class="reui-field">
+<label>Longueur</label>
+<div class="reui-seg" data-group="length">
+<button data-value="4">4</button>
+<button data-value="6" aria-pressed="true">6</button>
+<button data-value="8">8</button>
+</div>
+</div>
+<div class="reui-field">
+<label>Groupement</label>
+<div class="reui-seg" data-group="grouping">
+<button data-value="none">Aucun</button>
+<button data-value="pair" aria-pressed="true">Par 2</button>
+<button data-value="half">Moitié</button>
+</div>
+</div>
+<div class="reui-field">
+<label>État</label>
+<div class="reui-seg" data-group="otpstate">
+<button data-value="default" aria-pressed="true">Default</button>
+<button data-value="invalid">Invalide</button>
+<button data-value="disabled">Désactivé</button>
+</div>
+</div>
+</div>
+<div class="reui-preview">
+<div id="otpPlayground"></div>
 <p class="reui-otp-status" id="otpStatus">Saisissez le code à 6 chiffres.</p>
 </div>
 </div>
@@ -41,6 +72,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var root=document.documentElement;try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}document.getElementById("themeToggle").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current==="dark"||!current&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});var MINUS_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>';function createOTP(opts){opts=opts||{};var length=opts.length||6,groups=opts.groups||[length],digitsOnly=opts.digitsOnly!==!1,disabled=!!opts.disabled,invalid=!!opts.invalid,wrap=document.createElement("div");wrap.className="reui-otp",wrap.setAttribute("data-disabled",disabled?"true":"false");var hidden=document.createElement("input");hidden.type="tel",hidden.setAttribute("autocomplete","one-time-code"),hidden.setAttribute("inputmode","numeric"),hidden.maxLength=length,hidden.style.position="absolute",hidden.style.opacity="0",hidden.style.width="1px",hidden.style.height="1px",hidden.style.pointerEvents="none",wrap.appendChild(hidden),disabled&&(hidden.disabled=!0);var slots=[],groupEls=[],idx=0;groups.forEach(function(count,gi){var g=document.createElement("div");g.className="reui-otp-group",g.setAttribute("data-invalid",invalid?"true":"false");for(var i=0;i<count;i++)(function(slotIndex){var slot=document.createElement("div");slot.className="reui-otp-slot",slot.setAttribute("tabindex",disabled?"-1":"0"),slot.setAttribute("role","textbox"),slot.setAttribute("aria-label","Chiffre "+(slotIndex+1)),slot.addEventListener("mousedown",function(e){e.preventDefault(),disabled||(hidden.focus(),setCaret(slotIndex))}),slots.push(slot),g.appendChild(slot)})(idx),idx++;if(groupEls.push(g),wrap.appendChild(g),gi<groups.length-1){var sep=document.createElement("div");sep.className="reui-otp-separator",sep.innerHTML=MINUS_SVG,wrap.appendChild(sep)}});var caretIndex=0;function setCaret(i){caretIndex=Math.max(0,Math.min(i,length-1)),renderCaret()}function renderSlots(){for(var val=hidden.value,i=0;i<length;i++)slots[i].textContent=val[i]||""}function renderCaret(){var focused=document.activeElement===hidden&&!disabled,pos=Math.min(hidden.value.length,length-1);slots.forEach(function(s,i){var active=focused&&i===pos;if(s.setAttribute("data-active",active?"true":"false"),s.innerHTML="",s.textContent=hidden.value[i]||"",active&&!hidden.value[i]){var caret=document.createElement("span");caret.className="reui-otp-caret",s.appendChild(caret)}})}
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-input-otp-p5.txt

@@ -1,22 +1,25 @@
-# AK DESIGN — COMPOSANT Dialog — PARTIE 8/9 (suite directe de comp-alphakorner-reui-dialog-p7.txt)
+# AK DESIGN — COMPOSANT Dialog — PARTIE 8/10 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-dialog-p7.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-dialog-p9.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<div class="reui-dialog-header"><h3 class="reui-dialog-title">Cookies 🍪</h3><p class="reui-dialog-desc">Nous utilisons des cookies pour mesurer l'audience du site.</p></div>
+<div class="reui-dialog-footer"><button class="reui-btn outline" data-close>Refuser</button><button class="reui-btn" data-close>Tout accepter</button></div>
+</div>
+<div class="reui-dialog" id="dlg-shortcuts" role="dialog" aria-modal="true">
+<button class="reui-dialog-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<div class="reui-dialog-header"><h3 class="reui-dialog-title">Raccourcis clavier</h3></div>
+<div class="reui-dialog-body">
+<div style="display:flex;justify-content:space-between;padding:4px 0"><span>Palette de commandes</span><span class="kbd">⌘K</span></div>
+<div style="display:flex;justify-content:space-between;padding:4px 0"><span>Nouveau projet</span><span class="kbd">⌘N</span></div>
+<div style="display:flex;justify-content:space-between;padding:4px 0"><span>Fermer la fenêtre</span><span class="kbd">Esc</span></div>
+</div>
+</div>
+<div class="reui-dialog" id="dlg-fullwidth" role="dialog" aria-modal="true">
+<div class="reui-dialog-header"><h3 class="reui-dialog-title">Continuer avec</h3></div>
+<div class="reui-dialog-footer full" style="flex-direction:column">
+<button class="reui-btn outline" data-close style="width:100%">Continuer avec Google</button>
+<button class="reui-btn outline" data-close style="width:100%">Continuer avec GitHub</button>
+</div>
 </div><script id="dialog-engine">(function(){"use strict";var overlay=document.getElementById("overlay"),openDialogs=[];function focusables(root){return Array.prototype.slice.call(root.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(function(el){return!el.disabled&&el.offsetParent!==null})}function openDialog(el){var previouslyFocused=document.activeElement;overlay.classList.add("show"),el.classList.add("show"),openDialogs.push({el,prev:previouslyFocused});var f=focusables(el);f.length?f[0].focus():el.focus()}function closeTop(){var top=openDialogs.pop();top&&(top.el.classList.remove("show"),openDialogs.length||overlay.classList.remove("show"),top.prev&&top.prev.focus&&top.prev.focus())}function closeAll(){for(;openDialogs.length;)closeTop()}function bindDialogTriggers(){document.querySelectorAll("[data-open]").forEach(function(btn){btn._akxBound||(btn._akxBound=!0,btn.addEventListener("click",function(){var el=document.getElementById(btn.dataset.open);el&&openDialog(el)}))}),document.querySelectorAll("[data-close]").forEach(function(btn){btn._akxBound||(btn._akxBound=!0,btn.addEventListener("click",closeTop))})}overlay.addEventListener("click",closeTop),document.addEventListener("keydown",function(e){if(e.key==="Escape"&&openDialogs.length){closeTop();return}if(e.key==="Tab"&&openDialogs.length){var top=openDialogs[openDialogs.length-1].el,f=focusables(top);if(!f.length)return;var first=f[0],last=f[f.length-1];e.shiftKey&&document.activeElement===first?(e.preventDefault(),last.focus()):!e.shiftKey&&document.activeElement===last&&(e.preventDefault(),first.focus())}}),window.focusables=focusables,window.openDialog=openDialog,window.closeTop=closeTop,window.closeAll=closeAll,window.bindDialogTriggers=bindDialogTriggers})();
-</script><script>(function(){"use strict";var openDialog=window.openDialog;window.bindDialogTriggers();var live=document.getElementById("liveDialog");document.getElementById("openLive").addEventListener("click",function(){openDialog(live)});function bindSeg(id,apply){var seg=document.getElementById(id);seg.querySelectorAll("button").forEach(function(btn){btn.addEventListener("click",function(){seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed","false")}),btn.setAttribute("aria-pressed","true"),apply(btn.dataset.v)})})}bindSeg("segSize",function(v){live.dataset.size=v}),bindSeg("segClose",function(v){live.querySelector("[data-close].reui-dialog-close").style.display=v==="true"?"":"none"}),bindSeg("segSticky",function(v){live.dataset.sticky=v});var themeBtn=document.getElementById("themeBtn");try{var saved=localStorage.getItem("reui-theme");saved&&(document.documentElement.setAttribute("data-theme",saved),themeBtn.textContent=saved==="dark"?"\u2600\uFE0F Th\xE8me":"\u{1F319} Th\xE8me")}catch{}themeBtn.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme"),next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next),themeBtn.textContent=next==="dark"?"\u2600\uFE0F Th\xE8me":"\u{1F319} Th\xE8me";try{localStorage.setItem("reui-theme",next)}catch{}});var engineSrc=document.getElementById("dialog-engine").textContent;function standaloneVariantDoc(name,triggerHtml,dialogId){var fullCss=document.querySelector("style").textContent,dialogHtml=document.getElementById(dialogId).outerHTML,body='<div style="display:flex;align-items:center;justify-content:center;min-height:160px;">'+triggerHtml+`</div>
-<div class="reui-overlay" id="overlay"></div>
-`+dialogHtml;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+body+`
-<script>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-dialog-p9.txt

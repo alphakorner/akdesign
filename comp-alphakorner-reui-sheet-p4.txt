@@ -1,7 +1,46 @@
-# AK DESIGN — COMPOSANT Sheet — PARTIE 4/6 (suite directe de comp-alphakorner-reui-sheet-p3.txt)
+# AK DESIGN — COMPOSANT Sheet — PARTIE 4/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-sheet-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-sheet-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-<div id="sheetsRoot"></div><script id="sheet-engine">(function(){"use strict";var XICON='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',overlay=document.getElementById("sheetOverlay"),root=document.getElementById("sheetsRoot"),currentSheet=null;function buildSheet(id,opts){opts=opts||{};var el=document.createElement("div");el.className="reui-sheet-content",el.id=id,el.setAttribute("data-side",opts.side||"right"),el.style.position="fixed";var closeBtnHtml=opts.showCloseButton===!1?"":'<button type="button" class="reui-sheet-close" data-close-sheet>'+XICON+"</button>";return el.innerHTML='<div style="position:relative;">'+closeBtnHtml+'</div><div class="reui-sheet-header"><h3 class="reui-sheet-title">'+opts.title+'</h3><p class="reui-sheet-desc">'+opts.description+'</p></div><div class="reui-sheet-body">'+opts.body+"</div>"+(opts.footer?'<div class="reui-sheet-footer">'+opts.footer+"</div>":""),root.appendChild(el),el.querySelectorAll("[data-close-sheet]").forEach(function(b){b.addEventListener("click",closeSheet)}),el.querySelectorAll("[data-close-sheet-action]").forEach(function(b){b.addEventListener("click",closeSheet)}),el}function openSheet(id){var el=document.getElementById(id);el&&(currentSheet=el,overlay.classList.add("open"),requestAnimationFrame(function(){el.classList.add("open")}),document.body.style.overflow="hidden")}function closeSheet(){currentSheet&&(currentSheet.classList.remove("open"),overlay.classList.remove("open"),document.body.style.overflow="",currentSheet=null)}overlay.addEventListener("click",closeSheet),document.addEventListener("keydown",function(e){e.key==="Escape"&&closeSheet()}),document.querySelectorAll("[data-open-sheet]").forEach(function(btn){btn.addEventListener("click",function(){openSheet(btn.getAttribute("data-open-sheet"))})}),window.buildSheet=buildSheet,window.openSheet=openSheet})();
+<div class="reui-variant-block" data-variant-name="Sans bouton de fermeture" data-sheet-id="sheetNoClose">
+<div class="reui-variant-demo demo-card" style="flex-direction:column;">
+<h3>Sans bouton de fermeture</h3>
+<p style="font-size:13px;color:var(--muted-foreground);margin:0;">showCloseButton = false</p>
+<button class="btn" data-open-sheet="sheetNoClose">Ouvrir</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Sans fermeture</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Côté : top" data-sheet-id="sheetTop">
+<div class="reui-variant-demo demo-card" style="flex-direction:column;">
+<h3>Côté : top</h3>
+<button class="btn" data-open-sheet="sheetTop">top</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Top</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Côté : right" data-sheet-id="sheetRight">
+<div class="reui-variant-demo demo-card" style="flex-direction:column;">
+<h3>Côté : right</h3>
+<button class="btn" data-open-sheet="sheetRight">right</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Right</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Côté : bottom" data-sheet-id="sheetBottom">
+<div class="reui-variant-demo demo-card" style="flex-direction:column;">
+<h3>Côté : bottom</h3>
+<button class="btn" data-open-sheet="sheetBottom">bottom</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Bottom</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Côté : left" data-sheet-id="sheetLeft">
+<div class="reui-variant-demo demo-card" style="flex-direction:column;">
+<h3>Côté : left</h3>
+<button class="btn" data-open-sheet="sheetLeft">left</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Left</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Contenu défilant" data-sheet-id="sheetScroll">
+<div class="reui-variant-demo demo-card" style="flex-direction:column;">
+<h3>Contenu défilant</h3>
+<p style="font-size:13px;color:var(--muted-foreground);margin:0;">Corps avec ScrollArea intégré.</p>
+<button class="btn" data-open-sheet="sheetScroll">Panneau défilant</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Contenu défilant</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</section>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-sheet-p5.txt

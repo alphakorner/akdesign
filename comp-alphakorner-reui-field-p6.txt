@@ -1,6 +1,38 @@
-# AK DESIGN — COMPOSANT Field — PARTIE 6/6 (suite directe de comp-alphakorner-reui-field-p5.txt)
+# AK DESIGN — COMPOSANT Field — PARTIE 6/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-field-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+<div class="reui-usecase-head">Orientation responsive — formulaire d'invitation</div>
+<div class="reui-usecase-body">
+<div style="max-width:520px;width:100%;">
+<div class="reui-field-group">
+<div class="reui-fld" data-orientation="responsive">
+<label class="reui-fld-label">Prénom</label>
+<input class="reui-input" placeholder="Prénom">
+</div>
+<div class="reui-fld" data-orientation="responsive">
+<label class="reui-fld-label">Nom</label>
+<input class="reui-input" placeholder="Nom">
+</div>
+<div class="reui-fld" data-orientation="responsive">
+<label class="reui-fld-label">Rôle</label>
+<select class="reui-select">
+<option>Admin</option>
+<option selected>Membre</option>
+<option>Lecteur</option>
+</select>
+</div>
+<div class="reui-fld-sep"><span>puis</span></div>
+<p class="reui-fld-desc">Le membre invité recevra un email avec un lien pour rejoindre l'espace.</p>
+<div style="display:flex;justify-content:flex-end;gap:8px;">
+<button class="reui-btn">Annuler</button>
+<button class="reui-btn" data-variant="primary">Envoyer l'invitation</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 </div><script>(function(){"use strict";var root=document.documentElement;try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}document.getElementById("themeToggle").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current==="dark"||!current&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});var state={orientation:"vertical",fstate:"default"},fld=document.getElementById("fldPreview"),input=document.getElementById("fldDemoInput"),desc=document.getElementById("fldDemoDesc");document.querySelectorAll(".reui-seg[data-group]").forEach(function(seg){seg.addEventListener("click",function(e){var btn=e.target.closest("button[data-value]");if(btn){var group=seg.getAttribute("data-group");state[group]=btn.getAttribute("data-value"),seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")}),render()}})});function render(){fld.setAttribute("data-orientation",state.orientation),fld.setAttribute("data-invalid",state.fstate==="invalid"?"true":"false"),state.fstate==="invalid"?(input.setAttribute("aria-invalid","true"),input.style.borderColor="var(--destructive)",desc.textContent="Ce champ est obligatoire.",desc.style.color="var(--destructive)"):(input.removeAttribute("aria-invalid"),input.style.borderColor="",desc.textContent="Ce nom appara\xEEtra sur votre profil public.",desc.style.color="var(--muted-foreground)")}render();var msg=document.getElementById("fldMsg"),count=document.getElementById("fldMsgCount");msg.addEventListener("input",function(){count.textContent=msg.value.length+"/280"})})();
 </script></body>
 </html>

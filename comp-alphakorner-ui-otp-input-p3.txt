@@ -1,7 +1,8 @@
-# AK DESIGN — COMPOSANT Saisie OTP 6 chiffres — PARTIE 3/3 (suite directe de comp-alphakorner-ui-otp-input-p2.txt)
+# AK DESIGN — COMPOSANT Saisie OTP 6 chiffres — PARTIE 3/4 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-ui-otp-input-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-ui-otp-input-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-:44px}.ak-otp-cells{gap:6px}.ak-otp-sep{width:6px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation:none!important}}
+:#52525b;cursor:pointer;padding:4px 6px;border-radius:6px}.ak-otp-resend:hover{text-decoration-color:var(--ak-otp-accent)}.ak-otp-resend:focus-visible{outline:2px solid var(--ak-otp-accent);outline-offset:2px}@keyframes ak-otp-pop{0%{transform:scale(.92)}to{transform:none}}@keyframes ak-otp-wave{0%{transform:none}40%{transform:translateY(-6px)}to{transform:none}}@keyframes ak-otp-shake{20%,60%{transform:translate(-6px)}40%,80%{transform:translate(6px)}}@media(max-width:400px){:root{--ak-otp-cell:44px}.ak-otp-cells{gap:6px}.ak-otp-sep{width:6px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation:none!important}}
 </style></head>
 <body>
 <form class="ak-otp" novalidate aria-labelledby="ak-otp-t">
@@ -19,8 +20,5 @@
 </div>
 <p class="ak-otp-msg" role="status" aria-live="polite"></p>
 <button class="ak-otp-resend" type="button">Renvoyer le code</button>
-</form><script>(function(){var form=document.querySelector(".ak-otp"),cells=[].slice.call(form.querySelectorAll(".ak-otp-cells input")),msg=form.querySelector(".ak-otp-msg"),CODE="240617";function set(i,v){cells[i].value=v,cells[i].classList.toggle("filled",!!v)}function reset(){form.removeAttribute("data-state"),msg.textContent=""}function verify(){var v=cells.map(function(c){return c.value}).join("");v.length<6||(form.setAttribute("data-state",v===CODE?"ok":"err"),msg.textContent=v===CODE?"Code valid\xE9 \u2014 acc\xE8s autoris\xE9.":"Code incorrect, r\xE9essayez.",v!==CODE?setTimeout(function(){cells.forEach(function(c,i){set(i,"")}),cells[0].focus()},700):cells.forEach(function(c){c.blur()}))}function fill(start,str){var d=str.replace(/\D/g,"").slice(0,6-start).split("");d.forEach(function(ch,k){set(start+k,ch)}),cells[Math.min(start+d.length,5)].focus(),verify()}cells.forEach(function(c,i){c.addEventListener("input",function(){reset();var v=c.value.replace(/\D/g,"");if(v.length>1){fill(i,v);return}set(i,v),v&&i<5&&cells[i+1].focus(),verify()}),c.addEventListener("keydown",function(e){e.key==="Backspace"&&!c.value&&i>0?(e.preventDefault(),set(i-1,""),cells[i-1].focus(),reset()):e.key==="ArrowLeft"&&i>0?(e.preventDefault(),cells[i-1].focus()):e.key==="ArrowRight"&&i<5&&(e.preventDefault(),cells[i+1].focus())}),c.addEventListener("focus",function(){c.select()}),c.addEventListener("paste",function(e){e.preventDefault(),reset(),fill(i,(e.clipboardData||window.clipboardData).getData("text"))})}),form.querySelector(".ak-otp-resend").addEventListener("click",function(){cells.forEach(function(c,i){set(i,"")}),reset(),msg.textContent="Nouveau code envoy\xE9.",cells[0].focus()}),form.addEventListener("submit",function(e){e.preventDefault(),verify()}),["2","4","0"].forEach(function(ch,k){set(k,ch)}),cells[3].focus({preventScroll:!0})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-ui-otp-input-p4.txt

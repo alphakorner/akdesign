@@ -1,7 +1,75 @@
-# AK DESIGN — COMPOSANT Terminal animé — PARTIE 6/9 (suite directe de comp-aceternity-terminal-demo-p5.txt)
+# AK DESIGN — COMPOSANT Terminal animé — PARTIE 6/10 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-terminal-demo-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-terminal-demo-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+  "-": [42689, 85],
+  "@": [23402, 80],
+  "/": [42689, 85],
+  ".": [42689, 85],
+  ":": [42689, 85],
+  "0": [26394, 80],
+  "1": [25413, 85],
+  "2": [23402, 80],
+  "3": [23912, 85],
+  "4": [24392, 85],
+  "5": [24911, 85],
+  "6": [25413, 85],
+  "7": [25890, 85],
+  "8": [26394, 80],
+  "9": [26889, 80],
+  Enter: [19180, 100],
+};
+
+function useAudio(enabled: boolean) {
+  const ctxRef = useRef<AudioContext | null>(null);
+  const bufferRef = useRef<AudioBuffer | null>(null);
+  const readyRef = useRef(false);
+
+  useEffect(() => {
+    readyRef.current = false;
+    if (!enabled) return;
+
+    const controller = new AbortController();
+    let context: AudioContext | null = null;
+    let started = false;
+
+    const removeListeners = () => {
+      window.removeEventListener("click", initAudio);
+      window.removeEventListener("keydown", initAudio);
+    };
+
+    // Keep automatic demos silent until the user clicks, taps, or presses a key.
+    async function initAudio() {
+      if (started) return;
+      started = true;
+      removeListeners();
+
+      try {
+        context = new AudioContext();
+        ctxRef.current = context;
+        // Resume during the user gesture, before the download completes.
+        void context.resume().catch(() => {});
+        const response = await fetch("/sounds/sound.ogg", {
+          signal: controller.signal,
+        });
+        if (!response.ok || controller.signal.aborted) return;
+        const bytes = await response.arrayBuffer();
+        if (controller.signal.aborted) return;
+        const buffer = await context.decodeAudioData(bytes);
+        if (controller.signal.aborted) return;
+        bufferRef.current = buffer;
+        readyRef.current = true;
+      } catch {
+        // A failed download or an unmounted demo must not stop the animation.
+      }
+    }
+
+    window.addEventListener("click", initAudio, { once: true });
+    window.addEventListener("keydown", initAudio, { once: true });
+
+    return () => {
+      removeListeners();
+      controller.abort();
       readyRef.current = false;
       bufferRef.current = null;
       ctxRef.current = null;
@@ -51,126 +119,5 @@ function useInView(ref: React.RefObject<HTMLElement | null>, once = true) {
     return () => observer.disconnect();
   }, [ref, once]);
 
-  return inView;
-}
-
-type TokenType =
-  | "command"
-  | "flag"
-  | "string"
-  | "number"
-  | "operator"
-  | "path"
-  | "variable"
-  | "comment"
-  | "default";
-
-interface Token {
-  type: TokenType;
-  value: string;
-}
-
-function tokenizeBash(text: string): Token[] {
-  const tokens: Token[] = [];
-  const words = text.split(/(\s+)/);
-
-  let isFirstWord = true;
-
-  for (const word of words) {
-    if (/^\s+$/.test(word)) {
-      tokens.push({ type: "default", value: word });
-      continue;
-    }
-
-    if (word.startsWith("#")) {
-      tokens.push({ type: "comment", value: word });
-      continue;
-    }
-
-    if (word.startsWith("$")) {
-      tokens.push({ type: "variable", value: word });
-      isFirstWord = false;
-      continue;
-    }
-
-    if (word.startsWith("--") || word.startsWith("-")) {
-      tokens.push({ type: "flag", value: word });
-      isFirstWord = false;
-      continue;
-    }
-
-    if (/^["'].*["']$/.test(word)) {
-      tokens.push({ type: "string", value: word });
-      isFirstWord = false;
-      continue;
-    }
-
-    if (/^\d+$/.test(word)) {
-      tokens.push({ type: "number", value: word });
-      isFirstWord = false;
-      continue;
-    }
-
-    if (/^[|>&<]+$/.test(word)) {
-      tokens.push({ type: "operator", value: word });
-      isFirstWord = true;
-      continue;
-    }
-
-    if (word.includes("/") || word.startsWith(".") || word.startsWith("~")) {
-      tokens.push({ type: "path", value: word });
-      isFirstWord = false;
-      continue;
-    }
-
-    if (isFirstWord) {
-      tokens.push({ type: "command", value: word });
-      isFirstWord = false;
-      continue;
-    }
-
-    tokens.push({ type: "default", value: word });
-  }
-
-  return tokens;
-}
-
-const tokenColors: Record<TokenType, string> = {
-  command: "text-emerald-400",
-  flag: "text-sky-400",
-  string: "text-amber-300",
-  number: "text-purple-400",
-  operator: "text-red-400",
-  path: "text-cyan-300",
-  variable: "text-pink-400",
-  comment: "text-neutral-500",
-  default: "text-neutral-300",
-};
-
-function SyntaxHighlightedText({ text }: { text: string }) {
-  const tokens = tokenizeBash(text);
-
-  return (
-    <>
-      {tokens.map((token, i) => (
-        <span key={i} className={tokenColors[token.type]}>
-          {token.value}
-        </span>
-      ))}
-    </>
-  );
-}
-
-interface TerminalLine {
-  type: "command" | "output";
-  content: string;
-}
-
-interface TerminalProps {
-  commands: string[];
-  outputs?: Record<number, string[]>;
-  username?: string;
-  className?: string;
-  typingSpeed?: number;
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-terminal-demo-p7.txt

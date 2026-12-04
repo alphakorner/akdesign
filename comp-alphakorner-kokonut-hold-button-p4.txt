@@ -1,6 +1,15 @@
-# AK DESIGN — COMPOSANT Bouton à maintenir — PARTIE 4/4 (suite directe de comp-alphakorner-kokonut-hold-button-p3.txt)
+# AK DESIGN — COMPOSANT Bouton à maintenir — PARTIE 4/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-hold-button-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-hold-button-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<span class="kok-hold-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="m9.5 17 5-5"/><path d="m9.5 12 5 5"/></svg><span class="kok-hold-label">Maintenir pour archiver</span></span>
+<span class="kok-hold-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Archivé</span>
+</button>
+</div>
+<div class="reui-panel" style="display:flex;flex-direction:column;padding:24px;">
+<div class="kok-mini-label">Bleu · 1 s</div>
+<button class="kok-hold kok-v-blue" data-variant="blue" data-duration="1000" type="button">
+<div class="kok-hold-fill"></div>
 <span class="kok-hold-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span class="kok-hold-label">Maintenir pour annuler</span></span>
 <span class="kok-hold-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Annulé</span>
 </button>
@@ -15,8 +24,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var buttons=document.querySelectorAll(".kok-hold");Array.prototype.forEach.call(buttons,function(btn){var fill=btn.querySelector(".kok-hold-fill"),duration=parseInt(btn.getAttribute("data-duration"),10)||1500,holding=!1,startTime=0,raf=null,doneTimer=null;function frame(){if(holding){var elapsed=Date.now()-startTime,pct=Math.min(100,elapsed/duration*100);if(fill.style.width=pct+"%",pct>=100){complete();return}raf=requestAnimationFrame(frame)}}function start(){btn.classList.contains("kok-show-done")||(holding=!0,startTime=Date.now(),fill.style.transition="none",fill.style.width="0%",raf=requestAnimationFrame(frame))}function cancel(){holding&&(holding=!1,cancelAnimationFrame(raf),fill.style.transition="width .18s ease-out",fill.style.width="0%")}function complete(){holding=!1,cancelAnimationFrame(raf),btn.classList.add("kok-show-done"),setTimeout(function(){btn.classList.remove("kok-show-done"),fill.style.transition="width .18s ease-out",fill.style.width="0%"},1400)}btn.addEventListener("mousedown",start),btn.addEventListener("mouseup",cancel),btn.addEventListener("mouseleave",cancel),btn.addEventListener("touchstart",function(e){e.preventDefault(),start()},{passive:!1}),btn.addEventListener("touchend",cancel),btn.addEventListener("touchcancel",cancel),btn.addEventListener("contextmenu",function(e){e.preventDefault()})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-hold-button-p5.txt

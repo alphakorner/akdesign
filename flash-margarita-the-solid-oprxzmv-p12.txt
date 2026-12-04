@@ -1,152 +1,71 @@
-# AK DESIGN — SITE FLASH It Was Never A Competition — PARTIE 12/13 (suite directe de flash-margarita-the-solid-oprxzmv-p11.txt)
+# AK DESIGN — SITE FLASH It Was Never A Competition — PARTIE 12/14 (suite directe de https://alphakorner.github.io/akdesign/flash-margarita-the-solid-oprxzmv-p11.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-margarita-the-solid-oprxzmv-p13.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-"♙",
-"♙",
-"♙",
-"♙",
-"♙",
-"♙",
-"♙",
-"♖",
-"♘",
-"♗",
-"♕",
-"♔",
-"♗",
-"♘",
-"♖"];
+    </div>
+  </div>
 
-const board = document.getElementById("chess-board");
-CHESS.forEach((p, i) => {
-  const r = Math.floor(i / 8),
-  c = i % 8;
-  const cell = document.createElement("div");
-  cell.className = "cell " + ((r + c) % 2 === 0 ? "light" : "dark");
-  if (p) {
-    cell.textContent = p;
-    cell.style.color =
-    r < 2 ?
-    "#00D4FF" :
-    r > 5 ?
-    "#FFE600" :
-    cell.classList.contains("dark") ?
-    "#eee" :
-    "#111";
-  }
-  board.appendChild(cell);
-});
+  <!-- ══════════════════════════ GALLERY STRIP ══════════════════════════ -->
+  <div id="gallery-strip" class="grain">
+    <div class="strip-label">✦ illustrations via cosmos.so — scroll →</div>
+    <div class="gallery-row" id="gallery-row"></div>
+  </div>
 
-/* ── Books ──────────────────────────────────────────── */
-const BOOKS = [
-{ t: "ALGORITHM DESIGN", c: "#FFE600" },
-{ t: "WAR AND PEACE", c: "#00D4FF" },
-{ t: "NUMERICAL METHODS", c: "#FF2D9E" },
-{ t: "THE NAME OF THE ROSE", c: "#9B5DE5" },
-{ t: "CRIME AND PUNISHMENT", c: "#39FF14" },
-{ t: "THE MASTER & MARGARITA", c: "#FF6B35" },
-{ t: "PROGRAMMING IN PASCAL", c: "#FFE600" }];
+  <!-- ══════════════════════════ VIOLET THREAD ══════════════════════════ -->
+  <section id="thread" class="grain">
+    <div class="ghost ghost--thread">THREAD</div>
+    <div id="thread-inner">
+      <div id="thread-text">
+        <h2 class="reveal">THE<br>INVISIBLE<br><span class="stroke">THREAD.</span></h2>
+        <p class="thread-quote reveal reveal--d1">
+          Gender equity in tech doesn't always look like <strong>protest or policy</strong>.<br>
+          Sometimes it's grandparents working their whole lives so the next generation has more choices.<br>
+          A mother who loved books, studied code, and never thought it was unusual.<br>
+          A daughter who followed her own curiosity — and arrived somewhere familiar.
+        </p>
+        <div class="timeline reveal reveal--d3">
+          <div class="tnode">
+            <div class="tnode-dot">🏭</div>
+            <div class="tnode-label">Work hard<br>give more</div>
+          </div>
+          <div class="tline"></div>
+          <div class="tnode">
+            <div class="tnode-dot">📚</div>
+            <div class="tnode-label">Books +<br>code</div>
+          </div>
+          <div class="tline"></div>
+          <div class="tnode">
+            <div class="tnode-dot">📖</div>
+            <div class="tnode-label">Loves<br>books</div>
+          </div>
+          <div class="tline"></div>
+          <div class="tnode">
+            <div class="tnode-dot">&lt;/&gt;</div>
+            <div class="tnode-label">Codes<br>anyway</div>
+          </div>
+          <div class="tline"></div>
+          <div class="tnode">
+            <div class="tnode-dot">✦</div>
+            <div class="tnode-label">Natural<br>path</div>
+          </div>
+        </div>
+      </div>
+      <div id="thread-images">
+        <div class="thread-img"><img src="https://cdn.cosmos.so/25e5f8cb-240d-4ce9-8dad-af361d185546?format=jpeg" alt="" loading="lazy"></div>
+        <div class="thread-img"><img src="https://cdn.cosmos.so/df4daecd-7011-4c12-a1b2-b2592ddd04f8?format=jpeg" alt="" loading="lazy"></div>
+        <div class="thread-img"><img src="https://cdn.cosmos.so/b150e00a-78df-4493-9c62-71c7c62a303d?format=jpeg" alt="" loading="lazy"></div>
+        <div class="thread-img"><img src="https://cdn.cosmos.so/dcec6266-f8c7-4810-ac99-695dc8b9e773?format=jpeg" alt="" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
 
-const stack = document.getElementById("book-stack");
-BOOKS.forEach(b => {
-  const el = document.createElement("div");
-  el.className = "book";
-  el.style.background = b.c;
-  el.innerHTML = `<div class="spine"></div>${b.t}`;
-  stack.appendChild(el);
-});
-
-/* ── Mini books ─────────────────────────────────────── */
-const MH = [52, 68, 45, 62, 55, 42, 70, 48];
-const MC = [
-"#FFE600",
-"#00D4FF",
-"#FF2D9E",
-"#9B5DE5",
-"#39FF14",
-"#FF6B35",
-"#FFE600",
-"#00D4FF"];
-
-const mb = document.getElementById("mini-books");
-MH.forEach((h, i) => {
-  const b = document.createElement("div");
-  b.className = "mbook";
-  b.style.height = h + "px";
-  b.style.background = MC[i];
-  mb.appendChild(b);
-});
-
-/* ── Gallery strip ──────────────────────────────────── */
-const GALLERY = [
-{
-  src:
-  "https://cdn.cosmos.so/dcec6266-f8c7-4810-ac99-695dc8b9e773?format=jpeg" },
-
-{
-  src:
-  "https://cdn.cosmos.so/b97b4bf8-3ac3-43d9-a99b-2115cf564507?format=jpeg" },
-
-{
-  src:
-  "https://cdn.cosmos.so/c1d6e80c-58e2-4166-abf6-af034bcf0e89?format=jpeg" },
-
-{
-  src:
-  "https://cdn.cosmos.so/1a81f94d-b922-4694-826e-f7088a8ec791?format=jpeg" },
-
-{
-  src:
-  "https://cdn.cosmos.so/6a03af1b-2ba3-4d04-adb7-5d3e04da147d?format=jpeg" },
-
-{
-  src:
-  "https://cdn.cosmos.so/ae033a50-d2e2-40af-b60f-efc748cf44a6?format=jpeg" },
-
-{
-  src:
-  "https://cdn.cosmos.so/6f8eeac7-36ad-4b90-b676-5fde27111268?format=jpeg" },
-
-{
-  src:
-  "https://cdn.cosmos.so/7ded77c0-a780-4f28-8a4e-6c5069b60e5a?format=jpeg" },
-
-{
-  src:
-  "https://cdn.cosmos.so/54f55f00-9438-4129-afad-bb2dd12c1904?format=jpeg" }];
-
-
-const row = document.getElementById("gallery-row");
-GALLERY.forEach(g => {
-  const item = document.createElement("div");
-  item.className = "gal-item";
-  item.innerHTML = `<img src="${g.src}" alt="" loading="lazy"><div class="gal-caption">// cosmos.so</div>`;
-  row.appendChild(item);
-});
-
-/* ── Cursor ─────────────────────────────────────────── */
-const cur = document.getElementById("cur");
-document.addEventListener("mousemove", e => {
-  cur.style.left = e.clientX + "px";
-  cur.style.top = e.clientY + "px";
-});
-document.addEventListener("mousedown", () =>
-document.body.classList.add("cur-click"));
-
-document.addEventListener("mouseup", () =>
-document.body.classList.remove("cur-click"));
-
-document.addEventListener("mouseleave", () => cur.style.opacity = "0");
-document.addEventListener("mouseenter", () => cur.style.opacity = "1");
-
-/* ── Scroll reveal ──────────────────────────────────── */
-const io = new IntersectionObserver(
-entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add("visible");
-      io.unobserve(e.target);
-    }
+  <!-- ══════════════════════════ EPILOGUE ══════════════════════════ -->
+  <section id="epilogue" class="grain">
+    <div class="ghost ghost--equity">EQUITY</div>
+    <h2 class="reveal">JUST LET<br>PEOPLE<br><span class="stroke">BE PEOPLE.</span></h2>
+    <div class="epi-grid reveal reveal--d2">
+      <div class="epi-card">
+        <div class="epi-icon">♟</div>
+        <h3>Sacrifice is invisible</h3>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-margarita-the-solid-oprxzmv-p13.txt

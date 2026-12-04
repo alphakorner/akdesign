@@ -1,7 +1,46 @@
-# AK DESIGN — COMPOSANT Notch / île dynamique — PARTIE 5/8 (suite directe de comp-aceternity-notch-demo-p4.txt)
+# AK DESIGN — COMPOSANT Notch / île dynamique — PARTIE 5/9 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-notch-demo-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-notch-demo-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+    if (typeof a === "object" && a !== null) return Object.keys(a).filter(function(k){return a[k];}).join(" ");
+    return "";
+  }).join(" ").split(" ").filter(Boolean);
+  // Minimal tailwind-merge-like conflict resolution: within mutually-exclusive
+  // utility groups (position, inset/top/right/bottom/left, display, h-/w-/min-h-/
+  // min-w-/max-h-/max-w-, z-index, overflow), the LAST class wins, matching
+  // real tailwind-merge/cn() semantics instead of relying on generated-CSS
+  // source order (which silently breaks absolute-positioned overlays).
+  var groups = [
+    /^(static|fixed|absolute|relative|sticky)$/,
+    /^inset-/, /^inset-(x|y)-/,
+    /^top-/, /^right-/, /^bottom-/, /^left-/,
+    /^(hidden|block|inline|inline-block|flex|inline-flex|grid|inline-grid|table|contents)$/,
+    /^h-/, /^min-h-/, /^max-h-/,
+    /^w-/, /^min-w-/, /^max-w-/,
+    /^z-/,
+    /^overflow-/, /^overflow-x-/, /^overflow-y-/,
+  ];
+  var seen = {};
+  var order = [];
+  for (var ci = 0; ci < classes.length; ci++) {
+    var c = classes[ci];
+    var m = c.match(/^([a-z0-9-]+:)+/i);
+    var prefix = m ? m[0] : "";
+    var base = c.slice(prefix.length);
+    var gi = null;
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].test(base)) { gi = i; break; }
+    }
+    var key = gi !== null ? (prefix + "#g" + gi) : c;
+    if (gi !== null && seen.hasOwnProperty(key)) {
+      order[seen[key]] = c;
+    } else {
+      seen[key] = order.length;
+      order.push(c);
+    }
+  }
+  return order.join(" ");
+}
 const createGlobe = (window.__shims && window.__shims.createGlobe) || null;
 const createNoise3D = (window.__shims && window.__shims.createNoise3D) || null;
 const DottedMap = (window.__shims && window.__shims.DottedMap) || null;
@@ -55,75 +94,5 @@ interface NotchProps {
     optionId: string,
     option: NotchOption,
   ) => void;
-  /** Close the panel after selecting an option. */
-  closeOnSelect?: boolean;
-  /** Show each group's selected value next to its trigger label. */
-  showSelectedValue?: boolean;
-  /** Render dotted dividers between groups. */
-  showDividers?: boolean;
-  /** Highlight color for the selected option. Any CSS color or variable. */
-  accentColor?: string;
-  /** Distance from the pinned edge, in pixels. */
-  offset?: number;
-  /** Play the entrance animation on mount. */
-  reveal?: boolean;
-  /** Classes applied to the floating shell. */
-  className?: string;
-  /** Classes applied to every trigger. */
-  itemClassName?: string;
-  /** Classes applied to the options panel. */
-  panelClassName?: string;
-}
-
-const SHELL_SPRING = { type: "spring" as const, stiffness: 380, damping: 34 };
-
-const LIST_VARIANTS = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.045, delayChildren: 0.08 } },
-};
-
-const OPTION_VARIANTS = {
-  hidden: { opacity: 0, y: -10, filter: "blur(4px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { type: "spring" as const, stiffness: 420, damping: 30 },
-  },
-};
-
-function NotchDivider() {
-  return (
-    <span
-      aria-hidden
-      className="mx-0.5 h-5 w-px shrink-0 self-center"
-      style={{
-        backgroundImage:
-          "repeating-linear-gradient(180deg, rgba(255,255,255,0.35) 0px, rgba(255,255,255,0.35) 1px, transparent 1px, transparent 5px)",
-        backgroundSize: "1px 4px",
-        backgroundRepeat: "repeat-y",
-      }}
-    />
-  );
-}
-
-const Notch = ({
-  items,
-  position = "bottom",
-  align = "center",
-  onItemChange,
-  closeOnSelect = true,
-  showSelectedValue = true,
-  showDividers = true,
-  accentColor = "var(--color-blue-500, #3b82f6)",
-  offset = 16,
-  reveal = true,
-  className,
-  itemClassName,
-  panelClassName,
-}: NotchProps) => {
-  const shellRef = useRef<HTMLDivElement>(null);
-  const shellLayoutId = useId();
-  const [openItemId, setOpenItemId] = useState<string | null>(null);
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-notch-demo-p6.txt

@@ -1,56 +1,24 @@
-# AK DESIGN — COMPOSANT Stepper — PARTIE 3/7 (suite directe de comp-alphakorner-reui-stepper-p2.txt)
+# AK DESIGN — COMPOSANT Stepper — PARTIE 3/8 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-stepper-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-stepper-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+-primary-foreground)}.reui-stepper-indicator[data-loading=true] svg{animation:reui-spin 1s linear infinite}@keyframes reui-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.reui-stepper-indicator[data-loading=true] svg{animation-duration:2.4s}.reui-stepper-separator,.reui-stepper-trigger,.reui-stepper-indicator{transition:none!important}}.reui-stepper-title{font-size:13px;font-weight:500;margin:0;text-align:left}.reui-stepper-desc{font-size:12px;color:var(--muted-foreground);margin:2px 0 0;text-align:left}.reui-stepper-labelwrap{display:flex;flex-direction:column}.reui-stepper-separator{background:var(--muted);border-radius:99px}.reui-stepper-nav[data-orientation=horizontal] .reui-stepper-separator{height:2px;flex:1;margin:0 8px}.reui-stepper-nav[data-orientation=vertical] .reui-stepper-separator{width:2px;height:32px;margin:4px 0 4px 13px}.reui-stepper-separator[data-state=completed]{background:var(--primary)}.reui-stepper-panel{margin-top:24px}.reui-stepper-content{border:1px dashed var(--border);border-radius:10px;padding:20px;font-size:13px;color:var(--muted-foreground);background:var(--muted)}.stepper-nav-buttons{display:flex;justify-content:space-between;margin-top:18px}.btn{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:8px;padding:8px 16px;font-size:13px;font-weight:500;cursor:pointer}.btn.primary{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}.btn:disabled{opacity:.5;cursor:not-allowed}.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}.demo-card{border:1px solid var(--border);border-radius:var(--radius);background:var(--card);padding:22px}.demo-card h3{font-size:12px;font-weight:600;margin:0 0 16px;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em}footer.note{margin-top:60px;font-size:12px;color:var(--muted-foreground);text-align:center}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:40px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+<div><h1>Stepper</h1></div>
+<button class="theme-btn" id="themeToggle" type="button">Basculer le thème</button>
+</header>
+<p class="sub">Indicateur d'étapes avec navigation suivant/précédent, états actif / complété / à venir / en chargement, orientation horizontale ou verticale. Rôles ARIA tablist/tab pour l'accessibilité, navigation clavier flèches/Home/End.</p>
+<section>
+<h2 class="section-title">Playground</h2>
+<div class="panel">
+<div id="liveStepper"></div>
 <div class="stepper-nav-buttons">
 <button class="btn" id="livePrev">Précédent</button>
 <button class="btn primary" id="liveNext">Suivant</button>
 </div>
 <div class="controls">
-<div class="control">
-<label for="ctrlOrientation">orientation</label>
-<select id="ctrlOrientation"><option value="horizontal" selected>horizontal</option><option value="vertical">vertical</option></select>
-</div>
-<div class="control">
-<label class="checkbox-row"><input type="checkbox" id="ctrlLoading"> simuler chargement à l'étape active</label>
-</div>
-</div>
-</div>
-</section>
-<section>
-<h2 class="section-title">Cas d'usage notables</h2>
-<p class="section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
-<div class="demo-grid" id="cas-usage-grid">
-<div class="demo-card reui-variant-block" data-variant-name="Numéroté simple">
-<h3>Numéroté simple</h3>
-<div class="reui-variant-demo"><div id="d1"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Numéroté simple</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Avec titres">
-<h3>Avec titres</h3>
-<div class="reui-variant-demo"><div id="d2"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Avec titres</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Titre + description">
-<h3>Titre + description</h3>
-<div class="reui-variant-demo"><div id="d3"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Titre + description</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Icônes personnalisées">
-<h3>Icônes personnalisées</h3>
-<div class="reui-variant-demo"><div id="d4"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Icônes personnalisées</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Vertical avec description">
-<h3>Vertical avec description</h3>
-<div class="reui-variant-demo"><div id="d5"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Vertical</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Formulaire piloté par bouton">
-<h3>Formulaire piloté par bouton</h3>
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
-<div id="d6"></div>
-<div class="reui-stepper-panel"><div class="reui-stepper-content" id="d6content"></div></div>
-<div class="stepper-nav-buttons"><button class="btn" id="d6prev">Précédent</button><button class="btn primary" id="d6next">Suivant</button></div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Formulaire piloté</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</section>
-<footer class="note">@ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</footer>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-stepper-p4.txt

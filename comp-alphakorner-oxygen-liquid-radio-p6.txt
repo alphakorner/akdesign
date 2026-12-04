@@ -1,13 +1,40 @@
-# AK DESIGN — COMPOSANT Sélecteur radio liquide — PARTIE 6/6 (suite directe de comp-alphakorner-oxygen-liquid-radio-p5.txt)
+# AK DESIGN — COMPOSANT Sélecteur radio liquide — PARTIE 6/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-liquid-radio-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-liquid-radio-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+.oxy-liquid-fill{position:absolute;inset-block:0;width:33.333%;left:0;border-radius:8px;background:rgba(255,255,255,.8);transition:transform .35s cubic-bezier(0.16,1,0.3,1);filter:url(#oxy-radio-glass);box-shadow:0 2px 6px rgba(0,0,0,.08);}
+.oxy-liquid-group[data-state="usdc"] .oxy-liquid-fill{transform:translateX(100%);}
+.oxy-liquid-group[data-state="bonk"] .oxy-liquid-fill{transform:translateX(200%);}
+.oxy-liquid-label{position:relative;z-index:2;display:inline-flex;height:100%;min-width:2.5rem;cursor:pointer;align-items:center;justify-content:center;padding:0 14px;color:rgba(113,113,122,.7);user-select:none;}
+.oxy-liquid-label.active{color:#0a0a0a;}
+.oxy-liquid-label input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+&lt;/style&gt;
+      </script></div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-grid-3">
+<div class="reui-panel"><div class="reui-mini-label">Dans un formulaire de swap</div>
+<div style="display:flex;flex-direction:column;gap:10px;">
+<span style="font-size:11px;color:var(--muted-foreground);">Devise de règlement</span>
+<div class="oxy-liquid-outer">
+<div class="oxy-liquid-group oxy-demo-liquid" data-state="bonk">
+<div class="oxy-liquid-fill"></div>
+<label class="oxy-liquid-label" data-value="sol">SOL<input type="radio" name="demo-liquid-3" value="sol"></label>
+<label class="oxy-liquid-label" data-value="usdc">USDC<input type="radio" name="demo-liquid-3" value="usdc"></label>
+<label class="oxy-liquid-label active" data-value="bonk">BONK<input type="radio" name="demo-liquid-3" value="bonk" checked></label>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Focus clavier visible</div>
+<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Tabulez vers le groupe : la pastille liquide reçoit un anneau de focus (<code>:focus-within</code>) tout en gardant l'effet de distorsion du filtre SVG.</p>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Effet liquide isolé</div>
 <p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Le filtre <code>feTurbulence</code> + <code>feDisplacementMap</code> déforme légèrement les bords de la pastille active pour un rendu verre/liquide, visible surtout sur fond contrasté.</p>
 </div>
 </div>
 </div>
 <p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</div><script>(function(){"use strict";function selectInGroup(group,label){group.setAttribute("data-state",label.dataset.value),group.querySelectorAll(".oxy-liquid-label").forEach(function(l){var active=l===label;l.classList.toggle("active",active);var input=l.querySelector("input");input&&(input.checked=active)})}function wireGroup(group){group.querySelectorAll(".oxy-liquid-label").forEach(function(label){label.addEventListener("click",function(e){e.preventDefault(),selectInGroup(group,label),group.dispatchEvent(new CustomEvent("oxy-liquid-change",{detail:label.dataset.value}))}),label.setAttribute("tabindex","0"),label.addEventListener("keydown",function(e){(e.key===" "||e.key==="Enter")&&(e.preventDefault(),selectInGroup(group,label),group.dispatchEvent(new CustomEvent("oxy-liquid-change",{detail:label.dataset.value})))})})}document.querySelectorAll(".oxy-liquid-group").forEach(wireGroup);var liveGroup=document.getElementById("live-liquid"),liveStatus=document.getElementById("live-liquid-status"),ctlToken=document.getElementById("ctl-token");liveGroup.addEventListener("oxy-liquid-change",function(e){liveStatus.textContent=e.detail,ctlToken.value=e.detail}),ctlToken.addEventListener("change",function(){var label=liveGroup.querySelector('.oxy-liquid-label[data-value="'+ctlToken.value+'"]');label&&(selectInGroup(liveGroup,label),liveStatus.textContent=ctlToken.value)})})();function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}function akxCopyVariant(btn){var block=btn.closest(".reui-variant-block"),src=block.querySelector(".reui-variant-source"),code=src.textContent.trim().replace(/&lt;(\/?)([a-zA-Z][a-zA-Z0-9-]*)/g,"<$1$2").replace(/&gt;/g,">");akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-liquid-radio-p7.txt

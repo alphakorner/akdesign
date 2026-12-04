@@ -1,6 +1,107 @@
-# AK DESIGN — COMPOSANT Notch / île dynamique — PARTIE 8/8 (suite directe de comp-aceternity-notch-demo-p7.txt)
+# AK DESIGN — COMPOSANT Notch / île dynamique — PARTIE 8/9 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-notch-demo-p7.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-notch-demo-p9.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+              <span className="text-neutral-100">{item.label}</span>
+              {(item.showValue ?? showSelectedValue) && selected ? (
+                <span className="text-neutral-400">{selected.label}</span>
+              ) : null}
+            </button>
+            {showDividers && !isLast ? <NotchDivider /> : null}
+          </React.Fragment>
+        );
+      })}
+    </motion.div>
+  );
+
+  return (
+    <div
+      className={cn(
+        "pointer-events-none fixed inset-x-0 z-100 flex translate-z-0 px-4",
+        position === "top" ? "top-0" : "bottom-0",
+        alignClass,
+      )}
+      style={
+        position === "top"
+          ? { paddingTop: `max(${offset}px, env(safe-area-inset-top))` }
+          : { paddingBottom: `max(${offset}px, env(safe-area-inset-bottom))` }
+      }
+    >
+      <motion.div
+        ref={shellRef}
+        layoutId={shellLayoutId}
+        layout
+        initial={
+          reveal ? { opacity: 0, y: edgeOffset, filter: "blur(6px)" } : false
+        }
+        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        transition={SHELL_SPRING}
+        className={cn(
+          "pointer-events-auto flex w-fit flex-col overflow-hidden rounded-xl border border-white/10 bg-neutral-950/95 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.55)] ring-1 ring-neutral-800 backdrop-blur-2xl ring-inset",
+          className,
+        )}
+      >
+        <AnimatePresence mode="popLayout" initial={false}>
+          {optionsPanel}
+        </AnimatePresence>
+      </motion.div>
+    </div>
+  );
+};
+
+
+
+const COLORS = [
+  { id: "#3b82f6", label: "Blue" },
+  { id: "#8b5cf6", label: "Violet" },
+  { id: "#10b981", label: "Emerald" },
+  { id: "#f43f5e", label: "Rose" },
+];
+
+const ALIGNMENTS = [
+  { id: "left", label: "Left" },
+  { id: "center", label: "Center" },
+  { id: "right", label: "Right" },
+];
+
+function NotchDemo() {
+  const [bg, setBg] = useState("#3b82f6");
+  const [align, setAlign] = useState<"left" | "center" | "right">("center");
+
+  const items: NotchItem[] = [
+    {
+      id: "background",
+      label: "Background",
+      options: COLORS,
+      value: bg,
+      onChange: (id) => setBg(id),
+    },
+    {
+      id: "alignment",
+      label: "Alignment",
+      options: ALIGNMENTS,
+      value: align,
+      onChange: (id) => setAlign(id as "left" | "center" | "right"),
+    },
+  ];
+
+  const alignClass =
+    align === "left"
+      ? "items-start text-left"
+      : align === "right"
+        ? "items-end text-right"
+        : "items-center text-center";
+
+  return (
+    <div className="relative flex min-h-screen w-full translate-z-0 items-center justify-center overflow-hidden rounded-lg bg-neutral-100 dark:bg-neutral-950 [&_.fixed]:absolute">
+      <div
+        className={cn(
+          `relative flex w-80 flex-col justify-center gap-2 overflow-hidden rounded-2xl px-1 pt-1 pb-8 text-white shadow-xl transition-colors duration-300`,
+          alignClass,
+        )}
+      >
+        <div
+          style={{ background: bg }}
           className={cn(
             "absolute inset-0 mask-t-from-10% transition-colors duration-300",
           )}
@@ -11,67 +112,5 @@
           className="relative z-20 h-full w-full rounded-xl object-cover shadow-2xl"
         />
         <div className="px-4">
-          <h3 className="relative mt-4 text-xl font-semibold">
-            The serenity of the sea
-          </h3>
-          <p className="relative text-sm text-white/80">
-            Use the notch below to change my background color and text
-            alignment.
-          </p>
-        </div>
-      </div>
-
-      <div className="absolute bottom-16 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 text-neutral-600 sm:bottom-20 sm:gap-2 dark:text-neutral-300">
-        <svg
-          viewBox="0 0 120 80"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="h-14 w-20 sm:h-20 sm:w-30"
-        >
-          <path d="M110 18 C70 0, 20 20, 12 60" strokeDasharray="6 6" />
-          <path d="M4 48l8 14" />
-          <path d="M28 56l-16 6" />
-        </svg>
-        <span className="text-xs font-medium sm:text-sm">Click over here</span>
-      </div>
-
-      <Notch items={items} position="bottom" />
-    </div>
-  );
-}
-
-const __DemoDefault__ = NotchDemo;
-
-
-const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
-const root = ReactDOM.createRoot(document.getElementById("root"));
-try {
-  root.render(React.createElement(RootComp));
-  setTimeout(function() {
-    var r = document.getElementById("root");
-    if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
-      var first = r.firstElementChild;
-      var cls = (first && first.className) || "";
-      var isFull = /min-h-screen|h-screen|w-screen|fixed|absolute/.test(String(cls));
-      if (!isFull) {
-        r.style.display = "flex";
-        r.style.alignItems = "center";
-        r.style.justifyContent = "center";
-        r.style.minHeight = "100vh";
-        r.style.padding = "2rem";
-      }
-    }
-  }, 50);
-} catch (e) {
-  document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
-  console.error(e);
-}
-</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-notch-demo-p9.txt

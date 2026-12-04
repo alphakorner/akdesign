@@ -1,8 +1,25 @@
-# AK DESIGN — COMPOSANT Icône qui se métamorphose — PARTIE 6/6 (suite directe de comp-alphakorner-spaceui-morph-icon-p5.txt)
+# AK DESIGN — COMPOSANT Icône qui se métamorphose — PARTIE 6/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-morph-icon-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-morph-icon-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</html>`}var btnIds=["mi-play","mi-heart","mi-check"];document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block,idx){var name=block.getAttribute("data-variant-name"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneMiDoc(name,btnIds[idx])});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+</script><script>(function(){"use strict";var MorphIcon=window.suMorphIcon,ICONS=window.suMorphIconICONS,liveVariant="blur-scale",live=MorphIcon(document.getElementById("mi-live"),liveVariant),liveState=0,liveStates=[[ICONS.sun,"#f59e0b"],[ICONS.moon,"#818cf8"],[ICONS.heartOn,"#ec4899"],[ICONS.check,"#22c55e"]];live.set(liveStates[0][0],liveStates[0][1]),document.getElementById("mi-live").addEventListener("click",function(){liveState=(liveState+1)%liveStates.length,live.set(liveStates[liveState][0],liveStates[liveState][1])}),document.getElementById("ctl-variant").addEventListener("change",function(){liveVariant=this.value;var host=document.getElementById("mi-live");host.innerHTML="",live=MorphIcon(host,liveVariant),live.set(liveStates[liveState][0],liveStates[liveState][1])});var playMi=MorphIcon(document.getElementById("mi-play-icon"),"spring"),playing=!1;playMi.set(ICONS.play),document.getElementById("mi-play").addEventListener("click",function(){playing=!playing,playMi.set(playing?ICONS.pause:ICONS.play)});var heartMi=MorphIcon(document.getElementById("mi-heart-icon"),"blur-scale"),liked=!1;heartMi.set(ICONS.heartOff),document.getElementById("mi-heart").addEventListener("click",function(){liked=!liked,heartMi.set(liked?ICONS.heartOn:ICONS.heartOff,liked?"#ec4899":null)});var checkMi=MorphIcon(document.getElementById("mi-check-icon"),"rotate-scale"),added=!1;checkMi.set(ICONS.plus),document.getElementById("mi-check").addEventListener("click",function(){added=!added,checkMi.set(added?ICONS.check:ICONS.plus,added?"#22c55e":null)});var engineSrc=document.getElementById("su-mi-engine").textContent,TOGGLE_CALLS={"mi-play":'(function(){var ICONS=window.suMorphIconICONS;var mi=window.suMorphIcon(document.getElementById("icon"),"spring");var on=false;mi.set(ICONS.play);document.getElementById("btn").addEventListener("click",function(){on=!on;mi.set(on?ICONS.pause:ICONS.play);});})();',"mi-heart":'(function(){var ICONS=window.suMorphIconICONS;var mi=window.suMorphIcon(document.getElementById("icon"),"blur-scale");var on=false;mi.set(ICONS.heartOff);document.getElementById("btn").addEventListener("click",function(){on=!on;mi.set(on?ICONS.heartOn:ICONS.heartOff,on?"#ec4899":null);});})();',"mi-check":'(function(){var ICONS=window.suMorphIconICONS;var mi=window.suMorphIcon(document.getElementById("icon"),"rotate-scale");var on=false;mi.set(ICONS.plus);document.getElementById("btn").addEventListener("click",function(){on=!on;mi.set(on?ICONS.check:ICONS.plus,on?"#22c55e":null);});})();'};function standaloneMiDoc(name,btnId){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+<button class="su-mi-toggle-btn" id="btn"><span class="su-mi-wrap" id="icon"></span></button>
+<script>
+`+engineSrc+`
+<\/script>
+<script>
+`+TOGGLE_CALLS[btnId]+`
+<\/script>
+</body>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-morph-icon-p7.txt

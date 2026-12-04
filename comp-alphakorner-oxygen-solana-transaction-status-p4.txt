@@ -1,13 +1,34 @@
-# AK DESIGN — COMPOSANT Statut de transaction Solana — PARTIE 4/5 (suite directe de comp-alphakorner-oxygen-solana-transaction-status-p3.txt)
+# AK DESIGN — COMPOSANT Statut de transaction Solana — PARTIE 4/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-solana-transaction-status-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-solana-transaction-status-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<div class="reui-page-header">
+<h1>Solana Transaction Status</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/solana-transaction-status.tsx</code> — timeline en 3 étapes (Envoyé → Confirmation → Finalisé) avec état d'échec, détails optionnels (montant, destinataire, slot) et lien Solscan.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-section-desc">Faites évoluer le statut d'une transaction fictive en direct.</div>
+<div class="reui-controls">
+<div class="reui-control"><label>Statut</label>
+<select id="ctl-step">
+<option value="sent">sent</option>
+<option value="confirming" selected>confirming</option>
+<option value="finalized">finalized</option>
+<option value="failed">failed</option>
+</select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-details" checked> Afficher les détails</label>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div id="live-txn"></div>
+</div>
+</div>
 <div class="reui-section">
 <h2>Variantes</h2>
 <div class="reui-section-desc">Les 4 états possibles, chacun copiable indépendamment.</div>
 <div class="reui-grid-3" id="variant-container"></div>
 </div>
 <p class="oxy-attr">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</div><script>(function(){"use strict";var STEP_LABELS={sent:"Sent",confirming:"Confirming",finalized:"Finalized",failed:"Failed"},STEPS=[{id:"sent",label:"Sent"},{id:"confirming",label:"Confirming"},{id:"finalized",label:"Finalized"}];function truncate(sig){return sig.length<=10?sig:sig.slice(0,4)+"..."+sig.slice(-4)}function stepIndex(step){return step==="sent"?0:step==="confirming"?1:step==="finalized"?2:step==="failed"?1:0}function buildTxnHTML(opts){var step=opts.step,signature=opts.signature||"5Kz3x9vL7QmR2pXeYh4tNsWjBkq8FvDzT6cAoU9nR3mP8yQ1aR",amountSol=opts.amountSol,recipient=opts.recipient,slotNumber=opts.slotNumber,currentIndex=stepIndex(step),hasDetails=opts.showDetails&&(amountSol!=null||recipient!=null||slotNumber!=null),solscanUrl="https://solscan.io/tx/"+signature,html='<div class="oxy-txn" data-slot="solana-transaction-status" role="status">';return html+='<div class="oxy-txn-head"><span class="oxy-txn-title">Transaction</span>',html+='<span class="oxy-txn-status st-'+step+'">'+STEP_LABELS[step]+"</span></div>",html+='<div class="oxy-txn-steps">',STEPS.forEach(function(s,idx){var isCompleted=step==="finalized"?!0:step!=="failed"&&idx<currentIndex,isCurrent=idx===currentIndex,isFailed=isCurrent&&step==="failed",dotClass="oxy-txn-dot";isFailed?dotClass+=" failed":isCompleted?dotClass+=step==="finalized"?" done final":" done":isCurrent&&(dotClass+=step==="confirming"?" current confirming":" current");var labelClass="oxy-txn-steplabel"+(isCurrent||isCompleted?" active":"");if(html+='<div class="oxy-txn-step"><span class="'+dotClass+'">'+(idx+1)+'</span><span class="'+labelClass+'">'+s.label+"</span></div>",idx<STEPS.length-1){var barClass="oxy-txn-bar";isCompleted&&(barClass+=step==="finalized"?" done final":" done"),html+='<div class="'+barClass+'"></div>'}}),html+="</div>",hasDetails&&(html+='<div class="oxy-txn-details">',amountSol!=null&&(html+='<div class="oxy-txn-row"><span class="lbl">Amount</span><span class="val">'+amountSol+" SOL</span></div>"),recipient!=null&&(html+='<div class="oxy-txn-row"><span class="lbl">Recipient</span><span class="val">'+recipient+"</span></div>"),slotNumber!=null&&(html+='<div class="oxy-txn-row"><span class="lbl">Slot</span><span class="val">#'+slotNumber.toLocaleString()+"</span></div>"),html+="</div>"),html+='<div class="oxy-txn-foot"><span class="oxy-txn-sig" title="'+signature+'">'+truncate(signature)+"</span>",html+='<a class="oxy-txn-link" href="'+solscanUrl+'" target="_blank" rel="noreferrer">View</a></div>',html+="</div>",html}function renderLive(){var step=document.getElementById("ctl-step").value,showDetails=document.getElementById("ctl-details").checked;document.getElementById("live-txn").innerHTML=buildTxnHTML({step,signature:"5Kz3x9vL7QmR2pXeYh4tNsWjBkq8FvDzT6cAoU9nR3mP8yQ1aR",amountSol:2.5,recipient:"7xKX...sgAsU",slotNumber:284910233,showDetails})}document.getElementById("ctl-step").addEventListener("change",renderLive),document.getElementById("ctl-details").addEventListener("change",renderLive),renderLive();var variants=[{name:"Envoy\xE9 (sent)",step:"sent"},{name:"Confirmation (confirming)",step:"confirming"},{name:"Finalis\xE9 (finalized)",step:"finalized"},{name:"\xC9chec (failed)",step:"failed"}],container=document.getElementById("variant-container");variants.forEach(function(v){var block=document.createElement("div");block.className="reui-variant-block",block.setAttribute("data-variant-name",v.name);var demoHTML=buildTxnHTML({step:v.step,signature:"5Kz3x9vL7QmR2pXeYh4tNsWjBkq8FvDzT6cAoU9nR3mP8yQ1aR",amountSol:2.5,recipient:"7xKX...sgAsU",slotNumber:284910233,showDe
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-solana-transaction-status-p5.txt

@@ -1,13 +1,43 @@
-# AK DESIGN — COMPOSANT Atlas — Terre 3D — PARTIE 7/18 (suite directe de comp-alphakorner-atlas-p6.txt)
+# AK DESIGN — COMPOSANT Atlas — Terre 3D — PARTIE 7/21 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-atlas-p6.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-atlas-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+y:1}}@keyframes atlasExpandImg{0%{opacity:0}to{opacity:1}}@keyframes atlasCollapseImg{0%{opacity:1}to{opacity:1}}@keyframes atlasPanelOut{0%{opacity:1}to{opacity:0}}@keyframes atlasNameIn{0%{opacity:0}to{opacity:1}}@keyframes atlasNameOut{0%{opacity:1}to{opacity:0}}@keyframes atlasDetailsIn{0%{opacity:0}to{opacity:1}}@keyframes atlasDetailsOut{0%{opacity:1}to{opacity:0}}.loader{animation:none;opacity:.8}.fbland,.fbg:before{animation:none}.wordmark{transform:none;transition:opacity .6s ease .2s}.track{transition-duration:.3s}.back .arr,.fb-close{transition:none}}
+</style></head>
+<body>
+<main class="stage" id="atlas" aria-label="Atlas : globe terrestre interactif">
+<div class="grain" aria-hidden="true"></div>
+<div class="fbstars" aria-hidden="true"></div>
+<!-- Wordmark : W · (globe = O) · RLD ; en compact : WORLD au-dessus d'un globe centré -->
+<div class="wordmark" aria-hidden="true">
+<span class="wm wm-flank wm-w">W</span>
+<span class="wm wm-flank wm-rld">RLD</span>
+<span class="wm-stack">WORLD</span>
+</div>
+<!-- Globe de repli procédural (CSS pur) : immédiat, remplacé par le vrai globe WebGL -->
+<div class="fbg" aria-hidden="true"><div class="fbsphere"><div class="fbland"></div><div class="fbshade"></div></div></div>
+<canvas class="gl" id="gl" tabindex="0" role="img"
+aria-label="Globe terrestre en 3D. Glissez pour le faire tourner, cliquez sur un pays pour l'explorer. Flèches du clavier : rotation."></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="loader" aria-hidden="true"></div>
+<p class="note" id="note" role="status"></p>
+<div class="hover-label" id="hover" aria-hidden="true"></div>
+<!-- Recherche minimale (filet + résultats discrets) -->
+<div class="search" id="search" role="search">
+<label class="field">
+<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+<input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+placeholder="Rechercher un pays" aria-label="Rechercher un pays" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+</label>
+<ul class="results" id="results" role="listbox" aria-label="Résultats" hidden></ul>
+</div>
+<!-- Panneau pays : click-through, le bouton retour et le panneau réactivent les clics -->
+<div class="overlay" id="overlay" hidden>
 <button class="back" id="back" type="button" aria-label="Retour au globe"><span class="arr" aria-hidden="true">←</span> Globe</button>
 <div class="namewrap" id="namewrap"></div>
 <aside class="panel" id="panel" aria-label="Temps forts du pays"><div class="panel-in" id="panelin"></div></aside>
 </div>
 <div class="sr-only" id="live" aria-live="polite"></div>
 <div class="veil" aria-hidden="true"></div>
-</main><script>(function(){"use strict";const D2R=Math.PI/180,R2D=180/Math.PI,GH="https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/",GHJ="https://cdn.jsdelivr.net/gh/mrdoob/three.js@r159/examples/textures/planets/",WM="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Whole_world_-_land_and_oceans.jpg/",URLS={day:[WM+"3840px-Whole_world_-_land_and_oceans.jpg",WM+"1920px-Whole_world_-_land_and_oceans.jpg",WM+"1280px-Whole_world_-_land_and_oceans.jpg"],night:[GH+"earth_lights_2048.png",GHJ+"earth_lights_2048.png"],spec:[GH+"earth_specular_2048.jpg",GHJ+"earth_specular_2048.jpg"],clouds:[GH+"earth_clouds_1024.png",GHJ+"earth_clouds_1024.png"],geo:["https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson","https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_50m_admin_0_countries.geojson"],libs:["https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js","https://unpkg.com/three@0.159.0/build/three.min.js"]},$=id=>document.getElementById(id),root=$("atlas"),canvas=$("gl"),hoverEl=$("hover"),noteEl=$("note"),liveEl=$("live"),searchEl=$("search"),qEl=$("q"),resEl=$("results"),overlay=$("overlay"),namewrap=$("namewrap"),panel=$("panel"),panelIn=$("panelin"),backBtn=$("back");let THREE_=null,W=0,H=0,compact=!1,RM=!1;try{const mq=window.matchMedia("(prefers-reduced-motion: reduce)");RM=mq.matches;const onMq=e=>{RM=e.matches};mq.addEventListener?mq.addEventListener("change",onMq):mq.addListener&&mq.addListener(onMq)}catch{}const cleanups=[];function on(t,type,fn,opts){t.addEventListener(type,fn,opts),cleanups.push(()=>t.removeEventListener(type,fn,opts))}const timers=new Set;function later(fn,ms){const id=setTimeout(()=>{timers.delete(id),fn()},ms);return timers.add(id),id}let renderer,scene,camera,world,tilt,spin,earth,clouds,atmo,stars,sunDir,uniforms=null,starU=null,cloudsMat=null,raf=0,last=0,T=0,inView=!0,destroyed=!1,glReady=!1,uiReady=!1,failed=!1;const ray={r:null,ndc:null};let dragging=!1,moved=0,downX=0,downY=0,lastX=0,lastY=0,lastMoveT=0,velX=0,velY=0,pointerIn=!1,ptrX=0,ptrY=0,ptrType="mouse",lastPickT=0,hoverId=0,hoverPrev=0,hoverMix=1,oceanHover=!1,oceanActive=0,oceanTime=0,oceanTapUntil=0;const oceanDirV={x:0,y:0,z:1},byId=[null];let idBuf=null,idTex=null,idCanvas=null,geoReady=!1,geoFailed=!1,searchList=[];const S={selected:0,shown:null,outgoing:null,dropT:0,closeT:0,fb:null,fbT:0,fbTrigger:null};function measure(){W=root.clientWidth||window.innerWidth||1,H=root.clientHeight||window.innerHeight||1,compact=W<720||W/H<.95,root.classList.toggle("is-compact",compact)}function camZ(){return Math.min(26,Math.max(6,1/(.82*Math.tan(30*D2R/2)*(W/H))))}function unitPx(){return H/(2*camZ()*Math.tan(30*D2R/2))}function browseX(){return compact?0:-.4}function openX(){return compact?0:-1.3}function applyCssVars(){const u=unitPx();root.style.setProperty("--u",u.toFixed(2)+"px"),root.style.setProperty("--hx",(compact?0:.4*u).toFixed(2)+"px")}function openY(){if(!compact||!S.selected||panel.classList.contains("p-empty"))return 0;const u=unitPx(),sheet=panel.offsetHeight||0;return Math.min(sheet/2,Math.max(0,H/2-u-64))/u}function cm(file,w){return"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file).replace(/%2C/g,",")+"?width="+w}function P(label,blurb,file){return{label,blurb,image:cm(file,1e3),hi:cm(file,3840)}}const CONTENT={CHN:{name:"China",tagline:"L\u2019Empire du Milieu",places:[P("Grande Muraille","Des milliers de kilom\xE8tres de pierre et de terre dam\xE9e ondulant sur les cr\xEAtes du
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-atlas-p8.txt

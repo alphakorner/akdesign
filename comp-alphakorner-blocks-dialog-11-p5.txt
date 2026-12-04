@@ -1,6 +1,40 @@
-# AK DESIGN — COMPOSANT Dialogue assistant multi-étapes — PARTIE 5/5 (suite directe de comp-alphakorner-blocks-dialog-11-p4.txt)
+# AK DESIGN — COMPOSANT Dialogue assistant multi-étapes — PARTIE 5/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-11-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-11-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+</div>
+</div>
+<dialog class="blk-dialog" data-wide id="dlg-11" aria-labelledby="d11-title">
+<div class="blk-dialog-header bordered">
+<h3 class="blk-dialog-title" id="d11-title">Initialiser un nouveau projet</h3>
+</div>
+<div class="blk-progress" id="d11-progress">
+<span class="blk-progress-dot" data-dot="1"></span>
+<span class="blk-progress-dot" data-dot="2"></span>
+<span class="blk-progress-dot" data-dot="3"></span>
+<span class="blk-progress-dot" data-dot="4"></span>
+</div>
+<div class="blk-dialog-body">
+<div class="blk-step" data-step="1">
+<div class="blk-step-kicker"><span class="blk-step-num">1</span><label class="blk-label" for="d11-framework" style="margin:0;">Sélectionner le framework</label></div>
+<select class="blk-select" id="d11-framework">
+<option value="react" selected>Next.js</option>
+<option value="vue">React Router</option>
+<option value="angular">Tanstack Start</option>
+<option value="svelte">SvelteKit</option>
+<option value="vanilla">SolidStart</option>
+</select>
+</div>
+<div class="blk-step" data-step="2">
+<div class="blk-step-kicker"><span class="blk-step-num">2</span><label class="blk-label" for="d11-pm" style="margin:0;">Choisir le gestionnaire de paquets</label></div>
+<select class="blk-select" id="d11-pm">
+<option value="npm" selected>npm</option>
+<option value="yarn">yarn</option>
+<option value="pnpm">pnpm</option>
+<option value="bun">bun</option>
+</select>
+</div>
+<div class="blk-step" data-step="3">
 <div class="blk-step-kicker"><span class="blk-step-num">3</span><label class="blk-label" for="d11-lint" style="margin:0;">Configurer le linter/formateur</label></div>
 <p class="blk-help" style="margin-bottom:8px;">Garantit la qualité et la cohérence du code.</p>
 <select class="blk-select" id="d11-lint">
@@ -27,8 +61,5 @@
 <button class="reui-btn ghost" type="button" id="d11-prev">Précédent</button>
 <button class="reui-btn solid" type="button" id="d11-next">Suivant</button>
 </div>
-</dialog><script>(function(){"use strict";function blkWireDialog(dialog,opts){opts=opts||{};function reduceMotion(){return window.matchMedia("(prefers-reduced-motion: reduce)").matches}function open(){typeof dialog.showModal=="function"&&dialog.showModal(),requestAnimationFrame(function(){requestAnimationFrame(function(){dialog.classList.add("show")})}),opts.onOpen&&opts.onOpen()}function close(){dialog.classList.remove("show");var delay=reduceMotion()?0:160;setTimeout(function(){try{dialog.close()}catch{}},delay),opts.onClose&&opts.onClose()}return dialog.querySelectorAll("[data-close]").forEach(function(btn){btn.addEventListener("click",function(e){e.preventDefault(),close()})}),dialog.addEventListener("cancel",function(e){e.preventDefault(),close()}),dialog.addEventListener("click",function(e){var rect=dialog.getBoundingClientRect(),inside=e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom;inside||close()}),{open,close}}var d11Step=1,D11_TOTAL=4;function d11Render(){document.querySelectorAll("#dlg-11 .blk-step").forEach(function(panel){panel.classList.toggle("active",Number(panel.getAttribute("data-step"))===d11Step)}),document.querySelectorAll("#d11-progress .blk-progress-dot").forEach(function(dot){var n=Number(dot.getAttribute("data-dot"));dot.classList.toggle("active",n===d11Step),dot.classList.toggle("done",n<d11Step)});var prev=document.getElementById("d11-prev"),next=document.getElementById("d11-next");prev.disabled=d11Step===1,next.textContent=d11Step===D11_TOTAL?"Terminer":"Suivant"}document.getElementById("d11-prev").addEventListener("click",function(){d11Step>1&&(d11Step-=1,d11Render())}),document.getElementById("d11-next").addEventListener("click",function(){d11Step<D11_TOTAL?(d11Step+=1,d11Render()):w11.close()});var d11=document.getElementById("dlg-11"),w11=blkWireDialog(d11,{onOpen:function(){d11Step=1,d11Render()}});document.getElementById("open-d11").addEventListener("click",w11.open)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-11-p6.txt

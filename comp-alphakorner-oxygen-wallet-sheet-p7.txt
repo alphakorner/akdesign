@@ -1,7 +1,32 @@
-# AK DESIGN — COMPOSANT Panneau de wallet — PARTIE 7/8 (suite directe de comp-alphakorner-oxygen-wallet-sheet-p6.txt)
+# AK DESIGN — COMPOSANT Panneau de wallet — PARTIE 7/9 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-wallet-sheet-p6.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-wallet-sheet-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</div><script>(function(){"use strict";function tokenSheetHTML(idPrefix){return'<button type="button" class="oxy-ws-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div class="oxy-ws-address-row"><span class="oxy-ws-address"><span>0x71C7...9E3f</span><button type="button" data-copy="0x71C7656EC7ab88b098defB751B7401B5f6d8976F9E3f"><svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span></div><div class="oxy-ws-balance-hero"><span class="oxy-ws-balance-num">$24,850.50</span><span class="oxy-ws-balance-change"><span class="pos">+$142.80</span><span class="pos">(+2.45%)</span></span></div><div class="oxy-ws-actions"><button type="button" class="oxy-ws-action"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span>Send</span></button><button type="button" class="oxy-ws-action"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span>Swap</span></button><button type="button" class="oxy-ws-action"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg></span><span>Receive</span></button><button type="button" class="oxy-ws-action"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span>Buy</span></button></div><div class="oxy-ws-tokens"><div class="oxy-ws-tokens-head"><span>Tokens</span><span class="count">2 assets</span></div><div class="oxy-ws-token-row"><div class="oxy-ws-token-left"><div class="oxy-ws-token-icon" style="background:#3b0764;color:#d8b4fe;">SOL</div><div><p class="oxy-ws-token-name">Solana</p><p class="oxy-ws-token-sub">142.5 SOL</p></div></div><div><span class="oxy-ws-token-value">$10,623.50</span><span class="oxy-ws-token-change" style="color:#34d399;">+2.4%</span></div></div><div class="oxy-ws-token-row"><div class="oxy-ws-token-left"><div class="oxy-ws-token-icon" style="background:#1e3a8a;color:#93c5fd;">USDC</div><div><p class="oxy-ws-token-name">USD Coin</p><p class="oxy-ws-token-sub">12,500 USDC</p></div></div><div><span class="oxy-ws-token-value">$12,500.00</span><span class="oxy-ws-token-change" style="color:#34d399;">+0.01%</span></div></div></div><div class="oxy-ws-footer"><button type="button" class="oxy-ws-disconnect">Disconnect</button></div>'}function setupSheet(stageId,triggerId,overlayId,sideClass){var stage=document.getElementById(stageId),trigger=document.getElementById(triggerId),overlay=document.getElementById(overlayId),sheet=document.createElement("div");sheet.className="oxy-ws-sheet "+sideClass,sheet.innerHTML=tokenSheetHTML(),stage.appendChild(sheet);function open(){overlay.classList.add("open"),sheet.classList.add("open")}function close(){overlay.classList.remove("open"),sheet.classList.remove("open")}return trigger.addEventListener("click",open),overlay.addEventListener("click",close),sheet.querySelector("[data-close]").addEventListener("click",close),sheet.querySelector(".oxy-ws-disconnect").addEventListener("click",close),sheet.querySelectorAll("[data-copy]").forEach(function(btn){btn.addEventListener("click",function(){var addr=btn.getAttribute("data-copy");navigator.clipboard.writeText(addr).then(function(){var icon=btn.querySelector("svg"),original=icon.outerHTML;icon.outerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="color:#34d
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source">
+&lt;div class="oxy-ws-sheet side-modal" id="my-wallet-sheet-modal"&gt;
+  &lt;!-- même structure interne, sans liste de tokens scrollable si l'espace est réduit --&gt;
+&lt;/div&gt;
+&lt;style&gt;
+.oxy-ws-sheet.side-modal{position:fixed;left:50%;top:50%;width:92vw;max-width:420px;background:#09090b;border:1px solid #27272a;border-radius:24px;transform:translate(-50%,-50%) scale(.95);opacity:0;transition:transform .25s cubic-bezier(0.16,1,0.3,1),opacity .2s ease;}
+.oxy-ws-sheet.side-modal.open{transform:translate(-50%,-50%) scale(1);opacity:1;}
+&lt;/style&gt;
+      </script></div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-grid-3">
+<div class="reui-panel"><div class="reui-mini-label">Copie d'adresse</div>
+<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Le bouton copie utilise <code>navigator.clipboard</code> et affiche une icône de validation verte pendant 2 secondes, exactement comme <code>AddressDisplay</code> dans le composant source.</p>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Fermeture</div>
+<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Chaque panneau se ferme via la croix, le clic sur le voile ou la touche Échap — équivalent du comportement natif de Radix Dialog.</p>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Liste de tokens</div>
+<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">La zone de tokens défile indépendamment (<code>overflow-y:auto</code>) pendant que l'en-tête (adresse, solde, actions) reste fixe en haut du panneau.</p>
+</div>
+</div>
+</div>
+<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-wallet-sheet-p8.txt

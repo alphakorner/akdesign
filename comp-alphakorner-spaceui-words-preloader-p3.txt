@@ -1,6 +1,20 @@
-# AK DESIGN — COMPOSANT Préchargeur multilingue — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-words-preloader-p2.txt)
+# AK DESIGN — COMPOSANT Préchargeur multilingue — PARTIE 3/3 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-words-preloader-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+<p>Port HTML/CSS/JS autonome de <code>su__words-preloader.tsx</code> — écran de chargement qui égrène plusieurs mots ("bonjour" en plusieurs langues) avant de se rétracter comme un rideau, révélant le contenu final.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<div class="su-wpl" id="preloader-1">
+<div class="su-wpl-content">Votre page d'accueil, révélée</div>
+</div>
+<button class="reui-replay" id="replay-1" type="button">Rejouer le préchargement</button>
+</div>
+<div class="reui-section">
+<h2>Variante — mots personnalisés</h2>
+<div class="su-wpl" id="preloader-2">
+<div class="su-wpl-content">Bienvenue chez Alpha Korner</div>
+</div>
 <button class="reui-replay" id="replay-2" type="button">Rejouer</button>
 </div>
 </div><script>(function(){"use strict";var DEFAULT_WORDS=["Bonjour","Hello","Ciao","Hola","\u3053\u3093\u306B\u3061\u306F","Hall\xE5","Guten Tag","Salam"],reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;function runPreloader(root,words,totalDuration){var old=root.querySelector(".su-wpl-curtain");old&&old.remove();var curtain=document.createElement("div");curtain.className="su-wpl-curtain";var wordEl=document.createElement("span");if(wordEl.className="su-wpl-word",curtain.appendChild(wordEl),root.appendChild(curtain),reduceMotion){curtain.remove();return}var index=0;function showWord(){wordEl.textContent=words[index],wordEl.setAttribute("data-show","false"),requestAnimationFrame(function(){wordEl.setAttribute("data-show","true")})}showWord();var stepTimer=null;function step(){index>=words.length-1||(index++,showWord(),stepTimer=setTimeout(step,150))}setTimeout(step,550),setTimeout(function(){curtain.setAttribute("data-hidden","true"),setTimeout(function(){curtain.remove(),clearTimeout(stepTimer)},900)},totalDuration||2e3)}document.getElementById("replay-1").addEventListener("click",function(){runPreloader(document.getElementById("preloader-1"),DEFAULT_WORDS,2e3)}),document.getElementById("replay-2").addEventListener("click",function(){runPreloader(document.getElementById("preloader-2"),["Chargement","Presque pr\xEAt","Bienvenue"],1800)}),runPreloader(document.getElementById("preloader-1"),DEFAULT_WORDS,2e3),runPreloader(document.getElementById("preloader-2"),["Chargement","Presque pr\xEAt","Bienvenue"],1800)})();

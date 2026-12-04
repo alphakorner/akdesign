@@ -1,7 +1,80 @@
-# AK DESIGN — COMPOSANT Clavier Mac interactif — PARTIE 6/12 (suite directe de comp-aceternity-keyboard-demo-p5.txt)
+# AK DESIGN — COMPOSANT Clavier Mac interactif — PARTIE 6/13 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-keyboard-demo-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-keyboard-demo-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+  KeyC: [39632, 95],
+  KeyV: [40136, 94],
+  KeyB: [40621, 107],
+  KeyN: [41103, 90],
+  KeyM: [41610, 93],
+  Comma: [42110, 92],
+  Period: [42594, 90],
+  Slash: [43105, 95],
+  ShiftRight: [43565, 137],
+  Fn: [44251, 110],
+  ControlLeft: [45327, 83],
+  AltLeft: [45750, 82],
+  MetaLeft: [46199, 100],
+  Space: [51541, 144],
+  MetaRight: [47929, 75],
+  AltRight: [49329, 82],
+  ArrowUp: [44251, 110],
+  ArrowLeft: [49837, 88],
+  ArrowDown: [50333, 90],
+  ArrowRight: [50783, 111],
+};
+
+// Key up sounds - shorter duration, offset for the release "thock"
+// Uses the tail end of each sound sample for a lighter release effect
+const SOUND_DEFINES_UP: Record<string, [number, number]> = {
+  Escape: [2894 + 120, 100],
+  F1: [3610 + 100, 90],
+  F2: [4210 + 95, 80],
+  F3: [4758 + 95, 80],
+  F4: [5250 + 105, 90],
+  F5: [5831 + 110, 95],
+  F6: [6396 + 110, 95],
+  F7: [6900 + 110, 95],
+  F8: [7443 + 115, 100],
+  F9: [7955 + 95, 80],
+  F10: [8504 + 110, 95],
+  F11: [9046 + 100, 85],
+  F12: [9582 + 100, 85],
+  Backquote: [12476 + 105, 90],
+  Digit1: [12946 + 100, 85],
+  Digit2: [13470 + 100, 85],
+  Digit3: [13963 + 105, 90],
+  Digit4: [14481 + 110, 90],
+  Digit5: [14994 + 100, 85],
+  Digit6: [15505 + 115, 100],
+  Digit7: [15990 + 100, 90],
+  Digit8: [16529 + 95, 85],
+  Digit9: [17012 + 110, 90],
+  Digit0: [17550 + 90, 80],
+  Minus: [18052 + 100, 85],
+  Equal: [18553 + 90, 85],
+  Backspace: [19065 + 115, 100],
+  Tab: [21734 + 125, 110],
+  KeyQ: [22245 + 100, 85],
+  KeyW: [22790 + 90, 85],
+  KeyE: [23317 + 85, 80],
+  KeyR: [23817 + 95, 85],
+  KeyT: [24297 + 95, 85],
+  KeyY: [24811 + 100, 85],
+  KeyU: [25313 + 100, 85],
+  KeyI: [25795 + 95, 85],
+  KeyO: [26309 + 85, 80],
+  KeyP: [26804 + 85, 80],
+  BracketLeft: [27330 + 85, 80],
+  BracketRight: [27883 + 105, 90],
+  Backslash: [28393 + 105, 90],
+  CapsLock: [31011 + 135, 110],
+  KeyA: [31542 + 90, 80],
+  KeyS: [32031 + 90, 80],
+  KeyD: [32492 + 85, 80],
+  KeyF: [32973 + 90, 80],
+  KeyG: [33453 + 100, 85],
+  KeyH: [33986 + 95, 85],
   KeyJ: [34425 + 90, 85],
   KeyK: [34932 + 95, 85],
   KeyL: [35410 + 100, 85],
@@ -66,78 +139,5 @@ const KEY_DISPLAY_LABELS: Record<string, string> = {
   Slash: "/",
 };
 
-const getKeyDisplayLabel = (keyCode: string): string => {
-  if (KEY_DISPLAY_LABELS[keyCode]) return KEY_DISPLAY_LABELS[keyCode];
-  if (keyCode.startsWith("Key")) return keyCode.slice(3);
-  if (keyCode.startsWith("Digit")) return keyCode.slice(5);
-  if (keyCode.startsWith("F") && keyCode.length <= 3) return keyCode;
-  return keyCode;
-};
-
-interface KeyboardContextType {
-  playSoundDown: (keyCode: string) => void;
-  playSoundUp: (keyCode: string) => void;
-  pressedKeys: Set<string>;
-  setPressed: (keyCode: string) => void;
-  setReleased: (keyCode: string) => void;
-  lastPressedKey: string | null;
-}
-
-const KeyboardContext = createContext<KeyboardContextType | null>(null);
-
-const useKeyboardSound = () => {
-  const context = useContext(KeyboardContext);
-  if (!context) {
-    throw new Error("useKeyboardSound must be used within KeyboardProvider");
-  }
-  return context;
-};
-
-const KeyboardProvider = ({
-  children,
-  enableSound = false,
-  containerRef,
-}: {
-  children: React.ReactNode;
-  enableSound?: boolean;
-  containerRef: React.RefObject<HTMLDivElement | null>;
-}) => {
-  const audioContextRef = useRef<AudioContext | null>(null);
-  const audioBufferRef = useRef<AudioBuffer | null>(null);
-  const [pressedKeys, setPressedKeys] = useState<Set<string>>(new Set());
-  const [lastPressedKey, setLastPressedKey] = useState<string | null>(null);
-  const [soundLoaded, setSoundLoaded] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    setSoundLoaded(false);
-    if (!enableSound) return;
-
-    const controller = new AbortController();
-    let context: AudioContext | null = null;
-    let started = false;
-
-    const removeListeners = () => {
-      window.removeEventListener("click", initAudio);
-      window.removeEventListener("keydown", initAudio);
-    };
-
-    // Keep automatic demos silent until the user clicks, taps, or presses a key.
-    async function initAudio() {
-      if (started) return;
-      started = true;
-      removeListeners();
-
-      try {
-        context = new AudioContext();
-        audioContextRef.current = context;
-        // Resume during the user gesture, before the download completes.
-        void context.resume().catch(() => {});
-        const response = await fetch("/sounds/sound.ogg", {
-          signal: controller.signal,
-        });
-        if (!response.ok || controller.signal.aborted) return;
-        const bytes = await response.arrayBuffer();
-        if (controller.signal.aborted) return;
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-keyboard-demo-p7.txt

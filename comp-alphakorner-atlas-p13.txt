@@ -1,7 +1,28 @@
-# AK DESIGN — COMPOSANT Atlas — Terre 3D — PARTIE 13/18 (suite directe de comp-alphakorner-atlas-p12.txt)
+# AK DESIGN — COMPOSANT Atlas — Terre 3D — PARTIE 13/21 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-atlas-p12.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-atlas-p14.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-="Polygon"?[g.coordinates]:g.coordinates,edges=[];let ymin=1e9,ymax=-1e9;for(let a=0;a<polys.length;a++)for(let b=0;b<polys[a].length;b++){const ring=polys[a][b],n=ring.length;if(!(n<3))for(let k=0;k<n;k++){const p0=ring[k],p1=ring[(k+1)%n],x0=(p0[0]+180)/360*4096,y0=(90-p0[1])/180*2048,x1=(p1[0]+180)/360*4096,y1=(90-p1[1])/180*2048;y0!==y1&&(edges.push(x0,y0,x1,y1),y0<ymin&&(ymin=y0),y1<ymin&&(ymin=y1),y0>ymax&&(ymax=y0),y1>ymax&&(ymax=y1))}}if(!edges.length)return 0;const base=Math.max(0,Math.floor(ymin)),top=Math.min(2047,Math.ceil(ymax)),rows=new Array(top-base+1);for(let e=0;e<edges.length;e+=4){let x0=edges[e],y0=edges[e+1],x1=edges[e+2],y1=edges[e+3];if(y0>y1){let t=x0;x0=x1,x1=t,t=y0,y0=y1,y1=t}const r0=Math.max(base,Math.ceil(y0-.5)),r1=Math.min(top,Math.ceil(y1-.5)-1),sl=(x1-x0)/(y1-y0);for(let r=r0;r<=r1;r++){const x=x0+(r+.5-y0)*sl;(rows[r-base]||(rows[r-base]=[])).push(x)}}let count=0;for(let r=0;r<rows.length;r++){const xs=rows[r];if(!(!xs||xs.length<2)){xs.sort((p,q)=>p-q);for(let k=0;k+1<xs.length;k+=2){const c0=Math.max(0,Math.ceil(xs[k]-.5)),c1=Math.min(4095,Math.ceil(xs[k+1]-.5)-1);let i=((base+r)*4096+c0)*4;for(let c=c0;c<=c1;c++,i+=4)d[i]=id;c1>=c0&&(count+=c1-c0+1)}}}return count}function buildIdMap(gj){idCanvas=document.createElement("canvas"),idCanvas.width=4096,idCanvas.height=2048;const ctx=idCanvas.getContext("2d",{willReadFrequently:!0}),img=ctx.createImageData(4096,2048),d=img.data;for(let i2=3;i2<d.length;i2+=4)d[i2]=255;const feats=gj.features,tiny=[];feats.forEach((f,i2)=>{const p=f.properties||{},raw=p.ADMIN||p.NAME||"Country "+(i2+1),en=SHORT[raw]||raw,fr=p.NAME_FR||en;byId[i2+1]={id:i2+1,name:en,en,raw,fr,iso3:p.ADM0_A3||"",lx:+p.LABEL_X,ly:+p.LABEL_Y,key:norm(en),rkey:norm(raw),fkey:norm(fr)}});let i=0;(function slice(){if(destroyed)return;const t0=performance.now();for(;i<feats.length&&performance.now()-t0<10;)rasterFeature(d,feats[i].geometry,i+1)<5&&tiny.push(i+1),i++;if(i<feats.length)return later(slice,0);tiny.forEach(id=>{const c=byId[id],cx=Math.floor((c.lx+180)/360*4096),cy=Math.floor((90-c.ly)/180*2048);for(let y=cy-1;y<=cy+1;y++)for(let x=cx-1;x<=cx+1;x++)x>=0&&y>=0&&x<4096&&y<2048&&(d[(y*4096+x)*4]=id)}),ctx.putImageData(img,0,0),idBuf=d,geoReady=!0,buildSearchIndex(),tryBuildIdTexture()})()}function tryBuildIdTexture(){if(!(!geoReady||!glReady||idTex||destroyed)){idTex=new THREE_.CanvasTexture(idCanvas),idTex.minFilter=idTex.magFilter=THREE_.NearestFilter,idTex.generateMipmaps=!1,idTex.colorSpace=THREE_.NoColorSpace,idTex.needsUpdate=!0;try{renderer.initTexture(idTex)}catch{}uniforms.uIdMap.value=idTex}}function idAt(px,py){return px=(px%4096+4096)%4096,py=py<0?0:py>=2048?2047:py,idBuf[(py*4096+px)*4]}function vote(px,py){const c=idAt(px,py);let same=0;const ids=[],cnt=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const n=idAt(px+dx,py+dy);if(n===c)same++;else if(n>0){const k=ids.indexOf(n);k<0?(ids.push(n),cnt.push(1)):cnt[k]++}}if(same>=1)return c;let best=0,bc=0;for(let k=0;k<ids.length;k++)cnt[k]>bc&&(bc=cnt[k],best=ids[k]);return best}function oceanName(lon,lat){return lat<-60?"Southern Ocean":lat>66?"Arctic Ocean":lat>41.5&&lat<49.5&&lon>-92.5&&lon<-76?"Great Lakes":lat>36.5&&lat<47.5&&lon>46.5&&lon<54.5?"Caspian Sea":lat>41&&lat<47.5&&lon>27.5&&lon<41.8?"Black Sea":lat>30&&lat<45.8&&lon>-5.8&&lon<36.5?"Mediterranean Sea":lat>12&&lat<28.5&&lon>32&&lon<43.8?"Red Sea":lat>9&&lat<22&&lon>-88&&lon<-60?"Caribbean Sea":lat>18&&lat<30.5&&lon>-98&&lon<-80.5?"Gulf of Mexico":lon>=20&&lon<147&&lat<30?lon>120&&lat>0?"Pacific Ocean":"Indian Ocean":lon>=147||lon<-100||lat<9&&lon<-78||lat>=9&&lat<18&&lon<-84?"Pacific Ocean":lon>=-100&&lon<20?"Atlantic Ocean":lon>=20&&lon<100?"Indian Ocean":"Pacific Ocean"}const NONE={hit:!1,id:0,label:"",ocean:!1};function pick(cx,cy){if(!earth)return NONE;const r=canvas.getBoundingClientRect();ray.ndc.set((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height*2-1)),ray.r.setFromCamera(ray.ndc,camera),world.updateMatrixWorld(!0);const
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+  col = pow(max(col, 0.0), vec3(0.4545));               // lineaire -> sRGB (ShaderMaterial ne r\xE9-encode pas)
+  gl_FragColor = vec4(col, 1.0);
+}`,VERT_SIMPLE=`varying vec2 vUv; varying vec3 vNormalW;
+void main(){ vUv = uv; vNormalW = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,FRAG_CLOUDS=`
+uniform sampler2D cloudsTex; uniform vec3 sunDir; varying vec2 vUv; varying vec3 vNormalW;
+void main() {
+  float c   = smoothstep(0.66, 0.99, texture2D(cloudsTex, vUv).r);
+  float day = smoothstep(-0.05, 0.45, dot(normalize(vNormalW), normalize(sunDir)));
+  gl_FragColor = vec4(vec3(0.85) * (0.5 + day * 0.5), c * day * 0.08);
+}`,FRAG_ATMO="void main(){ gl_FragColor = vec4(0.0); }",VERT_STARS=`
+attribute float aSize; attribute float aPhase; uniform float uTime; uniform float uDpr;
+varying float vTw;
+void main() {
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  vTw = 0.72 + 0.28 * sin(uTime * 1.5 + aPhase);      // scintillement subtil
+  gl_PointSize = aSize * uDpr * (0.92 + 0.25 * vTw);  // x DPR pour rester identique en r\xE9tine
+}`,FRAG_STARS=`
+varying float vTw;
+void main() {
+  float d = length(gl_PointCoord - 0.5);
+  float a = pow(smoothstep(0.0, 0.5, 0.5 - d), 2.0);  // point rond doux, centre net (smoothstep a < b)
+  gl_FragColor = vec4(vec3(0.9, 0.94, 1.0), min(1.0, a * vTw * 1.15));
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-atlas-p14.txt

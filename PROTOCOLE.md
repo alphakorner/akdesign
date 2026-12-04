@@ -2,7 +2,7 @@
 
 > Ce fichier s'impose à toute IA (Claude, ChatGPT, Codex, Gemini, Copilot, Cursor, Mistral…) qui reçoit le lien
 > https://alphakorner.github.io/akdesign ou le dépôt https://github.com/alphakorner/akdesign.
-> Lis aussi `AGENTS.md` (même dépôt) : il explique où est le code et comment lancer `akdesign.py`.
+> Lis aussi `https://alphakorner.github.io/akdesign/AGENTS.md` (même dépôt) : il explique où est le code et comment lancer `https://alphakorner.github.io/akdesign/akdesign.py`.
 > Ce protocole décrit COMMENT CHOISIR. Il doit être appliqué à 100 %, à chaque demande, sans raccourci.
 
 ---
@@ -50,7 +50,7 @@ Sinon, déduis-la du type de site et annonce ton choix.
 
 ### Étape B : charger et lire TOUTE la bibliothèque
 
-0. **Sans terminal** (Gemini, ChatGPT, Claude.ai…) : lis https://alphakorner.github.io/akdesign/catalogue.txt. **Sites flash** (`catalogue-flash.txt`, code `flash-<id>.txt`) = sites complets prêts à l'emploi : si l'un correspond au besoin, il devient la BASE du site, reprise à l'identique puis personnalisée. **Composants** (`catalogue-composants-<famille>.txt`, code `comp-<id>.txt`) = briques à ajouter section par section. Lis chaque catalogue utile EN ENTIER. Les étapes suivantes s'appliquent pareil.
+0. **Sans terminal** (Gemini, ChatGPT, Claude.ai…) : lis https://alphakorner.github.io/akdesign/catalogue.txt. **Sites flash** (`https://alphakorner.github.io/akdesign/catalogue-flash.txt`, URL du code sur chaque ligne) = sites complets prêts à l'emploi : si l'un correspond au besoin, il devient la BASE du site, reprise à l'identique puis personnalisée. **Composants** (URL de chaque famille dans https://alphakorner.github.io/akdesign/catalogue.txt, URL du code sur chaque ligne) = briques à ajouter section par section. Lis chaque catalogue utile EN ENTIER. Les étapes suivantes s'appliquent pareil.
 1. `python3 -I akdesign.py build` puis `python3 -I akdesign.py fams`.
 2. Pour chaque section prévue, liste **la famille entière** (`list --fam <famille>`) et lis TOUTES les
    descriptions, pas seulement les premières lignes.
@@ -75,7 +75,7 @@ Pour **chaque section** du site :
 1. Rassemble **20 à 30 candidats** du même rôle et du même style (ou proches).
    S'il en existe moins, prends **tous** ceux qui existent, avec un minimum de 2 à 3.
    Si moins de 2 existent, élargis à la famille voisine (ex. `cartes` ↔ `conteneurs`, `fonds` ↔ `premium`).
-2. Pour chaque candidat : ouvre son `flash-<id>.txt` / `comp-<id>.txt` (ou `get <id> --out ./candidats/<section>`) puis **lis le code en entier**
+2. Pour chaque candidat : ouvre l'URL de code donnée par sa ligne de catalogue (ou `get <id> --out ./candidats/<section>`) puis **lis le code en entier**
    (HTML, CSS, JS) **et** son `.prompt.txt` s'il existe. Ne juge jamais sur le nom seul.
 3. Note chaque candidat avec la grille ci-dessous (sur 100) :
 
@@ -95,7 +95,7 @@ Pour **chaque section** du site :
 ### Étape D : intégrer le n°1, et seulement à ce moment-là copier le code
 
 1. Ce n'est qu'APRÈS les étapes A à C que tu copies du code.
-2. Copie le **code original complet** du n°1 (`get`), puis intègre-le selon `AGENTS.md`
+2. Copie le **code original complet** du n°1 (`get`), puis intègre-le selon `https://alphakorner.github.io/akdesign/AGENTS.md`
    (une section = un composant, CSS préfixé, JS isolé, dépendances chargées une seule fois).
 3. Remplace les contenus de démonstration (textes, images pravatar/picsum/unsplash) par ceux du client.
 4. Ne retouche pas le style des composants pour les harmoniser : choisis d'emblée des composants cohérents entre eux
@@ -114,4 +114,4 @@ Ouvre le résultat dans un navigateur si tu le peux, sinon relis le code ligne p
 Livre ensuite un **récapitulatif** : section, élément choisi, id, et les réserves n°2 et n°3.
 
 ---
-**SUITE OBLIGATOIRE → https://alphakorner.github.io/akdesign/PROTOCOLE-2.md** (ce fichier est en 2 parties, lis la partie 2 avant de répondre)
+**SUITE OBLIGATOIRE →** https://alphakorner.github.io/akdesign/PROTOCOLE-2.md (ce fichier est en 2 parties, lis la partie 2 avant de répondre)

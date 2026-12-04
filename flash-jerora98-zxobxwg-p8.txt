@@ -1,91 +1,157 @@
-# AK DESIGN — SITE FLASH Smart Lighting Landing Page — PARTIE 8/11 (suite directe de flash-jerora98-zxobxwg-p7.txt)
+# AK DESIGN — SITE FLASH Smart Lighting Landing Page — PARTIE 8/13 (suite directe de https://alphakorner.github.io/akdesign/flash-jerora98-zxobxwg-p7.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jerora98-zxobxwg-p9.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-		<span>Intelligent Light</span><span class="accent">◆</span>
-		<span>Adaptive Scenes</span><span class="accent">◆</span>
-		<span>Voice & App Control</span><span class="accent">◆</span>
-		<span>Sleep Science</span><span class="accent">◆</span>
-		<span>Works Offline</span><span class="accent">◆</span>
-		<span>No Subscription</span><span class="accent">◆</span>
-		<span>Summer 2026</span><span class="accent">◆</span>
-		<!-- duplicate for seamless loop -->
-		<span>Intelligent Light</span><span class="accent">◆</span>
-		<span>Adaptive Scenes</span><span class="accent">◆</span>
-		<span>Voice & App Control</span><span class="accent">◆</span>
-		<span>Sleep Science</span><span class="accent">◆</span>
-		<span>Works Offline</span><span class="accent">◆</span>
-		<span>No Subscription</span><span class="accent">◆</span>
-		<span>Summer 2026</span><span class="accent">◆</span>
-	</div>
+		grid-template-columns: 1fr;
+	}
+	.preview-card {
+		border-right: none;
+		border-bottom: 1px solid var(--border);
+	}
+	.preview-card:last-child {
+		border-bottom: none;
+	}
+
+	.features-list {
+		grid-template-columns: 1fr;
+	}
+	.feat {
+		border-right: none;
+		border-bottom: 1px solid var(--border);
+	}
+	.feat:last-child {
+		border-bottom: none;
+	}
+
+	.specs-layout {
+		grid-template-columns: 1fr;
+		gap: 48px;
+	}
+
+	.timeline {
+		grid-template-columns: 1fr 1fr;
+	}
+	.timeline-step:nth-child(2n) {
+		border-right: none;
+	}
+	.timeline-step {
+		border-bottom: 1px solid var(--border);
+	}
+
+	.demo-strip {
+		grid-template-columns: 1fr;
+	}
+
+	footer {
+		flex-direction: column;
+		text-align: center;
+		padding: 36px 24px;
+	}
+	.footer-links {
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	.logos-row {
+		gap: 32px;
+	}
+}
+@media (max-width: 560px) {
+	main h1 {
+		font-size: clamp(44px, 12vw, 72px);
+	}
+	.signup-row {
+		flex-direction: column;
+		gap: 10px;
+	}
+	.signup input[type="email"] {
+		border-right: 1px solid rgba(255, 255, 255, 0.1);
+		border-radius: var(--radius);
+	}
+	.signup button[type="submit"] {
+		border-radius: var(--radius);
+		padding: 14px;
+	}
+	.cta-form .signup-row {
+		flex-direction: column;
+		gap: 10px;
+	}
+	.cta-form input[type="email"] {
+		border-right: 1px solid rgba(255, 255, 255, 0.1);
+		border-radius: var(--radius);
+	}
+	.cta-form button[type="submit"] {
+		border-radius: var(--radius);
+	}
+	.timeline {
+		grid-template-columns: 1fr;
+	}
+	.timeline-step {
+		border-right: none;
+	}
+	.preview-card {
+		padding: 32px 24px;
+	}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav>
+	<a href="#" class="nav-logo">LUMEN<sup>®</sup></a>
+	<ul class="nav-links">
+		<li><a href="#features">Features</a></li>
+		<li><a href="#how">How it Works</a></li>
+		<li><a href="#specs">Specs</a></li>
+		<li><a href="#waitlist" class="nav-cta">Join Waitlist</a></li>
+	</ul>
+	<button class="hamburger" aria-label="Menu" onclick="toggleMenu(this)">
+		<span></span><span></span><span></span>
+	</button>
+</nav>
+
+<!-- MOBILE NAV OVERLAY -->
+<div class="mobile-nav" id="mobileNav">
+	<a href="#features" onclick="closeMobileNav()">Features</a>
+	<a href="#how" onclick="closeMobileNav()">How it Works</a>
+	<a href="#specs" onclick="closeMobileNav()">Specs</a>
+	<a href="#waitlist" class="mobile-cta" onclick="closeMobileNav()">Join Waitlist</a>
 </div>
 
-<!-- ─── DEMO STRIP ─── -->
-<section class="preview-section" id="preview" style="padding-top:80px; padding-bottom:0;">
-	<div class="container">
-		<div class="section-label reveal">01 — Atmosphere</div>
-		<h2 class="section-title reveal">Light that <em>feels</em><br>alive.</h2>
-		<div class="demo-strip">
-			<div class="demo-card reveal" style="transition-delay:.1s">
-				<img src="https://rassweiler-it.de/images/codepen/codepen_cpc_Warm-Evening-Scene.png" alt="Warm-Evening-Scene">
-				<span class="scene-label">Warm · Evening</span>
-			</div>
-			<div class="demo-card reveal" style="transition-delay:.2s">
-				<img src="https://rassweiler-it.de/images/codepen/codepen_cpc_Cool-Night-Scene.png" alt="Cool-Night-Scene">
-				<span class="scene-label">Cool · Night</span>
-			</div>
-			<div class="demo-card reveal" style="transition-delay:.3s">
-				<img src="https://rassweiler-it.de/images/codepen/codepen_cpc_Daylight-Focus-Scene.png" alt="Daylight-Focus-Scene">
-				<span class="scene-label">Daylight · Focus</span>
-			</div>
-		</div>
-	</div>
-</section>
+<!-- ─── HERO (using required starter HTML inside <main>) ─── -->
+<main class="hero">
+	<div class="particles" id="particles"></div>
+	<div class="hero-glow"></div>
+	<div class="hero-ring"></div>
+	<div class="hero-ring-2"></div>
 
-<!-- ─── PRODUCT CARDS ─── -->
-<section class="preview-section" style="padding-top:2px;">
-	<div class="container">
-		<div class="preview-grid">
-			<div class="preview-card reveal">
-				<div class="preview-num">01</div>
-				<div class="preview-icon">
-					<svg viewBox="0 0 24 24">
-						<circle cx="12" cy="12" r="5" />
-						<path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-					</svg>
-				</div>
-				<h3>Adaptive Spectrum</h3>
-				<p>LUMEN tracks sunlight cycles in real time and shifts your home's color temperature automatically — from energising 6500K mornings to amber 2200K evenings.</p>
-			</div>
-			<div class="preview-card reveal" style="transition-delay:.15s">
-				<div class="preview-num">02</div>
-				<div class="preview-icon">
-					<svg viewBox="0 0 24 24">
-						<path d="M12 20h9" />
-						<path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
-					</svg>
-				</div>
-				<h3>Scene Memory</h3>
-				<p>Set a scene once. LUMEN remembers it and reactivates it when you return home, detecting presence via your phone's location and local AI — no cloud needed.</p>
-			</div>
-			<div class="preview-card reveal" style="transition-delay:.3s">
-				<div class="preview-num">03</div>
-				<div class="preview-icon">
-					<svg viewBox="0 0 24 24">
-						<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
-					</svg>
-				</div>
-				<h3>Voice & Gesture</h3>
-				<p>Speak naturally or swipe in the app. No wake words, no cloud microphones. On-device speech recognition keeps your home conversations private, always.</p>
-			</div>
-			<div class="preview-card reveal" style="transition-delay:.1s">
-				<div class="preview-num">04</div>
-				<div class="preview-icon">
-					<svg viewBox="0 0 24 24">
-						<path d="M18 8h1a4 4 0 010 8h-1" />
-						<path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" />
-						<path d="M6 1v3M10 1v3M14 1v3" />
-					</svg>
-				</div>
+	<div class="eyebrow">Coming Summer 2026</div>
+
+	<h1>The Thing You<br><em>Want</em></h1>
+
+	<p>That thing you want to buy? We have it. And it's almost here. Intelligent light that reads your room, your mood, your moment.</p>
+
+	<form class="signup" onsubmit="handleSubmit(event, this)">
+		<div class="signup-row">
+			<input type="email" placeholder="Enter your email address" required>
+			<button type="submit">Notify Me</button>
+		</div>
+		<p class="email-note">Sign up to get notified when we launch.</p>
+		<p class="success-msg" id="hero-success">You're on the list — we'll be in touch.</p>
+	</form>
+
+	<div class="scroll-hint">
+		<div class="scroll-line"></div>
+		<span>Scroll</span>
+	</div>
+</main>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee-strip" aria-hidden="true">
+	<div class="marquee-inner">
+		<span>Intelligent Light</span><span class="accent">◆</span>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-jerora98-zxobxwg-p9.txt

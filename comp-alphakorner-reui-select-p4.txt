@@ -1,34 +1,51 @@
-# AK DESIGN — COMPOSANT Select — PARTIE 4/8 (suite directe de comp-alphakorner-reui-select-p3.txt)
+# AK DESIGN — COMPOSANT Select — PARTIE 4/10 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-select-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-select-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-<div class="demo-card reui-variant-block" data-variant-name="Avatars utilisateur">
-<h3>Avatars utilisateur</h3>
-<label class="field-label">Assigné à</label>
-<div class="reui-variant-demo"><div id="selAvatar"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Avatars</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Groupes + séparateur">
-<h3>Groupes + séparateur</h3>
-<label class="field-label">Fuseau horaire</label>
-<div class="reui-variant-demo"><div id="selGroup"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Groupes</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Taille sm">
-<h3>Taille sm</h3>
-<label class="field-label">Filtre</label>
-<div class="reui-variant-demo"><div id="selSmall"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Taille sm</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Désactivé">
-<h3>Désactivé</h3>
-<label class="field-label">Indisponible</label>
-<div class="reui-variant-demo"><div id="selDisabled"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Désactivé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Sélection multiple (tags)" style="grid-column:span 2;">
-<h3>Sélection multiple (tags)</h3>
-<label class="field-label">Compétences</label>
-<div class="reui-variant-demo"><div id="selMulti"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Multiple</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
+reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+<div><h1>Select</h1></div>
+<button class="theme-btn" id="themeToggle" type="button">Basculer le thème</button>
+</header>
+<p class="sub">Menu déroulant de sélection entièrement stylé (pas le select natif), avec recherche optionnelle, groupes, icônes, avatars, badges de statut et sélection multiple. Popup positionné en JS vanilla, fermeture au clic extérieur et navigation clavier (flèches, Entrée, Échap).</p>
+<section>
+<h2 class="section-title">Playground</h2>
+<p class="section-desc">Sélecteur simple avec options configurables.</p>
+<div id="playgroundSelect"></div>
 </section>
-<footer class="note">@ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</footer>
+<section>
+<h2 class="section-title">Cas d'usage notables</h2>
+<div class="demo-grid" id="cas-usage-grid">
+<div class="demo-card reui-variant-block" data-variant-name="Simple">
+<h3>Simple</h3>
+<label class="field-label">Fruit</label>
+<div class="reui-variant-demo"><div id="selFruit"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Simple</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Avec option désactivée">
+<h3>Avec option désactivée</h3>
+<label class="field-label">Fruit</label>
+<div class="reui-variant-demo"><div id="selDisabledItem"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Option désactivée</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Recherche intégrée">
+<h3>Recherche intégrée</h3>
+<label class="field-label">Framework</label>
+<div class="reui-variant-demo"><div id="selSearch"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Recherche</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Avec description">
+<h3>Avec description</h3>
+<label class="field-label">Niveau d'accès</label>
+<div class="reui-variant-demo"><div id="selDesc"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Description</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Pastilles de couleur">
+<h3>Pastilles de couleur</h3>
+<label class="field-label">Statut</label>
+<div class="reui-variant-demo"><div id="selDot"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Pastilles</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Badges de statut">
+<h3>Badges de statut</h3>
+<label class="field-label">Statut</label>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-select-p5.txt

@@ -1,7 +1,19 @@
-# AK DESIGN — COMPOSANT Sélecteur de dates calendrier — PARTIE 4/5 (suite directe de comp-alphakorner-form-date-picker-p3.txt)
+# AK DESIGN — COMPOSANT Sélecteur de dates calendrier — PARTIE 4/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-form-date-picker-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-form-date-picker-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<button type="button" class="ak-dp-pre" data-p="we" aria-pressed="false">Ce week-end</button>
+<button type="button" class="ak-dp-pre" data-p="7" aria-pressed="false">7 prochains jours</button>
+<button type="button" class="ak-dp-pre" data-p="14" aria-pressed="false">2 semaines</button>
+<button type="button" class="ak-dp-pre" data-p="m" aria-pressed="false">Mois prochain</button>
+</div>
+<div class="ak-dp-cal">
+<div class="ak-dp-nav">
+<button type="button" class="ak-dp-navbtn" data-d="-1" aria-label="Mois précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+<h2 id="ak-dp-month" aria-live="polite"></h2>
+<button type="button" class="ak-dp-navbtn" data-d="1" aria-label="Mois suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="ak-dp-wd" aria-hidden="true"><span>lu</span><span>ma</span><span>me</span><span>je</span><span>ve</span><span>sa</span><span>di</span></div>
 <div class="ak-dp-grid" role="group" aria-labelledby="ak-dp-month"></div>
 <div class="ak-dp-foot">
 <span class="ak-dp-sum" id="ak-dp-sum">Sélectionnez l'arrivée</span>
@@ -10,6 +22,5 @@
 </div>
 </div>
 <p class="ak-dp-sr" role="status" id="ak-dp-live"></p>
-</div><script>(function(){var grid=document.querySelector(".ak-dp-grid"),title=document.getElementById("ak-dp-month"),sum=document.getElementById("ak-dp-sum"),live=document.getElementById("ak-dp-live"),okB=document.querySelector(".ak-dp-ok"),f=[document.getElementById("ak-dp-f0"),document.getElementById("ak-dp-f1")],fmtM=new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric"}),fmtD=new Intl.DateTimeFormat("fr-FR",{weekday:"short",day:"numeric",month:"short"}),fmtL=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});function day(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}function add(d,n){var x=new Date(d);return x.setDate(x.getDate()+n),x}function same(a,b){return a&&b&&a.getTime()===b.getTime()}var today=day(new Date),view=new Date(today.getFullYear(),today.getMonth(),1),start=null,end=null,hover=null,focusD=today;function render(dir){title.textContent=fmtM.format(view);for(var first=(view.getDay()+6)%7,d0=add(view,-first),html="",lo=start,hi=end||(start&&hover&&hover>start?hover:null),i=0;i<42;i++){var d=add(d0,i),out=d.getMonth()!==view.getMonth(),past=d<today,s=same(d,start),e=same(d,end),inR=lo&&hi&&d>=lo&&d<=hi,cls="ak-dp-c"+(inR?" in":"")+(inR&&!end?" prev":"")+(s?" s":"")+(same(d,hi)?" e":"");html+='<div class="'+cls+'"><button type="button" class="ak-dp-d'+(out?" out":"")+(same(d,today)?" today":"")+'" data-t="'+d.getTime()+'" tabindex="'+(same(d,focusD)?0:-1)+'"'+(past?" disabled":"")+' aria-pressed="'+(s||e)+'" aria-label="'+fmtL.format(d)+(same(d,today)?", aujourd\u2019hui":"")+(s?", arriv\xE9e":"")+(e?", d\xE9part":"")+'">'+d.getDate()+"</button></div>"}grid.innerHTML=html,dir&&(grid.classList.remove("slide-l","slide-r"),grid.offsetWidth,grid.classList.add(dir>0?"slide-l":"slide-r")),setF(0,start),setF(1,end),f[0].classList.toggle("cur",!start||!!end),f[1].classList.toggle("cur",!!start&&!end);var n=start&&end?Math.round((end-start)/864e5):0;sum.innerHTML=start?end?"<b>"+n+" nuit"+(n>1?"s":"")+"</b> \xB7 "+fmtD.format(start)+" \u2192 "+fmtD.format(end):"S\xE9lectionnez le d\xE9part":"S\xE9lectionnez l\u2019arriv\xE9e",okB.disabled=!end}function setF(i,d){var b=f[i].querySelector("b");b.textContent=d?fmtD.format(d):"Ajouter une date",b.classList.toggle("ph",!d)}function pick(d){!start||end||d<start?(start=d,end=null,live.textContent="Arriv\xE9e : "+fmtL.format(d)+". Choisissez le d\xE9part."):same(d,start)?(end=null,start=null):(end=d,live.textContent="D\xE9part : "+fmtL.format(d)),hover=null,clearPre(),focusD=d,render(),focus()}function focus(){var b=grid.querySelector('[tabindex="0"]');b&&b.focus({preventScroll:!0})}function move(d,keep){var dir=d.getMonth()!==view.getMonth()||d.getFullYear()!==view.getFullYear()?d>view?1:-1:0;d<today&&(d=today),focusD=d,dir&&(view=new Date(d.getFullYear(),d.getMonth(),1)),start&&!end&&(hover=d),render(dir),keep!==!1&&focus()}grid.addEventListener("click",function(e){var b=e.target.closest(".ak-dp-d");b&&!b.disabled&&pick(new Date(+b.dataset.t))}),grid.addEventListener("mouseover",function(e){var b=e.target.closest(".ak-dp-d");if(!(!b||!start||end)){var d=new Date(+b.dataset.t);same(d,hover)||(hover=d,paint())}}),grid.addEventListener("mouseleave",function(){hover&&(hover=null,paint())});function paint(){var hi=hover&&hover>start?hover:null;[].forEach.call(grid.children,function(c){var d=new Date(+c.firstChild.dataset.t),inR=hi&&d>=start&&d<=hi;c.className="ak-dp-c"+(inR?" in prev":"")+(same(d,start)?" s":"")+(same(d,hi)?" e":"")})}grid.addEventListener("keydown",function(e){var K={ArrowLeft:-1,ArrowRigh
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-form-date-picker-p5.txt

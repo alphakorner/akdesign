@@ -1,7 +1,24 @@
-# AK DESIGN — COMPOSANT Barre de menus — PARTIE 5/6 (suite directe de comp-alphakorner-reui-menubar-p4.txt)
+# AK DESIGN — COMPOSANT Barre de menus — PARTIE 5/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-menubar-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-menubar-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<span class="cn-menubar-indicator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span>Clair
+</div>
+<div class="cn-menubar-radio-item" role="menuitemradio" aria-checked="false" tabindex="-1" data-radio-item data-radio-group="theme" data-value="dark">
+<span class="cn-menubar-indicator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span>Sombre
+</div>
+<div class="cn-menubar-radio-item" role="menuitemradio" aria-checked="true" tabindex="-1" data-radio-item data-radio-group="theme" data-value="system">
+<span class="cn-menubar-indicator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span>Système
+</div>
+</div>
+</div>
+<div class="cn-menubar-menu" data-menu>
+<button class="cn-menubar-trigger" role="menuitem" aria-haspopup="true" aria-expanded="false" data-trigger>Format</button>
+<div class="cn-menubar-content" role="menu" data-content>
+<div class="cn-menubar-item" role="menuitem" tabindex="-1" data-item><span data-icon="bold"></span>Gras<span class="cn-menubar-shortcut">⌘B</span></div>
+<div class="cn-menubar-item" role="menuitem" tabindex="-1" data-item><span data-icon="italic"></span>Italique<span class="cn-menubar-shortcut">⌘I</span></div>
+<div class="cn-menubar-separator" role="separator"></div>
+<div class="cn-menubar-checkbox-item" role="menuitemcheckbox" aria-checked="true" tabindex="-1" data-checkbox-item>
 <span class="cn-menubar-indicator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span>Barré
 </div>
 <div class="cn-menubar-checkbox-item" role="menuitemcheckbox" aria-checked="false" tabindex="-1" data-checkbox-item>
@@ -21,6 +38,5 @@
 </div>
 <p class="reui-note" id="menubar-log">Dernière action : aucune.</p>
 </div>
-</div><script>(function(){"use strict";function svg(path){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+"</svg>"}var ICONS={file:svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/>'),folder:svg('<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>'),save:svg('<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>'),bold:svg('<path d="M6 12h9a4 4 0 0 1 0 8H6zM6 4h8a4 4 0 0 1 0 8H6z"/>'),italic:svg('<line x1="19" y1="4" x2="10" y2="4"/><line x1="14" y1="20" x2="5" y2="20"/><line x1="15" y1="4" x2="9" y2="20"/>'),user:svg('<circle cx="12" cy="8" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/>'),logout:svg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/>')};document.querySelectorAll("[data-icon]").forEach(function(el){el.innerHTML=ICONS[el.getAttribute("data-icon")]||""});var log=document.getElementById("menubar-log");function say(msg){log.textContent="Derni\xE8re action : "+msg}var menubar=document.getElementById("menubar"),menus=Array.prototype.slice.call(menubar.querySelectorAll("[data-menu]")),openMenu=null;function triggerOf(menu){return menu.querySelector("[data-trigger]")}function contentOf(menu){return menu.querySelector("[data-content]")}function focusableItems(content){return Array.prototype.slice.call(content.children).filter(function(el){return el.matches("[data-item],[data-checkbox-item],[data-radio-item],[data-sub-trigger]")&&!el.hasAttribute("data-disabled")})}function closeAllSubs(scope){(scope||menubar).querySelectorAll('[data-sub-content][data-open="true"]').forEach(function(sc){sc.setAttribute("data-open","false");var trig=sc.parentElement.querySelector("[data-sub-trigger]");trig&&trig.removeAttribute("data-state")})}function closeMenu(menu){if(menu){var content=contentOf(menu);content.setAttribute("data-open","false"),triggerOf(menu).setAttribute("aria-expanded","false"),triggerOf(menu).removeAttribute("data-state"),closeAllSubs(content),content.querySelectorAll("[data-focused]").forEach(function(el){el.removeAttribute("data-focused")}),openMenu===menu&&(openMenu=null)}}function closeAll(){menus.forEach(closeMenu)}function openMenuAt(menu,focusFirst){openMenu&&openMenu!==menu&&closeMenu(openMenu);var content=contentOf(menu);if(content.setAttribute("data-open","true"),triggerOf(menu).setAttribute("aria-expanded","true"),triggerOf(menu).setAttribute("data-state","open"),openMenu=menu,focusFirst){var items=focusableItems(content);items[0]&&setFocused(content,items[0])}}function setFocused(content,el){content.querySelectorAll("[data-focused]").forEach(function(o){o.removeAttribute("data-focuse
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-menubar-p6.txt

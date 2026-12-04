@@ -1,0 +1,142 @@
+# AK DESIGN — COMPOSANT Hero Hublot d'avion — PARTIE 14/15 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-cloud-shader-plane-window-demo-p13.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-cloud-shader-plane-window-demo-p15.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+  const [refract, setRefract] = useState(false);
+  // Safari's backdrop-filter:url(#svg) path is unreliable — use frosted glass.
+  const [simpleGlass, setSimpleGlass] = useState(false);
+
+  useEffect(() => {
+    setSimpleGlass(isSafariLike() || prefersReducedTransparency());
+  }, []);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || simpleGlass) return;
+
+    const ro = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      const box = entry.borderBoxSize?.[0];
+      const width = box?.inlineSize ?? entry.contentRect.width;
+      const height = box?.blockSize ?? entry.contentRect.height;
+      setSize({
+        w: Math.max(1, Math.round(width)),
+        h: Math.max(1, Math.round(height)),
+      });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [simpleGlass]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function build() {
+      if (
+        simpleGlass ||
+        size.w <= 0 ||
+        size.h <= 0 ||
+        !supportsUrlBackdropFilter() ||
+        prefersReducedTransparency()
+      ) {
+        if (blobRef.current) {
+          URL.revokeObjectURL(blobRef.current);
+          blobRef.current = null;
+        }
+        if (!cancelled) {
+          setFilterSvg("");
+          setFilterId("");
+          setRefract(false);
+        }
+        return;
+      }
+
+      const r = Math.min(radius, size.w / 2, size.h / 2);
+      // dpr capped at 1 — the pane covers the whole page and the map is O(w*h).
+      const mapUrl = await generateDisplacementBlobUrl({
+        width: size.w,
+        height: size.h,
+        radius: r,
+        bevelDepth: Math.min(bevelDepth, Math.min(size.w, size.h) / 2),
+        dpr: 1,
+      });
+
+      if (cancelled) {
+        URL.revokeObjectURL(mapUrl);
+        return;
+      }
+
+      if (blobRef.current) URL.revokeObjectURL(blobRef.current);
+      blobRef.current = mapUrl;
+
+      // Fresh id each rebuild — Safari caches filter output by id.
+      const id = `lg-${reactId}-${size.w}x${size.h}-${Date.now().toString(36)}`;
+      const svg = buildFilterSvg({
+        id,
+        mapUrl,
+        width: size.w,
+        height: size.h,
+        scale,
+        aberration,
+        frost,
+      });
+
+      // Ensure the map image is decoded before the filter attaches.
+      await new Promise<void>((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve();
+        img.onerror = () => resolve();
+        img.src = mapUrl;
+      });
+
+      if (cancelled) return;
+      setFilterId(id);
+      setFilterSvg(svg);
+      setRefract(true);
+    }
+
+    void build();
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    simpleGlass,
+    size.w,
+    size.h,
+    radius,
+    bevelDepth,
+    scale,
+    aberration,
+    frost,
+    reactId,
+  ]);
+
+  useEffect(() => {
+    return () => {
+      if (blobRef.current) {
+        URL.revokeObjectURL(blobRef.current);
+        blobRef.current = null;
+      }
+    };
+  }, []);
+
+  // Single filter in the chain — every extra step re-filters the whole
+  // backdrop each frame while the clouds animate.
+  const backdropFilter = refract
+    ? `url(#${filterId}) saturate(1.5)`
+    : simpleGlass
+      ? "blur(8px) saturate(1.4)"
+      : "blur(10px) saturate(1.6) brightness(1.04)";
+
+  const style: CSSProperties = {
+    borderRadius: radius,
+    background: `rgb(255 255 255 / ${simpleGlass ? 0.16 : tint})`,
+    backdropFilter,
+    WebkitBackdropFilter: backdropFilter,
+  };
+
+  return (
+    <div
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-cloud-shader-plane-window-demo-p15.txt

@@ -1,7 +1,13 @@
-# AK DESIGN — COMPOSANT Comparaison avant/après — PARTIE 3/4 (suite directe de comp-alphakorner-kibo-comparison-p2.txt)
+# AK DESIGN — COMPOSANT Comparaison avant/après — PARTIE 3/4 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-comparison-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-comparison-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+der-radius:999px;background:#fff;box-shadow:0 2px 8px #00000059;display:flex;align-items:center;justify-content:center;color:#111}.kib-cmp-handle-grip svg{width:16px;height:16px}.kib-cmp-hover{cursor:col-resize}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Comparison</h1>
 <p>Port HTML/CSS/JS autonome de <code>kibo-ui/comparison</code> — slider avant/après avec poignée déplaçable (glisser), révélant plus ou moins le calque "après" via <code>clip-path</code>.</p>
 </div>
 <div class="reui-section">
@@ -41,8 +47,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";function clamp(v,min,max){return Math.min(Math.max(v,min),max)}function setPosition(pct,handle,afterLayer){handle.style.left=pct+"%",afterLayer.style.clipPath="inset(0 "+(100-pct)+"% 0 0)"}function initDrag(rootId,handleId,afterId){var root=document.getElementById(rootId),handle=document.getElementById(handleId),after=document.getElementById(afterId),dragging=!1;function update(clientX){var rect=root.getBoundingClientRect(),pct=clamp((clientX-rect.left)/rect.width*100,0,100);setPosition(pct,handle,after)}function pointerDown(e){dragging=!0,update(e.clientX),root.setPointerCapture&&root.setPointerCapture(e.pointerId)}function pointerMove(e){dragging&&update(e.clientX)}function pointerUp(){dragging=!1}root.addEventListener("pointerdown",pointerDown),root.addEventListener("pointermove",pointerMove),root.addEventListener("pointerup",pointerUp),root.addEventListener("pointercancel",pointerUp),root.addEventListener("pointerleave",function(){dragging=!1}),root.tabIndex=0,root.addEventListener("keydown",function(e){var current=parseFloat(handle.style.left)||50;e.key==="ArrowLeft"&&(setPosition(clamp(current-5,0,100),handle,after),e.preventDefault()),e.key==="ArrowRight"&&(setPosition(clamp(current+5,0,100),handle,after),e.preventDefault())})}function initHover(rootId,handleId,afterId){var root=document.getElementById(rootId),handle=document.getElementById(handleId),after=document.getElementById(afterId);root.addEventListener("pointermove",function(e){var rect=root.getBoundingClientRect(),pct=clamp((e.clientX-rect.left)/rect.width*100,0,100);setPosition(pct,handle,after)}),root.addEventListener("pointerleave",function(){setPosition(50,handle,after)})}initDrag("kib-cmp-drag","kib-cmp-drag-handle","kib-cmp-drag-after"),initHover("kib-cmp-hover","kib-cmp-hover-handle","kib-cmp-hover-after")})();
-</script></body>
-</html>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-comparison-p4.txt

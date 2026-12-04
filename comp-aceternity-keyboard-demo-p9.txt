@@ -1,150 +1,124 @@
-# AK DESIGN — COMPOSANT Clavier Mac interactif — PARTIE 9/12 (suite directe de comp-aceternity-keyboard-demo-p8.txt)
+# AK DESIGN — COMPOSANT Clavier Mac interactif — PARTIE 9/13 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-keyboard-demo-p8.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-keyboard-demo-p10.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-          <span className="mt-1">F7</span>
-        </Key>
-        <Key keyCode="F8">
-          <IconPlayerSkipForward className="h-[6px] w-[6px]" />
-          <span className="mt-1">F8</span>
-        </Key>
-        <Key keyCode="F9">
-          <IconPlayerTrackNext className="h-[6px] w-[6px]" />
-          <span className="mt-1">F9</span>
-        </Key>
-        <Key keyCode="F10">
-          <IconVolume3 className="h-[6px] w-[6px]" />
-          <span className="mt-1">F10</span>
-        </Key>
-        <Key keyCode="F11">
-          <IconVolume2 className="h-[6px] w-[6px]" />
-          <span className="mt-1">F11</span>
-        </Key>
-        <Key keyCode="F12">
-          <IconVolume className="h-[6px] w-[6px]" />
-          <span className="mt-1">F12</span>
-        </Key>
-        <Key containerClassName="rounded-tr-xl" className="rounded-tr-lg">
-          <div className="h-4 w-4 rounded-full bg-gradient-to-b from-neutral-300 via-neutral-200 to-neutral-300 p-px">
-            <div className="h-full w-full rounded-full bg-neutral-100" />
-          </div>
-        </Key>
-      </Row>
+        lastPressedKey === "Space" ||
+        lastPressedKey === "ShiftLeft" ||
+        lastPressedKey === "ShiftRight"
+      ) {
+        setDisplayKey(null);
+        return;
+      }
 
-      {/* Number Row */}
-      <Row>
-        <Key keyCode="Backquote">
-          <span>~</span>
-          <span>`</span>
-        </Key>
-        <Key keyCode="Digit1">
-          <span>!</span>
-          <span>1</span>
-        </Key>
-        <Key keyCode="Digit2">
-          <span>@</span>
-          <span>2</span>
-        </Key>
-        <Key keyCode="Digit3">
-          <span>#</span>
-          <span>3</span>
-        </Key>
-        <Key keyCode="Digit4">
-          <span>$</span>
-          <span>4</span>
-        </Key>
-        <Key keyCode="Digit5">
-          <span>%</span>
-          <span>5</span>
-        </Key>
-        <Key keyCode="Digit6">
-          <span>^</span>
-          <span>6</span>
-        </Key>
-        <Key keyCode="Digit7">
-          <span>&</span>
-          <span>7</span>
-        </Key>
-        <Key keyCode="Digit8">
-          <span>*</span>
-          <span>8</span>
-        </Key>
-        <Key keyCode="Digit9">
-          <span>(</span>
-          <span>9</span>
-        </Key>
-        <Key keyCode="Digit0">
-          <span>)</span>
-          <span>0</span>
-        </Key>
-        <Key keyCode="Minus">
-          <span>—</span>
-          <span>_</span>
-        </Key>
-        <Key keyCode="Equal">
-          <span>+</span>
-          <span>=</span>
-        </Key>
-        <Key
-          keyCode="Backspace"
-          className="w-10"
-          childrenClassName="items-end justify-end pr-[4px] pb-[2px]"
-        >
-          <span>delete</span>
-        </Key>
-      </Row>
+      setDisplayKey(getKeyDisplayLabel(lastPressedKey));
+      setAnimationKey((prev) => prev + 1);
+    }
+  }, [lastPressedKey]);
 
-      {/* QWERTY Row */}
+  const isPressed = pressedKeys.size > 0;
+
+  return (
+    <div className="relative flex h-12 w-full items-center justify-center">
+      <AnimatePresence mode="popLayout">
+        {displayKey && (
+          <motion.div
+            key={animationKey}
+            layout
+            initial={{ opacity: 0, scale: 0.5, y: 5 }}
+            animate={{
+              opacity: 1,
+              scale: isPressed ? 0.95 : 1,
+              y: 0,
+            }}
+            exit={{ opacity: 0, scale: 0.8, y: -5 }}
+            transition={{
+              type: "spring",
+              stiffness: 500,
+              damping: 30,
+              mass: 0.5,
+            }}
+            className="absolute flex items-center justify-center rounded-lg px-4 py-2 font-mono text-2xl font-black text-neutral-700"
+          >
+            <motion.span
+              initial={{ opacity: 0, scale: 1.2, filter: "blur(10px)" }}
+              animate={{ opacity: 0.6, scale: 1, filter: "blur(0px)" }}
+              transition={{ duration: 0.05 }}
+              className="text-2xl"
+            >
+              {displayKey}
+            </motion.span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+const Keyboard = ({
+  className,
+  enableSound = false,
+  showPreview = false,
+}: {
+  className?: string;
+  enableSound?: boolean;
+  showPreview?: boolean;
+}) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <KeyboardProvider enableSound={enableSound} containerRef={containerRef}>
+      <div
+        ref={containerRef}
+        className={cn(
+          "mx-auto w-fit [zoom:0.8] sm:[zoom:1.25] md:[zoom:1.5] lg:[zoom:1.75] xl:[zoom:2]",
+          className,
+        )}
+      >
+        {showPreview && <KeystrokePreview />}
+        <Keypad />
+      </div>
+    </KeyboardProvider>
+  );
+};
+
+const Keypad = () => {
+  return (
+    <div className="h-full w-fit rounded-xl bg-neutral-200 p-1 shadow-sm ring-1 shadow-black/5 ring-black/5">
+      {/* Function Row */}
       <Row>
         <Key
-          keyCode="Tab"
-          className="w-10"
+          keyCode="Escape"
+          containerClassName="rounded-tl-xl"
+          className="w-10 rounded-tl-lg"
           childrenClassName="items-start justify-end pb-[2px] pl-[4px]"
         >
-          <span>tab</span>
+          <span>esc</span>
         </Key>
-        {["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"].map((letter) => (
-          <Key key={letter} keyCode={`Key${letter}`}>
-            {letter}
-          </Key>
-        ))}
-        <Key keyCode="BracketLeft">
-          <span>{`{`}</span>
-          <span>{`[`}</span>
+        <Key keyCode="F1">
+          <IconBrightnessDown className="h-[6px] w-[6px]" />
+          <span className="mt-1">F1</span>
         </Key>
-        <Key keyCode="BracketRight">
-          <span>{`}`}</span>
-          <span>{`]`}</span>
+        <Key keyCode="F2">
+          <IconBrightnessUp className="h-[6px] w-[6px]" />
+          <span className="mt-1">F2</span>
         </Key>
-        <Key keyCode="Backslash">
-          <span>{`|`}</span>
-          <span>{`\\`}</span>
+        <Key keyCode="F3">
+          <IconTable className="h-[6px] w-[6px]" />
+          <span className="mt-1">F3</span>
         </Key>
-      </Row>
-
-      {/* Home Row */}
-      <Row>
-        <Key
-          keyCode="CapsLock"
-          className="w-[2.8rem]"
-          childrenClassName="items-start justify-end pb-[2px] pl-[4px]"
-        >
-          <span>caps lock</span>
+        <Key keyCode="F4">
+          <IconSearch className="h-[6px] w-[6px]" />
+          <span className="mt-1">F4</span>
         </Key>
-        {["A", "S", "D", "F", "G", "H", "J", "K", "L"].map((letter) => (
-          <Key key={letter} keyCode={`Key${letter}`}>
-            {letter}
-          </Key>
-        ))}
-        <Key keyCode="Semicolon">
-          <span>:</span>
-          <span>;</span>
+        <Key keyCode="F5">
+          <IconMicrophone className="h-[6px] w-[6px]" />
+          <span className="mt-1">F5</span>
         </Key>
-        <Key keyCode="Quote">
-          <span>{`"`}</span>
-          <span>{`'`}</span>
+        <Key keyCode="F6">
+          <IconMoon className="h-[6px] w-[6px]" />
+          <span className="mt-1">F6</span>
         </Key>
-        <Key
-          keyCode="Enter"
+        <Key keyCode="F7">
+          <IconPlayerTrackPrev className="h-[6px] w-[6px]" />
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-keyboard-demo-p10.txt

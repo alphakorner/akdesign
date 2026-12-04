@@ -110,4 +110,4 @@ Résumé : réseau pro : Yanis Bgh (partenaire alpha-korner/ZYRA PROTOCOL), Jo P
 ---
 
 ---
-**SUITE OBLIGATOIRE → https://alphakorner.github.io/akdesign/CONTEXTE-PERSO-2.md** (ce fichier est en 2 parties, lis la partie 2 avant de répondre)
+**SUITE OBLIGATOIRE →** https://alphakorner.github.io/akdesign/CONTEXTE-PERSO-2.md (ce fichier est en 2 parties, lis la partie 2 avant de répondre)

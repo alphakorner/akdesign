@@ -1,7 +1,24 @@
-# AK DESIGN — COMPOSANT Affichage adresse wallet — PARTIE 6/7 (suite directe de comp-alphakorner-oxygen-address-display-p5.txt)
+# AK DESIGN — COMPOSANT Affichage adresse wallet — PARTIE 6/9 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-address-display-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-address-display-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<button type="button" class="oxy-addr-btn oxy-addr-copy" aria-label="Copier l'adresse" onclick="oxyAddrCopy(this)">
+<span class="oxy-addr-icon-swap">
+<span data-icon="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+<span data-icon="check" data-hidden="true" class="oxy-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></span>
+</span>
+</button>
+</span></div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Adresse non tronquée (.sol)</span>
+<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source">
+<span class="oxy-addr" data-address="alex.sol">
+  <span class="oxy-addr-text">alex.sol</span>
+  <button type="button" class="oxy-addr-btn oxy-addr-copy" aria-label="Copier l'adresse" onclick="oxyAddrCopy(this)">
+    <span class="oxy-addr-icon-swap">
+      <span data-icon="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+      <span data-icon="check" data-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></span>
     </span>
   </button>
 </span>
@@ -34,31 +51,5 @@ function oxyAddrCopy(btn){
   <span data-label>Copy</span>
 </button>
 <style>
-.oxy-copybtn{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:12px;border:1px solid #e4e4e7;background:#fff;color:#0a0a0a;font-size:12.5px;font-weight:600;cursor:pointer;transition:transform .1s;}
-.oxy-copybtn:hover{background:#f4f4f5;}
-.oxy-copybtn:active{transform:scale(.97);}
-.oxy-copybtn svg{width:14px;height:14px;}
-.oxy-copybtn.is-copied{color:#10b981;}
-</style>
-<script>
-function oxyCopyBtn(btn){
-  var text = btn.getAttribute('data-copy-text');
-  navigator.clipboard.writeText(text).then(function(){
-    btn.classList.add('is-copied');
-    btn.querySelector('[data-icon="copy"]').style.display='none';
-    btn.querySelector('[data-icon="check"]').style.display='';
-    btn.querySelector('[data-label]').textContent='Copied!';
-    setTimeout(function(){
-      btn.classList.remove('is-copied');
-      btn.querySelector('[data-icon="copy"]').style.display='';
-      btn.querySelector('[data-icon="check"]').style.display='none';
-      btn.querySelector('[data-label]').textContent='Copy';
-    }, 1800);
-  });
-}
-</script></script>
-</div>
-</div>
-<p class="oxy-attr">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-address-display-p7.txt

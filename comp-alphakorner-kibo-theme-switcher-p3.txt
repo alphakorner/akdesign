@@ -1,6 +1,17 @@
-# AK DESIGN — COMPOSANT Sélecteur de thème — PARTIE 3/3 (suite directe de comp-alphakorner-kibo-theme-switcher-p2.txt)
+# AK DESIGN — COMPOSANT Sélecteur de thème — PARTIE 3/4 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-theme-switcher-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-theme-switcher-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+space-between;margin-bottom:14px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Sélecteur de thème</h1>
+<p>Port HTML/CSS/JS autonome de <code>theme-switcher/index.tsx</code> — contrôle segmenté clair / sombre / système qui bascule réellement <code>data-theme</code> sur <code>&lt;html&gt;</code>, avec persistance <code>localStorage</code> pour cette page.</p>
+</div>
+<div class="reui-section">
+<h2>Sélecteur en direct</h2>
 <p class="reui-section-desc">Cliquez une icône : toute la page bascule entre les jeux de variables clair/sombre définis dans <code>:root</code>. Le choix est mémorisé pour votre prochaine visite de cette page.</p>
 <div class="reui-panel">
 <div class="kib-demo-topbar">
@@ -41,8 +52,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var STORAGE_KEY="akdesign-theme-switcher-demo",root=document.documentElement,switcherEl=document.getElementById("theme-switcher"),thumb=document.getElementById("ts-thumb"),label=document.getElementById("theme-label"),buttons=Array.prototype.slice.call(switcherEl.querySelectorAll("button")),order=["system","light","dark"],labels={system:"syst\xE8me",light:"clair",dark:"sombre"};function apply(theme){theme==="system"?root.removeAttribute("data-theme"):root.setAttribute("data-theme",theme),buttons.forEach(function(b){b.classList.toggle("kib-active",b.getAttribute("data-theme-choice")===theme)});var idx=order.indexOf(theme);thumb.style.transform="translateX("+idx*30+"px)",label.textContent=labels[theme];try{localStorage.setItem(STORAGE_KEY,theme)}catch{}}buttons.forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-theme-choice"))})});var initial="system";try{var saved=localStorage.getItem(STORAGE_KEY);saved&&order.indexOf(saved)>-1&&(initial=saved)}catch{}apply(initial)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-theme-switcher-p4.txt

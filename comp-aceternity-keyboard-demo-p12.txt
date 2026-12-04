@@ -1,20 +1,130 @@
-# AK DESIGN — COMPOSANT Clavier Mac interactif — PARTIE 12/12 (suite directe de comp-aceternity-keyboard-demo-p11.txt)
+# AK DESIGN — COMPOSANT Clavier Mac interactif — PARTIE 12/13 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-keyboard-demo-p11.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-keyboard-demo-p13.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-        r.style.alignItems = "center";
-        r.style.justifyContent = "center";
-        r.style.minHeight = "100vh";
-        r.style.padding = "2rem";
-      }
+          >
+            <IconCaretRightFilled className="h-[6px] w-[6px]" />
+          </Key>
+        </div>
+      </Row>
+    </div>
+  );
+};
+
+const Row = ({ children }: { children: React.ReactNode }) => (
+  <div className="mb-[2px] flex w-full shrink-0 gap-[2px]">{children}</div>
+);
+
+const Key = ({
+  className,
+  childrenClassName,
+  containerClassName,
+  children,
+  keyCode,
+}: {
+  className?: string;
+  childrenClassName?: string;
+  containerClassName?: string;
+  children?: React.ReactNode;
+  keyCode?: string;
+}) => {
+  const { playSoundDown, playSoundUp, pressedKeys, setPressed, setReleased } =
+    useKeyboardSound();
+  const isPressed = keyCode ? pressedKeys.has(keyCode) : false;
+
+  const handleMouseDown = () => {
+    if (keyCode) {
+      playSoundDown(keyCode);
+      setPressed(keyCode);
     }
-  }, 50);
-} catch (e) {
-  document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
-  console.error(e);
-}
-</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+  };
+
+  const handleMouseUp = () => {
+    if (keyCode && isPressed) {
+      playSoundUp(keyCode);
+      setReleased(keyCode);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (keyCode && isPressed) {
+      setReleased(keyCode);
+    }
+  };
+
+  return (
+    <div className={cn("rounded-[4px] p-[0.5px]", containerClassName)}>
+      <button
+        type="button"
+        onMouseDown={handleMouseDown}
+        onMouseUp={handleMouseUp}
+        onMouseLeave={handleMouseLeave}
+        className={cn(
+          "flex h-6 w-6 cursor-pointer items-center justify-center rounded-[3.5px] bg-gray-100 shadow-[0px_0px_1px_0px_rgba(0,0,0,0.5),0px_1px_1px_0px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(255,255,255,1)_inset] transition-transform duration-75 active:scale-[0.98]",
+          isPressed &&
+            "scale-[0.98] bg-gray-100/80 shadow-[0px_0px_1px_0px_rgba(0,0,0,0.5),0px_1px_1px_0px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(255,255,255,0.5)]",
+          className,
+        )}
+      >
+        <div
+          className={cn(
+            "flex h-full w-full flex-col items-center justify-center text-[5px] text-neutral-700",
+            childrenClassName,
+          )}
+        >
+          {children}
+        </div>
+      </button>
+    </div>
+  );
+};
+
+const ModifierKey = ({
+  className,
+  containerClassName,
+  children,
+  keyCode,
+}: {
+  className?: string;
+  containerClassName?: string;
+  children?: React.ReactNode;
+  keyCode?: string;
+}) => {
+  const { playSoundDown, playSoundUp, pressedKeys, setPressed, setReleased } =
+    useKeyboardSound();
+  const isPressed = keyCode ? pressedKeys.has(keyCode) : false;
+
+  const handleMouseDown = () => {
+    if (keyCode) {
+      playSoundDown(keyCode);
+      setPressed(keyCode);
+    }
+  };
+
+  const handleMouseUp = () => {
+    if (keyCode && isPressed) {
+      playSoundUp(keyCode);
+      setReleased(keyCode);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (keyCode && isPressed) {
+      setReleased(keyCode);
+    }
+  };
+
+  return (
+    <div className={cn("rounded-[4px] p-[0.5px]", containerClassName)}>
+      <button
+        type="button"
+        onMouseDown={handleMouseDown}
+        onMouseUp={handleMouseUp}
+        onMouseLeave={handleMouseLeave}
+        className={cn(
+          "flex h-6 w-6 cursor-pointer items-center justify-center rounded-[3.5px] bg-gray-100 shadow-[0px_0px_1px_0px_rgba(0,0,0,0.5),0px_1px_1px_0px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(255,255,255,1)_inset] transition-transform duration-75 active:scale-[0.98]",
+          isPressed &&
+            "scale-[0.98] bg-gray-100/80 shadow-[0px_0px_1px_0px_rgba(0,0,0,0.5),0px_1px_1px_0px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(255,255,255,0.5)]",
+          className,
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-keyboard-demo-p13.txt

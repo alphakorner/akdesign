@@ -1,7 +1,30 @@
-# AK DESIGN — COMPOSANT Gantt — PARTIE 4/6 (suite directe de comp-alphakorner-kibo-gantt-p3.txt)
+# AK DESIGN — COMPOSANT Gantt — PARTIE 4/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-gantt-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-gantt-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<div class="reui-section">
+<div class="reui-controls">
+<div class="reui-control">
+<label>Échelle</label>
+<div class="kib-gantt-scale" id="kib-gantt-scale">
+<button data-scale="day" class="is-active">Jour</button>
+<button data-scale="week">Semaine</button>
+<button data-scale="month">Mois</button>
+</div>
+</div>
+<div class="kib-gantt-legend">
+<span><span class="dot" style="background:#8b5cf6;"></span>Design</span>
+<span><span class="dot" style="background:#2563eb;"></span>Développement</span>
+<span><span class="dot" style="background:#10b981;"></span>Déploiement</span>
+<span><span class="dot" style="background:var(--destructive);"></span>Aujourd'hui</span>
+</div>
+</div>
+<p class="reui-section-desc">Glissez une barre pour déplacer une tâche dans le temps ; glissez son bord droit pour changer sa durée.</p>
+<div class="kib-gantt-wrap">
+<div class="kib-gantt-sidebar">
+<div class="kib-gantt-sidebar-header">Tâche</div>
+<div id="kib-gantt-sidebar-rows"></div>
+</div>
 <div class="kib-gantt-scroll" id="kib-gantt-scroll">
 <div class="kib-gantt-track" id="kib-gantt-track">
 <div class="kib-gantt-header">
@@ -15,6 +38,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var DAY_MS=864e5,ROW_HEIGHT=38,HEADER_HEIGHT=46;function startOfDay(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());return x}function addDays(d,n){var x=new Date(d);return x.setDate(x.getDate()+n),x}function daysBetween(a,b){return Math.round((startOfDay(b)-startOfDay(a))/DAY_MS)}function startOfMonth(d){return new Date(d.getFullYear(),d.getMonth(),1)}function addMonths(d,n){return new Date(d.getFullYear(),d.getMonth()+n,1)}function isoWeekNumber(d){var date=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),dayNum=date.getUTCDay()||7;date.setUTCDate(date.getUTCDate()+4-dayNum);var yearStart=new Date(Date.UTC(date.getUTCFullYear(),0,1));return Math.ceil(((date-yearStart)/DAY_MS+1)/7)}function capitalize(s){return s.length?s.charAt(0).toUpperCase()+s.slice(1):s}var TODAY=startOfDay(new Date),TIMELINE_START=addDays(TODAY,-20),TIMELINE_END=addDays(TODAY,72),TOTAL_DAYS=daysBetween(TIMELINE_START,TIMELINE_END),GROUPS={design:{name:"Design",color:"#8b5cf6"},dev:{name:"D\xE9veloppement",color:"#2563eb"},launch:{name:"D\xE9ploiement",color:"#10b981"}},TASKS=[{id:"t1",group:"design",name:"Recherche & wireframes",start:addDays(TODAY,-18),end:addDays(TODAY,-10)},{id:"t2",group:"design",name:"Maquettes UI d\xE9finitives",start:addDays(TODAY,-9),end:addDays(TODAY,-2)},{id:"t3",group:"dev",name:"Mise en place base de donn\xE9es",start:addDays(TODAY,-6),end:addDays(TODAY,3)},{id:"t4",group:"dev",name:"D\xE9veloppement front-end",start:addDays(TODAY,-2),end:addDays(TODAY,18)},{id:"t5",group:"dev",name:"Int\xE9gration paiement",start:addDays(TODAY,5),end:addDays(TODAY,16)},{id:"t6",group:"dev",name:"Tests & recette",start:addDays(TODAY,16),end:addDays(TODAY,26)},{id:"t7",group:"launch",name:"D\xE9ploiement production",start:addDays(TODAY,26),end:addDays(TODAY,30)},{id:"t8",group:"launch",name:"Formation client",start:addDays(TODAY,30),end:addDays(TODAY,36)},{id:"t9",group:"launch",name:"Suivi post-lancement",start:addDays(TODAY,36),end:addDays(TODAY,50)}],SCALES={day:34,week:11,month:4.2},currentScale="day",sidebarRowsEl=document.getElementById("kib-gantt-sidebar-rows"),row1El=document.getElementById("kib-gantt-row1"),row2El=document.getElementById("kib-gantt-row2"),bodyEl=document.getElementById("kib-gantt-body"),trackEl=document.getElementById("kib-gantt-track"),todayLineEl=document.getElementById("kib-gantt-today-line"),todayPillEl=document.getElementById("kib-gantt-today-pill");function pxPerDay(){return SCALES[currentScale]}function totalWidth(){return TOTAL_DAYS*pxPerDay()}function leftForDate(d){return daysBetween(TIMELINE_START,d)*pxPerDay()}function renderSidebar(){sidebarRowsEl.innerHTML=TASKS.map(function(task){var g=GROUPS[task.group],days=daysBetween(task.start,task.end)+1,range=task.start.toLocaleDateString("fr-FR",{day:"2-digit",month:"short"})+" \u2192 "+task.end.toLocaleDateString("fr-FR",{day:"2-digit",month:"short"});return'<div class="kib-gantt-sidebar-row"><div class="name">'+task.name+'</div><div class="meta"><span class="dot" style="background:'+g.color+';"></span>'+g.name+" \xB7 "+range+" ("+days+"j)</div></div>"}).join("")}function renderHeader(){var w=totalWidth();trackEl.style.width=w+"px";for(var row1Html="",cursor=startOfMonth(TIMELINE_START);cursor<TIMELINE_END;){var monthStart=cursor<TIMELINE_START?TIMELINE_START:cursor,nextMonth=addMonths(cursor,1),monthEnd=nextMonth>TIMELINE_END?TIMELINE_END:nextMonth,left=leftForDate(monthStart),width=daysBetween(monthStart,monthEnd
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-gantt-p5.txt

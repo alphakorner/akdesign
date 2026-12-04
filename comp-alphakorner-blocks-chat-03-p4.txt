@@ -1,7 +1,19 @@
-# AK DESIGN — COMPOSANT Application de chat complete — PARTIE 4/10 (suite directe de comp-alphakorner-blocks-chat-03-p3.txt)
+# AK DESIGN — COMPOSANT Application de chat complete — PARTIE 4/12 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-chat-03-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-chat-03-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+.blk-suggest-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+.blk-suggest{border:1px solid var(--border);background:var(--background);border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--foreground);cursor:pointer;font-family:var(--font);}
+.blk-suggest:hover{background:var(--muted);}
+
+.blk-c03-shell{display:grid;grid-template-columns:240px 1fr;height:600px;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--card);}
+@media (max-width:720px){.blk-c03-shell{grid-template-columns:1fr;height:auto;}.blk-c03-side{display:none;}}
+.blk-c03-side{border-right:1px solid var(--border);background:var(--muted);display:flex;flex-direction:column;overflow:hidden;}
+.blk-c03-side-head{padding:12px;border-bottom:1px solid var(--border);}
+.blk-c03-newbtn{width:100%;height:32px;border-radius:9px;border:1px solid var(--border);background:var(--background);font-size:12.5px;font-weight:500;color:var(--foreground);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--font);}
+.blk-c03-newbtn:hover{background:var(--accent);}
+.blk-c03-list{flex:1;overflow-y:auto;padding:8px;}
+.blk-c03-group-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);padding:10px 8px 4px;}
 .blk-c03-item{display:flex;flex-direction:column;gap:2px;padding:8px 9px;border-radius:9px;cursor:pointer;margin-bottom:2px;}
 .blk-c03-item:hover{background:var(--accent);}
 .blk-c03-item.active{background:var(--background);box-shadow:0 0 0 1px var(--border);}
@@ -22,30 +34,5 @@
 .blk-model-item2 .n .ctx{color:var(--muted-foreground);font-weight:500;font-size:10.5px;}
 .blk-model-item2 .h{font-size:11px;color:var(--muted-foreground);}
 .blk-c03-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;}
-.blk-reason-toggle{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted-foreground);background:none;border:1px dashed var(--border);border-radius:999px;padding:3px 9px;cursor:pointer;font-family:var(--font);}
-.blk-reason-box{align-self:flex-start;max-width:88%;font-size:12px;color:var(--muted-foreground);font-style:italic;background:var(--muted);border-radius:12px;padding:8px 12px;display:none;}
-.blk-reason-box.open{display:block;}
-.blk-c03-foot{border-top:1px solid var(--border);padding:10px 14px 12px;}
-
-</style></head>
-<body>
-<button class="blk-btn blk-btn-outline" id="themeToggle" type="button" style="position:absolute;top:24px;right:16px;" title="Basculer le theme">🌙</button>
-<div class="reui-wrap">
-<div class="reui-page-header"><h1>Application de chat</h1><p>Application de chat complete : barre laterale des conversations groupees (epinglees, aujourd'hui, hier, cette semaine), selecteur de modele groupe par fournisseur avec indice de contexte, et raisonnement repliable sur chaque reponse.</p></div>
-<div class="reui-section">
-<h2>Application complete</h2>
-<p class="reui-section-desc">Cliquez sur une conversation pour la charger, changez de modele via le menu groupe par fournisseur, et deployez le raisonnement d'une reponse avec le bouton en pointilles.</p>
-<div class="reui-panel" style="padding:0;">
-<div class="blk-c03-shell">
-<div class="blk-c03-side">
-<div class="blk-c03-side-head">
-<button type="button" class="blk-c03-newbtn" id="c03New"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Nouvelle conversation</button>
-</div>
-<div class="blk-c03-list" id="c03List"></div>
-</div>
-<div class="blk-c03-main">
-<div class="blk-c03-header">
-<span class="title" id="c03Title">Nouvelle conversation</span>
-<div class="blk-dropdown" id="c03ModelDd">
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-chat-03-p5.txt

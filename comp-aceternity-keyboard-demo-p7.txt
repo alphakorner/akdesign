@@ -1,7 +1,80 @@
-# AK DESIGN — COMPOSANT Clavier Mac interactif — PARTIE 7/12 (suite directe de comp-aceternity-keyboard-demo-p6.txt)
+# AK DESIGN — COMPOSANT Clavier Mac interactif — PARTIE 7/13 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-keyboard-demo-p6.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-keyboard-demo-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+const getKeyDisplayLabel = (keyCode: string): string => {
+  if (KEY_DISPLAY_LABELS[keyCode]) return KEY_DISPLAY_LABELS[keyCode];
+  if (keyCode.startsWith("Key")) return keyCode.slice(3);
+  if (keyCode.startsWith("Digit")) return keyCode.slice(5);
+  if (keyCode.startsWith("F") && keyCode.length <= 3) return keyCode;
+  return keyCode;
+};
+
+interface KeyboardContextType {
+  playSoundDown: (keyCode: string) => void;
+  playSoundUp: (keyCode: string) => void;
+  pressedKeys: Set<string>;
+  setPressed: (keyCode: string) => void;
+  setReleased: (keyCode: string) => void;
+  lastPressedKey: string | null;
+}
+
+const KeyboardContext = createContext<KeyboardContextType | null>(null);
+
+const useKeyboardSound = () => {
+  const context = useContext(KeyboardContext);
+  if (!context) {
+    throw new Error("useKeyboardSound must be used within KeyboardProvider");
+  }
+  return context;
+};
+
+const KeyboardProvider = ({
+  children,
+  enableSound = false,
+  containerRef,
+}: {
+  children: React.ReactNode;
+  enableSound?: boolean;
+  containerRef: React.RefObject<HTMLDivElement | null>;
+}) => {
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const audioBufferRef = useRef<AudioBuffer | null>(null);
+  const [pressedKeys, setPressedKeys] = useState<Set<string>>(new Set());
+  const [lastPressedKey, setLastPressedKey] = useState<string | null>(null);
+  const [soundLoaded, setSoundLoaded] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setSoundLoaded(false);
+    if (!enableSound) return;
+
+    const controller = new AbortController();
+    let context: AudioContext | null = null;
+    let started = false;
+
+    const removeListeners = () => {
+      window.removeEventListener("click", initAudio);
+      window.removeEventListener("keydown", initAudio);
+    };
+
+    // Keep automatic demos silent until the user clicks, taps, or presses a key.
+    async function initAudio() {
+      if (started) return;
+      started = true;
+      removeListeners();
+
+      try {
+        context = new AudioContext();
+        audioContextRef.current = context;
+        // Resume during the user gesture, before the download completes.
+        void context.resume().catch(() => {});
+        const response = await fetch("/sounds/sound.ogg", {
+          signal: controller.signal,
+        });
+        if (!response.ok || controller.signal.aborted) return;
+        const bytes = await response.arrayBuffer();
+        if (controller.signal.aborted) return;
         const buffer = await context.decodeAudioData(bytes);
         if (controller.signal.aborted) return;
         audioBufferRef.current = buffer;
@@ -33,112 +106,5 @@
       if (!soundDef) return;
 
       const [startMs, durationMs] = soundDef;
-      const startTime = startMs / 1000;
-      const duration = durationMs / 1000;
-
-      // Resume audio context if suspended (browser autoplay policy)
-      if (audioContextRef.current.state === "suspended") {
-        audioContextRef.current.resume();
-      }
-
-      const source = audioContextRef.current.createBufferSource();
-      source.buffer = audioBufferRef.current;
-      source.connect(audioContextRef.current.destination);
-      source.start(0, startTime, duration);
-    },
-    [enableSound, soundLoaded],
-  );
-
-  const playSoundUp = useCallback(
-    (keyCode: string) => {
-      if (!enableSound || !soundLoaded) return;
-      if (!audioContextRef.current || !audioBufferRef.current) return;
-
-      const soundDef = SOUND_DEFINES_UP[keyCode];
-      if (!soundDef) return;
-
-      const [startMs, durationMs] = soundDef;
-      const startTime = startMs / 1000;
-      const duration = durationMs / 1000;
-
-      // Resume audio context if suspended (browser autoplay policy)
-      if (audioContextRef.current.state === "suspended") {
-        audioContextRef.current.resume();
-      }
-
-      const source = audioContextRef.current.createBufferSource();
-      source.buffer = audioBufferRef.current;
-      source.connect(audioContextRef.current.destination);
-      source.start(0, startTime, duration);
-    },
-    [enableSound, soundLoaded],
-  );
-
-  const setPressed = useCallback((keyCode: string) => {
-    setPressedKeys((prev) => new Set(prev).add(keyCode));
-    setLastPressedKey(keyCode);
-  }, []);
-
-  const setReleased = useCallback((keyCode: string) => {
-    setPressedKeys((prev) => {
-      const next = new Set(prev);
-      next.delete(keyCode);
-      return next;
-    });
-  }, []);
-
-  // Track visibility with IntersectionObserver
-  useEffect(() => {
-    const element = containerRef.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsVisible(entry.isIntersecting);
-      },
-      { threshold: 0.1 },
-    );
-
-    observer.observe(element);
-
-    return () => {
-      observer.disconnect();
-    };
-  }, [containerRef]);
-
-  // Handle physical keyboard events (only when visible)
-  useEffect(() => {
-    if (!isVisible) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Prevent repeat events
-      if (e.repeat) return;
-
-      const keyCode = e.code;
-      playSoundDown(keyCode);
-      setPressed(keyCode);
-    };
-
-    const handleKeyUp = (e: KeyboardEvent) => {
-      const keyCode = e.code;
-      playSoundUp(keyCode);
-      setReleased(keyCode);
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("keyup", handleKeyUp);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("keyup", handleKeyUp);
-    };
-  }, [isVisible, playSoundDown, playSoundUp, setPressed, setReleased]);
-
-  return (
-    <KeyboardContext.Provider
-      value={{
-        playSoundDown,
-        playSoundUp,
-        pressedKeys,
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-keyboard-demo-p8.txt

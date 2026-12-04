@@ -1,41 +1,44 @@
-# AK DESIGN — COMPOSANT Calendar — PARTIE 9/17 (suite directe de comp-alphakorner-sq-calendar-p8.txt)
+# AK DESIGN — COMPOSANT Calendar — PARTIE 9/19 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-sq-calendar-p8.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-sq-calendar-p10.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-<button class="btn btn-o b8" style="justify-content:flex-start;font-size:12px"><i data-i="video" class="s35"></i><span>Add video call</span></button>
-</div>
-<div style="display:flex;gap:8px;padding-top:8px">
-<button class="btn btn-o b8" style="flex:1;font-size:12px" id="sCan">Cancel</button>
-<button class="btn btn-p b8" style="flex:1;font-size:12px" id="sOk" disabled>Schedule</button>
-</div>
+<button class="btn btn-g hb bell" data-pop="pNot" data-align="end"><i data-i="bell"></i><i></i></button>
+<button class="btn btn-o hb wide" data-pop="pSch" data-align="end"><i data-i="cal"></i><span>Schedule</span></button>
+<button class="btn btn-f hb wide" id="cbt"><i data-i="plus"></i><span>Create Event</span></button>
+<button class="btn btn-g thm" id="thb"><i data-i="sun" class="sun"></i><i data-i="moon" class="moon"></i><span class="sr">Toggle theme</span></button>
+<a class="btn btn-o hb" href="https://github.com/ln-dev7/square-ui/tree/master/templates/calendar" target="_blank" rel="noopener noreferrer"><i data-i="github"></i></a>
 </div>
 </div></div>
-<!-- Filtre -->
-<div class="pop p4 pf" id="pFlt"></div>
-<!-- Calendriers -->
-<div class="pop" id="pDate"></div>
-<div class="pop" id="pCal"></div>
-<!-- Dialog Create Event -->
-<div class="ovl" id="dOv"></div>
-<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT">
-<div class="dh"><h2 id="dT">Create Event</h2><p>Add a new event to your calendar. Fill in the details below.</p></div>
-<form id="frm">
-<div class="fg">
-<div><label class="lbl" for="fT">Title</label><input class="inp" id="fT" placeholder="Event title" required></div>
-<div><label class="lbl">Date</label><button type="button" class="btn btn-o pick" id="fDate" data-pop="pCal" data-align="start" data-target="f"><i data-i="cal"></i><span></span></button></div>
-<div class="g2">
-<div><label class="lbl" for="fS">Start Time</label><div class="rel"><i data-i="clock" class="lic"></i><input class="inp" id="fS" type="time" style="padding-left:36px" required></div></div>
-<div><label class="lbl" for="fE">End Time</label><div class="rel"><i data-i="clock" class="lic"></i><input class="inp" id="fE" type="time" style="padding-left:36px" required></div></div>
+<div class="ctl"><div class="ctl-r">
+<div class="rel csr"><i data-i="search" class="lic"></i><input class="inp" id="q" placeholder="Search in calendar..."><button class="btn btn-g b6"><i data-i="set" class="s35"></i></button></div>
+<button class="btn btn-o b8" id="tdy">Today</button>
+<button class="btn btn-o b8 dpk" data-pop="pDate" data-align="start"><i data-i="cal" class="muted"></i><span id="rng"></span></button>
+<div style="margin-left:auto"></div>
+<button class="btn btn-o b8 fl" id="flb" data-pop="pFlt" data-align="end"><i data-i="sliders"></i><span class="t">Filter</span></button>
+</div></div>
 </div>
-<div><label class="lbl" for="fP">Participants (comma-separated)</label><input class="inp" id="fP" placeholder="user1, user2, user3"></div>
-<div><label class="lbl" for="fM">Meeting Link (optional)</label><input class="inp" id="fM" type="url" placeholder="https://meet.google.com/..."></div>
-<div><label class="lbl" for="fZ">Timezone (optional)</label><input class="inp" id="fZ" placeholder="GMT+7 Pontianak"></div>
+<div class="vw-o"><div class="vw" id="vw"></div></div>
 </div>
-<div class="df"><button type="button" class="btn btn-o" id="fCan">Cancel</button><button type="submit" class="btn btn-p">Create Event</button></div>
-</form>
-<button class="btn x b6" id="dX" style="width:auto;height:auto"><i data-i="x"></i><span class="sr">Close</span></button>
 </div>
-<!-- Sheet événement -->
-<div class="ovl" id="sOv"></div>
+</div>
+<!-- Notifications -->
+<div class="pop dd" id="pNot" style="width:320px">
+<div class="lb">Notifications</div><div class="sp"></div>
+<div class="it"><div><i data-i="cc" style="color:#00c950"></i><b>Meeting confirmed</b><small>2m ago</small></div><p>Daily checkin has been confirmed for tomorrow at 9:00 AM</p></div>
+<div class="it"><div><i data-i="clock" style="color:#2b7fff"></i><b>Reminder</b><small>15m ago</small></div><p>Team Standup starts in 30 minutes</p></div>
+<div class="it"><div><i data-i="alert" style="color:#ff6900"></i><b>Event updated</b><small>1h ago</small></div><p>Design Workshop time has been changed to 2:00 PM</p></div>
+<div class="it"><div><i data-i="cc" style="color:#00c950"></i><b>New participant</b><small>3h ago</small></div><p>Sarah joined the Sprint Planning meeting</p></div>
+<div class="sp"></div><div class="it ctr"><small>View all notifications</small></div>
+</div>
+<!-- Schedule -->
+<div class="pop p4 w80" id="pSch"><div class="vst">
+<div><h4 style="font-size:14px;font-weight:600;margin-bottom:12px">Schedule Meeting</h4><p style="font-size:12px;margin-bottom:16px" class="muted">Quick schedule a meeting or event</p></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:grid;gap:8px"><label class="lbl" style="font-size:12px">Date</label><button class="btn btn-o pick" id="sDate" data-pop="pCal" data-align="start" data-target="s"><i data-i="cal"></i><span></span></button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div style="display:grid;gap:8px"><label class="lbl" style="font-size:12px">Start</label><div class="rel"><i data-i="clock" class="lic s35" style="left:10px"></i><input class="inp" id="sS" type="time" style="padding-left:32px;font-size:12px" placeholder="09:00"></div></div>
+<div style="display:grid;gap:8px"><label class="lbl" style="font-size:12px">End</label><div class="rel"><i data-i="clock" class="lic s35" style="left:10px"></i><input class="inp" id="sE" type="time" style="padding-left:32px;font-size:12px" placeholder="10:00"></div></div>
+</div>
+<div class="sep"></div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-sq-calendar-p10.txt

@@ -1,0 +1,19 @@
+# AK DESIGN — COMPOSANT Rating — PARTIE 7/8 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-rating-p6.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-rating-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+document.getElementById("editableDemo"),{rating:3.5,size:"default",editable:!0,onChange:function(r){editableValEl.textContent=r.toFixed(1)}});var distribution=[{stars:5,count:124,pct:62},{stars:4,count:45,pct:22},{stars:3,count:18,pct:9},{stars:2,count:8,pct:4},{stars:1,count:5,pct:3}],distEl=document.getElementById("distribution");distribution.forEach(function(row){var r=document.createElement("div");r.style.display="flex",r.style.alignItems="center",r.style.gap="10px",r.style.fontSize="12px",r.innerHTML='<span style="width:10px;text-align:right;color:var(--muted-foreground);">'+row.stars+'</span><div class="progress-track"><div class="progress-fill" style="width:'+row.pct+'%"></div></div><span style="width:26px;text-align:right;color:var(--muted-foreground);">'+row.count+"</span>",distEl.appendChild(r)});var emojis=[{value:1,emoji:"\u{1F61E}",label:"Terrible"},{value:2,emoji:"\u{1F615}",label:"Mauvais"},{value:3,emoji:"\u{1F610}",label:"Correct"},{value:4,emoji:"\u{1F60A}",label:"Bien"},{value:5,emoji:"\u{1F929}",label:"Incroyable"}],emojiRow=document.getElementById("emojiRow"),emojiLabel=document.getElementById("emojiLabel"),emojiSelected=null;emojis.forEach(function(item){var b=document.createElement("button");b.type="button",b.className="emoji-btn",b.textContent=item.emoji,b.addEventListener("click",function(){emojiSelected=item.value,Array.prototype.forEach.call(emojiRow.children,function(c){c.classList.remove("selected")}),b.classList.add("selected"),emojiLabel.textContent=item.label}),emojiRow.appendChild(b)});var reviewRatingVal=0,reviewHint=document.getElementById("reviewHint"),reviewSubmit=document.getElementById("reviewSubmit");buildRating(document.getElementById("reviewRating"),{rating:0,editable:!0,onChange:function(r){reviewRatingVal=r,reviewSubmit.disabled=r===0,reviewHint.textContent=r<=2?"Nous sommes d\xE9sol\xE9s de l'apprendre":r<=3?"Merci pour votre retour":"Ravis que \xE7a vous ait plu !"}});var root=document.documentElement,btn=document.getElementById("themeToggle");try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}btn.addEventListener("click",function(){var current=root.getAttribute("data-theme"),next=current==="dark"?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;">
+`+innerHtml+`
+</body>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-rating-p8.txt

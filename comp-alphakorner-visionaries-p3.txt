@@ -1,8 +1,8 @@
-# AK DESIGN — COMPOSANT Visionaries — PARTIE 3/11 (suite directe de comp-alphakorner-visionaries-p2.txt)
+# AK DESIGN — COMPOSANT Visionaries — PARTIE 3/12 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-visionaries-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-visionaries-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-ransform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.vis-chev{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;color:var(--vis-ink);background:#0a080657;border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(8px) saturate(1.04) brightness(.92);backdrop-filter:blur(8px) saturate(1.04) brightness(.92);box-shadow:0 6px 18px #0000006b,inset 0 1px 1px #ffffff1f;opacity:.72;cursor:pointer;z-index:300;font:inherit;transition:background .25s,transform .25s,opacity .25s}.vis-chev:hover{opacity:1;background:#0a080680}.vis-chev:active{transform:translateY(-50%) scale(.92)}.vis-chev:focus-visible{outline:2px solid rgba(243,236,224,.9);outline-offset:3px;opacity:1}.vis-chev svg{display:block;width:22px;height:22px}.vis-chev-left{left:clamp(14px,3vw,40px)}.vis-chev-right{right:clamp(14px,3vw,40px)}.vis-root.is-phone .vis-chev{display:none}.vis-root.is-phone .vis-title-name{font-size:clamp(19px,5.2vw,26px);max-width:50vw}.vis-root.is-phone .vis-title-sub{font-size:10px;letter-spacing:.24em;text-indent:.24em}@media(prefers-reduced-motion:reduce){.vis-bg{animation:none}.vis-title-name,.vis-title-sub{animation-duration:.01ms;animation-delay:0s}.vis-chev{transition:none}}
+n(46vw,470px);margin-inline:auto;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.55);animation:vis-rise .7s cubic-bezier(.22,1,.36,1) both}.vis-title-sub{margin-top:16px;font-size:12px;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:var(--vis-ink-soft);min-height:1.2em;animation:vis-fade .55s ease .12s both}@keyframes vis-rise{0%{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}@keyframes vis-fade{0%{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.vis-chev{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;color:var(--vis-ink);background:#0a080657;border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(8px) saturate(1.04) brightness(.92);backdrop-filter:blur(8px) saturate(1.04) brightness(.92);box-shadow:0 6px 18px #0000006b,inset 0 1px 1px #ffffff1f;opacity:.72;cursor:pointer;z-index:300;font:inherit;transition:background .25s,transform .25s,opacity .25s}.vis-chev:hover{opacity:1;background:#0a080680}.vis-chev:active{transform:translateY(-50%) scale(.92)}.vis-chev:focus-visible{outline:2px solid rgba(243,236,224,.9);outline-offset:3px;opacity:1}.vis-chev svg{display:block;width:22px;height:22px}.vis-chev-left{left:clamp(14px,3vw,40px)}.vis-chev-right{right:clamp(14px,3vw,40px)}.vis-root.is-phone .vis-chev{display:none}.vis-root.is-phone .vis-title-name{font-size:clamp(19px,5.2vw,26px);max-width:50vw}.vis-root.is-phone .vis-title-sub{font-size:10px;letter-spacing:.24em;text-indent:.24em}@media(prefers-reduced-motion:reduce){.vis-bg{animation:none}.vis-title-name,.vis-title-sub{animation-duration:.01ms;animation-delay:0s}.vis-chev{transition:none}}
 </style></head>
 <body>
 <!-- =====================================================================
@@ -23,21 +23,5 @@ STRUCTURE (arrière -> avant)
 <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cG"/>
 <feDisplacementMap id="vis-fe-b" in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" result="dB"/>
 <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cB"/>
-<feBlend in="cR" in2="cG" mode="screen" result="cRG"/>
-<feBlend in="cRG" in2="cB" mode="screen"/>
-</filter>
-</defs>
-</svg>
-<div class="vis-orbit" id="vis-orbit"></div>
-<div class="vis-title" aria-live="polite" aria-atomic="true">
-<h2 class="vis-title-name" id="vis-title-name"></h2>
-<div class="vis-title-sub" id="vis-title-sub"></div>
-</div>
-<button type="button" class="vis-chev vis-chev-left" id="vis-chev-l" aria-label="Faire tourner l'anneau vers la gauche">
-<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 5.5 8 11l5.5 5.5"/></svg>
-</button>
-<button type="button" class="vis-chev vis-chev-right" id="vis-chev-r" aria-label="Faire tourner l'anneau vers la droite">
-<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5.5 14 11l-5.5 5.5"/></svg>
-</button>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-visionaries-p4.txt

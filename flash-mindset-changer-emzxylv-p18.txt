@@ -1,91 +1,68 @@
-# AK DESIGN — SITE FLASH Thumbnails That Convert — PARTIE 18/30 (suite directe de flash-mindset-changer-emzxylv-p17.txt)
+# AK DESIGN — SITE FLASH Thumbnails That Convert — PARTIE 18/34 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p17.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p19.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                data-text="Book a call"
-                style={{ 
-                  '--call-size': '280px', 
-                  '--call-h': '72px', 
-                  '--call-fs': '20px',
-                  '--call-padding': '12px',
-                  '--call-icon-w': '80px'
-                }}
-              ></button>
-            </div>
-          </div>
+          <p className="text-brand-green text-sm font-black uppercase tracking-[0.4em] opacity-90">Professional Thumbnail Design Service</p>
+        </div>
+        
+        <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-[1.05] tracking-tight relative">
+          I Design Thumbnails That <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-green via-teal-300 to-brand-green animate-gradient-x italic">
+            Drive Millions of Views
+          </span>
+        </h1>
+        
+        <p className="text-zinc-400 text-lg md:text-2xl mb-12 max-w-3xl mx-auto font-medium leading-relaxed">
+          Stop getting ignored. I help top creators go viral with <br className="hidden md:block" />
+          <span className="text-white">psychology-driven</span>, high-fidelity thumbnail design.
+        </p>
+
+        <div className="flex flex-col items-center justify-center gap-6 mb-12">
+          <button 
+            onClick={onBookClick} 
+            className="btn-call shadow-[0_40px_100px_rgba(0,0,0,0.4)]" 
+            data-text="Book a call"
+            style={{ 
+              '--call-size': '380px',
+              '--call-h': '100px',
+              '--call-fs': '32px',
+              '--call-padding': '16px',
+              '--call-icon-w': '120px'
+            }}
+          >
+          </button>
+        </div>
+      </div>
+
+      <div className="relative w-full flex flex-col gap-6 overflow-hidden py-12 lg:p-0 opacity-100" id="thumbnail-row">
+        <div className="absolute inset-y-0 z-20 h-full w-24 md:w-80 bg-gradient-to-r from-brand-black via-brand-black/40 to-transparent left-0"></div>
+        <div className="absolute inset-y-0 z-20 h-full w-24 md:w-80 bg-gradient-to-l from-brand-black via-brand-black/40 to-transparent right-0"></div>
+        <Marquee items={row1} direction="normal" />
+        <Marquee items={row2} direction="reverse" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 mt-16">
+        <div className="flex flex-col md:flex-row justify-center items-center gap-12 md:gap-24 relative p-10 rounded-[3rem] bg-brand-surface/40 border border-white/5 backdrop-blur-xl shadow-[0_50px_100px_-20px_rgba(0,0,0,0.8)] overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-brand-green/5 to-transparent pointer-events-none"></div>
+          <StatCounter end={100} suffix="M" label="Client Views Generated" />
+          <div className="hidden md:block w-px h-16 bg-white/10"></div>
+          <StatCounter end={15} suffix="%" label="Avg. CTR Increase" />
         </div>
       </div>
     </section>
   );
 };
 
-// --- Testimonials.tsx ---
-const TestimonialCard = ({ t }) => (
-  <div className="w-[280px] md:w-[360px] shrink-0 bg-white text-black rounded-[2rem] p-6 flex flex-col gap-5 relative group/card hover:-translate-y-2 transition-all duration-500 shadow-[0_25px_50px_-15px_rgba(0,0,0,0.5)] h-full justify-between">
-     <div className="absolute top-4 right-6 text-gray-100 text-7xl font-serif font-black opacity-50 group-hover/card:opacity-100 group-hover/card:text-[#FFD700]/20 transition-all duration-500 select-none pointer-events-none">”</div>
-     
-     <div className="flex flex-col gap-5 relative z-10">
-         <div className="flex items-center gap-4">
-             <div className="relative">
-                 <img src={t.avatar} alt={t.name} className="w-12 h-12 rounded-full object-cover border-2 border-gray-100 shadow-md group-hover/card:scale-110 transition-transform duration-300" />
-                 <div className="absolute -bottom-1 -right-1 bg-[#FFD700] rounded-full p-1 border-2 border-white">
-                     <svg className="w-2.5 h-2.5 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                 </div>
-             </div>
-             <div>
-                 <div className="font-bold text-base text-black leading-tight">{t.name}</div>
-                 <div className="text-xs text-gray-500 font-medium">{t.username || `@client${t.id}`}</div>
-             </div>
-         </div>
-         <div>
-             <p className="text-[#1a1a1a] font-medium text-[15px] leading-relaxed whitespace-pre-line">
-                 {t.text}
-             </p>
-         </div>
-     </div>
-
-     <div className="pt-5 border-t border-gray-100 flex items-center justify-between relative z-10 mt-auto">
-         <div className="flex text-[#FFD700]">
-             {[1,2,3,4,5].map(star => (
-                 <svg key={star} className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-             ))}
-         </div>
-         <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Verified</span>
-     </div>
- </div>
-);
-
-const Testimonials = () => {
-  const [scrollY, setScrollY] = useState(0);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-      const handleScroll = () => {
-      if (sectionRef.current) {
-          const rect = sectionRef.current.getBoundingClientRect();
-          const isInView = rect.top < window.innerHeight && rect.bottom > 0;
-          if (isInView) {
-              requestAnimationFrame(() => setScrollY(window.scrollY));
-          }
-      }
-      };
-      window.addEventListener('scroll', handleScroll);
-      handleScroll();
-      return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
+// --- About.tsx ---
+const About = ({ onBookClick }) => {
   return (
-      <section 
-      ref={sectionRef} 
-      className="py-32 bg-black text-white overflow-hidden relative" 
-      id="testimonials"
-      >
-           <div className="absolute inset-0 z-[5] pointer-events-none">
-              <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-black to-transparent opacity-100"></div>
-              <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-black to-transparent opacity-100"></div>
-              <div className="absolute inset-0 shadow-[inset_0_0_200px_rgba(0,0,0,1)]"></div>
-           </div>
+    <section className="relative pt-32 pb-24 bg-brand-black overflow-hidden" id="about">
+      <div className="absolute inset-0 pointer-events-none z-[5]">
+        <div className="absolute top-0 left-0 w-full h-48 bg-gradient-to-b from-black via-black/40 to-transparent"></div>
+        <div className="absolute bottom-0 left-0 w-full h-48 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+        <div className="absolute inset-0 shadow-[inset_0_0_200px_rgba(0,0,0,1)]"></div>
+        <div className="absolute top-0 left-0 w-full h-24 backdrop-blur-[4px] opacity-40"></div>
+      </div>
 
-           <div 
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p19.txt

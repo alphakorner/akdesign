@@ -1,48 +1,44 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 19/34 (suite directe de flash-mindset-changer-ypwejrm-p18.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 19/39 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p18.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p20.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                                            <NavLink page="account" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>My Account</NavLink>
-                                            <NavLink page="orders" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>My Orders</NavLink>
-                                            <NavLink page="wishlist" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>My Wishlist</NavLink>
-                                            <button onClick={() => { onSignOut(); setDrawerOpen(false); }} className="text-left text-red-600 py-2">Sign Out</button>
-                                        </>
-                                    ) : (
-                                        <NavLink page="login" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Sign In</NavLink>
-                                    )}
-                                    <NavLink page="cart" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>My Cart</NavLink>
-                                </div>
-                            </div>
-                        </div>
-                    )}
-                </header>
+                        <button onClick={() => onProductSelect(product)} className="text-left w-full focus:outline-none focus:underline hover:text-orange-600 dark:hover:text-orange-500 transition-colors"><h3 className="text-gray-800 dark:text-white font-medium text-base truncate"><HighlightedText text={product.name} highlight={highlight} /></h3></button>
+                        <div className="flex items-center mt-2" aria-label={`Rating: ${product.rating} out of 5 stars`}>{[...Array(5)].map((_, i) => <React.Fragment key={i}><StarIcon c="w-4 h-4" f={i < Math.round(product.rating)} /></React.Fragment>)}<span className="text-gray-500 dark:text-gray-400 text-sm ml-2">({product.rating})</span></div>
+                        <p className="text-lg font-bold text-gray-900 dark:text-white mt-2">₹{product.price.toLocaleString('en-IN')}</p>
+                        {highlight && <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 line-clamp-2"><HighlightedText text={product.description} highlight={highlight} /></p>}
+                    </div>
+                </div>
             );
         };
 
-        // --- PAGES ---
-        const AboutPage = ({ seedDatabase }) => (
-            <main className="max-w-screen-xl mx-auto px-4 my-12">
-                <div className="text-center"><h1 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white">About QuickCart</h1></div>
-                <div className="max-w-3xl mx-auto mt-8 md:mt-12 space-y-6 text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-                    <p>Welcome to QuickCart, your number one source for all things electronics. We're dedicated to giving you the very best of gadgets, with a focus on quality, customer service, and uniqueness.</p>
-                    <p>Founded in 2025 by the passionate team at GreatStack.dev, QuickCart has come a long way from its beginnings. When we first started out, our passion for providing the best equipment for fellow tech enthusiasts drove us to do intense research, and gave us the impetus to turn hard work and inspiration into a booming online store. We now serve customers all over the world, and are thrilled to be a part of the fair-trade wing of the electronics industry.</p>
-                    
-                    <div className="mt-12 p-6 bg-orange-100 rounded-xl text-center">
-                        <h3 className="font-bold text-gray-900 mb-2">Development Mode</h3>
-                        <p className="mb-4 text-sm text-gray-700">If your Admin Panel is connected to the same Firebase but is empty, use this to fill products:</p>
-                        <button onClick={seedDatabase} className="bg-orange-600 text-white px-4 py-2 rounded-lg font-bold">Seed Database (Upload Mock Data)</button>
-                    </div>
-                </div>
-            </main>
+        const NavLink = ({ page, children, onNavigate, setDrawerOpen }) => (
+            <button onClick={() => { onNavigate(page); setDrawerOpen(false); }} className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white py-2">{children}</button>
         );
 
-        const ContactPage = () => (
-            <main className="max-w-screen-xl mx-auto px-4 my-12">
-                <div className="text-center">
-                    <h1 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white">Contact Us</h1>
-                    <p className="mt-4 text-base md:text-lg text-gray-600 dark:text-gray-400">We'd love to hear from you! Please fill out the form below to get in touch.</p>
-                </div>
-                <form className="max-w-xl mx-auto mt-10 space-y-5">
-                    <div><label htmlFor="name" className="sr-only">Your Name</label><input id="name" type="text" placeholder="Your Name" className="w-full px-5 py-4 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-lg focus:ring-2 focus:ring-orange-500 outline-none transition-shadow" /></div>
+        const Header = ({ onNavigate, cartItemsCount, user, onSignOut, toggleTheme, isDarkMode }) => {
+            const [isProfileOpen, setIsProfileOpen] = useState(false);
+            const [isDrawerOpen, setDrawerOpen] = useState(false);
+            const profileRef = useRef(null);
+
+            useEffect(() => {
+                const handleClickOutside = (event) => { if (profileRef.current && !profileRef.current.contains(event.target)) setIsProfileOpen(false); };
+                document.addEventListener('mousedown', handleClickOutside);
+                return () => document.removeEventListener('mousedown', handleClickOutside);
+            }, []);
+
+            const handleDropdownClick = (page) => { onNavigate(page); setIsProfileOpen(false); };
+
+            return (
+                <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-40 transition-colors duration-200">
+                    <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex items-center justify-between h-20">
+                            <button onClick={() => onNavigate('home')} className="flex-shrink-0" aria-label="Go to Home"><img src="https://quickcart.greatstack.in/_next/static/media/logo.83ad3901.svg" alt="QuickCart Logo" className="w-32" /></button>
+                            <nav className="hidden md:flex items-center space-x-8" aria-label="Main Navigation">
+                                <NavLink page="home" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Home</NavLink>
+                                <NavLink page="shop" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Shop</NavLink>
+                                <NavLink page="about" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>About Us</NavLink>
+                                <NavLink page="contact" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Contact</NavLink>
+                            </nav>
+                            <div className="flex items-center space-x-4">
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p20.txt

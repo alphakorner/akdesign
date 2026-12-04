@@ -1,119 +1,84 @@
-# AK DESIGN — SITE FLASH Hero Hublot d'avion — PARTIE 13/13 (suite directe de flash-aceternity-cloud-shader-plane-window-demo-p12.txt)
+# AK DESIGN — SITE FLASH Hero Hublot d'avion — PARTIE 13/15 (suite directe de https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-plane-window-demo-p12.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-plane-window-demo-p14.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-      // Fresh id each rebuild — Safari caches filter output by id.
-      const id = `lg-${reactId}-${size.w}x${size.h}-${Date.now().toString(36)}`;
-      const svg = buildFilterSvg({
-        id,
-        mapUrl,
-        width: size.w,
-        height: size.h,
-        scale,
-        aberration,
-        frost,
-      });
+  ctx.putImageData(new ImageData(data, width, height), 0, 0);
 
-      // Ensure the map image is decoded before the filter attaches.
-      await new Promise<void>((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve();
-        img.onerror = () => resolve();
-        img.src = mapUrl;
-      });
-
-      if (cancelled) return;
-      setFilterId(id);
-      setFilterSvg(svg);
-      setRefract(true);
-    }
-
-    void build();
-    return () => {
-      cancelled = true;
-    };
-  }, [
-    simpleGlass,
-    size.w,
-    size.h,
-    radius,
-    bevelDepth,
-    scale,
-    aberration,
-    frost,
-    reactId,
-  ]);
-
-  useEffect(() => {
-    return () => {
-      if (blobRef.current) {
-        URL.revokeObjectURL(blobRef.current);
-        blobRef.current = null;
-      }
-    };
-  }, []);
-
-  // Single filter in the chain — every extra step re-filters the whole
-  // backdrop each frame while the clouds animate.
-  const backdropFilter = refract
-    ? `url(#${filterId}) saturate(1.5)`
-    : simpleGlass
-      ? "blur(8px) saturate(1.4)"
-      : "blur(10px) saturate(1.6) brightness(1.04)";
-
-  const style: CSSProperties = {
-    borderRadius: radius,
-    background: `rgb(255 255 255 / ${simpleGlass ? 0.16 : tint})`,
-    backdropFilter,
-    WebkitBackdropFilter: backdropFilter,
-  };
-
-  return (
-    <div
-      ref={rootRef}
-      aria-hidden
-      className={`pointer-events-none overflow-hidden ${className ?? ""}`}
-      style={style}
-    >
-      {filterSvg ? (
-        <span
-          key={filterId}
-          className="pointer-events-none absolute size-0 overflow-hidden"
-          dangerouslySetInnerHTML={{ __html: filterSvg }}
-        />
-      ) : null}
-    </div>
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/png"),
   );
-};
-
-const __DemoDefault__ = CloudShaderPlaneWindowDemo;
-
-
-const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
-const root = ReactDOM.createRoot(document.getElementById("root"));
-try {
-  root.render(React.createElement(RootComp));
-  setTimeout(function() {
-    var r = document.getElementById("root");
-    if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
-      var first = r.firstElementChild;
-      var cls = (first && first.className) || "";
-      var isFull = /min-h-screen|h-screen|w-screen|fixed|absolute/.test(String(cls));
-      if (!isFull) {
-        r.style.display = "flex";
-        r.style.alignItems = "center";
-        r.style.justifyContent = "center";
-        r.style.minHeight = "100vh";
-        r.style.padding = "2rem";
-      }
-    }
-  }, 50);
-} catch (e) {
-  document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
-  console.error(e);
+  if (!blob) throw new Error("Failed to encode displacement map");
+  return URL.createObjectURL(blob);
 }
-</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+
+/** Inner `<filter>…</filter>` markup — optics via feDisplacementMap. */
+function buildFilterSvg(opts: {
+  id: string;
+  mapUrl: string;
+  width: number;
+  height: number;
+  scale: number;
+  aberration: number;
+  frost: number;
+}): string {
+  const { id, mapUrl, width, height, scale, aberration, frost } = opts;
+
+  const pad = Math.ceil(scale + aberration + 4);
+  const px = ((pad / Math.max(1, width)) * 100).toFixed(3);
+  const py = ((pad / Math.max(1, height)) * 100).toFixed(3);
+  const w = (100 + 2 * Number(px)).toFixed(3);
+  const h = (100 + 2 * Number(py)).toFixed(3);
+
+  // Pixel-sized map matched to the lens — % units stretch against the padded
+  // filter region and wash out the rim bend.
+  const map = `<feImage href="${mapUrl}" xlink:href="${mapUrl}" x="0" y="0" width="${width}" height="${height}" result="map" preserveAspectRatio="none"/>`;
+
+  let filter: string;
+  if (aberration <= 0) {
+    const blur =
+      frost > 0
+        ? `\n  <feGaussianBlur in="disp" stdDeviation="${frost}"/>`
+        : "";
+    filter = `<filter id="${id}" color-interpolation-filters="sRGB" x="-${px}%" y="-${py}%" width="${w}%" height="${h}%">
+  ${map}
+  <feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"${frost > 0 ? ` result="disp"` : ""}/>${blur}
+</filter>`;
+  } else {
+    const sR = scale + aberration;
+    const sG = scale;
+    const sB = Math.max(0, scale - aberration);
+    filter = `<filter id="${id}" color-interpolation-filters="sRGB" x="-${px}%" y="-${py}%" width="${w}%" height="${h}%">
+  ${map}
+  <feDisplacementMap in="SourceGraphic" in2="map" scale="${sR}" xChannelSelector="R" yChannelSelector="G" result="dispR"/>
+  <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+  <feDisplacementMap in="SourceGraphic" in2="map" scale="${sG}" xChannelSelector="R" yChannelSelector="G" result="dispG"/>
+  <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
+  <feDisplacementMap in="SourceGraphic" in2="map" scale="${sB}" xChannelSelector="R" yChannelSelector="G" result="dispB"/>
+  <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
+  <feBlend in="red" in2="green" mode="screen" result="rg"/>
+  <feBlend in="rg" in2="blue" mode="screen" result="rgb"/>
+  <feGaussianBlur in="rgb" stdDeviation="${frost}"/>
+</filter>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">${filter}</svg>`;
+}
+
+/** Full-bleed liquid glass pane. It refracts what is painted below it. */
+const LiquidGlassLayer = ({
+  className,
+  radius = 0,
+  bevelDepth = 56,
+  scale = 90,
+  aberration = 5,
+  frost = 0.2,
+  tint = 0.04,
+}: LiquidGlassLayerProps) => {
+  const reactId = useId().replace(/:/g, "");
+  const rootRef = useRef<HTMLDivElement>(null);
+  const blobRef = useRef<string | null>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  const [filterSvg, setFilterSvg] = useState("");
+  const [filterId, setFilterId] = useState("");
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-plane-window-demo-p14.txt

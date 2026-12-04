@@ -1,6 +1,14 @@
-# AK DESIGN — COMPOSANT Hover Card — PARTIE 5/5 (suite directe de comp-alphakorner-reui-hover-card-p4.txt)
+# AK DESIGN — COMPOSANT Hover Card — PARTIE 5/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-hover-card-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+<span class="reui-hover-anchor uc-hover"><button class="reui-btn" style="width:100%;">Right</button><div class="reui-hover-card" data-side="right"><h4>Côté droit</h4><p>Apparaît à droite du déclencheur.</p></div></span>
+<span class="reui-hover-anchor uc-hover"><button class="reui-btn" style="width:100%;">Bottom</button><div class="reui-hover-card" data-side="bottom"><h4>Côté bas</h4><p>Apparaît sous le déclencheur.</p></div></span>
+<span class="reui-hover-anchor uc-hover"><button class="reui-btn" style="width:100%;">Left</button><div class="reui-hover-card" data-side="left"><h4>Côté gauche</h4><p>Apparaît à gauche du déclencheur.</p></div></span>
+</div>
+</div>
+</div>
+</div>
+</div>
 </div><script>(function(){"use strict";var root=document.documentElement;try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}document.getElementById("themeToggle").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current==="dark"||!current&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});function wireHoverCard(anchor2,openDelay,closeDelay){var popup2=anchor2.querySelector(".reui-hover-card");if(!popup2)return;var openTimer=null,closeTimer=null;function open(){clearTimeout(closeTimer),openTimer=setTimeout(function(){popup2.setAttribute("data-open","true")},openDelay)}function close(){clearTimeout(openTimer),closeTimer=setTimeout(function(){popup2.setAttribute("data-open","false")},closeDelay)}return anchor2.addEventListener("mouseenter",open),anchor2.addEventListener("mouseleave",close),anchor2.addEventListener("focusin",open),anchor2.addEventListener("focusout",close),{open,close,popup:popup2}}document.querySelectorAll(".uc-hover").forEach(function(a){wireHoverCard(a,100,150)});var anchor=document.getElementById("hcAnchor"),popup=document.getElementById("hcPopup"),state={side:"bottom",delay:100},controller=wireHoverCard(anchor,state.delay,150);document.querySelectorAll(".reui-seg[data-group]").forEach(function(seg){seg.addEventListener("click",function(e){var btn=e.target.closest("button[data-value]");if(btn){var group=seg.getAttribute("data-group");seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")}),group==="side"?(state.side=btn.getAttribute("data-value"),popup.setAttribute("data-side",state.side)):group==="delay"&&(state.delay=parseInt(btn.getAttribute("data-value"),10),controller=wireHoverCard(anchor,state.delay,150))}})})})();
 </script></body>
 </html>

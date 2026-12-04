@@ -1,12 +1,40 @@
-# AK DESIGN — COMPOSANT Encart d'action (swap/stake) — PARTIE 5/6 (suite directe de comp-alphakorner-oxygen-action-box-p4.txt)
+# AK DESIGN — COMPOSANT Encart d'action (swap/stake) — PARTIE 5/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-action-box-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-action-box-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+<input type="text" placeholder="Search tokens..." id="live-ab-search">
+</div>
+<div class="oxy-ab-token-list" id="live-ab-token-list"></div>
+</div>
+</div>
+<div class="oxy-ab-amount-col">
+<input type="text" class="oxy-ab-amount-input" placeholder="0" inputmode="decimal" id="live-ab-amount">
+<span class="oxy-ab-usd" id="live-ab-usd">$0.00</span>
+</div>
+</div>
+</div>
+<div class="oxy-ab-sep"></div>
+<div class="oxy-ab-details">
+<div class="oxy-ab-detail-row"><span class="k">Rate</span><span class="v">1 SOL = 142.30 USDC</span></div>
+<div class="oxy-ab-detail-row"><span class="k">Network fee</span><span class="v">~$0.0021</span></div>
+<div class="oxy-ab-detail-row"><span class="k">Slippage</span><span class="v">0.5%</span></div>
+</div>
+<button type="button" class="oxy-ab-submit" id="live-ab-submit">Swap</button>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-panel">
+<div class="reui-mini-label">Comportement</div>
+<ul style="font-size:12.5px;color:var(--muted-foreground);margin:0;padding-left:18px;">
+<li><strong>Half / Max</strong> recalculent automatiquement le montant à partir du solde affiché (parsing numérique tolérant aux symboles).</li>
+<li>Le <strong>sélecteur de token</strong> s'ouvre en popover avec recherche live, liste filtrée et coche sur le token actif ; fermeture au clic extérieur ou après sélection.</li>
 <li>Le champ de <strong>montant</strong> n'accepte que des nombres positifs (formatage à la volée façon <code>NumericFormat</code>), aligné à droite en grande taille.</li>
 </ul>
 </div>
 </div>
 <p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</div><script>(function(){"use strict";var TOKENS=[{symbol:"SOL"},{symbol:"USDC"},{symbol:"BONK"},{symbol:"JUP"},{symbol:"RAY"}],BALANCE=142.5,comboBtn=document.getElementById("live-ab-combo-btn"),comboIcon=document.getElementById("live-ab-combo-icon"),comboSymbol=document.getElementById("live-ab-combo-symbol"),popover=document.getElementById("live-ab-popover"),searchInput=document.getElementById("live-ab-search"),tokenListEl=document.getElementById("live-ab-token-list"),amountInput=document.getElementById("live-ab-amount"),usdEl=document.getElementById("live-ab-usd"),halfBtn=document.getElementById("live-ab-half"),maxBtn=document.getElementById("live-ab-max"),labelEl=document.getElementById("live-ab-label"),submitBtn=document.getElementById("live-ab-submit"),ctlLabel=document.getElementById("ctl-label"),ctlSubmitLabel=document.getElementById("ctl-submit-label"),selectedToken=TOKENS[0],popoverOpen=!1;function setPopoverOpen(open){popoverOpen=open,popover.classList.toggle("open",open),comboBtn.setAttribute("aria-expanded",open?"true":"false"),open&&(searchInput.value="",renderTokenList(""),setTimeout(function(){searchInput.focus()},10))}function renderTokenList(filter){var f=filter.toLowerCase(),filtered=TOKENS.filter(function(t){return t.symbol.toLowerCase().indexOf(f)>-1});if(tokenListEl.innerHTML="",filtered.length===0){var empty=document.createElement("div");empty.className="oxy-ab-empty",empty.textContent="No tokens found",tokenListEl.appendChild(empty);return}filtered.forEach(function(t){var btn=document.createElement("button");btn.type="button",btn.className="oxy-ab-token-item";var isSelected=t.symbol===selectedToken.symbol;btn.innerHTML='<span class="left"><span class="icon">'+t.symbol.charAt(0)+"</span><span>"+t.symbol+"</span></span>"+(isSelected?'<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>':""),btn.addEventListener("click",function(){selectedToken=t,comboIcon.textContent=t.symbol.charAt(0),comboSymbol.textContent=t.symbol,setPopoverOpen(!1),updateUsd()}),tokenListEl.appendChild(btn)})}comboBtn.addEventListener("click",function(e){e.stopPropagation(),setPopoverOpen(!popoverOpen)}),searchInput.addEventListener("input",function(){renderTokenList(searchInput.value)}),document.addEventListener("click",function(e){popoverOpen&&!popover.contains(e.target)&&e.target!==comboBtn&&setPopoverOpen(!1)}),document.addEventListener("keydown",function(e){e.key==="Escape"&&popoverOpen&&setPopoverOpen(!1)});function updateUsd(){var numeric=parseFloat(amountInput.value.replace(/,/g,""))||0,price=selectedToken.symbol==="SOL"?142.3:selectedToken.symbol==="USDC"?1:2e-5;usdEl.textContent="$"+(numeric*price).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}amountInput.addEventListener("input",function(){var cleaned=amountInput.value.replace(/[^0-9.]/g,""),parts=cleaned.split(".");parts.length>2&&(cleaned=parts[0]+"."+parts.slice(1).join("")),amountInput.value=cleaned,updateUsd()}),halfBtn.addEventListener("click",function(){amountInput.value=(BALANCE*.5).toFixed(2),updateUsd()}),maxBtn.addEventListener("click",function(){amountInput.value=BALANCE.toFixed(2),updateUsd()}),ctlLabel.addEventListener("change",function(){labelEl.textContent=ctlLabel.value}),ctlSubmitLabel.addEventListener("change",function(){submitBtn.textContent=ctlSubmitLabel.value}),submitBtn.addEventListener("click",function(){var old=submitBtn.textContent;submitBtn.textContent="Processing...",submitBtn.disabled=!0,
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-action-box-p6.txt

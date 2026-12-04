@@ -1,7 +1,25 @@
-# AK DESIGN — COMPOSANT Chat IA Square — PARTIE 3/13 (suite directe de comp-alphakorner-sq-chat-p2.txt)
+# AK DESIGN — COMPOSANT Chat IA Square — PARTIE 3/15 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-sq-chat-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-sq-chat-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+.inp{display:flex;height:34px;width:100%;border-radius:calc(var(--radius) - 2px);border:1px solid var(--input);background:color-mix(in oklab,var(--muted) 50%,transparent);padding:4px 40px 4px 36px;font-size:14px;box-shadow:0 1px 2px 0 rgb(0 0 0/.05);transition:all .15s;outline:none}
+.inp::placeholder{color:var(--muted-foreground)}
+.inp:focus-visible{box-shadow:0 0 0 1px var(--ring)}
+.kbd{position:absolute;right:8px;display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;background:var(--muted);font-size:12px;color:var(--muted-foreground)}
+.nav{padding:12px;display:flex;flex-direction:column;gap:4px}
+.nav .btn{width:100%;justify-content:flex-start;padding:8px;height:36px}
+.nav .btn.on{background:var(--accent)}
+.sep{height:1px;background:var(--border);flex-shrink:0}
+.list{flex:1;overflow-y:auto;scrollbar-width:none}
+.list::-webkit-scrollbar{display:none}
+.list>div{padding:12px;display:flex;flex-direction:column;gap:16px}
+.grp{display:flex;flex-direction:column;gap:4px}
+.grp p{padding:6px 8px;font-size:12px;line-height:16px;font-weight:500;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.05em}
+.it{position:relative;display:flex;align-items:center;border-radius:calc(var(--radius) - 2px);overflow:hidden}
+.it.on{background:var(--sidebar-accent)}
+.it>.btn{flex:1;justify-content:flex-start;gap:8px;padding:6px 32px 6px 8px;text-align:left;min-width:0}
+.it>.btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.it.on>.btn:hover{background:var(--sidebar-accent)}
 .it .more{position:absolute;right:4px;width:28px;height:28px;opacity:0;transition:opacity .15s}
 .it:hover .more,.it .more.open{opacity:1}
 .empty{padding:6px 8px;font-size:12px;color:var(--muted-foreground)}
@@ -20,24 +38,5 @@
 .tt svg{transition:all .15s cubic-bezier(.4,0,.2,1)}
 .tt .mo{position:absolute;transform:rotate(90deg) scale(0)}
 .dark .tt .su{transform:rotate(-90deg) scale(0)}
-.dark .tt .mo{transform:rotate(0) scale(1)}
-.stage{flex:1;overflow:hidden;position:relative}
-/* Motif de grille (GridPattern) */
-.gridp{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:20px 20px;-webkit-mask-image:repeating-linear-gradient(to right,#000 0,#000 3px,transparent 3px,transparent 8px),repeating-linear-gradient(to bottom,#000 0,#000 3px,transparent 3px,transparent 8px),radial-gradient(ellipse 70% 60% at 50% 0%,#000 60%,transparent 100%);mask-image:repeating-linear-gradient(to right,#000 0,#000 3px,transparent 3px,transparent 8px),repeating-linear-gradient(to bottom,#000 0,#000 3px,transparent 3px,transparent 8px),radial-gradient(ellipse 70% 60% at 50% 0%,#000 60%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
-.inner{position:relative;z-index:10;height:100%}
-/* Écran d'accueil */
-.welcome{display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;padding:0 32px}
-.wbox{width:100%;max-width:640px;margin-top:-48px;display:flex;flex-direction:column;gap:36px}
-.wlogo{display:flex;justify-content:center}
-.wlogo>div{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%}
-.hello{text-align:center;display:flex;flex-direction:column;gap:16px}
-.hello h1{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.025em}
-.hello p{font-size:24px;line-height:32px}
-.ibox{border-radius:16px;border:1px solid var(--border);background:var(--secondary);padding:4px}
-.dark .ibox{background:var(--card)}
-.ibox>div{border-radius:calc(var(--radius) + 4px);border:1px solid var(--border);background:var(--card)}
-.dark .ibox>div{border-color:transparent;background:var(--secondary)}
-.ta{display:flex;width:100%;min-height:120px;resize:none;border:0;background:transparent;padding:12px 16px;font-size:16px;line-height:24px;box-shadow:0 1px 2px 0 rgb(0 0 0/.05);outline:none}
-.ta.sm{min-height:80px}
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-sq-chat-p4.txt

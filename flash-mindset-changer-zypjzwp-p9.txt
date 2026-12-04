@@ -1,0 +1,100 @@
+# AK DESIGN — SITE FLASH Egg Runner — Game UI — PARTIE 9/9 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p8.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+    for (const coin of gameState.coinPool) {
+      if (coin.userData.active) {
+        coin.position.z += gameState.speed;
+        coin.rotation.z += dt * 3;
+      } else {
+        coin.position.z += gameState.speed;
+      }
+    }
+
+    // Move ground tiles
+    for (const tile of gameState.groundTiles) {
+      tile.position.z += gameState.speed;
+      if (tile.position.z > 20) {
+        tile.position.z -= 120;
+      }
+    }
+
+    // Move decorations
+    for (const dec of gameState.decorations) {
+      dec.position.z += gameState.speed;
+      if (dec.position.z > 20) {
+        dec.position.z -= 120;
+        dec.position.x = (Math.random() > 0.5 ? 1 : -1) * (3.5 + Math.random() * 4);
+      }
+    }
+
+    // Spawn new rows
+    // Check if we need new obstacles
+    let furthestZ = 0;
+    for (const obs of gameState.obstaclePool) {
+      if (obs.position.z < furthestZ) furthestZ = obs.position.z;
+    }
+    if (furthestZ > -80) {
+      for (let z = furthestZ - 5; z > furthestZ - 40; z -= 5) {
+        spawnRow(z);
+      }
+    }
+
+    // Cleanup far away objects
+    gameState.obstaclePool = gameState.obstaclePool.filter(obs => {
+      if (obs.position.z > 10) {
+        scene.remove(obs);
+        return false;
+      }
+      return true;
+    });
+    gameState.coinPool = gameState.coinPool.filter(coin => {
+      if (coin.position.z > 10) {
+        scene.remove(coin);
+        return false;
+      }
+      return true;
+    });
+
+    checkCollisions();
+  }
+
+  // Idle animation when not started
+  if (!gameState.started) {
+    eggCharacter.position.y = Math.sin(animTime * 2) * 0.1;
+    eggCharacter.rotation.y = Math.sin(animTime * 0.5) * 0.2;
+  }
+
+  // Update particles
+  updateParticles(dt);
+
+  // Cloud floating
+  for (const dec of gameState.decorations) {
+    if (dec.name.startsWith('cloud_')) {
+      dec.position.x += Math.sin(animTime * 0.3 + dec.position.z) * 0.002;
+    }
+  }
+
+  // Update UI
+  scoreDiv.innerHTML = `🏃 距离: <b>${gameState.score}</b>`;
+  coinDiv.innerHTML = `🪙 × <b>${gameState.coinCount}</b>`;
+
+  // Camera follow
+  camera.position.x += (eggCharacter.position.x * 0.3 - camera.position.x) * 0.05;
+  camera.position.y = 5 + gameState.jumpHeight * 0.3;
+
+  renderer.render(scene, camera);
+}
+
+renderer.setAnimationLoop(animate);
+
+// ============== RESIZE ==============
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

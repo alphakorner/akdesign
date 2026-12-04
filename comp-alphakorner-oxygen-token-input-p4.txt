@@ -1,7 +1,25 @@
-# AK DESIGN — COMPOSANT Champ de saisie de montant token — PARTIE 4/6 (suite directe de comp-alphakorner-oxygen-token-input-p3.txt)
+# AK DESIGN — COMPOSANT Champ de saisie de montant token — PARTIE 4/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-token-input-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-token-input-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<button class="oxy-ti-qbtn" id="oxy-ti-max">Max</button>
+</div>
+</div>
+<div class="oxy-ti-row">
+<div class="oxy-ti-combo">
+<button class="oxy-ti-combo-btn" id="oxy-ti-combo-btn" aria-haspopup="listbox" aria-expanded="false">
+<span style="display:flex;align-items:center;gap:8px;"><span class="oxy-ti-token-icon" id="oxy-ti-active-icon"></span><span id="oxy-ti-active-sym">SOL</span></span>
+<svg class="oxy-ti-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+</button>
+<div class="oxy-ti-popover" id="oxy-ti-popover" role="listbox">
+<div class="oxy-ti-search">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:.5;flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+<input type="text" id="oxy-ti-search" placeholder="Search token...">
+</div>
+<div class="oxy-ti-list" id="oxy-ti-list"></div>
+</div>
+</div>
+<div class="oxy-ti-amount-col">
 <input class="oxy-ti-amount" id="oxy-ti-amount" inputmode="decimal" placeholder="0">
 <span class="oxy-ti-usd" id="oxy-ti-usd">$0.00</span>
 </div>
@@ -30,6 +48,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var SVG={sol:'<svg viewBox="0 0 36 36"><defs><linearGradient id="g1a" x1="90.7%" y1="34.8%" x2="35.5%" y2="55.4%"><stop stop-color="#00FFA3" offset="0%"/><stop stop-color="#DC1FFF" offset="100%"/></linearGradient><linearGradient id="g1b" x1="66.6%" y1="43.8%" x2="11.4%" y2="64.4%"><stop stop-color="#00FFA3" offset="0%"/><stop stop-color="#DC1FFF" offset="100%"/></linearGradient><linearGradient id="g1c" x1="78.6%" y1="39.3%" x2="23.4%" y2="60%"><stop stop-color="#00FFA3" offset="0%"/><stop stop-color="#DC1FFF" offset="100%"/></linearGradient></defs><g fill="none" fill-rule="nonzero"><circle fill="#181E33" cx="18" cy="18" r="18"/><path d="M3.9 14.4a.79.79 0 0 1 .55-.23h19.15c.35 0 .53.42.28.67l-3.78 3.78a.79.79 0 0 1-.56.23H.39a.39.39 0 0 1-.28-.67l3.78-3.78z" fill="url(#g1a)" transform="translate(6 9)"/><path d="M3.9.23C4.05.08 4.25 0 4.45 0h19.15c.35 0 .53.42.28.67l-3.78 3.78a.79.79 0 0 1-.56.23H.39a.39.39 0 0 1-.28-.67L3.9.23z" fill="url(#g1b)" transform="translate(6 9)"/><path d="M20.1 7.25a.79.79 0 0 0-.55-.23H.39a.39.39 0 0 0-.28.67l3.78 3.78c.15.15.35.23.56.23h19.15c.35 0 .53-.42.28-.67L20.1 7.25z" fill="url(#g1c)" transform="translate(6 9)"/></g></svg>',usdc:'<svg viewBox="0 0 2000 2000"><circle cx="1000" cy="1000" r="1000" fill="#2775ca"/><path d="M1275 1158.3c0-145.8-87.5-195.8-262.5-216.6-125-16.7-150-50-150-108.4s41.7-95.8 125-95.8c75 0 116.7 25 137.5 87.5 4.2 12.5 16.7 20.8 29.2 20.8h66.6c16.7 0 29.2-12.5 29.2-29.1v-4.2c-16.7-91.7-91.7-162.5-187.5-170.8v-100c0-16.7-12.5-29.2-33.3-33.4h-62.5c-16.7 0-29.2 12.5-33.4 33.4v95.8c-125 16.7-204.2 100-204.2 204.2 0 137.5 83.3 191.6 258.3 212.5 116.7 20.8 154.2 45.8 154.2 112.5s-58.4 112.5-137.5 112.5c-108.4 0-145.9-45.9-158.4-108.4-4.2-16.7-16.7-25-29.2-25h-70.8c-16.7 0-29.2 12.5-29.2 29.2v4.2c16.7 104.2 83.3 179.2 220.8 200v100c0 16.7 12.5 29.2 33.3 33.3h62.5c16.7 0 29.2-12.5 33.4-33.3v-100c125-20.8 208.3-108.3 208.3-220.8z" fill="#fff"/><path d="M787.5 1595.8c-325-116.6-491.7-479.1-370.8-800 62.5-175 200-308.3 370.8-370.8 16.7-8.3 25-20.8 25-41.7V325c0-16.7-8.3-29.2-25-33.3-4.2 0-12.5 0-16.7 4.1C395 420.8 178.3 841.6 303.3 1237.5c75 233.3 254.2 412.5 487.5 487.5 16.7 8.3 33.4 0 37.5-16.7 4.2-4.1 4.2-8.3 4.2-16.6v-58.4c0-12.5-12.5-29.1-25-37.5zM1229.2 295.8c-16.7-8.3-33.4 0-37.5 16.7-4.2 4.1-4.2 8.3-4.2 16.6v58.4c0 16.7 12.5 33.3 25 41.7 325 116.6 491.7 479.1 370.8 800-62.5 175-200 308.3-370.8 370.8-16.7 8.3-25 20.8-25 41.7V1700c0 16.7 8.3 29.2 25 33.3 4.2 0 12.5 0 16.7-4.1 395.8-125 612.5-545.9 487.5-941.7-75-237.5-258.4-416.7-487.5-491.7z" fill="#fff"/></svg>',eth:'<svg viewBox="0 0 32 32"><g fill="none" fill-rule="evenodd"><circle cx="16" cy="15" r="15" fill="#627EEA"/><g fill="#FFF" fill-rule=
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-token-input-p5.txt

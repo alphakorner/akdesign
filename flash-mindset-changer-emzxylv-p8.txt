@@ -1,7 +1,52 @@
-# AK DESIGN — SITE FLASH Thumbnails That Convert — PARTIE 8/30 (suite directe de flash-mindset-changer-emzxylv-p7.txt)
+# AK DESIGN — SITE FLASH Thumbnails That Convert — PARTIE 8/34 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p7.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p9.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+  { id: 1, name: "JackOnTheBox", username: "@JackOnTheBox", avatar: "https://yt3.googleusercontent.com/ytc/AIdro_k6-e6J5b5t5F6x3F5x5x5x5x5x5x5x5x5x5=s160-c-k-c0x00ffffff-no-rj", text: "Top work!\nReally nice work bro:)*" },
+  { id: 2, name: "Alenka Trogrlić", username: "@alenkatrogrlic", avatar: "https://randomuser.me/api/portraits/women/44.jpg", text: "This is nice !!! I like it a lot.\nWhat is your Paypal?" },
+  { id: 3, name: "Andrej Bohinc", username: "@andrejbohinc", avatar: "https://randomuser.me/api/portraits/men/32.jpg", text: "BROOOOOOOOO that looks good\nThank you so much dude" },
+  { id: 4, name: "Obafemi Awodesu", username: "@obafemi", avatar: "https://randomuser.me/api/portraits/men/85.jpg", text: "I like it. What is your Paypal?" },
+  { id: 5, name: "Sarah Jenkins", username: "@sarahj_creatives", avatar: "https://randomuser.me/api/portraits/women/65.jpg", text: "The CTR on my videos went up by 5% instantly. Crazy stuff." },
+  { id: 6, name: "Mike Chen", username: "@mikechentv", avatar: "https://randomuser.me/api/portraits/men/22.jpg", text: "Best investment for my channel this year. Highly recommended." }
+];
+
+const PRICING_TIERS = [
+  {
+    name: "Standard Pilot", price: "$75", period: "/design", description: "Perfect for testing high-fidelity quality.",
+    features: ["Custom Strategy Audit", "High-End Retouching", "2 Revision Cycles", "24-48h Delivery"], cta: "Book Pilot",
+  },
+  {
+    name: "Dominance Bundle", price: "$600", period: "/10 units", description: "Our most requested high-volume package.",
+    features: ["Everything in Pilot", "Unlimited Revisions", "A/B Testing Variations", "Priority Rendering Queue", "20% Cost Efficiency"], highlight: true, badge: "MOST POPULAR", cta: "Secure Bundle",
+  },
+  {
+    name: "Empire Retainer", price: "$2,500", period: "/mo", description: "The ultimate weapon for daily channels.",
+    features: ["Unlimited Designs", "Guaranteed 24h Turnaround", "Direct VIP WhatsApp Access", "Monthly Growth Consulting", "Asset Library Storage"], cta: "Join Waitlist",
+  }
+];
+
+// ----------------------------------------------------------------------
+// COMPONENTS
+// ----------------------------------------------------------------------
+
+const { useState, useEffect, useRef } = React;
+
+// --- SecurityLayer.tsx ---
+const SecurityLayer = () => {
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+  const [isAdBlockerDetected, setIsAdBlockerDetected] = useState(false);
+
+  useEffect(() => {
+    // 1. Disable Right-Click
+    const handleContextMenu = (e) => {
+      e.preventDefault();
+      triggerToast('Security: Right-click is restricted.');
+    };
+
+    // 2. Disable Text Selection
+    const handleCopy = (e) => {
+      e.preventDefault();
       triggerToast('Security: Content copying is restricted.');
     };
 
@@ -18,78 +63,5 @@
       const isInspect = (e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j');
       const isViewSource = (e.ctrlKey || e.metaKey) && (e.key === 'U' || e.key === 'u');
       const isSelectElement = (e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'C' || e.key === 'c');
-      const isCopy = (e.ctrlKey || e.metaKey) && (e.key === 'C' || e.key === 'c');
-      const isCut = (e.ctrlKey || e.metaKey) && (e.key === 'X' || e.key === 'x');
-      const isPrint = (e.ctrlKey || e.metaKey) && (e.key === 'P' || e.key === 'p');
-
-      if (isF12 || isInspect || isViewSource || isSelectElement || isCopy || isCut || isPrint) {
-        e.preventDefault();
-        const msg = (isCopy || isCut) ? 'Security: Copying is restricted.' : 'Security: Interface protection active.';
-        triggerToast(msg);
-        return false;
-      }
-    };
-
-    const checkAdBlocker = async () => {
-      try {
-        const url = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
-        await fetch(new Request(url), { method: 'HEAD', mode: 'no-cors' });
-        setIsAdBlockerDetected(false);
-      } catch (error) {
-        setIsAdBlockerDetected(true);
-      }
-    };
-
-    const clearConsole = () => {
-      console.log('%cSecurity: Blessing Boy Visual Protection Active', 'color: #00dc82; font-size: 20px; font-weight: bold;');
-      console.log('%cContent is protected. Unauthorized copying is restricted.', 'color: white; font-size: 14px;');
-    };
-
-    window.addEventListener('contextmenu', handleContextMenu);
-    window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('copy', handleCopy);
-    window.addEventListener('selectstart', handleSelectStart);
-    
-    checkAdBlocker();
-    clearConsole();
-
-    return () => {
-      window.removeEventListener('contextmenu', handleContextMenu);
-      window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('copy', handleCopy);
-      window.removeEventListener('selectstart', handleSelectStart);
-      document.body.style.userSelect = 'auto';
-      document.body.style.webkitUserSelect = 'auto';
-    };
-  }, []);
-
-  const triggerToast = (msg) => {
-    setToastMessage(msg);
-    setShowToast(true);
-    setTimeout(() => setShowToast(false), 3000);
-  };
-
-  return (
-    <>
-      <div 
-        className={`fixed bottom-10 left-1/2 -translate-x-1/2 z-[200] px-6 py-3 bg-brand-dark/95 border border-brand-green/30 backdrop-blur-xl rounded-full shadow-[0_20px_40px_rgba(0,0,0,0.5)] flex items-center gap-3 transition-all duration-500 ${
-          showToast ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-10 opacity-0 scale-95 pointer-events-none'
-        }`}
-      >
-        <span className="material-symbols-outlined text-brand-green text-[18px]">verified_user</span>
-        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white">{toastMessage}</span>
-      </div>
-
-      {isAdBlockerDetected && (
-        <div className="fixed inset-x-0 top-0 z-[150] bg-brand-green py-2 px-4 flex items-center justify-center gap-4 animate-fade-in-up">
-          <span className="material-symbols-outlined text-black text-[18px]">warning</span>
-          <p className="text-[9px] md:text-[11px] font-black uppercase tracking-widest text-black">
-            AdBlocker detected! Please consider disabling it to support the site.
-          </p>
-          <button 
-            onClick={() => setIsAdBlockerDetected(false)}
-            className="text-[10px] font-bold text-black border border-black/20 px-2 py-0.5 rounded hover:bg-black/10"
-          >
-            DISMISS
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p9.txt

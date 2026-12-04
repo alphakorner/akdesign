@@ -1,8 +1,23 @@
-# AK DESIGN — COMPOSANT Dialogue avec liste de membres — PARTIE 5/5 (suite directe de comp-alphakorner-blocks-dialog-07-p4.txt)
+# AK DESIGN — COMPOSANT Dialogue avec liste de membres — PARTIE 5/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-07-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-07-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</dialog><script>(function(){"use strict";function blkWireDialog(dialog,opts){opts=opts||{};function reduceMotion(){return window.matchMedia("(prefers-reduced-motion: reduce)").matches}function open(){typeof dialog.showModal=="function"&&dialog.showModal(),requestAnimationFrame(function(){requestAnimationFrame(function(){dialog.classList.add("show")})}),opts.onOpen&&opts.onOpen()}function close(){dialog.classList.remove("show");var delay=reduceMotion()?0:160;setTimeout(function(){try{dialog.close()}catch{}},delay),opts.onClose&&opts.onClose()}return dialog.querySelectorAll("[data-close]").forEach(function(btn){btn.addEventListener("click",function(e){e.preventDefault(),close()})}),dialog.addEventListener("cancel",function(e){e.preventDefault(),close()}),dialog.addEventListener("click",function(e){var rect=dialog.getBoundingClientRect(),inside=e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom;inside||close()}),{open,close}}var D7_PALETTE=["#2563eb","#16a34a","#ea580c","#7c3aed","#db2777","#0891b2","#ca8a04"];function d7ColorFor(name){for(var sum=0,i=0;i<name.length;i++)sum+=name.charCodeAt(i);return D7_PALETTE[sum%D7_PALETTE.length]}function d7Initials(name){var parts=name.trim().split(/\s+/),initials=parts.slice(0,2).map(function(p){return p.charAt(0).toUpperCase()}).join("");return initials||"?"}var d7Members=[{name:"Camille Dubois",role:"admin"},{name:"Lucas Meyer",role:"membre"},{name:"Timur Ercan",role:"membre"},{name:"Sarah Weber",role:"lecture"}],d7RoleLabels={admin:"Administrateur",membre:"Membre",lecture:"Lecture seule"};function d7Render(){var list=document.getElementById("d7-list");list.innerHTML="",d7Members.forEach(function(member,idx){var li=document.createElement("li");li.className="blk-d7-row";var identity=document.createElement("div");identity.className="blk-d7-identity";var avatar=document.createElement("span");avatar.className="blk-avatar",avatar.style.background=d7ColorFor(member.name),avatar.textContent=d7Initials(member.name);var name=document.createElement("span");name.className="blk-d7-name",name.textContent=member.name,identity.appendChild(avatar),identity.appendChild(name);var select=document.createElement("select");select.className="blk-d7-role",select.setAttribute("aria-label","R\xF4le de "+member.name),Object.keys(d7RoleLabels).forEach(function(key){var opt=document.createElement("option");opt.value=key,opt.textContent=d7RoleLabels[key],key===member.role&&(opt.selected=!0),select.appendChild(opt)}),select.addEventListener("change",function(){d7Members[idx].role=select.value}),li.appendChild(identity),li.appendChild(select),list.appendChild(li)})}var d7=document.getElementById("dlg-7"),w7=blkWireDialog(d7,{onOpen:d7Render});document.getElementById("open-d7").addEventListener("click",w7.open),document.getElementById("d7-invite-form").addEventListener("submit",function(e){e.preventDefault();var input=document.getElementById("d7-email"),err=document.getElementById("d7-error"),value=input.value.trim(),valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);if(!valid){err.classList.add("show"),input.classList.add("err");return}err.classList.remove("show"),input.classList.remove("err");var displayName=value.split("@")[0].replace(/[._-]+/g," ").replace(/\b\w/g,function(c){return c.toUpperCase()});d7Members.unshift({name:displayName,role:"membre"}),input.value="",d7Render()})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<dialog class="blk-dialog" data-wider id="dlg-7" aria-labelledby="d7-title">
+<div class="blk-dialog-header">
+<h3 class="blk-dialog-title" id="d7-title">Inviter des membres</h3>
+<p class="blk-dialog-desc">Ajoutez de nouveaux membres à votre espace de travail. Respectez les règles de votre organisation lors de l'ajout de personnes externes.</p>
+</div>
+<div class="blk-dialog-body">
+<form id="d7-invite-form" class="blk-d7-invite-row" novalidate>
+<div class="blk-input-wrap icon-left" style="flex:1;">
+<span class="blk-input-icon left"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg></span>
+<input class="blk-input" id="d7-email" type="email" placeholder="Ajouter un e-mail...">
+</div>
+<button class="reui-btn solid" type="submit">Inviter</button>
+</form>
+<p class="blk-error-text" id="d7-error" style="margin-top:4px;">Merci de saisir une adresse e-mail valide.</p>
+<h4 class="blk-d7-h4">Personnes ayant déjà accès</h4>
+<ul class="blk-d7-list" id="d7-list"></ul>
+</div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-07-p6.txt

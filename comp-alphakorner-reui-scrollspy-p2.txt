@@ -1,8 +1,8 @@
-# AK DESIGN — COMPOSANT Scrollspy — PARTIE 2/3 (suite directe de comp-alphakorner-reui-scrollspy.txt)
+# AK DESIGN — COMPOSANT Scrollspy — PARTIE 2/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-scrollspy.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-scrollspy-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-;margin:0 0 10px}.layout-v{display:flex;gap:20px}.spy-nav-v{display:flex;flex-direction:column;gap:8px;width:150px;flex-shrink:0}.spy-nav-h{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}@media(prefers-reduced-motion:reduce){.spy-btn{transition:none}.reui-scroll-area-viewport{scroll-behavior:auto}}footer.note{margin-top:60px;font-size:12px;color:var(--muted-foreground);text-align:center}
+<title>ReUI · Scrollspy</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#18181b;--primary:#18181b;--primary-foreground:#fafafa;--secondary:#f4f4f5;--secondary-foreground:#18181b;--card:#ffffff;--thumb: rgba(0,0,0,.25);--radius:14px}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--muted:#27272a;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--secondary:#27272a;--secondary-foreground:#fafafa;--card:#141414;--thumb: rgba(255,255,255,.25)}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--muted:#27272a;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--secondary:#27272a;--secondary-foreground:#fafafa;--card:#141414;--thumb: rgba(255,255,255,.25)}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--foreground);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px;flex-wrap:wrap}h1{font-size:22px;font-weight:600;margin:0}.sub{color:var(--muted-foreground);font-size:14px;margin:4px 0 28px}button.theme-btn{border:1px solid var(--border);background:var(--secondary);color:var(--secondary-foreground);border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer}section{margin-bottom:40px}h2.section-title{font-size:15px;font-weight:600;margin:0 0 4px}p.section-desc{color:var(--muted-foreground);font-size:13px;margin:0 0 16px}.spy-btn{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:500;cursor:pointer;text-align:left;transition:background .15s,color .15s}.spy-btn[data-active=true]{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}.reui-scroll-area{position:relative;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);overflow:hidden}.reui-scroll-area-viewport{overflow:auto;scrollbar-width:none}.reui-scroll-area-viewport::-webkit-scrollbar{display:none}.reui-scroll-area-scrollbar{position:absolute;top:0;right:0;bottom:0;width:10px;display:flex;padding:2px}.reui-scroll-area-thumb{position:relative;flex:1;background:var(--thumb);border-radius:99px;width:100%}.section-block{border-radius:var(--radius);height:220px;background:var(--muted);display:flex;align-items:center;justify-content:center;color:var(--muted-foreground);font-size:13px}.section-heading{font-size:15px;font-weight:600;margin:0 0 10px}.layout-v{display:flex;gap:20px}.spy-nav-v{display:flex;flex-direction:column;gap:8px;width:150px;flex-shrink:0}.spy-nav-h{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}@media(prefers-reduced-motion:reduce){.spy-btn{transition:none}.reui-scroll-area-viewport{scroll-behavior:auto}}footer.note{margin-top:60px;font-size:12px;color:var(--muted-foreground);text-align:center}
 </style></head>
 <body>
 <div class="wrap">
@@ -10,31 +10,5 @@
 <div><h1>Scrollspy</h1></div>
 <button class="theme-btn" id="themeToggle" type="button">Basculer le thème</button>
 </header>
-<p class="sub">Met en évidence le lien de navigation actif selon la section visible au défilement. Implémentation vanilla via <code>IntersectionObserver</code> + fallback sur la position de scroll, sans dépendance React.</p>
-<section>
-<h2 class="section-title">Navigation verticale</h2>
-<p class="section-desc">Sidebar de navigation synchronisée avec une zone de contenu scrollable (comme le composant original couplé à ScrollArea).</p>
-<div class="layout-v">
-<div class="spy-nav-v" id="spyNavV"></div>
-<div class="reui-scroll-area" style="height:420px;flex:1;" id="spyScrollV">
-<div class="reui-scroll-area-viewport" id="spyViewportV">
-<div style="padding:0 20px;" id="spyContentV"></div>
-</div>
-<div class="reui-scroll-area-scrollbar"><div class="reui-scroll-area-thumb" id="spyThumbV"></div></div>
-</div>
-</div>
-</section>
-<section>
-<h2 class="section-title">Navigation horizontale</h2>
-<p class="section-desc">Onglets horizontaux qui suivent le défilement d'une même zone.</p>
-<div class="spy-nav-h" id="spyNavH"></div>
-<div class="reui-scroll-area" style="height:340px;width:100%;margin-top:14px;" id="spyScrollH">
-<div class="reui-scroll-area-viewport" id="spyViewportH">
-<div style="padding:0 20px;" id="spyContentH"></div>
-</div>
-<div class="reui-scroll-area-scrollbar"><div class="reui-scroll-area-thumb" id="spyThumbH"></div></div>
-</div>
-</section>
-<footer class="note">@ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</footer>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-scrollspy-p3.txt

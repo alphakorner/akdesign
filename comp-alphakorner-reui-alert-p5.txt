@@ -1,7 +1,25 @@
-# AK DESIGN — COMPOSANT Bannière d'alerte — PARTIE 5/6 (suite directe de comp-alphakorner-reui-alert-p4.txt)
+# AK DESIGN — COMPOSANT Bannière d'alerte — PARTIE 5/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-alert-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-alert-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<div class="cn-alert-body"><div class="cn-alert-title">Quota presque atteint</div><div class="cn-alert-description">Vous avez utilisé 92% de votre forfait.</div></div>
+<span class="cn-alert-close" onclick="this.closest('.cn-alert').style.display='none'">✕</span>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Dismissible</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Destructive sans icône, titre seul">
+<div class="reui-mini-label">Destructive sans icône, titre seul</div>
+<div class="reui-variant-demo">
+<div class="cn-alert cn-alert-variant-destructive">
+<div class="cn-alert-icon" style="display:none;"></div>
+<div class="cn-alert-body" style="grid-column:1/3;"><div class="cn-alert-title">Impossible de sauvegarder les modifications.</div></div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Destructive</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Invert (bannière sombre)">
+<div class="reui-mini-label">Invert (bannière sombre)</div>
+<div class="reui-variant-demo">
+<div class="cn-alert cn-alert-variant-invert">
 <div class="cn-alert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
 <div class="cn-alert-body"><div class="cn-alert-title">Nouvelle fonctionnalité</div><div class="cn-alert-description">Découvrez les tableaux de bord personnalisés.</div></div>
 <div class="cn-alert-action"><button class="reui-btn" style="background:var(--invert-foreground);color:var(--invert);border-color:transparent;">Découvrir</button></div>
@@ -10,18 +28,5 @@
 <div class="reui-variant-footer"><span class="reui-variant-label">Invert</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
 </div>
 </div>
-</div><script>(function(){"use strict";var VARIANTS=["default","destructive","info","success","warning","invert"],ICONS={default:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',destructive:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',success:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/>',warning:'<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/>',invert:'<path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>'},LABELS={default:"Information g\xE9n\xE9rale",destructive:"Une erreur est survenue",info:"Le saviez-vous ?",success:"Op\xE9ration r\xE9ussie",warning:"Attention requise",invert:"Message mis en avant"};function iconSvg(v){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+ICONS[v]+"</svg>"}var live=document.getElementById("live-alert");function render(){var v=document.getElementById("ctl-variant").value;live.className="cn-alert cn-alert-variant-"+v,document.getElementById("live-icon").style.display=document.getElementById("ctl-icon").checked?"flex":"none",document.getElementById("live-icon").innerHTML=iconSvg(v),document.getElementById("live-title").textContent=LABELS[v],document.getElementById("live-desc").style.display=document.getElementById("ctl-desc").checked?"block":"none",document.getElementById("live-action").style.display=document.getElementById("ctl-action").checked?"flex":"none",document.getElementById("live-close").style.display=document.getElementById("ctl-close").checked?"flex":"none"}["ctl-variant","ctl-icon","ctl-desc","ctl-action","ctl-close"].forEach(function(id){document.getElementById(id).addEventListener("change",render)}),render();var m=document.getElementById("matrix-variants");VARIANTS.forEach(function(v){var el=document.createElement("div");el.className="cn-alert cn-alert-variant-"+v,el.innerHTML='<div class="cn-alert-icon">'+iconSvg(v)+'</div><div class="cn-alert-body"><div class="cn-alert-title">variant="'+v+'"</div><div class="cn-alert-description">'+LABELS[v]+".</div></div>",m.appendChild(el)});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-</body>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-alert-p6.txt

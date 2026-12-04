@@ -1,0 +1,27 @@
+# AK DESIGN — COMPOSANT Select — PARTIE 9/10 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-select-p8.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-select-p10.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+c\xE8s",items:[{value:"full",label:"Acc\xE8s complet",description:"Peut modifier l'acc\xE8s \xE0 la liste"},{value:"rw",label:"Lecture et \xE9criture",description:"Peut \xE9diter et publier"},{value:"r",label:"Lecture seule",description:"Peut consulter uniquement"}]},selDot:{placeholder:"Statut",items:[{value:"1",label:"En cours",dot:"#8b5cf6"},{value:"2",label:"Termin\xE9",dot:"#22c55e"},{value:"3",label:"En attente",dot:"var(--primary)"},{value:"4",label:"Annul\xE9",dot:"#eab308"},{value:"5",label:"Rejet\xE9",dot:"var(--destructive)"}]},selBadge:{placeholder:"Statut",items:[{value:"1",label:"",badge:{label:"En cours",variant:"warning-outline"}},{value:"2",label:"",badge:{label:"Termin\xE9",variant:"success-outline"}},{value:"3",label:"",badge:{label:"En attente",variant:"info-outline"}},{value:"4",label:"",badge:{label:"Annul\xE9",variant:"primary-outline"}},{value:"5",label:"",badge:{label:"Rejet\xE9",variant:"destructive-outline"}}]},selAvatar:{placeholder:"Assigner \xE0",items:[{value:"1",label:"Alex Johnson",avatarText:"AJ"},{value:"2",label:"Sarah Chen",avatarText:"SC"},{value:"3",label:"David Kim",avatarText:"DK"},{value:"4",label:"Maya Torres",avatarText:"MT"}]},selGroup:{placeholder:"Choisir un fuseau",items:[{value:"paris",label:"Paris (UTC+1)",groupLabel:"Europe"},{value:"london",label:"Londres (UTC+0)"},{value:"berlin",label:"Berlin (UTC+1)",separatorAfter:!0},{value:"ny",label:"New York (UTC-5)",groupLabel:"Am\xE9riques"},{value:"la",label:"Los Angeles (UTC-8)"}]},selSmall:{placeholder:"Filtre",size:"sm",items:[{value:"all",label:"Tous"},{value:"active",label:"Actifs"},{value:"inactive",label:"Inactifs"}]},selDisabled:{placeholder:"Indisponible",disabled:!0,items:[{value:"1",label:"Option 1"}]},selMulti:{placeholder:"S\xE9lectionner des comp\xE9tences",multiple:!0,defaultValue:["js","css"],items:[{value:"js",label:"JavaScript"},{value:"ts",label:"TypeScript"},{value:"css",label:"CSS"},{value:"html",label:"HTML"},{value:"react",label:"React"},{value:"node",label:"Node.js"},{value:"sql",label:"SQL"}]}},SELECT_ENGINE="var CHEVRON="+JSON.stringify(CHEVRON)+`;
+var CHECK=`+JSON.stringify(CHECK)+`;
+var XICON=`+JSON.stringify(XICON)+`;
+var openSelect=null;
+var createSelect=`+createSelect.toString()+";";function standaloneVariantDoc(name,innerHtml,mountId){var fullCss=document.querySelector("style").textContent,mountCall="createSelect(document.getElementById("+JSON.stringify(mountId)+"), "+JSON.stringify(VARIANT_OPTS[mountId])+");",script=SELECT_ENGINE+`
+`+mountCall;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+<script>
+`+script+`
+<\/script>
+</body>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-select-p10.txt

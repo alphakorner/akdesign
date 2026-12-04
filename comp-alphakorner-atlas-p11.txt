@@ -1,57 +1,7 @@
-# AK DESIGN — COMPOSANT Atlas — Terre 3D — PARTIE 11/18 (suite directe de comp-alphakorner-atlas-p10.txt)
+# AK DESIGN — COMPOSANT Atlas — Terre 3D — PARTIE 11/21 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-atlas-p10.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-atlas-p12.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-  col += nightCol * (1.0 - day) * 0.5;                 // lumi\xE8res des villes uniquement c\xF4t\xE9 nuit
-  col += spec * vec3(0.7, 0.82, 1.0) * 0.28;           // reflet retenu (pas de voile)
-  col = mix(col, col * vec3(0.72, 0.86, 1.12), texture2D(specTex, vUv).r * 0.5); // oc\xE9ans plus profonds
-
-  // assombrissement du limbe : un soup\xE7on d'ombre sur la silhouette
-  float facing = max(dot(n, vViewDir), 0.0);
-  col *= mix(0.86, 1.0, smoothstep(0.0, 0.5, facing));
-
-  // carte d'ID pays (canal rouge = id). Le survol fond ancien -> nouveau ; la s\xE9lection garde un rouge plus vif + liser\xE9
-  float sid = texture2D(uIdMap, vUv).r * 255.0;
-  float hovCur  = step(0.5, uHoverId)     * (1.0 - step(0.5, abs(sid - uHoverId)));
-  float hovPrev = step(0.5, uHoverPrevId) * (1.0 - step(0.5, abs(sid - uHoverPrevId)));
-  float hov = max(hovCur * uHoverMix, hovPrev * (1.0 - uHoverMix));
-  float sel = step(0.5, uSelectId) * (1.0 - step(0.5, abs(sid - uSelectId)));
-  col = mix(col, vec3(0.86, 0.09, 0.10), max(hov * 0.5, sel * 0.62));
-  col += sel * pow(1.0 - facing, 3.0) * vec3(0.9, 0.2, 0.2) * 0.4;
-
-  // survol oc\xE9an : ondulations concentriques depuis le curseur (doigt dans l'eau). Distance G\xC9OD\xC9SIQUE (acos du produit scalaire)
-  // -> vrais cercles sur la sph\xE8re. Masqu\xE9 sur l'eau (id 0).
-  if (uOceanActive > 0.001) {
-    float water = 1.0 - step(0.5, sid);
-    float d = acos(clamp(dot(normalize(vNormalL), uOceanDir), -1.0, 1.0));
-    float env   = 1.0 - smoothstep(0.0, 0.16, d);                    // port\xE9e compacte
-    float wave  = sin(d * 78.0 - uOceanTime * 3.0);                  // anneaux qui s'\xE9loignent
-    float crest = pow(max(wave, 0.0), 3.2) * smoothstep(0.014, 0.05, d);
-    float touch = 1.0 - smoothstep(0.0, 0.02, d);                    // point de contact
-    col += (crest * env * 0.72 + touch * 0.32) * water * uOceanActive * vec3(0.52, 0.80, 1.0);
-  }
-
-  col = pow(max(col, 0.0), vec3(0.4545));               // lineaire -> sRGB (ShaderMaterial ne r\xE9-encode pas)
-  gl_FragColor = vec4(col, 1.0);
-}`,VERT_SIMPLE=`varying vec2 vUv; varying vec3 vNormalW;
-void main(){ vUv = uv; vNormalW = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,FRAG_CLOUDS=`
-uniform sampler2D cloudsTex; uniform vec3 sunDir; varying vec2 vUv; varying vec3 vNormalW;
-void main() {
-  float c   = smoothstep(0.66, 0.99, texture2D(cloudsTex, vUv).r);
-  float day = smoothstep(-0.05, 0.45, dot(normalize(vNormalW), normalize(sunDir)));
-  gl_FragColor = vec4(vec3(0.85) * (0.5 + day * 0.5), c * day * 0.08);
-}`,FRAG_ATMO="void main(){ gl_FragColor = vec4(0.0); }",VERT_STARS=`
-attribute float aSize; attribute float aPhase; uniform float uTime; uniform float uDpr;
-varying float vTw;
-void main() {
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  vTw = 0.72 + 0.28 * sin(uTime * 1.5 + aPhase);      // scintillement subtil
-  gl_PointSize = aSize * uDpr * (0.92 + 0.25 * vTw);  // x DPR pour rester identique en r\xE9tine
-}`,FRAG_STARS=`
-varying float vTw;
-void main() {
-  float d = length(gl_PointCoord - 0.5);
-  float a = pow(smoothstep(0.0, 0.5, 0.5 - d), 2.0);  // point rond doux, centre net (smoothstep a < b)
-  gl_FragColor = vec4(vec3(0.9, 0.94, 1.0), min(1.0, a * vTw * 1.15));
-<<<FIN
+Congo","Central African Republic":"Central African Rep.","United Arab Emirates":"UAE","Bosnia and Herzegovina":"Bosnia & Herz.","Dominican Republic":"Dominican Rep.","Republic of the Congo":"Congo","Solomon Islands":"Solomon Is.","Northern Cyprus":"N. Cyprus","Equatorial Guinea":"Eq. Guinea","United Republic of Tanzania":"Tanzania","Republic of Serbia":"Serbia","The Bahamas":"Bahamas"},ALIASES={usa:"United States",us:"United States",america:"United States","united states of america":"United States",uk:"United Kingdom",britain:"United Kingdom","great britain":"United Kingdom",england:"United Kingdom",scotland:"United Kingdom",wales:"United Kingdom","northern ireland":"United Kingdom",uae:"UAE",dubai:"UAE","abu dhabi":"UAE",holland:"Netherlands","czech republic":"Czechia",burma:"Myanmar",macedonia:"North Macedonia",swaziland:"Eswatini",drc:"DR Congo",congo:"DR Congo",korea:"South Korea","russian federation":"Russia"},clamp=(v,a,b)=>v<a?a:v>b?b:v;function el(tag,cls,txt){const e=document.createElement(tag);return cls&&(e.className=cls),txt!=null&&(e.textContent=txt),e}function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}function live(msg){liveEl.textContent="",later(()=>{liveEl.textContent=msg},30)}const ICON={expand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>',prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>',img:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>'};function showNote(msg){noteEl.textContent=msg,noteEl.classList.toggle("on",!!msg)}function enterFallback(){root.classList.add("is-fallback")}function whenThree(cb,fail){if(window.THREE)return cb();const tag=$("three-lib")||document.querySelector('script[src*="three"]');let mirror=0,done=!1;const ok=()=>{!done&&window.THREE&&(done=!0,cb())},next=()=>{if(done)return;if(mirror>=URLS.libs.length){fail();return}const s=document.createElement("script");s.async=!0,s.src=URLS.libs[mirror++],s.onload=ok,s.onerror=next,document.head.appendChild(s)};tag?(tag.addEventListener("load",ok),tag.addEventListener("error",next)):next(),later(()=>{!window.THREE&&!done&&mirror===0&&next()},4e3)}function loadTexture(urls,opts){return new Promise(resolve=>{let i=0;const loader=new THREE_.TextureLoader;loader.setCrossOrigin("anonymous"),(function next(){if(destroyed||i>=urls.length)return resolve(null);loader.load(urls[i++],t=>{t.colorSpace=opts.srgb?THREE_.SRGBColorSpace:THREE_.NoColorSpace,t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()),t.wrapS=THREE_.RepeatWrapping,t.needsUpdate=!0;try{renderer.initTexture(t)}catch{}resolve(t)},void 0,nex
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-atlas-p12.txt

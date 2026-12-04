@@ -1,6 +1,77 @@
-# AK DESIGN — COMPOSANT Badge avec pile d'images — PARTIE 7/7 (suite directe de comp-aceternity-images-badge-demo-p6.txt)
+# AK DESIGN — COMPOSANT Badge avec pile d'images — PARTIE 7/7 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-images-badge-demo-p6.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+          className="absolute inset-x-0 bottom-0 h-[85%] origin-bottom rounded-[4px] bg-gradient-to-b from-amber-300 to-amber-400 shadow-sm dark:from-amber-400 dark:to-amber-500"
+          animate={{
+            rotateX: isHovered ? -45 : -25,
+            scaleY: isHovered ? 0.8 : 1,
+          }}
+          transition={{
+            type: "spring",
+            stiffness: 400,
+            damping: 25,
+          }}
+          style={{
+            transformStyle: "preserve-3d",
+            zIndex: 20,
+          }}
+        >
+          {/* Folder line detail */}
+          <div className="absolute top-1 right-1 left-1 h-px bg-amber-200/50 dark:bg-amber-300/50" />
+        </motion.div>
+      </motion.div>
+
+      {/* Text */}
+      <span className="text-sm font-medium text-neutral-700 dark:text-neutral-200">
+        {text}
+      </span>
+    </Component>
+  );
+}
+
+
+
+function ImagesBadgeDemo() {
+  return (
+    <div className="flex h-[10rem] w-full items-center justify-center">
+      <ImagesBadge
+        text="Introducing Agenforce Marketing Template"
+        images={[
+          "https://assets.aceternity.com/pro/agenforce-1.webp",
+          "https://assets.aceternity.com/pro/agenforce-2.webp",
+          "https://assets.aceternity.com/pro/agenforce-3.webp",
+        ]}
+      />
+    </div>
+  );
+}
+
+const __DemoDefault__ = ImagesBadgeDemo;
+
+
+const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
+const root = ReactDOM.createRoot(document.getElementById("root"));
+try {
+  root.render(React.createElement(RootComp));
+  setTimeout(function() {
+    var r = document.getElementById("root");
+    if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
+      var first = r.firstElementChild;
+      var cls = (first && first.className) || "";
+      var isFull = /min-h-screen|h-screen|w-screen|fixed|absolute/.test(String(cls));
+      if (!isFull) {
+        r.style.display = "flex";
+        r.style.alignItems = "center";
+        r.style.justifyContent = "center";
+        r.style.minHeight = "100vh";
+        r.style.padding = "2rem";
+      }
+    }
+  }, 50);
+} catch (e) {
+  document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
+  console.error(e);
+}
 </script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
 `+(e&&e.stack||e)+"</pre>",console.error(e)}})();
 </script></body>

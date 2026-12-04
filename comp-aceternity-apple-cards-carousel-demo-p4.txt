@@ -1,7 +1,24 @@
-# AK DESIGN — COMPOSANT Carrousel de cartes Apple-style — PARTIE 4/8 (suite directe de comp-aceternity-apple-cards-carousel-demo-p3.txt)
+# AK DESIGN — COMPOSANT Carrousel de cartes Apple-style — PARTIE 4/9 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-apple-cards-carousel-demo-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-apple-cards-carousel-demo-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+  IconPlayerTrackNext, IconPlayerTrackPrev, IconSearch, IconSignature, IconSquareRoundedX, IconTable, IconTableColumn,
+  IconTerminal, IconTerminal2, IconUpload, IconVolume, IconVolume2, IconVolume3, IconWorld, IconX, GoCopilot
+} = window.TablerIcons;
+const IconContainer_Tabler = window.TablerIcons.IconContainer;
+const Icon_Tabler = window.TablerIcons.Icon;
+function Toaster(props) { return null; }
+function toast(msg) { try { console.log("[toast]", msg); } catch(e){} }
+toast.success = function(msg) { try { console.log("[toast:success]", msg); } catch(e){} };
+toast.error = function(msg) { try { console.log("[toast:error]", msg); } catch(e){} };
+function reactElementToJSXString(el) { return "<Component />"; }
+const LabelPrimitive = {
+  Root: forwardRef(function(props, ref) {
+    return React.createElement("label", Object.assign({ref: ref}, props));
+  })
+};
+LabelPrimitive.Root.displayName = "LabelPrimitive.Root";
+function ButtonsCard({ children, onClick }) {
   return React.createElement("div", {
     onClick: onClick,
     className: "flex flex-col items-center justify-center gap-4 p-8 rounded-2xl border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-900 transition cursor-pointer"
@@ -61,44 +78,5 @@ function Particles(props) {
 function cn(...args) {
   var classes = args.flat(Infinity).filter(Boolean).map(function(a) {
     if (typeof a === "string") return a;
-    if (typeof a === "object" && a !== null) return Object.keys(a).filter(function(k){return a[k];}).join(" ");
-    return "";
-  }).join(" ").split(" ").filter(Boolean);
-  // Minimal tailwind-merge-like conflict resolution: within mutually-exclusive
-  // utility groups (position, inset/top/right/bottom/left, display, h-/w-/min-h-/
-  // min-w-/max-h-/max-w-, z-index, overflow), the LAST class wins, matching
-  // real tailwind-merge/cn() semantics instead of relying on generated-CSS
-  // source order (which silently breaks absolute-positioned overlays).
-  var groups = [
-    /^(static|fixed|absolute|relative|sticky)$/,
-    /^inset-/, /^inset-(x|y)-/,
-    /^top-/, /^right-/, /^bottom-/, /^left-/,
-    /^(hidden|block|inline|inline-block|flex|inline-flex|grid|inline-grid|table|contents)$/,
-    /^h-/, /^min-h-/, /^max-h-/,
-    /^w-/, /^min-w-/, /^max-w-/,
-    /^z-/,
-    /^overflow-/, /^overflow-x-/, /^overflow-y-/,
-  ];
-  var seen = {};
-  var order = [];
-  for (var ci = 0; ci < classes.length; ci++) {
-    var c = classes[ci];
-    var m = c.match(/^([a-z0-9-]+:)+/i);
-    var prefix = m ? m[0] : "";
-    var base = c.slice(prefix.length);
-    var gi = null;
-    for (var i = 0; i < groups.length; i++) {
-      if (groups[i].test(base)) { gi = i; break; }
-    }
-    var key = gi !== null ? (prefix + "#g" + gi) : c;
-    if (gi !== null && seen.hasOwnProperty(key)) {
-      order[seen[key]] = c;
-    } else {
-      seen[key] = order.length;
-      order.push(c);
-    }
-  }
-  return order.join(" ");
-}
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-apple-cards-carousel-demo-p5.txt

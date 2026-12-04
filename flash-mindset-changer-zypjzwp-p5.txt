@@ -1,7 +1,75 @@
-# AK DESIGN — SITE FLASH Egg Runner — Game UI — PARTIE 5/8 (suite directe de flash-mindset-changer-zypjzwp-p4.txt)
+# AK DESIGN — SITE FLASH Egg Runner — Game UI — PARTIE 5/9 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+  if (obstacle.isGroup) {
+    // already set
+  } else {
+    obstacle.castShadow = true;
+  }
+
+  obstacle.userData = { type: 'obstacle', lane, active: true };
+  scene.add(obstacle);
+  return obstacle;
+}
+
+function createCoin(lane, z) {
+  const geo = new THREE.CylinderGeometry(0.25, 0.25, 0.08, 16);
+  const coin = new THREE.Mesh(geo, matCoin);
+  coin.name = `coin_${z}_${lane}`;
+  coin.position.set(gameState.lanes[lane], 1.0, z);
+  coin.rotation.x = Math.PI / 2;
+  coin.castShadow = true;
+  coin.userData = { type: 'coin', lane, active: true };
+  scene.add(coin);
+  return coin;
+}
+
+// Spawn initial obstacles and coins
+function spawnRow(z) {
+  const hasObstacle = Math.random() > 0.3;
+  const hasCoin = Math.random() > 0.4;
+
+  if (hasObstacle) {
+    const lane = Math.floor(Math.random() * 3);
+    gameState.obstaclePool.push(createObstacle(lane, z));
+
+    if (hasCoin) {
+      let coinLane;
+      do { coinLane = Math.floor(Math.random() * 3); } while (coinLane === lane);
+      gameState.coinPool.push(createCoin(coinLane, z));
+    }
+  } else if (hasCoin) {
+    const coinLane = Math.floor(Math.random() * 3);
+    // Coin row
+    for (let cz = 0; cz < 3; cz++) {
+      gameState.coinPool.push(createCoin(coinLane, z - cz * 1.2));
+    }
+  }
+}
+
+for (let z = -15; z > -100; z -= 5) {
+  spawnRow(z);
+}
+
+let nextSpawnZ = -100;
+
+// ============== PARTICLE SYSTEM ==============
+const particleCount = 50;
+const particleGeo = new THREE.BufferGeometry();
+const particlePositions = new Float32Array(particleCount * 3);
+const particleSizes = new Float32Array(particleCount);
+const particles = [];
+
+for (let i = 0; i < particleCount; i++) {
+  particlePositions[i * 3] = 0;
+  particlePositions[i * 3 + 1] = -10;
+  particlePositions[i * 3 + 2] = 0;
+  particleSizes[i] = 0;
+  particles.push({ active: false, velocity: new THREE.Vector3(), life: 0 });
+}
+
+particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
 particleGeo.setAttribute('size', new THREE.BufferAttribute(particleSizes, 1));
 
 const particleMat = new THREE.PointsMaterial({
@@ -52,71 +120,5 @@ function updateParticles(dt) {
         particleSizes[i] = 0;
       } else {
         posArr[i * 3] += particles[i].velocity.x * dt;
-        posArr[i * 3 + 1] += particles[i].velocity.y * dt;
-        posArr[i * 3 + 2] += particles[i].velocity.z * dt;
-        particles[i].velocity.y -= 5 * dt;
-        particleSizes[i] = 0.15 * particles[i].life;
-      }
-    }
-  }
-  particleGeo.attributes.position.needsUpdate = true;
-  particleGeo.attributes.size.needsUpdate = true;
-}
-
-// ============== UI ==============
-const uiContainer = document.createElement('div');
-uiContainer.id = 'gameUI';
-uiContainer.style.cssText = `
-  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-  pointer-events: none; font-family: 'Inter', sans-serif;
-  z-index: 100;
-`;
-document.body.appendChild(uiContainer);
-
-// Score display
-const scoreDiv = document.createElement('div');
-scoreDiv.id = 'scoreDisplay';
-scoreDiv.style.cssText = `
-  position: absolute; top: 16px; left: 16px;
-  background: rgba(0,0,0,0.5); color: white;
-  padding: 10px 20px; border-radius: 12px;
-  font-size: 16px; backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.1);
-`;
-uiContainer.appendChild(scoreDiv);
-
-// Coin display
-const coinDiv = document.createElement('div');
-coinDiv.id = 'coinDisplay';
-coinDiv.style.cssText = `
-  position: absolute; top: 16px; right: 16px;
-  background: rgba(0,0,0,0.5); color: #FFD700;
-  padding: 10px 20px; border-radius: 12px;
-  font-size: 16px; backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,215,0,0.2);
-`;
-uiContainer.appendChild(coinDiv);
-
-// Start screen
-const startScreen = document.createElement('div');
-startScreen.id = 'startScreen';
-startScreen.style.cssText = `
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: rgba(0,0,0,0.4); backdrop-filter: blur(5px);
-  pointer-events: auto;
-`;
-startScreen.innerHTML = `
-  <div style="text-align: center;">
-    <div style="font-size: 48px; margin-bottom: 8px;">🥚</div>
-    <h1 style="color: white; font-size: 32px; margin: 0 0 8px 0; font-weight: 700;">蛋仔跑酷</h1>
-    <p style="color: rgba(255,255,255,0.7); font-size: 14px; margin: 0 0 24px 0;">Egg Party Runner</p>
-    <div style="
-      background: rgba(255,255,255,0.15); color: white; padding: 14px 40px;
-      border-radius: 12px; font-size: 18px; cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.2);
-      transition: all 0.2s;
-    " id="startBtn"
-    onmouseover="this.style.background='rgba(255,255,255,0.25)'"
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p6.txt

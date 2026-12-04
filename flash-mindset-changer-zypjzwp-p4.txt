@@ -1,7 +1,54 @@
-# AK DESIGN — SITE FLASH Egg Runner — Game UI — PARTIE 4/8 (suite directe de flash-mindset-changer-zypjzwp-p3.txt)
+# AK DESIGN — SITE FLASH Egg Runner — Game UI — PARTIE 4/9 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+  const heights = [1.5, 2.2, 2.8];
+  sizes.forEach((s, i) => {
+    const leafGeo = new THREE.SphereGeometry(s, 8, 8);
+    const leaf = new THREE.Mesh(leafGeo, matTree);
+    leaf.name = `leaf_${x}_${z}_${i}`;
+    leaf.position.y = heights[i];
+    leaf.castShadow = true;
+    group.add(leaf);
+  });
+
+  group.position.set(x, 0, z);
+  scene.add(group);
+  return group;
+}
+
+function createFlower(x, z) {
+  const group = new THREE.Group();
+  group.name = `flower_${x}_${z}`;
+
+  const stemGeo = new THREE.CylinderGeometry(0.02, 0.02, 0.4, 6);
+  const stem = new THREE.Mesh(stemGeo, new THREE.MeshStandardMaterial({ color: 0x4CAF50 }));
+  stem.name = `stem_${x}_${z}`;
+  stem.position.y = 0.2;
+  group.add(stem);
+
+  const colors = [0xFF69B4, 0xFFD700, 0xFF6B6B, 0x87CEEB, 0xDDA0DD];
+  const fColor = colors[Math.floor(Math.random() * colors.length)];
+  const petalGeo = new THREE.SphereGeometry(0.1, 8, 8);
+  const petalMat = new THREE.MeshStandardMaterial({ color: fColor });
+  for (let i = 0; i < 5; i++) {
+    const petal = new THREE.Mesh(petalGeo, petalMat);
+    petal.name = `petal_${x}_${z}_${i}`;
+    const angle = (i / 5) * Math.PI * 2;
+    petal.position.set(Math.cos(angle) * 0.1, 0.45, Math.sin(angle) * 0.1);
+    petal.scale.set(1, 0.7, 1);
+    group.add(petal);
+  }
+
+  group.position.set(x, 0, z);
+  scene.add(group);
+  return group;
+}
+
+function createCloud(x, y, z) {
+  const group = new THREE.Group();
+  group.name = `cloud_${x}_${z}`;
+
   const positions = [
     [0, 0, 0], [0.6, 0.1, 0], [-0.5, 0.1, 0.1],
     [0.2, 0.3, 0], [-0.2, 0.25, -0.1]
@@ -71,73 +118,5 @@ function createObstacle(lane, z) {
   obstacle.name = `obstacle_${z}_${lane}`;
   obstacle.position.x = gameState.lanes[lane];
   obstacle.position.z = z;
-  if (obstacle.isGroup) {
-    // already set
-  } else {
-    obstacle.castShadow = true;
-  }
-
-  obstacle.userData = { type: 'obstacle', lane, active: true };
-  scene.add(obstacle);
-  return obstacle;
-}
-
-function createCoin(lane, z) {
-  const geo = new THREE.CylinderGeometry(0.25, 0.25, 0.08, 16);
-  const coin = new THREE.Mesh(geo, matCoin);
-  coin.name = `coin_${z}_${lane}`;
-  coin.position.set(gameState.lanes[lane], 1.0, z);
-  coin.rotation.x = Math.PI / 2;
-  coin.castShadow = true;
-  coin.userData = { type: 'coin', lane, active: true };
-  scene.add(coin);
-  return coin;
-}
-
-// Spawn initial obstacles and coins
-function spawnRow(z) {
-  const hasObstacle = Math.random() > 0.3;
-  const hasCoin = Math.random() > 0.4;
-
-  if (hasObstacle) {
-    const lane = Math.floor(Math.random() * 3);
-    gameState.obstaclePool.push(createObstacle(lane, z));
-
-    if (hasCoin) {
-      let coinLane;
-      do { coinLane = Math.floor(Math.random() * 3); } while (coinLane === lane);
-      gameState.coinPool.push(createCoin(coinLane, z));
-    }
-  } else if (hasCoin) {
-    const coinLane = Math.floor(Math.random() * 3);
-    // Coin row
-    for (let cz = 0; cz < 3; cz++) {
-      gameState.coinPool.push(createCoin(coinLane, z - cz * 1.2));
-    }
-  }
-}
-
-for (let z = -15; z > -100; z -= 5) {
-  spawnRow(z);
-}
-
-let nextSpawnZ = -100;
-
-// ============== PARTICLE SYSTEM ==============
-const particleCount = 50;
-const particleGeo = new THREE.BufferGeometry();
-const particlePositions = new Float32Array(particleCount * 3);
-const particleSizes = new Float32Array(particleCount);
-const particles = [];
-
-for (let i = 0; i < particleCount; i++) {
-  particlePositions[i * 3] = 0;
-  particlePositions[i * 3 + 1] = -10;
-  particlePositions[i * 3 + 2] = 0;
-  particleSizes[i] = 0;
-  particles.push({ active: false, velocity: new THREE.Vector3(), life: 0 });
-}
-
-particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p5.txt

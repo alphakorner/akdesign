@@ -1,11 +1,38 @@
-# AK DESIGN — COMPOSANT Éditeur de texte riche — PARTIE 5/7 (suite directe de comp-alphakorner-kibo-editor-p4.txt)
+# AK DESIGN — COMPOSANT Éditeur de texte riche — PARTIE 5/8 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-editor-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-editor-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<button class="kib-ed-ai-btn" id="ed-ai-btn" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+Demander à l'IA
+</button>
+</div>
+<div class="kib-ed-body-wrap">
+<div class="kib-ed-body" id="ed-body" contenteditable="true" data-placeholder="Écrivez quelque chose, ou tapez / pour les commandes…">
+<h1>Bienvenue dans l'éditeur Alpha Korner</h1>
+<p>Ceci est un <strong>éditeur de texte riche</strong> entièrement fonctionnel, construit en <em>JavaScript vanilla</em> — sans React, sans Tiptap, sans dépendance. Sélectionnez ce texte pour voir la barre d'outils réagir.</p>
+<h2>Fonctionnalités</h2>
+<ul>
+<li>Mise en forme : gras, italique, souligné, barré</li>
+<li>Titres, listes, citations, blocs de code</li>
+<li>Liens et alignement de paragraphe</li>
+</ul>
+<blockquote>Tapez « / » en début de ligne pour ouvrir le menu de commandes rapides.</blockquote><pre><code>function alphaKorner() {
+  return "prêt à écrire";
+}</code></pre><p>Bon écriture ✍️</p>
+</div>
+<div class="kib-link-pop" id="ed-link-pop">
+<input type="text" id="ed-link-input" placeholder="https://exemple.com">
+<button id="ed-link-apply">Appliquer</button>
+</div>
+<div class="kib-slash-menu" id="ed-slash-menu"></div>
+<div class="kib-ai-menu" id="ed-ai-menu"></div>
+</div>
+<div class="kib-ed-footer">
+<span id="ed-wordcount">0 mot · 0 caractère</span>
 <span>Alpha Korner · éditeur autonome</span>
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var body=document.getElementById("ed-body"),toolbar=document.getElementById("ed-toolbar"),blockSelect=document.getElementById("ed-block-select"),wordcountEl=document.getElementById("ed-wordcount"),linkPop=document.getElementById("ed-link-pop"),linkInput=document.getElementById("ed-link-input"),linkApplyBtn=document.getElementById("ed-link-apply"),linkBtn=document.getElementById("ed-link-btn"),slashMenu=document.getElementById("ed-slash-menu"),aiMenu=document.getElementById("ed-ai-menu"),aiBtn=document.getElementById("ed-ai-btn"),savedRange=null;function saveSelection(){var sel=window.getSelection();sel&&sel.rangeCount>0&&body.contains(sel.anchorNode)&&(savedRange=sel.getRangeAt(0).cloneRange())}function restoreSelection(){if(savedRange){var sel=window.getSelection();sel.removeAllRanges(),sel.addRange(savedRange)}}body.addEventListener("mouseup",saveSelection),body.addEventListener("keyup",saveSelection),body.addEventListener("focus",function(){savedRange||saveSelection()}),toolbar.querySelectorAll(".kib-ed-btn[data-cmd]").forEach(function(btn){btn.addEventListener("click",function(){body.focus(),restoreSelection(),document.execCommand(btn.getAttribute("data-cmd"),!1,null),saveSelection(),updateToolbarState(),updateWordCount()})}),blockSelect.addEventListener("change",function(){body.focus(),restoreSelection();var v=blockSelect.value;v==="pre"?applyCodeBlock():document.execCommand("formatBlock",!1,v==="p"?"P":v.toUpperCase()),saveSelection()});function applyCodeBlock(){var sel=window.getSelection();if(!(!sel||sel.rangeCount===0)){var range=sel.getRangeAt(0),text=range.toString()||"// votre code ici",pre=document.createElement("pre"),code=document.createElement("code");code.textContent=text,pre.appendChild(code),range.deleteContents(),range.insertNode(pre);var p=document.createElement("p");p.innerHTML="<br>",pre.parentNode.insertBefore(p,pre.nextSibling)}}function updateToolbarState(){["bold","italic","underline","strikeThrough","insertUnorderedList","insertOrderedList","justifyLeft","justifyCenter","justifyRight"].forEach(function(cmd){var btn=toolbar.querySelector('[data-cmd="'+cmd+'"]');if(btn){var active=!1;try{active=document.queryCommandState(cmd)}catch{}btn.classList.toggle("kib-active",active)}})}document.addEventListener("selectionchange",function(){(document.activeElement===body||body.contains(document.activeElement))&&updateToolbarState()}),linkBtn.addEventListener("click",function(){saveSelection();var rect=linkBtn.getBoundingClientRect(),wrapRect=body.parentElement.getBoundingClientRect();linkPop.style.top=rect.bottom-wrapRect.top+6+"px",linkPop.style.left="8px",linkPop.classList.add("kib-show"),linkInput.value="",linkInput.focus()});function applyLink(){var url=linkInput.value.trim();url&&(body.focus(),restoreSelection(),document.execCommand("createLink",!1,url),linkPop.classList.remove("kib-show"),updateWordCount())}linkApplyBtn.addEventListener("click",applyLink),linkInput.addEventListener("keydown",function(e){e.key==="Enter"&&(e.preventDefault(),applyLink()),e.key==="Escape"&&linkPop.classList.remove("kib-show")}),document.addEventListener("click",function(e){!linkPop.contains(e.target)&&e.target!==linkBtn&&linkPop.classList.remove("kib-show")});function updateWordCount(){var text=body.innerText||"",trimmed=text.trim(),words=trimmed.length?trimmed.split(/\s+/).length:0,chars=text.replace(/\n+/g,"").length;wordcountEl.textContent=words+(words===1?" mot":" mots")+" \xB7 "+chars+(chars===1?" caract\xE8re":" caract\xE8res")}body.addEventListener("input",function(){updateWordCount(),checkSlashTrigger()}),updateWordCount();var SLASH_ITEMS=[{title:"Titre 1",desc:"Grand titre de section",icon:"H1",action:function(){document.execCommand("formatBlock",!1,"H1")}},{title:"Titre 2",desc:"Titre de sous-section",icon:"H2",action:function(){document.execCommand("formatBlock",!1,"H2")}},{title:"Titre 3",desc:"Petit titre",
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-editor-p6.txt

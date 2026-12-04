@@ -1,53 +1,7 @@
-# AK DESIGN — COMPOSANT Formulaire Profil Utilisateur — PARTIE 49/49 (suite directe de comp-shadcnspace-forms-01-p48.txt)
+# AK DESIGN — COMPOSANT Formulaire Profil Utilisateur — PARTIE 49/56 (suite directe de https://alphakorner.github.io/akdesign/comp-shadcnspace-forms-01-p48.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-shadcnspace-forms-01-p50.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-,alt:"user-profile",className:"w-30 h-30 rounded-full mx-auto"}),(0,import_jsx_runtime12.jsxs)("div",{className:"flex flex-col items-center",children:[(0,import_jsx_runtime12.jsx)("h5",{className:"text-primary text-base font-medium",children:"Sunil Joshi"}),(0,import_jsx_runtime12.jsx)("p",{className:"text-sm text-muted-foreground font-normal",children:"UI/UX Designer"})]})]})})]})}),(0,import_jsx_runtime12.jsxs)(CardFooter,{className:"[.border-t]:pt-5 py-5 px-6 border-t border-border flex sm:flex-row flex-col justify-between sm:items-center items-start gap-5 bg-card",children:[(0,import_jsx_runtime12.jsx)("p",{className:"text-muted-foreground text-sm font-normal",children:"Last updated: 17 Jan, 2026"}),(0,import_jsx_runtime12.jsxs)("div",{className:"flex gap-3 items-center",children:[(0,import_jsx_runtime12.jsx)(Button,{variant:"outline",className:"rounded-lg cursor-pointer h-9 shadow-xs",children:"Cancel"}),(0,import_jsx_runtime12.jsx)(Button,{className:"rounded-lg cursor-pointer h-9 hover:bg-primary/80",children:"Save Changes"})]})]})]})]})})}),profile_form_default=ProfileForm,import_jsx_runtime13=__toESM(require_jsx_runtime());function Shell(){return(0,import_jsx_runtime13.jsx)("div",{className:"min-h-screen w-full flex items-center justify-center bg-background",children:(0,import_jsx_runtime13.jsx)(profile_form_default,{})})}var root=import_client.default.createRoot(document.getElementById("root"));root.render(import_react2.default.createElement(Shell))})();/*! Bundled license information:
-
-react/cjs/react.production.min.js:
-  (**
-   * @license React
-   * react.production.min.js
-   *
-   * Copyright (c) Facebook, Inc. and its affiliates.
-   *
-   * This source code is licensed under the MIT license found in the
-   * LICENSE file in the root directory of this source tree.
-   *)
-
-scheduler/cjs/scheduler.production.min.js:
-  (**
-   * @license React
-   * scheduler.production.min.js
-   *
-   * Copyright (c) Facebook, Inc. and its affiliates.
-   *
-   * This source code is licensed under the MIT license found in the
-   * LICENSE file in the root directory of this source tree.
-   *)
-
-react-dom/cjs/react-dom.production.min.js:
-  (**
-   * @license React
-   * react-dom.production.min.js
-   *
-   * Copyright (c) Facebook, Inc. and its affiliates.
-   *
-   * This source code is licensed under the MIT license found in the
-   * LICENSE file in the root directory of this source tree.
-   *)
-
-react/cjs/react-jsx-runtime.production.min.js:
-  (**
-   * @license React
-   * react-jsx-runtime.production.min.js
-   *
-   * Copyright (c) Facebook, Inc. and its affiliates.
-   *
-   * This source code is licensed under the MIT license found in the
-   * LICENSE file in the root directory of this source tree.
-   *)
-*/}catch(e){document.getElementById("root").innerHTML='<pre style="color:#dc2626;padding:2rem;white-space:pre-wrap;">'+(e&&e.stack||e)+"</pre>",console.error(e)}
-</script></body>
-</html>
-===== FIN DU CODE =====
-<<<FIN
+eLayoutEffect2;function useControllableState({prop,defaultProp,onChange=__name7(()=>{},"onChange"),caller}){const[uncontrolledProp,setUncontrolledProp,onChangeRef]=useUncontrolledState({defaultProp,onChange}),isControlled=prop!==void 0,value=isControlled?prop:uncontrolledProp;if(IS_DEVELOPMENT){const isControlledRef=React7.useRef(prop!==void 0);React7.useEffect(()=>{const wasControlled=isControlledRef.current;wasControlled!==isControlled&&console.warn(`${caller} is changing from ${wasControlled?"controlled":"uncontrolled"} to ${isControlled?"controlled":"uncontrolled"}. Components should not switch from controlled to uncontrolled (or vice versa). Decide between using a controlled or uncontrolled value for the lifetime of the component.`),isControlledRef.current=isControlled},[isControlled,caller])}const setValue=React7.useCallback(nextValue=>{if(isControlled){const value2=isFunction(nextValue)?nextValue(prop):nextValue;value2!==prop&&onChangeRef.current?.(value2)}else setUncontrolledProp(nextValue)},[isControlled,prop,setUncontrolledProp,onChangeRef]);return[value,setValue]}__name7(useControllableState,"useControllableState");function useUncontrolledState({defaultProp,onChange}){const[value,setValue]=React7.useState(defaultProp),prevValueRef=React7.useRef(value),onChangeRef=React7.useRef(onChange);return useInsertionEffect(()=>{onChangeRef.current=onChange},[onChange]),React7.useEffect(()=>{prevValueRef.current!==value&&(onChangeRef.current?.(value),prevValueRef.current=value)},[value,prevValueRef]),[value,setValue,onChangeRef]}__name7(useUncontrolledState,"useUncontrolledState");function isFunction(value){return typeof value=="function"}__name7(isFunction,"isFunction");var SYNC_STATE=Symbol("RADIX:SYNC_STATE");function useControllableStateReducer(reducer,userArgs,initialArg,init){const{prop:controlledState,defaultProp,onChange:onChangeProp,caller}=userArgs,isControlled=controlledState!==void 0,onChange=useEffectEvent(onChangeProp);if(IS_DEVELOPMENT){const isControlledRef=React22.useRef(controlledState!==void 0);React22.useEffect(()=>{const wasControlled=isControlledRef.current;wasControlled!==isControlled&&console.warn(`${caller} is changing from ${wasControlled?"controlled":"uncontrolled"} to ${isControlled?"controlled":"uncontrolled"}. Components should not switch from controlled to uncontrolled (or vice versa). Decide between using a controlled or uncontrolled value for the lifetime of the component.`),isControlledRef.current=isControlled},[isControlled,caller])}const args=[{...initialArg,state:defaultProp}];init&&args.push(init);const[internalState,dispatch]=React22.useReducer((state2,action)=>{if(action.type===SYNC_STATE)return{...state2,state:action.state};const next=reducer(state2,action);return isControlled&&!Object.is(next.state,state2.state)&&onChange(next.state),next},...args),uncontrolledState=internalState.state,prevValueRef=React22.useRef(uncontrolledState);React22.useEffect(()=>{prevValueRef.current!==uncontrolledState&&(prevValueRef.current=uncontrolledState,isControlled||onChange(uncontrolledState))},[uncontrolledState,prevValueRef,isControlled]);const state=React22.useMemo(()=>controlledState!==void 0?{...internalState,state:controlledState}:internalState,[internalState,controlledState]);return React22.useEffect(()=>{isControlled&&!Object.is(controlledState,internalState.state)&&dispatch({type:SYNC_STATE,state:controlledState})},[controlledState,internalState.state,isControlled]),[state,dispatch]}__name7(useControllab
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-shadcnspace-forms-01-p50.txt

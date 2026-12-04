@@ -1,0 +1,9 @@
+# AK DESIGN — COMPOSANT Dashboard with Revenue and Customers — PARTIE 11/11 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dashboard-01-p10.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+,Math.min(totalPages,custState.page+1),{disabled:custState.page===totalPages}))}custSearch.addEventListener("input",function(){custState.query=custSearch.value,custState.page=1,renderCustomers()}),document.getElementById("blkFilterBtn").addEventListener("click",function(e){e.stopPropagation(),filterWrap.classList.toggle("open")}),document.addEventListener("click",function(e){filterWrap.contains(e.target)||filterWrap.classList.remove("open");var openDd=document.querySelector(".blk-dropdown.open");openDd&&!openDd.contains(e.target)&&openDd.classList.remove("open");var toggle=e.target.closest(".blk-dots");document.querySelectorAll(".blk-dropdown.open").forEach(function(dd){dd.contains(e.target)||dd.classList.remove("open")}),toggle&&toggle.closest(".blk-dropdown").classList.toggle("open")}),document.getElementById("blkExportBtn").addEventListener("click",function(){var rows=filteredCustomers(),header=["Client","E-mail","Inscrit le","Forfait","Statut"],csv=[header].concat(rows.map(function(c){return[c.name,c.email,c.signedUp,c.plan,c.status]})).map(function(row){return row.map(function(v){return'"'+String(v).replace(/"/g,'""')+'"'}).join(",")}).join(`
+`),blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url,link.download="clients.csv",link.click(),URL.revokeObjectURL(url)}),renderFilterMenu(),renderCustomers()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

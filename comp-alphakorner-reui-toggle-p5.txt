@@ -1,14 +1,29 @@
-# AK DESIGN — COMPOSANT Toggle reui — bouton bascule complet — PARTIE 5/5 (suite directe de comp-alphakorner-reui-toggle-p4.txt)
+# AK DESIGN — COMPOSANT Toggle reui — bouton bascule complet — PARTIE 5/6 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-toggle-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-toggle-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" hidden><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M23 9 17 15M17 9l6 6"/></svg>
+<span class="lbl">Son</span>
+</button>
+</div>
+<div class="card">
+<p class="card-title">Avec badge de notification</p>
+<button type="button" class="reui-toggle t-notif" data-variant="default" data-size="default" aria-pressed="false" aria-label="Notifications">
+<span class="rel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8a6 6 0 1 1 12 0c0 3 1 4 1 6H5c0-2 1-3 1-6Z"/><path d="M9.5 18a2.5 2.5 0 0 0 5 0"/></svg><span class="badge-count">3</span></span>
+</button>
+</div>
+<div class="card">
+<p class="card-title">Avec info-bulle (épingler à la sidebar)</p>
+<span class="tip-wrap" style="position:relative;display:inline-flex">
+<button type="button" class="reui-toggle" data-variant="outline" data-size="default" aria-pressed="false" aria-label="Épingler" id="pinToggle">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 17v5M8 3h8l-1 6 3 3v2H6v-2l3-3-1-6Z"/></svg>
+</button>
+<span class="tip-bubble" style="position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--foreground);color:var(--background);
 font-size:11.5px;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;box-shadow:0 4px 10px rgba(0,0,0,.15)">Épingler à la sidebar</span>
 </span>
 </div>
 </div>
 </section>
 <footer>reui — port statique HTML/CSS/JS · composant Toggle</footer>
-</div><script>(function(){"use strict";var root=document.documentElement;document.getElementById("themeBtn").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current?current==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}document.querySelectorAll(".reui-toggle").forEach(function(btn){btn.addEventListener("click",function(){if(!btn.disabled){var pressed=btn.getAttribute("aria-pressed")==="true";btn.setAttribute("aria-pressed",String(!pressed))}})});var playToggle=document.getElementById("playToggle");document.getElementById("variantSeg").addEventListener("click",function(e){var b=e.target.closest("button");b&&(this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))}),playToggle.setAttribute("data-variant",b.dataset.v))}),document.getElementById("sizeSeg").addEventListener("click",function(e){var b=e.target.closest("button");b&&(this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))}),playToggle.setAttribute("data-size",b.dataset.s))});var bm=document.querySelector(".t-bookmark");bm&&bm.addEventListener("click",function(){var on=bm.getAttribute("aria-pressed")==="true";bm.querySelector("span").textContent=on?"Enregistr\xE9":"Enregistrer"});var like=document.querySelector(".t-like");like&&like.addEventListener("click",function(){var on=like.getAttribute("aria-pressed")==="true",base=parseInt(like.dataset.count,10);like.querySelector(".c").textContent=on?base+1:base});var mute=document.querySelector(".t-mute");mute&&mute.addEventListener("click",function(){var on=mute.getAttribute("aria-pressed")==="true";mute.querySelector(".on").hidden=on,mute.querySelector(".off").hidden=!on,mute.querySelector(".lbl").textContent=on?"Muet":"Son"});var notif=document.querySelector(".t-notif");notif&&notif.addEventListener("click",function(){var on=notif.getAttribute("aria-pressed")==="true",badge=notif.querySelector(".badge-count");badge&&(badge.style.display=on?"none":"flex")});var pinToggle=document.getElementById("pinToggle");if(pinToggle){var bubble=pinToggle.parentElement.querySelector(".tip-bubble");pinToggle.addEventListener("mouseenter",function(){bubble.style.opacity="1"}),pinToggle.addEventListener("mouseleave",function(){bubble.style.opacity="0"}),pinToggle.addEventListener("focus",function(){bubble.style.opacity="1"}),pinToggle.addEventListener("blur",function(){bubble.style.opacity="0"})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-toggle-p6.txt

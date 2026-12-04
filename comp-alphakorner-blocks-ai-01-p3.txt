@@ -1,7 +1,18 @@
-# AK DESIGN — COMPOSANT Chat IA avec saisie vocale — PARTIE 3/8 (suite directe de comp-alphakorner-blocks-ai-01-p2.txt)
+# AK DESIGN — COMPOSANT Chat IA avec saisie vocale — PARTIE 3/9 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-ai-01-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-ai-01-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+.blk-dropdown-menu{position:absolute;top:calc(100% + 6px);left:0;min-width:220px;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px -12px rgba(0,0,0,.28);padding:6px;z-index:40;display:none;}
+.blk-dropdown.open .blk-dropdown-menu{display:block;}
+.blk-dropdown-menu.align-end{left:auto;right:0;}
+.blk-dropdown-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;font-size:12.8px;cursor:pointer;color:var(--foreground);}
+.blk-dropdown-item:hover{background:var(--muted);}
+.blk-dropdown-item svg{width:16px;height:16px;color:var(--muted-foreground);flex:none;}
+.blk-dropdown-label{padding:6px 10px 2px;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);}
+.blk-dropdown-sep{height:1px;background:var(--border);margin:5px 4px;}
+.blk-switch{position:relative;width:30px;height:18px;border-radius:999px;background:var(--border);border:none;cursor:pointer;flex:none;transition:background-color .15s;}
+.blk-switch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s;}
+.blk-switch.on{background:var(--primary);}
 .blk-switch.on::after{transform:translateX(12px);}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
 
@@ -27,26 +38,5 @@
 .blk-typing span:nth-child(2){animation-delay:.15s;}
 .blk-typing span:nth-child(3){animation-delay:.3s;}
 @keyframes blkBounce{0%,80%,100%{transform:translateY(0);opacity:.5;}40%{transform:translateY(-4px);opacity:1;}}
-.blk-suggest-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
-.blk-suggest{border:1px solid var(--border);background:var(--background);border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--foreground);cursor:pointer;font-family:var(--font);}
-.blk-suggest:hover{background:var(--muted);}
-
-.blk-ai01-hero{text-align:center;margin:8px 0 26px;}
-.blk-ai01-hero h2{font-size:26px;font-weight:600;margin:0;letter-spacing:-.01em;}
-
-</style></head>
-<body>
-<button class="blk-btn blk-btn-outline" id="themeToggle" type="button" style="position:absolute;top:24px;right:16px;" title="Basculer le theme">🌙</button>
-<div class="reui-wrap">
-<div class="reui-page-header"><h1>AI Chat avec saisie vocale</h1><p>Composeur de chat façon ChatGPT : zone de texte extensible, menu de pièces jointes, bouton micro avec état d'enregistrement animé et bouton d'envoi qui apparaît dès qu'un texte est saisi.</p></div>
-<div class="reui-section">
-<h2>Composeur principal</h2>
-<p class="reui-section-desc">Tapez un message et appuyez sur Entrée ou cliquez sur Envoyer. Le bouton micro bascule un état visuel d'enregistrement (pulsation rouge) sans capter de son.</p>
-<div class="reui-panel">
-<div class="blk-ai01-hero"><h2>Comment puis-je vous aider aujourd'hui ?</h2></div>
-<form class="blk-composer" id="ai01Form">
-<input type="file" id="ai01File" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;">
-<div class="blk-composer-row">
-<div class="blk-dropdown" id="ai01AttachDd">
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-ai-01-p4.txt

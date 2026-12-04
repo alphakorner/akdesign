@@ -1,7 +1,151 @@
-# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 7/16 (suite directe de flash-jerora98-zybvvza-p6.txt)
+# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 7/18 (suite directe de https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p6.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+	font-size: 13px;
+	border-left: 1px solid var(--border);
+	border-right: 1px solid var(--border);
+	line-height: 28px;
+}
+.cart-item__right {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 10px;
+}
+.cart-item__price {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: 17px;
+}
+.cart-item__remove {
+	background: none;
+	border: none;
+	cursor: pointer;
+	font-family: var(--mono);
+	font-size: 12px;
+	color: var(--muted);
+	transition: color 0.15s;
+}
+.cart-item__remove:hover {
+	color: var(--red);
+}
+
+.drawer__foot {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 20px 24px;
+	border-top: 2px solid var(--black);
+	background: var(--grey);
+}
+.drawer__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-family: var(--mono);
+	font-size: 12px;
+	letter-spacing: 0.06em;
+	color: var(--muted);
+}
+.drawer__row--tax {
+	font-size: 10px;
+}
+.drawer__row strong {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: 26px;
+	color: var(--black);
+}
+
+.btn-checkout {
+	width: 100%;
+	padding: 16px;
+	background: var(--black);
+	color: var(--white);
+	font-family: var(--mono);
+	font-size: 12px;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	border: 2px solid var(--black);
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s;
+	font-weight: 500;
+}
+.btn-checkout:hover {
+	background: var(--lime);
+	color: var(--black);
+	border-color: var(--lime);
+}
+
+.btn-clear {
+	width: 100%;
+	padding: 10px;
+	background: none;
+	border: 1px solid var(--border);
+	font-family: var(--mono);
+	font-size: 10px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--muted);
+	cursor: pointer;
+	transition: border-color 0.15s, color 0.15s;
+}
+.btn-clear:hover {
+	border-color: var(--red);
+	color: var(--red);
+}
+
+/* ── MODAL ───────────────────────────────────────────────────────── */
+.modal-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 300;
+	background: rgba(10, 10, 10, 0.7);
+	backdrop-filter: blur(6px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s;
+}
+.modal-backdrop.open {
+	opacity: 1;
+	pointer-events: all;
+}
+
+.modal {
+	background: var(--white);
+	border: 2px solid var(--black);
+	width: 100%;
+	max-width: 860px;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	max-height: 90vh;
+	overflow: hidden;
+	position: relative;
+	transform: translateY(12px) scale(0.98);
+	transition: transform 0.3s;
+}
+.modal-backdrop.open .modal {
+	transform: none;
+}
+
+.modal__close {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	z-index: 2;
+	width: 36px;
+	height: 36px;
+	background: var(--black);
+	color: var(--white);
+	border: none;
+	cursor: pointer;
+	font-family: var(--mono);
+	font-size: 14px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -40,158 +184,5 @@
 .modal__name {
 	font-size: clamp(24px, 3vw, 36px);
 	line-height: 1;
-	letter-spacing: -0.02em;
-}
-.modal__desc {
-	font-size: 13.5px;
-	line-height: 1.72;
-	color: var(--muted);
-}
-.modal__tags {
-	display: flex;
-	gap: 6px;
-	flex-wrap: wrap;
-}
-.tag {
-	font-family: var(--mono);
-	font-size: 9px;
-	letter-spacing: 0.1em;
-	padding: 3px 10px;
-	border: 1px solid var(--grey2);
-	color: var(--muted);
-}
-.modal__opts {
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
-}
-.modal__footer {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 14px;
-	margin-top: auto;
-	padding-top: 16px;
-	border-top: 1px solid var(--border);
-}
-.modal__price {
-	font-family: var(--display);
-	font-weight: 800;
-	font-size: 30px;
-}
-.btn-atc--modal {
-	flex: 1;
-	padding: 13px 18px;
-	background: var(--black);
-	color: var(--white);
-	border: 1.5px solid var(--black);
-	font-family: var(--mono);
-	font-size: 11px;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	cursor: pointer;
-	transition: background 0.15s, color 0.15s;
-}
-.btn-atc--modal:hover {
-	background: var(--lime);
-	color: var(--black);
-	border-color: var(--lime);
-}
-.modal__free {
-	font-family: var(--mono);
-	font-size: 10px;
-	letter-spacing: 0.1em;
-	color: var(--lime-d);
-	font-weight: 500;
-}
-
-/* ── TOAST ───────────────────────────────────────────────────────── */
-.toast {
-	position: fixed;
-	bottom: 24px;
-	left: 50%;
-	transform: translateX(-50%) translateY(12px);
-	background: var(--black);
-	color: var(--lime);
-	padding: 12px 28px;
-	font-family: var(--mono);
-	font-size: 12px;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	border: 1.5px solid var(--lime);
-	opacity: 0;
-	transition: opacity 0.3s, transform 0.3s;
-	z-index: 400;
-	white-space: nowrap;
-}
-.toast--in {
-	opacity: 1;
-	transform: translateX(-50%) translateY(0);
-}
-
-/* ── INFO STRIP ──────────────────────────────────────────────────── */
-.info-strip {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	border-top: 2px solid var(--black);
-	border-bottom: 2px solid var(--black);
-	background: var(--black);
-	color: var(--white);
-}
-.info-item {
-	padding: 32px 28px;
-	border-right: 1px solid rgba(255, 255, 255, 0.08);
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
-}
-.info-item:last-child {
-	border-right: none;
-}
-.info-item__icon {
-	font-size: 22px;
-}
-.info-item__title {
-	font-family: var(--display);
-	font-weight: 800;
-	font-size: 16px;
-	color: var(--lime);
-}
-.info-item__desc {
-	font-family: var(--mono);
-	font-size: 10px;
-	letter-spacing: 0.07em;
-	color: rgba(255, 255, 255, 0.4);
-	line-height: 1.7;
-}
-
-/* ── FOOTER ──────────────────────────────────────────────────────── */
-footer {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 24px 28px;
-	flex-wrap: wrap;
-	gap: 16px;
-	background: var(--black);
-	color: rgba(255, 255, 255, 0.35);
-}
-.foot-logo {
-	font-family: var(--display);
-	font-weight: 800;
-	font-size: 18px;
-	color: var(--white);
-}
-.foot-logo em {
-	color: var(--lime);
-	font-style: normal;
-}
-footer p {
-	font-family: var(--mono);
-	font-size: 10px;
-	letter-spacing: 0.08em;
-}
-.foot-links {
-	display: flex;
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p8.txt

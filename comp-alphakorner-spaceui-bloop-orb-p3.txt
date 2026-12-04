@@ -1,7 +1,8 @@
-# AK DESIGN — COMPOSANT Orbe audio-réactif « Bloop » — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-bloop-orb-p2.txt)
+# AK DESIGN — COMPOSANT Orbe audio-réactif « Bloop » — PARTIE 3/4 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-bloop-orb-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-bloop-orb-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-px}.su-orb-canvas{border-radius:999px;display:block}
+);color:var(--primary-foreground);border-color:transparent}.su-btn.primary:hover{background:color-mix(in srgb,var(--primary) 85%,transparent)}.su-btn:disabled{opacity:.5;cursor:not-allowed}.su-btn svg{width:14px;height:14px;flex-shrink:0}@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}.su-orb-stage{display:flex;align-items:center;justify-content:center;padding:20px}.su-orb-canvas{border-radius:999px;display:block}
 </style></head>
 <body>
 <div class="reui-wrap">
@@ -23,8 +24,5 @@ px}.su-orb-canvas{border-radius:999px;display:block}
 <div class="su-orb-stage"><canvas class="su-orb-canvas" id="orb-canvas" width="440" height="440"></canvas></div>
 </div>
 </div>
-</div><script>(function(){"use strict";var canvas=document.getElementById("orb-canvas"),ctx=canvas.getContext("2d"),stateSel=document.getElementById("orb-state"),sizeRange=document.getElementById("orb-size"),hueRange=document.getElementById("orb-hue"),reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,dpr=Math.min(window.devicePixelRatio||1,2);function applySize(){var s=parseInt(sizeRange.value,10);canvas.style.width=s+"px",canvas.style.height=s+"px",canvas.width=440*dpr,canvas.height=440*dpr,ctx.setTransform(dpr,0,0,dpr,0,0)}applySize(),sizeRange.addEventListener("input",applySize);function hsl(h,s,l,a){return"hsla("+h+","+s+"%,"+l+"%,"+a+")"}var t0=performance.now();function level(state,t){if(state==="speak"){var rhythm=Math.sin(t*4.2)*.5+.5,syll=Math.sin(t*14.8)*.5+.5;return Math.min(1,Math.pow(syll*rhythm,1.4)*.8+.15)}return state==="listen"?.2+(Math.sin(t*3)*.5+.5)*.4:state==="think"?.16+(Math.sin(t*3.6)*.5+.5)*.3:.06+Math.sin(t*1.8)*.05}function draw(now){requestAnimationFrame(draw);var t=(now-t0)/1e3,hueBase=parseInt(hueRange.value,10),lvl=level(stateSel.value,t),w=440,h=440,cx=w/2,cy=h/2;ctx.clearRect(0,0,w,h);var baseR=w*.26,layers=[{hue:hueBase,sat:85,light:58,amp:.1+lvl*.22,speed:1,alpha:.85},{hue:hueBase-20,sat:80,light:45,amp:.08+lvl*.18,speed:1.4,alpha:.6},{hue:hueBase+25,sat:90,light:70,amp:.06+lvl*.16,speed:.8,alpha:.5}];ctx.save(),ctx.filter="blur(14px)",ctx.globalCompositeOperation="lighter",layers.forEach(function(layer,li){ctx.beginPath();for(var pts=24,i=0;i<=pts;i++){var a=i/pts*Math.PI*2,wob=Math.sin(a*3+t*layer.speed+li)*layer.amp+Math.sin(a*5-t*layer.speed*.7)*layer.amp*.4,r=baseR*(1+wob),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.closePath();var g=ctx.createRadialGradient(cx,cy,baseR*.1,cx,cy,baseR*1.3);g.addColorStop(0,hsl(layer.hue,layer.sat,Math.min(90,layer.light+20),layer.alpha)),g.addColorStop(1,hsl(layer.hue,layer.sat,layer.light,0)),ctx.fillStyle=g,ctx.fill()}),ctx.restore()}requestAnimationFrame(draw)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-bloop-orb-p4.txt

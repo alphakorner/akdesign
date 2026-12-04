@@ -1,6 +1,13 @@
-# AK DESIGN — COMPOSANT Bac à sable de code — PARTIE 3/3 (suite directe de comp-alphakorner-kibo-sandbox-p2.txt)
+# AK DESIGN — COMPOSANT Bac à sable de code — PARTIE 3/4 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-sandbox-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-sandbox-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+t-family:ui-monospace,monospace}.kib-sb-dot{display:inline-flex;gap:5px;margin-right:8px}.kib-sb-dot span{width:8px;height:8px;border-radius:999px;background:var(--border);display:inline-block}.kib-sb-preview{flex:1;border:none;width:100%;background:#fff}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Sandbox</h1>
 <p>Port HTML/CSS/JS autonome de <code>kibo-ui/sandbox</code> (Sandpack) — éditeur multi-fichiers (HTML/CSS/JS) à gauche, aperçu live dans une iframe à droite, mise à jour avec un léger debounce.</p>
 </div>
 <div class="reui-section">
@@ -66,8 +73,5 @@ btn.addEventListener("click", () => {
   out.textContent = count + " clic(s)";
 });`,edHtml=document.getElementById("ed-html"),edCss=document.getElementById("ed-css"),edJs=document.getElementById("ed-js");edHtml.value=DEFAULT_HTML,edCss.value=DEFAULT_CSS,edJs.value=DEFAULT_JS;var tabs=document.querySelectorAll(".kib-sb-tab"),editors={html:edHtml,css:edCss,js:edJs};tabs.forEach(function(tab){tab.addEventListener("click",function(){tabs.forEach(function(t){t.removeAttribute("data-active")}),Object.values(editors).forEach(function(ed){ed.removeAttribute("data-active")}),tab.setAttribute("data-active","true"),editors[tab.getAttribute("data-tab")].setAttribute("data-active","true")})});var preview=document.getElementById("sb-preview"),statusEl=document.getElementById("sb-status"),debounceTimer=null;function buildSrcdoc(){return"<!doctype html><html><head><meta charset='utf-8'><style>"+edCss.value+"</style></head><body>"+edHtml.value+`<script>try{
 `+edJs.value+`
-}catch(e){document.body.insertAdjacentHTML('beforeend','<pre style="color:red;font-size:11px;padding:8px;">'+e+'</pre>');}<\/script></body></html>`}function updatePreview(){statusEl.textContent="mise \xE0 jour\u2026",preview.srcdoc=buildSrcdoc(),clearTimeout(debounceTimer),debounceTimer=setTimeout(function(){statusEl.textContent="\xE0 jour"},250)}[edHtml,edCss,edJs].forEach(function(ed){ed.addEventListener("input",function(){clearTimeout(debounceTimer),statusEl.textContent="frappe\u2026",debounceTimer=setTimeout(updatePreview,400)})}),updatePreview()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-sandbox-p4.txt

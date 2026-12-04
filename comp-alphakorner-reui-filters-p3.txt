@@ -1,7 +1,19 @@
-# AK DESIGN — COMPOSANT Filters — PARTIE 3/7 (suite directe de comp-alphakorner-reui-filters-p2.txt)
+# AK DESIGN — COMPOSANT Filters — PARTIE 3/8 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-filters-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-filters-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+.reui-chip-seg{padding:5px 10px;cursor:pointer;white-space:nowrap;}
+.reui-chip-seg:hover{background:var(--muted);}
+.reui-chip-field{font-weight:600;border-radius:999px 0 0 999px;}
+.reui-chip-op{color:var(--muted-foreground);border-left:1px solid var(--border);border-right:1px solid var(--border);}
+.reui-chip-value{font-weight:500;max-width:160px;overflow:hidden;text-overflow:ellipsis;}
+.reui-chip[data-incomplete="true"]{border-style:dashed;color:var(--muted-foreground);}
+.reui-chip-remove{border:0;background:transparent;color:var(--muted-foreground);cursor:pointer;border-radius:999px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;margin-right:2px;flex:none;}
+.reui-chip-remove:hover{background:var(--muted);color:var(--destructive);}
+.reui-chip-remove svg{width:11px;height:11px;}
+
+.reui-fq-add{
+  appearance:none;border:1px dashed var(--border);background:transparent;color:var(--muted-foreground);border-radius:999px;
   font-size:12px;font-weight:500;padding:5px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
 }
 .reui-fq-add:hover{border-color:var(--primary);color:var(--primary);background:color-mix(in srgb, var(--primary) 6%, transparent);}
@@ -37,15 +49,5 @@
 <p class="reui-lead">Générateur de filtres combinables — champ / opérateur / valeur, combinateurs <code>ET / OU</code>, groupes imbriqués, ajout et suppression de règles. Port fonctionnel simplifié de <code>reui/filters</code> (le module d'origine gère en plus le drag & drop, la recherche en cascade et les chargeurs async).</p>
 </div>
 <button class="reui-theme-toggle" id="themeToggle" aria-label="Basculer le thème">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-</button>
-</div>
-<div class="reui-section">
-<p class="reui-section-title">Générateur — champs : Nom (texte), Statut (sélection), Priorité (sélection), Montant (nombre), Échéance (date)</p>
-<div class="reui-panel">
-<p class="reui-hint">Cliquez sur une puce pour modifier champ / opérateur / valeur. Le bouton <strong>ET</strong>/<strong>OU</strong> change le combinateur de tout le groupe.</p>
-<div id="fqRoot"></div>
-<p class="reui-hint" style="margin:14px 0 4px;">Arbre de requête généré (<code>FilterQuery</code>) :</p><pre class="reui-json" id="fqJson"></pre></div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-filters-p4.txt

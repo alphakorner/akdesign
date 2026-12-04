@@ -1,6 +1,23 @@
-# AK DESIGN — COMPOSANT Connexion glassmorphism — PARTIE 5/5 (suite directe de comp-alphakorner-form-login-glass-p4.txt)
+# AK DESIGN — COMPOSANT Connexion glassmorphism — PARTIE 5/5 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-form-login-glass-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 >>>DÉBUT
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg>
+</button>
+</div>
+<p class="ak-lg-msg" id="ak-lg-pass-msg" aria-live="polite"></p>
+</div>
+<div class="ak-lg-row">
+<label class="ak-lg-check"><input type="checkbox" checked><span class="ak-lg-box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span>Se souvenir de moi</label>
+<a href="#">Mot de passe oublié ?</a>
+</div>
+<button class="ak-lg-submit" type="submit" data-state="idle"><span>Se connecter <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="ak-lg-spin" aria-hidden="true"></i></button>
+<div class="ak-lg-sep">ou</div>
+<div class="ak-lg-alt">
+<button type="button" class="ak-lg-ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v4M8.5 7.5A5 5 0 0 1 17 11v2M7 11v1a5 5 0 0 0 3 4.6M12 3a8 8 0 0 1 8 8v1M4 13v-2a8 8 0 0 1 2-5.3"/></svg>Clé d'accès</button>
+<button type="button" class="ak-lg-ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/><path d="M19 2v3M17.5 3.5h3"/></svg>Lien magique</button>
+</div>
+<p class="ak-lg-foot">Pas encore de compte ? <a href="#">Créer un compte</a></p>
+<p class="ak-lg-sr" role="status" id="ak-lg-live"></p>
 </form><script>(function(){var form=document.querySelector(".ak-lg"),email=document.getElementById("ak-lg-email"),pass=document.getElementById("ak-lg-pass"),eye=form.querySelector(".ak-lg-eye"),btn=form.querySelector(".ak-lg-submit"),live=document.getElementById("ak-lg-live");eye.addEventListener("click",function(){var show=pass.type==="password";pass.type=show?"text":"password",eye.setAttribute("aria-pressed",show),eye.setAttribute("aria-label",show?"Masquer le mot de passe":"Afficher le mot de passe")});function setErr(input,msg){input.setAttribute("aria-invalid",msg?"true":"false"),document.getElementById(input.id+"-msg").textContent=msg||""}function check(){var e=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())?"":"Saisissez une adresse e-mail valide.",p=pass.value.length>=6?"":"6 caract\xE8res minimum.";return setErr(email,e),setErr(pass,p),!e&&!p?null:e?email:pass}[email,pass].forEach(function(i){i.addEventListener("input",function(){i.getAttribute("aria-invalid")==="true"&&check()})}),form.addEventListener("submit",function(ev){if(ev.preventDefault(),btn.dataset.state==="idle"){var bad=check();if(bad){form.classList.remove("shake"),form.offsetWidth,form.classList.add("shake"),bad.focus();return}btn.dataset.state="loading",btn.setAttribute("aria-busy","true"),live.textContent="Connexion en cours\u2026",setTimeout(function(){btn.dataset.state="ok",btn.removeAttribute("aria-busy"),btn.querySelector("span").innerHTML='Connect\xE9 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',live.textContent="Connexion r\xE9ussie."},1300)}}),form.addEventListener("animationend",function(){form.classList.remove("shake")})})();
 </script></body>
 </html>

@@ -1,7 +1,25 @@
-# AK DESIGN — COMPOSANT Widget de chat IA complet — PARTIE 4/8 (suite directe de comp-alphakorner-blocks-ai-05-p3.txt)
+# AK DESIGN — COMPOSANT Widget de chat IA complet — PARTIE 4/9 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-ai-05-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-ai-05-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+.blk-suggest-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+.blk-suggest{border:1px solid var(--border);background:var(--background);border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--foreground);cursor:pointer;font-family:var(--font);}
+.blk-suggest:hover{background:var(--muted);}
+
+.blk-ai05-widget{max-width:600px;margin:0 auto;border-radius:24px;background:var(--card);border:1px solid var(--border);box-shadow:0 20px 50px -24px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;height:560px;}
+.blk-ai05-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);}
+.blk-ai05-head .who{display:flex;flex-direction:column;}
+.blk-ai05-head .who .name{font-weight:600;font-size:13.5px;}
+.blk-ai05-head .who .status{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted-foreground);}
+.blk-ai05-head .who .status .dot{width:6px;height:6px;border-radius:50%;background:var(--success);}
+.blk-ai05-head-actions{display:flex;align-items:center;gap:4px;}
+.blk-ai05-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:18px;}
+.blk-ai05-foot{padding:10px 12px 14px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border);}
+.blk-ai05-input-row{display:flex;align-items:flex-end;gap:6px;border:1px solid var(--border);background:var(--muted);border-radius:14px;padding:6px 6px 6px 10px;}
+.blk-ai05-input-row textarea{flex:1;border:0;background:transparent;resize:none;outline:none;font-family:var(--font);font-size:13.5px;color:var(--foreground);max-height:140px;padding:6px 2px;}
+
+</style></head>
+<body>
 <button class="blk-btn blk-btn-outline" id="themeToggle" type="button" style="position:absolute;top:24px;right:16px;" title="Basculer le theme">🌙</button>
 <div class="reui-wrap">
 <div class="reui-page-header"><h1>AI Elements Chat</h1><p>Widget de chat complet : en-tete avec statut en ligne et nouvelle conversation, fil de messages avec indicateur de frappe anime, suggestions rapides, et champ de saisie avec pieces jointes et prompt rapide.</p></div>
@@ -17,25 +35,5 @@
 </div>
 <div class="blk-ai05-head-actions">
 <button type="button" class="blk-btn blk-btn-ghost" id="ai05New" style="height:30px;padding:0 10px;font-size:12px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Nouvelle discussion</button>
-<button type="button" class="blk-btn blk-btn-ghost blk-icon-btn sm" aria-label="Reglages" title="Reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button>
-</div>
-</div>
-<div class="blk-ai05-body" id="ai05Body"></div>
-<div class="blk-ai05-foot">
-<div class="blk-suggest-row" id="ai05Suggestions" style="margin:0;">
-<button type="button" class="blk-suggest" data-s="Redige une annonce de lancement">Rediger une annonce de lancement</button>
-<button type="button" class="blk-suggest" data-s="Liste les risques ouverts">Lister les risques ouverts</button>
-<button type="button" class="blk-suggest" data-s="Transforme cela en taches">Transformer en taches</button>
-</div>
-<form id="ai05Form">
-<div class="blk-ai05-input-row"><textarea id="ai05Input" rows="1" placeholder="Message a l'assistant..."></textarea><button type="button" class="blk-btn blk-btn-ghost blk-icon-btn sm" aria-label="Joindre un fichier" title="Joindre un fichier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
-<button type="button" class="blk-btn blk-btn-ghost blk-icon-btn sm" aria-label="Prompt rapide" title="Prompt rapide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></button>
-<button type="submit" class="blk-btn blk-btn-primary blk-icon-btn sm" id="ai05Send" aria-label="Envoyer" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
-</div>
-</form>
-</div>
-</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-ai-05-p5.txt

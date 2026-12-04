@@ -1,54 +1,34 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 23/34 (suite directe de flash-mindset-changer-ypwejrm-p22.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 23/39 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p22.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p24.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                                <button className="self-start flex items-center gap-2 bg-white/20 hover:bg-white/30 backdrop-blur-sm px-4 py-2 rounded-lg text-sm font-medium transition-colors">Buy now <ExternalLinkIcon c="w-4 h-4" /></button>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </section>
-        );
-
-        const GamingExperience = () => (
-             <section className="flex flex-col md:flex-row items-center justify-between md:pl-16 py-10 md:py-0 bg-[#E6E9F2] dark:bg-gray-800 my-16 md:my-24 rounded-2xl overflow-hidden transition-colors duration-200">
-                <img src="https://quickcart.greatstack.in/_next/static/media/jbl_soundbox_image.c02bcfd7.png" alt="jbl soundbox" className="w-48 md:w-64 drop-shadow-lg mb-6 md:mb-0" />
-                <div className="flex flex-col items-center text-center space-y-4 px-6 md:px-0 z-10">
-                    <h2 className="text-2xl md:text-4xl font-bold max-w-sm text-gray-900 dark:text-white leading-tight">Level Up Your Gaming Experience</h2>
-                    <p className="max-w-xs md:max-w-md text-gray-600 dark:text-gray-300">From immersive sound to precise controls—everything you need to win</p>
-                    <button className="group flex items-center gap-2 px-8 py-3 bg-orange-600 rounded-full text-white font-medium hover:bg-orange-700 transition-all shadow-md mt-2">Buy now <span className="group-hover:translate-x-1 transition-transform">→</span></button>
-                </div>
-                <img src="https://quickcart.greatstack.in/_next/static/media/md_controller_image.036005e4.png" alt="controller" className="hidden md:block w-72 lg:w-96 drop-shadow-xl" />
-            </section>
-        );
-
-        const Subscribe = () => {
-             const [email, setEmail] = useState('');
-            const [subscribed, setSubscribed] = useState(false);
-            const handleSubmit = (e) => { e.preventDefault(); if (email.trim()) { setSubscribed(true); setEmail(''); setTimeout(() => setSubscribed(false), 5000); } };
-            return (
-                <section className="my-16 md:my-24 py-8 md:py-12 text-center bg-gray-50 dark:bg-gray-800 rounded-xl transition-colors duration-200">
-                    <h2 className="text-2xl md:text-4xl font-bold text-gray-900 dark:text-white">Subscribe now & get 20% off</h2>
-                    <p className="text-gray-600 dark:text-gray-300 mt-3 mb-8 px-4">Stay updated with our latest offers, new arrivals, and exclusive deals.</p>
-                    {!subscribed ? (
-                        <form onSubmit={handleSubmit} className="max-w-md mx-auto flex flex-col sm:flex-row gap-3 sm:gap-0 px-4">
-                            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter your email id" aria-label="Email address" required className="w-full px-5 py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg sm:rounded-r-none sm:rounded-l-lg focus:ring-2 focus:ring-orange-500 outline-none" />
-                            <button type="submit" className="px-8 py-3 text-white bg-orange-600 rounded-lg sm:rounded-l-none sm:rounded-r-lg hover:bg-orange-700 font-medium transition-colors">Subscribe</button>
-                        </form>
-                    ) : ( <div className="text-green-600 dark:text-green-400 font-medium text-lg animate-fadeIn">Thank you for subscribing! Check your email for the code.</div> )}
-                </section>
-            );
-        };
-        
-        const HomePage = (props) => (
-            <main className="max-w-screen-xl mx-auto px-4 pb-8">
-                <Hero products={props.products} onProductSelect={props.onProductSelect} />
-                <PopularProducts {...props} />
-                <FeaturedProducts />
-                <GamingExperience />
-                <Subscribe />
+                <h1 className="text-3xl md:text-4xl font-bold mb-8 text-center text-gray-900 dark:text-white">My Wishlist</h1>
+                {wishlist.length === 0 ? <div className="text-center py-16 bg-gray-50 dark:bg-gray-800 rounded-xl"><p className="text-gray-500 dark:text-gray-400 text-lg">Your wishlist is currently empty.</p></div> : <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">{wishlist.map(p => <ProductCard key={p.id} product={p} onProductSelect={onProductSelect} onToggleWishlist={onToggleWishlist} wishlist={wishlist} />)}</div>}
             </main>
         );
+        
+        const SearchPage = ({ products, onProductSelect, onToggleWishlist, wishlist }) => {
+            const [query, setQuery] = useState('');
+            const searchInputRef = useRef(null);
+            useEffect(() => { searchInputRef.current?.focus(); }, []);
+            
+            const filteredProducts = useMemo(() => {
+                if (query.trim().length < 2) return [];
+                const lowerQuery = query.toLowerCase();
+                // Safe checks for potentially missing fields
+                return products.filter(p => p.name.toLowerCase().includes(lowerQuery) || p.description?.toLowerCase().includes(lowerQuery) || p.longDescription?.toLowerCase().includes(lowerQuery) || Object.values(p.specs || {}).some(s => s.toLowerCase().includes(lowerQuery)));
+            }, [query, products]);
 
+            return (
+                <main className="max-w-screen-xl mx-auto px-4 my-12 min-h-[60vh]">
+                    <div className="relative max-w-2xl mx-auto"><label htmlFor="search-input" className="sr-only">Search</label><input id="search-input" ref={searchInputRef} type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search for products, brands, or categories..." className="w-full p-4 pl-12 text-lg border-2 border-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-white rounded-full focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none shadow-sm transition-all" /><div className="absolute left-4 top-1/2 -translate-y-1/2"><SearchIcon c="w-6 h-6 text-gray-400" /></div></div>
+                    {query.trim().length < 2 ? (
+                        <div className="text-center mt-12">
+                            <h3 className="text-lg font-semibold mb-6 text-gray-900 dark:text-white">Trending Searches</h3>
+                            <div className="flex flex-wrap justify-center gap-3">{['AirPods', 'PlayStation', 'MacBook', 'Camera'].map(term => <button key={term} onClick={() => setQuery(term)} className="px-5 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">{term}</button>)}</div>
+                            <h3 className="text-lg font-semibold mt-16 mb-6 text-gray-900 dark:text-white">Popular Right Now</h3>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">{products.slice(0, 4).map(p => <ProductCard key={p.id} product={p} onProductSelect={onProductSelect} onToggleWishlist={onToggleWishlist} wishlist={wishlist} />)}</div>
+                        </div>
+                    ) : (
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p24.txt

@@ -1,7 +1,105 @@
-# AK DESIGN — SITE FLASH It Was Never A Competition — PARTIE 5/13 (suite directe de flash-margarita-the-solid-oprxzmv-p4.txt)
+# AK DESIGN — SITE FLASH It Was Never A Competition — PARTIE 5/14 (suite directe de https://alphakorner.github.io/akdesign/flash-margarita-the-solid-oprxzmv-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-margarita-the-solid-oprxzmv-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+  right: 8%;
+  font-size: 1.8rem;
+  animation-delay: 0.8s;
+}
+.glyph-3 {
+  bottom: 15%;
+  left: 10%;
+  font-size: 2.8rem;
+  animation-delay: 1.5s;
+}
+.glyph-4 {
+  top: 65%;
+  right: 22%;
+  font-size: 1.5rem;
+  animation-delay: 0.4s;
+}
+.glyph-5 {
+  bottom: 32%;
+  right: 5%;
+  font-size: 1.3rem;
+  animation-delay: 2s;
+}
+
+/* ── Ch2 mother visual ───────────────────────────── */
+.mother-img-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  z-index: 1;
+}
+.mother-img-top img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.85);
+}
+.book-stack-zone {
+  position: relative;
+  z-index: 3;
+  padding: 1.5rem 2rem;
+  background: inherit;
+  margin-top: auto;
+  width: 100%;
+}
+.plane-wrapper {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 4;
+  animation: floatMath 4s ease-in-out infinite;
+}
+
+/* ── Book stack ──────────────────────────────────── */
+.book-stack {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.book {
+  width: clamp(150px, 20vw, 210px);
+  height: 38px;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  padding: 0 0.8rem 0 1.2rem;
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-top: -2px;
+  transition: transform 0.2s;
+  cursor: pointer;
+  position: relative;
+}
+.book:hover {
+  transform: translateX(8px) rotate(0.5deg);
+  z-index: 5;
+}
+.book .spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  background: var(--ink);
+}
+
+/* ── Ch3 terminal ────────────────────────────────── */
+.terminal {
+  width: clamp(240px, 32vw, 360px);
+  border: 4px solid var(--ink);
   box-shadow: 8px 8px 0 var(--ink);
   background: #0d1117;
   color: var(--green);
@@ -84,106 +182,5 @@
   background: var(--yellow) !important;
 }
 
-/* ══════════════════════════════════════════════════════
-       VIDEO BREAK
-    ══════════════════════════════════════════════════════ */
-#video-break {
-  border-bottom: 4px solid var(--ink);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 60vh;
-  overflow: hidden;
-}
-@media (max-width: 768px) {
-  #video-break {
-    grid-template-columns: 1fr;
-  }
-}
-#video-break video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-#video-break-text {
-  background: var(--orange);
-  padding: clamp(2.5rem, 6vw, 5rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border-left: 4px solid var(--ink);
-  position: relative;
-  overflow: hidden;
-}
-@media (max-width: 768px) {
-  #video-break-text {
-    border-left: none;
-    border-top: 4px solid var(--ink);
-  }
-}
-#video-break-text h2 {
-  font-family: var(--display);
-  font-size: clamp(1.8rem, 4vw, 3.5rem);
-  font-weight: 900;
-  line-height: 1;
-  text-wrap: balance;
-  position: relative;
-  z-index: 1;
-}
-#video-break-text h2 .stroke {
-  -webkit-text-stroke: 3px var(--ink);
-  color: transparent;
-}
-#video-break-text p {
-  margin-top: 1.2rem;
-  font-size: clamp(0.8rem, 1.1vw, 0.95rem);
-  line-height: 1.8;
-  max-width: 40ch;
-  position: relative;
-  z-index: 1;
-  opacity: 0.8;
-}
-.interlude-chip {
-  margin-top: 1.5rem;
-  position: relative;
-  z-index: 1;
-}
-
-/* ══════════════════════════════════════════════════════
-       GALLERY STRIP
-    ══════════════════════════════════════════════════════ */
-#gallery-strip {
-  background: var(--ink);
-  border-bottom: 4px solid var(--ink);
-  padding: 2.5rem clamp(2rem, 5vw, 4rem);
-  overflow: hidden;
-}
-.strip-label {
-  font-family: var(--display);
-  font-size: 0.68rem;
-  font-weight: 900;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--yellow);
-  margin-bottom: 1.2rem;
-}
-.gallery-row {
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  padding-bottom: 1rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--yellow) transparent;
-}
-.gallery-row::-webkit-scrollbar {
-  height: 4px;
-}
-.gallery-row::-webkit-scrollbar-thumb {
-  background: var(--yellow);
-}
-.gal-item {
-  flex-shrink: 0;
-  border: 3px solid var(--yellow);
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-margarita-the-solid-oprxzmv-p6.txt

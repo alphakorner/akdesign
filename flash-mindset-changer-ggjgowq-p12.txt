@@ -1,0 +1,87 @@
+# AK DESIGN — SITE FLASH Michael Smith — Portfolio '26 — PARTIE 12/13 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ggjgowq-p11.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ggjgowq-p13.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+            function initHeroAnimations() {
+                const tl = gsap.timeline();
+                tl.to(".name-reveal", { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" }, 0.1)
+                  .to(".blur-in", { opacity: 1, filter: "blur(0px)", y: 0, duration: 1, stagger: 0.1, ease: "power3.out" }, 0.3);
+            }
+
+            // Roles cycler
+            const roles = ["Creative", "Fullstack", "Founder", "Scholar"];
+            let roleIndex = 0;
+            const roleEl = document.getElementById('role-text');
+            
+            setInterval(() => {
+                roleIndex = (roleIndex + 1) % roles.length;
+                
+                // Remove animation class, change text, force reflow, add class again to retrigger
+                roleEl.classList.remove('animate-role-fade');
+                void roleEl.offsetWidth; 
+                roleEl.innerText = roles[roleIndex];
+                roleEl.classList.add('animate-role-fade');
+            }, 2000);
+
+
+            /* ========================================================
+               3. HLS VIDEO SETUP
+               ======================================================== */
+            const videoUrl = "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8";
+            function setupVideo(selector) {
+                const video = document.querySelector(selector);
+                if (!video) return;
+                if (Hls.isSupported()) {
+                    const hls = new Hls();
+                    hls.loadSource(videoUrl);
+                    hls.attachMedia(video);
+                } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                    video.src = videoUrl;
+                }
+            }
+            setupVideo('#hero-video');
+            setupVideo('#footer-video');
+
+
+            /* ========================================================
+               4. SCROLL INTERACTIONS (GSAP)
+               ======================================================== */
+            
+            // Navbar drop shadow on scroll
+            const navPill = document.getElementById('nav-pill');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    navPill.classList.add('shadow-md', 'shadow-black/20');
+                } else {
+                    navPill.classList.remove('shadow-md', 'shadow-black/20');
+                }
+            });
+
+            // Fade Up elements on scroll
+            gsap.utils.toArray('.gsap-fade-up').forEach(element => {
+                gsap.fromTo(element, 
+                    { opacity: 0, y: 30 },
+                    { 
+                        opacity: 1, 
+                        y: 0, 
+                        duration: 1, 
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: element,
+                            start: "top bottom-=100px",
+                            toggleActions: "play none none none"
+                        }
+                    }
+                );
+            });
+
+            // Parallax Section (Desktop only)
+            if (window.matchMedia("(min-width: 768px)").matches) {
+                ScrollTrigger.create({
+                    trigger: "#parallax-section",
+                    pin: "#parallax-center",
+                    start: "top top",
+                    end: "bottom bottom",
+                    pinSpacing: false
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ggjgowq-p13.txt

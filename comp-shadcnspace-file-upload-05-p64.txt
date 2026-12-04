@@ -1,65 +1,7 @@
-# AK DESIGN — COMPOSANT Éditeur Photo de Profil — PARTIE 64/64 (suite directe de comp-shadcnspace-file-upload-05-p63.txt)
+# AK DESIGN — COMPOSANT Éditeur Photo de Profil — PARTIE 64/73 (suite directe de https://alphakorner.github.io/akdesign/comp-shadcnspace-file-upload-05-p63.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-shadcnspace-file-upload-05-p65.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-scheduler/cjs/scheduler.production.min.js:
-  (**
-   * @license React
-   * scheduler.production.min.js
-   *
-   * Copyright (c) Facebook, Inc. and its affiliates.
-   *
-   * This source code is licensed under the MIT license found in the
-   * LICENSE file in the root directory of this source tree.
-   *)
-
-react-dom/cjs/react-dom.production.min.js:
-  (**
-   * @license React
-   * react-dom.production.min.js
-   *
-   * Copyright (c) Facebook, Inc. and its affiliates.
-   *
-   * This source code is licensed under the MIT license found in the
-   * LICENSE file in the root directory of this source tree.
-   *)
-
-react/cjs/react-jsx-runtime.production.min.js:
-  (**
-   * @license React
-   * react-jsx-runtime.production.min.js
-   *
-   * Copyright (c) Facebook, Inc. and its affiliates.
-   *
-   * This source code is licensed under the MIT license found in the
-   * LICENSE file in the root directory of this source tree.
-   *)
-
-lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs:
-lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs:
-lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs:
-lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs:
-lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs:
-lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs:
-lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs:
-lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs:
-lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs:
-lucide-react/dist/esm/context.mjs:
-lucide-react/dist/esm/Icon.mjs:
-lucide-react/dist/esm/createLucideIcon.mjs:
-lucide-react/dist/esm/icons/check.mjs:
-lucide-react/dist/esm/icons/image-up.mjs:
-lucide-react/dist/esm/icons/rotate-cw.mjs:
-lucide-react/dist/esm/icons/upload.mjs:
-lucide-react/dist/esm/icons/zoom-in.mjs:
-lucide-react/dist/esm/lucide-react.mjs:
-  (**
-   * @license lucide-react v1.49.0 - ISC
-   *
-   * This source code is licensed under the ISC license.
-   * See the LICENSE file in the root directory of this source tree.
-   *)
-*/}catch(e){document.getElementById("root").innerHTML='<pre style="color:#dc2626;padding:2rem;white-space:pre-wrap;">'+(e&&e.stack||e)+"</pre>",console.error(e)}
-</script></body>
-</html>
-===== FIN DU CODE =====
-<<<FIN
+e,unstable_BubbleInput:()=>SliderBubbleInput,unstable_SliderBubbleInput:()=>SliderBubbleInput,unstable_SliderThumbProvider:()=>SliderThumbProvider,unstable_SliderThumbTrigger:()=>SliderThumbTrigger,unstable_ThumbProvider:()=>SliderThumbProvider,unstable_ThumbTrigger:()=>SliderThumbTrigger});var React12=__toESM(require_react(),1),import_jsx_runtime7=__toESM(require_jsx_runtime(),1),__defProp14=Object.defineProperty,__name13=(target,value)=>__defProp14(target,"name",{value,configurable:!0}),PAGE_KEYS=["PageUp","PageDown"],ARROW_KEYS=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"],BACK_KEYS={"from-left":["Home","PageDown","ArrowDown","ArrowLeft"],"from-right":["Home","PageDown","ArrowDown","ArrowRight"],"from-bottom":["Home","PageDown","ArrowDown","ArrowLeft"],"from-top":["Home","PageDown","ArrowUp","ArrowLeft"]},SLIDER_NAME="Slider",[Collection,useCollection,createCollectionScope]=createCollection(SLIDER_NAME),[createSliderContext,createSliderScope]=createContextScope(SLIDER_NAME,[createCollectionScope]),[SliderProvider,useSliderContext]=createSliderContext(SLIDER_NAME),Slider=React12.forwardRef(__name13(function(props,forwardedRef){const{name,min=0,max=100,step=1,orientation="horizontal",disabled=!1,minStepsBetweenThumbs=0,defaultValue=[min],value,onValueChange=__name13(()=>{},"onValueChange"),onValueCommit=__name13(()=>{},"onValueCommit"),inverted=!1,form,...sliderProps}=props,thumbRefs=React12.useRef(new Set),valueIndexToChangeRef=React12.useRef(0),isKeyboardInteractionRef=React12.useRef(!1),SliderOrientation=orientation==="horizontal"?SliderHorizontal:SliderVertical,[control,setControl]=React12.useState(null),composedRefs=useComposedRefs(forwardedRef,setControl),[values=[],setValues]=useControllableState({prop:value,defaultProp:defaultValue,onChange:__name13(value2=>{[...thumbRefs.current][valueIndexToChangeRef.current]?.focus({preventScroll:!0,focusVisible:isKeyboardInteractionRef.current}),isKeyboardInteractionRef.current=!1,onValueChange(value2)},"onChange")}),valuesBeforeSlideStartRef=React12.useRef(values),initialValuesRef=React12.useRef(values);React12.useEffect(()=>{const associatedForm=form?control?.ownerDocument.getElementById(form):control?.closest("form");if(associatedForm instanceof HTMLFormElement){const reset=__name13(()=>setValues(initialValuesRef.current),"reset");return associatedForm.addEventListener("reset",reset),()=>associatedForm.removeEventListener("reset",reset)}},[control,form,setValues]);function handleSlideStart(value2){const closestIndex=getClosestValueIndex(values,value2);updateValues(value2,closestIndex)}__name13(handleSlideStart,"handleSlideStart");function handleSlideMove(value2){updateValues(value2,valueIndexToChangeRef.current)}__name13(handleSlideMove,"handleSlideMove");function handleSlideEnd(){String(values)!==String(valuesBeforeSlideStartRef.current)&&onValueCommit(values)}__name13(handleSlideEnd,"handleSlideEnd");function updateValues(value2,atIndex,{commit}={commit:!1}){const decimalCount=getDecimalCount(step),snapToStep=roundValue(Math.round((value2-min)/step)*step+min,decimalCount),nextValue=clamp(snapToStep,[min,max]);setValues((prevValues=[])=>{const nextValues=getNextSortedValues(prevValues,nextValue,atIndex);if(hasMinStepsBetweenValues(nextValues,minStepsBetweenThumbs*step)){valueIndexToChangeRef.current=nextValues.indexOf(nextValue);const hasChanged=String(nextValues)!==String(prevValues);return hasChanged&&commit&&onValueCommit(nextValues),hasChanged?nextValues:prevValues}else return pr
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-shadcnspace-file-upload-05-p65.txt

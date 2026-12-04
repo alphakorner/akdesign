@@ -1,55 +1,102 @@
-# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 16/16 (suite directe de flash-jerora98-zybvvza-p15.txt)
+# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 16/18 (suite directe de https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p15.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p17.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-    Cart.addItem(product, opts);
-    showToast(`${product.name} added to cart`);
-    close();
-    openCart();
+    <h2 class="drawer__title">Cart <span id="drawer-count" class="drawer__count">0</span></h2>
+    <button id="cart-close" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+  <div id="drawer-body" class="drawer__body">
+    <div class="drawer__empty" id="drawer-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" width="56" height="56">
+        <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      <p>Your cart is empty</p>
+      <span>Add something good ↑</span>
+    </div>
+    <ul class="drawer__items" id="drawer-items"></ul>
+  </div>
+  <div class="drawer__foot" id="drawer-foot" style="display:none">
+    <div class="drawer__row">
+      <span>Subtotal</span>
+      <strong id="drawer-total">$0</strong>
+    </div>
+    <div class="drawer__row drawer__row--tax"><span>Shipping & tax calculated at checkout</span></div>
+    <button class="btn-checkout">Checkout →</button>
+    <button class="btn-clear" id="btn-clear">Clear cart</button>
+  </div>
+</aside>`);
+
+
+  document.getElementById("cart-close").addEventListener("click", closeCart);
+  document.getElementById("cart-backdrop").addEventListener("click", closeCart);
+  document.getElementById("btn-clear").addEventListener("click", Cart.clearCart);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeCart();
   });
 }
 
-// ── NAV / MOBILE ──────────────────────────────────────────────────
-function bindNav() {
-  document.getElementById("cart-btn").addEventListener("click", openCart);
-  const ham = document.getElementById("hamburger");
-  const mob = document.getElementById("mob-nav");
-  if (ham && mob) {
-    ham.addEventListener("click", () => {
-      const open = mob.classList.toggle("open");
-      ham.classList.toggle("is-open", open);
-      document.body.style.overflow = open ? "hidden" : "";
-    });
-    mob.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => {
-      mob.classList.remove("open");
-      ham.classList.remove("is-open");
-      document.body.style.overflow = "";
-    }));
-
-  }
+function openCart() {
+  document.getElementById("cart-drawer").classList.add("open");
+  document.getElementById("cart-backdrop").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeCart() {
+  document.getElementById("cart-drawer").classList.remove("open");
+  document.getElementById("cart-backdrop").classList.remove("open");
+  document.body.style.overflow = "";
 }
 
-// ── BOOT ──────────────────────────────────────────────────────────
-(function init() {
-  injectCartDrawer();
-  bindNav();
-  Cart.subscribe(syncCartUI);
+// ── FILTER / SORT / SEARCH ────────────────────────────────────────
+const CATEGORIES = [
+{ value: "all", label: "All" },
+{ value: "essentials", label: "Essentials" },
+{ value: "outdoors", label: "Outdoors" },
+{ value: "gifting", label: "Gifting" },
+{ value: "limited", label: "Limited Ed." },
+{ value: "personalised", label: "Personalised" },
+{ value: "travel", label: "Travel" },
+{ value: "inspiration", label: "Inspiration" }];
 
-  document.getElementById("sort-select").addEventListener("change", e => {
-    activeSort = e.target.value;
+
+let activeFilter = "all";
+let activeSort = "default";
+let searchQuery = "";
+
+function renderFilters() {
+  const wrap = document.getElementById("filters");
+  wrap.innerHTML = CATEGORIES.map(
+  (c) =>
+  `<button class="pill${
+  c.value === activeFilter ? " pill--active" : ""
+  }" data-filter="${c.value}">${c.label}</button>`).
+  join("");
+  wrap.addEventListener("click", e => {
+    const btn = e.target.closest(".pill");
+    if (!btn) return;
+    activeFilter = btn.dataset.filter;
+    wrap.
+    querySelectorAll(".pill").
+    forEach((p) =>
+    p.classList.toggle("pill--active", p.dataset.filter === activeFilter));
+
     renderGrid();
   });
-  document.getElementById("search-input").addEventListener("input", e => {
-    searchQuery = e.target.value.toLowerCase().trim();
-    renderGrid();
-  });
+}
 
-  renderFilters();
-  renderGrid();
-})();
-//# sourceURL=pen.js
-</script>
-</body>
-</html>
-===== FIN DU CODE =====
+function renderGrid() {
+  let products = [...PRODUCTS];
+  if (activeFilter !== "all")
+  products = products.filter(p => p.category === activeFilter);
+  if (searchQuery)
+  products = products.filter(
+  (p) =>
+  p.name.toLowerCase().includes(searchQuery) ||
+  p.description.toLowerCase().includes(searchQuery) ||
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p17.txt

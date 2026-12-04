@@ -1,7 +1,79 @@
-# AK DESIGN — SITE FLASH Hero Ciel Nuageux — Compagnie aérienne — PARTIE 6/9 (suite directe de flash-aceternity-cloud-shader-flight-hero-demo-p5.txt)
+# AK DESIGN — SITE FLASH Hero Ciel Nuageux — Compagnie aérienne — PARTIE 6/10 (suite directe de https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-flight-hero-demo-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-flight-hero-demo-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+float fbm(vec2 p) {
+  float sum = 0.0;
+  float amp = 0.5;
+  for (int i = 0; i < 4; i++) {
+    sum += amp * vnoise(p);
+    p = R * p * 2.03 + 19.19;
+    amp *= 0.5;
+  }
+  return sum;
+}
+
+// billow noise: sharp puffy ridges, like cauliflower cloud tops
+float billow(vec2 p) {
+  float sum = 0.0;
+  float amp = 0.5;
+  for (int i = 0; i < 5; i++) {
+    sum += amp * (1.0 - abs(2.0 * vnoise(p) - 1.0));
+    p = R * p * 2.11 + 13.37;
+    amp *= 0.5;
+  }
+  return sum;
+}
+
+// raw density for one cloud at point p
+float cloudDensity(vec2 p, vec2 c, vec2 r, float seed, float t) {
+  vec2 q = p - c;
+
+  // envelope: dome above the center, flat base below
+  float ry = q.y > 0.0 ? r.y : r.y * 0.42;
+  float env = 1.0 - length(vec2(q.x / r.x, q.y / ry));
+  if (env < -0.35) return 0.0;
+
+  // domain-warped billow detail, moves with the cloud, evolves slowly
+  vec2 dp = q * (2.4 / r.x) + seed;
+  dp += 0.6 * vec2(
+    fbm(dp * 1.4 + t * 0.04),
+    fbm(dp * 1.4 + 7.7 - t * 0.03)
+  );
+  float detail = billow(dp * 1.6);
+
+  return env + (detail - 0.62) * 0.62;
+}
+
+// shades one cloud and blends it over the current color
+vec3 shadeCloud(vec3 color, vec3 sky, vec2 p, vec2 c, vec2 r, float seed, float t, float dist) {
+  float d = cloudDensity(p, c, r, seed, t);
+  if (d < 0.02) return color;
+
+  // sample density toward the sun (straight up) for self-shadowing
+  float dUp = cloudDensity(p + vec2(0.0, r.y * 0.55), c, r, seed, t);
+  float occl = clamp((dUp - d) * 1.1 + d * 0.55, 0.0, 1.0);
+
+  vec3 lit = u_cloud * 1.04;
+  vec3 shadow = mix(u_cloud * 0.60, sky, 0.38);
+  vec3 cloudCol = mix(lit, shadow, occl * 0.85);
+
+  float alpha = smoothstep(0.02, 0.38, d);
+
+  // silver lining on thin edges
+  float rim = smoothstep(0.02, 0.14, d) * (1.0 - smoothstep(0.14, 0.40, d));
+  cloudCol += rim * 0.10;
+
+  // atmospheric perspective: far clouds fade into the sky
+  cloudCol = mix(cloudCol, sky, dist * 0.35);
+  alpha *= mix(1.0, 0.8, dist);
+
+  return mix(color, cloudCol, alpha);
+}
+
 // one drifting cloud: horizontal wrap + gentle vertical bob
 vec3 cloudPass(vec3 color, vec3 sky, vec2 p, float aspect, float t,
                float spd, float phase, float y, vec2 r, float seed, float dist) {
@@ -39,103 +111,5 @@ void main() {
     color = cloudPass(color, sky, p, aspect, t, 0.006, 0.10, 0.84, vec2(0.20, 0.10), 43.7, 1.0);
   }
   if (u_count > 4.5) {
-    color = cloudPass(color, sky, p, aspect, t, 0.008, 0.62, 0.73, vec2(0.24, 0.12), 71.3, 0.85);
-  }
-
-  // middle layer
-  if (u_count > 3.5) {
-    color = cloudPass(color, sky, p, aspect, t, 0.011, 0.33, 0.60, vec2(0.34, 0.16), 17.3, 0.55);
-  }
-  if (u_count > 2.5) {
-    color = cloudPass(color, sky, p, aspect, t, 0.013, 0.80, 0.47, vec2(0.30, 0.15), 29.9, 0.45);
-  }
-
-  // near layer: big, low, fast
-  if (u_count > 1.5) {
-    color = cloudPass(color, sky, p, aspect, t, 0.016, 0.05, 0.35, vec2(0.46, 0.20), 91.1, 0.15);
-  }
-  color = cloudPass(color, sky, p, aspect, t, 0.020, 0.48, 0.20, vec2(0.56, 0.24), 57.2, 0.0);
-
-  gl_FragColor = vec4(color, 1.0);
-}
-`;
-
-function parseHex(color: string): [number, number, number] {
-  const value = color.trim();
-  if (value.startsWith("#")) {
-    const hex = value.slice(1);
-    if (hex.length === 3) {
-      return [
-        parseInt(hex[0] + hex[0], 16) / 255,
-        parseInt(hex[1] + hex[1], 16) / 255,
-        parseInt(hex[2] + hex[2], 16) / 255,
-      ];
-    }
-    return [
-      parseInt(hex.slice(0, 2), 16) / 255,
-      parseInt(hex.slice(2, 4), 16) / 255,
-      parseInt(hex.slice(4, 6), 16) / 255,
-    ];
-  }
-  const rgb = value.match(/[\d.]+/g);
-  if (rgb && rgb.length >= 3) {
-    return [Number(rgb[0]) / 255, Number(rgb[1]) / 255, Number(rgb[2]) / 255];
-  }
-  return [0.95, 0.95, 0.95];
-}
-
-function compile(gl: WebGLRenderingContext, type: number, source: string) {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    gl.deleteShader(shader);
-    return null;
-  }
-  return shader;
-}
-
-const CloudShader = ({
-  className,
-  children,
-  speed = 1,
-  count = 6,
-  cloudColor = "#fbf8f2",
-  skyTopColor = "#3876ba",
-  skyBottomColor = "#8cbfe8",
-}: CloudShaderProps) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const paramsRef = useRef({
-    speed,
-    count,
-    cloudColor,
-    skyTopColor,
-    skyBottomColor,
-  });
-
-  paramsRef.current = {
-    speed,
-    count,
-    cloudColor,
-    skyTopColor,
-    skyBottomColor,
-  };
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const gl = canvas.getContext("webgl", {
-      alpha: false,
-      antialias: false,
-      premultipliedAlpha: false,
-    });
-    if (!gl) return;
-
-    const vert = compile(gl, gl.VERTEX_SHADER, VERT);
-    const frag = compile(gl, gl.FRAGMENT_SHADER, FRAG);
-    if (!vert || !frag) return;
-
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-flight-hero-demo-p7.txt

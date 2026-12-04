@@ -1,43 +1,7 @@
-# AK DESIGN — COMPOSANT Barre de Navigation avec Recherche — PARTIE 58/100 (suite directe de comp-shadcnspace-topbar-06-p57.txt)
+# AK DESIGN — COMPOSANT Barre de Navigation avec Recherche — PARTIE 58/114 (suite directe de https://alphakorner.github.io/akdesign/comp-shadcnspace-topbar-06-p57.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-shadcnspace-topbar-06-p59.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-React26=__toESM(require_react()),React25=__toESM(require_react()),React21=__toESM(require_react()),currentNonce,getNonce=function(){if(currentNonce)return currentNonce;if(typeof __webpack_nonce__<"u")return __webpack_nonce__};function makeStyleTag(){if(!document)return null;var tag=document.createElement("style");tag.type="text/css";var nonce=getNonce();return nonce&&tag.setAttribute("nonce",nonce),tag}function injectStyles(tag,css){tag.styleSheet?tag.styleSheet.cssText=css:tag.appendChild(document.createTextNode(css))}function insertStyleTag(tag){var head=document.head||document.getElementsByTagName("head")[0];head.appendChild(tag)}var stylesheetSingleton=function(){var counter=0,stylesheet=null;return{add:function(style){counter==0&&(stylesheet=makeStyleTag())&&(injectStyles(stylesheet,style),insertStyleTag(stylesheet)),counter++},remove:function(){counter--,!counter&&stylesheet&&(stylesheet.parentNode&&stylesheet.parentNode.removeChild(stylesheet),stylesheet=null)}}},styleHookSingleton=function(){var sheet=stylesheetSingleton();return function(styles,isDynamic){React21.useEffect(function(){return sheet.add(styles),function(){sheet.remove()}},[styles&&isDynamic])}},styleSingleton=function(){var useStyle=styleHookSingleton(),Sheet2=function(_a){var styles=_a.styles,dynamic=_a.dynamic;return useStyle(styles,dynamic),null};return Sheet2},zeroGap={left:0,top:0,right:0,gap:0},parse=function(x){return parseInt(x||"",10)||0},getOffset=function(gapMode){var cs=window.getComputedStyle(document.body),left=cs[gapMode==="padding"?"paddingLeft":"marginLeft"],top=cs[gapMode==="padding"?"paddingTop":"marginTop"],right=cs[gapMode==="padding"?"paddingRight":"marginRight"];return[parse(left),parse(top),parse(right)]},getGapWidth=function(gapMode){if(gapMode===void 0&&(gapMode="margin"),typeof window>"u")return zeroGap;var offsets=getOffset(gapMode),documentWidth=document.documentElement.clientWidth,windowWidth=window.innerWidth;return{left:offsets[0],top:offsets[1],right:offsets[2],gap:Math.max(0,windowWidth-documentWidth+offsets[2]-offsets[0])}},Style=styleSingleton(),lockAttribute="data-scroll-locked",getStyles=function(_a,allowRelative,gapMode,important){var left=_a.left,top=_a.top,right=_a.right,gap=_a.gap;return gapMode===void 0&&(gapMode="margin"),`
-  .`.concat(noScrollbarsClassName,` {
-   overflow: hidden `).concat(important,`;
-   padding-right: `).concat(gap,"px ").concat(important,`;
-  }
-  body[`).concat(lockAttribute,`] {
-    overflow: hidden `).concat(important,`;
-    overscroll-behavior: contain;
-    `).concat([allowRelative&&"position: relative ".concat(important,";"),gapMode==="margin"&&`
-    padding-left: `.concat(left,`px;
-    padding-top: `).concat(top,`px;
-    padding-right: `).concat(right,`px;
-    margin-left:0;
-    margin-top:0;
-    margin-right: `).concat(gap,"px ").concat(important,`;
-    `),gapMode==="padding"&&"padding-right: ".concat(gap,"px ").concat(important,";")].filter(Boolean).join(""),`
-  }
-  
-  .`).concat(zeroRightClassName,` {
-    right: `).concat(gap,"px ").concat(important,`;
-  }
-  
-  .`).concat(fullWidthClassName,` {
-    margin-right: `).concat(gap,"px ").concat(important,`;
-  }
-  
-  .`).concat(zeroRightClassName," .").concat(zeroRightClassName,` {
-    right: 0 `).concat(important,`;
-  }
-  
-  .`).concat(fullWidthClassName," .").concat(fullWidthClassName,` {
-    margin-right: 0 `).concat(important,`;
-  }
-  
-  body[`).concat(lockAttribute,`] {
-    `).concat(removedBarSizeVariable,": ").concat(gap,`px;
-  }
-<<<FIN
+turn refsRef.current=refs,React24.useCallback(node=>{const currentRefs=refsRef.current;let hasCleanup=!1;const cleanups=currentRefs.map(ref=>{const cleanup=setRef2(ref,node);return!hasCleanup&&typeof cleanup=="function"&&(hasCleanup=!0),cleanup});if(hasCleanup)return()=>{for(let i=0;i<cleanups.length;i++){const cleanup=cleanups[i];typeof cleanup=="function"?cleanup():setRef2(currentRefs[i],null)}}},[])}__name10(useStableComposedRefs,"useStableComposedRefs");function getAnimationName(styles){return styles?.animationName||"none"}__name10(getAnimationName,"getAnimationName");function getElementRef2(element){let getter=Object.getOwnPropertyDescriptor(element.props,"ref")?.get,mayWarn=getter&&"isReactWarning"in getter&&getter.isReactWarning;return mayWarn?element.ref:(getter=Object.getOwnPropertyDescriptor(element,"ref")?.get,mayWarn=getter&&"isReactWarning"in getter&&getter.isReactWarning,mayWarn?element.props.ref:element.props.ref||element.ref)}__name10(getElementRef2,"getElementRef");var React11=__toESM(require_react(),1),__defProp12=Object.defineProperty,__name11=(target,value)=>__defProp12(target,"name",{value,configurable:!0}),useReactId=React11[" useId ".trim().toString()]||(()=>{}),count=0;function useId(deterministicId){const[id,setId]=React11.useState(useReactId());return useLayoutEffect2(()=>{deterministicId||setId(reactId=>reactId??String(count++))},[deterministicId]),deterministicId||(id?`radix-${id}`:"")}__name11(useId,"useId");var React12=__toESM(require_react(),1),import_jsx_runtime6=__toESM(require_jsx_runtime(),1),__defProp13=Object.defineProperty,__name12=(target,value)=>__defProp13(target,"name",{value,configurable:!0}),DirectionContext=React12.createContext(void 0);function useDirection(localDir){const globalDir=React12.useContext(DirectionContext);return localDir||globalDir||"ltr"}__name12(useDirection,"useDirection");var dist_exports2={};__export(dist_exports2,{Close:()=>DialogClose,Content:()=>DialogContent,Description:()=>DialogDescription,Dialog:()=>Dialog,DialogClose:()=>DialogClose,DialogContent:()=>DialogContent,DialogDescription:()=>DialogDescription,DialogOverlay:()=>DialogOverlay,DialogPortal:()=>DialogPortal,DialogTitle:()=>DialogTitle,DialogTrigger:()=>DialogTrigger,Overlay:()=>DialogOverlay,Portal:()=>DialogPortal,Root:()=>Dialog,Title:()=>DialogTitle,Trigger:()=>DialogTrigger,WarningProvider:()=>WarningProvider,createDialogScope:()=>createDialogScope});var React28=__toESM(require_react(),1),React14=__toESM(require_react(),1),React13=__toESM(require_react(),1),__defProp14=Object.defineProperty,__name13=(target,value)=>__defProp14(target,"name",{value,configurable:!0});function useCallbackRef(callback){const callbackRef=React13.useRef(callback);return React13.useEffect(()=>{callbackRef.current=callback}),React13.useMemo(()=>((...args)=>callbackRef.current?.(...args)),[])}__name13(useCallbackRef,"useCallbackRef");var import_jsx_runtime7=__toESM(require_jsx_runtime(),1),__defProp15=Object.defineProperty,__name14=(target,value)=>__defProp15(target,"name",{value,configurable:!0}),CONTEXT_UPDATE="dismissableLayer.update",POINTER_DOWN_OUTSIDE="dismissableLayer.pointerDownOutside",FOCUS_OUTSIDE="dismissableLayer.focusOutside",originalBodyPointerEvents,DismissableLayerContext=React14.createContext({layers:new Set,layersWithOutsidePointerEventsDisabled:new Set,branches:new Set,dismissableSurfaces:new Set}),DismissableLayer=React14.forwardRef(__name14(function(props,forwardedRef){const{disableOutsidePointerEvents=!1,d
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-shadcnspace-topbar-06-p59.txt

@@ -1,7 +1,29 @@
-# AK DESIGN — COMPOSANT Input — PARTIE 5/6 (suite directe de comp-alphakorner-reui-input-p4.txt)
+# AK DESIGN — COMPOSANT Input — PARTIE 5/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-input-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-input-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<div class="reui-usecase-body">
+<div class="reui-fwrap">
+<label class="reui-flabel" for="uc-pw">Mot de passe</label>
+<div class="reui-relative">
+<input class="reui-input" id="uc-pw" type="password" placeholder="••••••••">
+<button class="reui-pw-toggle" id="pwToggle" type="button" aria-label="Afficher le mot de passe">
+<svg id="pwEye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+</div>
+<div class="reui-pw-meter" id="pwMeter"><i data-on="false"></i><i data-on="false"></i><i data-on="false"></i></div>
+<p class="reui-pw-hint" id="pwHint" data-status="idle">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+<span id="pwHintText">8+ caractères, un chiffre et un caractère spécial.</span>
+</p>
+</div>
+</div>
+</div>
+<div class="reui-usecase">
+<div class="reui-usecase-head">Bordure inférieure seule</div>
+<div class="reui-usecase-body">
+<div class="reui-fwrap">
+<label class="reui-flabel" for="uc-underline">Recherche rapide</label>
 <input class="reui-input reui-input-underline" id="uc-underline" placeholder="Tapez ici…">
 </div>
 </div>
@@ -26,6 +48,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var root=document.documentElement;try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}document.getElementById("themeToggle").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current==="dark"||!current&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});var input=document.getElementById("playInput"),help=document.getElementById("playHelp"),state={type:"text",state:"default"};document.querySelectorAll(".reui-seg[data-group]").forEach(function(seg){seg.addEventListener("click",function(e){var btn=e.target.closest("button[data-value]");if(btn){var group=seg.getAttribute("data-group");state[group]=btn.getAttribute("data-value"),seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")}),render()}})});var placeholders={text:"Saisissez une valeur\u2026",email:"nom@exemple.com",password:"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",number:"42",url:"https://exemple.com",search:"Rechercher\u2026",date:"",file:""};function render(){input.disabled=!1,input.readOnly=!1,input.removeAttribute("aria-invalid"),input.type=state.type,input.placeholder=placeholders[state.type]||"",state.type!=="file"&&(input.value=state.type==="date"?"":input.value&&state.type!=="number"?input.value:""),state.state==="disabled"?(input.disabled=!0,help.textContent="Ce champ est d\xE9sactiv\xE9."):state.state==="readonly"?(input.readOnly=!0,input.value=input.value||"Valeur en lecture seule",help.textContent="Ce champ est en lecture seule."):state.state==="invalid"?(input.setAttribute("aria-invalid","true"),help.textContent="Merci de corriger ce champ."):help.textContent="Description d'aide sous le champ."}render();var pw=document.getElementById("uc-pw"),meter=document.getElementById("pwMeter"),hint=document.getElementById("pwHint"),hintText=document.getElementById("pwHintText"),bars=meter.querySelectorAll("i");pw.addEventListener("input",function(){var val=pw.value,reqs=[val.length>=8,/[0-9]/.test(val),/[!@#$%^&*]/.test(val)],met=reqs.filter(Boolean).length;bars.forEach(function(bar,i){bar.setAttribute("data-on",i<met?"true":"false")}),meter.setAttribute("data-strong",met===3?"true":"false"),val?met===3?(hint.setAttribute("data-status","ok"),hintText.textContent="Mot de passe fort. Parfait !"):met===2?(hint.setAttribute("data-status","idle"),hintText.textContent="Presque ! Il manque un crit\xE8re."):(hint.setAttribute("data-status","weak"),hintText.textContent="Mot de passe faible : 8+ caract\xE8res, un chiffre, un caract\xE8re sp\xE9cial."):(hint.setAttribute("data-status","idle"),hintText.textContent="8+ caract\xE8res, un chiffre et un caract\xE8re sp\xE9cial.")});var pwToggle=document.getElementById("pwToggle"),pwEye=document.getElementById("pwEye");pwToggle.addEventListener("click",function(){var show=pw.type==="password";pw.type=show?"text":"password",pwToggle.setAttribute("aria-label",show?"Masquer le mot de passe":"Afficher le mot de passe"),pwEye.innerHTML=sho
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-input-p6.txt

@@ -1,7 +1,76 @@
-# AK DESIGN — COMPOSANT Fond webcam en grille de pixels — PARTIE 6/10 (suite directe de comp-aceternity-webcam-pixel-grid-demo-p5.txt)
+# AK DESIGN — COMPOSANT Fond webcam en grille de pixels — PARTIE 6/11 (suite directe de https://alphakorner.github.io/akdesign/comp-aceternity-webcam-pixel-grid-demo-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-webcam-pixel-grid-demo-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+  gridRows = 48,
+  maxElevation = 15,
+  motionSensitivity = 0.4,
+  elevationSmoothing = 0.1,
+  colorMode = "webcam",
+  monochromeColor = "#00ff88",
+  backgroundColor = "#0a0a0a",
+  mirror = true,
+  gapRatio = 0.1,
+  invertColors = false,
+  darken = 0,
+  borderColor = "#ffffff",
+  borderOpacity = 0.08,
+  className,
+  onWebcamError,
+  onWebcamReady,
+}) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const processingCanvasRef = useRef<HTMLCanvasElement>(null);
+  const displayCanvasRef = useRef<HTMLCanvasElement>(null);
+  const previousFrameRef = useRef<Uint8ClampedArray | null>(null);
+  const pixelDataRef = useRef<PixelData[][]>([]);
+  const animationRef = useRef<number>(0);
+  const [isReady, setIsReady] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [showErrorPopup, setShowErrorPopup] = useState(true);
+
+  // Parse monochrome color
+  const monoRGB = React.useMemo(() => {
+    const hex = monochromeColor.replace("#", "");
+    return {
+      r: parseInt(hex.slice(0, 2), 16),
+      g: parseInt(hex.slice(2, 4), 16),
+      b: parseInt(hex.slice(4, 6), 16),
+    };
+  }, [monochromeColor]);
+
+  // Parse border color
+  const borderRGB = React.useMemo(() => {
+    const hex = borderColor.replace("#", "");
+    return {
+      r: parseInt(hex.slice(0, 2), 16),
+      g: parseInt(hex.slice(2, 4), 16),
+      b: parseInt(hex.slice(4, 6), 16),
+    };
+  }, [borderColor]);
+
+  // Initialize pixel data
+  useEffect(() => {
+    pixelDataRef.current = Array.from({ length: gridRows }, () =>
+      Array.from({ length: gridCols }, () => ({
+        r: 30,
+        g: 30,
+        b: 30,
+        motion: 0,
+        targetElevation: 0,
+        currentElevation: 0,
+      })),
+    );
+  }, [gridCols, gridRows]);
+
+  const streamRef = useRef<MediaStream | null>(null);
+
+  // Request camera access
+  const requestCameraAccess = useCallback(async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          width: { ideal: 640 },
           height: { ideal: 480 },
           facingMode: "user",
         },
@@ -57,86 +126,5 @@
       return;
     }
 
-    // Set processing canvas size to grid dimensions
-    processingCanvas.width = gridCols;
-    processingCanvas.height = gridRows;
-
-    // Draw video to processing canvas (scaled down)
-    procCtx.save();
-    if (mirror) {
-      procCtx.scale(-1, 1);
-      procCtx.drawImage(video, -gridCols, 0, gridCols, gridRows);
-    } else {
-      procCtx.drawImage(video, 0, 0, gridCols, gridRows);
-    }
-    procCtx.restore();
-
-    // Get pixel data
-    const imageData = procCtx.getImageData(0, 0, gridCols, gridRows);
-    const currentData = imageData.data;
-    const previousData = previousFrameRef.current;
-
-    // Update pixel data with motion detection
-    const pixels = pixelDataRef.current;
-    for (let row = 0; row < gridRows; row++) {
-      for (let col = 0; col < gridCols; col++) {
-        const idx = (row * gridCols + col) * 4;
-        const r = currentData[idx];
-        const g = currentData[idx + 1];
-        const b = currentData[idx + 2];
-
-        const pixel = pixels[row]?.[col];
-        if (!pixel) continue;
-
-        // Calculate motion
-        let motion = 0;
-        if (previousData) {
-          const prevR = previousData[idx];
-          const prevG = previousData[idx + 1];
-          const prevB = previousData[idx + 2];
-          const diff =
-            Math.abs(r - prevR) + Math.abs(g - prevG) + Math.abs(b - prevB);
-          motion = Math.min(1, diff / 255 / motionSensitivity);
-        }
-
-        // Smooth motion
-        pixel.motion = pixel.motion * 0.7 + motion * 0.3;
-
-        // Set colors
-        let finalR = r;
-        let finalG = g;
-        let finalB = b;
-
-        if (colorMode === "monochrome") {
-          const brightness = (r + g + b) / 3 / 255;
-          finalR = Math.round(monoRGB.r * brightness);
-          finalG = Math.round(monoRGB.g * brightness);
-          finalB = Math.round(monoRGB.b * brightness);
-        }
-
-        // Apply invert
-        if (invertColors) {
-          finalR = 255 - finalR;
-          finalG = 255 - finalG;
-          finalB = 255 - finalB;
-        }
-
-        // Apply darken
-        if (darken > 0) {
-          const darkenFactor = 1 - darken;
-          finalR = Math.round(finalR * darkenFactor);
-          finalG = Math.round(finalG * darkenFactor);
-          finalB = Math.round(finalB * darkenFactor);
-        }
-
-        pixel.r = finalR;
-        pixel.g = finalG;
-        pixel.b = finalB;
-
-        // Set target elevation
-        pixel.targetElevation = pixel.motion * maxElevation;
-
-        // Smooth elevation transition
-        pixel.currentElevation +=
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-webcam-pixel-grid-demo-p7.txt

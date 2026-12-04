@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Animoji — PARTIE 4/4 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-animoji-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+</div><script>(function(){"use strict";var input=document.getElementById("animoji-input"),preview=document.getElementById("animoji-preview"),EMOJI_RE;try{EMOJI_RE=new RegExp("(\\p{Extended_Pictographic}|\\p{Emoji_Presentation})(\\u200d(\\p{Extended_Pictographic}|\\p{Emoji_Presentation}))*\\uFE0F?","gu")}catch{EMOJI_RE=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]+/gu}function render(text){preview.innerHTML="";var lastIndex=0,match;for(EMOJI_RE.lastIndex=0;match=EMOJI_RE.exec(text);){match.index>lastIndex&&preview.appendChild(document.createTextNode(text.slice(lastIndex,match.index)));var span=document.createElement("span");span.className="su-animoji-glyph",span.textContent=match[0],span.style.setProperty("--su-delay",(Math.random()*1.6).toFixed(2)+"s"),preview.appendChild(span),lastIndex=match.index+match[0].length}lastIndex<text.length&&preview.appendChild(document.createTextNode(text.slice(lastIndex)))}input.addEventListener("input",function(){render(input.value)}),document.querySelectorAll(".su-animoji-preset").forEach(function(btn){btn.addEventListener("click",function(){input.value=btn.getAttribute("data-text"),render(input.value)})}),render(input.value)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

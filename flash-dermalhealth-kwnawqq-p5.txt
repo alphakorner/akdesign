@@ -1,7 +1,95 @@
-# AK DESIGN — SITE FLASH Medical / Biology Hero section: GSAP — PARTIE 5/12 (suite directe de flash-dermalhealth-kwnawqq-p4.txt)
+# AK DESIGN — SITE FLASH Medical / Biology Hero section: GSAP — PARTIE 5/14 (suite directe de https://alphakorner.github.io/akdesign/flash-dermalhealth-kwnawqq-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-dermalhealth-kwnawqq-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+/* ════════════════════════════════════════════════
+     BOTTOM CARDS
+     ════════════════════════════════════════════════ */
+.bottom {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  margin: 30px 0 40px;
+  align-items: end;
+}
+
+/* Clay card base */
+.clay-card {
+  background: var(--card);
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 4px rgba(0, 0, 0, 0.03), 0 12px 36px rgba(20, 40, 80, 0.07),
+    0 30px 60px rgba(20, 40, 80, 0.04);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s;
+}
+
+.clay-card:hover {
+  transform: translateY(-4px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 4px rgba(0, 0, 0, 0.04), 0 18px 50px rgba(20, 40, 80, 0.1),
+    0 40px 80px rgba(20, 40, 80, 0.06);
+}
+
+/* LEFT cluster: doctor card + research/analysis grid */
+.doctor-cluster {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 460px;
+}
+
+.doctor-card {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.doctor-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #d9a07a, #8b5e3c);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+}
+
+.doctor-avatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+.doctor-meta {
+  flex: 1;
+  line-height: 1.2;
+}
+
+.doctor-meta .name {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.doctor-meta .role {
+  font-size: 12.5px;
+  color: var(--mute);
+  margin-top: 3px;
+}
+
+.search-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: var(--card-soft);
+  display: grid;
+  place-items: center;
   transition: background 0.25s, transform 0.25s;
 }
 
@@ -95,143 +183,5 @@
   flex: 1;
   font-family: "Inter Tight", sans-serif;
   font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  margin: 0;
-  color: var(--text);
-}
-
-.menu-dots {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: transparent;
-  display: grid;
-  place-items: center;
-  color: var(--mute);
-  transition: background 0.25s;
-}
-
-.menu-dots:hover {
-  background: var(--bg-2);
-  color: var(--text);
-}
-
-.menu-dots svg {
-  width: 18px;
-  height: 18px;
-}
-
-.treatment p {
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--mute);
-  margin: 0 0 14px;
-}
-
-.tag-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--card-soft);
-  border: 1px solid var(--line-2);
-  font-size: 12px;
-  color: var(--text-2);
-  font-weight: 500;
-}
-
-.tag svg {
-  width: 13px;
-  height: 13px;
-  color: var(--mute);
-}
-
-/* ════════════════════════════════════════════════
-     FOOTER ROW: social + discover
-     ════════════════════════════════════════════════ */
-.footer-row {
-  position: relative;
-  z-index: 6;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  align-items: center;
-  margin-top: 20px;
-}
-
-.social {
-  display: inline-flex;
-  gap: 10px;
-}
-
-.social-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--card);
-  border: 1px solid var(--line);
-  display: grid;
-  place-items: center;
-  color: var(--text);
-  box-shadow: 0 1px 0 white inset, 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s, background 0.3s, color 0.3s;
-}
-
-.social-btn:hover {
-  background: var(--text);
-  color: white;
-  transform: translateY(-3px) scale(1.05);
-}
-
-.social-btn svg {
-  width: 16px;
-  height: 16px;
-}
-
-.discover {
-  justify-self: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  color: var(--text-2);
-  font-size: 13.5px;
-}
-
-.discover .arrow-down {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--card);
-  border: 1px solid var(--line);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  animation: bounce 1.8s ease-in-out infinite;
-}
-
-.discover .arrow-down svg {
-  width: 14px;
-  height: 14px;
-}
-
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(6px);
-  }
-}
-
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-dermalhealth-kwnawqq-p6.txt

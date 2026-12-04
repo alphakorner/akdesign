@@ -1,7 +1,34 @@
-# AK DESIGN — COMPOSANT Pagination — PARTIE 6/8 (suite directe de comp-alphakorner-reui-pagination-p5.txt)
+# AK DESIGN — COMPOSANT Pagination — PARTIE 6/9 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-pagination-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-pagination-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+<div class="reui-variant-footer"><span class="reui-variant-label">Sélecteur de page</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Ellipsis + aller à la page">
+<div class="reui-demo-label">Ellipsis + champ « aller à la page »</div>
+<div class="reui-variant-demo" style="width:100%;">
+<nav class="cn-pagination"><ul class="cn-pagination-content full" style="gap:14px;">
+<li style="display:flex;align-items:center;gap:2px;">
+<a href="#" class="cn-pagination-link size-icon" aria-label="précédent">${'{'}svgChevronLeft()}</a>
+<a href="#" class="cn-pagination-link" data-active="true">1</a>
+<a href="#" class="cn-pagination-link">2</a>
+<a href="#" class="cn-pagination-link">3</a>
+<a href="#" class="cn-pagination-link">4</a>
+<span class="cn-pagination-ellipsis">${'{'}svgDots()}</span>
+<a href="#" class="cn-pagination-link size-icon" aria-label="suivant">${'{'}svgChevronRight()}</a>
+</li>
+<li style="display:flex;align-items:center;gap:8px;">
+<span class="reui-txt-muted" style="white-space:nowrap;">Aller à la page</span>
+<input type="number" class="cn-input-num" min="1" max="10" value="1">
+</li>
+</ul></nav>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Aller à la page</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Page X sur Y">
+<div class="reui-demo-label">Texte « Page X sur Y » + flèches seules</div>
+<div class="reui-variant-demo" style="width:100%;">
+<nav class="cn-pagination"><ul class="cn-pagination-content full">
+<li><span class="reui-txt-muted xs">Page <strong style="color:var(--foreground);">1</strong> sur <strong style="color:var(--foreground);">10</strong></span></li>
+<li style="display:flex;gap:2px;">
 <a href="#" class="cn-pagination-link size-icon" aria-label="précédent">${'{'}svgChevronLeft()}</a>
 <a href="#" class="cn-pagination-link size-icon" aria-label="suivant">${'{'}svgChevronRight()}</a>
 </li>
@@ -17,36 +44,5 @@
 <li><a href="#" class="cn-pagination-link" data-active="true" style="background:var(--primary);color:var(--primary-foreground);">1</a></li>
 <li><a href="#" class="cn-pagination-link">2</a></li>
 <li><a href="#" class="cn-pagination-link">3</a></li>
-<li><span class="cn-pagination-ellipsis">${'{'}svgDots()}</span></li>
-<li><a href="#" class="cn-pagination-link">10</a></li>
-<li><a href="#" class="cn-pagination-link">11</a></li>
-<li><a href="#" class="cn-pagination-link">12</a></li>
-<li><a href="#" class="cn-pagination-link size-icon" style="height:32px;width:32px;border-radius:999px;" aria-label="suivant">${'{'}svgChevronRight()}</a></li>
-</ul></nav>
-</div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Carte</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-panel reui-variant-block" data-variant-name="Complet">
-<div class="reui-demo-label">Complet : compteur + pages + tri par page</div>
-<div class="reui-variant-demo" style="width:100%;">
-<nav class="cn-pagination"><ul class="cn-pagination-content full">
-<li><span class="reui-txt-muted">Page <strong style="color:var(--foreground);">1</strong> sur <strong style="color:var(--foreground);">10</strong></span></li>
-<li style="display:flex;align-items:center;gap:2px;">
-<a href="#" class="cn-pagination-link" style="gap:4px;padding:0 10px;">${'{'}svgChevronLeft()}<span class="sr-only"></span></a>
-<a href="#" class="cn-pagination-link" data-active="true">1</a>
-<a href="#" class="cn-pagination-link">2</a>
-<a href="#" class="cn-pagination-link">3</a>
-<a href="#" class="cn-pagination-link">4</a>
-<span class="cn-pagination-ellipsis">${'{'}svgDots()}</span>
-<a href="#" class="cn-pagination-link">${'{'}svgChevronRight()}</a>
-</li>
-<li>
-<span class="cn-native-select-wrapper"><select class="cn-native-select" style="width:96px;"><option>10 / page</option><option selected>20 / page</option><option>50 / page</option><option>100 / page</option></select><svg class="cn-native-select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
-</li>
-</ul></nav>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Complet</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-pagination-p7.txt

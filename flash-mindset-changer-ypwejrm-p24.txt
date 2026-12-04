@@ -1,47 +1,39 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 24/34 (suite directe de flash-mindset-changer-ypwejrm-p23.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 24/39 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p23.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p25.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-        const BuyNowModal = ({ product, onClose, onPlaceOrder }) => {
-            const total = (product.price * 1.02);
-            return (
-                <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
-                    <div className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl relative p-6" onClick={e => e.stopPropagation()}>
-                        <button onClick={onClose} className="absolute top-4 right-4 text-gray-500 hover:text-black"><CloseIcon /></button>
-                        <h2 className="text-xl font-bold text-gray-900 mb-6">Express Checkout</h2>
-                        <div className="flex gap-4 mb-6 border-b pb-6"><div className="w-20 h-20 bg-gray-100 rounded-lg p-2 border border-gray-200"><img src={product.imageUrl} className="w-full h-full object-contain mix-blend-multiply" alt={product.name} /></div><div><h3 className="font-semibold text-gray-900 line-clamp-2">{product.name}</h3><p className="text-orange-600 font-bold mt-1">₹{product.price.toLocaleString('en-IN')}</p></div></div>
-                        <div className="space-y-3 mb-8"><div className="flex justify-between text-gray-600 text-sm"><span>Subtotal</span><span>₹{product.price.toLocaleString('en-IN')}</span></div><div className="flex justify-between text-gray-600 text-sm"><span>Tax (2%)</span><span>₹{(product.price * 0.02).toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div><div className="flex justify-between text-lg font-bold text-gray-900 pt-2 border-t"><span>Total</span><span>₹{total.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div></div>
-                        <div className="flex justify-center"><OrderButton onClick={() => onPlaceOrder(product)} /></div>
-                    </div>
-                </div>
+                        <div className="mt-12">{filteredProducts.length > 0 ? <div><p className="text-gray-500 dark:text-gray-400 mb-6">Found {filteredProducts.length} results for "{query}"</p><div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">{filteredProducts.map(p => <ProductCard key={p.id} product={p} onProductSelect={onProductSelect} onToggleWishlist={onToggleWishlist} wishlist={wishlist} highlight={query} />)}</div></div> : <div className="text-center py-16"><p className="text-gray-500 dark:text-gray-400 text-lg">No products found for "{query}".</p></div>}</div>
+                    )}
+                </main>
             );
         };
+        
+        const Hero = ({ products, onProductSelect }) => {
+            const [currentSlide, setCurrentSlide] = useState(0);
+            const slideInterval = useRef(null);
+            const nextSlide = useCallback(() => setCurrentSlide(p => (p + 1) % oldHeroSlidesData.length), []);
 
-        const ProductDetail = ({ product, onAddToCart, onToggleWishlist, wishlist, onProductSelect, onPlaceOrder }) => {
-            const isInWishlist = wishlist.some(item => item.id === product.id);
-            const gallery = product.gallery && product.gallery.length > 0 ? product.gallery : [product.imageUrl];
-            const [selectedImage, setSelectedImage] = useState(gallery[0]);
-            const [showBuyNowModal, setShowBuyNowModal] = useState(false);
-            
-            const handleOrderClick = () => setShowBuyNowModal(true);
-            const confirmOrder = (item) => { onPlaceOrder([ {product: item, quantity: 1} ]); setShowBuyNowModal(false); }
+            useEffect(() => { slideInterval.current = setInterval(nextSlide, 5000); return () => clearInterval(slideInterval.current); }, [nextSlide]);
+            const handleDotClick = (index) => { setCurrentSlide(index); clearInterval(slideInterval.current); slideInterval.current = setInterval(nextSlide, 5000); };
 
-             const ZoomableImage = ({ src, alt }) => {
-                const [zoomParams, setZoomParams] = useState({ x: 0, y: 0, show: false });
-                const handleMouseMove = (e) => {
-                    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
-                    const x = ((e.clientX - left) / width) * 100;
-                    const y = ((e.clientY - top) / height) * 100;
-                    setZoomParams({ x, y, show: true });
-                };
-                return (
-                    <div className="w-full h-full relative overflow-hidden cursor-crosshair rounded-2xl flex items-center justify-center bg-white" onMouseMove={handleMouseMove} onMouseLeave={() => setZoomParams(p => ({ ...p, show: false }))}>
-                        <img src={src} alt={alt} className="max-w-full max-h-full object-contain mix-blend-multiply transition-transform duration-100 ease-linear origin-center block pointer-events-none" style={{ transformOrigin: `${zoomParams.x}% ${zoomParams.y}%`, transform: zoomParams.show ? 'scale(2.5)' : 'scale(1)' }} />
-                        {!zoomParams.show && <div className="absolute bottom-4 right-4 bg-gray-900/10 text-gray-500 px-3 py-1 rounded-full text-xs font-medium pointer-events-none backdrop-blur-sm">Hover to zoom</div>}
-                    </div>
-                );
-            };
+            // Link carousel to actual products from DB if possible, or fallback to mock behavior
+            const getProductForSlide = (slideId) => {
+                 // Trying to match based on the old ID logic
+                 return products.find(p => p.id === slideId) || null;
+            }
 
             return (
+                <section className="relative mt-4 md:mt-6 overflow-hidden" aria-label="Hero Carousel">
+                    <div className="flex transition-transform duration-700 ease-in-out" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
+                        {oldHeroSlidesData.map((slide) => {
+                            const product = getProductForSlide(slide.id);
+                            return (
+                                <div key={slide.id} className="min-w-full box-border cursor-pointer" onClick={() => product && onProductSelect(product)}>
+                                    <div className="flex flex-col-reverse md:flex-row items-center justify-between bg-[#E6E9F2] dark:bg-gray-800 py-8 md:py-12 md:px-14 px-5 rounded-xl min-h-[400px] md:min-h-[450px] transition-colors duration-200">
+                                        <div className="md:pl-8 mt-8 md:mt-0 text-center md:text-left flex-1">
+                                            <p className="text-orange-600 font-medium pb-2 text-sm md:text-base">{slide.offer}</p>
+                                            <h1 className="max-w-lg text-3xl md:text-5xl font-bold leading-tight text-gray-900 dark:text-white">{slide.title}</h1>
+                                            <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start mt-8 space-y-3 sm:space-y-0 sm:space-x-4">
+                                                <button className="w-full sm:w-auto px-8 py-3 bg-orange-600 rounded-full text-white font-medium hover:bg-orange-700 transition-colors shadow-sm">{slide.cta1}</button>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p25.txt

@@ -1,7 +1,22 @@
-# AK DESIGN — COMPOSANT Checkbox — PARTIE 4/10 (suite directe de comp-alphakorner-reui-checkbox-p3.txt)
+# AK DESIGN — COMPOSANT Checkbox — PARTIE 4/11 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-checkbox-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-checkbox-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+.reui-cbcard .icon{width:28px;height:28px;border-radius:var(--radius-sm);background:var(--muted);display:flex;align-items:center;justify-content:center;flex:none;color:var(--muted-foreground)}
+.reui-cbcard .icon svg{width:15px;height:15px}
+.reui-cbcard .meta{flex:1;display:flex;flex-direction:column;min-width:0}
+.reui-cbcard .meta b{font-size:12px;font-weight:600}
+.reui-cbcard .meta span{font-size:11px;color:var(--muted-foreground)}
+.reui-badge{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:600;background:var(--muted);color:var(--muted-foreground)}
+.reui-avatar{width:26px;height:26px;border-radius:999px;background:var(--muted);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--muted-foreground);flex:none}
+.reui-tooltip-wrap{position:relative;display:inline-flex}
+.reui-tooltip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%) translateY(2px);background:var(--foreground);color:var(--background);font-size:11px;padding:4px 7px;border-radius:5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s,transform .12s}
+.reui-tooltip-wrap:hover .reui-tooltip,.reui-tooltip-wrap:focus-within .reui-tooltip{opacity:1;transform:translateX(-50%) translateY(0)}
+.reui-info-ic{width:13px;height:13px;color:var(--muted-foreground);cursor:help}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* ===== Copie par variante (convention akdesign) ===== */
+.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;}
 .reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:40px;}
 .reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);}
 .reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;}
@@ -40,47 +55,5 @@
 <select id="selColor">
 <option value="var(--primary)">Primary (défaut)</option>
 <option value="var(--success)">Success</option>
-<option value="var(--warning)">Warning</option>
-<option value="var(--destructive)">Destructive</option>
-<option value="var(--info)">Info</option>
-</select>
-</div>
-<div class="reui-field">
-<label>État</label>
-<div class="reui-seg" id="segState">
-<button aria-pressed="true" data-v="unchecked">Vide</button>
-<button data-v="checked">Cochée</button>
-<button data-v="indeterminate">Indéterminée</button>
-</div>
-</div>
-<div class="reui-field">
-<label>Modificateurs</label>
-<div class="reui-seg" id="segMods">
-<button data-v="disabled">Disabled</button>
-<button data-v="invalid">Invalid</button>
-</div>
-</div>
-</div>
-<div class="reui-stage">
-<div class="reui-checkbox-row">
-<label class="reui-checkbox-wrap" id="liveWrap" data-shape="square" data-size="default">
-<input type="checkbox" id="liveInput">
-<span class="reui-checkbox" id="liveBox">
-<svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-<svg class="i-indeterminate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="position:absolute;opacity:0"><path d="M5 12h14"/></svg>
-</span>
-</label>
-<label class="reui-checkbox-label" for="liveInput" id="liveLabel">J'accepte les conditions générales</label>
-</div>
-</div>
-<div class="reui-code" id="codeOut"></div>
-<h2 class="reui-h2">Cas d'usage notables</h2>
-<p style="color:var(--muted-foreground);font-size:12px;margin:-8px 0 14px;">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
-<div class="reui-grid" id="cardsGrid">
-<div class="reui-card reui-variant-block" data-variant-name="Libellé + description">
-<h3>Libellé + description</h3>
-<p class="desc">c-checkbox-5 · texte secondaire sous le label</p>
-<div class="body reui-variant-demo">
-<div class="reui-checkbox-row">
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-checkbox-p5.txt

@@ -1,0 +1,41 @@
+# AK DESIGN — COMPOSANT Scroll Area — PARTIE 7/7 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-reui-scroll-area-p6.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+setTimeout(applyFade, 40);`,"Padding adaptatif":`buildScrollArea(document.getElementById("demoPad"), {
+  orientation:"vertical",
+  buildContent:function(content){
+    content.style.display="flex"; content.style.flexDirection="column"; content.style.gap="14px"; content.style.padding="8px";
+    content.style.alignItems="center";
+    for(var i=1;i<=10;i++){
+      var card = document.createElement("div");
+      card.className = "img-card";
+      card.style.width="100%"; card.style.height="120px";
+      card.textContent = "Photo " + i;
+      content.appendChild(card);
+    }
+  }
+});`};function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent,mountScript=`(function(){
+"use strict";
+`+SA_ENGINE_JS+`
+`+VARIANT_MOUNTS[name]+`
+})();`;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);">
+`+innerHtml+`
+<script>
+`+mountScript+`
+<\/script>
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),clone=demo.cloneNode(!0);clone.querySelectorAll(".reui-scroll-area-viewport, .reui-scroll-area-scrollbar").forEach(function(el){el.remove()});var srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,clone.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn2){var block=btn2.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn2.textContent;btn2.textContent="\u2713 Copi\xE9 !",btn2.classList.add("copied"),setTimeout(function(){btn2.textContent=old,btn2.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

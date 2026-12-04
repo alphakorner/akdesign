@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Onglets à indicateur glissant — PARTIE 4/4 (suite directe de https://alphakorner.github.io/akdesign/comp-alphakorner-ui-tabs-slide-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+</div><script>(function(){var list=document.querySelector(".ak-tab-list"),ind=list.querySelector(".ak-tab-ind"),tabs=[].slice.call(list.querySelectorAll("[role=tab]"));function move(t){ind.style.width=t.offsetWidth+"px",ind.style.transform="translateX("+t.offsetLeft+"px)"}function activate(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute("aria-selected",on),x.tabIndex=on?0:-1,document.getElementById(x.getAttribute("aria-controls")).hidden=!on}),move(t),focus&&t.focus(),t.scrollIntoView({block:"nearest",inline:"nearest"})}tabs.forEach(function(t,i){t.addEventListener("click",function(){activate(t)}),t.addEventListener("keydown",function(e){var k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];k!==void 0&&(e.preventDefault(),activate(tabs[(k+tabs.length)%tabs.length],!0))})}),ind.style.transition="none",move(tabs[0]),ind.offsetWidth,ind.style.transition="",window.addEventListener("resize",function(){move(list.querySelector("[aria-selected=true]"))}),document.fonts&&document.fonts.ready.then(function(){move(list.querySelector("[aria-selected=true]"))})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

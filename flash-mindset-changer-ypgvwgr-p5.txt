@@ -1,7 +1,35 @@
-# AK DESIGN — SITE FLASH Work Smarter — AI Landing — PARTIE 5/7 (suite directe de flash-mindset-changer-ypgvwgr-p4.txt)
+# AK DESIGN — SITE FLASH Work Smarter — AI Landing — PARTIE 5/8 (suite directe de https://alphakorner.github.io/akdesign/flash-mindset-changer-ypgvwgr-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypgvwgr-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+                        </p>
+
+                        {/* CTA Button */}
+                        <div className="animate-fade-in-up mb-12" style={{ opacity: 0, animationDelay: '0.5s' }}>
+                            <button className="bg-black text-white px-8 py-3 rounded-full text-base font-medium hover:bg-gray-800 transition-colors">
+                                Begin Free Trial
+                            </button>
+                        </div>
+
+                        {/* Tab Bar */}
+                        <div className="bg-gray-100 rounded-lg p-1 max-w-fit mx-auto animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.6s' }}>
+                            <div className="grid grid-cols-2 md:flex md:flex-row items-center gap-1 md:gap-0">
+                                {tabs.map((tab, idx) => (
+                                    <React.Fragment key={tab.id}>
+                                        <button 
+                                            onClick={() => setActiveTab(tab.id)}
+                                            className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-all duration-200 ${activeTab === tab.id ? 'bg-white text-black shadow-sm' : 'text-gray-600 hover:text-black'}`}
+                                        >
+                                            <tab.icon className="w-4 h-4" />
+                                            {tab.label}
+                                        </button>
+                                        {idx < tabs.length - 1 && <div className="hidden md:block w-px h-5 bg-gray-300 mx-1"></div>}
+                                    </React.Fragment>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Video + Overlay Section */}
                         <div className="relative rounded-3xl overflow-hidden h-[400px] md:h-[500px] mt-12 shadow-2xl animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.7s' }}>
                             <video 
                                 src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260319_165750_358b1e72-c921-48b7-aaac-f200994f32fb.mp4" 
@@ -22,34 +50,5 @@
                                         <h3 className="font-semibold text-lg text-black mb-4">Set Up Your AI Workspace</h3>
                                         <div className="w-full bg-gray-100 rounded-full h-2 mb-2">
                                             <div className="bg-purple-600 h-2 rounded-full" style={{ width: '25%' }}></div>
-                                        </div>
-                                        <div className="text-sm text-gray-500 mb-6">Step 1 of 4: Connecting Data Sources</div>
-                                        <ul className="space-y-3">
-                                            <li className="flex items-center gap-3 text-sm font-medium text-black">
-                                                <CheckCircle className="w-5 h-5 text-purple-600"/> Connect CRM
-                                            </li>
-                                            <li className="flex items-center gap-3 text-sm text-gray-400">
-                                                <Circle className="w-5 h-5"/> Define Objectives
-                                            </li>
-                                            <li className="flex items-center gap-3 text-sm text-gray-400">
-                                                <Circle className="w-5 h-5"/> Invite Team
-                                            </li>
-                                            <li className="flex items-center gap-3 text-sm text-gray-400">
-                                                <Circle className="w-5 h-5"/> Start Analysis
-                                            </li>
-                                        </ul>
-                                    </>
-                                )}
-
-                                {activeTab === 'train' && (
-                                    <>
-                                        <h3 className="font-semibold text-lg text-black mb-4">AI Model Training</h3>
-                                        <div className="w-full bg-gray-100 rounded-full h-2 mb-2">
-                                            <div className="bg-orange-500 h-2 rounded-full" style={{ width: '67%' }}></div>
-                                        </div>
-                                        <div className="text-sm text-gray-500 mb-6">Training in progress... (67%)</div>
-                                        <div className="grid grid-cols-2 gap-4 text-sm">
-                                            <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-                                                <div className="text-gray-500 text-xs mb-1">Epochs</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypgvwgr-p6.txt
