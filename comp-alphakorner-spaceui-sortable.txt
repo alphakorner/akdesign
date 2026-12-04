@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Liste réordonnable (sortable) — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-sortable-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Liste réordonnable (sortable)
 # id : AlphaKorner/spaceui-sortable
 # catégorie : d3
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de liste réordonnable par glisser-déposer autonome (HTML/CSS/JS vanilla, sans dépendance, basé sur les Pointer Events plutôt que sur une librairie de drag-and-drop) : chaque élément a une poignée dédiée (icône de préhension) qui déclenche le déplacement, un calque flottant (« overlay ») clone l'élément saisi et suit le pointeur pendant le glisser, l'élément survolé affiche un contour de zone de dépôt, et au relâchement l'ordre du tableau de données est mis à jour et la liste se redessine. Prévoit 3 dispositions interchangeables : liste verticale classique, rangée horizontale de type tags, et grille à plusieurs colonnes. Respecte prefers-reduced-motion et le clavier (l'ordre reste modifiable même sans souris n'est pas requis, mais les éléments doivent rester accessibles). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -34,11 +42,5 @@
 <div class="reui-panel"><div class="reui-mini-label">Grille (3 colonnes)</div><div class="su-sortable" id="sortable-grid" data-strategy="grid"></div></div>
 </div>
 </div>
-</div><script>(function(){"use strict";var GRIP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg>';function createSortable(container,items,strategy){container.setAttribute("data-strategy",strategy);var order=items.slice(),dragEl=null,dragId=null,ghost=null,startX=0,startY=0,offX=0,offY=0;function render(){container.innerHTML="",order.forEach(function(label){var item=document.createElement("div");item.className="su-sortable-item",item.setAttribute("data-value",label),item.setAttribute("data-slot","sortable-item"),item.innerHTML='<span class="su-sortable-handle" data-slot="sortable-item-handle">'+GRIP_SVG+'</span><span class="su-sortable-label">'+label+"</span>";var handle=item.querySelector(".su-sortable-handle");handle.addEventListener("pointerdown",function(e){startDrag(e,item,label)}),container.appendChild(item)})}function startDrag(e,item,label){e.preventDefault(),dragEl=item,dragId=label;var rect=item.getBoundingClientRect();offX=e.clientX-rect.left,offY=e.clientY-rect.top,item.setAttribute("data-dragging","true"),ghost=item.cloneNode(!0),ghost.className="su-sortable-ghost",ghost.style.width=rect.width+"px",ghost.style.left=rect.left+"px",ghost.style.top=rect.top+"px",document.body.appendChild(ghost);function onMove(ev){ghost.style.left=ev.clientX-offX+"px",ghost.style.top=ev.clientY-offY+"px";var target=document.elementFromPoint(ev.clientX,ev.clientY),overItem=target&&target.closest?target.closest(".su-sortable-item"):null;Array.prototype.forEach.call(container.querySelectorAll(".su-sortable-item"),function(el){el.removeAttribute("data-over")}),overItem&&overItem!==dragEl&&container.contains(overItem)&&overItem.setAttribute("data-over","true")}function onUp(ev){document.removeEventListener("pointermove",onMove),document.removeEventListener("pointerup",onUp);var target=document.elementFromPoint(ev.clientX,ev.clientY),overItem=target&&target.closest?target.closest(".su-sortable-item"):null;if(ghost&&(ghost.remove(),ghost=null),dragEl&&dragEl.removeAttribute("data-dragging"),Array.prototype.forEach.call(container.querySelectorAll(".su-sortable-item"),function(el){el.removeAttribute("data-over")}),overItem&&container.contains(overItem)){var overValue=overItem.getAttribute("data-value"),fromIdx=order.indexOf(dragId),toIdx=order.indexOf(overValue);fromIdx>-1&&toIdx>-1&&fromIdx!==toIdx&&(order.splice(fromIdx,1),order.splice(toIdx,0,dragId))}dragEl=null,dragId=null,render()}document.addEventListener("pointermove",onMove),document.addEventListener("pointerup",onUp)}render()}createSortable(document.getElementById("sortable-vertical"),["Introduction","Installation","Configuration","D\xE9ploiement","Maintenance"],"vertical"),createSortable(document.getElementById("sortable-horizontal"),["SaaS","IA","Strasbourg","Local","Web"],"horizontal"),createSortable(document.getElementById("sortable-grid"),["Un","Deux","Trois","Quatre","Cinq","Six"],"grid")})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de liste réordonnable par glisser-déposer autonome (HTML/CSS/JS vanilla, sans dépendance, basé sur les Pointer Events plutôt que sur une librairie de drag-and-drop) : chaque élément a une poignée dédiée (icône de préhension) qui déclenche le déplacement, un calque flottant (« overlay ») clone l'élément saisi et suit le pointeur pendant le glisser, l'élément survolé affiche un contour de zone de dépôt, et au relâchement l'ordre du tableau de données est mis à jour et la liste se redessine. Prévoit 3 dispositions interchangeables : liste verticale classique, rangée horizontale de type tags, et grille à plusieurs colonnes. Respecte prefers-reduced-motion et le clavier (l'ordre reste modifiable même sans souris n'est pas requis, mais les éléments doivent rester accessibles). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-sortable-p2.txt

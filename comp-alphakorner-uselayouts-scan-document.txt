@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Scan Document — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-scan-document-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Scan Document
 # id : AlphaKorner/uselayouts-scan-document
 # catégorie : boutons
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un bouton "Scanner" avec icône. Au clic, une petite page de document (avec une tranche latérale en dégradé façon reliure) se déplie depuis le bas (scaleY animé depuis une valeur réduite jusqu'à 1, avec translation verticale) au-dessus du bouton, puis pivote en continu sur son axe vertical (rotateY sur un conteneur en perspective 3D, `transform-style: preserve-3d`, faces avant/arrière avec `backface-visibility: hidden`) pendant environ 4,5 secondes. Pendant ce pivot, une (ou deux, légèrement décalées en profondeur) barre(s) lumineuse(s) orange balaient le document de haut en bas puis de bas en haut (translateY animé avec halo lumineux/`box-shadow` diffus). Le bouton passe de "Scanner" à "Numérisation" (désactivé) puis à "Terminé" une fois le cycle achevé, reste affiché ainsi environ 1,1 seconde, puis tout se réinitialise automatiquement (document caché, bouton réactivé). `prefers-reduced-motion` réduit fortement les durées. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -47,11 +55,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var btn=document.getElementById("usl-sd-btn"),label=document.getElementById("usl-sd-label"),doc=document.getElementById("usl-sd-doc"),flip=document.getElementById("usl-sd-flip"),bar=document.getElementById("usl-sd-bar"),bar2=document.getElementById("usl-sd-bar2"),reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,status="idle",t1=null,t2=null;function clearTimers(){t1&&(clearTimeout(t1),t1=null),t2&&(clearTimeout(t2),t2=null)}btn.addEventListener("click",function(){if(status==="idle"){status="scanning",btn.disabled=!0,label.textContent="Num\xE9risation",clearTimers(),doc.classList.add("show");var scanMs=reduceMotion?900:5e3,flipDuration=reduceMotion?"0.2s":"4.5s";flip.style.transitionDuration=flipDuration,bar.style.animationDuration=flipDuration,bar2.style.animationDuration=flipDuration,requestAnimationFrame(function(){flip.classList.add("spin"),bar.classList.add("animate"),bar2.classList.add("animate")}),t1=window.setTimeout(function(){status="done",label.textContent="Termin\xE9",t2=window.setTimeout(function(){status="idle",btn.disabled=!1,label.textContent="Scanner",doc.classList.remove("show"),flip.classList.remove("spin"),bar.classList.remove("animate"),bar2.classList.remove("animate")},1100)},scanMs)}})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un bouton "Scanner" avec icône. Au clic, une petite page de document (avec une tranche latérale en dégradé façon reliure) se déplie depuis le bas (scaleY animé depuis une valeur réduite jusqu'à 1, avec translation verticale) au-dessus du bouton, puis pivote en continu sur son axe vertical (rotateY sur un conteneur en perspective 3D, `transform-style: preserve-3d`, faces avant/arrière avec `backface-visibility: hidden`) pendant environ 4,5 secondes. Pendant ce pivot, une (ou deux, légèrement décalées en profondeur) barre(s) lumineuse(s) orange balaient le document de haut en bas puis de bas en haut (translateY animé avec halo lumineux/`box-shadow` diffus). Le bouton passe de "Scanner" à "Numérisation" (désactivé) puis à "Terminé" une fois le cycle achevé, reste affiché ainsi environ 1,1 seconde, puis tout se réinitialise automatiquement (document caché, bouton réactivé). `prefers-reduced-motion` réduit fortement les durées. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-scan-document-p2.txt

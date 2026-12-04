@@ -7,6 +7,10 @@
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
 
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux une barre de navigation autonome (HTML/CSS/JS vanilla, sans dépendance) inspirée du registre uselayouts (Gooey Navbar). Les liens de navigation sont positionnés au-dessus d'une couche de « blobs » noirs arrondis (un pour le lien actif, un pour le lien survolé) placée derrière eux et passée dans un filtre SVG classique de type gooey (feGaussianBlur avec un stdDeviation élevé puis feColorMatrix qui durcit le contraste alpha) : quand les deux blobs se rapprochent (lien actif et lien survolé adjacents), ils se fondent visuellement en une seule forme liquide avec un pont qui se crée entre les deux pilules. Le texte de chaque lien passe en blanc quand il est recouvert par un blob (actif ou survolé), et un petit point de 4px apparaît sous le libellé actif. Les positions et largeurs des blobs sont mesurées dynamiquement via getBoundingClientRect sur les liens réels pour rester parfaitement synchronisées. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
+
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
 <html lang="fr">
@@ -50,7 +54,3 @@
 </script></body>
 </html>
 ===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux une barre de navigation autonome (HTML/CSS/JS vanilla, sans dépendance) inspirée du registre uselayouts (Gooey Navbar). Les liens de navigation sont positionnés au-dessus d'une couche de « blobs » noirs arrondis (un pour le lien actif, un pour le lien survolé) placée derrière eux et passée dans un filtre SVG classique de type gooey (feGaussianBlur avec un stdDeviation élevé puis feColorMatrix qui durcit le contraste alpha) : quand les deux blobs se rapprochent (lien actif et lien survolé adjacents), ils se fondent visuellement en une seule forme liquide avec un pont qui se crée entre les deux pilules. Le texte de chaque lien passe en blanc quand il est recouvert par un blob (actif ou survolé), et un petit point de 4px apparaît sous le libellé actif. Les positions et largeurs des blobs sont mesurées dynamiquement via getBoundingClientRect sur les liens réels pour rester parfaitement synchronisées. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====

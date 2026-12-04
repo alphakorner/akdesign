@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Zoom d'image — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-image-zoom-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Zoom d'image
 # id : AlphaKorner/kibo-image-zoom
 # catégorie : galeries
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de zoom d'image autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/kibo-ui (équivalent du composant image-zoom, habituellement basé sur react-medium-image-zoom). Utilise des dégradés/motifs CSS comme placeholders d'image (aucune requête réseau). Implémente une loupe circulaire qui suit le curseur au survol de l'image, affichant la même texture à une échelle agrandie et recentrée sous le curseur (technique du magnifier glass en JS vanilla, calcul de background-size/background-position). Un clic sur l'image ouvre une vue plein écran (lightbox) avec fond assombri et flouté : la molette de la souris permet de zoomer/dézoomer (échelle 1x à 4x, avec boutons +/-/réinitialiser), et une fois zoomé, un glisser au pointeur permet de faire un panoramique (pan) dans l'image ; la fermeture se fait par un bouton dédié, un clic hors de l'image ou la touche Échap. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -50,16 +58,5 @@
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
 </button>
 <div class="kib-iz-lightbox-toolbar">
-<button id="kib-iz-zoom-out" aria-label="Réduire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg></button>
-<span class="kib-iz-lightbox-zoomlabel" id="kib-iz-zoom-label">100%</span>
-<button id="kib-iz-zoom-in" aria-label="Agrandir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></button>
-<button id="kib-iz-zoom-reset" aria-label="Réinitialiser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></button>
-</div>
-</div><script>(function(){"use strict";function clamp(v,min,max){return Math.min(Math.max(v,min),max)}var frame=document.getElementById("kib-iz-frame"),lens=document.getElementById("kib-iz-lens"),LENS_SIZE=150,ZOOM_FACTOR=2.5;frame.addEventListener("mousemove",function(e){var rect=frame.getBoundingClientRect(),x=clamp(e.clientX-rect.left,LENS_SIZE/2,rect.width-LENS_SIZE/2),y=clamp(e.clientY-rect.top,LENS_SIZE/2,rect.height-LENS_SIZE/2);lens.style.left=x-LENS_SIZE/2+"px",lens.style.top=y-LENS_SIZE/2+"px",lens.style.backgroundSize=rect.width*ZOOM_FACTOR+"px "+rect.height*ZOOM_FACTOR+"px",lens.style.backgroundPosition="-"+(x*ZOOM_FACTOR-LENS_SIZE/2)+"px -"+(y*ZOOM_FACTOR-LENS_SIZE/2)+"px"});var lightbox=document.getElementById("kib-iz-lightbox"),stage=document.getElementById("kib-iz-lightbox-stage"),img=document.getElementById("kib-iz-lightbox-img"),zoomLabel=document.getElementById("kib-iz-zoom-label"),zoom=1,panX=0,panY=0,dragging=!1,startX=0,startY=0,startPanX=0,startPanY=0;function applyTransform(){img.style.transform="translate("+panX+"px,"+panY+"px) scale("+zoom+")",zoomLabel.textContent=Math.round(zoom*100)+"%",stage.classList.toggle("is-zoomed",zoom>1)}function setZoom(next){zoom=clamp(next,1,4),zoom===1&&(panX=0,panY=0),applyTransform()}function openLightbox(){lightbox.classList.add("is-open"),setZoom(1),document.body.style.overflow="hidden"}function closeLightbox(){lightbox.classList.remove("is-open"),document.body.style.overflow=""}frame.addEventListener("click",openLightbox),document.getElementById("kib-iz-lightbox-close").addEventListener("click",closeLightbox),lightbox.addEventListener("click",function(e){e.target===lightbox&&closeLightbox()}),document.addEventListener("keydown",function(e){e.key==="Escape"&&lightbox.classList.contains("is-open")&&closeLightbox()}),document.getElementById("kib-iz-zoom-in").addEventListener("click",function(){setZoom(zoom+.5)}),document.getElementById("kib-iz-zoom-out").addEventListener("click",function(){setZoom(zoom-.5)}),document.getElementById("kib-iz-zoom-reset").addEventListener("click",function(){setZoom(1)}),stage.addEventListener("wheel",function(e){e.preventDefault();var delta=e.deltaY>0?-.25:.25;setZoom(zoom+delta)},{passive:!1}),stage.addEventListener("pointerdown",function(e){zoom<=1||(dragging=!0,stage.classList.add("is-panning"),startX=e.clientX,startY=e.clientY,startPanX=panX,startPanY=panY,stage.setPointerCapture&&stage.setPointerCapture(e.pointerId))}),stage.addEventListener("pointermove",function(e){dragging&&(panX=startPanX+(e.clientX-startX),panY=startPanY+(e.clientY-startY),applyTransform())});function endDrag(){dragging=!1,stage.classList.remove("is-panning")}stage.addEventListener("pointerup",endDrag),stage.addEventListener("pointercancel",endDrag)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de zoom d'image autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/kibo-ui (équivalent du composant image-zoom, habituellement basé sur react-medium-image-zoom). Utilise des dégradés/motifs CSS comme placeholders d'image (aucune requête réseau). Implémente une loupe circulaire qui suit le curseur au survol de l'image, affichant la même texture à une échelle agrandie et recentrée sous le curseur (technique du magnifier glass en JS vanilla, calcul de background-size/background-position). Un clic sur l'image ouvre une vue plein écran (lightbox) avec fond assombri et flouté : la molette de la souris permet de zoomer/dézoomer (échelle 1x à 4x, avec boutons +/-/réinitialiser), et une fois zoomé, un glisser au pointeur permet de faire un panoramique (pan) dans l'image ; la fermeture se fait par un bouton dédié, un clic hors de l'image ou la touche Échap. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-image-zoom-p2.txt

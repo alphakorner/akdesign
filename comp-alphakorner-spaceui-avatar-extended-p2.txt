@@ -1,0 +1,30 @@
+# AK DESIGN — COMPOSANT Avatar composable étendu — PARTIE 2/2 (suite directe de comp-alphakorner-spaceui-avatar-extended.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="reui-variant-footer"><span class="reui-variant-label">Icône vérifiée</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Groupe empilé"><div class="reui-mini-label">Groupe empilé</div>
+<div class="reui-variant-demo"><div class="su-avatar-group" id="case-group"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Groupe empilé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Tailles"><div class="reui-mini-label">Tailles</div>
+<div class="reui-variant-demo"><div class="su-avatar-row" id="case-sizes"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Tailles</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var PALETTE=["#2563eb","#f59e0b","#22c55e","#ec4899","#8b5cf6","#0891b2","#dc2626","#65a30d"];function hashStr(s){for(var h=0,i=0;i<s.length;i++)h=(h<<5)-h+s.charCodeAt(i),h|=0;return Math.abs(h)}function initials(name){var parts=name.trim().split(/\s+/);return(parts[0]?parts[0][0]:"?").toUpperCase()+(parts[1]?parts[1][0].toUpperCase():"")}function colorFor(name){return PALETTE[hashStr(name)%PALETTE.length]}var CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>';function buildAvatar(name,opts){opts=opts||{};var size=opts.size||"default",wrap=document.createElement("span");wrap.className="su-avatar"+(size!=="default"?" sz-"+size:"");var c1=colorFor(name),c2=colorFor(name+"x");wrap.style.background="linear-gradient(135deg,"+c1+","+c2+")";var span=document.createElement("span");if(span.textContent=initials(name),wrap.appendChild(span),opts.ring){var ring=document.createElement("span");ring.className="su-avatar-ring",wrap.appendChild(ring)}if(opts.indicator){var ind=document.createElement("span");ind.className="su-avatar-indicator "+opts.indicator,wrap.appendChild(ind)}if(opts.badge!==void 0){var b=document.createElement("span");b.className="su-avatar-badge",b.textContent=opts.badge,wrap.appendChild(b)}if(opts.icon){var ic=document.createElement("span");ic.className="su-avatar-icon",ic.innerHTML=CHECK_SVG,wrap.appendChild(ic)}return wrap}var demoRow=document.getElementById("avatar-demo-row");[{name:"Brice Jacotet",opts:{}},{name:"L\xE9a Martin",opts:{ring:!0}},{name:"Yanis BGH",opts:{indicator:"online"}},{name:"Sam Kader",opts:{badge:3}},{name:"Nadia Faucher",opts:{icon:!0}},{name:"Marc Durand",opts:{ring:!0,indicator:"busy"}}].forEach(function(d){demoRow.appendChild(buildAvatar(d.name,d.opts))}),document.getElementById("case-ring").appendChild(buildAvatar("Camille Roux",{ring:!0}));var indHost=document.getElementById("case-indicator");[["online","En ligne"],["busy","Occup\xE9"],["away","Absent"],["offline","Hors ligne"]].forEach(function(s){indHost.appendChild(buildAvatar(s[1],{indicator:s[0]}))}),document.getElementById("case-badge").appendChild(buildAvatar("Hugo Thibault",{badge:12})),document.getElementById("case-icon").appendChild(buildAvatar("In\xE8s Perrot",{icon:!0}));var groupHost=document.getElementById("case-group");["Brice J.","L\xE9a M.","Yanis B.","Sam K."].forEach(function(n){groupHost.appendChild(buildAvatar(n))});var more=document.createElement("span");more.className="su-avatar more",more.textContent="+5",groupHost.appendChild(more);var sizeHost=document.getElementById("case-sizes");sizeHost.appendChild(buildAvatar("Petit",{size:"sm"})),sizeHost.appendChild(buildAvatar("D\xE9faut",{})),sizeHost.appendChild(buildAvatar("Grand",{size:"lg"}));function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

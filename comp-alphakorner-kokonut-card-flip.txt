@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Carte retournable 3D — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-card-flip-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Carte retournable 3D
 # id : AlphaKorner/kokonut-card-flip
 # catégorie : cartes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux une carte qui se retourne en 3D au survol (et au clic/focus au clavier pour l'accessibilité) : la face avant montre un visuel animé (petits halos qui pulsent), un titre, un sous-titre et une icône ; la face arrière révèle une description plus longue, une liste de fonctionnalités qui apparaissent en cascade avec un léger décalage (translateX + fade), et un bouton d'action en bas. La transition de retournement doit être fluide (cubic-bezier), avec une ombre qui s'intensifie au survol. Je veux pouvoir instancier plusieurs cartes avec des contenus différents à partir des mêmes attributs de données. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -42,11 +50,5 @@
 <p class="kok-cf-hint">2 exemples avec contenus différents, générés depuis les mêmes attributs <code>data-*</code>.</p>
 </div>
 </div>
-</div><script>(function(){"use strict";var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17 2l-10 10M17 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M13 2h5v5"/></svg>',CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 5l7 7-7 7"/></svg>';document.querySelectorAll(".kok-cf-outer").forEach(function(outer){var title=outer.getAttribute("data-title"),subtitle=outer.getAttribute("data-subtitle"),description=outer.getAttribute("data-description"),features=(outer.getAttribute("data-features")||"").split(","),front=outer.querySelector(".kok-cf-front"),back=outer.querySelector(".kok-cf-back");front.innerHTML='<div class="kok-cf-front-visual"><div class="kok-cf-rings">'+[0,1,2,3,4].map(function(i){return'<div class="kok-cf-ring" style="animation-delay:'+i*.3+'s;"></div>'}).join("")+'</div></div><div class="kok-cf-front-body"><div><h3>'+title+"</h3><p>"+subtitle+'</p></div><div class="kok-cf-icon">'+ICON+"</div></div>",back.innerHTML="<h3>"+title+"</h3><p>"+description+'</p><div class="kok-cf-feature-list">'+features.map(function(f,i){return'<div class="kok-cf-feature" style="transition-delay:'+(i*50+80)+'ms;">'+CHECK+"<span>"+f+"</span></div>"}).join("")+`</div><div class="kok-cf-back-cta"><button type="button" class="kok-cf-start">Commencer aujourd'hui `+ARROW+"</button></div>";function flip(on){outer.classList.toggle("is-flipped",on)}outer.addEventListener("mouseenter",function(){flip(!0)}),outer.addEventListener("mouseleave",function(){flip(!1)}),outer.addEventListener("focus",function(){flip(!0)}),outer.addEventListener("blur",function(){flip(!1)}),outer.addEventListener("keydown",function(e){(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),outer.classList.toggle("is-flipped"))})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux une carte qui se retourne en 3D au survol (et au clic/focus au clavier pour l'accessibilité) : la face avant montre un visuel animé (petits halos qui pulsent), un titre, un sous-titre et une icône ; la face arrière révèle une description plus longue, une liste de fonctionnalités qui apparaissent en cascade avec un léger décalage (translateX + fade), et un bouton d'action en bas. La transition de retournement doit être fluide (cubic-bezier), avec une ombre qui s'intensifie au survol. Je veux pouvoir instancier plusieurs cartes avec des contenus différents à partir des mêmes attributs de données. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-card-flip-p2.txt

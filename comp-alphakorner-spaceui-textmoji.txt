@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Emoji calibrés dans le texte — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-textmoji-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Emoji calibrés dans le texte
 # id : AlphaKorner/spaceui-textmoji
 # catégorie : textes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de rendu de texte autonome (HTML/CSS/JS vanilla, sans dépendance, aucune image ou requête réseau) qui détecte automatiquement les emoji Unicode à l'intérieur d'une chaîne de caractères (expression régulière couvrant émoticônes, symboles/pictogrammes, transports et séquences ZWJ) et les enveloppe dans un <span> dédié afin de leur appliquer une taille et un alignement vertical cohérents avec le texte environnant. Prévoit 4 styles de rendu appliqués via CSS uniquement (natif, flat avec léger contraste/ombre, monochrome en niveaux de gris, contour) sélectionnables dynamiquement. Le reste du texte doit s'afficher normalement. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -54,24 +62,5 @@
 <div class="reui-variant-footer"><span class="reui-variant-label">Titre de section</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
 </div>
 </div>
-</div><script>(function(){"use strict";var EMOJI_RE=/(?:[☀-➿]|\uD83C[\uDF00-\uDFFF]|\uD83D[\uDC00-\uDE4F]|\uD83D[\uDE80-\uDEFF]|\uD83E[\uDD00-\uDDFF]|[←-⇿⬀-⯿])(?:️)?(?:‍(?:[☀-➿]|\uD83C[\uDF00-\uDFFF]|\uD83D[\uDC00-\uDEFF]|\uD83E[\uDD00-\uDDFF])(?:️)?)*/g;function renderTextmoji(host,text){host.innerHTML="";var lastIndex=0,match;for(EMOJI_RE.lastIndex=0;match=EMOJI_RE.exec(text);){match.index>lastIndex&&host.appendChild(document.createTextNode(text.slice(lastIndex,match.index)));var span=document.createElement("span");span.className="em",span.textContent=match[0],host.appendChild(span),lastIndex=match.index+match[0].length}lastIndex<text.length&&host.appendChild(document.createTextNode(text.slice(lastIndex)))}var live=document.getElementById("tm-live");function applyLive(){var text=document.getElementById("ctl-text").value,style=document.getElementById("ctl-style").value;live.className="su-textmoji su-textmoji-live style-"+style,renderTextmoji(live,text)}document.getElementById("ctl-text").addEventListener("input",applyLive),document.getElementById("ctl-style").addEventListener("change",applyLive),applyLive(),renderTextmoji(document.getElementById("tm-1"),"Votre commande est en route \u{1F4E6}\u{1F69A}"),document.getElementById("tm-1").classList.add("style-flat"),renderTextmoji(document.getElementById("tm-2"),"Trop bien \u{1F60D}\u{1F525} bravo \xE0 toute l'\xE9quipe !"),document.getElementById("tm-2").classList.add("style-native"),renderTextmoji(document.getElementById("tm-3"),"Nos r\xE9alisations \u2B50 2026"),document.getElementById("tm-3").classList.add("style-mono");function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de rendu de texte autonome (HTML/CSS/JS vanilla, sans dépendance, aucune image ou requête réseau) qui détecte automatiquement les emoji Unicode à l'intérieur d'une chaîne de caractères (expression régulière couvrant émoticônes, symboles/pictogrammes, transports et séquences ZWJ) et les enveloppe dans un <span> dédié afin de leur appliquer une taille et un alignement vertical cohérents avec le texte environnant. Prévoit 4 styles de rendu appliqués via CSS uniquement (natif, flat avec léger contraste/ombre, monochrome en niveaux de gris, contour) sélectionnables dynamiquement. Le reste du texte doit s'afficher normalement. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-textmoji-p2.txt

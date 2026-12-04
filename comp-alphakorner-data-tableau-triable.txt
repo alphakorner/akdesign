@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Tableau triable + recherche — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-data-tableau-triable-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Tableau triable + recherche
 # id : AlphaKorner/data-tableau-triable
 # catégorie : donnees
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un tableau de données dans une carte sombre (#121215, bordure rgba(255,255,255,.07), rayon 20px) sur fond #0a0a0b. Recherche (focus bleu #3987e5 + halo 3px) filtrant sans accents, anti-rebond 120 ms. Colonnes Client (avatar initiales en dégradé HSL), Ville, Offre (pastilles colorées), MRR (mini-jauge bleue 56×6px + montant €) et Évolution (▲ vert #34d399 / ▼ rouge #f87171). En-têtes = boutons triables (aria-sort, flèche qui pivote), tri alphabétique fr ou numérique. Pagination 6 lignes avec numéros, précédent/suivant, page courante blanche. Lignes qui apparaissent en décalé 55 ms, survol de ligne, infobulle au survol de la jauge (août → septembre, part du max). Colonnes masquées sous 720px et 520px, scroll interne. reduced-motion respecté. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -21,32 +29,5 @@
 <div class="ak-dtab__head">
 <h2 class="ak-dtab__title" id="ak-dtab-t">Comptes clients<small>Revenu mensuel récurrent · septembre</small></h2>
 <label class="ak-dtab__search">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-<input type="search" placeholder="Rechercher un client, une ville…" aria-label="Rechercher dans le tableau" aria-controls="ak-dtab-body">
-</label>
-</div>
-<div class="ak-dtab__scroll">
-<table>
-<thead><tr>
-<th data-k="nom"><button class="ak-dtab__sort" type="button">Client<i></i></button></th>
-<th data-k="ville" class="ak-dtab--hide"><button class="ak-dtab__sort" type="button">Ville<i></i></button></th>
-<th data-k="plan" class="ak-dtab--hide2"><button class="ak-dtab__sort" type="button">Offre<i></i></button></th>
-<th data-k="mrr" class="ak-dtab--num" aria-sort="descending"><button class="ak-dtab__sort" type="button">MRR<i></i></button></th>
-<th data-k="var" class="ak-dtab--num"><button class="ak-dtab__sort" type="button">Évol.<i></i></button></th>
-</tr></thead>
-<tbody id="ak-dtab-body" aria-live="polite"></tbody>
-</table>
-</div>
-<div class="ak-dtab__foot">
-<span class="ak-dtab__info"></span>
-<nav class="ak-dtab__pages" aria-label="Pagination"></nav>
-</div>
-<div class="ak-dtab__tip" role="tooltip"></div>
-</section><script>(function(){var root=document.querySelector(".ak-dtab"),raw="Atelier Lumen|Strasbourg|Pro|1840|12.4;Brasserie Kl\xE9ber|Colmar|Essentiel|390|-3.1;Cobalt Studio|Lyon|Entreprise|4920|8.7;Dunes Voyages|Nantes|Pro|1260|4.2;\xC9picerie Nova|Mulhouse|Essentiel|310|15.9;Fjord Conseil|Lille|Entreprise|3780|-1.8;Galerie Opale|Paris|Pro|2150|6.3;Halle Verte|Bordeaux|Essentiel|470|-6.4;Iris M\xE9dical|Toulouse|Entreprise|5640|3.5;Jardin Obernai|Obernai|Essentiel|280|9.1;Kairn Logistique|Metz|Pro|1980|-2.6;Lune & Sel|Marseille|Pro|1420|18.2;Maison Vauban|Strasbourg|Entreprise|4310|5.8;Nacre Bijoux|Nice|Essentiel|520|1.2;Onde Fitness|Rennes|Pro|1690|-4.7;Pixelia|Grenoble|Pro|2380|11.0;Quartz \xC9nergie|Nancy|Entreprise|6120|7.4;Rhin Mobilit\xE9|Haguenau|Pro|1150|22.6;S\xE8ve Cosm\xE9tiques|Montpellier|Essentiel|640|-0.9;Tilleul Caf\xE9|S\xE9lestat|Essentiel|240|3.3;Uz\xE8s Ateliers|N\xEEmes|Pro|1320|-7.2;V\xE9lo Brume|Annecy|Essentiel|410|13.5;Wiz Formation|Dijon|Pro|1760|2.1;Z\xE9nith Immo|Reims|Entreprise|3950|-2.2",data=raw.split(";").map(function(r,i){var c=r.split("|");return{nom:c[0],ville:c[1],plan:c[2],mrr:+c[3],var:+c[4],h:i*47%360}}),rank={Essentiel:0,Pro:1,Entreprise:2},max=Math.max.apply(null,data.map(function(d){return d.mrr})),fmt=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0}),st={q:"",k:"mrr",dir:-1,page:1,per:6},body=root.querySelector("tbody"),info=root.querySelector(".ak-dtab__info"),pages=root.querySelector(".ak-dtab__pages"),tip=root.querySelector(".ak-dtab__tip"),input=root.querySelector("input");function norm(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}function rows(){var q=norm(st.q),r=data.filter(function(d){return!q||norm(d.nom+" "+d.ville+" "+d.plan).indexOf(q)>-1});return r.sort(function(a,b){var x=a[st.k],y=b[st.k];return st.k==="plan"&&(x=rank[x],y=rank[y]),(typeof x=="string"?x.localeCompare(y,"fr"):x-y)*st.dir}),r}function render(anim){var r=rows(),n=r.length,pc=Math.max(1,Math.ceil(n/st.per));st.page=Math.min(st.page,pc);var s=(st.page-1)*st.per,slice=r.slice(s,s+st.per);body.innerHTML=slice.length?slice.map(function(d,i){var ini=d.nom.split(/\s|&/).filter(Boolean).slice(0,2).map(function(w){return w[0]}).join(""),up=d.var>=0;return"<tr"+(anim?' class="is-in"':"")+' style="--i:'+i+'"><td><div class="ak-dtab__who"><span class="ak-dtab__av" style="--h:'+d.h+'" aria-hidden="true">'+esc(ini)+"</span><div><b>"+esc(d.nom)+"</b><span>#"+(1042+data.indexOf(d))+'</span></div></div></td><td class="ak-dtab--hide">'+esc(d.ville)+'</td><td class="ak-dtab--hide2"><span class="ak-dtab__plan" data-p="'+d.plan+'">'+d.plan+'</span></td><td class="ak-dtab--num"><span class="ak-dtab__mrr" data-i="'+data.indexOf(d)+'"><span class="ak-dtab__bar" aria-hidden="true"><u style="--w:'+(d.mrr/max*100).toFixed(1)+'%"></u></span>'+fmt.format(d.mrr)+'</span></td><td class="ak-dtab--num"><span class="ak-dtab__trend" data-s="'+(up?"up":"down")+'">'+(up?"\u25B2 +":"\u25BC ")+d.var.toFixed(1).replace(".",",")+" %</span></td></tr>"}).join(""):'<tr class="ak-dtab__empty"><td colspan="5">Aucun r\xE9sultat pour \xAB '+esc(st.q)+" \xBB</td></tr>",info.textContent=n?"Affichage "+(s+1)+"\u2013"+(s+slice.length)+" sur "+n:"0 r\xE9sultat";for(var h='<button class="ak-dtab__pg" type="button" data-p="prev" aria-label="Page pr\xE9c\xE9dente"'+(st.page<2?" disabled":"")+">\u2039</button>",p=1;p<=pc;p++)h+='<button class="ak-dtab__pg" type="button" data-p="'+p+'" aria-label="Page '+p+'"'+(p===st.page?' aria-current="page"':"")+">"+p+"</button>";h+='<button class="ak-dtab__pg" type="button" data-p="next" aria-label="Page suivante"'+(st.page>=pc?" disabled":"")+">\u203A</button>",pages.innerHTML=h}root.querySelectorAll("th[data-k]").forEach(function(th){th.querySelector("button").addEventListener("click",function(){var k=th.dataset.k;st.k===k?st.dir*=-1:(st.k=k,st.dir=k==="mrr"||k==="var"?-1:1),root.querySelectorAll("th[aria-sort]").forEach(function(t){t.removeAttribute("aria-sort")}),th.setAttribute("aria-sort",st.dir>0?"ascending":"descending"),st.page=1,render(!0)})});var to;input.addEventListener("input",function(){clearTimeout(to),to=setTimeout(function(){st.q=input.value.trim(),st.page=1,render(!0)},120)}),pages.addEventListener("click",function(e){var b=e.target.closest("button");if(!(!b||b.disabled)){var p=b.dataset.p;st.page=p==="prev"?st.page-1:p==="next"?st.page+1:+p,render(!0)}}),body.addEventListener("pointerover",function(e){var m=e.target.closest(".ak-dtab__mrr");if(!m){tip.classList.remove("is-on");return}var d=data[+m.dataset.i],prev=d.mrr/(1+d.var/100),rr=root.getBoundingClientRect(),mr=m.getBoundingClientRect();tip.innerHTML="<b>"+esc(d.nom)+"</b><br><span>Ao\xFBt :</span> "+fmt.format(prev)+"<br><span>Septembre :</span> "+fmt.format(d.mrr)+"<br><span>Part du max :</span> "+Math.round(d.mrr/max*100)+" %";var x=mr.left+mr.width/2-rr.left,w=tip.offsetWidth;x=Math.max(w/2+8,Math.min(rr.width-w/2-8,x)),tip.style.left=x+"px",tip.style.top=mr.top-rr.top+"px",tip.classList.add("is-on")}),body.addEventListener("pointerleave",function(){tip.classList.remove("is-on")}),render(!0)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un tableau de données dans une carte sombre (#121215, bordure rgba(255,255,255,.07), rayon 20px) sur fond #0a0a0b. Recherche (focus bleu #3987e5 + halo 3px) filtrant sans accents, anti-rebond 120 ms. Colonnes Client (avatar initiales en dégradé HSL), Ville, Offre (pastilles colorées), MRR (mini-jauge bleue 56×6px + montant €) et Évolution (▲ vert #34d399 / ▼ rouge #f87171). En-têtes = boutons triables (aria-sort, flèche qui pivote), tri alphabétique fr ou numérique. Pagination 6 lignes avec numéros, précédent/suivant, page courante blanche. Lignes qui apparaissent en décalé 55 ms, survol de ligne, infobulle au survol de la jauge (août → septembre, part du max). Colonnes masquées sous 720px et 520px, scroll interne. reduced-motion respecté. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-data-tableau-triable-p2.txt

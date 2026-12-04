@@ -1,0 +1,139 @@
+# AK DESIGN — SITE FLASH Work Smarter — AI Landing — PARTIE 2/3 (suite directe de flash-mindset-changer-ypgvwgr.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypgvwgr-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+        const MoreHorizontal = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none" className={className}>
+                <circle cx="12" cy="12" r="2"></circle>
+                <circle cx="19" cy="12" r="2"></circle>
+                <circle cx="5" cy="12" r="2"></circle>
+            </svg>
+        );
+
+        const App = () => {
+            const tabs = [
+                { id: 'analyse', label: 'Analyse', icon: BarChart3 },
+                { id: 'train', label: 'Train', icon: BookOpen },
+                { id: 'testing', label: 'Testing', icon: Users },
+                { id: 'deploy', label: 'Deploy', icon: Rocket }
+            ];
+
+            const [activeTab, setActiveTab] = useState('analyse');
+
+            useEffect(() => {
+                const interval = setInterval(() => {
+                    setActiveTab(current => {
+                        const idx = tabs.findIndex(t => t.id === current);
+                        return tabs[(idx + 1) % tabs.length].id;
+                    });
+                }, 4000);
+                return () => clearInterval(interval);
+            }, []);
+
+            return (
+                <div className="bg-white min-h-screen">
+                    {/* NAVIGATION */}
+                    <nav className="px-6 py-4 flex items-center justify-between max-w-7xl mx-auto animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.1s' }}>
+                        <div className="flex items-center gap-2">
+                            <Star className="w-5 h-5 fill-black" fill="currentColor" />
+                            <span className="text-lg font-semibold text-black">Stellar.ai</span>
+                        </div>
+                        
+                        <div className="hidden md:flex items-center gap-8">
+                            <button className="flex items-center gap-1 text-sm text-gray-700 hover:text-black transition-colors">
+                                Solutions <ChevronDown className="w-4 h-4" />
+                            </button>
+                            <button className="flex items-center gap-1 text-sm text-gray-700 hover:text-black transition-colors">
+                                For Teams <ChevronDown className="w-4 h-4" />
+                            </button>
+                            <a href="#" className="text-sm text-gray-700 hover:text-black transition-colors">About Us</a>
+                            <a href="#" className="text-sm text-gray-700 hover:text-black transition-colors">Learn Hub</a>
+                        </div>
+                        
+                        <div className="flex items-center gap-6">
+                            <a href="#" className="hidden sm:block text-sm text-gray-700 hover:text-black transition-colors">Login</a>
+                            <button className="bg-black text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors">
+                                Get started free
+                            </button>
+                        </div>
+                    </nav>
+
+                    {/* HERO SECTION */}
+                    <main className="px-6 pt-24 pb-32 max-w-7xl mx-auto text-center">
+                        
+                        {/* Reviews Badge */}
+                        <div className="inline-flex items-center gap-2 mb-8 animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.2s' }}>
+                            <div className="w-6 h-6 border border-gray-300 rounded flex items-center justify-center bg-gray-50">
+                                <Star className="w-3.5 h-3.5 text-black" fill="currentColor" />
+                            </div>
+                            <span className="text-sm font-medium text-black">4.9 rating from 18.3K+ users</span>
+                        </div>
+
+                        {/* Main Heading */}
+                        <h1 className="text-6xl md:text-7xl lg:text-[80px] font-normal leading-[1.1] tracking-tight mb-5 animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.3s' }}>
+                            <span className="block text-black">Work Smarter. Move Faster.</span>
+                            <span className="bg-gradient-to-r from-black via-gray-500 to-gray-400 bg-clip-text text-transparent">
+                                AI Powers You Up.
+                            </span>
+                        </h1>
+
+                        {/* Subheading */}
+                        <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.4s' }}>
+                            Intelligent automation syncs with the tools you love to streamline tasks, boost output, and save time.
+                        </p>
+
+                        {/* CTA Button */}
+                        <div className="animate-fade-in-up mb-12" style={{ opacity: 0, animationDelay: '0.5s' }}>
+                            <button className="bg-black text-white px-8 py-3 rounded-full text-base font-medium hover:bg-gray-800 transition-colors">
+                                Begin Free Trial
+                            </button>
+                        </div>
+
+                        {/* Tab Bar */}
+                        <div className="bg-gray-100 rounded-lg p-1 max-w-fit mx-auto animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.6s' }}>
+                            <div className="grid grid-cols-2 md:flex md:flex-row items-center gap-1 md:gap-0">
+                                {tabs.map((tab, idx) => (
+                                    <React.Fragment key={tab.id}>
+                                        <button 
+                                            onClick={() => setActiveTab(tab.id)}
+                                            className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-all duration-200 ${activeTab === tab.id ? 'bg-white text-black shadow-sm' : 'text-gray-600 hover:text-black'}`}
+                                        >
+                                            <tab.icon className="w-4 h-4" />
+                                            {tab.label}
+                                        </button>
+                                        {idx < tabs.length - 1 && <div className="hidden md:block w-px h-5 bg-gray-300 mx-1"></div>}
+                                    </React.Fragment>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Video + Overlay Section */}
+                        <div className="relative rounded-3xl overflow-hidden h-[400px] md:h-[500px] mt-12 shadow-2xl animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.7s' }}>
+                            <video 
+                                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260319_165750_358b1e72-c921-48b7-aaac-f200994f32fb.mp4" 
+                                autoPlay 
+                                loop 
+                                muted 
+                                playsInline 
+                                className="w-full h-full object-cover"
+                            ></video>
+                            
+                            {/* Overlay Wrapper that re-renders on activeTab change to trigger animations */}
+                            <div className="absolute inset-0 z-0 bg-black/40 animate-fade-in-overlay" key={`bg-${activeTab}`}></div>
+                            
+                            <div className="absolute top-1/2 left-1/2 w-11/12 max-w-sm bg-white rounded-xl shadow-2xl p-6 z-10 animate-slide-up-overlay text-left" key={`dialog-${activeTab}`}>
+                                
+                                {activeTab === 'analyse' && (
+                                    <>
+                                        <h3 className="font-semibold text-lg text-black mb-4">Set Up Your AI Workspace</h3>
+                                        <div className="w-full bg-gray-100 rounded-full h-2 mb-2">
+                                            <div className="bg-purple-600 h-2 rounded-full" style={{ width: '25%' }}></div>
+                                        </div>
+                                        <div className="text-sm text-gray-500 mb-6">Step 1 of 4: Connecting Data Sources</div>
+                                        <ul className="space-y-3">
+                                            <li className="flex items-center gap-3 text-sm font-medium text-black">
+                                                <CheckCircle className="w-5 h-5 text-purple-600"/> Connect CRM
+                                            </li>
+                                            <li className="flex items-center gap-3 text-sm text-gray-400">
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypgvwgr-p3.txt

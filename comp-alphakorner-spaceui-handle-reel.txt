@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Tambour de pseudo façon machine à sous — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-handle-reel-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Tambour de pseudo façon machine à sous
 # id : AlphaKorner/spaceui-handle-reel
 # catégorie : premium
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de révélation de pseudo autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'un design system Space UI, façon tambour de machine à sous. Une liste de noms candidats défile verticalement dans une fenêtre à 7 emplacements visibles avec dégradés de fondu en haut et en bas, décélère avec une courbe d'accélération, et se verrouille sur un pseudo final précédé d'un préfixe fixe (ex. « domaine.com/ »). Une fois verrouillé, l'emplacement central se transforme en champ de saisie discret éditable directement en place (bordure en tirets, largeur qui s'ajuste au contenu). Prévoit un bouton pour relancer le tirage et un champ pour changer le pseudo cible. Respecte prefers-reduced-motion en affichant directement le résultat final sans animation. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -45,11 +53,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var CANDIDATES=["mia92","jules_k","nova.dev","tempo","brk_studio","wgi","lumen7","kairos","atlas.fr","zed","orbit_x","pixelfox","nyx","rhea","juno.dev"],ROWS=7,track=document.getElementById("hr-track"),viewport=track.parentElement,finalCtl=document.getElementById("ctl-final"),durationCtl=document.getElementById("ctl-duration"),spinBtn=document.getElementById("hr-spin"),rowHeight=28,reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function shuffle(arr){for(var a=arr.slice(),i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j],a[j]=t}return a}function buildSequence(target){for(var lead=Math.floor(ROWS/2),leadBuffer=shuffle(CANDIDATES).slice(0,lead);leadBuffer.length<lead;)leadBuffer.push(target);for(var seq=leadBuffer.concat([target]),r=0;r<3;r++)seq=seq.concat(shuffle(CANDIDATES));var lockIndex=lead,startOffset=Math.max(lockIndex+1,seq.length-1-lead);return{seq,lockIndex,startOffset}}function positionFor(idx){var slotCenterY=idx*rowHeight+rowHeight/2,viewportHeight=rowHeight*ROWS;return viewportHeight/2-slotCenterY}var currentSpin=0;function spin(){currentSpin++;var mySpin=currentSpin,target=finalCtl.value.trim()||"username",duration=parseFloat(durationCtl.value)||4.5,built=buildSequence(target),html="";if(built.seq.forEach(function(name,idx){var isTarget=idx===built.lockIndex;html+='<div class="su-hr-row'+(isTarget?" target":" pending")+'" data-idx="'+idx+'">'+(isTarget?target:name)+"</div>"}),track.innerHTML=html,reduced){track.style.transition="none",track.style.transform="translateY("+positionFor(built.lockIndex)+"px)",lockIn(target,mySpin);return}track.style.transition="none",track.style.transform="translateY("+positionFor(built.startOffset)+"px)",track.offsetHeight,track.style.transition="transform "+duration+"s cubic-bezier(.65,0,.35,1)",requestAnimationFrame(function(){track.style.transform="translateY("+positionFor(built.lockIndex)+"px)"}),window.setTimeout(function(){mySpin===currentSpin&&lockIn(target,mySpin)},duration*1e3)}function lockIn(target,mySpin){if(mySpin===currentSpin){track.querySelectorAll(".su-hr-row").forEach(function(row){var idx=parseInt(row.getAttribute("data-idx"),10),isTarget=row.classList.contains("target");isTarget||row.classList.add("settled-hidden")});var targetRow=track.querySelector(".su-hr-row.target");if(targetRow){targetRow.innerHTML='<input type="text" class="su-hr-input" value="'+target.replace(/"/g,"&quot;")+'" style="width:'+Math.max(2,target.length)+'ch;" id="hr-editable">';var inp=targetRow.querySelector("input");inp.addEventListener("input",function(){inp.style.width=Math.max(2,inp.value.length)+"ch"})}}}spinBtn.addEventListener("click",spin),finalCtl.addEventListener("keydown",function(e){e.key==="Enter"&&spin()}),spin()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de révélation de pseudo autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'un design system Space UI, façon tambour de machine à sous. Une liste de noms candidats défile verticalement dans une fenêtre à 7 emplacements visibles avec dégradés de fondu en haut et en bas, décélère avec une courbe d'accélération, et se verrouille sur un pseudo final précédé d'un préfixe fixe (ex. « domaine.com/ »). Une fois verrouillé, l'emplacement central se transforme en champ de saisie discret éditable directement en place (bordure en tirets, largeur qui s'ajuste au contenu). Prévoit un bouton pour relancer le tirage et un champ pour changer le pseudo cible. Respecte prefers-reduced-motion en affichant directement le résultat final sans animation. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-handle-reel-p2.txt

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Bouton Squircle — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-button-squircle-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Bouton Squircle
 # id : AlphaKorner/spaceui-button-squircle
 # catégorie : boutons
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant bouton à coins « squircle » autonome en HTML/CSS/JS vanilla, sans dépendance, inspiré du composant button-squircle de Space UI (spaceui.one, dépôt adrielzimbril/spaceui). Plutôt qu'un simple border-radius, le contour de chaque bouton doit être calculé dynamiquement en JavaScript comme un chemin SVG de type superellipse à courbure continue (coins « squircle », plus doux qu'un cercle classique) et appliqué via clip-path, recalculé au redimensionnement et au chargement des polices. Prévoit 5 variantes (default/primary, secondary, destructive, outline, ghost) et 5 tailles (xs, sm, default, lg, icon), un explorateur interactif avec sélection de variante/taille/rayon, et une matrice affichant toutes les variantes et toutes les tailles. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -53,11 +61,5 @@
 <h2>Toutes les tailles</h2>
 <div class="reui-panel su-sqb-row" id="matrix-sizes"></div>
 </div>
-</div><script>(function(){"use strict";var VARIANTS=["default","secondary","destructive","outline","ghost"],SIZES=["xs","sm","default","lg","icon"],PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>';function squirclePath(w,h,r,k){r=Math.max(0,Math.min(r,w/2,h/2)),k=typeof k=="number"?k:.42;var kr=r*k;return["M",r,0,"L",w-r,0,"C",w-r+kr,0,w,r-kr,w,r,"L",w,h-r,"C",w,h-r+kr,w-r+kr,h,w-r,h,"L",r,h,"C",r-kr,h,0,h-r+kr,0,h-r,"L",0,r,"C",0,r-kr,r-kr,0,r,0,"Z"].join(" ")}var radiusPx=16;function applySquircle(el){var rect=el.getBoundingClientRect();if(!(rect.width<1||rect.height<1)){var path=squirclePath(rect.width,rect.height,radiusPx);el.style.clipPath="path('"+path+"')",el.style.borderRadius="0"}}function refreshAll(){document.querySelectorAll(".su-sqb").forEach(applySquircle)}function cls(v,s){return"su-sqb v-"+v+" sz-"+s}var live=document.getElementById("live-btn");function renderLive(){var v=document.getElementById("ctl-variant").value,s=document.getElementById("ctl-size").value;live.className=cls(v,s),live.innerHTML=s==="icon"?PLUS:PLUS+" Continuer",requestAnimationFrame(function(){applySquircle(live)})}["ctl-variant","ctl-size"].forEach(function(id){document.getElementById(id).addEventListener("change",renderLive)}),document.getElementById("ctl-radius").addEventListener("change",function(e){radiusPx=parseInt(e.target.value,10),refreshAll()}),renderLive();var mv=document.getElementById("matrix-variants");VARIANTS.forEach(function(v){var b=document.createElement("button");b.className=cls(v,"default"),b.textContent=v,mv.appendChild(b)});var ms=document.getElementById("matrix-sizes");SIZES.forEach(function(s){var b=document.createElement("button");b.className=cls("outline",s),b.innerHTML=s==="icon"?PLUS:s,ms.appendChild(b)}),requestAnimationFrame(refreshAll),window.addEventListener("resize",refreshAll),document.fonts&&document.fonts.ready&&document.fonts.ready.then(refreshAll)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant bouton à coins « squircle » autonome en HTML/CSS/JS vanilla, sans dépendance, inspiré du composant button-squircle de Space UI (spaceui.one, dépôt adrielzimbril/spaceui). Plutôt qu'un simple border-radius, le contour de chaque bouton doit être calculé dynamiquement en JavaScript comme un chemin SVG de type superellipse à courbure continue (coins « squircle », plus doux qu'un cercle classique) et appliqué via clip-path, recalculé au redimensionnement et au chargement des polices. Prévoit 5 variantes (default/primary, secondary, destructive, outline, ghost) et 5 tailles (xs, sm, default, lg, icon), un explorateur interactif avec sélection de variante/taille/rayon, et une matrice affichant toutes les variantes et toutes les tailles. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-button-squircle-p2.txt

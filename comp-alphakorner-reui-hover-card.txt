@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Hover Card — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-hover-card-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Hover Card
 # id : AlphaKorner/reui-hover-card
 # catégorie : overlays
@@ -6,6 +10,12 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant 'Hover Card' (carte de prévisualisation) en HTML/CSS/JS pur, sans aucune dépendance externe (pas de Radix ni de librairie) : une carte flottante qui apparaît au survol de la souris ou au focus clavier sur un élément déclencheur, avec un délai d'ouverture et un délai de fermeture configurables (les délais de fermeture doivent être annulés si la souris revient sur le déclencheur ou la carte avant la fin du délai), et un positionnement sur les 4 côtés (haut, bas, gauche, droite) avec une petite flèche pointant vers le déclencheur. Le composant doit être accessible au clavier (focusin/focusout) et respecter prefers-reduced-motion pour l'animation d'apparition. Fournis un sélecteur interactif pour changer le côté et le délai, ainsi que des exemples concrets : une carte avec icône et description riche, un lien de profil utilisateur avec avatar et statistiques, et une grille de démonstration montrant les 4 côtés simultanément.
+
+Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -28,97 +38,5 @@
 </div>
 <div class="reui-section">
 <p class="reui-section-title">Playground — côté & délais</p>
-<div class="reui-panel">
-<div class="reui-controls">
-<div class="reui-field">
-<label>Côté (side)</label>
-<div class="reui-seg" data-group="side">
-<button data-value="top">Top</button>
-<button data-value="right">Right</button>
-<button data-value="bottom" aria-pressed="true">Bottom</button>
-<button data-value="left">Left</button>
-</div>
-</div>
-<div class="reui-field">
-<label>Délai ouverture</label>
-<div class="reui-seg" data-group="delay">
-<button data-value="0">0 ms</button>
-<button data-value="100" aria-pressed="true">100 ms</button>
-<button data-value="500">500 ms</button>
-</div>
-</div>
-</div>
-<div class="reui-preview">
-<span class="reui-hover-anchor" id="hcAnchor">
-<button class="reui-btn" id="hcTrigger">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-4M12 8h.01"/><circle cx="12" cy="12" r="10"/></svg>
-Survolez-moi
-</button>
-<div class="reui-hover-card" id="hcPopup" data-side="bottom" role="dialog">
-<h4>Hover Card</h4>
-<p>Une carte contextuelle simple qui apparaît lorsque vous survolez l'élément déclencheur.</p>
-</div>
-</span>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<p class="reui-section-title">Compositions notables</p>
-<div class="reui-grid">
-<div class="reui-usecase">
-<div class="reui-usecase-head">Avec icône & description riche</div>
-<div class="reui-usecase-body">
-<span class="reui-hover-anchor uc-hover">
-<button class="reui-btn">Déploiement instantané</button>
-<div class="reui-hover-card" data-side="bottom" style="width:300px;">
-<div style="display:flex;gap:8px;align-items:flex-start;">
-<svg style="width:16px;height:16px;flex:none;margin-top:2px;color:#f59e0b;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
-<div>
-<p style="font-weight:600;color:var(--foreground);margin:0;">Edge sans latence</p>
-<p style="margin-top:2px;">Déployez vos applications sur notre réseau global en quelques secondes.</p>
-</div>
-</div>
-</div>
-</span>
-</div>
-</div>
-<div class="reui-usecase">
-<div class="reui-usecase-head">Profil utilisateur (lien)</div>
-<div class="reui-usecase-body">
-<span class="reui-hover-anchor uc-hover">
-<a href="#" style="color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:3px;">@brice.jct</a>
-<div class="reui-hover-card" data-side="top" style="width:260px;">
-<div style="display:flex;gap:10px;align-items:center;">
-<span style="width:36px;height:36px;border-radius:999px;background:var(--primary);color:var(--primary-foreground);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none;">BJ</span>
-<div>
-<p style="font-weight:600;color:var(--foreground);margin:0;">Brice Jacotet</p>
-<p style="margin:0;">Développeur web — Alpha Korner, Strasbourg</p>
-</div>
-</div>
-</div>
-</span>
-</div>
-</div>
-<div class="reui-usecase">
-<div class="reui-usecase-head">4 côtés (grille)</div>
-<div class="reui-usecase-body">
-<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:28px 44px;">
-<span class="reui-hover-anchor uc-hover"><button class="reui-btn" style="width:100%;">Top</button><div class="reui-hover-card" data-side="top"><h4>Côté haut</h4><p>Apparaît au-dessus du déclencheur.</p></div></span>
-<span class="reui-hover-anchor uc-hover"><button class="reui-btn" style="width:100%;">Right</button><div class="reui-hover-card" data-side="right"><h4>Côté droit</h4><p>Apparaît à droite du déclencheur.</p></div></span>
-<span class="reui-hover-anchor uc-hover"><button class="reui-btn" style="width:100%;">Bottom</button><div class="reui-hover-card" data-side="bottom"><h4>Côté bas</h4><p>Apparaît sous le déclencheur.</p></div></span>
-<span class="reui-hover-anchor uc-hover"><button class="reui-btn" style="width:100%;">Left</button><div class="reui-hover-card" data-side="left"><h4>Côté gauche</h4><p>Apparaît à gauche du déclencheur.</p></div></span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var root=document.documentElement;try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}document.getElementById("themeToggle").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current==="dark"||!current&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});function wireHoverCard(anchor2,openDelay,closeDelay){var popup2=anchor2.querySelector(".reui-hover-card");if(!popup2)return;var openTimer=null,closeTimer=null;function open(){clearTimeout(closeTimer),openTimer=setTimeout(function(){popup2.setAttribute("data-open","true")},openDelay)}function close(){clearTimeout(openTimer),closeTimer=setTimeout(function(){popup2.setAttribute("data-open","false")},closeDelay)}return anchor2.addEventListener("mouseenter",open),anchor2.addEventListener("mouseleave",close),anchor2.addEventListener("focusin",open),anchor2.addEventListener("focusout",close),{open,close,popup:popup2}}document.querySelectorAll(".uc-hover").forEach(function(a){wireHoverCard(a,100,150)});var anchor=document.getElementById("hcAnchor"),popup=document.getElementById("hcPopup"),state={side:"bottom",delay:100},controller=wireHoverCard(anchor,state.delay,150);document.querySelectorAll(".reui-seg[data-group]").forEach(function(seg){seg.addEventListener("click",function(e){var btn=e.target.closest("button[data-value]");if(btn){var group=seg.getAttribute("data-group");seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")}),group==="side"?(state.side=btn.getAttribute("data-value"),popup.setAttribute("data-side",state.side)):group==="delay"&&(state.delay=parseInt(btn.getAttribute("data-value"),10),controller=wireHoverCard(anchor,state.delay,150))}})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant 'Hover Card' (carte de prévisualisation) en HTML/CSS/JS pur, sans aucune dépendance externe (pas de Radix ni de librairie) : une carte flottante qui apparaît au survol de la souris ou au focus clavier sur un élément déclencheur, avec un délai d'ouverture et un délai de fermeture configurables (les délais de fermeture doivent être annulés si la souris revient sur le déclencheur ou la carte avant la fin du délai), et un positionnement sur les 4 côtés (haut, bas, gauche, droite) avec une petite flèche pointant vers le déclencheur. Le composant doit être accessible au clavier (focusin/focusout) et respecter prefers-reduced-motion pour l'animation d'apparition. Fournis un sélecteur interactif pour changer le côté et le délai, ainsi que des exemples concrets : une carte avec icône et description riche, un lien de profil utilisateur avec avatar et statistiques, et une grille de démonstration montrant les 4 côtés simultanément.
-
-Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-hover-card-p2.txt

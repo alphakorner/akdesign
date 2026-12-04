@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Champ de message qui se transforme en bulle — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-input-morph-message-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Champ de message qui se transforme en bulle
 # id : AlphaKorner/oxygen-input-morph-message
 # catégorie : formulaires
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de champ de saisie de message autonome (HTML/CSS/JS vanilla, sans dépendance) qui simule une transformation de forme (morphing) entre le champ de saisie et la bulle de message envoyée, façon animation iMessage/Family. Pendant la frappe, un aperçu fantôme semi-transparent doit apparaître superposé au champ, reproduisant en temps réel le texte tapé dans une forme de bulle arrondie identique à celle du champ. À la soumission (Entrée ou bouton d'envoi), le texte doit apparaître comme une nouvelle bulle de message alignée à droite au-dessus du champ, avec une animation d'apparition douce (fade + léger scale), et le champ se vide immédiatement. La zone d'affichage des messages doit défiler automatiquement vers le bas pour montrer le dernier message envoyé. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -36,12 +44,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var stage=document.getElementById("oxy-imm-stage"),form=document.getElementById("oxy-imm-form"),input=document.getElementById("oxy-imm-input"),ghost=document.getElementById("oxy-imm-ghost"),ghostText=document.getElementById("oxy-imm-ghost-text"),messages=[{id:1,text:"Swapped 5.4 SOL for 1,200 USDC on Jupiter"}];function renderMessages(){var existing=stage.querySelectorAll(".oxy-imm-msg");existing.forEach(function(n){n.remove()}),messages.forEach(function(m){var div=document.createElement("div");div.className="oxy-imm-msg",div.innerHTML='<div class="oxy-imm-msg-inner"></div>',div.querySelector(".oxy-imm-msg-inner").textContent=m.text,stage.insertBefore(div,form)}),stage.scrollTop=stage.scrollHeight}renderMessages(),input.addEventListener("input",function(){ghostText.textContent=input.value,ghost.style.opacity=input.value?".6":"0"}),form.addEventListener("submit",function(e){e.preventDefault();var val=input.value.trim();val&&(messages.push({id:Date.now(),text:val}),input.value="",ghostText.textContent="",ghost.style.opacity="0",renderMessages())})})();
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de champ de saisie de message autonome (HTML/CSS/JS vanilla, sans dépendance) qui simule une transformation de forme (morphing) entre le champ de saisie et la bulle de message envoyée, façon animation iMessage/Family. Pendant la frappe, un aperçu fantôme semi-transparent doit apparaître superposé au champ, reproduisant en temps réel le texte tapé dans une forme de bulle arrondie identique à celle du champ. À la soumission (Entrée ou bouton d'envoi), le texte doit apparaître comme une nouvelle bulle de message alignée à droite au-dessus du champ, avec une animation d'apparition douce (fade + léger scale), et le champ se vide immédiatement. La zone d'affichage des messages doit défiler automatiquement vers le bas pour montrer le dernier message envoyé. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-input-morph-message-p2.txt

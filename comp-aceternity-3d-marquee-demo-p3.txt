@@ -1,0 +1,113 @@
+# AK DESIGN — COMPOSANT Marquee 3D de captures d'écran — PARTIE 3/3 (suite directe de comp-aceternity-3d-marquee-demo-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+const GridLineVertical = ({
+  className,
+  offset,
+}: {
+  className?: string;
+  offset?: string;
+}) => {
+  return (
+    <div
+      style={
+        {
+          "--background": "#ffffff",
+          "--color": "rgba(0, 0, 0, 0.2)",
+          "--height": "5px",
+          "--width": "1px",
+          "--fade-stop": "90%",
+          "--offset": offset || "150px", //-100px if you want to keep the line inside
+          "--color-dark": "rgba(255, 255, 255, 0.2)",
+          maskComposite: "exclude",
+        } as React.CSSProperties
+      }
+      className={cn(
+        "absolute top-[calc(var(--offset)/2*-1)] h-[calc(100%+var(--offset))] w-[var(--width)]",
+        "bg-[linear-gradient(to_bottom,var(--color),var(--color)_50%,transparent_0,transparent)]",
+        "[background-size:var(--width)_var(--height)]",
+        "[mask:linear-gradient(to_top,var(--background)_var(--fade-stop),transparent),_linear-gradient(to_bottom,var(--background)_var(--fade-stop),transparent),_linear-gradient(black,black)]",
+        "[mask-composite:exclude]",
+        "z-30",
+        "dark:bg-[linear-gradient(to_bottom,var(--color-dark),var(--color-dark)_50%,transparent_0,transparent)]",
+        className,
+      )}
+    ></div>
+  );
+};
+
+
+
+function ThreeDMarqueeDemo() {
+  const images = [
+    "https://assets.aceternity.com/cloudinary_bkp/3d-card.png",
+    "https://assets.aceternity.com/animated-modal.png",
+    "https://assets.aceternity.com/animated-testimonials.webp",
+    "https://assets.aceternity.com/cloudinary_bkp/Tooltip_luwy44.png",
+    "https://assets.aceternity.com/github-globe.png",
+    "https://assets.aceternity.com/glare-card.png",
+    "https://assets.aceternity.com/layout-grid.png",
+    "https://assets.aceternity.com/flip-text.png",
+    "https://assets.aceternity.com/hero-highlight.png",
+    "https://assets.aceternity.com/carousel.webp",
+    "https://assets.aceternity.com/placeholders-and-vanish-input.png",
+    "https://assets.aceternity.com/shooting-stars-and-stars-background.png",
+    "https://assets.aceternity.com/signup-form.png",
+    "https://assets.aceternity.com/cloudinary_bkp/stars_sxle3d.png",
+    "https://assets.aceternity.com/spotlight-new.webp",
+    "https://assets.aceternity.com/cloudinary_bkp/Spotlight_ar5jpr.png",
+    "https://assets.aceternity.com/cloudinary_bkp/Parallax_Scroll_pzlatw_anfkh7.png",
+    "https://assets.aceternity.com/tabs.png",
+    "https://assets.aceternity.com/cloudinary_bkp/Tracing_Beam_npujte.png",
+    "https://assets.aceternity.com/cloudinary_bkp/typewriter-effect.png",
+    "https://assets.aceternity.com/glowing-effect.webp",
+    "https://assets.aceternity.com/hover-border-gradient.png",
+    "https://assets.aceternity.com/cloudinary_bkp/Infinite_Moving_Cards_evhzur.png",
+    "https://assets.aceternity.com/cloudinary_bkp/Lamp_hlq3ln.png",
+    "https://assets.aceternity.com/macbook-scroll.png",
+    "https://assets.aceternity.com/cloudinary_bkp/Meteors_fye3ys.png",
+    "https://assets.aceternity.com/cloudinary_bkp/Moving_Border_yn78lv.png",
+    "https://assets.aceternity.com/multi-step-loader.png",
+    "https://assets.aceternity.com/vortex.png",
+    "https://assets.aceternity.com/wobble-card.png",
+    "https://assets.aceternity.com/world-map.webp",
+  ];
+  return (
+    <div className="mx-auto my-10 max-w-7xl rounded-3xl bg-gray-950/5 p-2 ring-1 ring-neutral-700/10 dark:bg-neutral-800">
+      <ThreeDMarquee images={images} />
+    </div>
+  );
+}
+
+const __DemoDefault__ = ThreeDMarqueeDemo;
+
+
+const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
+const root = ReactDOM.createRoot(document.getElementById("root"));
+try {
+  root.render(React.createElement(RootComp));
+  setTimeout(function() {
+    var r = document.getElementById("root");
+    if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
+      var first = r.firstElementChild;
+      var cls = (first && first.className) || "";
+      var isFull = /min-h-screen|h-screen|w-screen|fixed|absolute/.test(String(cls));
+      if (!isFull) {
+        r.style.display = "flex";
+        r.style.alignItems = "center";
+        r.style.justifyContent = "center";
+        r.style.minHeight = "100vh";
+        r.style.padding = "2rem";
+      }
+    }
+  }, 50);
+} catch (e) {
+  document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
+  console.error(e);
+}
+</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
+`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

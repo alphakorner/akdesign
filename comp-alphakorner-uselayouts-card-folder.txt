@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Card Folder — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-card-folder-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Card Folder
 # id : AlphaKorner/uselayouts-card-folder
 # catégorie : cartes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une carte façon pochette de dossier avec une bordure épaisse colorée : une photo de fond en plein cadre, un émoji/objet flottant animé en boucle (légère oscillation verticale et rotation) positionné au centre, et un rabat de dossier coloré en bas qui recouvre une partie de la carte au repos (contenant un grand numéro, une flèche, un titre et une description). Au survol de la carte, la photo de fond zoome légèrement, l'objet flottant remonte et grossit pour se dégager du rabat, le rabat glisse vers le bas pour révéler davantage la scène, et la flèche se décale légèrement avec un effet d'agrandissement — toutes ces transitions utilisent des courbes douces avec léger dépassement. Ajoute un rang de pastilles de couleur cliquables au-dessus de la carte permettant de changer à la volée la couleur du rabat, le texte, l'émoji et le dégradé de fond (au moins 4 thèmes). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -45,11 +53,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var THEMES=[{folder:"#E8DFFB",text:"#3B2F63",emoji:"\u{1F3A8}",bg:"linear-gradient(150deg,#b98cf0,#5a3d8c)",title:"Palette Lab",desc:"Syst\xE8mes de couleurs doux pour \xE9quipes produit."},{folder:"#FFE8D6",text:"#5C3D2E",emoji:"\u{1F4F7}",bg:"linear-gradient(150deg,#f5b27a,#8a4a24)",title:"Shot List",desc:"Photos de campagne, pr\xEAtes \xE0 \xEAtre class\xE9es."},{folder:"#D8F5E4",text:"#1F4D38",emoji:"\u{1FAB4}",bg:"linear-gradient(150deg,#7fd6a3,#1f5e3f)",title:"Garden UI",desc:"Des composants qui \xE9voluent avec votre feuille de route."},{folder:"#FDE7EC",text:"#7A2E42",emoji:"\u{1F48C}",bg:"linear-gradient(150deg,#f19bb0,#7a2e42)",title:"Love Notes",desc:"Messages clients archiv\xE9s, tri\xE9s par campagne."}],current=0,swatchWrap=document.getElementById("usl-cf-swatches");THEMES.forEach(function(t,i){var s=document.createElement("div");s.className="usl-cf-swatch"+(i===0?" active":""),s.style.background=t.folder,s.addEventListener("click",function(){setTheme(i)}),swatchWrap.appendChild(s)});var card=document.getElementById("usl-cf-card"),flapShape=document.getElementById("usl-cf-flap-shape"),num=document.getElementById("usl-cf-num"),arrowSvg=document.getElementById("usl-cf-arrow-svg"),caption=document.getElementById("usl-cf-caption"),bgEl=card.querySelector(".usl-cf-bg"),emoji=card.querySelector(".usl-cf-emoji");function setTheme(i){current=i;var t=THEMES[i];swatchWrap.querySelectorAll(".usl-cf-swatch").forEach(function(s,idx){s.classList.toggle("active",idx===i)}),card.style.borderColor=t.folder,flapShape.style.background=t.folder,num.style.color=t.text,caption.style.color=t.text,arrowSvg.setAttribute("stroke",t.text),bgEl.style.backgroundImage=t.bg,emoji.textContent=t.emoji,num.textContent=String(i+1).padStart(2,"0"),caption.querySelector("h3").textContent=t.title,caption.querySelector("p").textContent=t.desc}setTheme(0)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une carte façon pochette de dossier avec une bordure épaisse colorée : une photo de fond en plein cadre, un émoji/objet flottant animé en boucle (légère oscillation verticale et rotation) positionné au centre, et un rabat de dossier coloré en bas qui recouvre une partie de la carte au repos (contenant un grand numéro, une flèche, un titre et une description). Au survol de la carte, la photo de fond zoome légèrement, l'objet flottant remonte et grossit pour se dégager du rabat, le rabat glisse vers le bas pour révéler davantage la scène, et la flèche se décale légèrement avec un effet d'agrandissement — toutes ces transitions utilisent des courbes douces avec léger dépassement. Ajoute un rang de pastilles de couleur cliquables au-dessus de la carte permettant de changer à la volée la couleur du rabat, le texte, l'émoji et le dégradé de fond (au moins 4 thèmes). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-card-folder-p2.txt

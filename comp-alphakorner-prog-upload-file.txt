@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Upload avec débit — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-prog-upload-file-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Upload avec débit
 # id : AlphaKorner/prog-upload-file
 # catégorie : progression
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une carte de téléversement de fichier (min(500px,100%), rayon 20px, fond #121215) sur fond #0a0a0b. En tête : icône document SVG dégradé #3b82f6→#06b6d4, nom de fichier tronqué par ellipse, « x Mo sur 48,6 Mo », pourcentage tabulaire. Rail 6px, remplissage scaleX dégradé bleu→cyan avec lueur et reflet brillant qui défile (1,4 s). Ligne de stats : débit en Mo/s lissé et temps restant. Boutons Pause/Reprendre (barre ambre #f59e0b→#f97316 en pause) et Annuler (hover rouge) qui relance. À 100 % : barre #10b981, pastille check qui pop (cubic-bezier(.22,1,.36,1)), bouton « Renvoyer ». role=progressbar, aria-live pour pause/fin, focus-visible cyan. prefers-reduced-motion : sans reflet ni transitions. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -45,11 +53,5 @@
 <svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Annuler</span></button>
 </div>
 <p class="ak-upl__live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
-</article><script>(function(){var c=document.querySelector(".ak-upl"),fill=c.querySelector(".ak-upl__fill"),rail=c.querySelector(".ak-upl__rail"),num=c.querySelector(".ak-upl__num"),done=c.querySelector(".ak-upl__done"),rate=c.querySelector(".ak-upl__rate"),eta=c.querySelector(".ak-upl__eta"),tog=c.querySelector(".ak-upl__toggle"),cancel=c.querySelector(".ak-upl__cancel"),live=c.querySelector(".ak-upl__live"),TOTAL=48.6,sent=0,speed=0,paused=!1,timer=null,PAUSE='<svg viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg><span>Pause</span>',PLAY='<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.8v10.4a.8.8 0 0 0 1.2.7l8-5.2a.8.8 0 0 0 0-1.4l-8-5.2a.8.8 0 0 0-1.2.7z"/></svg><span>Reprendre</span>',AGAIN='<svg viewBox="0 0 16 16" fill="none"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Renvoyer</span>';function fr(n,d){return n.toFixed(d).replace(".",",")}function render(){var p=sent/TOTAL*100;if(fill.style.transform="scaleX("+p/100+")",num.textContent=Math.floor(p),done.textContent=fr(sent,1),rail.setAttribute("aria-valuenow",Math.floor(p)),sent>=TOTAL){rate.textContent="Termin\xE9",eta.textContent="T\xE9l\xE9vers\xE9 avec succ\xE8s";return}if(paused){rate.textContent="En pause",eta.textContent="\u2014";return}rate.textContent=fr(speed,1)+" Mo/s";var s=Math.ceil((TOTAL-sent)/Math.max(speed,.1));eta.textContent=s>=60?Math.floor(s/60)+" min "+s%60+" s restantes":s+" s restantes"}function tick(){if(!paused){var cible=1.8+Math.random()*2.2;speed=speed?speed*.8+cible*.2:cible,sent=Math.min(TOTAL,sent+speed*.25),render(),sent>=TOTAL&&(clearInterval(timer),timer=null,c.classList.add("is-done"),tog.innerHTML=AGAIN,tog.setAttribute("aria-label","Renvoyer le fichier"),live.textContent="T\xE9l\xE9versement termin\xE9")}}function start(){clearInterval(timer),sent=0,speed=0,paused=!1,c.classList.remove("is-done","is-paused"),tog.innerHTML=PAUSE,tog.setAttribute("aria-label","Mettre en pause le t\xE9l\xE9versement"),render(),timer=setInterval(tick,250)}tog.addEventListener("click",function(){if(c.classList.contains("is-done")){start();return}paused=!paused,c.classList.toggle("is-paused",paused),tog.innerHTML=paused?PLAY:PAUSE,tog.setAttribute("aria-label",paused?"Reprendre le t\xE9l\xE9versement":"Mettre en pause le t\xE9l\xE9versement"),live.textContent=paused?"T\xE9l\xE9versement en pause":"T\xE9l\xE9versement repris",render()}),cancel.addEventListener("click",start),start(),sent=18.4,speed=2.7,render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une carte de téléversement de fichier (min(500px,100%), rayon 20px, fond #121215) sur fond #0a0a0b. En tête : icône document SVG dégradé #3b82f6→#06b6d4, nom de fichier tronqué par ellipse, « x Mo sur 48,6 Mo », pourcentage tabulaire. Rail 6px, remplissage scaleX dégradé bleu→cyan avec lueur et reflet brillant qui défile (1,4 s). Ligne de stats : débit en Mo/s lissé et temps restant. Boutons Pause/Reprendre (barre ambre #f59e0b→#f97316 en pause) et Annuler (hover rouge) qui relance. À 100 % : barre #10b981, pastille check qui pop (cubic-bezier(.22,1,.36,1)), bouton « Renvoyer ». role=progressbar, aria-live pour pause/fin, focus-visible cyan. prefers-reduced-motion : sans reflet ni transitions. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-prog-upload-file-p2.txt

@@ -1,0 +1,41 @@
+# AK DESIGN — COMPOSANT Drawer mobile à sous-menus — PARTIE 2/2 (suite directe de comp-alphakorner-menu-drawer-mobile.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="ak-dw-hero"><span>Collection automne</span><b>Jusqu'à −40 %</b></div>
+<div class="ak-dw-row"><div class="ak-dw-tile"><i></i>Commandes</div><div class="ak-dw-tile"><i></i>Favoris</div></div>
+<div class="ak-dw-line"></div><div class="ak-dw-line"></div>
+</div>
+</div>
+<div class="ak-dw-scrim" id="ak-dw-scrim"></div>
+<nav class="ak-dw-drawer" id="ak-dw-drawer" aria-label="Menu principal" aria-hidden="true">
+<div class="ak-dw-track" id="ak-dw-track">
+<!-- Niveau 1 -->
+<div class="ak-dw-pane">
+<div class="ak-dw-user"><span class="ak-dw-av">CL</span><div><b>Camille Lorentz</b><small>Membre Or · 1 240 pts</small></div></div>
+<ul class="ak-dw-list">
+<li><a class="ak-dw-it" href="#" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a></li>
+<li><a class="ak-dw-it" href="#"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Commandes</span><b class="ak-dw-count">3</b></a></li>
+<li><button class="ak-dw-it" type="button" data-sub="cat" aria-haspopup="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Catalogue</span><svg class="ak-dw-go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></li>
+<li><a class="ak-dw-it" href="#"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Messages</span></a></li>
+<li><button class="ak-dw-it" type="button" data-sub="set" aria-haspopup="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>Paramètres</span><svg class="ak-dw-go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></li>
+<li class="ak-dw-sep" role="separator"></li>
+<li><a class="ak-dw-it" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"/></svg><span>Aide &amp; contact</span></a></li>
+<li><a class="ak-dw-it" href="#"><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Se déconnecter</span></a></li>
+</ul>
+<p class="ak-dw-foot">Verdure · version 2.4.1</p>
+</div>
+<!-- Niveau 2 (rempli dynamiquement) -->
+<div class="ak-dw-pane" id="ak-dw-sub">
+<button class="ak-dw-back" id="ak-dw-back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Retour</button>
+<h3 class="ak-dw-subtitle" id="ak-dw-subtitle"></h3>
+<ul class="ak-dw-list" id="ak-dw-sublist"></ul>
+</div>
+</div>
+</nav>
+</div>
+</div>
+</main><script>(function(){var screen=document.getElementById("ak-dw-screen"),drawer=document.getElementById("ak-dw-drawer"),burger=document.getElementById("ak-dw-burger"),scrim=document.getElementById("ak-dw-scrim"),track=document.getElementById("ak-dw-track"),back=document.getElementById("ak-dw-back"),subTitle=document.getElementById("ak-dw-subtitle"),subList=document.getElementById("ak-dw-sublist"),lastSub=null,SUBS={cat:["Catalogue",["Nouveaut\xE9s","V\xEAtements","Chaussures","Accessoires","Maison & d\xE9co","Promotions"]],set:["Param\xE8tres",["Compte","Notifications","Confidentialit\xE9","Paiement","Langue : fran\xE7ais"]]};function focusables(){return[].slice.call(drawer.querySelectorAll("a,button")).filter(function(el){var r=el.getBoundingClientRect(),d=drawer.getBoundingClientRect();return r.left>=d.left-1&&r.right<=d.right+1})}function setOpen(o,silent){screen.classList.toggle("is-open",o),burger.setAttribute("aria-expanded",o),drawer.setAttribute("aria-hidden",!o),"inert"in drawer&&(drawer.inert=!o),o&&!silent?setTimeout(function(){var f=focusables()[0];f&&f.focus({preventScroll:!0})},350):(track.classList.remove("is-sub"),burger.focus({preventScroll:!0}))}function openSub(key,btn){var d=SUBS[key];lastSub=btn,subTitle.textContent=d[0],subList.innerHTML=d[1].map(function(t,i){return'<li class="ak-dw-in" style="animation-delay:'+(80+i*40)+'ms"><a class="ak-dw-it" href="#"><span>'+t+"</span></a></li>"}).join(""),track.classList.add("is-sub"),setTimeout(function(){back.focus({preventScroll:!0})},420)}function closeSub(){track.classList.remove("is-sub"),lastSub&&setTimeout(function(){lastSub.focus({preventScroll:!0})},420)}burger.addEventListener("click",function(){setOpen(!0)}),scrim.addEventListener("click",function(){setOpen(!1)}),back.addEventListener("click",closeSub),[].forEach.call(drawer.querySelectorAll("[data-sub]"),function(b){b.addEventListener("click",function(){openSub(b.dataset.sub,b)})}),drawer.addEventListener("click",function(e){var a=e.target.closest("a.ak-dw-it");a&&(e.preventDefault(),setOpen(!1))}),document.addEventListener("keydown",function(e){if(screen.classList.contains("is-open")&&(e.key==="Escape"&&(track.classList.contains("is-sub")?closeSub():setOpen(!1)),e.key==="Tab")){var f=focusables();if(!f.length)return;var a=f[0],z=f[f.length-1];e.shiftKey&&document.activeElement===a?(e.preventDefault(),z.focus()):!e.shiftKey&&document.activeElement===z&&(e.preventDefault(),a.focus())}});var x0=null,dx=0;drawer.addEventListener("pointerdown",function(e){e.pointerType==="mouse"&&e.button!==0||(x0=e.clientX,dx=0)}),addEventListener("pointermove",function(e){x0!==null&&(dx=Math.min(0,e.clientX-x0),dx<-6&&(drawer.classList.add("is-dragging"),drawer.style.setProperty("--ak-dw-drag",dx+"px")))}),addEventListener("pointerup",function(){x0!==null&&(drawer.classList.remove("is-dragging"),drawer.style.removeProperty("--ak-dw-drag"),dx<-drawer.offsetWidth*.3&&setOpen(!1),x0=null)}),"inert"in drawer&&(drawer.inert=!0),setTimeout(function(){setOpen(!0,!0)},600)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

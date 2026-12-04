@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Scrollspy — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-scrollspy-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Scrollspy
 # id : AlphaKorner/spaceui-scrollspy
 # catégorie : navigation
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de navigation à suivi de défilement (« scrollspy ») autonome (HTML/CSS/JS vanilla, sans dépendance) : une liste de liens d'ancrage à gauche (ou en haut sur mobile) et un contenu à sections à droite ; pendant le défilement, le lien correspondant à la section la plus proche du haut (sans le dépasser) doit se surligner automatiquement, avec un cas particulier pour forcer le dernier lien actif quand on atteint le bas du conteneur. Le clic sur un lien doit déclencher un défilement fluide vers la section correspondante et mettre à jour immédiatement le lien actif ainsi que le hash de l'URL (history.replaceState). Doit fonctionner aussi bien avec un conteneur scrollable interne (comme dans la démo) qu'avec le défilement du document entier, et respecter prefers-reduced-motion (défilement instantané). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -60,11 +68,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var root=document.getElementById("spy-root"),viewport=document.getElementById("spy-viewport"),anchors=Array.prototype.slice.call(root.querySelectorAll("[data-scrollspy-anchor]")),reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;function setActive(id){anchors.forEach(function(a){a.getAttribute("data-scrollspy-anchor")===id?a.setAttribute("data-active","true"):a.removeAttribute("data-active")}),id&&history.replaceState(null,"","#"+id)}function handleScroll(){var scrollTop=viewport.scrollTop,activeId=null,minDelta=1/0;anchors.forEach(function(a){var id=a.getAttribute("data-scrollspy-anchor"),el=document.getElementById(id);if(el){var offsetTop=el.offsetTop-8,delta=Math.abs(offsetTop-scrollTop);offsetTop<=scrollTop+1&&delta<minDelta&&(minDelta=delta,activeId=id)}}),activeId||(activeId=anchors[0]&&anchors[0].getAttribute("data-scrollspy-anchor")),scrollTop+viewport.clientHeight>=viewport.scrollHeight-2&&(activeId=anchors[anchors.length-1].getAttribute("data-scrollspy-anchor")),setActive(activeId)}anchors.forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var id=a.getAttribute("data-scrollspy-anchor"),el=document.getElementById(id);el&&(viewport.scrollTo({top:el.offsetTop-8,behavior:reduceMotion?"auto":"smooth"}),setActive(id))})}),viewport.addEventListener("scroll",handleScroll),handleScroll()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de navigation à suivi de défilement (« scrollspy ») autonome (HTML/CSS/JS vanilla, sans dépendance) : une liste de liens d'ancrage à gauche (ou en haut sur mobile) et un contenu à sections à droite ; pendant le défilement, le lien correspondant à la section la plus proche du haut (sans le dépasser) doit se surligner automatiquement, avec un cas particulier pour forcer le dernier lien actif quand on atteint le bas du conteneur. Le clic sur un lien doit déclencher un défilement fluide vers la section correspondante et mettre à jour immédiatement le lien actif ainsi que le hash de l'URL (history.replaceState). Doit fonctionner aussi bien avec un conteneur scrollable interne (comme dans la démo) qu'avec le défilement du document entier, et respecter prefers-reduced-motion (défilement instantané). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-scrollspy-p2.txt

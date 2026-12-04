@@ -1,0 +1,80 @@
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 11/15 (suite directe de flash-mindset-changer-ypwejrm-p10.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p12.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+                        <div className="space-y-3 mb-8"><div className="flex justify-between text-gray-600 text-sm"><span>Subtotal</span><span>₹{product.price.toLocaleString('en-IN')}</span></div><div className="flex justify-between text-gray-600 text-sm"><span>Tax (2%)</span><span>₹{(product.price * 0.02).toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div><div className="flex justify-between text-lg font-bold text-gray-900 pt-2 border-t"><span>Total</span><span>₹{total.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div></div>
+                        <div className="flex justify-center"><OrderButton onClick={() => onPlaceOrder(product)} /></div>
+                    </div>
+                </div>
+            );
+        };
+
+        const ProductDetail = ({ product, onAddToCart, onToggleWishlist, wishlist, onProductSelect, onPlaceOrder }) => {
+            const isInWishlist = wishlist.some(item => item.id === product.id);
+            const gallery = product.gallery && product.gallery.length > 0 ? product.gallery : [product.imageUrl];
+            const [selectedImage, setSelectedImage] = useState(gallery[0]);
+            const [showBuyNowModal, setShowBuyNowModal] = useState(false);
+            
+            const handleOrderClick = () => setShowBuyNowModal(true);
+            const confirmOrder = (item) => { onPlaceOrder([ {product: item, quantity: 1} ]); setShowBuyNowModal(false); }
+
+             const ZoomableImage = ({ src, alt }) => {
+                const [zoomParams, setZoomParams] = useState({ x: 0, y: 0, show: false });
+                const handleMouseMove = (e) => {
+                    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
+                    const x = ((e.clientX - left) / width) * 100;
+                    const y = ((e.clientY - top) / height) * 100;
+                    setZoomParams({ x, y, show: true });
+                };
+                return (
+                    <div className="w-full h-full relative overflow-hidden cursor-crosshair rounded-2xl flex items-center justify-center bg-white" onMouseMove={handleMouseMove} onMouseLeave={() => setZoomParams(p => ({ ...p, show: false }))}>
+                        <img src={src} alt={alt} className="max-w-full max-h-full object-contain mix-blend-multiply transition-transform duration-100 ease-linear origin-center block pointer-events-none" style={{ transformOrigin: `${zoomParams.x}% ${zoomParams.y}%`, transform: zoomParams.show ? 'scale(2.5)' : 'scale(1)' }} />
+                        {!zoomParams.show && <div className="absolute bottom-4 right-4 bg-gray-900/10 text-gray-500 px-3 py-1 rounded-full text-xs font-medium pointer-events-none backdrop-blur-sm">Hover to zoom</div>}
+                    </div>
+                );
+            };
+
+            return (
+                <main className="max-w-screen-xl mx-auto px-4 my-8 md:my-12">
+                    <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
+                        <div className="space-y-4">
+                            <div className="border rounded-2xl p-6 md:p-10 flex items-center justify-center aspect-square bg-white relative overflow-hidden"><ZoomableImage src={selectedImage} alt={product.name} /></div>
+                            <div className="grid grid-cols-4 gap-4">{gallery.map((img, i) => <button key={i} onClick={() => setSelectedImage(img)} className={`border rounded-xl p-2 aspect-square flex items-center justify-center transition-all ${selectedImage === img ? 'border-orange-600 ring-2 ring-orange-100' : 'border-gray-200 hover:border-orange-300'}`}><img src={img} alt="" className="w-full h-full object-contain mix-blend-multiply" /></button>)}</div>
+                        </div>
+                        <div>
+                            <div className="mb-6"><span className="text-sm text-orange-600 font-medium tracking-wider uppercase">{product.specs?.category || 'General'}</span><h1 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">{product.name}</h1><div className="flex items-center gap-4 mb-6"><div className="flex text-orange-500" aria-label={`Rating: ${product.rating} stars`}>{[...Array(5)].map((_, i) => <React.Fragment key={i}><StarIcon c="w-5 h-5" f={i < Math.round(product.rating)} /></React.Fragment>)}</div><span className="text-gray-500">({product.reviews?.length || 0} reviews)</span></div><div className="flex items-baseline gap-4 mb-8"><span className="text-4xl font-bold text-gray-900">₹{product.price.toLocaleString('en-IN')}</span>{product.originalPrice && <span className="text-xl text-gray-400 line-through">₹{product.originalPrice.toLocaleString('en-IN')}</span>}</div></div>
+                            <p className="text-gray-600 text-lg leading-relaxed mb-8">{product.longDescription || product.description}</p>
+                            <div className="grid grid-cols-2 gap-4 mb-8 p-4 bg-gray-50 rounded-xl border border-gray-100"><div><span className="block text-sm text-gray-500 mb-1">Brand</span><span className="font-medium text-gray-900">{product.specs?.brand || 'Generic'}</span></div><div><span className="block text-sm text-gray-500 mb-1">Color</span><span className="font-medium text-gray-900">{product.specs?.color || 'Standard'}</span></div></div>
+                            <div className="flex flex-col gap-4">
+                                 <div className="w-full"><SlideButton onClick={() => onAddToCart(product, 1)} initialLabel="Slide to Add to Cart" successLabel="Added to Cart!" /></div>
+                                 <div className="flex gap-4"><button onClick={handleOrderClick} className="flex-1 bg-black text-white font-bold h-[64px] rounded-xl hover:bg-gray-800 transition-colors shadow-lg shadow-gray-200">Buy Now</button><button onClick={() => onToggleWishlist(product)} className={`px-4 py-3 h-[64px] w-[64px] border-2 rounded-xl flex items-center justify-center gap-2 font-medium transition-all ${isInWishlist ? 'border-red-200 bg-red-50 text-red-600' : 'border-gray-200 hover:border-gray-300 text-gray-700'}`}><HeartIcon c="w-6 h-6" f={isInWishlist} /></button></div>
+                            </div>
+                        </div>
+                    </div>
+                    <ReviewsSection reviews={product.reviews} />
+                    {/* Assuming FeaturedProductsSection relies on static 'popular' array - would need passing all products */}
+                     <div className="mt-16 md:mt-24">
+                        <div className="flex flex-col items-start mb-8"><p className="text-2xl md:text-3xl font-bold text-gray-900">Related Products</p><div className="w-20 h-1 bg-orange-600 mt-3 rounded-full" /></div>
+                    </div>
+                    {showBuyNowModal && <BuyNowModal product={product} onClose={() => setShowBuyNowModal(false)} onPlaceOrder={confirmOrder} />}
+                </main>
+            );
+        };
+
+        const CartPage = ({ cartItems, onUpdateQuantity, onRemoveItem, onNavigate, onPlaceOrder }) => {
+            const subtotal = cartItems.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
+            const tax = subtotal * 0.02;
+            const total = subtotal + tax;
+            const totalItems = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+            
+            const handleCheckout = () => { onPlaceOrder(cartItems); };
+
+            return (
+                <main className="max-w-screen-xl mx-auto px-4 my-8 md:my-12">
+                    <div className="grid lg:grid-cols-3 gap-8 md:gap-12">
+                        <div className="lg:col-span-2">
+                            <div className="flex justify-between items-baseline border-b pb-4 mb-6"><h1 className="text-2xl md:text-3xl font-bold text-gray-900">Your <span className="text-orange-600">Cart</span></h1><span className="text-gray-500 font-medium">{totalItems} Items</span></div>
+                            <div className="hidden md:grid grid-cols-6 text-gray-500 font-medium text-sm mb-4 px-2"><h2 className="col-span-3">Product Details</h2><h2 className="text-center">Price</h2><h2 className="text-center">Quantity</h2><h2 className="text-right">Subtotal</h2></div>
+                            {cartItems.length === 0 ? (
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p12.txt

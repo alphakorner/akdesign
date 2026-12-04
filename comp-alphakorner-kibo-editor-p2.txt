@@ -1,0 +1,73 @@
+# AK DESIGN — COMPOSANT Éditeur de texte riche — PARTIE 2/4 (suite directe de comp-alphakorner-kibo-editor.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-editor-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+eight:6px;border-radius:999px;background:var(--primary);animation:kib-ai-pulse 1s ease-in-out infinite}.kib-ai-dot:nth-child(2){animation-delay:.15s}.kib-ai-dot:nth-child(3){animation-delay:.3s}@keyframes kib-ai-pulse{0%,80%,to{opacity:.25}40%{opacity:1}}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Éditeur de texte riche</h1>
+<p>Port HTML/CSS/JS autonome de <code>editor/index.tsx</code> — sous-ensemble fidèle d'un éditeur riche type Notion/Tiptap : barre d'outils fonctionnelle (gras, italique, souligné, barré, titres, listes, citation, bloc de code, lien, alignement), menu « / » de commandes rapides, compteur de mots en direct et bouton « Demander à l'IA » simulé.</p>
+</div>
+<div class="reui-section">
+<h2>Éditeur</h2>
+<p class="reui-section-desc">Sélectionnez du texte puis utilisez la barre d'outils, ou tapez <code>/</code> en début de ligne pour ouvrir le menu de commandes.</p>
+<div class="reui-panel">
+<div class="kib-ed-toolbar" id="ed-toolbar">
+<select class="kib-ed-select" id="ed-block-select" title="Type de bloc">
+<option value="p">Paragraphe</option>
+<option value="h1">Titre 1</option>
+<option value="h2">Titre 2</option>
+<option value="h3">Titre 3</option>
+<option value="blockquote">Citation</option>
+<option value="pre">Bloc de code</option>
+</select>
+<div class="kib-ed-sep"></div>
+<button class="kib-ed-btn" data-cmd="bold" title="Gras (Ctrl+B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 12h8a4 4 0 0 1 0 8H6zM6 4h7a4 4 0 0 1 0 8H6z"/></svg></button>
+<button class="kib-ed-btn" data-cmd="italic" title="Italique (Ctrl+I)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 4h-9M14 20H5M15 4 9 20"/></svg></button>
+<button class="kib-ed-btn" data-cmd="underline" title="Souligné (Ctrl+U)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16"/></svg></button>
+<button class="kib-ed-btn" data-cmd="strikeThrough" title="Barré"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h16M8 6.5a4 3 0 0 1 4-2.5c2.5 0 4 1.2 4 2.7 0 1-.6 1.8-1.6 2.3M7.5 17c.4 1.6 2 2.5 4.2 2.5 2.5 0 4.3-1.1 4.3-3"/></svg></button>
+<div class="kib-ed-sep"></div>
+<button class="kib-ed-btn" data-cmd="insertUnorderedList" title="Liste à puces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h11"/></svg></button>
+<button class="kib-ed-btn" data-cmd="insertOrderedList" title="Liste numérotée"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1v3M4.5 6H5.5M4 14a1 1 0 0 1 2 0c0 .6-.4 1-1 1.4l-1 .9V17h2"/></svg></button>
+<div class="kib-ed-sep"></div>
+<button class="kib-ed-btn" data-cmd="justifyLeft" title="Aligner à gauche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h10M4 18h14"/></svg></button>
+<button class="kib-ed-btn" data-cmd="justifyCenter" title="Centrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M7 12h10M5 18h14"/></svg></button>
+<button class="kib-ed-btn" data-cmd="justifyRight" title="Aligner à droite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M10 12h10M6 18h14"/></svg></button>
+<div class="kib-ed-sep"></div>
+<button class="kib-ed-btn" id="ed-link-btn" title="Insérer un lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg></button>
+<button class="kib-ed-ai-btn" id="ed-ai-btn" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+Demander à l'IA
+</button>
+</div>
+<div class="kib-ed-body-wrap">
+<div class="kib-ed-body" id="ed-body" contenteditable="true" data-placeholder="Écrivez quelque chose, ou tapez / pour les commandes…">
+<h1>Bienvenue dans l'éditeur Alpha Korner</h1>
+<p>Ceci est un <strong>éditeur de texte riche</strong> entièrement fonctionnel, construit en <em>JavaScript vanilla</em> — sans React, sans Tiptap, sans dépendance. Sélectionnez ce texte pour voir la barre d'outils réagir.</p>
+<h2>Fonctionnalités</h2>
+<ul>
+<li>Mise en forme : gras, italique, souligné, barré</li>
+<li>Titres, listes, citations, blocs de code</li>
+<li>Liens et alignement de paragraphe</li>
+</ul>
+<blockquote>Tapez « / » en début de ligne pour ouvrir le menu de commandes rapides.</blockquote><pre><code>function alphaKorner() {
+  return "prêt à écrire";
+}</code></pre><p>Bon écriture ✍️</p>
+</div>
+<div class="kib-link-pop" id="ed-link-pop">
+<input type="text" id="ed-link-input" placeholder="https://exemple.com">
+<button id="ed-link-apply">Appliquer</button>
+</div>
+<div class="kib-slash-menu" id="ed-slash-menu"></div>
+<div class="kib-ai-menu" id="ed-ai-menu"></div>
+</div>
+<div class="kib-ed-footer">
+<span id="ed-wordcount">0 mot · 0 caractère</span>
+<span>Alpha Korner · éditeur autonome</span>
+</div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-editor-p3.txt

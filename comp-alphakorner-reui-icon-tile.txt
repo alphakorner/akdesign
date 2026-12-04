@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Icon Tile — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-icon-tile-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Icon Tile
 # id : AlphaKorner/reui-icon-tile
 # catégorie : conteneurs
@@ -7,134 +11,18 @@
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
 
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant 'Icon Tile' en HTML/CSS/JS pur : une tuile carrée qui encadre une icône SVG, avec 5 variantes visuelles (outline, elevated, soft, solid, frame), 5 tailles (xs, sm, default, lg, xl), un rayon de coin configurable (par défaut ou complet/rond), et des teintes sémantiques optionnelles (succès, info, avertissement, destructif) appliquées à la couleur de fond et de l'icône. Toutes les dimensions et espacements doivent être pilotés par des variables CSS personnalisées (taille de tuile, taille d'icône, rayon, décalage interne). Fournis un sélecteur interactif pour combiner toutes les variantes en direct, ainsi que des exemples de composition : une ligne d'élément (Item) avec tuile + texte, une palette de teintes en variante 'soft', et des tuiles à rayon complet façon avatar.
+
+Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
+
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ReUI · Icon Tile</title><style>:root{--radius:.625rem;--radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--popover:#ffffff;--popover-foreground:#0a0a0a;--primary:#171717;--primary-foreground:#fafafa;--secondary:#f5f5f5;--secondary-foreground:#171717;--muted:#f5f5f5;--muted-foreground:#737373;--accent:#f5f5f5;--accent-foreground:#171717;--destructive:#e7000b;--destructive-foreground:#961a1a;--border:#e5e5e5;--input:#e5e5e5;--ring:#a1a1a1;--success:#10b981;--info:#8b5cf6;--warning:#eab308}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font:14px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}.reui-page{max-width:1080px;margin:0 auto;padding:32px 20px 80px}.reui-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px}.reui-h1{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}.reui-lead{color:var(--muted-foreground);font-size:13px;max-width:640px;margin:0}.reui-theme-toggle{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:var(--radius-md);width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}.reui-theme-toggle:hover{background:var(--muted)}.reui-theme-toggle svg{width:16px;height:16px}.reui-section{margin-top:36px}.reui-section-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:24px}.reui-controls{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}.reui-field{display:flex;flex-direction:column;gap:6px;min-width:140px}.reui-field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}.reui-seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}.reui-seg button{appearance:none;border:0;background:transparent;color:var(--foreground);padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;border-right:1px solid var(--border)}.reui-seg button:last-child{border-right:0}.reui-seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}.reui-seg button:hover:not([aria-pressed=true]){background:var(--muted)}.reui-preview{display:flex;align-items:center;justify-content:center;min-height:220px;padding:20px;border-radius:var(--radius-lg);background:var(--muted)}.reui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.reui-usecase{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);overflow:hidden;display:flex;flex-direction:column}.reui-usecase-head{padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted-foreground)}.reui-usecase-body{flex:1;padding:20px;display:flex;align-items:center;justify-content:center;background:var(--background);gap:16px;flex-wrap:wrap}.reui-icon-tile{position:relative;display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;vertical-align:middle;width:var(--tile-size);height:var(--tile-size);border-radius:var(--tile-radius)}.reui-icon-tile svg{width:var(--tile-icon-size);height:var(--tile-icon-size);flex-shrink:0;pointer-events:none}.reui-icon-tile[data-size=xs]{--tile-size:24px;--tile-icon-size:14px;--tile-inset:2px}.reui-icon-tile[data-size=sm]{--tile-size:32px;--tile-icon-size:16px;--tile-inset:2px}.reui-icon-tile[data-size=default]{--tile-size:40px;--tile-icon-size:18px;--tile-inset:3px}.reui-icon-tile[data-size=lg]{--tile-size:48px;--tile-icon-size:22px;--tile-inset:3px}.reui-icon-tile[data-size=xl]{--tile-size:56px;--tile-icon-size:28px;--tile-inset:4px}.reui-icon-tile[data-radius=default]{--tile-radius:min(var(--radius-md), calc(var(--tile-size) / 3))}.reui-icon-tile[data-radius=full]{--tile-radius:999px}.reui-icon-tile[data-variant=outline]{border:1px solid var(--border);background:var(--background);color:var(--foreground)}.reui-icon-tile[data-variant=elevated]{border:2px solid var(--background);background:var(--muted);color:var(--accent-foreground);box-shadow:0 1px 3px #00000024}.reui-icon-tile[data-variant=solid]{background:var(--primary);color:var(--primary-foreground)}.reui-icon-tile[data-variant=soft]{isolate:isolate;padding:var(--tile-inset);color:var(--tile-tone,var(--primary));background:color-mix(in srgb,var(--tile-tone,var(--primary)) 10%,transparent)}.reui-icon-tile[data-variant=soft]:after{content:"";position:absolute;z-index:-1;inset:var(--tile-inset);border-radius:calc(var(--tile-radius) - var(--tile-inset));border:1px solid color-mix(in srgb,var(--tile-tone,var(--primary)) 20%,transparent);background:color-mix(in srgb,var(--tile-tone,var(--primary)) 5%,transparent)}.reui-icon-tile[data-variant=frame]{isolate:isolate;border:1px solid var(--border);background:color-mix(in srgb,var(--muted) 50%,transparent);padding:var(--tile-inset);color:var(--foreground)}.reui-icon-tile[data-variant=frame]:after{content:"";position:absolute;z-index:-1;inset:var(--tile-inset);border-radius:calc(var(--tile-radius) - var(--tile-inset));border:1px solid var(--border);background:var(--card);box-shadow:0 1px 2px #0000000d}.reui-icon-tile[data-tone=success]{--tile-tone:var(--success)}.reui-icon-tile[data-tone=info]{--tile-tone:var(--info)}.reui-icon-tile[data-tone=warning]{--tile-tone:var(--warning)}.reui-icon-tile[data-tone=destructive]{--tile-tone:var(--destructive)}.reui-icon-tile[data-variant=solid][data-tone=success]{background:var(--success);color:#fff}.reui-icon-tile[data-variant=solid][data-tone=info]{background:var(--info);color:#fff}.reui-icon-tile[data-variant=solid][data-tone=warning]{background:var(--warning);color:#111}.reui-icon-tile[data-variant=solid][data-tone=destructive]{background:var(--destructive);color:#fff}.reui-item{display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:var(--radius-lg);padding:10px 12px;width:100%;max-width:320px;background:var(--card)}.reui-item-title{font-size:12.5px;font-weight:600}.reui-item-desc{font-size:11.5px;color:var(--muted-foreground)}.reui-label{font-size:11px;color:var(--muted-foreground);margin-top:8px;text-align:center}
-</style></head>
-<body>
-<div class="reui-page">
-<div class="reui-topbar">
-<div>
-<h1 class="reui-h1">Icon Tile</h1>
-<p class="reui-lead">Conteneur carré qui donne une surface cohérente aux icônes. Port de <code>reui/icon-tile.tsx</code> — variantes <code>outline · elevated · soft · solid · frame</code>, tailles <code>xs → xl</code>, rayon <code>default / full</code>.</p>
-</div>
-<button class="reui-theme-toggle" id="themeToggle" aria-label="Basculer le thème">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-</button>
-</div>
-<div class="reui-section">
-<p class="reui-section-title">Playground — variantes</p>
-<div class="reui-panel">
-<div class="reui-controls">
-<div class="reui-field">
-<label>Variant</label>
-<div class="reui-seg" data-group="variant">
-<button data-value="outline" aria-pressed="true">Outline</button>
-<button data-value="elevated">Elevated</button>
-<button data-value="soft">Soft</button>
-<button data-value="solid">Solid</button>
-<button data-value="frame">Frame</button>
-</div>
-</div>
-<div class="reui-field">
-<label>Taille</label>
-<div class="reui-seg" data-group="size">
-<button data-value="xs">xs</button>
-<button data-value="sm">sm</button>
-<button data-value="default" aria-pressed="true">default</button>
-<button data-value="lg">lg</button>
-<button data-value="xl">xl</button>
-</div>
-</div>
-<div class="reui-field">
-<label>Rayon</label>
-<div class="reui-seg" data-group="radius">
-<button data-value="default" aria-pressed="true">default</button>
-<button data-value="full">full</button>
-</div>
-</div>
-<div class="reui-field">
-<label>Teinte (soft/solid)</label>
-<div class="reui-seg" data-group="tone">
-<button data-value="" aria-pressed="true">Primary</button>
-<button data-value="success">Succès</button>
-<button data-value="info">Info</button>
-<button data-value="warning">Avert.</button>
-<button data-value="destructive">Danger</button>
-</div>
-</div>
-<div class="reui-field">
-<label>Icône</label>
-<div class="reui-seg" data-group="icon">
-<button data-value="folder" aria-pressed="true">Dossier</button>
-<button data-value="package">Colis</button>
-<button data-value="file">Fichier</button>
-</div>
-</div>
-</div>
-<div class="reui-preview">
-<span class="reui-icon-tile" id="tilePreview" data-variant="outline" data-size="default" data-radius="default" data-tone="">
-<svg id="tileIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
-</span>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<p class="reui-section-title">Toutes les tailles (variant elevated)</p>
-<div class="reui-panel">
-<div class="reui-preview" style="align-items:flex-end;gap:20px;">
-<div style="display:flex;flex-direction:column;align-items:center;"><span class="reui-icon-tile" data-variant="elevated" data-size="xs" data-radius="default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span class="reui-label">xs</span></div>
-<div style="display:flex;flex-direction:column;align-items:center;"><span class="reui-icon-tile" data-variant="elevated" data-size="sm" data-radius="default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span class="reui-label">sm</span></div>
-<div style="display:flex;flex-direction:column;align-items:center;"><span class="reui-icon-tile" data-variant="elevated" data-size="default" data-radius="default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span class="reui-label">default</span></div>
-<div style="display:flex;flex-direction:column;align-items:center;"><span class="reui-icon-tile" data-variant="elevated" data-size="lg" data-radius="default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span class="reui-label">lg</span></div>
-<div style="display:flex;flex-direction:column;align-items:center;"><span class="reui-icon-tile" data-variant="elevated" data-size="xl" data-radius="default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span class="reui-label">xl</span></div>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<p class="reui-section-title">Compositions notables</p>
-<div class="reui-grid">
-<div class="reui-usecase">
-<div class="reui-usecase-head">Dans un Item (liste de fichiers)</div>
-<div class="reui-usecase-body">
-<div class="reui-item">
-<span class="reui-icon-tile" data-variant="elevated" data-size="sm" data-radius="default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
-<div>
-<div class="reui-item-title">Rapport trimestriel</div>
-<div class="reui-item-desc">Modifié il y a 2 h par Anna</div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-usecase">
-<div class="reui-usecase-head">Palette de teintes soft</div>
-<div class="reui-usecase-body">
-<span class="reui-icon-tile" data-variant="soft" data-size="default" data-tone=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span>
-<span class="reui-icon-tile" data-variant="soft" data-size="default" data-tone="success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-<span class="reui-icon-tile" data-variant="soft" data-size="default" data-tone="warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
-<span class="reui-icon-tile" data-variant="soft" data-size="default" data-tone="destructive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
-</div>
-</div>
-<div class="reui-usecase">
-<div class="reui-usecase-head">Radius full (avatar-like)</div>
-<div class="reui-usecase-body">
-<span class="reui-icon-tile" data-variant="solid" data-size="lg" data-radius="full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-<span class="reui-icon-tile" data-variant="frame" data-size="lg" data-radius="full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var root=document.documentElement;try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}document.getElementById("themeToggle").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current==="dark"||!current&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});var ICONS={folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',package:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>'},state={variant:"outline",size:"default",radius:"default",tone:"",icon:"folder"},tile=document.getElementById("tilePreview"),iconEl=document.getElementById("tileIcon");document.querySelectorAll(".reui-seg[data-group]").forEach(function(seg){seg.addEventListener("click",function(e){var btn=e.target.closest("button[data-value]");if(btn){var group=seg.getAttribute("data-group");state[group]=btn.getAttribute("data-value"),seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")}),render()}})});function render(){tile.setAttribute("data-variant",state.variant),tile.setAttribute("data-size",state.size),tile.setAttribute("data-radius",state.radius),tile.setAttribute("data-tone",state.tone),iconEl.innerHTML=ICONS[state.icon]}render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant 'Icon Tile' en HTML/CSS/JS pur : une tuile carrée qui encadre une icône SVG, avec 5 variantes visuelles (outline, elevated, soft, solid, frame), 5 tailles (xs, sm, default, lg, xl), un rayon de coin configurable (par défaut ou complet/rond), et des teintes sémantiques optionnelles (succès, info, avertissement, destructif) appliquées à la couleur de fond et de l'icône. Toutes les dimensions et espacements doivent être pilotés par des variables CSS personnalisées (taille de tuile, taille d'icône, rayon, décalage interne). Fournis un sélecteur interactif pour combiner toutes les variantes en direct, ainsi que des exemples de composition : une ligne d'élément (Item) avec tuile + texte, une palette de teintes en variante 'soft', et des tuiles à rayon complet façon avatar.
-
-Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<title>ReUI · Icon Tile</title><style>:root{--radius:.625rem;--radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--popover:#ffffff;--popover-foreground:#0a0a0a;--primary:#171717;--primary-foreground:#fafafa;--secondary:#f5f5f5;--secondary-foreground:#171717;--muted:#f5f5f5;--muted-foreground:#737373;--accent:#f5f5f5;--accent-foreground:#171717;--destructive:#e7000b;--destructive-foreground:#961a1a;--border:#e5e5e5;--input:#e5e5e5;--ring:#a1a1a1;--success:#10b981;--info:#8b5cf6;--warning:#eab308}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font:14px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}.reui-page{max-width:1080px;margin:0 auto;padding:32px 20px 80px}.reui-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px}.reui-h1{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}.reui-lead{color:var(--muted-foreground);font-size:13px;max-width:640px;margin:0}.reui-theme-toggle{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:var(--radius-md);width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}.reui-theme-toggle:hover{background:var(--muted)}.reui-theme-toggle svg{width:16px;height:16px}.reui-section{margin-top:36px}.reui-section-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:24px}.reui-controls{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}.reui-field{display:flex;flex-direction:column;gap:6px;min-width:140px}.reui-field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}.reui-seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}.reui-seg button{appearance:none;border:0;background:transparent;color:var(--foreground);padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;border-right:1px solid var(--border)}.reui-seg button:last-child{border-right:0}.reui-seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}.reui-seg button:hover:not([aria-pressed=true]){background:var(--muted)}.reui-preview{display:flex;align-items:center;justify-content:center;min-height:220px;padding:20px;border-radius:var(--radius-lg);background:var(--muted)}.reui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.reui-usecase{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);overflow:hidden;display:flex;flex-direction:column}.reui-usecase-head{padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted-foreground)}.reui-usecase-body{flex:1;padding:20px;display:flex;align-items:center;justify-content:center;background:var(--background);gap:16px;flex-wrap:wrap}.reui-icon-tile{position:relative;display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;vertical-align:middle;width:var(--tile-size);height:var(--tile-size);border-radius:var(--tile-radius)}.reui-icon-tile svg{width:var(--tile-icon-size);height:var(--tile-icon-size);flex-shrink:0;pointer-events:none}.reui-icon-tile[data-size=xs]{--tile-size:24px;--tile-icon-size:14px;--tile-inset:2px}.reui-icon-tile[data-size=sm]{--tile-size:32px;--tile-icon-size:16px;--tile-inset:2px}.reui-icon-tile[data-size=default]{--tile-size:40px;--tile-icon-size:18px;--tile-inset:3px}.reui-icon-tile[data-size=lg]{--tile-size:48px;--tile-icon-size:22px;--tile-inset:3px}.reui-icon-tile[data-size=xl]{--tile-size:56px;--tile-icon-size:28px;--tile-inset:4px}.reui-icon-tile[data-radius=default]{--tile-radius:min(var(--radius-md), calc(var(--tile-size) / 3))}.reui-icon-tile[data-radius=full]{--tile-radius:999px}.reui-icon-tile[data-variant=outline]{border:1px solid var(--border);background:var(--background);color:var(--foreground)}.reui-icon-tile[data-variant=elevated]{border:2px solid var(--background);background:var(--muted);color:var(--accent-foreground);box-shadow:0 1px 3px #00000024}.reui-icon-tile[data-variant=solid]{background:var(--primary);color:var(--primary-foreground)}.reui-icon-tile[data-variant=soft]{isolate:isolate;padding:var(--tile-inset);color:var(--tile-tone,var(--primary));background:color-mix(in srgb,var(--tile-tone,var(--primary)) 10%,transparent)}.reui-icon-tile[data-variant=soft]:after{content:"";position:absolute;z-index:-1;inset:var(--tile-inset);border-radius:calc(var(--tile-radius) - var(--tile-inset));border:1px solid color-mix(in srgb,var(--tile-tone,var(--primary)) 20%,transparent);background:color-mix(in srgb,var(--tile-tone,var(--primary)) 5%,transparent)}.reui-icon-tile[data-variant=frame]{isolate:isolate;border:1px solid var(--border);background:color-mix(in srgb,var(--muted) 50%,transparent);padding:var(--tile-inset);color:var(--foreground)}.reui-icon-tile[data-variant=frame]:after{content:"";position:absolute;z-index:-1;inset:var(--tile-inset);border-radius:calc(var(--tile-radius) - var(--tile-inset));border:1px solid var(--border);background:var(--card);box-shadow:0 1px 2px #0000000d}.reui-icon-tile[data-tone=success]{--tile-tone:var(--success)}.reui-icon-tile[data-tone=info]{--tile-tone:var(--info)}.reui-icon-tile[data-tone=warning]{--tile-tone:var(--warning)}.reui-icon-tile[data-tone=destructive]{--tile-tone:var(--destructive)}.reui-icon-tile[data-variant=solid][data-tone=success]{background:var(--success);color:#fff}.reui-icon-tile[data-variant=solid][data-tone=info]{bac
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-icon-tile-p2.txt

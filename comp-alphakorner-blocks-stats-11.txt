@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Stats Dashboard with Progress Bars — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-stats-11-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Stats Dashboard with Progress Bars
 # id : AlphaKorner/blocks-stats-11
 # catégorie : donnees
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de tableau de bord de métriques autonome (HTML/CSS/JS vanilla, sans dépendance) avec 4 cartes : Commandes (jauge fine composée de deux segments empilés écritures/lectures avec légende en pointillés reliant libellé et valeur), Bande passante (jauge orange avec message d'avertissement de dépassement), Stockage (jauge verte avec statut « Tout va bien »), Coût (jauge verte + bouton d'action en pied de carte qui ouvre une boîte de dialogue modale fonctionnelle « Modifier le budget » avec un champ numérique, fermeture au clic extérieur, à l'échappement, ou via les boutons Annuler/Mettre à jour). Toutes les jauges s'animent de 0 vers leur valeur cible au chargement. Respecte prefers-reduced-motion et prévoit une bascule clair/sombre. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -22,62 +30,5 @@
 <h1>Stats Dashboard with Progress Bars</h1>
 <p>Cartes métriques (commandes, bande passante, stockage, coût) avec jauges linéaires fines, détail par sous-mesure et boîte de dialogue de modification de budget — port HTML/CSS/JS autonome.</p>
 </div>
-<button class="reui-theme-btn" id="themeBtn" type="button">Thème</button>
-</div>
-<div class="reui-section">
-<h2>Utilisation de la base de données</h2>
-<p class="reui-section-desc">Cliquez sur « Modifier le budget » pour ouvrir la boîte de dialogue fonctionnelle.</p>
-<div class="blk-grid">
-<div class="blk-card">
-<div class="blk-title">Commandes</div>
-<div class="blk-vrow"><span class="blk-value">13,8 M</span><span class="blk-limit">/ Illimité</span></div>
-<div class="blk-track"><div class="blk-fill-a" id="fill-writes" style="width:0%"></div><div class="blk-fill-b" id="fill-reads" style="width:0%;left:0"></div></div>
-<div class="blk-detail"><span class="dot" style="background:#10b981"></span><span class="lbl">Écritures</span><span class="dash"></span><span class="val">11 276 493</span></div>
-<div class="blk-detail"><span class="dot" style="background:#3b82f6"></span><span class="lbl">Lectures</span><span class="dash"></span><span class="val">2 548 921</span></div>
-<button class="blk-action" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Passer à la version supérieure</span></button>
-</div>
-<div class="blk-card">
-<div class="blk-title">Bande passante</div>
-<div class="blk-vrow"><span class="blk-value">141 Go</span><span class="blk-limit">/ 150 Go</span></div>
-<div class="blk-track"><div class="blk-fill orange" id="fill-bw" style="width:0%"></div></div>
-<div class="blk-warn">Un dépassement de bande passante sera facturé au-delà de la limite.</div>
-<button class="blk-action" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Passer à la version supérieure</span></button>
-</div>
-<div class="blk-card">
-<div class="blk-title">Stockage</div>
-<div class="blk-vrow"><span class="blk-value">37 Go</span><span class="blk-limit">/ 500 Go</span></div>
-<div class="blk-track"><div class="blk-fill green" id="fill-storage" style="width:0%"></div></div>
-<div class="blk-status ok">Tout va bien.</div>
-<button class="blk-action" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Passer à la version supérieure</span></button>
-</div>
-<div class="blk-card">
-<div class="blk-title">Coût</div>
-<div class="blk-vrow"><span class="blk-value">73,42 €</span><span class="blk-limit">/ Budget 150 €</span></div>
-<div class="blk-track"><div class="blk-fill green" id="fill-cost" style="width:0%"></div></div>
-<div class="blk-status ok">Tout va bien.</div>
-<button class="blk-action" id="budgetBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><span>Modifier le budget</span></button>
-</div>
-</div>
-</div>
-</div>
-<div class="blk-overlay" id="blkOverlay">
-<div class="blk-dialog" role="dialog" aria-modal="true" aria-labelledby="blkDialogTitle">
-<h3 id="blkDialogTitle">Mettre à jour le budget</h3>
-<p>Lorsque votre coût mensuel atteint le budget maximum, nous envoyons un e-mail et limitons votre base de données. Vous ne serez pas facturé au-delà du budget défini pour cette base.</p>
-<div class="blk-field">
-<label for="budgetInput">Budget maximum par mois</label>
-<input id="budgetInput" type="number" value="150" placeholder="150">
-</div>
-<div class="blk-dialog-foot">
-<button class="blk-btn" id="budgetCancel" type="button">Annuler</button>
-<button class="blk-btn primary" id="budgetUpdate" type="button">Mettre à jour</button>
-</div>
-</div>
-</div><script>(function(){"use strict";var root=document.documentElement,themeBtn=document.getElementById("themeBtn");try{var saved=localStorage.getItem("blk-theme");saved&&root.setAttribute("data-theme",saved)}catch{}themeBtn.addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current?current==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("blk-theme",next)}catch{}});var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,writesPct=11276493/13825414*100,readsPct=2548921/13825414*100,targets={"fill-writes":writesPct,"fill-storage":7.4,"fill-cost":48.95};function animate(id,pct,delay){var el=document.getElementById(id);if(el){if(reduceMotion){el.style.width=pct+"%";return}setTimeout(function(){el.style.width=pct+"%"},delay)}}animate("fill-writes",writesPct,100),animate("fill-bw",94,100),animate("fill-storage",7.4,100),animate("fill-cost",48.95,100);var readsEl=document.getElementById("fill-reads");readsEl&&(reduceMotion?(readsEl.style.left=writesPct+"%",readsEl.style.width=readsPct+"%"):setTimeout(function(){readsEl.style.transition="left .8s cubic-bezier(.22,1,.36,1), width .8s cubic-bezier(.22,1,.36,1)",readsEl.style.left=writesPct+"%",readsEl.style.width=readsPct+"%"},100));var overlay=document.getElementById("blkOverlay"),budgetBtn=document.getElementById("budgetBtn"),budgetCancel=document.getElementById("budgetCancel"),budgetUpdate=document.getElementById("budgetUpdate");function openDialog(){overlay.classList.add("open"),document.getElementById("budgetInput").focus()}function closeDialog(){overlay.classList.remove("open")}budgetBtn.addEventListener("click",openDialog),budgetCancel.addEventListener("click",closeDialog),budgetUpdate.addEventListener("click",closeDialog),overlay.addEventListener("click",function(e){e.target===overlay&&closeDialog()}),document.addEventListener("keydown",function(e){e.key==="Escape"&&closeDialog()})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de tableau de bord de métriques autonome (HTML/CSS/JS vanilla, sans dépendance) avec 4 cartes : Commandes (jauge fine composée de deux segments empilés écritures/lectures avec légende en pointillés reliant libellé et valeur), Bande passante (jauge orange avec message d'avertissement de dépassement), Stockage (jauge verte avec statut « Tout va bien »), Coût (jauge verte + bouton d'action en pied de carte qui ouvre une boîte de dialogue modale fonctionnelle « Modifier le budget » avec un champ numérique, fermeture au clic extérieur, à l'échappement, ou via les boutons Annuler/Mettre à jour). Toutes les jauges s'animent de 0 vers leur valeur cible au chargement. Respecte prefers-reduced-motion et prévoit une bascule clair/sombre. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-stats-11-p2.txt

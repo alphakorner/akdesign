@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Grille à densité adaptative — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-adaptive-density-grid-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Grille à densité adaptative
 # id : AlphaKorner/spaceui-adaptive-density-grid
 # catégorie : conteneurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de grille adaptative autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/spaceui. Il doit proposer des onglets « Spacieux / Normal / Compact » qui changent le nombre de colonnes et l'espacement de la grille (CSS grid-template-columns et gap), avec un réarrangement animé des tuiles à chaque changement : léger fondu, mise à l'échelle et flou momentané, avec un décalage temporel en diagonale (row × col) pour un effet de vague. La grille doit rester responsive (colonnes réduites sur tablette/mobile) et recalculer son nombre de colonnes au redimensionnement. Prévoit un compteur d'éléments et de colonnes actives, et le respect de prefers-reduced-motion (réarrangement instantané, sans transition). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -31,11 +39,5 @@
 <div class="su-adg-grid" id="adg-grid"></div>
 </div>
 </div>
-</div><script>(function(){"use strict";for(var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,DENSITIES=[{id:"spacious",label:"Spacieux",cols:{desktop:2,tablet:2,mobile:1},gap:"22px",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="18" rx="1"/><rect x="13" y="3" width="8" height="18" rx="1"/></svg>'},{id:"normal",label:"Normal",cols:{desktop:3,tablet:2,mobile:1},gap:"16px",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="9.5" y="4" width="5" height="16" rx="1"/><rect x="16" y="4" width="5" height="16" rx="1"/></svg>'},{id:"compact",label:"Compact",cols:{desktop:4,tablet:3,mobile:2},gap:"10px",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="4" height="16" rx="1"/><rect x="8" y="4" width="4" height="16" rx="1"/><rect x="13.5" y="4" width="4" height="16" rx="1"/><rect x="19" y="4" width="2.5" height="16" rx="1"/></svg>'}],ITEMS=[],TITLES=["Aurora","Horizon","Lumen","Nimbus","Solstice","Kinetic","Orbit","Cascade","Prisme","Vertex","Halcyon","Zenith","Mirage","Flux","Anchor","Echo"],i=0;i<TITLES.length;i++)ITEMS.push({title:TITLES[i],desc:"Widget de d\xE9monstration n\xB0"+(i+1)+" pour la grille adaptative.",tag:i%3===0?"Nouveau":i%3===1?"Populaire":"Beta"});var activeId="normal",root=document.getElementById("adg-grid"),tabsHost=document.getElementById("adg-tabs"),countHost=document.getElementById("adg-count");function currentCols(){var d=DENSITIES.find(function(x){return x.id===activeId}),w=root.getBoundingClientRect().width;return w>0&&w<640?d.cols.mobile:w>0&&w<1024?d.cols.tablet:d.cols.desktop}function renderTabs(){tabsHost.innerHTML="",DENSITIES.forEach(function(d){var b=document.createElement("button");b.type="button",b.className="su-adg-tab"+(d.id===activeId?" active":""),b.setAttribute("role","tab"),b.setAttribute("aria-selected",d.id===activeId?"true":"false"),b.innerHTML=d.icon+"<span>"+d.label+"</span>",b.addEventListener("click",function(){activeId!==d.id&&(activeId=d.id,renderTabs(),rearrange())}),tabsHost.appendChild(b)})}function layoutGrid(){var d=DENSITIES.find(function(x){return x.id===activeId}),cols=currentCols();return root.style.gridTemplateColumns="repeat("+cols+", minmax(0,1fr))",root.style.gap=d.gap,cols}function buildItemEl(item){var el=document.createElement("div");return el.className="su-adg-item",el.innerHTML='<div class="su-adg-thumb"></div><h4>'+item.title+"</h4><p>"+item.desc+'</p><span class="su-adg-tag">'+item.tag+"</span>",el}function rearrange(){var cols=layoutGrid();countHost.textContent=ITEMS.length+" \xE9l\xE9ments \xB7 "+cols+" colonnes";var children=Array.prototype.slice.call(root.children);children.forEach(function(el,index){var row=Math.floor(index/cols),col=index%cols,delay=reduceMotion?0:Math.min(row*22+col*14,260);el.style.transitionDelay=delay+"ms",el.classList.remove("in"),el.offsetWidth,el.classList.add("in")})}function buildAll(){root.innerHTML="",ITEMS.forEach(function(item){root.appendChild(buildItemEl(item))}),rearrange()}renderTabs(),buildAll(),window.addEventListener("resize",function(){layoutGrid()})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de grille adaptative autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/spaceui. Il doit proposer des onglets « Spacieux / Normal / Compact » qui changent le nombre de colonnes et l'espacement de la grille (CSS grid-template-columns et gap), avec un réarrangement animé des tuiles à chaque changement : léger fondu, mise à l'échelle et flou momentané, avec un décalage temporel en diagonale (row × col) pour un effet de vague. La grille doit rester responsive (colonnes réduites sur tablette/mobile) et recalculer son nombre de colonnes au redimensionnement. Prévoit un compteur d'éléments et de colonnes actives, et le respect de prefers-reduced-motion (réarrangement instantané, sans transition). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-adaptive-density-grid-p2.txt

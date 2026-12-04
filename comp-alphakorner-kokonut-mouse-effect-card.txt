@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Carte à effet de souris — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-mouse-effect-card-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Carte à effet de souris
 # id : AlphaKorner/kokonut-mouse-effect-card
 # catégorie : premium
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux une carte premium interactive qui réagit au mouvement de la souris : quand le curseur se déplace au-dessus de la carte, je veux une lueur radiale qui suit sa position, un motif de points en arrière-plan révélé autour du curseur, et une légère inclinaison 3D (perspective + rotateX/rotateY) calculée à partir de la position relative du curseur dans la carte. Au survol la carte doit aussi projeter une ombre plus marquée, et au départ de la souris tout doit revenir doucement à l'état neutre. La carte contient un badge en haut à gauche, un titre, un sous-titre, deux boutons d'appel à l'action et un texte de pied de carte. Elle doit rester accessible au clavier (le focus centre l'effet, les flèches permettent de le déplacer). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -47,11 +55,5 @@
 <p class="kok-mec-hint">Astuce : la carte reste focusable (Tab) — le focus centre l'effet pour l'accessibilité clavier.</p>
 </div>
 </div>
-</div><script>(function(){"use strict";var card=document.getElementById("kok-mec-card"),MAX_TILT=8;function setFromPoint(px,py,rect){var xPct=px/rect.width*100,yPct=py/rect.height*100;card.style.setProperty("--mx",xPct+"%"),card.style.setProperty("--my",yPct+"%");var rotY=(px/rect.width-.5)*MAX_TILT*2,rotX=-(py/rect.height-.5)*MAX_TILT*2;card.style.transform="rotateX("+rotX.toFixed(2)+"deg) rotateY("+rotY.toFixed(2)+"deg)"}card.addEventListener("mousemove",function(e){var rect=card.getBoundingClientRect(),px=e.clientX-rect.left,py=e.clientY-rect.top;card.classList.add("is-hover"),setFromPoint(px,py,rect)}),card.addEventListener("mouseleave",function(){card.classList.remove("is-hover"),card.style.transform="rotateX(0deg) rotateY(0deg)",card.style.setProperty("--mx","50%"),card.style.setProperty("--my","50%")}),card.addEventListener("focus",function(){var rect=card.getBoundingClientRect();card.classList.add("is-hover"),setFromPoint(rect.width/2,rect.height/2,rect)}),card.addEventListener("blur",function(){card.classList.remove("is-hover"),card.style.transform="rotateX(0deg) rotateY(0deg)"}),card.addEventListener("keydown",function(e){var rect=card.getBoundingClientRect(),step=Math.min(rect.width,rect.height)*.12,cur=card.getAttribute("data-px")?parseFloat(card.getAttribute("data-px")):rect.width/2,cuy=card.getAttribute("data-py")?parseFloat(card.getAttribute("data-py")):rect.height/2,nx=cur,ny=cuy;if(e.key==="ArrowUp")ny=Math.max(0,cuy-step),e.preventDefault();else if(e.key==="ArrowDown")ny=Math.min(rect.height,cuy+step),e.preventDefault();else if(e.key==="ArrowLeft")nx=Math.max(0,cur-step),e.preventDefault();else if(e.key==="ArrowRight")nx=Math.min(rect.width,cur+step),e.preventDefault();else return;card.setAttribute("data-px",nx),card.setAttribute("data-py",ny),setFromPoint(nx,ny,rect)})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux une carte premium interactive qui réagit au mouvement de la souris : quand le curseur se déplace au-dessus de la carte, je veux une lueur radiale qui suit sa position, un motif de points en arrière-plan révélé autour du curseur, et une légère inclinaison 3D (perspective + rotateX/rotateY) calculée à partir de la position relative du curseur dans la carte. Au survol la carte doit aussi projeter une ombre plus marquée, et au départ de la souris tout doit revenir doucement à l'état neutre. La carte contient un badge en haut à gauche, un titre, un sous-titre, deux boutons d'appel à l'action et un texte de pied de carte. Elle doit rester accessible au clavier (le focus centre l'effet, les flèches permettent de le déplacer). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-mouse-effect-card-p2.txt

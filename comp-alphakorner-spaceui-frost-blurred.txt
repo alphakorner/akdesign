@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Flou progressif (frost) — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-frost-blurred-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Flou progressif (frost)
 # id : AlphaKorner/spaceui-frost-blurred
 # catégorie : fonds
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de flou progressif autonome (HTML/CSS/JS vanilla, sans dépendance) qui superpose plusieurs calques transparents à backdrop-filter: blur() avec une intensité de flou croissante d'un calque à l'autre (progression exponentielle depuis une valeur minimale jusqu'à une valeur maximale), chaque calque étant masqué avec un dégradé linéaire (mask-image) ne couvrant qu'une tranche de la zone de manière à ce que la superposition donne un flou continu et graduel qui s'intensifie vers un bord donné (haut, bas, gauche ou droite), utilisé par exemple pour garder du texte lisible en bas d'une image. Le nombre de calques, l'intensité globale, le côté et une teinte de fond en dégradé optionnelle doivent être réglables dynamiquement en JS. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -39,11 +47,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var DEFAULT_STEPS=[.084,.125,.214,.386,.664,.986,1.15],sideSel=document.getElementById("fb-side"),layersRange=document.getElementById("fb-layers"),strengthRange=document.getElementById("fb-strength"),tintBox=document.getElementById("fb-tint"),overlay=document.getElementById("fb-overlay");function gradualMask(index,count,side){var step=100/count,start=(index*step).toFixed(2),peak1=((index+1)*step).toFixed(2),peak2=((index+2)*step).toFixed(2),end=((index+3)*step).toFixed(2),dir=side==="top"?"to top":side==="bottom"?"to bottom":side==="left"?"to left":"to right";return index===count-1?"linear-gradient("+dir+", transparent "+start+"%, black 100%, black 100%)":index===count-2?"linear-gradient("+dir+", transparent "+start+"%, black "+peak1+"%, black 100%, transparent 100%)":"linear-gradient("+dir+", transparent "+start+"%, black "+peak1+"%, black "+peak2+"%, transparent "+end+"%)"}function blursFor(count,strength){if(count===DEFAULT_STEPS.length)return DEFAULT_STEPS.map(function(v){return v*strength});for(var minB=.084,maxB=1.15,out=[],i=0;i<count;i++){var t=count===1?1:i/(count-1);out.push(minB*Math.pow(maxB/minB,t)*strength)}return out}function build(){var side=sideSel.value,count=parseInt(layersRange.value,10),strength=parseFloat(strengthRange.value),horizontal=side==="left"||side==="right";overlay.style.top=horizontal||side==="top"?"0":"auto",overlay.style.bottom=horizontal||side==="bottom"?"0":"auto",overlay.style.left=horizontal?side==="left"?"0":"auto":"0",overlay.style.right=horizontal?side==="right"?"0":"auto":"0",overlay.style.width=horizontal?"62%":"auto",overlay.style.height=horizontal?"auto":"62%",overlay.innerHTML="";var blurs=blursFor(count,strength);if(blurs.forEach(function(blurVal,index){var layer=document.createElement("div");layer.className="su-fb-layer";var mask=gradualMask(index,count,side);layer.style.zIndex=index+1,layer.style.backdropFilter="blur("+blurVal.toFixed(3)+"rem)",layer.style.webkitBackdropFilter="blur("+blurVal.toFixed(3)+"rem)",layer.style.maskImage=mask,layer.style.webkitMaskImage=mask,layer.style.opacity="0.9",overlay.appendChild(layer)}),tintBox.checked){var tintLayer=document.createElement("div");tintLayer.className="su-fb-layer";var dir=side==="top"?"to top":side==="bottom"?"to bottom":side==="left"?"to left":"to right";tintLayer.style.zIndex=count+1,tintLayer.style.background="linear-gradient("+dir+", transparent 0%, rgba(0,0,0,.55) 100%)",overlay.appendChild(tintLayer)}}[sideSel,layersRange,strengthRange,tintBox].forEach(function(el){el.addEventListener("input",build),el.addEventListener("change",build)}),build()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de flou progressif autonome (HTML/CSS/JS vanilla, sans dépendance) qui superpose plusieurs calques transparents à backdrop-filter: blur() avec une intensité de flou croissante d'un calque à l'autre (progression exponentielle depuis une valeur minimale jusqu'à une valeur maximale), chaque calque étant masqué avec un dégradé linéaire (mask-image) ne couvrant qu'une tranche de la zone de manière à ce que la superposition donne un flou continu et graduel qui s'intensifie vers un bord donné (haut, bas, gauche ou droite), utilisé par exemple pour garder du texte lisible en bas d'une image. Le nombre de calques, l'intensité globale, le côté et une teinte de fond en dégradé optionnelle doivent être réglables dynamiquement en JS. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-frost-blurred-p2.txt

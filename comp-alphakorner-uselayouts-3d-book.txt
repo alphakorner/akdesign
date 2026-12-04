@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT 3D Book — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-3d-book-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : 3D Book
 # id : AlphaKorner/uselayouts-3d-book
 # catégorie : premium
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un livre en perspective 3D (perspective ~1500px, transform-style preserve-3d) composé d'une couverture arrière fixe (texture pointillée légère, ombre portée), de 15 "pages" empilées identiques (même taille, bordure fine, fond clair) et d'une couverture avant par-dessus (bande colorée en haut occupant 40% de la hauteur façon livre relié, tranche/dos avec dégradé de profondeur, titre en bas à gauche, petit texte au dos visible en miroir). Chaque page et la couverture avant pivotent sur l'axe Y depuis le bord gauche (transform-origin: left), avec un angle propre à chaque page qui augmente progressivement de la première à la dernière (ex. 20°, 30°, 40°… jusqu'à ~160°, la couverture allant jusqu'à ~165°) multiplié par une progression continue 0→1. Cette progression est pilotée par la position horizontale du curseur/doigt par rapport au centre du livre pendant un glissement (pointer events) : plus le curseur est à gauche du livre, plus la progression est proche de 1 (livre ouvert, pages tournées), plus il est à droite, plus elle est proche de 0 (fermé) — interpolation linéaire clampée entre 0 et 1. Le livre se referme automatiquement (progression 0) au relâchement du pointeur ou quand le curseur quitte la zone. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -44,8 +52,5 @@
 </div><script>(function(){"use strict";for(var book=document.getElementById("book-root"),cover=document.getElementById("book-cover"),pagesWrap=document.getElementById("book-pages"),totalPages=15,progress=0,dragging=!1,pageEls=[],i=1;i<=totalPages;i++){var rotationAngle=(i+1)*10,page=document.createElement("div");page.className="usl-book-page",page.style.zIndex=String(50+i),page.dataset.rot=rotationAngle,pagesWrap.appendChild(page),pageEls.push(page)}function lerp(a,b,t){return a+(b-a)*t}function applyProgress(p){progress=p,pageEls.forEach(function(page2){var angle=parseFloat(page2.dataset.rot);page2.style.transform="rotateY("+-angle*progress+"deg)"}),cover.style.transform="rotateY("+-165*progress+"deg)"}function handleMove(e){var rect=book.getBoundingClientRect(),clientX=e.clientX!==void 0?e.clientX:e.touches&&e.touches[0]?e.touches[0].clientX:rect.left+rect.width/2,bookCenterX=rect.left+rect.width/2,distanceFromCenter=(clientX-bookCenterX)/(rect.width/2),target=lerp(1,0,(distanceFromCenter+1)/2);applyProgress(Math.max(0,Math.min(1,target)))}book.addEventListener("pointerdown",function(e){dragging=!0,handleMove(e);try{book.setPointerCapture(e.pointerId)}catch{}}),book.addEventListener("pointermove",function(e){handleMove(e)}),book.addEventListener("pointerup",function(){dragging=!1,applyProgress(0)}),book.addEventListener("pointerleave",function(){dragging||applyProgress(0)}),applyProgress(0)})();
 </script></body>
 </html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un livre en perspective 3D (perspective ~1500px, transform-style preserve-3d) composé d'une couverture arrière fixe (texture pointillée légère, ombre portée), de 15 "pages" empilées identiques (même taille, bordure fine, fond clair) et d'une couverture avant par-dessus (bande colorée en haut occupant 40% de la hauteur façon livre relié, tranche/dos avec dégradé de profondeur, titre en bas à gauche, petit texte au dos visible en miroir). Chaque page et la couverture avant pivotent sur l'axe Y depuis le bord gauche (transform-origin: left), avec un angle propre à chaque page qui augmente progressivement de la première à la dernière (ex. 20°, 30°, 40°… jusqu'à ~160°, la couverture allant jusqu'à ~165°) multiplié par une progression continue 0→1. Cette progression est pilotée par la position horizontale du curseur/doigt par rapport au centre du livre pendant un glissement (pointer events) : plus le curseur est à gauche du livre, plus la progression est proche de 1 (livre ouvert, pages tournées), plus il est à droite, plus elle est proche de 0 (fermé) — interpolation linéaire clampée entre 0 et 1. Le livre se referme automatiquement (progression 0) au relâchement du pointeur ou quand le curseur quitte la zone. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-3d-book-p2.txt

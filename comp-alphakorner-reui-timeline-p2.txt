@@ -1,0 +1,150 @@
+# AK DESIGN — COMPOSANT Timeline reui — chronologie complète — PARTIE 2/3 (suite directe de comp-alphakorner-reui-timeline.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-timeline-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<p class="sub">Port HTML/CSS/JS autonome du composant Timeline de reui.io — orientations, indicateurs, et compositions notables (jalons, checklist, activité, releases).</p>
+</div>
+<button class="theme-btn" id="themeBtn" type="button">Thème</button>
+</div>
+<section>
+<h2 class="h">Playground</h2>
+<div class="panel">
+<p class="desc">Basculez l'orientation ; les étapes précédant l'étape active sont marquées « complétées ».</p>
+<div class="controls">
+<div class="ctrl-group">
+<label>Orientation</label>
+<div class="seg" id="orientSeg">
+<button type="button" aria-pressed="true" data-o="vertical">Verticale</button>
+<button type="button" aria-pressed="false" data-o="horizontal">Horizontale</button>
+</div>
+</div>
+</div>
+<div class="reui-timeline" id="playTimeline" data-orientation="vertical">
+<div class="reui-t-item" data-completed data-step="1">
+<div class="reui-t-separator"></div><div class="reui-t-indicator"></div>
+<span class="reui-t-date">Mars 2024</span><span class="reui-t-title">Projet initialisé</span>
+<span class="reui-t-content">Mise en place du dépôt et de l'architecture initiale.</span>
+</div>
+<div class="reui-t-item" data-completed data-step="2">
+<div class="reui-t-separator"></div><div class="reui-t-indicator"></div>
+<span class="reui-t-date">Avril 2024</span><span class="reui-t-title">Version bêta</span>
+<span class="reui-t-content">Lancement de la bêta pour les premiers testeurs.</span>
+</div>
+<div class="reui-t-item" data-step="3">
+<div class="reui-t-separator"></div><div class="reui-t-indicator"></div>
+<span class="reui-t-date">Juin 2024</span><span class="reui-t-title">Lancement officiel</span>
+<span class="reui-t-content">La plateforme est désormais accessible à tous.</span>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2 class="h">Compositions notables</h2>
+<div class="grid">
+<div class="card">
+<p class="card-title">Feuille de route avec dates alignées</p>
+<div class="reui-timeline" data-orientation="vertical" style="padding-left:6px">
+<div class="reui-t-item" data-completed>
+<div class="reui-t-separator"></div><div class="reui-t-indicator"></div>
+<span class="reui-t-date">Jan 2025</span><span class="reui-t-title">Intégration IA</span>
+<span class="reui-t-content">Intégration de LLM pour la génération de code contextuelle.</span>
+</div>
+<div class="reui-t-item" data-completed>
+<div class="reui-t-separator"></div><div class="reui-t-indicator"></div>
+<span class="reui-t-date">Fév 2025</span><span class="reui-t-title">Édition collaborative</span>
+<span class="reui-t-content">Collaboration multi-utilisateurs en temps réel.</span>
+</div>
+<div class="reui-t-item">
+<div class="reui-t-separator"></div><div class="reui-t-indicator"></div>
+<span class="reui-t-date">Mars 2025</span><span class="reui-t-title">Générateur de thème</span>
+<span class="reui-t-content">Interface de création de systèmes de design personnalisés.</span>
+</div>
+</div>
+</div>
+<div class="card">
+<p class="card-title">Suivi de commande (icône de validation)</p>
+<div class="reui-timeline" data-orientation="vertical">
+<div class="reui-t-item" data-completed>
+<div class="reui-t-separator"></div>
+<div class="reui-t-indicator filled"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></div>
+<span class="reui-t-date">15 mars 2024</span><span class="reui-t-title">Commande passée</span>
+<span class="reui-t-content">Votre commande a été reçue et est en cours de traitement.</span>
+</div>
+<div class="reui-t-item" data-completed>
+<div class="reui-t-separator"></div>
+<div class="reui-t-indicator filled"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></div>
+<span class="reui-t-date">16 mars 2024</span><span class="reui-t-title">Paiement confirmé</span>
+<span class="reui-t-content">Transaction réussie. Préparation de l'expédition.</span>
+</div>
+<div class="reui-t-item" data-completed>
+<div class="reui-t-separator"></div>
+<div class="reui-t-indicator filled"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></div>
+<span class="reui-t-date">18 mars 2024</span><span class="reui-t-title">Expédié</span>
+<span class="reui-t-content">Votre colis est en route.</span>
+</div>
+<div class="reui-t-item">
+<div class="reui-t-separator"></div>
+<div class="reui-t-indicator filled"></div>
+<span class="reui-t-date">20 mars 2024</span><span class="reui-t-title">Livré</span>
+<span class="reui-t-content">Colis livré avec succès au destinataire.</span>
+</div>
+</div>
+</div>
+<div class="card">
+<p class="card-title">Fil d'activité Git (icônes colorées)</p>
+<div class="reui-timeline" data-orientation="vertical">
+<div class="reui-t-item" data-completed>
+<div class="reui-t-separator"></div>
+<div class="reui-t-indicator filled" style="background:color-mix(in srgb, var(--info) 15%, transparent);color:var(--info)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v12M18 9v6M18 3v3M6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM18 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM18 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg></div>
+<span class="reui-t-title">Dépôt forké</span>
+<span class="reui-t-content">Fork créé pour une nouvelle branche de développement.<br><span class="reui-t-date" style="margin-top:6px;display:inline-block">il y a 15 min</span></span>
+</div>
+<div class="reui-t-item" data-completed>
+<div class="reui-t-separator"></div>
+<div class="reui-t-indicator filled" style="background:color-mix(in srgb, var(--warning) 15%, transparent);color:var(--warning)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9v6M6 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 6v3M18 9V5"/><path d="m21 8-3-3-3 3"/></svg></div>
+<span class="reui-t-title">Pull request soumise</span>
+<span class="reui-t-content">PR #342 en attente de revue de code.<br><span class="reui-t-date" style="margin-top:6px;display:inline-block">il y a 10 min</span></span>
+</div>
+<div class="reui-t-item">
+<div class="reui-t-separator"></div>
+<div class="reui-t-indicator filled" style="background:color-mix(in srgb, var(--success) 15%, transparent);color:var(--success)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="12" r="2"/><path d="M7 8v8M9 6h4a4 4 0 0 1 4 4"/></svg></div>
+<span class="reui-t-title">Branche fusionnée</span>
+<span class="reui-t-content">Fusion dans la branche principale. Prêt pour le déploiement.<br><span class="reui-t-date" style="margin-top:6px;display:inline-block">à l'instant</span></span>
+</div>
+</div>
+</div>
+<div class="card span2">
+<p class="card-title">Historique de versions (horizontale, statuts)</p>
+<div class="reui-timeline" data-orientation="horizontal">
+<div class="reui-t-item" data-completed>
+<div class="reui-t-separator"></div>
+<div class="reui-t-indicator filled solid-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></div>
+<span class="reui-t-date">Jan 2025</span><span class="reui-t-title">v1.0</span>
+<span class="reui-t-content">Version initiale</span>
+</div>
+<div class="reui-t-item" data-completed>
+<div class="reui-t-separator"></div>
+<div class="reui-t-indicator filled solid-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></div>
+<span class="reui-t-date">Mars 2025</span><span class="reui-t-title">v1.1</span>
+<span class="reui-t-content">Corrections de bugs</span>
+</div>
+<div class="reui-t-item" data-completed>
+<div class="reui-t-separator"></div>
+<div class="reui-t-indicator filled"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 4v16l14-8Z"/></svg></div>
+<span class="reui-t-date">Juin 2025</span><span class="reui-t-title">v2.0 <span class="badge primary">En cours</span></span>
+<span class="reui-t-content">Mise à jour majeure</span>
+</div>
+<div class="reui-t-item">
+<div class="reui-t-separator"></div>
+<div class="reui-t-indicator filled solid-muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="7"/></svg></div>
+<span class="reui-t-date">Sept 2025</span><span class="reui-t-title">v2.1</span>
+<span class="reui-t-content">Améliorations</span>
+</div>
+</div>
+</div>
+<div class="card span2">
+<p class="card-title">Révélation au scroll (défilez la page)</p>
+<div class="reui-timeline" data-orientation="vertical" id="revealTimeline">
+<div class="reui-t-item reveal" data-completed><div class="reui-t-separator"></div><div class="reui-t-indicator"></div><span class="reui-t-date">Étape 1</span><span class="reui-t-title">Découverte</span><span class="reui-t-content">Analyse du besoin et cadrage du projet.</span></div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-timeline-p3.txt

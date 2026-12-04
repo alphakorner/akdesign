@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Tabs reui — onglets toutes variantes — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-tabs-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Tabs reui — onglets toutes variantes
 # id : AlphaKorner/reui-tabs
 # catégorie : onglets
@@ -7,154 +11,16 @@
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
 
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un système d'onglets façon reui.io/shadcn, en HTML/CSS/JS vanille autonome, classes préfixées « reui- ». Liste d'onglets en pilule arrondie sur fond gris clair avec l'onglet actif détaché en carte blanche/sombre avec légère ombre (variante « default »), et une variante « line » sans fond où l'onglet actif est simplement souligné par un trait qui glisse. Support de l'orientation verticale (liste d'onglets en colonne à gauche, contenu à droite). Navigation clavier complète : flèches gauche/droite (ou haut/bas en vertical) déplacent le focus et activent l'onglet suivant/précédent en boucle, Home/End vont au premier/dernier. Ajoute un panneau « Playground » avec deux groupes de boutons segmentés (variante default/line, orientation horizontale/verticale) qui pilotent un jeu d'onglets « Aperçu / Activité / Réglages » en direct. Puis une grille de compositions notables, chacune avec ses propres onglets fonctionnels : (1) formulaire à onglets « Compte / Mot de passe » avec champs de saisie et bouton Enregistrer dans chaque panneau ; (2) variante « line » pleine largeur type boîte mail avec badges numériques sur les onglets (Boîte de réception 12, Brouillons 3, Envoyés, Indésirables 24) ; (3) navigation verticale type barre latérale avec icônes SVG devant chaque libellé (Projets, Facturation, Équipe) ; (4) sélecteur de période (Jour/Semaine/Mois/Année) où chaque onglet affiche une carte de statistique centrée avec un grand chiffre. Ajoute un bouton de bascule thème clair/sombre persistant en haut à droite, et respecte prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
+
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>reui — Tabs</title><style>:root{--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-full:9999px;--background:#ffffff;--foreground:#252525;--card:#ffffff;--card-foreground:#252525;--popover:#ffffff;--primary:#343434;--primary-foreground:#fafafa;--secondary:#f7f7f7;--secondary-foreground:#343434;--muted:#f7f7f7;--muted-foreground:#8a8a8a;--accent:#f2f2f2;--accent-foreground:#343434;--destructive:#e0393f;--destructive-foreground:#b3232a;--success:#16a34a;--success-foreground:#0f5c30;--warning:#d97706;--warning-foreground:#8a5209;--info:#2563eb;--info-foreground:#1e40af;--border:#e5e5e5;--input:#e0e0e0;--ring:#b5b5b5;--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#212121;--foreground:#f7f7f7;--card:#2a2a2a;--card-foreground:#f7f7f7;--popover:#333;--primary:#e5e5e5;--primary-foreground:#2a2a2a;--secondary:#3a3a3a;--secondary-foreground:#f7f7f7;--muted:#383838;--muted-foreground:#a8a8a8;--accent:#454545;--accent-foreground:#f7f7f7;--destructive:#f47b7b;--destructive-foreground:#f7a8a8;--success:#4ade80;--success-foreground:#86efac;--warning:#fbbf24;--warning-foreground:#fcd34d;--info:#60a5fa;--info-foreground:#93c5fd;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.16);--ring:#707070}}:root[data-theme=dark]{--background:#212121;--foreground:#f7f7f7;--card:#2a2a2a;--card-foreground:#f7f7f7;--popover:#333;--primary:#e5e5e5;--primary-foreground:#2a2a2a;--secondary:#3a3a3a;--secondary-foreground:#f7f7f7;--muted:#383838;--muted-foreground:#a8a8a8;--accent:#454545;--accent-foreground:#f7f7f7;--destructive:#f47b7b;--destructive-foreground:#f7a8a8;--success:#4ade80;--success-foreground:#86efac;--warning:#fbbf24;--warning-foreground:#fcd34d;--info:#60a5fa;--info-foreground:#93c5fd;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.16);--ring:#707070}*{box-sizing:border-box}html,body{margin:0}body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:14px;line-height:1.5;padding:24px 16px 64px;-webkit-font-smoothing:antialiased}.wrap{max-width:1040px;margin:0 auto}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}h1{font-size:22px;font-weight:600;margin:0 0 4px}.sub{color:var(--muted-foreground);margin:0;font-size:13.5px;max-width:560px}.theme-btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:var(--radius-md);padding:7px 12px;font-size:13px;cursor:pointer}.theme-btn:hover{background:var(--accent)}section{margin-bottom:36px}h2.h{font-size:16px;margin:0 0 14px}.panel{border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);padding:22px}.panel .desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 18px}.controls{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:18px;border-bottom:1px dashed var(--border)}.ctrl-group{display:flex;flex-direction:column;gap:6px}.ctrl-group label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground)}.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-md);padding:2px;background:var(--secondary)}.seg button{border:none;background:transparent;color:var(--muted-foreground);font-size:12.5px;font-weight:500;padding:5px 11px;border-radius:calc(var(--radius-md) - 2px);cursor:pointer}.seg button[aria-pressed=true]{background:var(--card);color:var(--foreground);box-shadow:0 1px 2px #00000014}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.card{border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);padding:18px;display:flex;flex-direction:column;gap:14px}.card-title{font-size:12px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em;margin:0}.card.span2{grid-column:span 2}@media(max-width:640px){.card.span2{grid-column:span 1}}.reui-tabs{display:flex;flex-direction:column;gap:8px}.reui-tabs[data-orientation=vertical]{flex-direction:row;align-items:flex-start;gap:20px}.reui-tabs-list{display:inline-flex;align-items:center;width:fit-content;border-radius:var(--radius-lg);padding:3px;background:var(--secondary)}.reui-tabs[data-orientation=vertical] .reui-tabs-list{flex-direction:column;height:fit-content;align-items:stretch;width:170px;flex-shrink:0}.reui-tabs-list[data-variant=line]{background:transparent;padding:0;gap:2px;border-radius:0}.reui-tabs[data-orientation=vertical] .reui-tabs-list[data-variant=line]{border-right:1px solid var(--border);padding-right:10px}.reui-tabs-list[data-variant=line]:not([data-o=vertical]){border-bottom:1px solid var(--border)}.reui-tabs-trigger{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:29px;padding:0 12px;border-radius:var(--radius-md);font-size:13px;font-weight:500;color:var(--muted-foreground);cursor:pointer;white-space:nowrap;transition:color .15s,background .15s}.reui-tabs[data-orientation=vertical] .reui-tabs-trigger{justify-content:flex-start;width:100%;height:32px}.reui-tabs-trigger:hover{color:var(--foreground)}.reui-tabs-trigger[aria-selected=true]{background:var(--card);color:var(--foreground);box-shadow:0 1px 3px #00000014}.reui-tabs-trigger:focus-visible{outline:2px solid var(--ring);outline-offset:1px}.reui-tabs-list[data-variant=line] .reui-tabs-trigger{background:transparent!important;box-shadow:none!important;border-radius:var(--radius-md);padding:0 4px}.reui-tabs-list[data-variant=line] .reui-tabs-trigger:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--foreground);opacity:0;transition:opacity .15s}.reui-tabs[data-orientation=vertical] .reui-tabs-list[data-variant=line] .reui-tabs-trigger:after{height:auto;width:2px;inset:0 -11px 0 auto}.reui-tabs-list[data-variant=line] .reui-tabs-trigger[aria-selected=true]:after{opacity:1}.reui-tabs-trigger svg{width:14px;height:14px;flex-shrink:0}.reui-tabs-content{outline:none;font-size:13.5px}.reui-tabs-content[hidden]{display:none}.tabs-badge{display:inline-flex;align-items:center;justify-content:center;height:16px;min-width:16px;padding:0 5px;border-radius:99px;font-size:10.5px;font-weight:600}.tabs-badge.primary{background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary)}.tabs-badge.info{background:color-mix(in srgb,var(--info) 14%,transparent);color:var(--info-foreground)}.tabs-badge.destructive{background:color-mix(in srgb,var(--destructive) 14%,transparent);color:var(--destructive-foreground)}.mini-card{border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;background:var(--background)}.mini-card .cardtitle{font-size:13px;font-weight:600;margin:0 0 3px}.mini-card .cardsub{font-size:12px;color:var(--muted-foreground);margin:0 0 12px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.field label{font-size:12px;font-weight:500}.field input{height:32px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--background);color:inherit;font:inherit;padding:0 9px;outline:none}.field input:focus-visible{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 30%,transparent)}.btn{height:30px;padding:0 13px;border-radius:var(--radius-md);border:1px solid var(--primary);background:var(--primary);color:var(--primary-foreground);font-size:12.5px;font-weight:500;cursor:pointer}.stat-box{text-align:center;padding:18px 0}.stat-box .num{font-size:28px;font-weight:700}.stat-box .lbl{color:var(--muted-foreground);font-size:12.5px;margin-top:2px}footer{text-align:center;color:var(--muted-foreground);font-size:11.5px;margin-top:40px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head>
-<body>
-<div class="wrap">
-<div class="top">
-<div>
-<h1>Tabs</h1>
-<p class="sub">Port HTML/CSS/JS autonome du composant Tabs de reui.io — variantes, orientation, navigation clavier (flèches) et compositions notables.</p>
-</div>
-<button class="theme-btn" id="themeBtn" type="button">Thème</button>
-</div>
-<section>
-<h2 class="h">Playground</h2>
-<div class="panel">
-<p class="desc">Changez la variante et l'orientation ; naviguez au clavier avec les flèches une fois un onglet focus.</p>
-<div class="controls">
-<div class="ctrl-group">
-<label>Variante</label>
-<div class="seg" id="variantSeg">
-<button type="button" aria-pressed="true" data-v="default">Default</button>
-<button type="button" aria-pressed="false" data-v="line">Line</button>
-</div>
-</div>
-<div class="ctrl-group">
-<label>Orientation</label>
-<div class="seg" id="orientSeg">
-<button type="button" aria-pressed="true" data-o="horizontal">Horizontal</button>
-<button type="button" aria-pressed="false" data-o="vertical">Vertical</button>
-</div>
-</div>
-</div>
-<div class="reui-tabs" id="playTabs" data-orientation="horizontal">
-<div class="reui-tabs-list" data-variant="default" role="tablist">
-<button class="reui-tabs-trigger" role="tab" aria-selected="true" data-value="overview">Aperçu</button>
-<button class="reui-tabs-trigger" role="tab" aria-selected="false" data-value="activity">Activité</button>
-<button class="reui-tabs-trigger" role="tab" aria-selected="false" data-value="settings">Réglages</button>
-</div>
-<div>
-<div class="reui-tabs-content" data-value="overview">
-<div class="mini-card"><p class="cardtitle">Aperçu du compte</p><p class="cardsub">Résumé de votre activité récente et de vos statistiques.</p></div>
-</div>
-<div class="reui-tabs-content" data-value="activity" hidden>
-<div class="mini-card"><p class="cardtitle">Activité</p><p class="cardsub">3 nouvelles notifications depuis votre dernière visite.</p></div>
-</div>
-<div class="reui-tabs-content" data-value="settings" hidden>
-<div class="mini-card"><p class="cardtitle">Réglages</p><p class="cardsub">Gérez vos préférences de compte et de confidentialité.</p></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section>
-<h2 class="h">Compositions notables</h2>
-<div class="grid">
-<div class="card">
-<p class="card-title">Formulaire à onglets (compte / mot de passe)</p>
-<div class="reui-tabs" data-orientation="horizontal">
-<div class="reui-tabs-list" data-variant="default" role="tablist">
-<button class="reui-tabs-trigger tt1" role="tab" aria-selected="true" data-value="account">Compte</button>
-<button class="reui-tabs-trigger tt1" role="tab" aria-selected="false" data-value="password">Mot de passe</button>
-</div>
-<div>
-<div class="reui-tabs-content t1c" data-value="account">
-<div class="mini-card">
-<p class="cardtitle">Compte</p><p class="cardsub">Mettez à jour vos informations de compte.</p>
-<div class="field"><label>Nom</label><input value="Sarah Johnson"></div>
-<button class="btn">Enregistrer</button>
-</div>
-</div>
-<div class="reui-tabs-content t1c" data-value="password" hidden>
-<div class="mini-card">
-<p class="cardtitle">Mot de passe</p><p class="cardsub">Changez votre mot de passe ici.</p>
-<div class="field"><label>Nouveau mot de passe</label><input type="password" value="••••••••"></div>
-<button class="btn">Enregistrer</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="card">
-<p class="card-title">Variante « line » pleine largeur</p>
-<div class="reui-tabs" data-orientation="horizontal">
-<div class="reui-tabs-list" data-variant="line" data-o="horizontal" role="tablist" style="width:100%;justify-content:space-between">
-<button class="reui-tabs-trigger tt2" role="tab" aria-selected="true" data-value="inbox">Boîte de réception <span class="tabs-badge primary">12</span></button>
-<button class="reui-tabs-trigger tt2" role="tab" aria-selected="false" data-value="drafts">Brouillons <span class="tabs-badge info">3</span></button>
-<button class="reui-tabs-trigger tt2" role="tab" aria-selected="false" data-value="sent">Envoyés</button>
-<button class="reui-tabs-trigger tt2" role="tab" aria-selected="false" data-value="spam">Indésirables <span class="tabs-badge destructive">24</span></button>
-</div>
-<div>
-<div class="reui-tabs-content t2c" data-value="inbox"><div class="mini-card">12 messages non lus dans votre boîte de réception.</div></div>
-<div class="reui-tabs-content t2c" data-value="drafts" hidden><div class="mini-card">3 brouillons en attente d'envoi.</div></div>
-<div class="reui-tabs-content t2c" data-value="sent" hidden><div class="mini-card">Tous les messages envoyés apparaissent ici.</div></div>
-<div class="reui-tabs-content t2c" data-value="spam" hidden><div class="mini-card">24 messages indésirables détectés.</div></div>
-</div>
-</div>
-</div>
-<div class="card">
-<p class="card-title">Verticale, ligne + icônes (navigation type sidebar)</p>
-<div class="reui-tabs" data-orientation="vertical">
-<div class="reui-tabs-list" data-variant="line" data-o="vertical" role="tablist">
-<button class="reui-tabs-trigger tt3" role="tab" aria-selected="true" data-value="projects">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Projets
-</button>
-<button class="reui-tabs-trigger tt3" role="tab" aria-selected="false" data-value="billing">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>Facturation
-</button>
-<button class="reui-tabs-trigger tt3" role="tab" aria-selected="false" data-value="team">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><circle cx="17" cy="7" r="3"/><path d="M22 21v-1a3.5 3.5 0 0 0-2.5-3.4"/></svg>Équipe
-</button>
-</div>
-<div style="flex:1;min-width:0">
-<div class="reui-tabs-content t3c" data-value="projects"><div class="mini-card">Liste de vos projets actifs et archivés.</div></div>
-<div class="reui-tabs-content t3c" data-value="billing" hidden><div class="mini-card">Plan actuel, factures et moyens de paiement.</div></div>
-<div class="reui-tabs-content t3c" data-value="team" hidden><div class="mini-card">Membres de l'équipe et permissions.</div></div>
-</div>
-</div>
-</div>
-<div class="card">
-<p class="card-title">Statistiques par période</p>
-<div class="reui-tabs" data-orientation="horizontal" style="align-items:center">
-<div class="reui-tabs-list" data-variant="default" role="tablist" style="width:100%">
-<button class="reui-tabs-trigger tt4" role="tab" aria-selected="true" data-value="daily" style="flex:1">Jour</button>
-<button class="reui-tabs-trigger tt4" role="tab" aria-selected="false" data-value="weekly" style="flex:1">Semaine</button>
-<button class="reui-tabs-trigger tt4" role="tab" aria-selected="false" data-value="monthly" style="flex:1">Mois</button>
-<button class="reui-tabs-trigger tt4" role="tab" aria-selected="false" data-value="yearly" style="flex:1">Année</button>
-</div>
-<div style="width:100%">
-<div class="reui-tabs-content t4c" data-value="daily"><div class="mini-card stat-box"><div class="num">1 284</div><div class="lbl">Visiteurs aujourd'hui</div></div></div>
-<div class="reui-tabs-content t4c" data-value="weekly" hidden><div class="mini-card stat-box"><div class="num">8 942</div><div class="lbl">Visiteurs cette semaine</div></div></div>
-<div class="reui-tabs-content t4c" data-value="monthly" hidden><div class="mini-card stat-box"><div class="num">32 156</div><div class="lbl">Visiteurs ce mois</div></div></div>
-<div class="reui-tabs-content t4c" data-value="yearly" hidden><div class="mini-card stat-box"><div class="num">384 721</div><div class="lbl">Visiteurs cette année</div></div></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<footer>reui — port statique HTML/CSS/JS · composant Tabs</footer>
-</div><script>(function(){"use strict";var root=document.documentElement;document.getElementById("themeBtn").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current?current==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}function wireTabs(root2){var lists=root2.querySelectorAll(".reui-tabs-list");lists.forEach(function(list){var tabsRoot=list.closest(".reui-tabs"),triggers=Array.prototype.slice.call(list.querySelectorAll(".reui-tabs-trigger")),contents=Array.prototype.slice.call(tabsRoot.querySelectorAll(".reui-tabs-content"));function activate(value,focus){if(triggers.forEach(function(t){t.setAttribute("aria-selected",String(t.dataset.value===value))}),contents.forEach(function(c){c.hidden=c.dataset.value!==value}),focus){var target=triggers.filter(function(t){return t.dataset.value===value})[0];target&&target.focus()}}triggers.forEach(function(trigger,idx){trigger.addEventListener("click",function(){activate(trigger.dataset.value,!1)}),trigger.addEventListener("keydown",function(e){var horizontal=tabsRoot.getAttribute("data-orientation")!=="vertical",nextKey=horizontal?"ArrowRight":"ArrowDown",prevKey=horizontal?"ArrowLeft":"ArrowUp",newIdx=null;e.key===nextKey?newIdx=(idx+1)%triggers.length:e.key===prevKey?newIdx=(idx-1+triggers.length)%triggers.length:e.key==="Home"?newIdx=0:e.key==="End"&&(newIdx=triggers.length-1),newIdx!==null&&(e.preventDefault(),activate(triggers[newIdx].dataset.value,!0))})})})}wireTabs(document);var playTabs=document.getElementById("playTabs"),playList=playTabs.querySelector(".reui-tabs-list");document.getElementById("variantSeg").addEventListener("click",function(e){var btn=e.target.closest("button");btn&&(this.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b===btn))}),playList.setAttribute("data-variant",btn.dataset.v),playList.setAttribute("data-o",playTabs.getAttribute("data-orientation")))}),document.getElementById("orientSeg").addEventListener("click",function(e){var btn=e.target.closest("button");btn&&(this.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b===btn))}),playTabs.setAttribute("data-orientation",btn.dataset.o),playList.setAttribute("data-o",btn.dataset.o))})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un système d'onglets façon reui.io/shadcn, en HTML/CSS/JS vanille autonome, classes préfixées « reui- ». Liste d'onglets en pilule arrondie sur fond gris clair avec l'onglet actif détaché en carte blanche/sombre avec légère ombre (variante « default »), et une variante « line » sans fond où l'onglet actif est simplement souligné par un trait qui glisse. Support de l'orientation verticale (liste d'onglets en colonne à gauche, contenu à droite). Navigation clavier complète : flèches gauche/droite (ou haut/bas en vertical) déplacent le focus et activent l'onglet suivant/précédent en boucle, Home/End vont au premier/dernier. Ajoute un panneau « Playground » avec deux groupes de boutons segmentés (variante default/line, orientation horizontale/verticale) qui pilotent un jeu d'onglets « Aperçu / Activité / Réglages » en direct. Puis une grille de compositions notables, chacune avec ses propres onglets fonctionnels : (1) formulaire à onglets « Compte / Mot de passe » avec champs de saisie et bouton Enregistrer dans chaque panneau ; (2) variante « line » pleine largeur type boîte mail avec badges numériques sur les onglets (Boîte de réception 12, Brouillons 3, Envoyés, Indésirables 24) ; (3) navigation verticale type barre latérale avec icônes SVG devant chaque libellé (Projets, Facturation, Équipe) ; (4) sélecteur de période (Jour/Semaine/Mois/Année) où chaque onglet affiche une carte de statistique centrée avec un grand chiffre. Ajoute un bouton de bascule thème clair/sombre persistant en haut à droite, et respecte prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<title>reui — Tabs</title><style>:root{--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-full:9999px;--background:#ffffff;--foreground:#252525;--card:#ffffff;--card-foreground:#252525;--popover:#ffffff;--primary:#343434;--primary-foreground:#fafafa;--secondary:#f7f7f7;--secondary-foreground:#343434;--muted:#f7f7f7;--muted-foreground:#8a8a8a;--accent:#f2f2f2;--accent-foreground:#343434;--destructive:#e0393f;--destructive-foreground:#b3232a;--success:#16a34a;--success-foreground:#0f5c30;--warning:#d97706;--warning-foreground:#8a5209;--info:#2563eb;--info-foreground:#1e40af;--border:#e5e5e5;--input:#e0e0e0;--ring:#b5b5b5;--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#212121;--foreground:#f7f7f7;--card:#2a2a2a;--card-foreground:#f7f7f7;--popover:#333;--primary:#e5e5e5;--primary-foreground:#2a2a2a;--secondary:#3a3a3a;--secondary-foreground:#f7f7f7;--muted:#383838;--muted-foreground:#a8a8a8;--accent:#454545;--accent-foreground:#f7f7f7;--destructive:#f47b7b;--destructive-foreground:#f7a8a8;--success:#4ade80;--success-foreground:#86efac;--warning:#fbbf24;--warning-foreground:#fcd34d;--info:#60a5fa;--info-foreground:#93c5fd;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.16);--ring:#707070}}:root[data-theme=dark]{--background:#212121;--foreground:#f7f7f7;--card:#2a2a2a;--card-foreground:#f7f7f7;--popover:#333;--primary:#e5e5e5;--primary-foreground:#2a2a2a;--secondary:#3a3a3a;--secondary-foreground:#f7f7f7;--muted:#383838;--muted-foreground:#a8a8a8;--accent:#454545;--accent-foreground:#f7f7f7;--destructive:#f47b7b;--destructive-foreground:#f7a8a8;--success:#4ade80;--success-foreground:#86efac;--warning:#fbbf24;--warning-foreground:#fcd34d;--info:#60a5fa;--info-foreground:#93c5fd;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.16);--ring:#707070}*{box-sizing:border-box}html,body{margin:0}body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:14px;line-height:1.5;padding:24px 16px 64px;-webkit-font-smoothing:antialiased}.wrap{max-width:1040px;margin:0 auto}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}h1{font-size:22px;font-weight:600;margin:0 0 4px}.sub{color:var(--muted-foreground);margin:0;font-size:13.5px;max-width:560px}.theme-btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:var(--radius-md);padding:7px 12px;font-size:13px;cursor:pointer}.theme-btn:hover{background:var(--accent)}section{margin-bottom:36px}h2.h{font-size:16px;margin:0 0 14px}.panel{border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);padding:22px}.panel .desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 18px}.controls{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:18px;border-bottom:1px dashed var(--border)}.ctrl-group{display:flex;flex-direction:column;gap:6px}.ctrl-group label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground)}.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-md);padding:2px;background:var(--secondary)}.seg button{border:none;background:transparent;color:var(--muted-foreground);font-size:12.5px;font-weight:500;padding:5px 11px;border-radius:calc(var(--radius-md) - 2px);cursor:pointer}.seg button[aria-pressed=true]{background:var(--card);color:var(--foreground);box-shadow:0 1px 2px #00000014}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.card{border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);padding:18px;display:flex;flex-direction:column;gap:14px}.card-title{font-size:12px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em;margin:0}.card.span2{grid-column:span 2}@media(max-width:640px){.card.span2{grid-column:span 1}}.reui-tabs{display:flex;flex-direction:column;gap:8px}.reui-tabs[data-orientation=vertical]{flex-direction:row;align-items:flex-start;gap:20px}.reui-tabs-list{display:inline-flex;align-items:center;width:fit-content;border-radius:var(--radius-lg);padding:3px;background:var(--secondary)}.reui-tabs[data-orientation=vertical] .reui-tabs-list{flex-direction:column;height:fit-content;align-items:stretch;width:170px;flex-shrink:0}.reui-tabs-list[data-variant=line]{background:transparent;padding:0;gap:2px;border-radius:0}.reui-tabs[data-orientation=vertical] .reui-tabs-list[data-variant=line]{border-right:1px solid var(--border);padding-right:10px}.reui-tabs-list[data-variant=line]:not([data-o=vertical]){border-bottom:1px solid var(--border)}.reui-tabs-trigger{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:29px;padding:0 12px;border-radius:var(--radius-md);font-size:13px;font-weight:500;color:var(--muted-foreground);cursor:pointer;white-space:nowrap;transition:color .15s,background .15s}.reui-tabs[data-orientation=vertical] .reui-tabs-trigger{justify-content:flex-start;width:100%;height:32px}.reui-tabs-trigger:hover{color:var(--foreground)}.reui-tabs-trigger[aria-selected=true]{background:var(--card);color:var(--foreground);box-shadow:0 1px 3px #00000014}.reui-tabs-trigger:focus-visible{outline:2px solid var(--ring);outline-offset:1px}.reui-tabs-list[data-variant=line] .reui-tabs-trigger{background:transparent!important;box-shadow:none!important;border-radius:var(--radius-md);padding:0 4px}.reui-tabs-list[data-variant=line] .reui-tabs-trigger:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--foreground);opacity:0;transition:opacity .15s}.reui-tabs[data-orientation=vertical] .reui-tabs-list[data-variant=line] .reui-tabs-trigger:after{height:auto;width:2px;inset:0 -11px 0 auto}.reui-tabs-list[data-variant=line] .reui-tabs-trigger[aria-selected=true]:after{opacity:1}.reui-tabs-trigger svg{width:14px;height:14px;flex-shrink:0}.reui-tabs-content{outline:none;font-size:13.5px}.reui-tabs-content[hidden]{display:none}.tabs-badge{display:inline-flex;align-items:
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-tabs-p2.txt

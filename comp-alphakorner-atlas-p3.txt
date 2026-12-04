@@ -1,0 +1,43 @@
+# AK DESIGN — COMPOSANT Atlas — Terre 3D — PARTIE 3/9 (suite directe de comp-alphakorner-atlas-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-atlas-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+;background:#00000052;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);transition:background .2s ease,transform .2s ease}.fb-close:hover{background:#00000080;transform:scale(1.06)}.fb-close svg{width:18px;height:18px}.is-compact .fb-close{top:72px;right:20px}.fb.closing{animation:atlasFbOut .36s ease forwards;pointer-events:none}.fb.closing img{animation:atlasCollapseImg .4s ease forwards}@keyframes atlasPulse{0%,to{transform:scale(1);opacity:.4}50%{transform:scale(1.6);opacity:1}}@keyframes atlasFade{0%{opacity:0}to{opacity:1}}@keyframes atlasRiseIn{0%{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}@keyframes atlasSlideIn{0%{opacity:0;transform:translate(48px)}to{opacity:1;transform:translate(0)}}@keyframes atlasSheetIn{0%{opacity:0;transform:translateY(70px)}to{opacity:1;transform:translateY(0)}}@keyframes atlasExpandImg{0%{opacity:0;transform:scale(1.15)}to{opacity:1;transform:scale(1)}}@keyframes atlasFbOut{0%{opacity:1}to{opacity:0}}@keyframes atlasCollapseImg{0%{transform:scale(1)}to{transform:scale(1.06)}}@keyframes atlasPanelOut{0%{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(16px)}}@keyframes atlasNameIn{0%{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}@keyframes atlasNameOut{0%{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-22px)}}@keyframes atlasDetailsIn{0%{opacity:0;transform:translateY(38px)}to{opacity:1;transform:translateY(0)}}@keyframes atlasDetailsOut{0%{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-28px)}}@keyframes atlasHalo{0%,to{transform:scale(1);opacity:.75}50%{transform:scale(1.035);opacity:1}}@keyframes atlasDrift{0%{transform:translate(0)}to{transform:translate(-50%)}}@media(prefers-reduced-motion:reduce){@keyframes atlasRiseIn{0%{opacity:0}to{opacity:1}}@keyframes atlasSlideIn{0%{opacity:0}to{opacity:1}}@keyframes atlasSheetIn{0%{opacity:0}to{opacity:1}}@keyframes atlasExpandImg{0%{opacity:0}to{opacity:1}}@keyframes atlasCollapseImg{0%{opacity:1}to{opacity:1}}@keyframes atlasPanelOut{0%{opacity:1}to{opacity:0}}@keyframes atlasNameIn{0%{opacity:0}to{opacity:1}}@keyframes atlasNameOut{0%{opacity:1}to{opacity:0}}@keyframes atlasDetailsIn{0%{opacity:0}to{opacity:1}}@keyframes atlasDetailsOut{0%{opacity:1}to{opacity:0}}.loader{animation:none;opacity:.8}.fbland,.fbg:before{animation:none}.wordmark{transform:none;transition:opacity .6s ease .2s}.track{transition-duration:.3s}.back .arr,.fb-close{transition:none}}
+</style></head>
+<body>
+<main class="stage" id="atlas" aria-label="Atlas : globe terrestre interactif">
+<div class="grain" aria-hidden="true"></div>
+<div class="fbstars" aria-hidden="true"></div>
+<!-- Wordmark : W · (globe = O) · RLD ; en compact : WORLD au-dessus d'un globe centré -->
+<div class="wordmark" aria-hidden="true">
+<span class="wm wm-flank wm-w">W</span>
+<span class="wm wm-flank wm-rld">RLD</span>
+<span class="wm-stack">WORLD</span>
+</div>
+<!-- Globe de repli procédural (CSS pur) : immédiat, remplacé par le vrai globe WebGL -->
+<div class="fbg" aria-hidden="true"><div class="fbsphere"><div class="fbland"></div><div class="fbshade"></div></div></div>
+<canvas class="gl" id="gl" tabindex="0" role="img"
+aria-label="Globe terrestre en 3D. Glissez pour le faire tourner, cliquez sur un pays pour l'explorer. Flèches du clavier : rotation."></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="loader" aria-hidden="true"></div>
+<p class="note" id="note" role="status"></p>
+<div class="hover-label" id="hover" aria-hidden="true"></div>
+<!-- Recherche minimale (filet + résultats discrets) -->
+<div class="search" id="search" role="search">
+<label class="field">
+<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+<input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+placeholder="Rechercher un pays" aria-label="Rechercher un pays" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+</label>
+<ul class="results" id="results" role="listbox" aria-label="Résultats" hidden></ul>
+</div>
+<!-- Panneau pays : click-through, le bouton retour et le panneau réactivent les clics -->
+<div class="overlay" id="overlay" hidden>
+<button class="back" id="back" type="button" aria-label="Retour au globe"><span class="arr" aria-hidden="true">←</span> Globe</button>
+<div class="namewrap" id="namewrap"></div>
+<aside class="panel" id="panel" aria-label="Temps forts du pays"><div class="panel-in" id="panelin"></div></aside>
+</div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+<div class="veil" aria-hidden="true"></div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-atlas-p4.txt

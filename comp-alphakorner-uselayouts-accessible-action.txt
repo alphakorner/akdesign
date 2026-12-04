@@ -7,6 +7,10 @@
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
 
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une pile de 5 cartes carrées empilées (bordure blanche épaisse façon polaroid, coins arrondis, ombre portée marquée), chacune avec une légère rotation déterministe différente (calculée depuis un hash de son identifiant, entre -5° et +5°) combinée à une rotation d'empilement croissante selon sa profondeur dans la pile, et une échelle légèrement réduite pour les cartes du dessous (effet de profondeur). La carte du dessus est draggable au pointeur : pendant le glissement elle s'incline en 3D (rotateX/rotateY calculés depuis le déplacement x/y, plafonnés à ±60°) en plus de se translater sous le curseur ; si le déplacement au relâchement dépasse un seuil (~90-180px) dans n'importe quelle direction, la carte est envoyée à l'arrière de la pile (retirée du tableau puis réinsérée en dernière position) avec une transition ressort ; sinon elle revient à sa position d'origine avec la même transition. Un simple clic (sans glissement significatif) sur la carte du dessus produit le même effet d'envoi vers l'arrière. Chaque carte affiche un aplat de couleur dégradé et un petit libellé. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
+
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
 <html lang="fr">
@@ -33,7 +37,3 @@
 </script></body>
 </html>
 ===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une pile de 5 cartes carrées empilées (bordure blanche épaisse façon polaroid, coins arrondis, ombre portée marquée), chacune avec une légère rotation déterministe différente (calculée depuis un hash de son identifiant, entre -5° et +5°) combinée à une rotation d'empilement croissante selon sa profondeur dans la pile, et une échelle légèrement réduite pour les cartes du dessous (effet de profondeur). La carte du dessus est draggable au pointeur : pendant le glissement elle s'incline en 3D (rotateX/rotateY calculés depuis le déplacement x/y, plafonnés à ±60°) en plus de se translater sous le curseur ; si le déplacement au relâchement dépasse un seuil (~90-180px) dans n'importe quelle direction, la carte est envoyée à l'arrière de la pile (retirée du tableau puis réinsérée en dernière position) avec une transition ressort ; sinon elle revient à sa position d'origine avec la même transition. Un simple clic (sans glissement significatif) sur la carte du dessus produit le même effet d'envoi vers l'arrière. Chaque carte affiche un aplat de couleur dégradé et un petit libellé. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====

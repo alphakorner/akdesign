@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Groupe d'avatars empilés — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-avatar-group-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Groupe d'avatars empilés
 # id : AlphaKorner/spaceui-avatar-group
 # catégorie : cartes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de groupe d'avatars autonome (HTML/CSS/JS vanilla, sans dépendance) qui affiche une rangée d'avatars circulaires se chevauchant légèrement (marge négative), chacun entouré d'un anneau de la couleur de fond pour les détacher visuellement, avec un ordre d'empilement configurable (les premiers avatars au-dessus en mode « gauche », les derniers au-dessus en mode « droite », géré via z-index), et un dernier élément « +N » de même taille indiquant le nombre de membres supplémentaires non affichés. La taille des avatars et le nombre affiché doivent être réglables dynamiquement. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -35,11 +43,5 @@
 <div class="su-ag-group" id="ag-group"></div>
 </div>
 </div>
-</div><script>(function(){"use strict";var GRADIENTS=["#0ea5e9,#6366f1","#f97316,#ef4444","#22c55e,#0ea5e9","#a855f7,#ec4899","#eab308,#f97316","#06b6d4,#3b82f6","#f43f5e,#a855f7","#84cc16,#22c55e"],INITIALS=["AB","MC","JD","SL","RK","TN","EV","PQ"],group=document.getElementById("ag-group"),stackingSel=document.getElementById("ag-stacking"),sizeRange=document.getElementById("ag-size"),countRange=document.getElementById("ag-count");function build(){var count=parseInt(countRange.value,10),size=parseInt(sizeRange.value,10),stacking=stackingSel.value;group.innerHTML="";for(var overlap=Math.round(size*.26),i=0;i<count;i++){var el=document.createElement("div");el.className="su-ag-item",el.style.width=size+"px",el.style.height=size+"px",el.style.marginLeft=i===0?"0":-overlap+"px",el.style.fontSize=Math.round(size*.34)+"px",el.style.background="linear-gradient(135deg,"+GRADIENTS[i%GRADIENTS.length]+")",el.textContent=INITIALS[i%INITIALS.length],el.style.zIndex=stacking==="left"?count-i:i+1,group.appendChild(el)}var extra=document.createElement("div");extra.className="su-ag-action",extra.style.width=size+"px",extra.style.height=size+"px",extra.style.marginLeft=-overlap+"px",extra.style.fontSize=Math.round(size*.3)+"px",extra.style.zIndex=stacking==="left"?0:count+1,extra.textContent="+"+(12-count>0?12-count:3),group.appendChild(extra)}[stackingSel,sizeRange,countRange].forEach(function(el){el.addEventListener("input",build),el.addEventListener("change",build)}),build()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de groupe d'avatars autonome (HTML/CSS/JS vanilla, sans dépendance) qui affiche une rangée d'avatars circulaires se chevauchant légèrement (marge négative), chacun entouré d'un anneau de la couleur de fond pour les détacher visuellement, avec un ordre d'empilement configurable (les premiers avatars au-dessus en mode « gauche », les derniers au-dessus en mode « droite », géré via z-index), et un dernier élément « +N » de même taille indiquant le nombre de membres supplémentaires non affichés. La taille des avatars et le nombre affiché doivent être réglables dynamiquement. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-avatar-group-p2.txt

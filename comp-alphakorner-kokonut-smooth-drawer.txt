@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Tiroir fluide — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-smooth-drawer-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Tiroir fluide
 # id : AlphaKorner/kokonut-smooth-drawer
 # catégorie : overlays
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) de tiroir (drawer) inspiré du design system shadcn/reui, dont la position de départ (depuis le bas ou depuis la droite) est configurable. Le tiroir doit glisser avec une transition fluide et une courbe d'accélération soignée (cubic-bezier), avec un overlay qui s'assombrit progressivement à l'ouverture. Fermeture possible par clic sur l'overlay, touche Échap, ou bouton de fermeture dédié — avec verrouillage du défilement de la page pendant l'ouverture et remise du focus sur le déclencheur à la fermeture. Le contenu de démonstration doit reprendre une offre promotionnelle : logo, titre, description, bloc de prix (prix barré + prix réduit + mentions), un bouton d'action principal avec un léger effet de balayage lumineux au survol et une icône animée en boucle, et un bouton secondaire « Plus tard » qui referme le tiroir. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -31,37 +39,5 @@
 </select>
 </div>
 </div>
-<div class="reui-panel" style="display:flex;justify-content:center;">
-<button class="kok-dr-trigger" id="dr-open">Ouvrir le tiroir</button>
-</div>
-</div>
-</div>
-<div class="kok-dr-overlay" id="dr-overlay"></div>
-<div class="kok-dr-panel kok-dr-pos-bottom" id="dr-panel" role="dialog" aria-modal="true" aria-labelledby="dr-title" tabindex="-1">
-<div class="kok-dr-handle"></div>
-<button class="kok-dr-close" id="dr-close" aria-label="Fermer">×</button>
-<div class="kok-dr-content">
-<div class="kok-dr-head">
-<div class="kok-dr-logo">AK</div>
-<h3 id="dr-title">Bibliothèque Pro</h3>
-</div>
-<p class="kok-dr-desc">Plus de 100 composants d'interface et modèles prêts pour React, Next.js et Tailwind CSS. Ne perdez plus de temps sur le design, concentrez-vous sur la livraison.</p>
-<div class="kok-dr-price">
-<div><span class="kok-dr-price-now">99€</span><span class="kok-dr-price-old">169€</span></div>
-<div class="kok-dr-price-meta"><span>Accès à vie</span><span>Paiement unique</span></div>
-</div>
-<a class="kok-dr-cta" href="#" id="dr-cta">
-<span class="kok-dr-cta-sheen"></span>
-<span>Acheter maintenant</span>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a5 5 0 015 5v1a5 5 0 01-10 0V7a5 5 0 015-5z"/><path d="M8 11v2a4 4 0 008 0v-2M12 17v4M9 21h6"/></svg>
-</a>
-<button class="kok-dr-secondary" id="dr-later">Plus tard</button>
-</div>
-</div><script>(function(){"use strict";var overlay=document.getElementById("dr-overlay"),panel=document.getElementById("dr-panel"),openBtn=document.getElementById("dr-open"),closeBtn=document.getElementById("dr-close"),laterBtn=document.getElementById("dr-later"),ctaBtn=document.getElementById("dr-cta"),posSelect=document.getElementById("dr-position"),isOpen=!1;function applyPosition(){var pos=posSelect.value;panel.classList.remove("kok-dr-pos-bottom","kok-dr-pos-right"),panel.classList.add(pos==="right"?"kok-dr-pos-right":"kok-dr-pos-bottom")}applyPosition(),posSelect.addEventListener("change",function(){isOpen&&close(),applyPosition()});function open(){isOpen=!0,overlay.classList.add("kok-dr-open"),panel.classList.add("kok-dr-open"),document.body.style.overflow="hidden",panel.focus(),document.addEventListener("keydown",onKeydown)}function close(){isOpen=!1,overlay.classList.remove("kok-dr-open"),panel.classList.remove("kok-dr-open"),document.body.style.overflow="",document.removeEventListener("keydown",onKeydown),openBtn.focus()}function onKeydown(e){e.key==="Escape"&&close()}openBtn.addEventListener("click",open),closeBtn.addEventListener("click",close),laterBtn.addEventListener("click",close),overlay.addEventListener("click",close),ctaBtn.addEventListener("click",function(e){e.preventDefault(),ctaBtn.querySelector("span:nth-child(2)").textContent="Merci pour votre achat !",setTimeout(close,900)})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) de tiroir (drawer) inspiré du design system shadcn/reui, dont la position de départ (depuis le bas ou depuis la droite) est configurable. Le tiroir doit glisser avec une transition fluide et une courbe d'accélération soignée (cubic-bezier), avec un overlay qui s'assombrit progressivement à l'ouverture. Fermeture possible par clic sur l'overlay, touche Échap, ou bouton de fermeture dédié — avec verrouillage du défilement de la page pendant l'ouverture et remise du focus sur le déclencheur à la fermeture. Le contenu de démonstration doit reprendre une offre promotionnelle : logo, titre, description, bloc de prix (prix barré + prix réduit + mentions), un bouton d'action principal avec un léger effet de balayage lumineux au survol et une icône animée en boucle, et un bouton secondaire « Plus tard » qui referme le tiroir. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-smooth-drawer-p2.txt

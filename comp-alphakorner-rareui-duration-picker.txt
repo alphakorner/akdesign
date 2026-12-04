@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Sélecteur de durée gooey — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-duration-picker-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Sélecteur de durée gooey
 # id : AlphaKorner/rareui-duration-picker
 # catégorie : selecteurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de sélecteur de durée (heures et minutes) autonome en HTML/CSS/JS vanilla, sans dépendance, en 3 segments collés (heures, minutes, bouton bascule) qui ne forment qu'un seul bloc aux coins arrondis quand il est fermé. Au clic sur le bouton bascule, les segments doivent s'écarter légèrement avec un effet de ressort visuel (overshoot puis stabilisation, via une transition CSS cubic-bezier façon rebond) et chaque segment intermédiaire devient arrondi individuellement, révélant les champs numériques en édition ; l'icône du bouton doit basculer d'un crayon à une coche. Les champs heures/minutes doivent se limiter automatiquement à leurs bornes maximales (par défaut 24h/60min) en corrigeant la saisie en direct. Ajoute une variante désactivée et une variante avec valeur pré-remplie. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -42,37 +50,5 @@
 <div class="reui-variant-block" data-variant-name="Valeur pré-remplie"><div class="reui-mini-label">Valeur pré-remplie</div>
 <div class="reui-variant-demo"><div id="dp-mount-preset"></div></div>
 <div class="reui-variant-footer"><span class="reui-variant-label">Valeur pré-remplie</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Désactivé"><div class="reui-mini-label">Désactivé</div>
-<div class="reui-variant-demo"><div id="dp-mount-disabled"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Désactivé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div><script>(function(){"use strict";var PEN='<path d="M3.78 16.31 3 21l4.69-.78c.81-.14 1.56-.53 2.15-1.11l10.58-10.58a2.5 2.5 0 0 0 0-3.54l-2.15-2.15a2.5 2.5 0 0 0-3.54 0L4.15 13.42c-.58.58-.97 1.33-1.11 2.15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',CHECK='<path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';function clampField(raw,max){var n=Math.trunc(Number(raw));return isFinite(n)||(n=0),Math.min(max,Math.max(0,n))}function createDurationPicker(target,opts){opts=opts||{};var maxHours=opts.maxHours||24,maxMinutes=opts.maxMinutes||60,disabled=!!opts.disabled,editing=!!opts.defaultEditing,hours=opts.hours!==void 0?opts.hours:0,minutes=opts.minutes!==void 0?opts.minutes:0,root=document.createElement("div");root.className="rui-dp",root.setAttribute("data-editing",editing),root.setAttribute("data-disabled",disabled),root.innerHTML='<div class="rui-dp-seg rui-dp-seg-hours"><input type="number" class="rui-dp-field" data-field="hours" value="'+(hours||"")+'" placeholder="0" '+(editing?"":"readonly")+" "+(disabled?"disabled":"")+'><span class="rui-dp-unit">Hr.</span></div><div class="rui-dp-seg rui-dp-seg-minutes"><input type="number" class="rui-dp-field" data-field="minutes" value="'+(minutes||"")+'" placeholder="0" '+(editing?"":"readonly")+" "+(disabled?"disabled":"")+'><span class="rui-dp-unit">Min.</span></div><button type="button" class="rui-dp-toggle" '+(disabled?"disabled":"")+' aria-label="'+(editing?"Enregistrer la dur\xE9e":"Modifier la dur\xE9e")+'"><svg viewBox="0 0 24 24">'+(editing?CHECK:PEN)+"</svg></button>";var hoursInput=root.querySelector('[data-field="hours"]'),minutesInput=root.querySelector('[data-field="minutes"]'),toggleBtn=root.querySelector(".rui-dp-toggle"),icon=toggleBtn.querySelector("svg");function clampAndSet(input,max){var v=input.value;v!==""&&(Number(v)>max||Number(v)<0)&&(input.value=String(clampField(v,max)))}return hoursInput.addEventListener("input",function(){clampAndSet(hoursInput,maxHours)}),minutesInput.addEventListener("input",function(){clampAndSet(minutesInput,maxMinutes)}),toggleBtn.addEventListener("click",function(){editing=!editing,root.setAttribute("data-editing",editing),hoursInput.readOnly=!editing,minutesInput.readOnly=!editing,icon.innerHTML=editing?CHECK:PEN,toggleBtn.setAttribute("aria-label",editing?"Enregistrer la dur\xE9e":"Modifier la dur\xE9e"),editing?hoursInput.focus():(hoursInput.value=String(clampField(hoursInput.value,maxHours)||""),minutesInput.value=String(clampField(minutesInput.value,maxMinutes)||""),hoursInput.value==="0"&&(hoursInput.value=""),minutesInput.value==="0"&&(minutesInput.value=""))}),target.innerHTML="",target.appendChild(root),root}var mount=document.getElementById("dp-mount"),maxhSel=document.getElementById("dp-maxh"),editingSel=document.getElementById("dp-editing");function renderMain(){createDurationPicker(mount,{maxHours:Number(maxhSel.value),defaultEditing:editingSel.value==="true",hours:1,minutes:30})}[maxhSel,editingSel].forEach(function(el){el.addEventListener("change",renderMain)}),renderMain(),createDurationPicker(document.getElementById("dp-mount-preset"),{hours:2,minutes:15}),createDurationPicker(document.getElementById("dp-mount-disabled"),{hours:0,minutes:45,disabled:!0});var DP_ENGINE="var PEN="+JSON.stringify(PEN)+`;
-var CHECK=`+JSON.stringify(CHECK)+`;
-var clampField=`+clampField.toString()+`;
-var createDurationPicker=`+createDurationPicker.toString()+";",VARIANT_CALLS={"dp-mount-preset":'createDurationPicker(document.getElementById("dp-mount-preset"), {hours:2, minutes:15});',"dp-mount-disabled":'createDurationPicker(document.getElementById("dp-mount-disabled"), {hours:0, minutes:45, disabled:true});'};function standaloneVariantDoc(name,innerHtml,mountCall){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-<script>
-`+DP_ENGINE+`
-`+mountCall+`
-<\/script>
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source"),mountId=demo.firstElementChild.id;srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim(),VARIANT_CALLS[mountId]||"")});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://rareui.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Rare UI</a></p>
-</div>
-</body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de sélecteur de durée (heures et minutes) autonome en HTML/CSS/JS vanilla, sans dépendance, en 3 segments collés (heures, minutes, bouton bascule) qui ne forment qu'un seul bloc aux coins arrondis quand il est fermé. Au clic sur le bouton bascule, les segments doivent s'écarter légèrement avec un effet de ressort visuel (overshoot puis stabilisation, via une transition CSS cubic-bezier façon rebond) et chaque segment intermédiaire devient arrondi individuellement, révélant les champs numériques en édition ; l'icône du bouton doit basculer d'un crayon à une coche. Les champs heures/minutes doivent se limiter automatiquement à leurs bornes maximales (par défaut 24h/60min) en corrigeant la saisie en direct. Ajoute une variante désactivée et une variante avec valeur pré-remplie. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-duration-picker-p2.txt

@@ -1,0 +1,58 @@
+# AK DESIGN — COMPOSANT Affichage adresse wallet — PARTIE 3/3 (suite directe de comp-alphakorner-oxygen-address-display-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+    c.setAttribute('data-hidden','true'); k.removeAttribute('data-hidden');
+    setTimeout(function(){ k.setAttribute('data-hidden','true'); c.removeAttribute('data-hidden'); }, 1800);
+  });
+}
+</script></script>
+</div>
+<div class="reui-variant-block" data-variant-name="Bouton Copy générique">
+<div class="reui-variant-demo">
+<button type="button" class="oxy-copybtn" data-copy-text="npm install oxygen-ui-solana" onclick="oxyCopyBtn(this)">
+<svg data-icon="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+<svg data-icon="check" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+<span data-label>Copy</span>
+</button>
+</div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Bouton "Copy" générique</span>
+<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source">
+<button type="button" class="oxy-copybtn" data-copy-text="npm install oxygen-ui-solana" onclick="oxyCopyBtn(this)">
+  <svg data-icon="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+  <svg data-icon="check" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+  <span data-label>Copy</span>
+</button>
+<style>
+.oxy-copybtn{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:12px;border:1px solid #e4e4e7;background:#fff;color:#0a0a0a;font-size:12.5px;font-weight:600;cursor:pointer;transition:transform .1s;}
+.oxy-copybtn:hover{background:#f4f4f5;}
+.oxy-copybtn:active{transform:scale(.97);}
+.oxy-copybtn svg{width:14px;height:14px;}
+.oxy-copybtn.is-copied{color:#10b981;}
+</style>
+<script>
+function oxyCopyBtn(btn){
+  var text = btn.getAttribute('data-copy-text');
+  navigator.clipboard.writeText(text).then(function(){
+    btn.classList.add('is-copied');
+    btn.querySelector('[data-icon="copy"]').style.display='none';
+    btn.querySelector('[data-icon="check"]').style.display='';
+    btn.querySelector('[data-label]').textContent='Copied!';
+    setTimeout(function(){
+      btn.classList.remove('is-copied');
+      btn.querySelector('[data-icon="copy"]').style.display='';
+      btn.querySelector('[data-icon="check"]').style.display='none';
+      btn.querySelector('[data-label]').textContent='Copy';
+    }, 1800);
+  });
+}
+</script></script>
+</div>
+</div>
+<p class="oxy-attr">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</div><script>(function(){"use strict";function truncateAddr(addr,a,b){return addr.length<=a+b+3?addr:addr.slice(0,a)+"..."+addr.slice(-b)}window.oxyAddrCopy=function(btn){var wrap=btn.closest(".oxy-addr"),address=wrap.getAttribute("data-address");navigator.clipboard.writeText(address).then(function(){var copyIcon=btn.querySelector('[data-icon="copy"]'),checkIcon=btn.querySelector('[data-icon="check"]');copyIcon.setAttribute("data-hidden","true"),checkIcon.removeAttribute("data-hidden"),setTimeout(function(){checkIcon.setAttribute("data-hidden","true"),copyIcon.removeAttribute("data-hidden")},1800)}).catch(function(){})},window.oxyCopyBtn=function(btn){var text=btn.getAttribute("data-copy-text");navigator.clipboard.writeText(text).then(function(){btn.classList.add("is-copied"),btn.querySelector('[data-icon="copy"]').style.display="none",btn.querySelector('[data-icon="check"]').style.display="",btn.querySelector("[data-label]").textContent="Copied!",setTimeout(function(){btn.classList.remove("is-copied"),btn.querySelector('[data-icon="copy"]').style.display="",btn.querySelector('[data-icon="check"]').style.display="none",btn.querySelector("[data-label]").textContent="Copy"},1800)}).catch(function(){})};function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}function akxCopyVariant(btn){var block=btn.closest(".reui-variant-block"),src=block.querySelector(".reui-variant-source"),code=src.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}window.akxCopyVariant=akxCopyVariant;function renderLive(){var address=document.getElementById("ctl-address").value||"",truncate=document.getElementById("ctl-truncate").checked,copyable=document.getElementById("ctl-copyable").checked,explorer=document.getElementById("ctl-explorer").checked,displayed=truncate?truncateAddr(address,4,4):address,html='<span class="oxy-addr" data-address="'+address.replace(/"/g,"&quot;")+'">';html+='<span class="oxy-addr-text">'+displayed+"</span>",copyable&&(html+=`<button type="button" class="oxy-addr-btn" aria-label="Copier l'adresse" onclick="oxyAddrCopy(this)">`,html+='<span class="oxy-addr-icon-swap">',html+='<span data-icon="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>',html+='<span data-icon="check" data-hidden="true" class="oxy-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></span>',html+="</span></button>"),explorer&&(html+='<a class="oxy-addr-btn" href="https://solscan.io/account/'+encodeURIComponent(address)+`" target="_blank" rel="noopener noreferrer" aria-label="Voir dans l'explorateur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>`),html+="</span>",document.getElementById("live-addr").innerHTML=html}["ctl-address","ctl-truncate","ctl-copyable","ctl-explorer"].forEach(function(id){document.getElementById(id).addEventListener("input",renderLive),document.getElementById(id).addEventListener("change",renderLive)}),renderLive()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

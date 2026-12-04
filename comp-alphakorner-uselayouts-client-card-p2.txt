@@ -1,0 +1,26 @@
+# AK DESIGN — COMPOSANT Carte client CRM à anneaux — PARTIE 2/2 (suite directe de comp-alphakorner-uselayouts-client-card.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="usl-metric-divider"></div>
+<div class="usl-metric">
+<div class="usl-ring">
+<svg width="34" height="34" viewBox="0 0 34 34">
+<circle class="usl-ring-bg" cx="17" cy="17" r="15" stroke-width="3"/>
+<circle id="usl-ring-deadline" cx="17" cy="17" r="15" stroke-width="3" stroke="#f97316" stroke-linecap="round"/>
+</svg>
+</div>
+<div>
+<div class="usl-metric-label">Échéance</div>
+<div class="usl-metric-value" id="usl-deadline-label">2mo left</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var PROFILES=["linear-gradient(135deg,#d9c8a9,#b98d5b)","linear-gradient(135deg,#c9b6d8,#7a5a9e)","linear-gradient(135deg,#a9d8c8,#3f8e73)","linear-gradient(135deg,#e0b8a0,#b0562e)","linear-gradient(135deg,#cfd6e0,#5c7290)","linear-gradient(135deg,#f0d9a0,#c98a2e)","linear-gradient(135deg,#d0e0f0,#4a7fb0)","linear-gradient(135deg,#e6c8d0,#a04a6a)"],stackEl=document.getElementById("usl-stack"),expandedGrid=document.getElementById("usl-expanded-grid"),outer=document.getElementById("usl-outer");PROFILES.slice(0,3).forEach(function(g){var d=document.createElement("div");d.className="usl-stack-thumb",d.innerHTML='<div class="usl-ph" style="background:'+g+'"></div>',stackEl.appendChild(d)});var moreBtn=document.createElement("button");moreBtn.type="button",moreBtn.className="usl-stack-more",moreBtn.textContent="+"+(PROFILES.length-3),moreBtn.addEventListener("click",function(e){e.stopPropagation(),outer.classList.add("is-expanded")}),stackEl.appendChild(moreBtn),PROFILES.forEach(function(g){var d=document.createElement("div");d.className="usl-stack-thumb",d.innerHTML='<div class="usl-ph" style="background:'+g+'"></div>',expandedGrid.appendChild(d)}),document.getElementById("usl-back").addEventListener("click",function(e){e.stopPropagation(),outer.classList.remove("is-expanded")}),document.getElementById("usl-expanded").addEventListener("click",function(){outer.classList.remove("is-expanded")});function setRing(circle,pct,size,stroke){var r=(size-stroke)/2,c=2*Math.PI*r;circle.setAttribute("r",r),circle.style.strokeDasharray=c,circle.style.strokeDashoffset=c-pct/100*c,circle.style.transition="stroke-dashoffset 1s ease"}var amountPaid=4500,totalAmount=6e3,paidPct=Math.min(amountPaid/totalAmount*100,100);setRing(document.getElementById("usl-ring-paid"),paidPct,34,3),document.getElementById("usl-paid-pct").textContent=Math.round(paidPct)+"%";var startDate=new Date("2024-01-01").getTime(),deadline=new Date("2024-06-01").getTime(),now=new Date("2024-04-15").getTime(),timePct=Math.min(Math.max((now-startDate)/(deadline-startDate)*100,0),100);setRing(document.getElementById("usl-ring-deadline"),timePct,34,3);var diffDays=Math.ceil((deadline-now)/(1e3*60*60*24)),label=diffDays<0?"En retard":diffDays===0?"Aujourd'hui":diffDays<30?diffDays+"j restants":diffDays<365?Math.floor(diffDays/30)+"mo restants":(diffDays/365).toFixed(1)+"an restant";document.getElementById("usl-deadline-label").textContent=label})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

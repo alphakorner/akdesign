@@ -1,0 +1,276 @@
+# AK DESIGN — COMPOSANT Fond à particules scintillantes — PARTIE 2/4 (suite directe de comp-aceternity-sparkles-demo.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-sparkles-demo-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+  IconTerminal, IconTerminal2, IconUpload, IconVolume, IconVolume2, IconVolume3, IconWorld, IconX, GoCopilot
+} = window.TablerIcons;
+const IconContainer_Tabler = window.TablerIcons.IconContainer;
+const Icon_Tabler = window.TablerIcons.Icon;
+function Toaster(props) { return null; }
+function toast(msg) { try { console.log("[toast]", msg); } catch(e){} }
+toast.success = function(msg) { try { console.log("[toast:success]", msg); } catch(e){} };
+toast.error = function(msg) { try { console.log("[toast:error]", msg); } catch(e){} };
+function reactElementToJSXString(el) { return "<Component />"; }
+const LabelPrimitive = {
+  Root: forwardRef(function(props, ref) {
+    return React.createElement("label", Object.assign({ref: ref}, props));
+  })
+};
+LabelPrimitive.Root.displayName = "LabelPrimitive.Root";
+function ButtonsCard({ children, onClick }) {
+  return React.createElement("div", {
+    onClick: onClick,
+    className: "flex flex-col items-center justify-center gap-4 p-8 rounded-2xl border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-900 transition cursor-pointer"
+  }, children);
+}
+function initParticlesEngine(fn) { return Promise.resolve().then(() => fn && fn({})); }
+function loadSlim() { return Promise.resolve(); }
+function Particles(props) {
+  const canvasRef = useRef(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let raf;
+    function resize() {
+      canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    const opts = (props.options && props.options.particles) || {};
+    const countVal = (opts.number && opts.number.value) || 80;
+    const color = (opts.color && opts.color.value) || "#FFFFFF";
+    const minSize = (opts.size && opts.size.value && opts.size.value.min) || 0.5;
+    const maxSize = (opts.size && opts.size.value && opts.size.value.max) || 1.5;
+    const speedVal = (opts.move && opts.move.speed) || 1;
+    const particles = Array.from({length: countVal}, () => ({
+      x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+      r: minSize + Math.random()*(maxSize-minSize),
+      vx: (Math.random()-0.5)*speedVal, vy: (Math.random()-0.5)*speedVal,
+      a: Math.random()
+    }));
+    function tick() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = color;
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x<0) p.x=canvas.width; if (p.x>canvas.width) p.x=0;
+        if (p.y<0) p.y=canvas.height; if (p.y>canvas.height) p.y=0;
+        p.a += (Math.random()-0.5)*0.05; p.a = Math.max(0.1, Math.min(1, p.a));
+        ctx.globalAlpha = p.a;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(tick);
+    }
+    tick();
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); };
+  }, []);
+  return React.createElement("canvas", {
+    ref: canvasRef,
+    id: props.id,
+    className: props.className,
+    style: {width: "100%", height: "100%", display: "block"}
+  });
+}
+
+function cn(...args) {
+  var classes = args.flat(Infinity).filter(Boolean).map(function(a) {
+    if (typeof a === "string") return a;
+    if (typeof a === "object" && a !== null) return Object.keys(a).filter(function(k){return a[k];}).join(" ");
+    return "";
+  }).join(" ").split(" ").filter(Boolean);
+  // Minimal tailwind-merge-like conflict resolution: within mutually-exclusive
+  // utility groups (position, inset/top/right/bottom/left, display, h-/w-/min-h-/
+  // min-w-/max-h-/max-w-, z-index, overflow), the LAST class wins, matching
+  // real tailwind-merge/cn() semantics instead of relying on generated-CSS
+  // source order (which silently breaks absolute-positioned overlays).
+  var groups = [
+    /^(static|fixed|absolute|relative|sticky)$/,
+    /^inset-/, /^inset-(x|y)-/,
+    /^top-/, /^right-/, /^bottom-/, /^left-/,
+    /^(hidden|block|inline|inline-block|flex|inline-flex|grid|inline-grid|table|contents)$/,
+    /^h-/, /^min-h-/, /^max-h-/,
+    /^w-/, /^min-w-/, /^max-w-/,
+    /^z-/,
+    /^overflow-/, /^overflow-x-/, /^overflow-y-/,
+  ];
+  var seen = {};
+  var order = [];
+  for (var ci = 0; ci < classes.length; ci++) {
+    var c = classes[ci];
+    var m = c.match(/^([a-z0-9-]+:)+/i);
+    var prefix = m ? m[0] : "";
+    var base = c.slice(prefix.length);
+    var gi = null;
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].test(base)) { gi = i; break; }
+    }
+    var key = gi !== null ? (prefix + "#g" + gi) : c;
+    if (gi !== null && seen.hasOwnProperty(key)) {
+      order[seen[key]] = c;
+    } else {
+      seen[key] = order.length;
+      order.push(c);
+    }
+  }
+  return order.join(" ");
+}
+const createGlobe = (window.__shims && window.__shims.createGlobe) || null;
+const createNoise3D = (window.__shims && window.__shims.createNoise3D) || null;
+const DottedMap = (window.__shims && window.__shims.DottedMap) || null;
+const THREE = (window.__shims && window.__shims.THREE) || null;
+const useDropzone = window.__useDropzoneShim || function() { return { getRootProps: () => ({}), getInputProps: () => ({}), isDragActive: false }; };
+const useTheme = function() { return { theme: "dark", setTheme: function(){} }; };
+
+
+
+// ---- ui/sparkles ----
+
+type ParticlesProps = {
+  id?: string;
+  className?: string;
+  background?: string;
+  particleSize?: number;
+  minSize?: number;
+  maxSize?: number;
+  speed?: number;
+  particleColor?: string;
+  particleDensity?: number;
+};
+const SparklesCore = (props: ParticlesProps) => {
+  const {
+    id,
+    className,
+    background,
+    minSize,
+    maxSize,
+    speed,
+    particleColor,
+    particleDensity,
+  } = props;
+  const [init, setInit] = useState(false);
+  useEffect(() => {
+    initParticlesEngine(async (engine) => {
+      await loadSlim(engine);
+    }).then(() => {
+      setInit(true);
+    });
+  }, []);
+  const controls = useAnimation();
+
+  const particlesLoaded = async (container?: Container) => {
+    if (container) {
+      controls.start({
+        opacity: 1,
+        transition: {
+          duration: 1,
+        },
+      });
+    }
+  };
+
+  const generatedId = useId();
+  return (
+    <motion.div animate={controls} className={cn("opacity-0", className)}>
+      {init && (
+        <Particles
+          id={id || generatedId}
+          className={cn("h-full w-full")}
+          particlesLoaded={particlesLoaded}
+          options={{
+            background: {
+              color: {
+                value: background || "#0d47a1",
+              },
+            },
+            fullScreen: {
+              enable: false,
+              zIndex: 1,
+            },
+
+            fpsLimit: 120,
+            interactivity: {
+              events: {
+                onClick: {
+                  enable: true,
+                  mode: "push",
+                },
+                onHover: {
+                  enable: false,
+                  mode: "repulse",
+                },
+                resize: true as any,
+              },
+              modes: {
+                push: {
+                  quantity: 4,
+                },
+                repulse: {
+                  distance: 200,
+                  duration: 0.4,
+                },
+              },
+            },
+            particles: {
+              bounce: {
+                horizontal: {
+                  value: 1,
+                },
+                vertical: {
+                  value: 1,
+                },
+              },
+              collisions: {
+                absorb: {
+                  speed: 2,
+                },
+                bounce: {
+                  horizontal: {
+                    value: 1,
+                  },
+                  vertical: {
+                    value: 1,
+                  },
+                },
+                enable: false,
+                maxSpeed: 50,
+                mode: "bounce",
+                overlap: {
+                  enable: true,
+                  retries: 0,
+                },
+              },
+              color: {
+                value: particleColor || "#ffffff",
+                animation: {
+                  h: {
+                    count: 0,
+                    enable: false,
+                    speed: 1,
+                    decay: 0,
+                    delay: 0,
+                    sync: true,
+                    offset: 0,
+                  },
+                  s: {
+                    count: 0,
+                    enable: false,
+                    speed: 1,
+                    decay: 0,
+                    delay: 0,
+                    sync: true,
+                    offset: 0,
+                  },
+                  l: {
+                    count: 0,
+                    enable: false,
+                    speed: 1,
+                    decay: 0,
+                    delay: 0,
+                    sync: true,
+                    offset: 0,
+                  },
+                },
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-sparkles-demo-p3.txt

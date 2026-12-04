@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Texte en perspective au défilement — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-perspective-text-scroll-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Texte en perspective au défilement
 # id : AlphaKorner/uselayouts-perspective-text-scroll
 # catégorie : textes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de texte en perspective piloté par le défilement, autonome (HTML/CSS/JS vanilla, sans dépendance). Un long paragraphe de texte doit rester positionné en "sticky" au centre d'une zone de défilement dédiée (plusieurs fois la hauteur de l'écran), et sa transformation 3D (rotation sur l'axe X, translation verticale et translation en profondeur Z, plus son opacité) doit être interpolée entre plusieurs images-clés selon la progression du défilement à l'intérieur de cette zone (0 = tout en bas, incliné et loin, invisible ; milieu = bien lisible, dans le plan de l'écran ; fin = incliné en sens inverse vers le haut, en train de disparaître). La valeur de progression brute doit être lissée frame par frame (interpolation linéaire progressive, pas de saut) via requestAnimationFrame pour un rendu fluide plutôt que saccadé, y compris quand le défilement se produit dans un conteneur interne scrollable plutôt que sur la fenêtre globale (détection automatique du parent scrollable le plus proche). Ajoute un dégradé de fondu en bas du texte pour un raccord propre avec le fond. Respecte prefers-reduced-motion (affiche alors le texte statique et lisible). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -39,11 +47,5 @@ Les systèmes de design ne sont pas qu'un dossier de composants. Ce sont un ryth
 </div>
 <p class="usl-below">Astuce : le calcul de progression utilise le conteneur scrollable local (et non <code>window</code>) — il fonctionne donc identiquement inséré dans une iframe ou une page qui défile ailleurs.</p>
 </div>
-</div><script>(function(){"use strict";var scroller=document.getElementById("usl-scroller"),track=scroller.querySelector(".usl-scroll-track"),textEl=document.getElementById("usl-ptxt"),reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,KEYFRAMES=[{p:0,rotX:42,transY:180,transZ:-30,opacity:0},{p:.12,rotX:36,transY:90,transZ:-10,opacity:1},{p:.5,rotX:0,transY:0,transZ:20,opacity:1},{p:.85,rotX:-22,transY:-70,transZ:35,opacity:1},{p:1,rotX:-32,transY:-120,transZ:45,opacity:0}],LERP=.08,state={current:0,target:0,raf:0};function interpolate(p){p=Math.max(0,Math.min(1,p));for(var i=0;i<KEYFRAMES.length-1;i++){var k1=KEYFRAMES[i],k2=KEYFRAMES[i+1];if(p>=k1.p&&p<=k2.p){var t=(p-k1.p)/(k2.p-k1.p);return{rotX:k1.rotX+(k2.rotX-k1.rotX)*t,transY:k1.transY+(k2.transY-k1.transY)*t,transZ:k1.transZ+(k2.transZ-k1.transZ)*t,opacity:k1.opacity+(k2.opacity-k1.opacity)*t}}}var last=KEYFRAMES[KEYFRAMES.length-1];return{rotX:last.rotX,transY:last.transY,transZ:last.transZ,opacity:last.opacity}}function applyTransform(p){var v=interpolate(p);textEl.style.transform="rotateX("+v.rotX.toFixed(3)+"deg) translate3d(0px,"+v.transY.toFixed(3)+"px,"+v.transZ.toFixed(3)+"px)",textEl.style.opacity=v.opacity.toFixed(3)}function calcTargetProgress(){var viewHeight=scroller.clientHeight,total=track.scrollHeight-viewHeight;return total<=0?0:Math.max(0,Math.min(1,scroller.scrollTop/total))}function onScroll(){state.target=calcTargetProgress()}function loop(){var diff=state.target-state.current;Math.abs(diff)>2e-4&&(state.current+=diff*LERP,applyTransform(state.current)),state.raf=requestAnimationFrame(loop)}scroller.addEventListener("scroll",onScroll,{passive:!0}),window.addEventListener("resize",onScroll,{passive:!0}),reduceMotion?applyTransform(.5):(state.target=calcTargetProgress(),state.current=state.target,applyTransform(state.current),state.raf=requestAnimationFrame(loop))})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de texte en perspective piloté par le défilement, autonome (HTML/CSS/JS vanilla, sans dépendance). Un long paragraphe de texte doit rester positionné en "sticky" au centre d'une zone de défilement dédiée (plusieurs fois la hauteur de l'écran), et sa transformation 3D (rotation sur l'axe X, translation verticale et translation en profondeur Z, plus son opacité) doit être interpolée entre plusieurs images-clés selon la progression du défilement à l'intérieur de cette zone (0 = tout en bas, incliné et loin, invisible ; milieu = bien lisible, dans le plan de l'écran ; fin = incliné en sens inverse vers le haut, en train de disparaître). La valeur de progression brute doit être lissée frame par frame (interpolation linéaire progressive, pas de saut) via requestAnimationFrame pour un rendu fluide plutôt que saccadé, y compris quand le défilement se produit dans un conteneur interne scrollable plutôt que sur la fenêtre globale (détection automatique du parent scrollable le plus proche). Ajoute un dégradé de fondu en bas du texte pour un raccord propre avec le fond. Respecte prefers-reduced-motion (affiche alors le texte statique et lisible). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-perspective-text-scroll-p2.txt

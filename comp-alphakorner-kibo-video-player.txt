@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Lecteur vidéo — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-video-player-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Lecteur vidéo
 # id : AlphaKorner/kibo-video-player
 # catégorie : conteneurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant lecteur vidéo autonome (HTML/CSS/JS vanilla, sans dépendance, aucune requête réseau) inspiré du design system kibo-ui (à l'origine basé sur media-chrome). Comme il n'y a pas de vraie source vidéo, remplace le contenu par une zone avec un dégradé animé en boucle qui simule visuellement une vidéo en train de jouer (l'animation se met en pause quand la lecture est en pause). Par-dessus, construis une VRAIE interface de contrôle personnalisée et entièrement fonctionnelle : bouton lecture/pause avec icône qui bascule et qui met en pause/reprend l'animation du fond, boutons avance/retour de 10 secondes, une barre de progression qui avance automatiquement en boucle pour simuler la lecture (durée factice de 3 min 45) et qui peut être cliquée ou glissée pour chercher une position précise, un affichage du temps écoulé/durée totale au format mm:ss, un bouton muet et un curseur de volume, et un bouton plein écran qui utilise réellement l'API Fullscreen du navigateur (requestFullscreen/exitFullscreen) sur le conteneur du lecteur. Les contrôles doivent apparaître au survol et rester visibles brièvement après une interaction. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -43,17 +51,5 @@
 <button class="kib-vp-btn" id="vp-mute" aria-label="Muet"></button>
 <input type="range" id="vp-volume" min="0" max="100" value="80">
 </div>
-<button class="kib-vp-btn" id="vp-fullscreen" aria-label="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";function svg(path){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+"</svg>"}var PLAY_ICON=svg('<polygon points="6 3 20 12 6 21 6 3"/>'),PAUSE_ICON=svg('<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'),VOL_ICON=svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'),MUTE_ICON=svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'),DURATION=225,state={playing:!0,time:0,volume:80,muted:!1},root=document.getElementById("vp-root"),fakeEl=document.getElementById("vp-fake"),centerBtn=document.getElementById("vp-center"),centerCircle=document.getElementById("vp-center-circle"),playBtn=document.getElementById("vp-play"),muteBtn=document.getElementById("vp-mute"),volumeInput=document.getElementById("vp-volume"),timeEl=document.getElementById("vp-time"),progressEl=document.getElementById("vp-progress"),progressFill=document.getElementById("vp-progress-fill"),progressThumb=document.getElementById("vp-progress-thumb"),fullscreenBtn=document.getElementById("vp-fullscreen");function fmt(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),sec=s%60;return m+":"+(sec<10?"0":"")+sec}function renderTime(){timeEl.textContent=fmt(state.time)+" / "+fmt(DURATION);var pct=state.time/DURATION*100;progressFill.style.width=pct+"%",progressThumb.style.left=pct+"%"}function renderPlayState(){playBtn.innerHTML=state.playing?PAUSE_ICON:PLAY_ICON,centerCircle.innerHTML=state.playing?PAUSE_ICON:PLAY_ICON,fakeEl.setAttribute("data-paused",state.playing?"false":"true")}function renderVolume(){muteBtn.innerHTML=state.muted||state.volume===0?MUTE_ICON:VOL_ICON}var tickInterval=null;function startTicking(){clearInterval(tickInterval),tickInterval=setInterval(function(){state.playing&&(state.time=(state.time+.25)%DURATION,renderTime())},250)}function togglePlay(){state.playing=!state.playing,renderPlayState(),centerBtn.classList.add("show"),setTimeout(function(){centerBtn.classList.remove("show")},500)}playBtn.addEventListener("click",togglePlay),centerBtn.addEventListener("click",togglePlay),document.getElementById("vp-back10").addEventListener("click",function(){state.time=Math.max(0,state.time-10),renderTime()}),document.getElementById("vp-fwd10").addEventListener("click",function(){state.time=Math.min(DURATION,state.time+10),renderTime()});var draggingProgress=!1;function seekFromEvent(e){var rect=progressEl.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));state.time=x*DURATION,renderTime()}progressEl.addEventListener("pointerdown",function(e){draggingProgress=!0,progressEl.setPointerCapture(e.pointerId),seekFromEvent(e)}),progressEl.addEventListener("pointermove",function(e){draggingProgress&&seekFromEvent(e)}),window.addEventListener("pointerup",function(){draggingProgress=!1}),muteBtn.addEventListener("click",function(){state.muted=!state.muted,renderVolume()}),volumeInput.addEventListener("input",function(){state.volume=parseInt(volumeInput.value,10),state.muted=state.volume===0,renderVolume()}),fullscreenBtn.addEventListener("click",function(){document.fullscreenElement?document.exitFullscreen&&document.exitFullscreen():root.requestFullscreen&&root.requestFullscreen()}),renderTime(),renderPlayState(),renderVolume(),startTicking()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant lecteur vidéo autonome (HTML/CSS/JS vanilla, sans dépendance, aucune requête réseau) inspiré du design system kibo-ui (à l'origine basé sur media-chrome). Comme il n'y a pas de vraie source vidéo, remplace le contenu par une zone avec un dégradé animé en boucle qui simule visuellement une vidéo en train de jouer (l'animation se met en pause quand la lecture est en pause). Par-dessus, construis une VRAIE interface de contrôle personnalisée et entièrement fonctionnelle : bouton lecture/pause avec icône qui bascule et qui met en pause/reprend l'animation du fond, boutons avance/retour de 10 secondes, une barre de progression qui avance automatiquement en boucle pour simuler la lecture (durée factice de 3 min 45) et qui peut être cliquée ou glissée pour chercher une position précise, un affichage du temps écoulé/durée totale au format mm:ss, un bouton muet et un curseur de volume, et un bouton plein écran qui utilise réellement l'API Fullscreen du navigateur (requestFullscreen/exitFullscreen) sur le conteneur du lecteur. Les contrôles doivent apparaître au survol et rester visibles brièvement après une interaction. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-video-player-p2.txt

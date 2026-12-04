@@ -1,0 +1,150 @@
+# AK DESIGN — COMPOSANT Input Group — PARTIE 2/3 (suite directe de comp-alphakorner-reui-input-group.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-input-group-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+ var(--border);border-radius:4px;padding:0 4px;color:var(--muted-foreground)}.reui-dd{position:relative;display:inline-block}.reui-dd-menu{position:absolute;top:calc(100% + 6px);left:0;min-width:120px;background:var(--popover);color:var(--popover-foreground);border-radius:var(--radius-md);box-shadow:0 6px 20px -4px #0003,0 0 0 1px color-mix(in srgb,var(--foreground) 8%,transparent);padding:4px;z-index:20;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .12s,transform .12s}.reui-dd[data-open=true] .reui-dd-menu{opacity:1;visibility:visible;transform:translateY(0)}.reui-dd-item{display:block;width:100%;text-align:left;border:0;background:transparent;padding:5px 8px;border-radius:var(--radius-sm);font-size:12px;cursor:pointer;color:var(--foreground)}.reui-dd-item:hover{background:var(--muted)}.reui-ai-toolbar{display:flex;align-items:center;gap:2px;width:100%}.reui-pill{border-radius:999px;padding:6px;height:56px}
+</style></head>
+<body>
+<div class="reui-page">
+<div class="reui-topbar">
+<div>
+<h1 class="reui-h1">Input Group</h1>
+<p class="reui-lead">Groupes d'inputs avec préfixe/suffixe — icônes, texte, boutons, menus. Port de <code>ui/input-group.tsx</code> : <code>InputGroup</code>, <code>InputGroupAddon</code> (aligné <code>inline-start / inline-end / block-start / block-end</code>), <code>InputGroupButton</code>, <code>InputGroupText</code>, <code>InputGroupInput</code>/<code>Textarea</code>.</p>
+</div>
+<button class="reui-theme-toggle" id="themeToggle" aria-label="Basculer le thème">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+</button>
+</div>
+<div class="reui-section">
+<p class="reui-section-title">Playground — addons</p>
+<div class="reui-panel">
+<div class="reui-controls">
+<div class="reui-field">
+<label>Icône préfixe</label>
+<div class="reui-seg" data-group="prefixIcon"><button data-value="off" aria-pressed="true">Non</button><button data-value="on">Oui</button></div>
+</div>
+<div class="reui-field">
+<label>Texte suffixe</label>
+<div class="reui-seg" data-group="suffixText"><button data-value="off" aria-pressed="true">Non</button><button data-value="on">Oui</button></div>
+</div>
+<div class="reui-field">
+<label>Bouton suffixe</label>
+<div class="reui-seg" data-group="suffixBtn"><button data-value="off" aria-pressed="true">Non</button><button data-value="on">Oui</button></div>
+</div>
+<div class="reui-field">
+<label>État</label>
+<div class="reui-seg" data-group="invalid"><button data-value="off" aria-pressed="true">Normal</button><button data-value="on">Invalide</button></div>
+</div>
+</div>
+<div class="reui-preview">
+<div class="reui-fwrap">
+<div class="reui-ig" id="igPreview" data-invalid="false">
+<div class="reui-ig-addon" data-align="inline-start" id="igPrefixIcon" style="display:none;padding-left:8px;">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.5-3.5"/></svg>
+</div>
+<input class="reui-ig-input" placeholder="username" style="padding-left:8px;">
+<div class="reui-ig-addon" data-align="inline-end" id="igSuffixText" style="display:none;">
+<span class="reui-ig-text">@gmail.com</span>
+</div>
+<div class="reui-ig-addon" data-align="inline-end" id="igSuffixBtn" style="display:none;">
+<button class="reui-ig-btn" data-size="icon-xs" type="button" aria-label="Effacer">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<p class="reui-section-title">Compositions notables</p>
+<div class="reui-grid">
+<div class="reui-usecase">
+<div class="reui-usecase-head">Recherche + effacer + région</div>
+<div class="reui-usecase-body">
+<div class="reui-fwrap">
+<div class="reui-ig">
+<div class="reui-ig-addon" data-align="inline-start" style="padding-left:8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.5-3.5"/></svg></div>
+<input class="reui-ig-input" id="searchInput" placeholder="Rechercher une entreprise…" style="padding-left:8px;">
+<div class="reui-ig-addon" data-align="inline-end" style="padding-right:6px;gap:2px;">
+<button class="reui-ig-btn" data-size="icon-xs" id="clearSearch" type="button" aria-label="Effacer" style="display:none;">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</button>
+<div class="reui-dd" id="regionDD">
+<button class="reui-ig-btn" data-size="xs" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg>
+<span id="regionLabel">Global</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div class="reui-dd-menu">
+<button class="reui-dd-item" data-region="Global">Global</button>
+<button class="reui-dd-item" data-region="États-Unis">États-Unis</button>
+<button class="reui-dd-item" data-region="Europe">Europe</button>
+<button class="reui-dd-item" data-region="APAC">APAC</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-usecase">
+<div class="reui-usecase-head">Montant + devise (préfixe/suffixe texte)</div>
+<div class="reui-usecase-body">
+<div class="reui-fwrap">
+<div class="reui-ig">
+<div class="reui-ig-addon" data-align="inline-start" style="padding-left:10px;"><span class="reui-ig-text">€</span></div>
+<input class="reui-ig-input" placeholder="0,00" style="padding-left:4px;border-left:1px solid var(--border);border-right:1px solid var(--border);">
+<div class="reui-ig-addon" data-align="inline-end" style="padding-right:10px;"><span class="reui-ig-text">EUR</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-usecase">
+<div class="reui-usecase-head">Téléphone + indicatif (menu)</div>
+<div class="reui-usecase-body">
+<div class="reui-fwrap">
+<div class="reui-ig">
+<div class="reui-ig-addon" data-align="inline-start" style="padding-left:2px;">
+<div class="reui-dd" id="phoneDD">
+<button class="reui-ig-btn" data-size="xs" type="button" style="tab-size:4;">
+<span id="phoneCode" style="font-variant-numeric:tabular-nums;">+33</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div class="reui-dd-menu">
+<button class="reui-dd-item" data-code="+33">+33 (FR)</button>
+<button class="reui-dd-item" data-code="+1">+1 (US)</button>
+<button class="reui-dd-item" data-code="+44">+44 (UK)</button>
+<button class="reui-dd-item" data-code="+61">+61 (AU)</button>
+</div>
+</div>
+</div>
+<input class="reui-ig-input" type="tel" placeholder="6 12 34 56 78">
+</div>
+</div>
+</div>
+</div>
+<div class="reui-usecase">
+<div class="reui-usecase-head">Mot de passe + bascule visibilité</div>
+<div class="reui-usecase-body">
+<div class="reui-fwrap">
+<div class="reui-ig">
+<input class="reui-ig-input" id="igPw" type="password" placeholder="••••••••" style="padding-left:10px;">
+<div class="reui-ig-addon" data-align="inline-end" style="padding-right:6px;">
+<button class="reui-ig-btn" data-size="icon-xs" id="igPwToggle" type="button" aria-label="Afficher le mot de passe">
+<svg id="igPwEye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-usecase" style="grid-column:1 / -1;">
+<div class="reui-usecase-head">Composeur IA — textarea + barre d'outils (block-end)</div>
+<div class="reui-usecase-body">
+<div style="width:100%;max-width:520px;">
+<div class="reui-ig" data-multiline="true"><textarea class="reui-ig-textarea" placeholder="Demandez n'importe quoi…" style="min-height:70px;"></textarea><div class="reui-ig-addon" data-align="block-end">
+<div class="reui-ai-toolbar">
+<button class="reui-ig-btn" data-size="icon-xs" type="button" aria-label="Ajouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-input-group-p3.txt

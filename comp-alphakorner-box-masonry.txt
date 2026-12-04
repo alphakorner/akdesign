@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Grille Masonry filtrable — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-box-masonry-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Grille Masonry filtrable
 # id : AlphaKorner/box-masonry
 # catégorie : conteneurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une grille masonry (CSS columns: 4 250px, gap 14px, break-inside:avoid, largeur 1180px) mélangeant cartes projet avec visuels génératifs SVG sur dégradés (hauteurs 150 à 300px, badge glass, zoom 1.06 au survol), cartes citation avec guillemet turquoise #2dd4bf et cartes chiffre avec barre de progression animée turquoise → bleu. Cartes #131316 rayon 18px bordure rgba(255,255,255,.08), entrée en cascade (translateY 22px + scale .97, 55 ms de décalage), hover -4px + ombre. En-tête avec titre et groupe de filtres pilules (aria-pressed, actif blanc sur fond sombre) : Tout, Projets, Avis, Chiffres ; le filtrage masque les cartes et rejoue l'animation d'entrée. Focus-visible turquoise, reduced-motion supporté. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -45,39 +53,5 @@
 <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="110" y="20" width="80" height="150" rx="16" fill="#1e1b4b" stroke="#c4b5fd" stroke-width="1.5"/><rect x="122" y="40" width="56" height="10" rx="5" fill="#a78bfa"/><rect x="122" y="58" width="40" height="8" rx="4" fill="#6d28d9"/></svg></div>
 <div class="ak-bxm__body"><h2>Cyclo — suivi de flotte</h2><p>Une app mobile pour 400 vélos partagés.</p></div>
 </article>
-<article class="ak-bxm__item" data-cat="projet" tabindex="0" style="--i:4">
-<div class="ak-bxm__art" style="--h:300px;--bg:radial-gradient(circle at 30% 20%,#fb923c,#9a3412 55%,#431407)"><span class="ak-bxm__tag">Édition</span>
-<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fed7aa" stroke-width="1.2" opacity=".55"><path d="M0 220 Q75 160 150 220 T300 220"/><path d="M0 240 Q75 180 150 240 T300 240"/><path d="M0 260 Q75 200 150 260 T300 260"/></g><circle cx="200" cy="100" r="40" fill="#fdba74" opacity=".8"/></svg></div>
-<div class="ak-bxm__body"><h2>Carnet des Vosges</h2><p>Guide imprimé et version web pour un office du tourisme fictif.</p>
-<div class="ak-bxm__meta"><span class="ak-bxm__who"><i style="--c:#fb923c"></i>Hugo P.</span><span>Sept.</span></div></div>
-</article>
-<article class="ak-bxm__item ak-bxm__quote" data-cat="avis" tabindex="0" style="--i:5">
-<blockquote>Réactifs, précis, et un vrai sens du détail.</blockquote>
-<div class="ak-bxm__meta"><span class="ak-bxm__who"><i style="--c:#60a5fa"></i>Sophie L., Cabinet Arvel</span><span>★★★★★</span></div>
-</article>
-<article class="ak-bxm__item" data-cat="projet" tabindex="0" style="--i:6">
-<div class="ak-bxm__art" style="--h:200px;--bg:linear-gradient(160deg,#1d4ed8,#0c1a44)"><span class="ak-bxm__tag">Web</span>
-<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#93c5fd"><rect x="40" y="120" width="26" height="60" rx="4" opacity=".5"/><rect x="76" y="90" width="26" height="90" rx="4" opacity=".65"/><rect x="112" y="60" width="26" height="120" rx="4" opacity=".8"/><rect x="148" y="100" width="26" height="80" rx="4" opacity=".6"/><rect x="184" y="40" width="26" height="140" rx="4"/></g></svg></div>
-<div class="ak-bxm__body"><h2>Tableau Finéo</h2><p>Visualisation de trésorerie pour indépendants.</p></div>
-</article>
-<article class="ak-bxm__item ak-bxm__stat" data-cat="chiffre" tabindex="0" style="--i:7">
-<b>4,9/5</b><span>note moyenne sur 86 projets livrés</span><em style="--w:98%"></em>
-</article>
-<article class="ak-bxm__item" data-cat="projet" tabindex="0" style="--i:8">
-<div class="ak-bxm__art" style="--h:170px;--bg:linear-gradient(135deg,#be185d,#500724)"><span class="ak-bxm__tag">Packaging</span>
-<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polygon points="150,25 215,60 215,130 150,165 85,130 85,60" fill="none" stroke="#fbcfe8" stroke-width="1.5" opacity=".7"/><polygon points="150,25 215,60 150,95 85,60" fill="#f9a8d4" opacity=".45"/></svg></div>
-<div class="ak-bxm__body"><h2>Thé Sōma</h2><p>Coffrets et étiquettes pour une maison de thé.</p></div>
-</article>
-<article class="ak-bxm__item ak-bxm__quote" data-cat="avis" tabindex="0" style="--i:9">
-<blockquote>Ils ont compris notre métier avant nous.</blockquote>
-<div class="ak-bxm__meta"><span class="ak-bxm__who"><i style="--c:#a78bfa"></i>Marc D., Boulangerie Fournil</span></div>
-</article>
-</div>
-</section><script>(function(){var btns=document.querySelectorAll(".ak-bxm__f"),items=document.querySelectorAll(".ak-bxm__item");btns.forEach(function(b){b.addEventListener("click",function(){var f=b.getAttribute("data-f");btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")}),items.forEach(function(it){var show=f==="all"||it.getAttribute("data-cat")===f;it.classList.toggle("is-hidden",!show),it.classList.remove("is-enter"),show&&(it.offsetWidth,it.classList.add("is-enter"))})})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une grille masonry (CSS columns: 4 250px, gap 14px, break-inside:avoid, largeur 1180px) mélangeant cartes projet avec visuels génératifs SVG sur dégradés (hauteurs 150 à 300px, badge glass, zoom 1.06 au survol), cartes citation avec guillemet turquoise #2dd4bf et cartes chiffre avec barre de progression animée turquoise → bleu. Cartes #131316 rayon 18px bordure rgba(255,255,255,.08), entrée en cascade (translateY 22px + scale .97, 55 ms de décalage), hover -4px + ombre. En-tête avec titre et groupe de filtres pilules (aria-pressed, actif blanc sur fond sombre) : Tout, Projets, Avis, Chiffres ; le filtrage masque les cartes et rejoue l'animation d'entrée. Focus-visible turquoise, reduced-motion supporté. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-box-masonry-p2.txt

@@ -1,0 +1,53 @@
+# AK DESIGN — COMPOSANT Carte Article de Blog — PARTIE 41/41 (suite directe de comp-shadcnspace-card-01-p40.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+node;current&&(this.unmount=hover(current,(_element,startEvent)=>(handleHoverEvent(this.node,startEvent,"Start"),endEvent=>handleHoverEvent(this.node,endEvent,"End"))))}unmount(){}},FocusGesture=class extends Feature{constructor(){super(...arguments),this.isActive=!1}onFocus(){let isFocusVisible=!1;try{isFocusVisible=this.node.current.matches(":focus-visible")}catch{isFocusVisible=!0}!isFocusVisible||!this.node.animationState||(this.node.animationState.setActive("whileFocus",!0),this.isActive=!0)}onBlur(){!this.isActive||!this.node.animationState||(this.node.animationState.setActive("whileFocus",!1),this.isActive=!1)}mount(){this.unmount=pipe(addDomEvent(this.node.current,"focus",()=>this.onFocus()),addDomEvent(this.node.current,"blur",()=>this.onBlur()))}unmount(){}};function handlePressEvent(node,event,lifecycle){const{props}=node;if(node.current instanceof HTMLButtonElement&&node.current.disabled)return;node.animationState&&props.whileTap&&node.animationState.setActive("whileTap",lifecycle==="Start");const eventName="onTap"+(lifecycle==="End"?"":lifecycle),callback=props[eventName];callback&&frame.postRender(()=>callback(event,extractEventInfo(event)))}var PressGesture=class extends Feature{mount(){const{current}=this.node;if(!current)return;const{globalTapTarget,propagate}=this.node.props;this.unmount=press(current,(_element,startEvent)=>(handlePressEvent(this.node,startEvent,"Start"),(endEvent,{success})=>handlePressEvent(this.node,endEvent,success?"End":"Cancel")),{useGlobalTarget:globalTapTarget,stopPropagation:propagate?.tap===!1})}unmount(){}},observerCallbacks=new WeakMap,observers=new WeakMap,fireObserverCallback=entry=>{const callback=observerCallbacks.get(entry.target);callback&&callback(entry)},fireAllObserverCallbacks=entries=>{entries.forEach(fireObserverCallback)};function initIntersectionObserver({root:root2,...options}){const lookupRoot=root2||document;observers.has(lookupRoot)||observers.set(lookupRoot,{});const rootObservers=observers.get(lookupRoot),key=JSON.stringify(options);return rootObservers[key]||(rootObservers[key]=new IntersectionObserver(fireAllObserverCallbacks,{root:root2,...options})),rootObservers[key]}function observeIntersection(element,options,callback){const rootInteresectionObserver=initIntersectionObserver(options);return observerCallbacks.set(element,callback),rootInteresectionObserver.observe(element),()=>{observerCallbacks.delete(element),rootInteresectionObserver.unobserve(element)}}var thresholdNames={some:0,all:1},InViewFeature=class extends Feature{constructor(){super(...arguments),this.hasEnteredView=!1,this.isInView=!1}startObserver(){this.stopObserver?.();const{viewport={}}=this.node.getProps(),{root:root2,margin:rootMargin,amount="some",once}=viewport,options={root:root2?root2.current:void 0,rootMargin,threshold:typeof amount=="number"?amount:thresholdNames[amount]},onIntersectionUpdate=entry=>{const{isIntersecting}=entry;if(this.isInView===isIntersecting||(this.isInView=isIntersecting,once&&!isIntersecting&&this.hasEnteredView))return;isIntersecting&&(this.hasEnteredView=!0),this.node.animationState&&this.node.animationState.setActive("whileInView",isIntersecting);const{onViewportEnter,onViewportLeave}=this.node.getProps(),callback=isIntersecting?onViewportEnter:onViewportLeave;callback&&callback(entry)};this.stopObserver=observeIntersection(this.node.current,options,onIntersectionUpdate)}mount(){this.startObserver()}update(){if(typeof IntersectionObserver>"u")return;const{props,prevProps}=this.node;["amount","margin","root"].some(hasViewportOptionChanged(props,prevProps))&&this.startObserver()}unmount(){this.stopObserver?.(),this.hasEnteredView=!1,this.isInView=!1}};function hasViewportOptionChanged({viewport={}},{viewport:prevViewport={}}={}){return name=>viewport[name]!==prevViewport[name]}var gestureAnimations={inView:{Feature:InViewFeature},tap:{Feature:PressGesture},focus:{Feature:FocusGesture},hover:{Feature:HoverGesture}},layout={layout:{ProjectionNode:HTMLProjectionNode,MeasureLayout}},featureBundle={...animations,...gestureAnimations,...drag,...layout},motion=createMotionProxy(featureBundle,createDomVisualElement),motion2=motion,import_jsx_runtime4=__toESM(require_jsx_runtime()),userImg=[{user:"https://images.shadcnspace.com/assets/profiles/user-4.jpg"},{user:"https://images.shadcnspace.com/assets/profiles/user-2.jpg"},{user:"https://images.shadcnspace.com/assets/profiles/user-3.jpg"}],ArticlePreviewCard=()=>(0,import_jsx_runtime4.jsx)("div",{className:"flex items-center justify-center px-6",children:(0,import_jsx_runtime4.jsx)(motion2.div,{initial:{opacity:0,y:30},animate:{opacity:1,y:0},transition:{duration:.5,ease:"easeOut"},className:"w-full max-w-sm",children:(0,import_jsx_runtime4.jsxs)(Card,{className:"p-0 w-full gap-0 border-0 overflow-hidden",children:[(0,import_jsx_runtime4.jsx)(motion2.div,{initial:{opacity:0,scale:.95},animate:{opacity:1,scale:1},transition:{duration:.5,delay:.1},children:(0,import_jsx_runtime4.jsx)("img",{src:"https://images.shadcnspace.com/assets/blog/blog-img12.jpg",alt:"matdash",height:220,width:500,className:"rounded-t-xl"})}),(0,import_jsx_runtime4.jsxs)(CardContent,{className:"p-6 pt-5",children:[(0,import_jsx_runtime4.jsxs)(motion2.div,{initial:"hidden",animate:"visible",variants:{visible:{transition:{staggerChildren:.15}}},children:[(0,import_jsx_runtime4.jsx)(motion2.h6,{variants:{hidden:{opacity:0,y:20},visible:{opacity:1,y:0}},transition:{duration:.4},className:"text-lg font-semibold text-foreground",children:"Figma tips and tricks with Stephan"}),(0,import_jsx_runtime4.jsxs)(motion2.p,{variants:{hidden:{opacity:0,y:20},visible:{opacity:1,y:0}},transition:{duration:.45},className:"text-sm font-medium text-muted-foreground mt-2",children:["Nullam lobortis sodales dolor vitae viverra.",(0,import_jsx_runtime4.jsx)("br",{}),"Cras lacinia bibendum metus vel rhoncus."]})]}),(0,import_jsx_runtime4.jsxs)(motion2.div,{className:"flex mt-4",initial:"hidden",animate:"visible",variants:{visible:{transition:{staggerChildren:.12}}},children:[userImg.map((item,index)=>(0,import_jsx_runtime4.jsx)(motion2.div,{variants:{hidden:{opacity:0,scale:1},visible:{opacity:1,scale:1}},whileHover:{scale:1.08},transition:{type:"spring",stiffness:250},className:"-ms-2 h-10 w-10",children:(0,import_jsx_runtime4.jsx)("img",{src:item.user,className:"outline-2 outline-background rounded-full",alt:"icon",width:44,height:44})},index)),(0,import_jsx_runtime4.jsx)(motion2.div,{variants:{hidden:{opacity:0,scale:1},visible:{opacity:1,scale:1}},whileHover:{scale:1.08},transition:{type:"spring",stiffness:250},className:"-ms-2",children:(0,import_jsx_runtime4.jsx)("div",{className:"bg-primary-foreground outline-2 outline-background h-10 w-10 flex justify-center items-center text-foreground rounded-full text-base font-medium",children:"+4"})})]})]})]})})}),card_01_default=ArticlePreviewCard,import_jsx_runtime5=__toESM(require_jsx_runtime());function Shell(){return(0,import_jsx_runtime5.jsx)("div",{className:"min-h-screen w-full flex items-center justify-center bg-background",children:(0,import_jsx_runtime5.jsx)(card_01_default,{})})}var root=import_client.default.createRoot(document.getElementById("root"));root.render(import_react21.default.createElement(Shell))})();/*! Bundled license information:
+
+react/cjs/react.production.min.js:
+  (**
+   * @license React
+   * react.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+scheduler/cjs/scheduler.production.min.js:
+  (**
+   * @license React
+   * scheduler.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+react-dom/cjs/react-dom.production.min.js:
+  (**
+   * @license React
+   * react-dom.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+react/cjs/react-jsx-runtime.production.min.js:
+  (**
+   * @license React
+   * react-jsx-runtime.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+*/}catch(e){document.getElementById("root").innerHTML='<pre style="color:#dc2626;padding:2rem;white-space:pre-wrap;">'+(e&&e.stack||e)+"</pre>",console.error(e)}
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

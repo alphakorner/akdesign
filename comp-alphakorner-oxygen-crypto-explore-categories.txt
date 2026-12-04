@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Écran d'Exploration par Catégories — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-crypto-explore-categories-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Écran d'Exploration par Catégories
 # id : AlphaKorner/oxygen-crypto-explore-categories
 # catégorie : onglets
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant d'écran d'exploration mobile autonome (HTML/CSS/JS vanilla, sans dépendance) avec 3 onglets (Tokens/People/Sites) dans une barre arrondie où une pilule blanche glisse en fondu-animation entre l'onglet actif. En dessous, une liste classée (rang, nom, sous-titre, métrique de volume, valeur, variation en pourcentage colorée positif/négatif) qui change de contenu selon l'onglet sélectionné, avec un effet de léger zoom au clic sur chaque ligne. Termine par un encart d'information avec icône. Toutes les données doivent être des exemples réalistes différents selon l'onglet actif. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -29,11 +37,5 @@
 </div>
 </div>
 <p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</div><script>(function(){"use strict";var TRENDING_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',INFO_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',tabs=["Tokens","People","Sites"],active="Tokens",tokens={Tokens:[{rank:1,symbol:"SOL",name:"Solana",price:"$142.50",change:"+4.2%",volume:"$2.4B"},{rank:2,symbol:"JUP",name:"Jupiter",price:"$1.12",change:"+8.5%",volume:"$410M"},{rank:3,symbol:"BONK",name:"Bonk",price:"$0.000024",change:"+12.1%",volume:"$180M"},{rank:4,symbol:"WIF",name:"dogwifhat",price:"$2.45",change:"-1.4%",volume:"$320M"}],People:[{rank:1,symbol:"toly",name:"Anatoly Yakovenko",price:"1.2M",change:"+3.1%",volume:"Abonn\xE9s"},{rank:2,symbol:"aeyakovenko",name:"Solana Labs",price:"890K",change:"+1.4%",volume:"Abonn\xE9s"},{rank:3,symbol:"mert",name:"Helius",price:"410K",change:"+6.0%",volume:"Abonn\xE9s"},{rank:4,symbol:"jup",name:"Jupiter Exchange",price:"620K",change:"+2.2%",volume:"Abonn\xE9s"}],Sites:[{rank:1,symbol:"jup.ag",name:"Jupiter Aggregator",price:"\u2014",change:"+9.8%",volume:"Trafic"},{rank:2,symbol:"solscan.io",name:"Solana Explorer",price:"\u2014",change:"+2.0%",volume:"Trafic"},{rank:3,symbol:"magiceden.io",name:"Magic Eden",price:"\u2014",change:"-0.6%",volume:"Trafic"},{rank:4,symbol:"phantom.app",name:"Phantom Wallet",price:"\u2014",change:"+5.4%",volume:"Trafic"}]},app=document.getElementById("app");function render(){var tabsHtml=tabs.map(function(t){var isActive=t===active;return'<button type="button" class="oxy-exp-tab'+(isActive?" active":"")+'" data-tab="'+t+'">'+(isActive?'<span class="oxy-exp-tab-pill" data-pill></span>':"")+"<span>"+t+"</span></button>"}).join(""),rows=tokens[active].map(function(t){var isUp=t.change.charAt(0)==="+";return'<div class="oxy-exp-item"><div class="oxy-exp-item-l"><span class="oxy-exp-rank">'+t.rank+'</span><div><h4 class="oxy-exp-sym">'+t.symbol+' <span class="oxy-exp-name">'+t.name+'</span></h4><span class="oxy-exp-vol">Vol: '+t.volume+'</span></div></div><div class="oxy-exp-item-r"><span class="oxy-exp-price">'+t.price+'</span><span class="oxy-exp-change '+(isUp?"up":"down")+'">'+t.change+"</span></div></div>"}).join("");app.innerHTML='<div class="oxy-exp-tabs">'+tabsHtml+'</div><div class="oxy-exp-body"><div class="oxy-exp-row"><div class="oxy-exp-row-l">'+TRENDING_SVG+"<span>Trending "+active+'</span></div><span class="oxy-exp-viewall">View All</span></div><div class="oxy-exp-list">'+rows+'</div><div class="oxy-exp-info">'+INFO_SVG+'<p style="margin:0;">Real-time data powered by Pyth Network oracle feeds.</p></div></div>',Array.prototype.forEach.call(app.querySelectorAll("[data-tab]"),function(btn){btn.addEventListener("click",function(){active=btn.getAttribute("data-tab"),render()})})}render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant d'écran d'exploration mobile autonome (HTML/CSS/JS vanilla, sans dépendance) avec 3 onglets (Tokens/People/Sites) dans une barre arrondie où une pilule blanche glisse en fondu-animation entre l'onglet actif. En dessous, une liste classée (rang, nom, sous-titre, métrique de volume, valeur, variation en pourcentage colorée positif/négatif) qui change de contenu selon l'onglet sélectionné, avec un effet de léger zoom au clic sur chaque ligne. Termine par un encart d'information avec icône. Toutes les données doivent être des exemples réalistes différents selon l'onglet actif. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-crypto-explore-categories-p2.txt

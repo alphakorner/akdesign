@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Aperçu de lien — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-glimpse-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Aperçu de lien
 # id : AlphaKorner/kibo-glimpse
 # catégorie : overlays
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant aperçu de lien autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system kibo-ui (à l'origine basé sur une résolution serveur des métadonnées Open Graph). Chaque lien déclencheur, inséré dans un paragraphe de texte, doit afficher après un délai d'environ 400 ms de survol une carte flottante positionnée près du lien (qui s'ajuste pour rester dans la fenêtre visible), contenant une image de prévisualisation factice (dégradé coloré propre à chaque lien), un titre, une description limitée à deux lignes, et le nom de domaine avec une petite icône. La carte doit disparaître si le curseur quitte à la fois le lien et la carte elle-même (pas de clignotement quand on se déplace du lien vers la carte), et doit aussi apparaître/disparaître au focus/blur clavier pour l'accessibilité. Fournis au moins 5 liens d'exemple avec des métadonnées différentes dans un paragraphe de texte cohérent. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -66,11 +74,5 @@ et la bibliothèque de composants Alpha Korner elle-même.
 <p class="kib-gl-title" id="gl-title"></p>
 <p class="kib-gl-desc" id="gl-desc"></p>
 <div class="kib-gl-domain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="gl-domain"></span></div>
-</div><script>(function(){"use strict";var card=document.getElementById("gl-card"),imageEl=document.getElementById("gl-image"),titleEl=document.getElementById("gl-title"),descEl=document.getElementById("gl-desc"),domainEl=document.getElementById("gl-domain"),showTimer=null,hideTimer=null,overTrigger=!1,overCard=!1;function positionCard(triggerEl){var rect=triggerEl.getBoundingClientRect(),cardWidth=260,top=rect.bottom+8,left=rect.left;left+cardWidth>window.innerWidth-12&&(left=window.innerWidth-cardWidth-12),top+180>window.innerHeight-12&&(top=rect.top-8-180),card.style.left=Math.max(12,left)+"px",card.style.top=Math.max(12,top)+"px"}function openCard(triggerEl){imageEl.style.background=triggerEl.getAttribute("data-gradient"),titleEl.textContent=triggerEl.getAttribute("data-title"),descEl.textContent=triggerEl.getAttribute("data-desc"),domainEl.textContent=triggerEl.getAttribute("data-domain"),positionCard(triggerEl),card.classList.add("show")}function closeCard(){card.classList.remove("show")}function scheduleHide(){clearTimeout(hideTimer),hideTimer=setTimeout(function(){!overTrigger&&!overCard&&closeCard()},120)}document.querySelectorAll(".kib-gl-trigger").forEach(function(trigger){trigger.addEventListener("mouseenter",function(){overTrigger=!0,clearTimeout(hideTimer),clearTimeout(showTimer),showTimer=setTimeout(function(){openCard(trigger)},400)}),trigger.addEventListener("mouseleave",function(){overTrigger=!1,clearTimeout(showTimer),scheduleHide()}),trigger.addEventListener("focus",function(){overTrigger=!0,clearTimeout(showTimer),openCard(trigger)}),trigger.addEventListener("blur",function(){overTrigger=!1,scheduleHide()})}),card.addEventListener("mouseenter",function(){overCard=!0,clearTimeout(hideTimer)}),card.addEventListener("mouseleave",function(){overCard=!1,scheduleHide()})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant aperçu de lien autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system kibo-ui (à l'origine basé sur une résolution serveur des métadonnées Open Graph). Chaque lien déclencheur, inséré dans un paragraphe de texte, doit afficher après un délai d'environ 400 ms de survol une carte flottante positionnée près du lien (qui s'ajuste pour rester dans la fenêtre visible), contenant une image de prévisualisation factice (dégradé coloré propre à chaque lien), un titre, une description limitée à deux lignes, et le nom de domaine avec une petite icône. La carte doit disparaître si le curseur quitte à la fois le lien et la carte elle-même (pas de clignotement quand on se déplace du lien vers la carte), et doit aussi apparaître/disparaître au focus/blur clavier pour l'accessibilité. Fournis au moins 5 liens d'exemple avec des métadonnées différentes dans un paragraphe de texte cohérent. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-glimpse-p2.txt

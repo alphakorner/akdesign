@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Texte à bascule 3D — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-flip-text-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Texte à bascule 3D
 # id : AlphaKorner/spaceui-flip-text
 # catégorie : textes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de texte animé autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'un design system Space UI. Chaque caractère du texte doit basculer en 3D (rotation sur l'axe X avec deux faces avant/arrière) comme un panneau d'aéroport, avec un décalage de délai calculé par une fonction sinusoïdale pour créer une cascade fluide entre le début et la fin du texte, ou bien tous les caractères synchronisés si demandé. L'animation doit pouvoir boucler à l'infini ou ne jouer qu'une fois, avec une durée réglable, et respecter totalement prefers-reduced-motion (aucune animation). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -41,11 +49,5 @@
 <div class="reui-panel" style="text-align:center;font-size:24px;font-weight:700;" id="ft-ex3"></div>
 </div>
 </div>
-</div><script>(function(){"use strict";function renderFlipText(container,text,opts){opts=opts||{};var duration=opts.duration||2.2,delay=opts.delay||0,loop=opts.loop!==!1,together=!!opts.together,separator=" ",words=text.split(separator),totalChars=text.length;function charIndex(wordIdx,charIdx){for(var idx=0,i=0;i<wordIdx;i++)idx+=words[i].length+1;return idx+charIdx}var html="";words.forEach(function(word,wordIndex){var chars=Array.from(word);html+='<span style="display:inline-block;white-space:nowrap;transform-style:preserve-3d;">',chars.forEach(function(char,charIdx){var globalIdx=charIndex(wordIndex,charIdx),calcDelay=delay;if(!together){var normalized=globalIdx/totalChars,sineValue=Math.sin(normalized*(Math.PI/2));calcDelay=sineValue*(duration*.25)+delay}html+='<span class="flip-char" data-char="'+char.replace(/"/g,"&quot;")+'" style="--flip-duration:'+duration+"s;--flip-delay:"+calcDelay+"s;--flip-iteration:"+(loop?"infinite":"1")+';transform-style:preserve-3d;">'+char+"</span>"}),wordIndex<words.length-1&&(html+='<span style="display:inline-block;">&nbsp;</span>'),html+="</span>"}),container.innerHTML=html}var root=document.getElementById("ft-root"),textCtl=document.getElementById("ctl-text"),durationCtl=document.getElementById("ctl-duration"),togetherCtl=document.getElementById("ctl-together"),loopCtl=document.getElementById("ctl-loop");function update(){renderFlipText(root,textCtl.value||"Space UI",{duration:parseFloat(durationCtl.value),together:togetherCtl.checked,loop:loopCtl.checked})}[textCtl,durationCtl,togetherCtl,loopCtl].forEach(function(el){el.addEventListener("input",update),el.addEventListener("change",update)}),update(),renderFlipText(document.getElementById("ft-ex1"),"Bienvenue",{duration:2.2}),renderFlipText(document.getElementById("ft-ex2"),"Alpha OS",{duration:1.6,together:!0}),renderFlipText(document.getElementById("ft-ex3"),"Strasbourg",{duration:2.8})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de texte animé autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'un design system Space UI. Chaque caractère du texte doit basculer en 3D (rotation sur l'axe X avec deux faces avant/arrière) comme un panneau d'aéroport, avec un décalage de délai calculé par une fonction sinusoïdale pour créer une cascade fluide entre le début et la fin du texte, ou bien tous les caractères synchronisés si demandé. L'animation doit pouvoir boucler à l'infini ou ne jouer qu'une fois, avec une durée réglable, et respecter totalement prefers-reduced-motion (aucune animation). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-flip-text-p2.txt

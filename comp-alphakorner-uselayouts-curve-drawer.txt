@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Curve Drawer — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-curve-drawer-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Curve Drawer
 # id : AlphaKorner/uselayouts-curve-drawer
 # catégorie : overlays
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée deux boutons ouvrant chacun un tiroir latéral (un à gauche, un à droite) qui glisse depuis le bord de l'écran en 800ms (cubic-bezier ease-in-out prononcé). Le bord intérieur du panneau n'est pas une simple ligne droite : c'est un tracé SVG (chemin quadratique avec un point de contrôle) qui démarre en renflement bombé vers l'extérieur au moment où le panneau commence à apparaître, puis se redresse progressivement en ligne droite à mesure que le panneau atteint sa position finale — recalcule ce chemin dynamiquement selon la hauteur du panneau. À la fermeture, rejoue la même déformation en sens inverse avant que le panneau ne quitte l'écran. Chaque tiroir contient un en-tête avec titre, description et bouton de fermeture, puis un contenu simple (liste de navigation ou paragraphes). Overlay assombri cliquable pour fermer, fermeture aussi au clavier (Échap). `prefers-reduced-motion` respecté (le tracé reste droit, sans animation). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -57,11 +65,5 @@
 </div>
 </div>
 <svg class="usl-cd-curve" id="usl-curve-right" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="usl-curve-right-path" d=""/></svg>
-</div><script>(function(){"use strict";var overlay=document.getElementById("usl-overlay"),panels={left:document.getElementById("usl-cd-left"),right:document.getElementById("usl-cd-right")},open=null,reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function pathFor(side,h,bulged){var isLeft=side==="left",w=100,edgeX=isLeft?0:w,controlX=isLeft?w*2:-w;return bulged?"M"+edgeX+" 0 L"+edgeX+" "+h+" Q"+controlX+" "+h/2+" "+edgeX+" 0":"M"+edgeX+" 0 L"+edgeX+" "+h+" Q"+edgeX+" "+h/2+" "+edgeX+" 0"}function animateCurve(side,opening){var panel=panels[side],svg=document.getElementById("usl-curve-"+side),path=document.getElementById("usl-curve-"+side+"-path"),h=panel.getBoundingClientRect().height||500;if(svg.setAttribute("viewBox","0 0 100 "+h),reduceMotion){path.setAttribute("d",pathFor(side,h,!1));return}opening?(path.setAttribute("d",pathFor(side,h,!0)),requestAnimationFrame(function(){path.style.transition="d .8s cubic-bezier(.76,0,.24,1)",requestAnimationFrame(function(){path.setAttribute("d",pathFor(side,h,!1))})})):(path.style.transition="d .5s cubic-bezier(.76,0,.24,1)",path.setAttribute("d",pathFor(side,h,!0)),setTimeout(function(){path.setAttribute("d",pathFor(side,h,!1)),path.style.transition=""},820))}function openDrawer(side){open&&closeDrawer(),open=side,overlay.classList.add("open");var panel=panels[side];animateCurve(side,!0),requestAnimationFrame(function(){panel.classList.add("open")}),document.body.style.overflow="hidden"}function closeDrawer(){open&&(panels[open].classList.remove("open"),overlay.classList.remove("open"),animateCurve(open,!1),open=null,document.body.style.overflow="")}document.getElementById("usl-open-left").addEventListener("click",function(){openDrawer("left")}),document.getElementById("usl-open-right").addEventListener("click",function(){openDrawer("right")}),overlay.addEventListener("click",closeDrawer),document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",closeDrawer)}),document.addEventListener("keydown",function(e){e.key==="Escape"&&closeDrawer()})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée deux boutons ouvrant chacun un tiroir latéral (un à gauche, un à droite) qui glisse depuis le bord de l'écran en 800ms (cubic-bezier ease-in-out prononcé). Le bord intérieur du panneau n'est pas une simple ligne droite : c'est un tracé SVG (chemin quadratique avec un point de contrôle) qui démarre en renflement bombé vers l'extérieur au moment où le panneau commence à apparaître, puis se redresse progressivement en ligne droite à mesure que le panneau atteint sa position finale — recalcule ce chemin dynamiquement selon la hauteur du panneau. À la fermeture, rejoue la même déformation en sens inverse avant que le panneau ne quitte l'écran. Chaque tiroir contient un en-tête avec titre, description et bouton de fermeture, puis un contenu simple (liste de navigation ou paragraphes). Overlay assombri cliquable pour fermer, fermeture aussi au clavier (Échap). `prefers-reduced-motion` respecté (le tracé reste droit, sans animation). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-curve-drawer-p2.txt

@@ -1,0 +1,52 @@
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 15/15 (suite directe de flash-mindset-changer-ypwejrm-p14.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+            const handleUpdateQuantity = (productId, quantity) => setCart(prev => quantity <= 0 ? prev.filter(i => i.product.id !== productId) : prev.map(i => i.product.id === productId ? { ...i, quantity } : i));
+            const handleRemoveItem = (productId) => setCart(prev => prev.filter(i => i.product.id !== productId));
+            const handleToggleWishlist = (product) => setWishlist(prev => { const exist = prev.some(i => i.id === product.id); if (exist) { showToast(`${product.name} removed from wishlist!`); return prev.filter(i => i.id !== product.id); } else { showToast(`${product.name} added to wishlist!`); return [...prev, product]; } });
+
+
+            const renderPage = () => {
+                const BackButton = () => (navigationHistory.length > 0 && <button onClick={handleBack} className="mb-8 flex items-center text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white" aria-label="Go back"><ArrowLeftIcon c="w-4 h-4 mr-2" />Back</button>);
+                let content;
+                switch (currentPage) {
+                    case 'product': content = selectedProduct && <ProductDetail product={selectedProduct} onAddToCart={handleAddToCart} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} onProductSelect={handleProductSelect} onPlaceOrder={handlePlaceOrder} />; break;
+                    case 'shop': content = <ShopPage products={products} onProductSelect={handleProductSelect} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} />; break;
+                    case 'about': content = <AboutPage seedDatabase={seedDatabase} />; break;
+                    case 'contact': content = <ContactPage />; break;
+                    case 'cart': content = <CartPage cartItems={cart} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onNavigate={handleNavigate} onPlaceOrder={handlePlaceOrder} />; break;
+                    case 'wishlist': content = <WishlistPage wishlist={wishlist} onToggleWishlist={handleToggleWishlist} onProductSelect={handleProductSelect} />; break;
+                    case 'account': content = (deviceInfo && user) ? <AccountPage onNavigate={handleNavigate} user={user} onUpdateUser={updateUserProfile} showToast={showToast} deviceInfo={deviceInfo} onDeleteAccount={handleDeleteAccount} /> : <LoginPage onLogin={handleAuthAction} onNavigate={handleNavigate} errorMsg={authError} />; break;
+                    case 'orders': content = (deviceInfo && user) ? <AccountPage onNavigate={handleNavigate} user={user} onUpdateUser={updateUserProfile} showToast={showToast} deviceInfo={deviceInfo} onDeleteAccount={handleDeleteAccount} initialTab="orders" /> : <LoginPage onLogin={handleAuthAction} onNavigate={handleNavigate} errorMsg={authError} />; break;
+                    case 'search': content = <SearchPage products={products} onProductSelect={handleProductSelect} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} />; break;
+                    case 'login': content = <LoginPage onLogin={handleAuthAction} onNavigate={handleNavigate} errorMsg={authError} />; break;
+                    case 'home': default: content = <HomePage products={products} onProductSelect={handleProductSelect} onNavigate={handleNavigate} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} />; break;
+                }
+                const showContainer = currentPage !== 'account' && currentPage !== 'login' && currentPage !== 'orders' && currentPage !== 'home';
+                return (
+                    <>
+                        <Header onNavigate={handleNavigate} cartItemsCount={cart.reduce((sum, item) => sum + item.quantity, 0)} user={user} onSignOut={handleSignOut} toggleTheme={toggleTheme} isDarkMode={theme === 'dark'} />
+                        {currentPage !== 'home' && showContainer && <div className="max-w-screen-xl mx-auto px-4 pt-8"><BackButton /></div>}
+                        {content}
+                    </>
+                );
+            };
+
+            if (loading) return <div className="flex justify-center items-center h-screen bg-gray-50 dark:bg-gray-900"><SpinnerIcon c="w-12 h-12" /></div>;
+
+            return (
+                <div className="bg-gray-50 dark:bg-gray-950 min-h-screen transition-colors duration-200">
+                    {renderPage()}
+                    {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
+                    {showGoToTop && <button onClick={goToTop} className="fixed bottom-8 right-8 bg-orange-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg" aria-label="Scroll to top"><ChevronUpIcon /></button>}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<React.StrictMode><App /></React.StrictMode>);
+</script>
+</body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

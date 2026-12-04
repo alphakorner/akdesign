@@ -1,0 +1,37 @@
+# AK DESIGN — COMPOSANT Menu de commandes avec recherche globale — PARTIE 2/4 (suite directe de comp-alphakorner-blocks-command-menu-04.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-command-menu-04-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+oreground)}.blk-gs-closex svg{width:17px;height:17px}.blk-gs-tabs{display:flex;gap:6px;padding:0 20px 10px;flex:none}.blk-gs-tab{border:0;background:transparent;color:var(--muted-foreground);border-radius:999px;padding:6px 13px;font-size:12.5px;cursor:pointer;font-family:var(--font)}.blk-gs-tab:hover{color:var(--foreground)}.blk-gs-tab.active{background:var(--muted);color:var(--foreground)}.blk-gs-list{flex:1;overflow-y:auto;padding-bottom:12px}.blk-gs-group-label{padding:8px 20px 4px;font-size:12.5px;color:var(--muted-foreground)}.blk-gs-row{display:flex;align-items:center;gap:11px;margin:0 12px;min-height:48px;padding:6px 10px;border-radius:12px;cursor:pointer}.blk-gs-row:hover,.blk-gs-row.sel{background:var(--muted)}.blk-gs-row .ic{width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--muted-foreground)}.blk-gs-row .ic svg{width:19px;height:19px}.blk-gs-row .ic.pdf{color:#ef4444}.blk-gs-row .txt{min-width:0;flex:1}.blk-gs-row .title{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.blk-gs-row .snippet{font-size:11.5px;color:var(--muted-foreground);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.blk-gs-row .date{flex:none;font-size:11.5px;color:var(--muted-foreground);padding-left:10px}.blk-gs-row mark{background:transparent;font-weight:700;color:var(--foreground)}.blk-gs-imggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:4px 20px 10px}.blk-gs-imgcell{aspect-ratio:1;border-radius:12px;cursor:pointer;box-shadow:0 0 0 1px var(--border)}.blk-gs-imgcell:hover{box-shadow:0 0 0 2px var(--ring)}.blk-gs-empty{padding:40px 10px;text-align:center;color:var(--muted-foreground);font-size:12.5px}
+</style></head>
+<body>
+<button class="blk-btn blk-btn-outline" id="themeToggle" type="button" style="position:absolute;top:24px;right:16px;" title="Basculer le theme">🌙</button>
+<div class="reui-wrap">
+<div class="reui-page-header"><h1>Menu de commandes avec recherche globale</h1><p>Recherche globale en modal : onglets de filtre par type (Tout, Discussions, Images, Documents, Projets), groupes « Ouverts recemment » et « Discussions recentes » a vide, grille d'images en mode filtre image, surlignage du texte trouve et bouton d'effacement.</p></div>
+<div class="reui-section">
+<h2>Recherche globale</h2>
+<p class="reui-section-desc">Ouvrez avec le bouton ou <span class="blk-kbd">Ctrl</span>+<span class="blk-kbd">K</span>. Sans recherche, retrouvez les discussions ouvertes recemment ; tapez pour filtrer par mot et par type.</p>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<button type="button" class="blk-btn blk-btn-outline" id="cmd04Open" style="height:36px;padding:0 16px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Rechercher <span class="blk-kbd" style="margin-left:8px;">Ctrl</span><span class="blk-kbd">K</span></button>
+</div>
+</div>
+<div class="blk-gs-overlay" id="cmd04Overlay">
+<div class="blk-gs-panel" role="dialog" aria-modal="true" aria-label="Recherche globale">
+<div class="blk-gs-top">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+<input id="cmd04Input" placeholder="Rechercher..." autocomplete="off">
+<button type="button" class="clear" id="cmd04Clear" style="display:none;">Effacer</button>
+<button type="button" class="blk-gs-closex" id="cmd04Close" aria-label="Fermer la recherche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
+<div class="blk-gs-tabs" id="cmd04Tabs" style="display:none;">
+<button type="button" class="blk-gs-tab active" data-f="all">Tout</button>
+<button type="button" class="blk-gs-tab" data-f="chat">Discussions</button>
+<button type="button" class="blk-gs-tab" data-f="image">Images</button>
+<button type="button" class="blk-gs-tab" data-f="document">Documents</button>
+<button type="button" class="blk-gs-tab" data-f="project">Projets</button>
+</div>
+<div class="blk-gs-list" id="cmd04List"></div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-command-menu-04-p3.txt

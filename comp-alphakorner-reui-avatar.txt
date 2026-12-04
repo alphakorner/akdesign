@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Avatar & groupe — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-avatar-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Avatar & groupe
 # id : AlphaKorner/reui-avatar
 # catégorie : cartes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant avatar autonome en HTML/CSS/JS vanilla, sans dépendance. Il doit couvrir 3 tailles (sm, default, lg), 2 formes (cercle et carré arrondi), une image avec repli automatique sur des initiales si l'image ne charge pas, un badge de statut positionné en bas à droite avec 4 couleurs (en ligne = vert, absent = orange, occupé = rouge, hors ligne = gris), des fallbacks avec fond et texte de couleur assortie (façon pastille colorée), un groupe d'avatars superposés avec chevauchement (-space) et bordure de séparation, un badge de compteur « +N » en fin de groupe pour les membres supplémentaires, ainsi que des compositions notables : avatar dans un bouton (façon chip @pseudo), pilule « Trusted by 100K+ » avec groupe d'avatars, et avatar + nom/rôle dans une carte membre. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -38,84 +46,5 @@
 </div>
 </div>
 <div class="reui-panel" style="display:flex;justify-content:center;">
-<span class="cn-avatar av-sz-default" id="live-avatar">
-<img src="https://i.pravatar.cc/96?img=32" alt="Michael Rodriguez">
-<span class="cn-avatar-badge status-online" id="live-badge"></span>
-</span>
-</div>
-</div>
-<div class="reui-section">
-<h2>Tailles × formes</h2>
-<div class="reui-panel" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;" id="matrix"></div>
-</div>
-<div class="reui-section">
-<h2>Cas d'usage notables</h2>
-<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
-<div class="reui-grid-3" id="cas-usage-grid">
-<div class="reui-panel reui-variant-block" data-variant-name="Statuts (4 couleurs)"><div class="reui-mini-label">Statuts (4 couleurs)</div>
-<div class="reui-variant-demo"><div style="display:flex;gap:12px;">
-<span class="cn-avatar av-sz-default shape-square"><img src="https://i.pravatar.cc/96?img=5"><span class="cn-avatar-badge status-online"></span></span>
-<span class="cn-avatar av-sz-default shape-square"><img src="https://i.pravatar.cc/96?img=6"><span class="cn-avatar-badge status-away"></span></span>
-<span class="cn-avatar av-sz-default shape-square"><img src="https://i.pravatar.cc/96?img=7"><span class="cn-avatar-badge status-busy"></span></span>
-<span class="cn-avatar av-sz-default shape-square"><img src="https://i.pravatar.cc/96?img=8"><span class="cn-avatar-badge status-offline"></span></span>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Statuts</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-panel reui-variant-block" data-variant-name="Fallback initiales colorées"><div class="reui-mini-label">Fallback initiales colorées</div>
-<div class="reui-variant-demo"><div style="display:flex;gap:10px;">
-<span class="cn-avatar av-sz-default" style="background:#dbeafe;border-color:#bfdbfe;"><span class="fb" style="color:#1d4ed8;">AB</span></span>
-<span class="cn-avatar av-sz-default" style="background:#fee2e2;border-color:#fecaca;"><span class="fb" style="color:#b91c1c;">DV</span></span>
-<span class="cn-avatar av-sz-default" style="background:#dcfce7;border-color:#bbf7d0;"><span class="fb" style="color:#15803d;">SB</span></span>
-<span class="cn-avatar av-sz-default" style="background:#fae8ff;border-color:#f5d0fe;"><span class="fb" style="color:#a21caf;">DB</span></span>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Fallback initiales</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-panel reui-variant-block" data-variant-name="Groupe avec compteur +N"><div class="reui-mini-label">Groupe avec compteur +N</div>
-<div class="reui-variant-demo"><div class="cn-avatar-group">
-<span class="cn-avatar av-sz-default"><img src="https://i.pravatar.cc/96?img=1"></span>
-<span class="cn-avatar av-sz-default"><img src="https://i.pravatar.cc/96?img=2"></span>
-<span class="cn-avatar av-sz-default"><img src="https://i.pravatar.cc/96?img=3"></span>
-<span class="cn-avatar-group-count av-sz-default">+5</span>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Groupe +N</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-panel reui-variant-block" data-variant-name="Pilule « Trusted by »"><div class="reui-mini-label">Pilule « Trusted by »</div>
-<div class="reui-variant-demo"><div style="display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:999px;padding:6px 12px 6px 6px;">
-<div class="cn-avatar-group">
-<span class="cn-avatar av-sz-sm"><img src="https://i.pravatar.cc/60?img=11"></span>
-<span class="cn-avatar av-sz-sm"><img src="https://i.pravatar.cc/60?img=12"></span>
-<span class="cn-avatar av-sz-sm"><img src="https://i.pravatar.cc/60?img=13"></span>
-<span class="cn-avatar av-sz-sm"><img src="https://i.pravatar.cc/60?img=14"></span>
-</div>
-<span style="font-size:12px;color:var(--muted-foreground);">Utilisé par <b style="color:var(--foreground);">100K+</b> personnes</span>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Trusted by</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-panel reui-variant-block" data-variant-name="Avatar dans un bouton"><div class="reui-mini-label">Avatar dans un bouton</div>
-<div class="reui-variant-demo"><button class="reui-btn"><span class="cn-avatar av-sz-sm"><img src="https://i.pravatar.cc/60?img=15"></span> @brice</button></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Dans un bouton</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-panel reui-variant-block" data-variant-name="Avatar dans une carte membre"><div class="reui-mini-label">Avatar dans une carte membre</div>
-<div class="reui-variant-demo"><div style="display:flex;align-items:center;gap:10px;">
-<span class="cn-avatar av-sz-lg"><img src="https://i.pravatar.cc/96?img=25"><span class="cn-avatar-badge status-online"></span></span>
-<div><div style="font-weight:600;font-size:13px;">Sarah Chen</div><div style="font-size:12px;color:var(--muted-foreground);">Product Designer</div></div>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Carte membre</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
-</div><script>(function(){"use strict";var SIZES=["sm","default","lg"],SHAPES=["circle","square"],IMGS=[32,44,50,60],i=0;function pravatar(){return i++,"https://i.pravatar.cc/96?img="+(IMGS[i%IMGS.length]+i*3%50)}var live=document.getElementById("live-avatar");function render(){var s=document.getElementById("ctl-size").value,shape=document.getElementById("ctl-shape").value,status=document.getElementById("ctl-status").value,src=document.getElementById("ctl-src").value;live.className="cn-avatar av-sz-"+s+(shape==="square"?" shape-square":"");var inner=src==="image"?'<img src="https://i.pravatar.cc/96?img=32" alt="">':'<span class="fb">MR</span>',badge=status==="none"?"":'<span class="cn-avatar-badge status-'+status+'"></span>';live.innerHTML=inner+badge}["ctl-size","ctl-shape","ctl-status","ctl-src"].forEach(function(id){document.getElementById(id).addEventListener("change",render)}),render();var m=document.getElementById("matrix");SHAPES.forEach(function(shape){SIZES.forEach(function(s){var wrap=document.createElement("div");wrap.style.textAlign="center";var av=document.createElement("span");av.className="cn-avatar av-sz-"+s+(shape==="square"?" shape-square":""),av.innerHTML='<img src="'+pravatar()+'" alt="">';var label=document.createElement("div");label.style.fontSize="10.5px",label.style.color="var(--muted-foreground)",label.style.marginTop="6px",label.textContent=s+" / "+shape,wrap.appendChild(av),wrap.appendChild(label),m.appendChild(wrap)})});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant avatar autonome en HTML/CSS/JS vanilla, sans dépendance. Il doit couvrir 3 tailles (sm, default, lg), 2 formes (cercle et carré arrondi), une image avec repli automatique sur des initiales si l'image ne charge pas, un badge de statut positionné en bas à droite avec 4 couleurs (en ligne = vert, absent = orange, occupé = rouge, hors ligne = gris), des fallbacks avec fond et texte de couleur assortie (façon pastille colorée), un groupe d'avatars superposés avec chevauchement (-space) et bordure de séparation, un badge de compteur « +N » en fin de groupe pour les membres supplémentaires, ainsi que des compositions notables : avatar dans un bouton (façon chip @pseudo), pilule « Trusted by 100K+ » avec groupe d'avatars, et avatar + nom/rôle dans une carte membre. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-avatar-p2.txt

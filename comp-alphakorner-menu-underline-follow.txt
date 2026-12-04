@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Soulignement élastique — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-menu-underline-follow-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Soulignement élastique
 # id : AlphaKorner/menu-underline-follow
 # catégorie : navigation
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une barre de navigation dans une carte sombre (#0a0a0c, bordure rgba(255,255,255,.08), radius 22px) avec 5 liens gris #8b8f9a. Un unique soulignement de 3px en dégradé #7cf4c4→#5aa8ff avec lueur suit le survol et le focus : ses bords gauche et droit sont animés séparément (0,28 s pour le bord qui mène, 0,55 s pour celui qui suit, cubic-bezier(.3,1.35,.45,1)), ce qui l'étire comme un élastique selon le sens du déplacement. Un halo flou suit aussi. En quittant le menu il revient sur le lien aria-current ; un clic change la page active et anime le titre de l'aperçu en dessous. Recalcul au redimensionnement et au chargement des polices. Mobile : liens répartis sur toute la largeur. focus-visible bleu, prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -39,11 +47,5 @@
 <p>Survolez les liens : le soulignement s'étire vers la cible puis se rétracte, comme un élastique. Il revient sur la page active quand la souris quitte le menu.</p>
 </section>
 </div>
-</main><script>(function(){var nav=document.getElementById("ak-uf-nav"),line=document.getElementById("ak-uf-line"),links=[].slice.call(nav.querySelectorAll(".ak-uf-link")),content=document.getElementById("ak-uf-content"),cur=0,lastL=null;function moveTo(el){var n=nav.getBoundingClientRect(),r=el.getBoundingClientRect(),pad=Math.min(14,r.width*.18),l=r.left-n.left+pad,rr=n.right-r.right+pad;lastL!==null&&line.classList.toggle("to-left",l<lastL),lastL=l,nav.style.setProperty("--ak-uf-l",l+"px"),nav.style.setProperty("--ak-uf-r",rr+"px"),links.forEach(function(a){a.classList.toggle("is-hot",a===el)})}function home(){moveTo(links[cur]),links.forEach(function(a){a.classList.remove("is-hot")})}function setActive(i){links.forEach(function(a2,k){k===i?a2.setAttribute("aria-current","page"):a2.removeAttribute("aria-current")}),cur=i;var a=links[i];content.innerHTML="<small>"+a.dataset.k+'</small><h1 class="is-swap">'+a.dataset.t+"</h1>"}links.forEach(function(a,i){a.addEventListener("mouseenter",function(){moveTo(a)}),a.addEventListener("focus",function(){moveTo(a)}),a.addEventListener("click",function(e){e.preventDefault(),setActive(i),moveTo(a)})}),nav.addEventListener("mouseleave",home),nav.addEventListener("focusout",function(e){nav.contains(e.relatedTarget)||home()}),addEventListener("resize",home),line.style.transition="none",home(),line.offsetWidth,line.style.transition="",document.fonts&&document.fonts.ready&&document.fonts.ready.then(home),setTimeout(function(){nav.matches(":hover")||(setActive(2),moveTo(links[2]),links[2].classList.remove("is-hot"))},900)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une barre de navigation dans une carte sombre (#0a0a0c, bordure rgba(255,255,255,.08), radius 22px) avec 5 liens gris #8b8f9a. Un unique soulignement de 3px en dégradé #7cf4c4→#5aa8ff avec lueur suit le survol et le focus : ses bords gauche et droit sont animés séparément (0,28 s pour le bord qui mène, 0,55 s pour celui qui suit, cubic-bezier(.3,1.35,.45,1)), ce qui l'étire comme un élastique selon le sens du déplacement. Un halo flou suit aussi. En quittant le menu il revient sur le lien aria-current ; un clic change la page active et anime le titre de l'aperçu en dessous. Recalcul au redimensionnement et au chargement des polices. Mobile : liens répartis sur toute la largeur. focus-visible bleu, prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-menu-underline-follow-p2.txt

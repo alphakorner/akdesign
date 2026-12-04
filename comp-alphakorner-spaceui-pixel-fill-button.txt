@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Bouton à remplissage pixellisé — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-pixel-fill-button-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Bouton à remplissage pixellisé
 # id : AlphaKorner/spaceui-pixel-fill-button
 # catégorie : boutons
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de bouton autonome (HTML/CSS/JS vanilla, sans dépendance) avec un effet de remplissage progressif par pixellisation au survol : au passage du pointeur, une grille de petits carrés se dessine sur un <canvas> en partant du point d'entrée du curseur et se propage en vague vers les bords du bouton (tri des pixels par distance avec un peu d'aléatoire pour un effet organique), puis se retire de la même façon à la sortie. Le texte du bouton doit transiter en fondu + flou entre son état normal et un état « survolé » avec une couleur de texte différente, caractère par caractère avec un léger décalage temporel. Prévoit plusieurs variantes de couleur/bordure (default, primary, outline, secondary, destructive, ghost), plusieurs tailles, et le respect de prefers-reduced-motion (aucune animation, remplissage instantané). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -122,22 +130,5 @@ body{background:var(--background);color:var(--foreground);font-family:var(--font
 </select>
 </div>
 <div class="reui-control"><label>Taille pixel</label>
-<select id="ctl-pixel"><option value="3">3px</option><option value="4" selected>4px</option><option value="6">6px</option><option value="9">9px</option></select>
-</div>
-</div>
-<div class="reui-panel" style="display:flex;justify-content:center;">
-<button class="su-pixel-btn v-default sz-default" id="live-pixel-btn" data-text="Découvrir Alpha OS"></button>
-</div>
-</div>
-<div class="reui-section">
-<h2>Galerie</h2>
-<div class="reui-panel su-pixel-demo-row" id="pixel-gallery"></div>
-</div>
-</div><script>(function(){"use strict";var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;function buildLabel(text){var wrap=document.createDocumentFragment(),base=document.createElement("span");base.className="su-pixel-label base";var hover=document.createElement("span");return hover.className="su-pixel-label hover",Array.from(text).forEach(function(ch,i){var c1=document.createElement("span");c1.className="ch",c1.style.transitionDelay=i*12+"ms",c1.textContent=ch===" "?"\xA0":ch,base.appendChild(c1);var c2=document.createElement("span");c2.className="ch",c2.style.transitionDelay=i*12+"ms",c2.textContent=ch===" "?"\xA0":ch,hover.appendChild(c2)}),wrap.appendChild(base),wrap.appendChild(hover),wrap}function PixelFillButton(btn,opts){opts=opts||{};var pixelColor=opts.color||"#ffe9a8",pixelSize=opts.pixelSize||4,canvas=document.createElement("canvas");btn.insertBefore(canvas,btn.firstChild);var ctx=canvas.getContext("2d"),srText=document.createElement("span");srText.className="sr-only",srText.style.cssText="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);",srText.textContent=btn.getAttribute("data-text")||btn.textContent,btn.appendChild(srText),btn.appendChild(buildLabel(btn.getAttribute("data-text")||""));var points=[],raf=null,progress=0;function syncSize(){var dpr=Math.min(window.devicePixelRatio||1,2),w=btn.offsetWidth,h=btn.offsetHeight;canvas.width=w*dpr,canvas.height=h*dpr}syncSize(),window.ResizeObserver&&new ResizeObserver(syncSize).observe(btn);function draw(limit){var dpr=Math.min(window.devicePixelRatio||1,2);ctx.clearRect(0,0,canvas.width,canvas.height),ctx.fillStyle=pixelColor;for(var size=pixelSize*dpr,i=0;i<limit&&i<points.length;i++){var p=points[i];ctx.fillRect(p.x*dpr,p.y*dpr,size,size)}}function animateTo(target,duration){cancelAnimationFrame(raf);var start=progress,t0=performance.now();if(reduceMotion){progress=target,draw(Math.floor(progress));return}function step(now){var t=Math.min(1,(now-t0)/duration),eased=1-Math.pow(1-t,3);progress=start+(target-start)*eased,draw(Math.floor(progress)),t<1&&(raf=requestAnimationFrame(step))}raf=requestAnimationFrame(step)}function onEnter(e){syncSize();var rect=btn.getBoundingClientRect(),ox=(e.clientX!==void 0?e.clientX:rect.left+rect.width/2)-rect.left,oy=(e.clientY!==void 0?e.clientY:rect.top+rect.height/2)-rect.top,cols=Math.ceil(btn.offsetWidth/pixelSize),rows=Math.ceil(btn.offsetHeight/pixelSize);points=[];for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var x=c*pixelSize,y=r*pixelSize,dx=x-ox,dy=y-oy;points.push({x,y,d:Math.sqrt(dx*dx+dy*dy)+(Math.random()-.5)*6})}points.sort(function(a,b){return a.d-b.d}),btn.classList.add("is-hover"),animateTo(points.length,380)}function onLeave(){btn.classList.remove("is-hover"),animateTo(0,300),setTimeout(function(){btn.classList.contains("is-hover")||ctx.clearRect(0,0,canvas.width,canvas.height)},320)}btn.addEventListener("pointerenter",onEnter),btn.addEventListener("pointerleave",onLeave)}var live=document.getElementById("live-pixel-btn");PixelFillButton(live,{color:"#ffe9a8",pixelSize:4});function applyLiveClasses(){var v=document.getElementById("ctl-variant").value,s=document.getElementById("ctl-size").value;live.className="su-pixel-btn v-"+v+" sz-"+s+(live.classList.contains("is-hover")?" is-hover":"")}["ctl-variant","ctl-size"].forEach(function(id){document.getElementById(id).addEventListener("change",applyLiveClasses)}),applyLiveClasses();function rebuildLive(){var color=document.getElementById("ctl-color").value,pixelSize=parseInt(document.getElementById("ctl-pixel").value,10),text=live.getAttribute("data-text");live.innerHTML="",applyLiveClasses(),PixelFillButton(live,{color,pixelSize})}document.getElementById("ctl-color").addEventListener("change",rebuildLive),document.getElementById("ctl-pixel").addEventListener("change",rebuildLive);var gallery=document.getElementById("pixel-gallery"),demos=[{v:"default",t:"Explorer"},{v:"primary",t:"Commencer"},{v:"outline",t:"En savoir plus"},{v:"secondary",t:"Nos services"},{v:"destructive",t:"Supprimer"},{v:"ghost",t:"Annuler"}];demos.forEach(function(d){var b=document.createElement("button");b.className="su-pixel-btn v-"+d.v+" sz-default",b.setAttribute("data-text",d.t),gallery.appendChild(b),PixelFillButton(b,{color:"#ffe9a8",pixelSize:4})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de bouton autonome (HTML/CSS/JS vanilla, sans dépendance) avec un effet de remplissage progressif par pixellisation au survol : au passage du pointeur, une grille de petits carrés se dessine sur un <canvas> en partant du point d'entrée du curseur et se propage en vague vers les bords du bouton (tri des pixels par distance avec un peu d'aléatoire pour un effet organique), puis se retire de la même façon à la sortie. Le texte du bouton doit transiter en fondu + flou entre son état normal et un état « survolé » avec une couleur de texte différente, caractère par caractère avec un léger décalage temporel. Prévoit plusieurs variantes de couleur/bordure (default, primary, outline, secondary, destructive, ghost), plusieurs tailles, et le respect de prefers-reduced-motion (aucune animation, remplissage instantané). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-pixel-fill-button-p2.txt

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Section chiffres clés — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-box-stats-chiffres-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Section chiffres clés
 # id : AlphaKorner/box-stats-chiffres
 # catégorie : conteneurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une section statistiques en deux colonnes (intro 1fr, grille 1.6fr) : intro avec surtitre cyan #22d3ee précédé d'un trait, titre, texte et logos fictifs. Grille 2×2 de cellules #101114 rayon 22px avec liseré supérieur dégradé coloré. Chaque cellule : grand nombre (38–56px, dégradé blanc → gris, chiffres tabulaires) compté de 0 à la valeur en 1,7s easeOutExpo au format fr-FR quand la section entre dans l'écran (IntersectionObserver), libellé, puis visuel : sparkline qui se trace, 20 segments qui s'allument en lime #a3e635, avatars qui glissent en cascade, 5 étoiles ambre remplies par clip-path jusqu'à 4,9. Hover -3px, focus-visible cyan, reduced-motion affiche les valeurs finales. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -46,11 +54,5 @@
 <div class="ak-bxn__viz"><div class="ak-bxn__stars" aria-hidden="true"></div></div>
 </li>
 </ul>
-</section><script>(function(){for(var root=document.querySelector(".ak-bxn"),reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches,seg=root.querySelector(".ak-bxn__seg"),i=0;i<20;i++){var s=document.createElement("i");s.style.setProperty("--n",i),i<19.6&&(s.className="on"),seg.appendChild(s)}for(var st=root.querySelector(".ak-bxn__stars"),P="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9l1.2-6.9-5-4.8 6.9-.9z",k=0;k<5;k++)st.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 24 24" style="--n:'+k+(k===4?";--cut:10%":"")+'"><path d="'+P+'" style="fill:rgba(255,255,255,.1);clip-path:none"/><path d="'+P+'"/></svg>');var fmt=function(v,d){return v.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d})};function run(){root.classList.add("is-in"),root.querySelectorAll("[data-to]").forEach(function(el){var to=parseFloat(el.dataset.to),d=+(el.dataset.dec||0),t0=null,dur=1700;if(reduce){el.textContent=fmt(to,d);return}(function step(t){t0||(t0=t);var p=Math.min(1,(t-t0)/dur),e=p===1?1:1-Math.pow(2,-10*p);el.textContent=fmt(to*e,d),p<1&&requestAnimationFrame(step)})(performance.now())})}if("IntersectionObserver"in window){var io=new IntersectionObserver(function(en){en[0].isIntersecting&&(io.disconnect(),setTimeout(run,150))},{threshold:.25});io.observe(root)}else run()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une section statistiques en deux colonnes (intro 1fr, grille 1.6fr) : intro avec surtitre cyan #22d3ee précédé d'un trait, titre, texte et logos fictifs. Grille 2×2 de cellules #101114 rayon 22px avec liseré supérieur dégradé coloré. Chaque cellule : grand nombre (38–56px, dégradé blanc → gris, chiffres tabulaires) compté de 0 à la valeur en 1,7s easeOutExpo au format fr-FR quand la section entre dans l'écran (IntersectionObserver), libellé, puis visuel : sparkline qui se trace, 20 segments qui s'allument en lime #a3e635, avatars qui glissent en cascade, 5 étoiles ambre remplies par clip-path jusqu'à 4,9. Hover -3px, focus-visible cyan, reduced-motion affiche les valeurs finales. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-box-stats-chiffres-p2.txt

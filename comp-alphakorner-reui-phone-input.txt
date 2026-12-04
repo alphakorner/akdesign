@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Champ téléphone — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-phone-input-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Champ téléphone
 # id : AlphaKorner/reui-phone-input
 # catégorie : formulaires
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant "Phone Input" autonome (HTML/CSS/JS vanilla, sans dépendance, remplaçant react-phone-number-input) inspiré du design system shadcn/reui : un champ téléphone composé d'un bouton drapeau à gauche (accolé à l'input, sans bordure entre les deux) qui ouvre une petite fenêtre de sélection de pays avec un champ de recherche filtrant en direct et une liste scrollable (drapeau + nom du pays + indicatif +XX), pour au moins France, États-Unis, Royaume-Uni, Allemagne et Espagne ; la sélection d'un pays met à jour le drapeau affiché et pré-remplit l'indicatif dans le champ si celui-ci est vide. Fournis 3 tailles (sm/default/lg via une prop "variant"), la fermeture de la liste au clic extérieur ou à Échap, et les états disabled, readOnly et aria-invalid (bordure rouge sur le bouton pays et l'input). Ajoute un explorateur en direct (taille, état, pays par défaut) et une grille de cas d'usage : taille par défaut avec un numéro US pré-rempli, taille sm avec le Royaume-Uni, taille lg avec la France, champ désactivé, champ en lecture seule avec valeur, et champ invalide. Respecte l'accessibilité et prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -34,78 +42,5 @@
 <option value="default">default</option>
 <option value="disabled">disabled</option>
 <option value="readonly">readOnly</option>
-<option value="invalid">aria-invalid</option>
-</select>
-</div>
-<div class="reui-control">
-<label>Pays par défaut</label>
-<select id="ctl-country"><option value="FR">France</option><option value="US">États-Unis</option><option value="GB">Royaume-Uni</option><option value="DE">Allemagne</option><option value="ES">Espagne</option></select>
-</div>
-</div>
-<div class="reui-panel" style="min-height:220px;align-items:flex-start;">
-<div id="phone-input-live"></div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Cas d'usage notables</h2>
-<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
-<div class="reui-grid-2" id="cas-usage-grid">
-<div class="reui-variant-block" data-variant-name="Défaut (US)" data-phone-opts='{"size":"default","country":"US","value":"+12125551234"}'>
-<div class="reui-demo-label">Défaut (US)</div>
-<div class="reui-variant-demo"><div class="phone-static" data-country="US" data-value="+12125551234"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Défaut (US)</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Petit (sm), Royaume-Uni" data-phone-opts='{"size":"sm","country":"GB","value":""}'>
-<div class="reui-demo-label">Petit (sm), Royaume-Uni</div>
-<div class="reui-variant-demo"><div class="phone-static" data-size="sm" data-country="GB" data-value=""></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Petit (sm)</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Grand (lg), France" data-phone-opts='{"size":"lg","country":"FR","value":""}'>
-<div class="reui-demo-label">Grand (lg), France</div>
-<div class="reui-variant-demo"><div class="phone-static" data-size="lg" data-country="FR" data-value=""></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Grand (lg)</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Désactivé" data-phone-opts='{"size":"default","country":"FR","value":"","disabled":true}'>
-<div class="reui-demo-label">Désactivé</div>
-<div class="reui-variant-demo"><div class="phone-static" data-country="FR" data-value="" data-disabled="true"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Désactivé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Lecture seule" data-phone-opts='{"size":"default","country":"US","value":"+12125551234","readonly":true}'>
-<div class="reui-demo-label">Lecture seule</div>
-<div class="reui-variant-demo"><div class="phone-static" data-country="US" data-value="+12125551234" data-readonly="true"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Lecture seule</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Invalide" data-phone-opts='{"size":"default","country":"FR","value":"","invalid":true}'>
-<div class="reui-demo-label">Invalide</div>
-<div class="reui-variant-demo"><div class="phone-static" data-country="FR" data-value="" data-invalid="true"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Invalide</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
-</div><script>(function(){"use strict";var COUNTRIES=[{code:"FR",name:"France",dial:"33",flag:"\u{1F1EB}\u{1F1F7}"},{code:"US",name:"\xC9tats-Unis",dial:"1",flag:"\u{1F1FA}\u{1F1F8}"},{code:"GB",name:"Royaume-Uni",dial:"44",flag:"\u{1F1EC}\u{1F1E7}"},{code:"DE",name:"Allemagne",dial:"49",flag:"\u{1F1E9}\u{1F1EA}"},{code:"ES",name:"Espagne",dial:"34",flag:"\u{1F1EA}\u{1F1F8}"}],GLOBE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>',CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';function byCode(code){for(var i=0;i<COUNTRIES.length;i++)if(COUNTRIES[i].code===code)return COUNTRIES[i];return COUNTRIES[0]}var idCounter=0;function buildPhoneInput(opts){idCounter++;var uid="pi-"+idCounter,country=byCode(opts.country||"FR"),size=opts.size||"default",disabled=!!opts.disabled,readOnly=!!opts.readonly,invalid=!!opts.invalid,value=opts.value||"",root=document.createElement("div");root.className="cn-phone-input",root.setAttribute("data-size",size),disabled&&root.setAttribute("data-disabled","true"),invalid&&root.setAttribute("data-invalid","true"),root.style.position="relative",root.innerHTML='<button type="button" class="cn-phone-country-trigger" data-trigger '+(disabled?"disabled":"")+'><span class="flag">'+country.flag+"</span>"+CHEV+'</button><input class="cn-phone-input-field" data-field type="tel" placeholder="Entrez un num\xE9ro de t\xE9l\xE9phone" value="'+(value?escapeAttr(formatValue(country,value)):"")+'" '+(disabled?"disabled":"")+(readOnly?" readonly":"")+(invalid?' aria-invalid="true"':"")+'><div class="cn-phone-popover" data-popover><input class="cn-phone-search" data-search placeholder="ex. France" ><div class="cn-phone-list" data-list></div></div>';var trigger=root.querySelector("[data-trigger]"),field=root.querySelector("[data-field]"),popover=root.querySelector("[data-popover]"),search=root.querySelector("[data-search]"),list=root.querySelector("[data-list]"),current=country;function escapeAttr(s){var d=document.createElement("div");return d.textContent=s,d.innerHTML}function formatValue(c,v){return v&&v.indexOf("+")===0,v}function renderList(filter){var q=(filter||"").toLowerCase(),filtered=COUNTRIES.filter(function(c){return c.name.toLowerCase().indexOf(q)!==-1});if(!filtered.length){list.innerHTML='<div class="cn-phone-empty">Aucun pays trouv\xE9.</div>';return}list.innerHTML=filtered.map(function(c){return'<div class="cn-phone-option" data-value="'+c.code+'"><span class="flag">'+c.flag+'</span><span class="name">'+c.name+'</span><span class="code">+'+c.dial+"</span></div>"}).join("")}function openPopover(){disabled||readOnly||(renderList(""),popover.setAttribute("data-open","true"),search.value="",setTimeout(function(){search.focus()},0))}function closePopover(){popover.setAttribute("data-open","false")}return trigger.addEventListener("click",function(e){e.stopPropagation();var isOpen=popover.getAttribute("data-open")==="true";document.querySelectorAll('.cn-phone-popover[data-open="true"]').forEach(function(p){p.setAttribute("data-open","false")}),isOpen||openPopover()}),search.addEventListener("input",function(){renderList(search.value)}),list.addEventListener("click",function(e){var opt=e.target.closest("[data-value]");opt&&(current=byCode(opt.getAttribute("data-value")),trigger.querySelector(".flag").textContent=current.flag,(!field.value||/^\+\d*$/.test(field.value))&&(field.value="+"+current.dial+" "),closePopover(),field.focus())}),document.addEventListener("click",function(e){root.contains(e.target)||closePopover()}),document.addEventListener("keydown",function(e){e.key==="Escape"&&closePopover()}),root}var sizeSel=document.getElementById("ctl-size"),stateSel=document.getElementById("ctl-state"),countrySel=document.getElementById("ctl-country"),mount=document.getElementById("phone-input-live");function renderLive(){mount.innerHTML="";var state=stateSel.value,el=buildPhoneInput({size:sizeSel.value,country:countrySel.value,disabled:state==="disabled",readonly:state==="readonly",invalid:state==="invalid",value:state==="readonly"?"+"+byCode(countrySel.value).dial+" 6 00 00 00 00":""});mount.appendChild(el)}[sizeSel,stateSel,countrySel].forEach(function(el){el.addEventListener("change",renderLive)}),renderLive(),document.querySelectorAll(".phone-static").forEach(function(container){var el=buildPhoneInput({size:container.getAttribute("data-size")||"default",country:container.getAttribute("data-country")||"FR",value:container.getAttribute("data-value")||"",disabled:container.getAttribute("data-disabled")==="true",readonly:container.getAttribute("data-readonly")==="true",invalid:container.getAttribute("data-invalid")==="true"});container.appendChild(el)});var PHONE_ENGINE_JS="var COUNTRIES="+JSON.stringify(COUNTRIES)+`;
-var CHEV=`+JSON.stringify(CHEV)+`;
-var idCounter=0;
-function byCode(code){ for(var i=0;i<COUNTRIES.length;i++) if(COUNTRIES[i].code===code) return COUNTRIES[i]; return COUNTRIES[0]; }
-`+buildPhoneInput.toString();function standaloneVariantDoc(name,opts){var fullCss=document.querySelector("style").textContent,mountScript=`(function(){
-"use strict";
-`+PHONE_ENGINE_JS+`
-var el = buildPhoneInput(`+JSON.stringify(opts)+`);
-document.getElementById("phone-mount").appendChild(el);
-})();`;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-<div id="phone-mount"></div>
-<script>
-`+mountScript+`
-<\/script>
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),opts=JSON.parse(block.getAttribute("data-phone-opts")),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,opts)});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant "Phone Input" autonome (HTML/CSS/JS vanilla, sans dépendance, remplaçant react-phone-number-input) inspiré du design system shadcn/reui : un champ téléphone composé d'un bouton drapeau à gauche (accolé à l'input, sans bordure entre les deux) qui ouvre une petite fenêtre de sélection de pays avec un champ de recherche filtrant en direct et une liste scrollable (drapeau + nom du pays + indicatif +XX), pour au moins France, États-Unis, Royaume-Uni, Allemagne et Espagne ; la sélection d'un pays met à jour le drapeau affiché et pré-remplit l'indicatif dans le champ si celui-ci est vide. Fournis 3 tailles (sm/default/lg via une prop "variant"), la fermeture de la liste au clic extérieur ou à Échap, et les états disabled, readOnly et aria-invalid (bordure rouge sur le bouton pays et l'input). Ajoute un explorateur en direct (taille, état, pays par défaut) et une grille de cas d'usage : taille par défaut avec un numéro US pré-rempli, taille sm avec le Royaume-Uni, taille lg avec la France, champ désactivé, champ en lecture seule avec valeur, et champ invalide. Respecte l'accessibilité et prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-phone-input-p2.txt

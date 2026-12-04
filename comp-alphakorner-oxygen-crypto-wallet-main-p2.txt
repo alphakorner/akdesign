@@ -1,0 +1,110 @@
+# AK DESIGN — COMPOSANT Écran principal de wallet mobile — PARTIE 2/2 (suite directe de comp-alphakorner-oxygen-crypto-wallet-main.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+x;align-items:center;gap:12px}.oxy-wm-token-icon{display:flex;height:36px;width:36px;align-items:center;justify-content:center;border-radius:999px;font-weight:700;font-size:11.5px}.oxy-wm-token-icon.sol{background:#581c8780;border:1px solid rgba(107,33,168,.5);color:#d8b4fe}.oxy-wm-token-icon.usdc{background:#1e3a8a80;border:1px solid rgba(30,64,175,.5);color:#93c5fd}.oxy-wm-token-name{font-size:11.5px;font-weight:700;color:#fff;margin:0}.oxy-wm-token-sub{font-size:10.5px;color:#a1a1aa;margin:0}.oxy-wm-token-value{display:block;font-size:11.5px;font-weight:700;color:#fff;text-align:right}.oxy-wm-token-change{font-size:10.5px;font-weight:600;color:#60a5fa}.oxy-wm-footer{display:flex;align-items:center;gap:8px;padding:12px;background:#09090b;border-top:1px solid rgba(255,255,255,.06)}.oxy-wm-search{position:relative;flex:1}.oxy-wm-search svg{position:absolute;left:12px;top:10px;width:14px;height:14px;color:#71717a}.oxy-wm-search input{width:100%;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:#18181b;padding:6px 12px 6px 32px;font-size:11.5px;color:#e4e4e7;font-family:var(--font);outline:none}.oxy-wm-search input::placeholder{color:#71717a}.oxy-wm-search input:focus{border-color:#3f3f46}.oxy-wm-add-btn{display:flex;height:32px;width:32px;align-items:center;justify-content:center;border-radius:999px;background:#fff;color:#09090b;border:none;cursor:pointer;transition:background-color .15s ease,transform .1s ease}.oxy-wm-add-btn:hover{background:#d4d4d8}.oxy-wm-add-btn:active{transform:scale(.97)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Crypto Wallet Main</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/crypto-wallet-main.tsx</code> — écran principal d'un portefeuille crypto mobile : navigation à onglets avec pastille glissante, menu de sélection de compte animé, solde en gros caractères, liste de tokens et barre de recherche.</p>
+</div>
+<div class="reui-section">
+<h2>Aperçu interactif complet</h2>
+<div class="reui-panel" style="display:flex;justify-content:center;background:var(--muted);">
+<div class="oxy-wm-root" id="wm-root">
+<div class="oxy-wm-top">
+<div class="oxy-wm-logo">⚡</div>
+<nav class="oxy-wm-nav" id="wm-nav">
+<button type="button" class="active" data-tab="Home"><span class="oxy-wm-nav-pill" style="display:none;"></span><span>Home</span></button>
+<button type="button" data-tab="Trade"><span>Trade</span></button>
+<button type="button" data-tab="Predict"><span>Predict</span></button>
+<button type="button" data-tab="Explore"><span>Explore</span></button>
+</nav>
+<div class="oxy-wm-globe">🌐</div>
+</div>
+<div class="oxy-wm-body">
+<div class="oxy-wm-account-row">
+<button type="button" class="oxy-wm-account-btn" id="wm-account-btn" aria-expanded="false" aria-haspopup="true">
+<span id="wm-account-name">Mainnet Vault</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<div class="oxy-wm-account-menu" id="wm-account-menu" role="menu">
+<button type="button" class="selected" data-account="Mainnet Vault" role="menuitem">Mainnet Vault</button>
+<button type="button" data-account="Devnet Testing" role="menuitem">Devnet Testing</button>
+<button type="button" data-account="Staking Wallet" role="menuitem">Staking Wallet</button>
+</div>
+<div class="oxy-wm-balance">
+<span class="oxy-wm-balance-num">$24,850.50</span>
+</div>
+<div class="oxy-wm-balance-change">
+<span class="amt">+$142.80</span>
+<span class="pct">+2.45%</span>
+</div>
+</div>
+<div class="oxy-wm-sol-row">
+<div class="oxy-wm-sol-left">
+<div class="oxy-wm-sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></div>
+<span style="font-weight:600;font-size:11.5px;color:#e4e4e7;">Solana Balance</span>
+</div>
+<span style="font-weight:700;font-size:11.5px;color:#fff;">$0.00</span>
+</div>
+<div class="oxy-wm-tokens-head">
+<div class="oxy-wm-tokens-head-left">
+<span>Tokens</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+</div>
+</div>
+<div class="oxy-wm-token-list" id="wm-token-list">
+<div class="oxy-wm-token">
+<div class="oxy-wm-token-left">
+<div class="oxy-wm-token-icon sol">SOL</div>
+<div><p class="oxy-wm-token-name">Solana</p><p class="oxy-wm-token-sub">142.5 SOL</p></div>
+</div>
+<div style="text-align:right;">
+<span class="oxy-wm-token-value">$10,623.50</span>
+<span class="oxy-wm-token-change">+2.4%</span>
+</div>
+</div>
+<div class="oxy-wm-token">
+<div class="oxy-wm-token-left">
+<div class="oxy-wm-token-icon usdc">USDC</div>
+<div><p class="oxy-wm-token-name">USD Coin</p><p class="oxy-wm-token-sub">12,500 USDC</p></div>
+</div>
+<div style="text-align:right;">
+<span class="oxy-wm-token-value">$12,500.00</span>
+<span class="oxy-wm-token-change">+0.01%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="oxy-wm-footer">
+<div class="oxy-wm-search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+<input type="text" placeholder="Search tokens or dApps..." id="wm-search">
+</div>
+<button type="button" class="oxy-wm-add-btn" id="wm-add-btn" aria-label="Add">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+</div>
+</div>
+</div>
+<p style="text-align:center;font-size:11.5px;color:var(--muted-foreground);margin-top:12px;">Cliquez sur les onglets Home/Trade/Predict/Explore (pastille blanche qui glisse), sur le nom de compte (menu déroulant animé), ou tapez dans la recherche.</p>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-panel">
+<div class="reui-mini-label">Comportement des interactions</div>
+<ul style="font-size:12.5px;color:var(--muted-foreground);margin:0;padding-left:18px;">
+<li>La navigation par onglets utilise une pastille blanche unique qui se déplace en <code>transform</code> vers l'onglet actif (équivalent CSS de <code>layoutId</code> de Motion).</li>
+<li>Le menu de sélection de compte s'ouvre/se ferme avec une transition d'échelle + translation + fondu, et se ferme au clic extérieur.</li>
+<li>Chaque ligne de token a un effet <code>active:scale-95</code> et un survol de fond, reproduit ici en CSS pur.</li>
+</ul>
+</div>
+</div>
+<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</div><script>(function(){"use strict";var nav=document.getElementById("wm-nav"),navButtons=Array.prototype.slice.call(nav.querySelectorAll("button")),pill=document.createElement("div");pill.className="oxy-wm-nav-pill",navButtons[0].querySelector(".oxy-wm-nav-pill").remove(),navButtons[0].insertBefore(pill,navButtons[0].firstChild);function movePillTo(btn){var navRect=nav.getBoundingClientRect(),btnRect=btn.getBoundingClientRect(),offsetX=btnRect.left-navRect.left-4;pill.style.width=btnRect.width+"px",pill.style.height=btnRect.height+"px",pill.style.transform="translateX("+(btn.offsetLeft-navButtons[0].offsetLeft)+"px)",btn.insertBefore(pill,btn.firstChild),pill.style.transform="none"}navButtons.forEach(function(btn){btn.addEventListener("click",function(){navButtons.forEach(function(b){b.classList.toggle("active",b===btn)}),movePillTo(btn)})});var accountBtn=document.getElementById("wm-account-btn"),accountMenu=document.getElementById("wm-account-menu"),accountName=document.getElementById("wm-account-name"),menuOpen=!1;function setMenuOpen(open){menuOpen=open,accountMenu.classList.toggle("open",open),accountBtn.setAttribute("aria-expanded",open?"true":"false")}accountBtn.addEventListener("click",function(e){e.stopPropagation(),setMenuOpen(!menuOpen)}),accountMenu.querySelectorAll("button[data-account]").forEach(function(item){item.addEventListener("click",function(){accountName.textContent=item.dataset.account,accountMenu.querySelectorAll("button").forEach(function(b){b.classList.toggle("selected",b===item)}),setMenuOpen(!1)})}),document.addEventListener("click",function(e){menuOpen&&!accountMenu.contains(e.target)&&e.target!==accountBtn&&setMenuOpen(!1)}),document.addEventListener("keydown",function(e){e.key==="Escape"&&menuOpen&&setMenuOpen(!1)}),document.querySelectorAll(".oxy-wm-token").forEach(function(row){row.setAttribute("tabindex","0"),row.setAttribute("role","button")})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

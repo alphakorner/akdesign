@@ -1,0 +1,279 @@
+# AK DESIGN — SITE FLASH Egg Runner — Game UI — PARTIE 3/4 (suite directe de flash-mindset-changer-zypjzwp-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+  pointer-events: none; font-family: 'Inter', sans-serif;
+  z-index: 100;
+`;
+document.body.appendChild(uiContainer);
+
+// Score display
+const scoreDiv = document.createElement('div');
+scoreDiv.id = 'scoreDisplay';
+scoreDiv.style.cssText = `
+  position: absolute; top: 16px; left: 16px;
+  background: rgba(0,0,0,0.5); color: white;
+  padding: 10px 20px; border-radius: 12px;
+  font-size: 16px; backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+`;
+uiContainer.appendChild(scoreDiv);
+
+// Coin display
+const coinDiv = document.createElement('div');
+coinDiv.id = 'coinDisplay';
+coinDiv.style.cssText = `
+  position: absolute; top: 16px; right: 16px;
+  background: rgba(0,0,0,0.5); color: #FFD700;
+  padding: 10px 20px; border-radius: 12px;
+  font-size: 16px; backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,215,0,0.2);
+`;
+uiContainer.appendChild(coinDiv);
+
+// Start screen
+const startScreen = document.createElement('div');
+startScreen.id = 'startScreen';
+startScreen.style.cssText = `
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.4); backdrop-filter: blur(5px);
+  pointer-events: auto;
+`;
+startScreen.innerHTML = `
+  <div style="text-align: center;">
+    <div style="font-size: 48px; margin-bottom: 8px;">🥚</div>
+    <h1 style="color: white; font-size: 32px; margin: 0 0 8px 0; font-weight: 700;">蛋仔跑酷</h1>
+    <p style="color: rgba(255,255,255,0.7); font-size: 14px; margin: 0 0 24px 0;">Egg Party Runner</p>
+    <div style="
+      background: rgba(255,255,255,0.15); color: white; padding: 14px 40px;
+      border-radius: 12px; font-size: 18px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.2s;
+    " id="startBtn"
+    onmouseover="this.style.background='rgba(255,255,255,0.25)'"
+    onmouseout="this.style.background='rgba(255,255,255,0.15)'"
+    >点击开始</div>
+    <p style="color: rgba(255,255,255,0.5); font-size: 12px; margin-top: 16px;">
+      ← → 或 A/D 切换跑道 &nbsp;|&nbsp; ↑ 或 空格 跳跃
+    </p>
+  </div>
+`;
+uiContainer.appendChild(startScreen);
+
+// Game over screen
+const gameOverScreen = document.createElement('div');
+gameOverScreen.id = 'gameOverScreen';
+gameOverScreen.style.cssText = `
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(8px);
+  pointer-events: auto;
+`;
+uiContainer.appendChild(gameOverScreen);
+
+function showGameOver() {
+  gameState.bestScore = Math.max(gameState.bestScore, gameState.score);
+  gameOverScreen.style.display = 'flex';
+  gameOverScreen.innerHTML = `
+    <div style="text-align: center;">
+      <div style="font-size: 48px; margin-bottom: 8px;">😵</div>
+      <h1 style="color: white; font-size: 28px; margin: 0 0 16px 0;">游戏结束</h1>
+      <div style="color: rgba(255,255,255,0.8); font-size: 16px; margin-bottom: 8px;">
+        得分: <span style="color: #FFD700; font-weight: 700;">${gameState.score}</span>
+      </div>
+      <div style="color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 8px;">
+        金币: <span style="color: #FFD700;">${gameState.coinCount}</span>
+      </div>
+      <div style="color: rgba(255,255,255,0.5); font-size: 13px; margin-bottom: 24px;">
+        最高分: ${gameState.bestScore}
+      </div>
+      <div style="
+        background: rgba(255,255,255,0.15); color: white; padding: 14px 40px;
+        border-radius: 12px; font-size: 18px; cursor: pointer;
+        border: 1px solid rgba(255,255,255,0.2);
+      " id="restartBtn"
+      onmouseover="this.style.background='rgba(255,255,255,0.25)'"
+      onmouseout="this.style.background='rgba(255,255,255,0.15)'"
+      >再来一次</div>
+    </div>
+  `;
+  document.getElementById('restartBtn').addEventListener('click', restartGame);
+}
+
+function restartGame() {
+  // Remove old obstacles and coins
+  gameState.obstaclePool.forEach(o => scene.remove(o));
+  gameState.coinPool.forEach(c => scene.remove(c));
+  gameState.obstaclePool = [];
+  gameState.coinPool = [];
+
+  gameState.score = 0;
+  gameState.coinCount = 0;
+  gameState.speed = 0.15;
+  gameState.currentLane = 1;
+  gameState.targetX = 0;
+  gameState.isJumping = false;
+  gameState.jumpVelocity = 0;
+  gameState.jumpHeight = 0;
+  gameState.gameOver = false;
+  gameState.started = true;
+  gameState.distance = 0;
+
+  eggCharacter.position.set(0, 0, 0);
+  gameOverScreen.style.display = 'none';
+
+  nextSpawnZ = -15;
+  for (let z = -15; z > -100; z -= 5) {
+    spawnRow(z);
+  }
+  nextSpawnZ = -100;
+}
+
+// ============== INPUT ==============
+const keys = {};
+
+window.addEventListener('keydown', (e) => {
+  if (keys[e.code]) return;
+  keys[e.code] = true;
+
+  if (!gameState.started) {
+    gameState.started = true;
+    startScreen.style.display = 'none';
+    return;
+  }
+
+  if (gameState.gameOver) return;
+
+  if ((e.code === 'ArrowLeft' || e.code === 'KeyA') && gameState.currentLane > 0) {
+    gameState.currentLane--;
+    gameState.targetX = gameState.lanes[gameState.currentLane];
+  }
+  if ((e.code === 'ArrowRight' || e.code === 'KeyD') && gameState.currentLane < 2) {
+    gameState.currentLane++;
+    gameState.targetX = gameState.lanes[gameState.currentLane];
+  }
+  if ((e.code === 'ArrowUp' || e.code === 'Space') && !gameState.isJumping) {
+    gameState.isJumping = true;
+    gameState.jumpVelocity = 0.25;
+  }
+});
+
+window.addEventListener('keyup', (e) => {
+  keys[e.code] = false;
+});
+
+// Touch controls
+let touchStartX = 0;
+let touchStartY = 0;
+window.addEventListener('touchstart', (e) => {
+  if (!gameState.started) {
+    gameState.started = true;
+    startScreen.style.display = 'none';
+    return;
+  }
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+});
+
+window.addEventListener('touchend', (e) => {
+  if (gameState.gameOver) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+
+  if (Math.abs(dx) > Math.abs(dy)) {
+    if (dx > 40 && gameState.currentLane < 2) {
+      gameState.currentLane++;
+      gameState.targetX = gameState.lanes[gameState.currentLane];
+    } else if (dx < -40 && gameState.currentLane > 0) {
+      gameState.currentLane--;
+      gameState.targetX = gameState.lanes[gameState.currentLane];
+    }
+  } else {
+    if (dy < -40 && !gameState.isJumping) {
+      gameState.isJumping = true;
+      gameState.jumpVelocity = 0.25;
+    }
+  }
+});
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  gameState.started = true;
+  startScreen.style.display = 'none';
+});
+
+// ============== COLLISION ==============
+function checkCollisions() {
+  const eggPos = eggCharacter.position;
+  const eggRadius = 0.4;
+
+  // Check obstacles
+  for (const obs of gameState.obstaclePool) {
+    if (!obs.userData.active) continue;
+    const dist = eggPos.distanceTo(obs.position);
+    if (dist < eggRadius + 0.5 && Math.abs(eggPos.z - obs.position.z) < 0.8) {
+      if (gameState.jumpHeight < 0.6) {
+        if (!gameState.invincible) {
+          gameState.gameOver = true;
+          emitParticles(eggPos, 20, 0xFF6B6B);
+          showGameOver();
+        }
+      }
+    }
+  }
+
+  // Check coins
+  for (const coin of gameState.coinPool) {
+    if (!coin.userData.active) continue;
+    const dist = eggPos.distanceTo(coin.position);
+    if (dist < eggRadius + 0.5) {
+      coin.userData.active = false;
+      coin.visible = false;
+      gameState.coinCount++;
+      gameState.score += 10;
+      emitParticles(coin.position.clone(), 8, 0xFFD700);
+    }
+  }
+}
+
+// ============== ANIMATION ==============
+const clock = new THREE.Clock();
+let animTime = 0;
+
+function animate() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  animTime += dt;
+
+  if (gameState.started && !gameState.gameOver) {
+    // Move character forward (actually move world backward)
+    gameState.distance += gameState.speed;
+    gameState.score = Math.floor(gameState.distance * 2);
+
+    // Increase speed over time
+    gameState.speed = 0.15 + gameState.distance * 0.0003;
+    gameState.speed = Math.min(gameState.speed, 0.4);
+
+    // Lane movement
+    eggCharacter.position.x += (gameState.targetX - eggCharacter.position.x) * 0.15;
+
+    // Tilt during lane changes
+    const tiltTarget = (gameState.targetX - eggCharacter.position.x) * 0.5;
+    eggCharacter.rotation.z += (tiltTarget * -0.3 - eggCharacter.rotation.z) * 0.1;
+
+    // Jump
+    if (gameState.isJumping) {
+      gameState.jumpVelocity -= 0.012;
+      gameState.jumpHeight += gameState.jumpVelocity;
+      if (gameState.jumpHeight <= 0) {
+        gameState.jumpHeight = 0;
+        gameState.isJumping = false;
+        gameState.jumpVelocity = 0;
+      }
+    }
+    eggCharacter.position.y = gameState.jumpHeight;
+
+    // Running animation
+    const runSpeed = gameState.speed * 60;
+    const leftLeg = eggCharacter.getObjectByName('leftLeg');
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p4.txt

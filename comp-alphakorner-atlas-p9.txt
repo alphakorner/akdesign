@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Atlas — Terre 3D — PARTIE 9/9 (suite directe de comp-alphakorner-atlas-p8.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+r)=>{let a=.5,f=1,sum=0;for(let o=0;o<5;o++)sum+=a*vn(x*f,y*f,per*f),f*=2,a*=.5;return sum};for(let y=0;y<256;y++)for(let x=0;x<512;x++){const lat=Math.abs(y/256-.5)*2,h=fbm(x/512*6,y/256*3,6)-lat*lat*.06,i=(y*512+x)*4,fade=Math.max(0,Math.min(1,(.84-lat)/.2));if(!(fade<=0))if(h>.52){const m=fbm(x/512*9+20,y/256*5+7,9),desert=lat<.55&&m>.56,k=Math.min(1,(h-.52)*5),r=desert?196-k*40:78-k*34,g=desert?170-k*42:148-k*46,b=desert?108-k*30:84-k*34;d[i]=r,d[i+1]=g,d[i+2]=b,d[i+3]=255*fade}else h>.485&&(d[i]=120,d[i+1]=178,d[i+2]=200,d[i+3]=110*fade)}cx.putImageData(img,0,0);const land=document.querySelector(".fbland");land.style.backgroundImage="url("+cv.toDataURL("image/png")+")",land.style.backgroundSize="50% 100%"}catch{}}function boot(){measure(),applyCssVars(),bindUI(),bindLifecycle(),makeProceduralLand(),later(()=>{uiReady||enterFallback()},700),later(()=>{!uiReady&&!failed&&showNote("Chargement du globe 3D\u2026")},1500),later(()=>{!uiReady&&!failed&&(failed=!0,showNote("Rendu 3D indisponible \u2014 aper\xE7u simplifi\xE9"))},8e3),fetchJson(URLS.geo).then(gj=>{if(!destroyed){if(!gj||!gj.features){geoFailed=!0;return}buildIdMap(gj)}}),whenThree(()=>{destroyed||initGL()},()=>glFail("Three.js indisponible \u2014 aper\xE7u simplifi\xE9"))}boot()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

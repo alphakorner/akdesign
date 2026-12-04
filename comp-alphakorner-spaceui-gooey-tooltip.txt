@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Infobulle gooey — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-gooey-tooltip-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Infobulle gooey
 # id : AlphaKorner/spaceui-gooey-tooltip
 # catégorie : overlays
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant d'infobulle autonome (HTML/CSS/JS vanilla, sans dépendance) où le survol d'un bouton fait apparaître une bulle de texte ronde qui semble se détacher du bouton via un point de liaison intermédiaire, le tout fusionné visuellement grâce à un filtre SVG appliqué au conteneur (feGaussianBlur suivi d'un feColorMatrix qui augmente fortement le contraste du canal alpha, puis feBlend) donnant un effet de fusion/séparation organique façon goutte de liquide. L'infobulle doit suivre la position du curseur dans la zone (avec le point de liaison suivant à mi-distance), apparaître avec une mise à l'échelle ressort et disparaître en revenant à sa position de départ au-dessus du bouton quand le curseur quitte la zone. Le texte du bouton et de l'infobulle doivent être personnalisables, et prefers-reduced-motion doit désactiver le suivi du curseur. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -45,11 +53,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var zone=document.getElementById("gt-zone"),btn=document.getElementById("gt-btn"),dot=document.getElementById("gt-dot"),bubble=document.getElementById("gt-bubble"),labelField=document.getElementById("gt-label"),tooltipField=document.getElementById("gt-tooltip"),hovered=!1,mouse={x:0,y:-70},reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;labelField.addEventListener("input",function(){btn.textContent=labelField.value||"Survolez-moi"}),tooltipField.addEventListener("input",function(){bubble.textContent=tooltipField.value||"Infobulle"});function onMove(e){var rect=zone.getBoundingClientRect();mouse.x=e.clientX-rect.left-rect.width/2,mouse.y=e.clientY-rect.top-rect.height/2,paint()}function paint(){hovered?(bubble.style.transform="translate(-50%,-50%) translate("+mouse.x+"px,"+mouse.y+"px) scale(1)",dot.style.transform="translate(-50%,-50%) translate("+mouse.x*.5+"px,"+mouse.y*.5+"px) scale(1)",bubble.classList.add("show"),dot.classList.add("show")):(bubble.style.transform="translate(-50%,-50%) translate(0,-70px) scale(.5)",dot.style.transform="translate(-50%,-50%) scale(0)",bubble.classList.remove("show"),dot.classList.remove("show"))}btn.addEventListener("mouseenter",function(){hovered=!0,reduced&&(mouse.x=0,mouse.y=-70),paint(),reduced||window.addEventListener("mousemove",onMove)}),btn.addEventListener("mouseleave",function(){hovered=!1,window.removeEventListener("mousemove",onMove),paint()}),paint()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant d'infobulle autonome (HTML/CSS/JS vanilla, sans dépendance) où le survol d'un bouton fait apparaître une bulle de texte ronde qui semble se détacher du bouton via un point de liaison intermédiaire, le tout fusionné visuellement grâce à un filtre SVG appliqué au conteneur (feGaussianBlur suivi d'un feColorMatrix qui augmente fortement le contraste du canal alpha, puis feBlend) donnant un effet de fusion/séparation organique façon goutte de liquide. L'infobulle doit suivre la position du curseur dans la zone (avec le point de liaison suivant à mi-distance), apparaître avec une mise à l'échelle ressort et disparaître en revenant à sa position de départ au-dessus du bouton quand le curseur quitte la zone. Le texte du bouton et de l'infobulle doivent être personnalisables, et prefers-reduced-motion doit désactiver le suivi du curseur. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-gooey-tooltip-p2.txt

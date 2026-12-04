@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Code Block — PARTIE 1/4
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-code-block-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Code Block
 # id : AlphaKorner/reui-code-block
 # catégorie : textes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Composant Code Block : bloc de code avec coloration syntaxique maison (tokenizer par expressions régulières, sans librairie externe) pour JavaScript, HTML, CSS, JSON et Bash, inspiré de reui.io. Configurateur live : langage, numéros de ligne, retour à la ligne, thème. Galerie de cas notables : diff avec résumé d'ajouts/suppressions, lignes et mots surlignés, sortie de terminal en thème sombre forcé, sélection de lignes au clic avec compteur, recherche dans le fichier avec surbrillance des correspondances et compteur N/total, effet de streaming façon machine à écrire avec curseur clignotant rejouable. Bouton de copie fonctionnel avec l'API Clipboard. Tout en HTML/CSS/JS natif. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -105,224 +113,5 @@ h2.reui-h2{font-size:14px;font-weight:600;margin:40px 0 14px;padding-bottom:8px;
 .reui-cb-line[data-diff=add]{background:var(--diff-add-bg)}
 .reui-cb-line[data-diff=add] .reui-cb-gutter::before{content:'+';color:var(--diff-add-fg)}
 .reui-cb-line[data-diff=del]{background:var(--diff-del-bg)}
-.reui-cb-line[data-diff=del] .reui-cb-gutter::before{content:'−';color:var(--diff-del-fg)}
-.reui-cb-line[data-hl=true]{background:color-mix(in oklch,var(--warning) 16%,transparent)}
-.reui-cb-line.selected{background:color-mix(in oklch,var(--info) 16%,transparent)}
-.tok-comment{color:var(--tok-comment);font-style:italic}
-.tok-string{color:var(--tok-string)}
-.tok-keyword{color:var(--tok-keyword);font-weight:600}
-.tok-number{color:var(--tok-number)}
-.tok-tag{color:var(--tok-tag)}
-.tok-attr{color:var(--tok-attr)}
-.tok-func{color:var(--tok-func)}
-mark.match{background:color-mix(in oklch,var(--warning) 55%,transparent);color:var(--code-fg);border-radius:2px}
-mark.match.current{background:var(--warning);color:#1a1a1a}
-.reui-cb-search{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid color-mix(in oklch,var(--code-fg) 12%,transparent)}
-.reui-cb-search input{flex:1;background:transparent;border:0;outline:none;color:var(--code-fg);font-size:12px;font-family:inherit}
-.reui-cb-search .count{font-size:10.5px;color:color-mix(in oklch,var(--code-fg) 60%,transparent)}
-.reui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px}
-.reui-card h3{font-size:12.5px;font-weight:600;margin:0 0 4px}
-.reui-card p.desc{margin:0 0 8px;color:var(--muted-foreground);font-size:11.5px}
-.caret{display:inline-block;width:6px;height:13px;background:var(--code-fg);margin-left:1px;vertical-align:-2px;animation:blink 1s step-end infinite}
-@keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}.caret{animation:none}}
-
-/* ===== Copie par variante (convention akdesign) ===== */
-.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;}
-.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px;}
-.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);}
-.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;}
-.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0;}
-.reui-variant-copy-btn:hover{background:var(--muted);}
-.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a;}
-</style></head>
-<body>
-<div class="reui-shell">
-<div class="reui-header">
-<div>
-<h1>Code Block</h1>
-<p>Port du Code Block ReUI : coloration syntaxique par regex (JS/HTML/CSS/JSON/Bash), numéros de ligne, retour à la ligne, copier, diff, recherche avec compteur, streaming.</p>
-</div>
-<button class="reui-theme-btn" id="themeBtn" type="button">🌙 Thème</button>
-</div>
-<h2 class="reui-h2">Configurateur</h2>
-<div class="reui-panel">
-<div class="reui-field"><label>Langage</label>
-<div class="reui-seg" id="segLang"><button aria-pressed="true" data-v="js">JS</button><button data-v="html">HTML</button><button data-v="css">CSS</button><button data-v="json">JSON</button><button data-v="bash">Bash</button></div>
-</div>
-<div class="reui-field"><label>Numéros de ligne</label>
-<div class="reui-seg" id="segNum"><button aria-pressed="true" data-v="true">Oui</button><button data-v="false">Non</button></div>
-</div>
-<div class="reui-field"><label>Retour à la ligne</label>
-<div class="reui-seg" id="segWrap"><button aria-pressed="true" data-v="false">Non</button><button data-v="true">Oui</button></div>
-</div>
-<div class="reui-field"><label>Thème</label>
-<div class="reui-seg" id="segTheme"><button aria-pressed="true" data-v="auto">Auto</button><button data-v="always-dark">Toujours sombre</button></div>
-</div>
-</div>
-<div class="reui-cb" id="liveCB" data-numbers="true" data-wrap="false" data-theme="auto">
-<div class="reui-cb-header"><span class="fname">exemple.js</span><span class="lang" id="liveLangTag">js</span><button class="reui-cb-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier</button></div>
-<div class="reui-cb-scroll"><pre class="reui-cb-pre" id="liveCode"></pre></div>
-</div>
-<h2 class="reui-h2">Cas d'usage notables</h2>
-<p style="color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px;">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
-<div class="reui-grid" id="cas-usage-grid">
-<div class="reui-variant-block" data-variant-name="Diff avec résumé">
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
-<h3>Diff avec résumé</h3>
-<p class="desc">c-code-block-5</p>
-<div class="reui-cb" data-numbers="true">
-<div class="reui-cb-header"><span class="fname">api.ts</span><span class="lang">diff</span></div>
-<div class="reui-cb-scroll"><pre class="reui-cb-pre" id="diffCode"></pre></div>
-</div>
-<p style="font-size:11px;color:var(--muted-foreground);margin:6px 0 0">+2 / −1 ligne</p>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Diff avec résumé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Lignes et mots surlignés">
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
-<h3>Lignes &amp; mots surlignés</h3>
-<p class="desc">c-code-block-7</p>
-<div class="reui-cb" data-numbers="true">
-<div class="reui-cb-header"><span class="fname">config.js</span><span class="lang">js</span></div>
-<div class="reui-cb-scroll"><pre class="reui-cb-pre" id="hlCode"></pre></div>
-</div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Lignes surlignées</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Sortie terminal">
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
-<h3>Sortie terminal</h3>
-<p class="desc">c-code-block-9 · sans coloration</p>
-<div class="reui-cb" data-numbers="false" data-theme="always-dark">
-<div class="reui-cb-header"><span class="fname">~/alpha-korner $</span><button class="reui-cb-copy" data-copy>Copier</button></div>
-<div class="reui-cb-scroll"><pre class="reui-cb-pre" id="termCode" style="color:#c9d1d9"></pre></div>
-</div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Sortie terminal</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Sélection de lignes">
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
-<h3>Sélection de lignes</h3>
-<p class="desc">c-code-block-12 · cliquez sur des lignes</p>
-<div class="reui-cb" data-numbers="true">
-<div class="reui-cb-header"><span class="fname">selection.js</span><span class="lang">js</span></div>
-<div class="reui-cb-scroll"><pre class="reui-cb-pre" id="selCode"></pre></div>
-</div>
-<p style="font-size:11px;color:var(--muted-foreground);margin:6px 0 0"><span id="selCount">0</span> ligne(s) sélectionnée(s)</p>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Sélection de lignes</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Recherche dans le fichier">
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
-<h3>Recherche dans le fichier</h3>
-<p class="desc">c-code-block-13</p>
-<div class="reui-cb" data-numbers="true">
-<div class="reui-cb-header"><span class="fname">search.js</span><span class="lang">js</span></div>
-<div class="reui-cb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg><input id="searchInput" placeholder="Rechercher…"><span class="count" id="searchCount">0/0</span></div>
-<div class="reui-cb-scroll"><pre class="reui-cb-pre" id="searchCode"></pre></div>
-</div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Recherche</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Réponse d'agent en streaming">
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
-<h3>Réponse d'agent en streaming</h3>
-<p class="desc">c-code-block-3</p>
-<div class="reui-cb" data-numbers="false">
-<div class="reui-cb-header"><span class="fname">generated.js</span><span class="lang">js</span></div>
-<div class="reui-cb-scroll"><pre class="reui-cb-pre" id="streamCode"></pre></div>
-</div>
-<button class="reui-theme-btn" id="replayStream" style="margin-top:6px">▶ Relancer</button>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Streaming</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div><script id="cb-engine">(function(){"use strict";function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}var KEYWORDS={js:["const","let","var","function","return","if","else","for","while","class","extends","new","import","export","from","default","async","await","try","catch","throw","typeof","this","null","undefined","true","false","switch","case","break","continue"],json:["true","false","null"],bash:["cd","ls","npm","git","sudo","echo","export","if","then","fi","for","do","done"]};function highlightLine(text,lang){var out="",i=0,n=text.length;function isWordChar(c){return/[A-Za-z0-9_$]/.test(c)}if(lang==="html"){for(var re=/(<!--[\s\S]*?-->)|(<\/?[a-zA-Z][\w-]*)|([a-zA-Z-]+)(=)("[^"]*"|'[^']*')|(>)/g,last=0,m;m=re.exec(text);)out+=esc(text.slice(last,m.index)),m[1]?out+='<span class="tok-comment">'+esc(m[1])+"</span>":m[2]?out+='<span class="tok-tag">'+esc(m[2])+"</span>":m[3]?out+='<span class="tok-attr">'+esc(m[3])+'</span>=<span class="tok-string">'+esc(m[5])+"</span>":m[6]&&(out+="&gt;"),last=re.lastIndex;return out+=esc(text.slice(last)),out||esc(text)}if(lang==="css"){for(var re2=/(\/\*[\s\S]*?\*\/)|([.#]?[a-zA-Z-][\w-]*)(\s*)(:)|(#[0-9a-fA-F]{3,8}\b)|(\b\d+\.?\d*(px|em|rem|%|s|ms)?\b)/g,last2=0,m2;m2=re2.exec(text);)out+=esc(text.slice(last2,m2.index)),m2[1]?out+='<span class="tok-comment">'+esc(m2[1])+"</span>":m2[2]&&m2[4]?out+='<span class="tok-attr">'+esc(m2[2])+"</span>"+esc(m2[3])+":":m2[5]?out+='<span class="tok-number">'+esc(m2[5])+"</span>":m2[6]&&(out+='<span class="tok-number">'+esc(m2[6])+"</span>"),last2=re2.lastIndex;return out+=esc(text.slice(last2)),out||esc(text)}if(lang==="bash"){for(var re3=/(#.*$)|("[^"]*"|'[^']*')|(\$\w+|\$\{[^}]*\})/g,last3=0,m3;m3=re3.exec(text);)out+=esc(text.slice(last3,m3.index)),m3[1]?out+='<span class="tok-comment">'+esc(m3[1])+"</span>":m3[2]?out+='<span class="tok-string">'+esc(m3[2])+"</span>":m3[3]&&(out+='<span class="tok-number">'+esc(m3[3])+"</span>"),last3=re3.lastIndex;out+=esc(text.slice(last3));var words=out.split(/(\s+)/).map(function(w2){return KEYWORDS.bash.indexOf(w2)>-1?'<span class="tok-keyword">'+w2+"</span>":w2}).join("");return words}for(var kw=KEYWORDS[lang]||KEYWORDS.js,re4=/(\/\/.*$)|(\/\*[\s\S]*?\*\/)|("[^"]*"|'[^']*'|`[^`]*`)|(\b\d+\.?\d*\b)|([a-zA-Z_$][\w$]*)(\s*\()|(\b[a-zA-Z_$][\w$]*\b)/g,last4=0,m4;m4=re4.exec(text);){if(out+=esc(text.slice(last4,m4.index)),m4[1])out+='<span class="tok-comment">'+esc(m4[1])+"</span>";else if(m4[2])out+='<span class="tok-comment">'+esc(m4[2])+"</span>";else if(m4[3])out+='<span class="tok-string">'+esc(m4[3])+"</span>";else if(m4[4])out+='<span class="tok-number">'+esc(m4[4])+"</span>";else if(m4[5])out+='<span class="tok-func">'+esc(m4[5])+"</span>"+esc(m4[6]).replace(/^\s*/,function(s){return s}).replace("(","(");else if(m4[7]){var w=m4[7];out+=kw.indexOf(w)>-1?'<span class="tok-keyword">'+esc(w)+"</span>":esc(w)}last4=re4.lastIndex}return out+=esc(text.slice(last4)),out||esc(text)}function renderCode(pre,code,lang,opts){opts=opts||{};var lines=code.split(`
-`),html="";lines.forEach(function(line,i){var n=i+1,diff=(opts.diff||{})[n],hl=(opts.hlLines||[]).indexOf(n)>-1;html+='<div class="reui-cb-line" data-line="'+n+'"'+(diff?' data-diff="'+diff+'"':"")+(hl?' data-hl="true"':"")+">",opts.numbers!==!1&&(html+='<span class="reui-cb-gutter">'+n+"</span>");var content=highlightLine(line,lang);opts.hlWords&&opts.hlWords.forEach(function(w){content=content.split(esc(w)).join('<mark class="match">'+esc(w)+"</mark>")}),html+='<span class="reui-cb-code">'+(content||"&nbsp;")+"</span></div>"}),pre.innerHTML=html}window.renderCode=renderCode})();
-</script><script>(function(){"use strict";var renderCode=window.renderCode,SAMPLES={js:`function greet(name) {
-  // say hello politely
-  const msg = \`Bonjour, \${name} !\`;
-  return msg;
-}
-
-const user = { name: 'Brice', role: 'dev' };
-console.log(greet(user.name));`,html:`<!doctype html>
-<html lang="fr">
-  <head>
-    <title>Alpha Korner</title>
-  </head>
-  <body class="dark">
-    <h1>Bienvenue</h1>
-  </body>
-</html>`,css:`.reui-btn {
-  /* bouton principal */
-  background: var(--primary);
-  border-radius: 6px;
-  padding: 8px 12px;
-  font-size: 12px;
-}`,json:`{
-  "name": "alpha-korner",
-  "version": "1.0.0",
-  "private": true
-}`,bash:`#!/bin/bash
-cd ~/projects/alpha-korner
-git pull
-npm install
-npm run build`},liveState={lang:"js",numbers:!0,wrap:!1,theme:"auto"},liveCB=document.getElementById("liveCB");function renderLive(){renderCode(document.getElementById("liveCode"),SAMPLES[liveState.lang],liveState.lang,{numbers:liveState.numbers}),liveCB.dataset.numbers=liveState.numbers,liveCB.dataset.wrap=liveState.wrap,liveCB.dataset.theme=liveState.theme,document.getElementById("liveLangTag").textContent=liveState.lang}function bindSeg(id,key,cast){var seg=document.getElementById(id);seg.querySelectorAll("button").forEach(function(btn){btn.addEventListener("click",function(){seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed","false")}),btn.setAttribute("aria-pressed","true"),liveState[key]=cast?cast(btn.dataset.v):btn.dataset.v,renderLive()})})}bindSeg("segLang","lang"),bindSeg("segNum","numbers",function(v){return v==="true"}),bindSeg("segWrap","wrap",function(v){return v==="true"}),bindSeg("segTheme","theme"),renderLive();function bindCopyButtons(){document.querySelectorAll("[data-copy]").forEach(function(btn){btn._akxBound||(btn._akxBound=!0,btn.addEventListener("click",function(){var pre=btn.closest(".reui-cb").querySelector("pre"),text=pre.innerText;navigator.clipboard&&navigator.clipboard.writeText&&navigator.clipboard.writeText(text).catch(function(){});var old=btn.textContent;btn.textContent="Copi\xE9 !",setTimeout(function(){btn.textContent=old},1200)}))})}bindCopyButtons();function initDiffDemo(){renderCode(document.getElementById("diffCode"),`export function total(items) {
-  return items
-    .filter(i => i.active)
-    .reduce((a, i) => a + i.price, 0);
-}`,"js",{diff:{2:"del",3:"add",4:"add"}})}function initHlDemo(){renderCode(document.getElementById("hlCode"),`export const config = {
-  apiUrl: 'https://api.alpha-korner.com',
-  timeout: 5000,
-  retries: 3,
-};`,"js",{hlLines:[2],hlWords:["apiUrl"]})}function initTermDemo(){var term=document.getElementById("termCode");term.textContent=`$ npm run build
-> alpha-korner@1.0.0 build
-> vite build
-
-vite v5.4.0 building for production...
-\u2713 214 modules transformed.
-dist/index.html                  0.46 kB
-dist/assets/index-4f9c1a2b.js  142.30 kB
-\u2713 built in 3.21s`,bindCopyButtons()}function initSelDemo(){var selCode=`function debounce(fn, wait) {
-  let t;
-  return (...args) => {
-    clearTimeout(t);
-    t = setTimeout(() => fn(...args), wait);
-  };
-}`;renderCode(document.getElementById("selCode"),selCode,"js",{});var selCountEl=document.getElementById("selCount");document.getElementById("selCode").addEventListener("click",function(e){var line=e.target.closest(".reui-cb-line");line&&(line.classList.toggle("selected"),selCountEl.textContent=document.getElementById("selCode").querySelectorAll(".selected").length)})}function initSearchDemo(){var searchCode=`function parseQuery(input) {
-  const params = new URLSearchParams(input);
-  const result = {};
-  for (const [key, value] of params) {
-    result[key] = value;
-  }
-  return result;
-}`;renderCode(document.getElementById("searchCode"),searchCode,"js",{});var searchInput=document.getElementById("searchInput"),searchCount=document.getElementById("searchCount");function runSearch(){var pre=document.getElementById("searchCode");renderCode(pre,searchCode,"js",{});var q=searchInput.value;if(!q){searchCount.textContent="0/0";return}var count=0;pre.querySelectorAll(".reui-cb-code").forEach(function(span){var raw=span.textContent;if(raw.toLowerCase().indexOf(q.toLowerCase())>-1){var re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");span.innerHTML=span.textContent.replace(re,function(m){return count++,'<mark class="match">'+m+"</mark>"})}}),searchCount.textContent=count?"1/"+count:"0/0";var marks=pre.querySelectorAll("mark.match");marks.length&&marks[0].classList.add("current")}searchInput.addEventListener("input",runSearch)}function initStreamDemo(){var streamTarget=`import { z } from 'zod';
-
-export const schema = z.object({
-  email: z.string().email(),
-  age: z.number().min(18),
-});`;function playStream(){var pre=document.getElementById("streamCode"),i=0;pre.textContent="";var caret=document.createElement("span");caret.className="caret";function step(){i+=2;var chunk=streamTarget.slice(0,i);renderCode(pre,chunk,"js",{numbers:!1}),pre.appendChild(caret),i<streamTarget.length?setTimeout(step,18):caret.remove()}step()}playStream(),document.getElementById("replayStream").addEventListener("click",playStream)}initDiffDemo(),initHlDemo(),initTermDemo(),initSelDemo(),initSearchDemo(),initStreamDemo();var VARIANT_INIT={"Diff avec r\xE9sum\xE9":initDiffDemo,"Lignes et mots surlign\xE9s":initHlDemo,"Sortie terminal":initTermDemo,"S\xE9lection de lignes":initSelDemo,"Recherche dans le fichier":initSearchDemo,"R\xE9ponse d'agent en streaming":initStreamDemo},engineSrc=document.getElementById("cb-engine").textContent,bindCopySrc=bindCopyButtons.toString();function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif);">
-`+innerHtml+`
-<script>
-`+engineSrc+`
-<\/script>
-<script>
-var renderCode = window.renderCode;
-`+bindCopySrc+`
-(`+VARIANT_INIT[name].toString()+`)();
-<\/script>
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})};var themeBtn=document.getElementById("themeBtn");try{var saved=localStorage.getItem("reui-theme");saved&&(document.documentElement.setAttribute("data-theme",saved),themeBtn.textContent=saved==="dark"?"\u2600\uFE0F Th\xE8me":"\u{1F319} Th\xE8me")}catch{}themeBtn.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme"),next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next),themeBtn.textContent=next==="dark"?"\u2600\uFE0F Th\xE8me":"\u{1F319} Th\xE8me";try{localStorage.setItem("reui-theme",next)}catch{}})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Composant Code Block : bloc de code avec coloration syntaxique maison (tokenizer par expressions régulières, sans librairie externe) pour JavaScript, HTML, CSS, JSON et Bash, inspiré de reui.io. Configurateur live : langage, numéros de ligne, retour à la ligne, thème. Galerie de cas notables : diff avec résumé d'ajouts/suppressions, lignes et mots surlignés, sortie de terminal en thème sombre forcé, sélection de lignes au clic avec compteur, recherche dans le fichier avec surbrillance des correspondances et compteur N/total, effet de streaming façon machine à écrire avec curseur clignotant rejouable. Bouton de copie fonctionnel avec l'API Clipboard. Tout en HTML/CSS/JS natif. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-code-block-p2.txt

@@ -1,0 +1,78 @@
+# AK DESIGN — COMPOSANT Carte bancaire interactive — PARTIE 2/2 (suite directe de comp-alphakorner-kibo-credit-card.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<defs><linearGradient id="kib-chip-grad" x1="1" x2="112.7" y1="46" y2="78.12"><stop stop-color="#EDE5A6"/><stop offset="1" stop-color="#CFA255"/></linearGradient></defs>
+</svg>
+<div class="kib-cc-logo-front" id="kib-cc-logo-front"></div>
+<p class="kib-cc-number" id="kib-disp-number">•••• •••• •••• ••••</p>
+<p class="kib-cc-name" id="kib-disp-name">NOM DU TITULAIRE</p>
+<p class="kib-cc-expiry" id="kib-disp-expiry"><small>Exp.</small>MM/AA</p>
+</div>
+</div>
+<div class="kib-cc-face is-back" id="kib-cc-back" data-brand="">
+<div class="kib-cc-magstripe"></div>
+<div class="kib-cc-inner">
+<div class="kib-cc-cvv-strip"><span class="kib-cc-cvv-value" id="kib-disp-cvv">•••</span></div>
+<p class="kib-cc-back-note">Cette carte est fictive, générée uniquement à des fins de démonstration du composant.</p>
+</div>
+</div>
+</div>
+</div>
+<form class="kib-cc-form" id="kib-cc-form" autocomplete="off">
+<div class="kib-cc-field">
+<label for="kib-in-number">Numéro de carte</label>
+<input id="kib-in-number" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242">
+</div>
+<div class="kib-cc-field">
+<label for="kib-in-name">Nom du titulaire</label>
+<input id="kib-in-name" maxlength="26" placeholder="J. DUPONT">
+</div>
+<div class="kib-cc-row">
+<div class="kib-cc-field">
+<label for="kib-in-expiry">Expiration (MM/AA)</label>
+<input id="kib-in-expiry" inputmode="numeric" maxlength="5" placeholder="09/28">
+</div>
+<div class="kib-cc-field">
+<label for="kib-in-cvv">CVV</label>
+<input id="kib-in-cvv" inputmode="numeric" maxlength="4" placeholder="123">
+</div>
+</div>
+<p class="kib-cc-hint">Numéro commençant par 4 → Visa · par 5 → Mastercard · par 3 → American Express.</p>
+</form>
+</div>
+</div>
+<div class="reui-section">
+<h2>Exemples de marques</h2>
+<p class="reui-section-desc">Rendu statique une fois la marque détectée.</p>
+<div class="kib-cc-gallery">
+<div class="kib-cc-static" data-brand="visa" style="background:linear-gradient(135deg,#1a3d7c,#0f2350 60%,#142a63);">
+<div style="position:absolute;inset:16px;">
+<p style="position:absolute;left:0;bottom:24%;right:0;font-family:ui-monospace,monospace;letter-spacing:.06em;font-size:15px;margin:0;">4242 4242 4242 4242</p>
+<p style="position:absolute;left:0;bottom:6%;font-size:10px;font-weight:600;text-transform:uppercase;margin:0;">B. JACOTET</p>
+<div style="position:absolute;right:0;bottom:2%;font-style:italic;font-weight:800;font-size:20px;letter-spacing:.02em;">VISA</div>
+</div>
+</div>
+<div class="kib-cc-static" data-brand="mastercard" style="background:linear-gradient(135deg,#3b1d0f,#1c0f08 60%,#2b160c);">
+<div style="position:absolute;inset:16px;">
+<p style="position:absolute;left:0;bottom:24%;right:0;font-family:ui-monospace,monospace;letter-spacing:.06em;font-size:15px;margin:0;">5399 4200 1122 3344</p>
+<p style="position:absolute;left:0;bottom:6%;font-size:10px;font-weight:600;text-transform:uppercase;margin:0;">Y. BGH</p>
+<div style="position:absolute;right:0;bottom:0;display:flex;">
+<div style="width:26px;height:26px;border-radius:50%;background:#eb001b;opacity:.9;"></div>
+<div style="width:26px;height:26px;border-radius:50%;background:#f79e1b;opacity:.9;margin-left:-10px;"></div>
+</div>
+</div>
+</div>
+<div class="kib-cc-static" data-brand="amex" style="background:linear-gradient(135deg,#0e5f6b,#083942 60%,#0a4a54);">
+<div style="position:absolute;inset:16px;">
+<p style="position:absolute;left:0;bottom:24%;right:0;font-family:ui-monospace,monospace;letter-spacing:.06em;font-size:15px;margin:0;">3714 496353 98431</p>
+<p style="position:absolute;left:0;bottom:6%;font-size:10px;font-weight:600;text-transform:uppercase;margin:0;">ALPHA KORNER</p>
+<div style="position:absolute;right:0;bottom:0;background:#fff;color:#0a4a54;font-weight:800;font-size:11px;padding:3px 6px;border-radius:2px;">AMEX</div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var flipper=document.getElementById("kib-cc-flipper"),front=document.getElementById("kib-cc-front"),back=document.getElementById("kib-cc-back"),logoFront=document.getElementById("kib-cc-logo-front"),dispNumber=document.getElementById("kib-disp-number"),dispName=document.getElementById("kib-disp-name"),dispExpiry=document.getElementById("kib-disp-expiry"),dispCvv=document.getElementById("kib-disp-cvv"),inNumber=document.getElementById("kib-in-number"),inName=document.getElementById("kib-in-name"),inExpiry=document.getElementById("kib-in-expiry"),inCvv=document.getElementById("kib-in-cvv"),LOGOS={visa:'<svg viewBox="0 0 60 20" width="52" xmlns="http://www.w3.org/2000/svg"><text x="0" y="16" font-family="Arial,sans-serif" font-style="italic" font-weight="800" font-size="18" fill="#fff">VISA</text></svg>',mastercard:'<svg viewBox="0 0 44 26" width="40" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="13" r="12" fill="#eb001b" opacity="0.9"/><circle cx="28" cy="13" r="12" fill="#f79e1b" opacity="0.9"/></svg>',amex:'<svg viewBox="0 0 60 24" width="46" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="24" rx="3" fill="#fff"/><text x="6" y="16" font-family="Arial,sans-serif" font-weight="800" font-size="10" fill="#0a4a54">AMEX</text></svg>'};function detectBrand(digits){return digits?digits[0]==="4"?"visa":digits[0]==="5"?"mastercard":digits[0]==="3"?"amex":"":""}function formatNumber(raw){for(var digits=raw.replace(/\D/g,"").slice(0,16),groups=[],i=0;i<digits.length;i+=4)groups.push(digits.slice(i,i+4));return{digits,formatted:groups.join(" ")}}function formatExpiry(raw){var digits=raw.replace(/\D/g,"").slice(0,4);return digits.length<=2?digits:digits.slice(0,2)+"/"+digits.slice(2)}function applyBrand(brand){front.setAttribute("data-brand",brand),back.setAttribute("data-brand",brand),logoFront.innerHTML=brand?LOGOS[brand]:""}inNumber.addEventListener("input",function(){var res=formatNumber(inNumber.value);inNumber.value=res.formatted,dispNumber.textContent=res.digits.length?padMask(res.formatted):"\u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022",applyBrand(detectBrand(res.digits))});function padMask(formatted){for(var groups=formatted.split(" ");groups.length<4;)groups.push("\u2022\u2022\u2022\u2022");return groups.map(function(g){return g.length===4?g:g+"\u2022\u2022\u2022\u2022".slice(g.length)}).join(" ")}inName.addEventListener("input",function(){var v=inName.value.trim();dispName.textContent=v?v.toUpperCase():"NOM DU TITULAIRE"}),inExpiry.addEventListener("input",function(){var v=formatExpiry(inExpiry.value);inExpiry.value=v,dispExpiry.innerHTML="<small>Exp.</small>"+(v||"MM/AA")});function flip(on){flipper.classList.toggle("is-flipped",on)}inCvv.addEventListener("focus",function(){flip(!0)}),inCvv.addEventListener("blur",function(){flip(!1)}),inCvv.addEventListener("input",function(){var digits=inCvv.value.replace(/\D/g,"").slice(0,4);inCvv.value=digits,dispCvv.textContent=digits||"\u2022\u2022\u2022"}),document.getElementById("kib-cc-form").addEventListener("submit",function(e){e.preventDefault()})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

@@ -1,0 +1,140 @@
+# AK DESIGN — COMPOSANT Checkbox — PARTIE 2/5 (suite directe de comp-alphakorner-reui-checkbox.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-checkbox-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+.reui-checkbox-wrap input:disabled{cursor:not-allowed}
+.reui-checkbox-wrap[data-invalid=true] .reui-checkbox{border-color:var(--destructive);box-shadow:0 0 0 2px color-mix(in oklch,var(--destructive) 20%,transparent)}
+.reui-checkbox-wrap[data-shape=circle] .reui-checkbox{border-radius:999px}
+.reui-checkbox-wrap[data-size=sm] .reui-checkbox{--size:14px}
+.reui-checkbox-wrap[data-size=lg] .reui-checkbox{--size:20px}
+.reui-checkbox-wrap[data-size=lg] .reui-checkbox svg{width:13px;height:13px}
+.reui-checkbox-label{font-size:12.5px;color:var(--foreground);cursor:pointer;user-select:none}
+.reui-checkbox-desc{font-size:11.5px;color:var(--muted-foreground);margin-top:1px}
+.reui-checkbox-textwrap{display:flex;flex-direction:column}
+
+/* card-style checkbox */
+.reui-cbcard{border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:border-color .12s,background .12s;background:var(--background)}
+.reui-cbcard:hover{background:var(--accent)}
+.reui-cbcard.checked{border-color:var(--cb-color,var(--primary));background:color-mix(in oklch,var(--cb-color,var(--primary)) 8%,transparent)}
+.reui-cbcard .icon{width:28px;height:28px;border-radius:var(--radius-sm);background:var(--muted);display:flex;align-items:center;justify-content:center;flex:none;color:var(--muted-foreground)}
+.reui-cbcard .icon svg{width:15px;height:15px}
+.reui-cbcard .meta{flex:1;display:flex;flex-direction:column;min-width:0}
+.reui-cbcard .meta b{font-size:12px;font-weight:600}
+.reui-cbcard .meta span{font-size:11px;color:var(--muted-foreground)}
+.reui-badge{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:600;background:var(--muted);color:var(--muted-foreground)}
+.reui-avatar{width:26px;height:26px;border-radius:999px;background:var(--muted);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--muted-foreground);flex:none}
+.reui-tooltip-wrap{position:relative;display:inline-flex}
+.reui-tooltip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%) translateY(2px);background:var(--foreground);color:var(--background);font-size:11px;padding:4px 7px;border-radius:5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s,transform .12s}
+.reui-tooltip-wrap:hover .reui-tooltip,.reui-tooltip-wrap:focus-within .reui-tooltip{opacity:1;transform:translateX(-50%) translateY(0)}
+.reui-info-ic{width:13px;height:13px;color:var(--muted-foreground);cursor:help}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* ===== Copie par variante (convention akdesign) ===== */
+.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;}
+.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:40px;}
+.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);}
+.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;}
+.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.reui-variant-copy-btn:hover{background:var(--muted);}
+.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a;}
+</style></head>
+<body>
+<div class="reui-shell">
+<div class="reui-header">
+<div>
+<h1>Checkbox</h1>
+<p>Port HTML/CSS/JS autonome du composant Checkbox ReUI (Base UI). Sélecteur de variantes en direct + compositions notables des démos officielles.</p>
+</div>
+<button class="reui-theme-btn" id="themeBtn" type="button">🌙 Thème</button>
+</div>
+<h2 class="reui-h2">Configurateur — toutes les variantes</h2>
+<div class="reui-panel">
+<div class="reui-field">
+<label>Forme</label>
+<div class="reui-seg" id="segShape">
+<button aria-pressed="true" data-v="square">Carré</button>
+<button aria-pressed="false" data-v="circle">Cercle</button>
+</div>
+</div>
+<div class="reui-field">
+<label>Taille</label>
+<div class="reui-seg" id="segSize">
+<button data-v="sm">Sm</button>
+<button aria-pressed="true" data-v="default">Default</button>
+<button data-v="lg">Lg</button>
+</div>
+</div>
+<div class="reui-field">
+<label>Couleur</label>
+<select id="selColor">
+<option value="var(--primary)">Primary (défaut)</option>
+<option value="var(--success)">Success</option>
+<option value="var(--warning)">Warning</option>
+<option value="var(--destructive)">Destructive</option>
+<option value="var(--info)">Info</option>
+</select>
+</div>
+<div class="reui-field">
+<label>État</label>
+<div class="reui-seg" id="segState">
+<button aria-pressed="true" data-v="unchecked">Vide</button>
+<button data-v="checked">Cochée</button>
+<button data-v="indeterminate">Indéterminée</button>
+</div>
+</div>
+<div class="reui-field">
+<label>Modificateurs</label>
+<div class="reui-seg" id="segMods">
+<button data-v="disabled">Disabled</button>
+<button data-v="invalid">Invalid</button>
+</div>
+</div>
+</div>
+<div class="reui-stage">
+<div class="reui-checkbox-row">
+<label class="reui-checkbox-wrap" id="liveWrap" data-shape="square" data-size="default">
+<input type="checkbox" id="liveInput">
+<span class="reui-checkbox" id="liveBox">
+<svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+<svg class="i-indeterminate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="position:absolute;opacity:0"><path d="M5 12h14"/></svg>
+</span>
+</label>
+<label class="reui-checkbox-label" for="liveInput" id="liveLabel">J'accepte les conditions générales</label>
+</div>
+</div>
+<div class="reui-code" id="codeOut"></div>
+<h2 class="reui-h2">Cas d'usage notables</h2>
+<p style="color:var(--muted-foreground);font-size:12px;margin:-8px 0 14px;">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid" id="cardsGrid">
+<div class="reui-card reui-variant-block" data-variant-name="Libellé + description">
+<h3>Libellé + description</h3>
+<p class="desc">c-checkbox-5 · texte secondaire sous le label</p>
+<div class="body reui-variant-demo">
+<div class="reui-checkbox-row">
+<label class="reui-checkbox-wrap" data-shape="square" data-size="default"><input type="checkbox" class="js-cb" checked><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+<div class="reui-checkbox-textwrap">
+<span class="reui-checkbox-label">Notifications e-mail</span>
+<span class="reui-checkbox-desc">Recevez un résumé hebdomadaire de l'activité.</span>
+</div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Libellé + description</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Colorée + Cercle">
+<h3>Colorée + Cercle</h3>
+<p class="desc">c-checkbox-6 / c-checkbox-7</p>
+<div class="body reui-variant-demo">
+<div class="reui-checkbox-row">
+<label class="reui-checkbox-wrap" data-shape="circle" data-size="default" style="--cb-color:var(--success)"><input type="checkbox" class="js-cb" checked><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+<span class="reui-checkbox-label">Tâche terminée</span>
+</div>
+<div class="reui-checkbox-row">
+<label class="reui-checkbox-wrap" data-shape="square" data-size="default" style="--cb-color:var(--info)"><input type="checkbox" class="js-cb" checked><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+<span class="reui-checkbox-label">Étape validée</span>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Colorée + cercle</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Groupe simple">
+<h3>Groupe simple</h3>
+<p class="desc">c-checkbox-8 · sélection multiple + compteur</p>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-checkbox-p3.txt

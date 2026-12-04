@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Gantt — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-gantt-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Gantt
 # id : AlphaKorner/kibo-gantt
 # catégorie : d3
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de diagramme de Gantt autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/kibo-ui. Il doit afficher une colonne de gauche listant les tâches avec leur nom, leur groupe/catégorie (couleur associée) et leurs dates, et une zone de droite avec une grille temporelle dont l'en-tête affiche les mois puis, selon l'échelle choisie, les jours ou les numéros de semaine. Les tâches sont représentées par des barres colorées positionnées et dimensionnées selon leurs dates de début et de fin, avec une ligne verticale distincte marquant "aujourd'hui". Implémente une vraie interaction de glisser-déposer en JS vanilla (pointer events) permettant de déplacer une barre horizontalement pour changer ses dates, et de redimensionner son bord droit pour changer sa durée, avec retour visuel pendant le glissement (halo, curseur, ombre) et un recalcul propre des dates au relâchement. Ajoute un sélecteur d'échelle Jour / Semaine / Mois qui change la largeur des colonnes et régénère l'en-tête et les lignes de grille en conséquence. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -19,49 +27,5 @@
 <div class="reui-wrap">
 <div class="reui-page-header">
 <h1>Gantt</h1>
-<p>Port HTML/CSS/JS autonome de <code>kibo-ui/gantt</code> — diagramme de Gantt interactif : colonne de tâches groupées, grille temporelle avec ligne « aujourd'hui », barres déplaçables (glisser) et redimensionnables (bord droit), sélecteur d'échelle Jour / Semaine / Mois.</p>
-</div>
-<div class="reui-section">
-<div class="reui-controls">
-<div class="reui-control">
-<label>Échelle</label>
-<div class="kib-gantt-scale" id="kib-gantt-scale">
-<button data-scale="day" class="is-active">Jour</button>
-<button data-scale="week">Semaine</button>
-<button data-scale="month">Mois</button>
-</div>
-</div>
-<div class="kib-gantt-legend">
-<span><span class="dot" style="background:#8b5cf6;"></span>Design</span>
-<span><span class="dot" style="background:#2563eb;"></span>Développement</span>
-<span><span class="dot" style="background:#10b981;"></span>Déploiement</span>
-<span><span class="dot" style="background:var(--destructive);"></span>Aujourd'hui</span>
-</div>
-</div>
-<p class="reui-section-desc">Glissez une barre pour déplacer une tâche dans le temps ; glissez son bord droit pour changer sa durée.</p>
-<div class="kib-gantt-wrap">
-<div class="kib-gantt-sidebar">
-<div class="kib-gantt-sidebar-header">Tâche</div>
-<div id="kib-gantt-sidebar-rows"></div>
-</div>
-<div class="kib-gantt-scroll" id="kib-gantt-scroll">
-<div class="kib-gantt-track" id="kib-gantt-track">
-<div class="kib-gantt-header">
-<div class="kib-gantt-header-row1" id="kib-gantt-row1"></div>
-<div class="kib-gantt-header-row2" id="kib-gantt-row2"></div>
-</div>
-<div class="kib-gantt-body" id="kib-gantt-body"></div>
-<div class="kib-gantt-today-line" id="kib-gantt-today-line"></div>
-<div class="kib-gantt-today-pill" id="kib-gantt-today-pill">Aujourd'hui</div>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var DAY_MS=864e5,ROW_HEIGHT=38,HEADER_HEIGHT=46;function startOfDay(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());return x}function addDays(d,n){var x=new Date(d);return x.setDate(x.getDate()+n),x}function daysBetween(a,b){return Math.round((startOfDay(b)-startOfDay(a))/DAY_MS)}function startOfMonth(d){return new Date(d.getFullYear(),d.getMonth(),1)}function addMonths(d,n){return new Date(d.getFullYear(),d.getMonth()+n,1)}function isoWeekNumber(d){var date=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),dayNum=date.getUTCDay()||7;date.setUTCDate(date.getUTCDate()+4-dayNum);var yearStart=new Date(Date.UTC(date.getUTCFullYear(),0,1));return Math.ceil(((date-yearStart)/DAY_MS+1)/7)}function capitalize(s){return s.length?s.charAt(0).toUpperCase()+s.slice(1):s}var TODAY=startOfDay(new Date),TIMELINE_START=addDays(TODAY,-20),TIMELINE_END=addDays(TODAY,72),TOTAL_DAYS=daysBetween(TIMELINE_START,TIMELINE_END),GROUPS={design:{name:"Design",color:"#8b5cf6"},dev:{name:"D\xE9veloppement",color:"#2563eb"},launch:{name:"D\xE9ploiement",color:"#10b981"}},TASKS=[{id:"t1",group:"design",name:"Recherche & wireframes",start:addDays(TODAY,-18),end:addDays(TODAY,-10)},{id:"t2",group:"design",name:"Maquettes UI d\xE9finitives",start:addDays(TODAY,-9),end:addDays(TODAY,-2)},{id:"t3",group:"dev",name:"Mise en place base de donn\xE9es",start:addDays(TODAY,-6),end:addDays(TODAY,3)},{id:"t4",group:"dev",name:"D\xE9veloppement front-end",start:addDays(TODAY,-2),end:addDays(TODAY,18)},{id:"t5",group:"dev",name:"Int\xE9gration paiement",start:addDays(TODAY,5),end:addDays(TODAY,16)},{id:"t6",group:"dev",name:"Tests & recette",start:addDays(TODAY,16),end:addDays(TODAY,26)},{id:"t7",group:"launch",name:"D\xE9ploiement production",start:addDays(TODAY,26),end:addDays(TODAY,30)},{id:"t8",group:"launch",name:"Formation client",start:addDays(TODAY,30),end:addDays(TODAY,36)},{id:"t9",group:"launch",name:"Suivi post-lancement",start:addDays(TODAY,36),end:addDays(TODAY,50)}],SCALES={day:34,week:11,month:4.2},currentScale="day",sidebarRowsEl=document.getElementById("kib-gantt-sidebar-rows"),row1El=document.getElementById("kib-gantt-row1"),row2El=document.getElementById("kib-gantt-row2"),bodyEl=document.getElementById("kib-gantt-body"),trackEl=document.getElementById("kib-gantt-track"),todayLineEl=document.getElementById("kib-gantt-today-line"),todayPillEl=document.getElementById("kib-gantt-today-pill");function pxPerDay(){return SCALES[currentScale]}function totalWidth(){return TOTAL_DAYS*pxPerDay()}function leftForDate(d){return daysBetween(TIMELINE_START,d)*pxPerDay()}function renderSidebar(){sidebarRowsEl.innerHTML=TASKS.map(function(task){var g=GROUPS[task.group],days=daysBetween(task.start,task.end)+1,range=task.start.toLocaleDateString("fr-FR",{day:"2-digit",month:"short"})+" \u2192 "+task.end.toLocaleDateString("fr-FR",{day:"2-digit",month:"short"});return'<div class="kib-gantt-sidebar-row"><div class="name">'+task.name+'</div><div class="meta"><span class="dot" style="background:'+g.color+';"></span>'+g.name+" \xB7 "+range+" ("+days+"j)</div></div>"}).join("")}function renderHeader(){var w=totalWidth();trackEl.style.width=w+"px";for(var row1Html="",cursor=startOfMonth(TIMELINE_START);cursor<TIMELINE_END;){var monthStart=cursor<TIMELINE_START?TIMELINE_START:cursor,nextMonth=addMonths(cursor,1),monthEnd=nextMonth>TIMELINE_END?TIMELINE_END:nextMonth,left=leftForDate(monthStart),width=daysBetween(monthStart,monthEnd)*pxPerDay(),label=capitalize(cursor.toLocaleDateString("fr-FR",{month:"long",year:"numeric"}));row1Html+='<div class="kib-gantt-hcell" style="left:'+left+"px;width:"+width+'px;">'+label+"</div>",cursor=nextMonth}row1El.innerHTML=row1Html;var row2Html="";if(currentScale==="day")for(var i=0;i<TOTAL_DAYS;i++){var date=addDays(TIMELINE_START,i),weekend=date.getDay()===0||date.getDay()===6;row2Html+='<div class="kib-gantt-tcell'+(weekend?" weekend":"")+'" style="left:'+i*pxPerDay()+"px;width:"+pxPerDay()+'px;">'+date.getDate()+"</div>"}else if(currentScale==="week")for(var j=0;j<TOTAL_DAYS;j+=7){var wDate=addDays(TIMELINE_START,j),wWidth=Math.min(7,TOTAL_DAYS-j)*pxPerDay();row2Html+='<div class="kib-gantt-tcell" style="left:'+j*pxPerDay()+"px;width:"+wWidth+'px;">S'+isoWeekNumber(wDate)+"</div>"}row2El.innerHTML=row2Html}function renderGridlines(){for(var html="",step=currentScale==="day"?1:currentScale==="week"?7:30,i=0;i<=TOTAL_DAYS;i+=step)html+='<div class="kib-gantt-gridline" style="left:'+i*pxPerDay()+'px;"></div>';for(var cursor=startOfMonth(TIMELINE_START);cursor<TIMELINE_END;){var left=leftForDate(cursor<TIMELINE_START?TIMELINE_START:cursor);html+='<div class="kib-gantt-gridline month" style="left:'+left+'px;"></div>',cursor=addMonths(cursor,1)}return html}function renderRowBackgrounds(){for(var html="",i=0;i<TASKS.length;i++)html+='<div class="kib-gantt-row-bg" style="top:'+i*ROW_HEIGHT+'px;"></div>';return html}function renderBars(){var html="";return TASKS.forEach(function(task,index){var g=GROUPS[task.group],left=leftForDate(task.start),width=(daysBetween(task.start,task.end)+1)*pxPerDay(),top=index*ROW_HEIGHT+(ROW_HEIGHT-26)/2,range=task.start.toLocaleDateString("fr-FR",{day:"2-digit",month:"short"})+" \u2192 "+task.end.toLocaleDateString("fr-FR",{day:"2-digit",month:"short"});html+='<div class="kib-gantt-bar" data-id="'+task.id+'" style="left:'+left+"px;width:"+Math.max(width,pxPerDay())+"px;top:"+top+"px;background:"+g.color+';"><span class="kib-gantt-tooltip">'+task.name+" \xB7 "+range+'</span><span style="overflow:hidden;text-overflow:ellipsis;">'+task.name+'</span><span class="kib-gantt-handle" data-handle="'+task.id+'"></span></div>'}),html}function render(){renderSidebar(),renderHeader();var bodyHeight=TASKS.length*ROW_HEIGHT;bodyEl.style.height=bodyHeight+"px",bodyEl.innerHTML=renderRowBackgrounds()+renderGridlines()+renderBars();var todayLeft=leftForDate(TODAY);todayLineEl.style.left=todayLeft+"px",todayLineEl.style.height=HEADER_HEIGHT+bodyHeight+"px",todayPillEl.style.left=todayLeft+"px",attachBarEvents()}var drag=null;function attachBarEvents(){bodyEl.querySelectorAll(".kib-gantt-bar").forEach(function(bar){bar.addEventListener("pointerdown",function(e){e.target.hasAttribute("data-handle")||startDrag(e,bar,"move")})}),bodyEl.querySelectorAll(".kib-gantt-handle").forEach(function(handle){handle.addEventListener("pointerdown",function(e){e.stopPropagation();var bar=handle.closest(".kib-gantt-bar");startDrag(e,bar,"resize")})})}function startDrag(e,bar,type){var id=bar.getAttribute("data-id"),task=TASKS.filter(function(t){return t.id===id})[0];drag={type,task,bar,startClientX:e.clientX,origLeft:parseFloat(bar.style.left),origWidth:parseFloat(bar.style.width)},bar.classList.add("is-dragging"),bar.setPointerCapture&&bar.setPointerCapture(e.pointerId),e.preventDefault()}document.addEventListener("pointermove",function(e){if(drag){var deltaX=e.clientX-drag.startClientX;if(drag.type==="move"){var maxLeft=totalWidth()-drag.origWidth,newLeft=Math.min(Math.max(drag.origLeft+deltaX,0),maxLeft);drag.bar.style.left=newLeft+"px",drag.liveLeft=newLeft}else{var newWidth=Math.max(pxPerDay(),drag.origWidth+deltaX);drag.bar.style.width=newWidth+"px",drag.liveWidth=newWidth}}}),document.addEventListener("pointerup",function(){if(drag){var task=drag.task;if(drag.type==="move"&&typeof drag.liveLeft=="number"){var dayDelta=Math.round((drag.liveLeft-drag.origLeft)/pxPerDay());dayDelta!==0&&(task.start=addDays(task.start,dayDelta),task.end=addDays(task.end,dayDelta))}else if(drag.type==="resize"&&typeof drag.liveWidth=="number"){var durationDays=Math.max(1,Math.round(drag.liveWidth/pxPerDay()));task.end=addDays(task.start,durationDays-1)}drag.bar.classList.remove("is-dragging"),drag=null,render()}}),document.getElementById("kib-gantt-scale").addEventListener("click",function(e){var btn=e.target.closest("button[data-scale]");btn&&(currentScale=btn.getAttribute("data-scale"),this.querySelectorAll("button").forEach(function(b){b.classList.toggle("is-active",b===btn)}),render())}),render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de diagramme de Gantt autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/kibo-ui. Il doit afficher une colonne de gauche listant les tâches avec leur nom, leur groupe/catégorie (couleur associée) et leurs dates, et une zone de droite avec une grille temporelle dont l'en-tête affiche les mois puis, selon l'échelle choisie, les jours ou les numéros de semaine. Les tâches sont représentées par des barres colorées positionnées et dimensionnées selon leurs dates de début et de fin, avec une ligne verticale distincte marquant "aujourd'hui". Implémente une vraie interaction de glisser-déposer en JS vanilla (pointer events) permettant de déplacer une barre horizontalement pour changer ses dates, et de redimensionner son bord droit pour changer sa durée, avec retour visuel pendant le glissement (halo, curseur, ombre) et un recalcul propre des dates au relâchement. Ajoute un sélecteur d'échelle Jour / Semaine / Mois qui change la largeur des colonnes et régénère l'en-tête et les lignes de grille en conséquence. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-gantt-p2.txt

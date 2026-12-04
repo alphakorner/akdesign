@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Onboarding Accordion — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-onboarding-04-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Onboarding Accordion
 # id : AlphaKorner/blocks-onboarding-04
 # catégorie : onglets
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant d'onboarding autonome (HTML/CSS/JS vanilla, sans dépendance) porté du registre shadcn/blocks.so : un accordéon de 4 étapes de configuration backend (environnement, base de données, schéma, API), avec un seul panneau ouvert à la fois, ouverture/fermeture animée en hauteur (transition sur max-height calculée depuis scrollHeight), chevron qui pivote à 180°. Chaque panneau contient une icône SVG inline distincte, un sous-titre, une description, et un bouton d'action désactivé tant que ce n'est pas l'étape courante. Valider le bouton d'une étape la marque terminée (pastille transformée en coche verte, titre barré et grisé) et ouvre automatiquement le panneau suivant. Respecte l'accessibilité et prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -58,56 +66,5 @@
 <div class="blk-content-box">
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
 <p class="blk-cb-title">Ajouter une connexion</p>
-<p>Reliez PostgreSQL, MySQL ou MongoDB.</p>
-<button type="button" data-complete="1" disabled>Ajouter la base</button>
-</div>
-</div>
-</div>
-</div>
-<div class="blk-item" data-index="2" data-status="upcoming" data-open="false">
-<button class="blk-trigger" type="button">
-<span class="blk-status-dot"></span>
-<span class="blk-trigger-title">Définir votre schéma</span>
-<svg class="blk-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-</button>
-<div class="blk-content">
-<div class="blk-content-inner">
-<div class="blk-content-box">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>
-<p class="blk-cb-title">Créer le schéma</p>
-<p>Modélisez vos données, types et relations.</p>
-<button type="button" data-complete="2" disabled>Ouvrir l'éditeur</button>
-</div>
-</div>
-</div>
-</div>
-<div class="blk-item" data-index="3" data-status="upcoming" data-open="false">
-<button class="blk-trigger" type="button">
-<span class="blk-status-dot"></span>
-<span class="blk-trigger-title">Construire votre première API</span>
-<svg class="blk-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-</button>
-<div class="blk-content">
-<div class="blk-content-inner">
-<div class="blk-content-box">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
-<p class="blk-cb-title">Générer les endpoints</p>
-<p>Générez automatiquement une API REST ou GraphQL.</p>
-<button type="button" data-complete="3" disabled>Générer l'API</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var CHECK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',items=Array.prototype.slice.call(document.querySelectorAll(".blk-item")),activeStep=0;function setOpen(item,open){item.setAttribute("data-open",open?"true":"false");var content=item.querySelector(".blk-content");open?content.style.maxHeight=content.scrollHeight+"px":content.style.maxHeight="0px"}function openOnly(index){items.forEach(function(item,i){setOpen(item,i===index)})}function refreshStatuses(){items.forEach(function(item,i){var status=i<activeStep?"complete":i===activeStep?"current":"upcoming";item.setAttribute("data-status",status);var dot=item.querySelector(".blk-status-dot");dot.innerHTML=status==="complete"?CHECK:"";var btn=item.querySelector("[data-complete]");btn.disabled=status!=="current"})}items.forEach(function(item){var trigger=item.querySelector(".blk-trigger");trigger.addEventListener("click",function(){var isOpen=item.getAttribute("data-open")==="true";openOnly(isOpen?-1:items.indexOf(item))});var completeBtn=item.querySelector("[data-complete]");completeBtn.addEventListener("click",function(){var idx=parseInt(completeBtn.getAttribute("data-complete"),10);idx===activeStep&&(activeStep=Math.min(activeStep+1,items.length),refreshStatuses(),activeStep<items.length?openOnly(activeStep):openOnly(-1))})}),refreshStatuses(),openOnly(activeStep),window.addEventListener("resize",function(){items.forEach(function(item){if(item.getAttribute("data-open")==="true"){var content=item.querySelector(".blk-content");content.style.maxHeight=content.scrollHeight+"px"}})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant d'onboarding autonome (HTML/CSS/JS vanilla, sans dépendance) porté du registre shadcn/blocks.so : un accordéon de 4 étapes de configuration backend (environnement, base de données, schéma, API), avec un seul panneau ouvert à la fois, ouverture/fermeture animée en hauteur (transition sur max-height calculée depuis scrollHeight), chevron qui pivote à 180°. Chaque panneau contient une icône SVG inline distincte, un sous-titre, une description, et un bouton d'action désactivé tant que ce n'est pas l'étape courante. Valider le bouton d'une étape la marque terminée (pastille transformée en coche verte, titre barré et grisé) et ouvre automatiquement le panneau suivant. Respecte l'accessibilité et prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-onboarding-04-p2.txt

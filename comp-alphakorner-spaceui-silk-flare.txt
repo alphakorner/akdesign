@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Silk Flare — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-silk-flare-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Silk Flare
 # id : AlphaKorner/spaceui-silk-flare
 # catégorie : fonds
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un fond animé « flare » autonome en HTML/CSS/JS vanilla, sans WebGPU ni dépendance, inspiré du composant silk-flare de Space UI (spaceui.one, dépôt adrielzimbril/spaceui). L'effet shader WebGPU d'origine doit être recréé visuellement en Canvas 2D : plusieurs halos radiaux teintés (trois couleurs configurables) se superposent en mode de composition additif (lighter) et suivent des trajectoires organiques combinant plusieurs sinusoïdes à fréquences différentes, avec une origine réglable (depuis le bas ou depuis le haut), une vignette sombre en périphérie, et un grain optionnel superposé via une texture de bruit tuilée. Prévoit une bascule d'animation qui, désactivée, arrête complètement la boucle de rendu (un seul dessin statique), et respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -49,11 +57,5 @@
 <div class="reui-panel"><div class="reui-mini-label">Repos animé</div>Sans animation, un seul rendu est dessiné et le rendu s'arrête — aucune boucle ne tourne en arrière-plan.</div>
 </div>
 </div>
-</div><script>(function(){"use strict";var root=document.getElementById("flare-root"),canvas=document.getElementById("flare-canvas"),ctx=canvas.getContext("2d"),reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,ctlC1=document.getElementById("ctl-c1"),ctlC2=document.getElementById("ctl-c2"),ctlC3=document.getElementById("ctl-c3"),ctlFrom=document.getElementById("ctl-from"),ctlSpeed=document.getElementById("ctl-speed"),ctlGrain=document.getElementById("ctl-grain"),ctlAnimate=document.getElementById("ctl-animate"),noiseCanvas=document.createElement("canvas"),noiseCtx=noiseCanvas.getContext("2d");noiseCanvas.width=128,noiseCanvas.height=128,(function(){for(var img=noiseCtx.createImageData(128,128),i=0;i<img.data.length;i+=4){var v=Math.floor(Math.random()*255);img.data[i]=v,img.data[i+1]=v,img.data[i+2]=v,img.data[i+3]=22}noiseCtx.putImageData(img,0,0)})();function resize(){var rect=root.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(rect.width*dpr)),canvas.height=Math.max(1,Math.round(rect.height*dpr))}resize(),window.addEventListener("resize",resize);var t=0,raf=0;function draw(){var w=canvas.width,h=canvas.height,fromBottom=ctlFrom.value!=="top";ctx.clearRect(0,0,w,h);var bg=ctx.createLinearGradient(0,fromBottom?h:0,0,fromBottom?0:h);bg.addColorStop(0,"#050608"),bg.addColorStop(1,"#0b0d12"),ctx.fillStyle=bg,ctx.fillRect(0,0,w,h);var baseY=fromBottom?h*1.02:h*-.02,colors=[ctlC1.value,ctlC2.value,ctlC3.value],speed=parseFloat(ctlSpeed.value)/10;ctx.globalCompositeOperation="lighter",colors.forEach(function(hex,i){var phase=t*speed*.6+i*2.1,cx=w*(.5+Math.sin(phase*.7+i)*.32),cy=baseY+Math.cos(phase*.9)*h*.08*(fromBottom?-1:1),radius=Math.max(w,h)*(.42+.08*Math.sin(phase*1.3+i)),g=ctx.createRadialGradient(cx,cy,0,cx,cy,radius);g.addColorStop(0,hexToRgba(hex,.55)),g.addColorStop(.5,hexToRgba(hex,.18)),g.addColorStop(1,hexToRgba(hex,0)),ctx.fillStyle=g,ctx.fillRect(0,0,w,h)}),ctx.globalCompositeOperation="source-over";var vg=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*.2,w/2,h/2,Math.max(w,h)*.75);if(vg.addColorStop(0,"rgba(0,0,0,0)"),vg.addColorStop(1,"rgba(0,0,0,0.55)"),ctx.fillStyle=vg,ctx.fillRect(0,0,w,h),ctlGrain.checked){ctx.globalAlpha=.5;for(var y=0;y<h;y+=128)for(var x=0;x<w;x+=128)ctx.drawImage(noiseCanvas,x,y);ctx.globalAlpha=1}}function hexToRgba(hex,a){var h=hex.replace("#",""),r=parseInt(h.substring(0,2),16),g=parseInt(h.substring(2,4),16),b=parseInt(h.substring(4,6),16);return"rgba("+r+","+g+","+b+","+a+")"}function loop(){raf=requestAnimationFrame(loop),ctlAnimate.checked&&!reduced&&(t+=.016),draw()}function stopOrStart(){cancelAnimationFrame(raf),ctlAnimate.checked&&!reduced?loop():draw()}[ctlC1,ctlC2,ctlC3,ctlFrom,ctlSpeed,ctlGrain].forEach(function(el){el.addEventListener("input",function(){ctlAnimate.checked&&!reduced||draw()})}),ctlAnimate.addEventListener("change",stopOrStart),stopOrStart()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un fond animé « flare » autonome en HTML/CSS/JS vanilla, sans WebGPU ni dépendance, inspiré du composant silk-flare de Space UI (spaceui.one, dépôt adrielzimbril/spaceui). L'effet shader WebGPU d'origine doit être recréé visuellement en Canvas 2D : plusieurs halos radiaux teintés (trois couleurs configurables) se superposent en mode de composition additif (lighter) et suivent des trajectoires organiques combinant plusieurs sinusoïdes à fréquences différentes, avec une origine réglable (depuis le bas ou depuis le haut), une vignette sombre en périphérie, et un grain optionnel superposé via une texture de bruit tuilée. Prévoit une bascule d'animation qui, désactivée, arrête complètement la boucle de rendu (un seul dessin statique), et respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-silk-flare-p2.txt

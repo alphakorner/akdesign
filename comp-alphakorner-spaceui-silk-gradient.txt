@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Silk Gradient — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-silk-gradient-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Silk Gradient
 # id : AlphaKorner/spaceui-silk-gradient
 # catégorie : fonds
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un fond dégradé animé façon soie autonome en HTML/CSS/JS vanilla, sans WebGPU ni dépendance, inspiré du composant silk-gradient de Space UI (spaceui.one, dépôt adrielzimbril/spaceui). L'effet shader WebGPU d'origine doit être recréé visuellement en Canvas 2D : trois masses colorées configurables (dégradés radiaux à bords doux) se déplacent sur des trajectoires de Lissajous et se fondent grâce au mode de composition additif (lighter) pour donner une impression de flou organique sans filtre CSS coûteux, avec un grain optionnel superposé via une texture de bruit tuilée à faible opacité. Prévoit une bascule d'animation qui arrête complètement la boucle de rendu quand elle est désactivée, et respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -45,11 +53,5 @@
 <div class="reui-panel"><div class="reui-mini-label">Grain optionnel</div>Une texture de bruit discrète peut être superposée pour casser les bandes de dégradé, comme dans l'effet shader d'origine.</div>
 </div>
 </div>
-</div><script>(function(){"use strict";var root=document.getElementById("silk-root"),canvas=document.getElementById("silk-canvas"),ctx=canvas.getContext("2d"),reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,ctlC1=document.getElementById("ctl-c1"),ctlC2=document.getElementById("ctl-c2"),ctlC3=document.getElementById("ctl-c3"),ctlSpeed=document.getElementById("ctl-speed"),ctlGrain=document.getElementById("ctl-grain"),ctlAnimate=document.getElementById("ctl-animate"),noiseCanvas=document.createElement("canvas"),noiseCtx=noiseCanvas.getContext("2d");noiseCanvas.width=128,noiseCanvas.height=128,(function(){for(var img=noiseCtx.createImageData(128,128),i=0;i<img.data.length;i+=4){var v=Math.floor(Math.random()*255);img.data[i]=v,img.data[i+1]=v,img.data[i+2]=v,img.data[i+3]=16}noiseCtx.putImageData(img,0,0)})();function resize(){var rect=root.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(rect.width*dpr)),canvas.height=Math.max(1,Math.round(rect.height*dpr))}resize(),window.addEventListener("resize",resize);function hexToRgba(hex,a){var h=hex.replace("#",""),r=parseInt(h.substring(0,2),16),g=parseInt(h.substring(2,4),16),b=parseInt(h.substring(4,6),16);return"rgba("+r+","+g+","+b+","+a+")"}var t=0,raf=0,BLOBS=[{fx:.55,fy:.47,ax:.34,ay:.3,p:0},{fx:.41,fy:.63,ax:.3,ay:.34,p:2.1},{fx:.63,fy:.36,ax:.28,ay:.26,p:4.3}];function draw(){var w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h),ctx.fillStyle="#0b0d12",ctx.fillRect(0,0,w,h);var speed=parseFloat(ctlSpeed.value)/10,colors=[ctlC1.value,ctlC2.value,ctlC3.value];if(ctx.globalCompositeOperation="lighter",BLOBS.forEach(function(b,i){var phase=t*speed+b.p,cx=w*(.5+Math.sin(phase*.55)*b.ax),cy=h*(.5+Math.cos(phase*.71)*b.ay),radius=Math.max(w,h)*.5,g=ctx.createRadialGradient(cx,cy,0,cx,cy,radius);g.addColorStop(0,hexToRgba(colors[i],.85)),g.addColorStop(.45,hexToRgba(colors[i],.32)),g.addColorStop(1,hexToRgba(colors[i],0)),ctx.fillStyle=g,ctx.fillRect(0,0,w,h)}),ctx.globalCompositeOperation="source-over",ctlGrain.checked){ctx.globalAlpha=.45;for(var y=0;y<h;y+=128)for(var x=0;x<w;x+=128)ctx.drawImage(noiseCanvas,x,y);ctx.globalAlpha=1}}function loop(){raf=requestAnimationFrame(loop),ctlAnimate.checked&&!reduced&&(t+=.016),draw()}function stopOrStart(){cancelAnimationFrame(raf),ctlAnimate.checked&&!reduced?loop():draw()}[ctlC1,ctlC2,ctlC3,ctlSpeed,ctlGrain].forEach(function(el){el.addEventListener("input",function(){ctlAnimate.checked&&!reduced||draw()})}),ctlAnimate.addEventListener("change",stopOrStart),stopOrStart()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un fond dégradé animé façon soie autonome en HTML/CSS/JS vanilla, sans WebGPU ni dépendance, inspiré du composant silk-gradient de Space UI (spaceui.one, dépôt adrielzimbril/spaceui). L'effet shader WebGPU d'origine doit être recréé visuellement en Canvas 2D : trois masses colorées configurables (dégradés radiaux à bords doux) se déplacent sur des trajectoires de Lissajous et se fondent grâce au mode de composition additif (lighter) pour donner une impression de flou organique sans filtre CSS coûteux, avec un grain optionnel superposé via une texture de bruit tuilée à faible opacité. Prévoit une bascule d'animation qui arrête complètement la boucle de rendu quand elle est désactivée, et respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-silk-gradient-p2.txt

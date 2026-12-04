@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT AI Loading — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-ai-loading-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : AI Loading
 # id : AlphaKorner/kokonut-ai-loading
 # catégorie : loaders
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un indicateur de chargement sophistiqué façon « intelligence artificielle en train de réfléchir ». Il doit combiner un petit anneau composé de plusieurs cercles concentriques colorés qui tournent en sens alterné (certains dans le sens horaire, d'autres antihoraire) et sont partiellement masqués par un arc de progression, avec un libellé de statut à côté (par exemple « Recherche sur le web... »). Sous ce statut, une mini console façon terminal doit afficher les dernières lignes d'une séquence de tâches, avec un numéro de ligne à gauche façon éditeur de code, du texte qui défile verticalement, et un dégradé de fondu en haut et en bas de la zone pour donner l'impression que les lignes entrent et sortent. Il doit exister plusieurs séquences de statut différentes (par exemple recherche web, analyse des résultats, amélioration UI/UX), chacune avec sa propre liste de lignes, et le composant doit avancer automatiquement dans les lignes puis passer à la séquence suivante en boucle via un intervalle régulier, en mettant à jour à la fois le texte de statut et la progression de l'anneau. Aucune dépendance externe, respect de prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -50,11 +58,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var SEQUENCES=[{status:"Recherche sur le web",lines:["Initialisation de la recherche...","Analyse des pages web...","Visite de 5 sites...","Analyse du contenu...","G\xE9n\xE9ration du r\xE9sum\xE9..."]},{status:"Analyse des r\xE9sultats",lines:["Analyse des r\xE9sultats...","G\xE9n\xE9ration du r\xE9sum\xE9...","V\xE9rification des informations pertinentes...","Finalisation de l'analyse...","Configuration du cache...","Tests de performance...","Finalisation des optimisations..."]},{status:"Am\xE9lioration UI/UX",lines:["Analyse de l'accessibilit\xE9...","Analyse des animations...","Revue des \xE9tats de chargement...","Test des mises en page responsives...","Validation du contraste des couleurs...","Finalisation des am\xE9liorations..."]}],statusText=document.getElementById("kok-al-status-text"),linesBox=document.getElementById("kok-al-lines"),maskCircle=document.getElementById("kok-al-mask-c"),seqIndex=0,lineIndex=0,reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function renderLines(){var seq=SEQUENCES[seqIndex];linesBox.innerHTML="";var start=Math.max(0,lineIndex-2),visible=seq.lines.slice(0,lineIndex+1).slice(-3),offset=Math.max(0,lineIndex-2);visible.forEach(function(text,i){var div=document.createElement("div");div.className="kok-al-line",div.innerHTML='<span class="kok-al-num">'+(offset+i+1)+'</span><span class="kok-al-text">'+text+"</span>",linesBox.appendChild(div)})}function updateMask(){var progress=seqIndex/SEQUENCES.length*100,dash=progress/100*754;maskCircle.setAttribute("stroke-dasharray",dash+",754")}function tick(){var seq=SEQUENCES[seqIndex];lineIndex++,lineIndex>=seq.lines.length&&(seqIndex=(seqIndex+1)%SEQUENCES.length,lineIndex=0,statusText.textContent=SEQUENCES[seqIndex].status+"...",updateMask()),renderLines()}statusText.textContent=SEQUENCES[seqIndex].status+"...",renderLines(),updateMask(),reduceMotion||setInterval(tick,1400)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un indicateur de chargement sophistiqué façon « intelligence artificielle en train de réfléchir ». Il doit combiner un petit anneau composé de plusieurs cercles concentriques colorés qui tournent en sens alterné (certains dans le sens horaire, d'autres antihoraire) et sont partiellement masqués par un arc de progression, avec un libellé de statut à côté (par exemple « Recherche sur le web... »). Sous ce statut, une mini console façon terminal doit afficher les dernières lignes d'une séquence de tâches, avec un numéro de ligne à gauche façon éditeur de code, du texte qui défile verticalement, et un dégradé de fondu en haut et en bas de la zone pour donner l'impression que les lignes entrent et sortent. Il doit exister plusieurs séquences de statut différentes (par exemple recherche web, analyse des résultats, amélioration UI/UX), chacune avec sa propre liste de lignes, et le composant doit avancer automatiquement dans les lignes puis passer à la séquence suivante en boucle via un intervalle régulier, en mettant à jour à la fois le texte de statut et la progression de l'anneau. Aucune dépendance externe, respect de prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-ai-loading-p2.txt

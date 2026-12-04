@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Timeline d'étapes — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-timeline-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Timeline d'étapes
 # id : AlphaKorner/spaceui-timeline
 # catégorie : timeline
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant timeline autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'un design system shadcn/spaceui. Il doit afficher une liste d'étapes avec une date, un titre et un contenu descriptif, chaque étape ayant un indicateur circulaire relié par un séparateur à l'étape suivante, l'étape active et les étapes précédentes étant visuellement marquées comme « complétées » (couleur pleine), l'étape active ayant un halo distinctif, la possibilité de cliquer sur un indicateur ou un titre pour définir l'étape active, et un contrôle pour basculer entre orientation verticale et horizontale. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -55,17 +63,5 @@
 <div class="su-timeline-indicator" data-step-target="4"></div>
 <div class="su-timeline-separator"></div>
 <time class="su-timeline-date">29 Sept.</time>
-<h3 class="su-timeline-title" data-step-target="4">Mise en ligne</h3>
-<div class="su-timeline-content">Déploiement final et transfert au client.</div>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var tl=document.getElementById("tl-live"),orientationSel=document.getElementById("tl-orientation"),activeStep=2;function render(){var items=tl.querySelectorAll(".su-timeline-item");items.forEach(function(item){var step=parseInt(item.getAttribute("data-step"),10);item.setAttribute("data-completed",step<=activeStep?"true":"false"),item.setAttribute("data-active",step===activeStep?"true":"false")})}tl.addEventListener("click",function(e){var target=e.target.closest("[data-step-target]");target&&(activeStep=parseInt(target.getAttribute("data-step-target"),10),render())}),orientationSel.addEventListener("change",function(){tl.setAttribute("data-orientation",orientationSel.value)}),render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant timeline autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'un design system shadcn/spaceui. Il doit afficher une liste d'étapes avec une date, un titre et un contenu descriptif, chaque étape ayant un indicateur circulaire relié par un séparateur à l'étape suivante, l'étape active et les étapes précédentes étant visuellement marquées comme « complétées » (couleur pleine), l'étape active ayant un halo distinctif, la possibilité de cliquer sur un indicateur ou un titre pour définir l'étape active, et un contrôle pour basculer entre orientation verticale et horizontale. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-timeline-p2.txt

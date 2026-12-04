@@ -1,0 +1,131 @@
+# AK DESIGN — COMPOSANT Label de formulaire — PARTIE 2/3 (suite directe de comp-alphakorner-reui-label.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-label-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<select id="ctl-state">
+<option value="default">default</option>
+<option value="disabled">disabled</option>
+<option value="required">required (*)</option>
+<option value="optional">optional</option>
+<option value="error">error</option>
+</select>
+</div>
+<div class="reui-control">
+<label>Contrôle</label>
+<select id="ctl-control">
+<option value="input">input</option>
+<option value="textarea">textarea</option>
+<option value="checkbox">checkbox (horizontal)</option>
+</select>
+</div>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div id="live-field" style="width:100%;max-width:280px;"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables (composés depuis les demos)</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Champ simple">
+<div class="reui-variant-demo">
+<div class="cn-field">
+<label class="cn-label" for="l-basic">Nom d'utilisateur</label>
+<input class="cn-input" id="l-basic" placeholder="Entrez votre nom…">
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Champ simple</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Checkbox horizontal">
+<div class="reui-variant-demo">
+<div class="cn-field" data-orientation="horizontal">
+<input type="checkbox" class="cn-checkbox" id="l-terms">
+<label class="cn-label" for="l-terms">J'accepte les conditions</label>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Checkbox horizontal</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Textarea">
+<div class="reui-variant-demo">
+<div class="cn-field">
+<label class="cn-label" for="l-msg">Message</label><textarea class="cn-input cn-textarea" id="l-msg" placeholder="Tapez votre message…"></textarea></div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Textarea</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Désactivé">
+<div class="reui-variant-demo">
+<div class="cn-field" data-disabled="true">
+<label class="cn-label" for="l-dis">Champ désactivé</label>
+<input class="cn-input" id="l-dis" placeholder="Champ désactivé…" disabled>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Désactivé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Requis">
+<div class="reui-variant-demo">
+<div class="cn-field">
+<label class="cn-label" for="l-req">Adresse email <span style="color:var(--destructive);">*</span></label>
+<input class="cn-input" id="l-req" type="email" placeholder="vous@exemple.com" required>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Requis (*)</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Optionnel">
+<div class="reui-variant-demo">
+<div class="cn-field">
+<label class="cn-label" for="l-opt">Numéro de téléphone <span style="color:var(--muted-foreground);font-weight:400;">(optionnel)</span></label>
+<input class="cn-input" id="l-opt" type="tel" placeholder="+33 6 00 00 00 00">
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Optionnel</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Avec tooltip">
+<div class="reui-variant-demo">
+<div class="cn-field">
+<label class="cn-label" for="l-tip">Clé API <span class="reui-tooltip-wrap" tabindex="0"><button class="reui-icon-btn" type="button" aria-label="info"><span data-icon="info"></span></button><span class="reui-tooltip-bubble">Votre clé API se trouve dans les paramètres développeur.</span></span></label>
+<input class="cn-input" id="l-tip" placeholder="sk_live_..." style="font-family:ui-monospace,monospace;">
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Tooltip</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Avec badge">
+<div class="reui-variant-demo">
+<div class="cn-field">
+<label class="cn-label" for="l-badge">URL de webhook <span class="reui-badge">Actif</span></label>
+<input class="cn-input" id="l-badge" style="font-family:ui-monospace,monospace;font-size:11.5px;" value="https://api.exemple.com/webhooks">
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Badge</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Compteur de caractères">
+<div class="reui-variant-demo">
+<div class="cn-field">
+<label class="cn-label" for="l-count" style="justify-content:space-between;width:100%;">Bio <span id="bio-count" style="color:var(--muted-foreground);font-weight:400;">0/200</span></label><textarea class="cn-input cn-textarea" id="l-count" placeholder="Parlez-nous de vous…" maxlength="200"></textarea></div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Compteur</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Avec description">
+<div class="reui-variant-demo">
+<div class="cn-field">
+<div style="display:flex;flex-direction:column;gap:1px;">
+<label class="cn-label" for="l-helper">Clé API</label>
+<p class="cn-field-description">Votre clé secrète pour l'authentification</p>
+</div>
+<input class="cn-input" id="l-helper" placeholder="sk_live_..." style="font-family:ui-monospace,monospace;">
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Description</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Erreur de validation">
+<div class="reui-variant-demo">
+<div class="cn-field" data-invalid="true">
+<label class="cn-label" for="l-error">Email</label>
+<input class="cn-input" id="l-error" type="email" value="email-invalide" aria-invalid="true">
+<p class="cn-field-error">Veuillez saisir une adresse email valide</p>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Erreur</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Édition en ligne">
+<div class="reui-variant-demo">
+<div class="cn-field">
+<label class="cn-label" for="l-edit" style="gap:8px;">Nom du projet <button class="reui-icon-btn" id="edit-toggle" type="button" aria-label="modifier"><span data-icon="pencil"></span></button></label>
+<p class="cn-field-description" id="edit-display">Mon Super Projet</p>
+<input class="cn-input" id="l-edit" value="Mon Super Projet" style="display:none;">
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Édition en ligne</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Indicateur ping">
+<div class="reui-variant-demo">
+<div class="cn-field">
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-label-p3.txt

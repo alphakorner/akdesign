@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Révélation de texte floutée — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-blur-reveal-text-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Révélation de texte floutée
 # id : AlphaKorner/spaceui-blur-reveal-text
 # catégorie : textes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de révélation de texte autonome (HTML/CSS/JS vanilla, sans dépendance) qui découpe un texte en mots, caractères ou lignes et anime chaque segment depuis un état initial flouté (filter: blur), légèrement décalé verticalement (vers le haut, vers le bas, ou sans décalage) et transparent, vers un état final net, en place et opaque, avec une cascade (stagger) réglable entre segments et un easing doux. Le déclenchement se fait à l'entrée dans le viewport via IntersectionObserver (une seule fois par défaut), avec un bouton pour rejouer l'animation à la demande, et le respect de prefers-reduced-motion (affichage immédiat). Prévoit deux exemples : un titre découpé par mots et un paragraphe plus long. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -111,11 +119,5 @@ body{background:var(--background);color:var(--foreground);font-family:var(--font
 </div>
 </div>
 </div><script>(function(){"use strict";function buildSegments(container,mode){var text=container.getAttribute("data-text");container.innerHTML="";var parts=mode==="characters"?Array.from(text):mode==="lines"?text.split(`
-`):text.split(" ");parts.forEach(function(p,i){var span=document.createElement("span");span.className="su-brt-seg",span.textContent=mode==="words"?p+(i<parts.length-1?"\xA0":""):p===" "?"\xA0":p,container.appendChild(span)})}function playReveal(container,dir,stagger){var y=dir==="up"?"8px":dir==="down"?"-8px":"0px",segs=container.querySelectorAll(".su-brt-seg");segs.forEach(function(s){s.style.transform="translateY("+y+")"}),segs.forEach(function(s,i){setTimeout(function(){s.classList.add("in")},i*stagger)})}function resetReveal(container){container.querySelectorAll(".su-brt-seg").forEach(function(s){s.classList.remove("in")})}var targets=[document.getElementById("brt-target"),document.getElementById("brt-target2")],splitSel=document.getElementById("brt-split"),dirSel=document.getElementById("brt-dir"),staggerRange=document.getElementById("brt-stagger"),reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;function build(){if(targets.forEach(function(t){buildSegments(t,splitSel.value)}),reduced){targets.forEach(function(t){t.querySelectorAll(".su-brt-seg").forEach(function(s){s.classList.add("in")})});return}var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){entry.isIntersecting&&(playReveal(entry.target,dirSel.value,parseInt(staggerRange.value,10)),io.unobserve(entry.target))})},{threshold:.3});targets.forEach(function(t){io.observe(t)})}build(),document.getElementById("brt-replay").addEventListener("click",function(){targets.forEach(resetReveal),requestAnimationFrame(function(){targets.forEach(function(t){playReveal(t,dirSel.value,parseInt(staggerRange.value,10))})})}),splitSel.addEventListener("change",function(){targets.forEach(function(t){buildSegments(t,splitSel.value),playReveal(t,dirSel.value,parseInt(staggerRange.value,10))})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de révélation de texte autonome (HTML/CSS/JS vanilla, sans dépendance) qui découpe un texte en mots, caractères ou lignes et anime chaque segment depuis un état initial flouté (filter: blur), légèrement décalé verticalement (vers le haut, vers le bas, ou sans décalage) et transparent, vers un état final net, en place et opaque, avec une cascade (stagger) réglable entre segments et un easing doux. Le déclenchement se fait à l'entrée dans le viewport via IntersectionObserver (une seule fois par défaut), avec un bouton pour rejouer l'animation à la demande, et le respect de prefers-reduced-motion (affichage immédiat). Prévoit deux exemples : un titre découpé par mots et un paragraphe plus long. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-blur-reveal-text-p2.txt

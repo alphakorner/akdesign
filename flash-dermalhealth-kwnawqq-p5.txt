@@ -1,0 +1,414 @@
+# AK DESIGN — SITE FLASH Medical / Biology Hero section: GSAP — PARTIE 5/6 (suite directe de flash-dermalhealth-kwnawqq-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-dermalhealth-kwnawqq-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+        </div>
+        <p>AI empowers healthcare providers to deliver personalized treatment plans</p>
+        <div class="tag-row">
+          <span class="tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 4 V20 M4 12 H20" />
+            </svg>
+            Healthcare
+          </span>
+          <span class="tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="8" />
+              <path d="M8 12 L11 15 L16 9" />
+            </svg>
+            Effectiveness
+          </span>
+        </div>
+      </article>
+
+      <article class="clay-card treatment">
+        <div class="head">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17 L9 11 L13 14 L21 5" />
+              <path d="M15 5 H21 V11" />
+            </svg>
+          </span>
+          <h3>Predictive Analytics</h3>
+          <button class="menu-dots" aria-label="More">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="6" cy="12" r="1.6" />
+              <circle cx="12" cy="12" r="1.6" />
+              <circle cx="18" cy="12" r="1.6" />
+            </svg>
+          </button>
+        </div>
+        <p>AI can analyze patient data in real-time, allowing for early identification of potential health risks</p>
+        <div class="tag-row">
+          <span class="tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21 C4 16, 8 14, 12 14 C16 14, 20 16, 20 21" />
+            </svg>
+            Individual characteristics
+          </span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ROW (social + discover) ─── -->
+  <div class="footer-row">
+    <div class="social">
+      <a href="#" class="social-btn" aria-label="Twitter">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22 5.8c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.2-.8.5-1.7.8-2.6 1-.8-.8-1.9-1.3-3.1-1.3-2.4 0-4.2 1.9-4.2 4.2 0 .3 0 .7.1 1C8 9 4.9 7.3 2.7 4.7c-.4.6-.6 1.3-.6 2.1 0 1.5.7 2.8 1.9 3.5-.7 0-1.3-.2-1.9-.5v.1c0 2 1.4 3.7 3.3 4.1-.3.1-.7.1-1.1.1-.3 0-.5 0-.8-.1.5 1.7 2.1 2.9 4 2.9-1.5 1.1-3.3 1.8-5.3 1.8H1c1.9 1.2 4.2 1.9 6.6 1.9 7.9 0 12.2-6.6 12.2-12.2v-.6c.9-.6 1.6-1.4 2.2-2.3z" />
+        </svg>
+      </a>
+      <a href="#" class="social-btn" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M14 8h2V5h-2a3 3 0 0 0-3 3v2H9v3h2v6h3v-6h2.4l.6-3H14V8.5c0-.3.2-.5.5-.5z" />
+        </svg>
+      </a>
+      <a href="#" class="social-btn" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.2" cy="6.8" r="1" fill="currentColor" />
+        </svg>
+      </a>
+    </div>
+
+    <a href="#" class="discover">
+      Discover more
+      <span class="arrow-down">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9 L12 15 L18 9" />
+        </svg>
+      </span>
+    </a>
+
+    <div></div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ GSAP ═══════════════════ -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  if (!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+  // ─── INITIAL STATES ───
+  gsap.set(".header > *", {
+    y: -20,
+    opacity: 0 });
+
+  gsap.set(".eyebrow", {
+    y: 12,
+    opacity: 0 });
+
+  gsap.set(".title .word", {
+    yPercent: 110,
+    opacity: 0 });
+
+  gsap.set(".title-desc", {
+    opacity: 0,
+    x: -10 });
+
+  gsap.set(".paren-group .paren", {
+    scale: 0,
+    opacity: 0 });
+
+  gsap.set(".avatar-group", {
+    scale: 0,
+    opacity: 0 });
+
+  gsap.set(".dna-icon", {
+    scale: 0,
+    rotation: -45,
+    opacity: 0 });
+
+  gsap.set(".future-tag", {
+    opacity: 0,
+    x: -10 });
+
+  gsap.set(".badge", {
+    scale: 0,
+    rotation: -90,
+    opacity: 0 });
+
+  gsap.set(".res-item", {
+    y: 16,
+    opacity: 0 });
+
+  gsap.set(".wave-wrap", {
+    x: 120,
+    opacity: 0 });
+
+  gsap.set(".wave-glow", {
+    opacity: 0 });
+
+  gsap.set(".bg-text", {
+    opacity: 0,
+    scale: 1.1 });
+
+  // ─── PAGE LOAD TIMELINE ───
+  const tl = gsap.timeline({
+    defaults: {
+      ease: "power3.out" },
+
+    delay: 0.15 });
+
+  tl.to(".header > *", {
+    y: 0,
+    opacity: 1,
+    duration: 0.7,
+    stagger: 0.07 }).
+
+  to(
+  ".wave-glow",
+  {
+    opacity: 1,
+    duration: 1.2 },
+
+  "-=.5").
+
+  to(
+  ".wave-wrap",
+  {
+    x: 0,
+    opacity: 1,
+    duration: 1.4,
+    ease: "power3.out" },
+
+  "-=1.2").
+
+  to(
+  ".bg-text",
+  {
+    opacity: 1,
+    scale: 1,
+    duration: 1.4,
+    ease: "power3.out" },
+
+  "-=1.2").
+
+  to(
+  ".eyebrow",
+  {
+    y: 0,
+    opacity: 1,
+    duration: 0.5 },
+
+  "-=1").
+
+  to(
+  ".title .word",
+  {
+    yPercent: 0,
+    opacity: 1,
+    duration: 0.9,
+    stagger: 0.05,
+    ease: "power4.out" },
+
+  "-=.8").
+
+  to(
+  ".title-desc",
+  {
+    x: 0,
+    opacity: 1,
+    duration: 0.6 },
+
+  "-=.5").
+
+  to(
+  ".paren-group .paren",
+  {
+    scale: 1,
+    opacity: 1,
+    duration: 0.5,
+    stagger: 0.1,
+    ease: "back.out(2)" },
+
+  "-=.45").
+
+  to(
+  ".avatar-group",
+  {
+    scale: 1,
+    opacity: 1,
+    duration: 0.6,
+    ease: "back.out(1.7)" },
+
+  "-=.3").
+
+  to(
+  ".dna-icon",
+  {
+    scale: 1,
+    rotation: 0,
+    opacity: 1,
+    duration: 0.6,
+    ease: "back.out(1.7)" },
+
+  "-=.4").
+
+  to(
+  ".future-tag",
+  {
+    x: 0,
+    opacity: 1,
+    duration: 0.5 },
+
+  "-=.3").
+
+  to(
+  ".badge",
+  {
+    scale: 1,
+    rotation: 0,
+    opacity: 1,
+    duration: 0.8,
+    ease: "back.out(1.7)" },
+
+  "-=.5").
+
+  to(
+  ".res-item",
+  {
+    y: 0,
+    opacity: 1,
+    duration: 0.5,
+    stagger: 0.08 },
+
+  "-=.4");
+
+  // ─── WAVE FLOAT (gentle continuous) ───
+  gsap.to(".wave-wrap", {
+    y: -18,
+    rotation: -1.2,
+    duration: 5.5,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut" });
+
+  gsap.to(".wave-glow", {
+    y: 12,
+    scale: 1.05,
+    duration: 6,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut" });
+
+  gsap.to(".wave-glow.b", {
+    y: -16,
+    x: -10,
+    duration: 7,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut" });
+
+  // Badge slow drift
+  gsap.to(".badge", {
+    y: "+=8",
+    duration: 3.5,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut" });
+
+  // DNA icon gentle rotate cycle
+  gsap.to(".dna-icon svg", {
+    rotation: 12,
+    duration: 4,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut",
+    transformOrigin: "50% 50%" });
+
+  // People image breathing
+  gsap.to(".avatar-group", {
+    rotation: 3,
+    duration: 3,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut" });
+
+  // ─── SCROLL PARALLAX ───
+  gsap.to(".wave-wrap", {
+    scrollTrigger: {
+      trigger: "body",
+      start: "top top",
+      end: "+=1200",
+      scrub: 1.2 },
+
+    y: -240,
+    rotation: 6,
+    scale: 1.08 });
+
+  gsap.to(".bg-text", {
+    scrollTrigger: {
+      trigger: "body",
+      start: "top top",
+      end: "+=1000",
+      scrub: 1.2 },
+
+    xPercent: -8,
+    opacity: 0.5 });
+
+  gsap.to(".badge", {
+    scrollTrigger: {
+      trigger: "body",
+      start: "top top",
+      end: "+=800",
+      scrub: 1.5 },
+
+    y: 80,
+    rotation: 30 });
+
+  // ─── SCROLL REVEALS ───
+  gsap.utils.toArray(".reveal").forEach(el => {
+    gsap.fromTo(
+    el,
+    {
+      y: 50,
+      opacity: 0 },
+
+    {
+      scrollTrigger: {
+        trigger: el,
+        start: "top 88%",
+        once: true },
+
+      y: 0,
+      opacity: 1,
+      duration: 0.9,
+      ease: "power3.out" });
+
+
+  });
+  // ─── INTERACTIVE: WAVE MOUSE PARALLAX ───
+  if (!window.matchMedia("(pointer: coarse)").matches) {
+    document.addEventListener("mousemove", e => {
+      const x = e.clientX / window.innerWidth - 0.5;
+      const y = e.clientY / window.innerHeight - 0.5;
+      gsap.to(".wave-wrap", {
+        x: x * 30,
+        duration: 1.2,
+        ease: "power3.out",
+        overwrite: "auto" });
+
+      gsap.to(".wave-glow", {
+        x: x * 60,
+        y: y * 40,
+        duration: 1.4,
+        ease: "power3.out",
+        overwrite: "auto" });
+
+      gsap.to(".badge", {
+        x: x * -16,
+        y: y * -10,
+        duration: 1.2,
+        ease: "power3.out",
+        overwrite: "auto" });
+
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-dermalhealth-kwnawqq-p6.txt

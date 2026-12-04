@@ -1,0 +1,74 @@
+# AK DESIGN — COMPOSANT Sidebar chat liste de contacts — PARTIE 2/2 (suite directe de comp-alphakorner-bag-sidebar1.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+-ak-muted);margin:2px 0 0}.ak-main__body{padding:32px;flex:1}.ak-main__bubble{max-width:60%;padding:12px 16px;border-radius:16px;margin-bottom:12px;font-size:14px;line-height:1.5}.ak-main__bubble--in{background:var(--ak-bg);border:1px solid var(--ak-border);color:var(--ak-fg);border-bottom-left-radius:4px}.ak-main__bubble--out{background:var(--ak-btn-bg);color:var(--ak-btn-fg);margin-left:auto;border-bottom-right-radius:4px}.ak-main__placeholder-note{margin-top:24px;padding:16px 20px;border:1px dashed var(--ak-border);border-radius:12px;color:var(--ak-muted);font-size:13px;line-height:1.6}@media(prefers-reduced-motion:reduce){.ak-sb1,.ak-sb1__contact{animation:none;opacity:1;transform:none}.ak-sb1__icon-btn,.ak-sb1__tab,.ak-sb1__new-chat,.ak-sb1__contact{transition:none}}
+</style></head>
+<body>
+<div class="ak-app-shell">
+<aside class="ak-sb1">
+<div class="ak-sb1__header">
+<div class="ak-sb1__me">Moi</div>
+<div class="ak-sb1__header-actions">
+<button class="ak-sb1__icon-btn" aria-label="Notifications" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+</button>
+<button class="ak-sb1__icon-btn" aria-label="Plus d'options" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+</button>
+</div>
+</div>
+<div class="ak-sb1__search">
+<div class="ak-sb1__search-inner">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+<input class="ak-sb1__search-input" type="text" placeholder="Rechercher des discussions" id="ak-sb1-search">
+</div>
+</div>
+<div class="ak-sb1__tabs" role="tablist">
+<button class="ak-sb1__tab is-active" data-filter="all" type="button">
+<span class="ak-sb1__tab-bg"></span>
+<span class="ak-sb1__tab-label">Tous</span>
+<span class="ak-sb1__tab-count">24</span>
+</button>
+<button class="ak-sb1__tab" data-filter="friends" type="button">
+<span class="ak-sb1__tab-bg"></span>
+<span class="ak-sb1__tab-label">Amis</span>
+<span class="ak-sb1__tab-count">18</span>
+</button>
+<button class="ak-sb1__tab" data-filter="groups" type="button">
+<span class="ak-sb1__tab-bg"></span>
+<span class="ak-sb1__tab-label">Groupes</span>
+<span class="ak-sb1__tab-count">6</span>
+</button>
+</div>
+<div class="ak-sb1__list" id="ak-sb1-list">
+<!-- injected by JS -->
+</div>
+<div class="ak-sb1__footer">
+<button class="ak-sb1__new-chat" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+Nouvelle discussion
+</button>
+</div>
+</aside>
+<main class="ak-main">
+<div class="ak-main__header">
+<div class="ak-main__header-avatar" aria-hidden="true"></div>
+<div>
+<p class="ak-main__header-name">Alex Morgan</p>
+<p class="ak-main__header-status">En ligne</p>
+</div>
+</div>
+<div class="ak-main__body">
+<div class="ak-main__bubble ak-main__bubble--in">Salut ! Tu as vu la dernière maquette ?</div>
+<div class="ak-main__bubble ak-main__bubble--out">Oui, elle est top. Je pousse les retours cet après-midi.</div>
+<div class="ak-main__bubble ak-main__bubble--in">Parfait, à tout à l'heure 👋</div>
+<div class="ak-main__placeholder-note">
+Zone de contenu principal — placeholder pour montrer la sidebar de chat en contexte réel à côté d'une fenêtre de conversation. Remplacez ce bloc par votre propre vue de discussion.
+</div>
+</div>
+</main>
+</div><script>(function(){"use strict";var CONTACTS=[{name:"Alex Morgan",avatar:"AM",message:"On se voit demain \u{1F44B}",time:"2m",online:!0,verified:!0,unread:2,gradient:"linear-gradient(135deg,#6366f1,#9333ea)",group:"friends"},{name:"Isabella Green",avatar:"IG",message:"Les designs sont superbes !",time:"15m",online:!1,verified:!1,unread:0,gradient:"linear-gradient(135deg,#fb923c,#ef4444)",group:"friends"},{name:"Creative Board",avatar:"CB",message:"Nouveau projet ajout\xE9.",time:"1h",online:!1,verified:!0,unread:5,gradient:"linear-gradient(135deg,#b91c1c,#7f1d1d)",group:"groups"},{name:"Victoria Stone",avatar:"VS",message:"Merci pour ton retour.",time:"3h",online:!0,verified:!1,unread:0,gradient:"linear-gradient(135deg,#38bdf8,#2563eb)",group:"friends"}],listEl=document.getElementById("ak-sb1-list"),searchInput=document.getElementById("ak-sb1-search"),activeFilter="all";function checkIcon(){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'}function render(){var query=(searchInput.value||"").toLowerCase().trim(),html="",visibleIndex=0;CONTACTS.forEach(function(c){activeFilter!=="all"&&c.group!==activeFilter||query&&c.name.toLowerCase().indexOf(query)===-1||(html+='<div class="ak-sb1__contact" style="animation-delay:'+visibleIndex*.05+'s">',html+='  <div class="ak-sb1__avatar-wrap">',html+='    <div class="ak-sb1__avatar" style="background:'+c.gradient+'">'+c.avatar+"</div>",c.online&&(html+='<span class="ak-sb1__online-dot"></span>'),html+="  </div>",html+='  <div class="ak-sb1__info">',html+='    <div class="ak-sb1__info-top">',html+='      <div class="ak-sb1__name-row">',html+='        <span class="ak-sb1__name">'+c.name+"</span>",c.verified&&(html+='<span class="ak-sb1__verified">'+checkIcon()+"</span>"),html+="      </div>",html+='      <span class="ak-sb1__time">'+c.time+"</span>",html+="    </div>",html+='    <div class="ak-sb1__info-bottom">',html+='      <p class="ak-sb1__message">'+c.message+"</p>",c.unread>0&&(html+='<span class="ak-sb1__unread">'+c.unread+"</span>"),html+="    </div>",html+="  </div>",html+="</div>",visibleIndex++)}),html||(html='<div style="padding:24px 16px;color:var(--ak-faint);font-size:13px;text-align:center;">Aucune discussion trouv\xE9e.</div>'),listEl.innerHTML=html}document.querySelectorAll(".ak-sb1__tab").forEach(function(tab){tab.addEventListener("click",function(){activeFilter=tab.getAttribute("data-filter"),document.querySelectorAll(".ak-sb1__tab").forEach(function(t){t.classList.remove("is-active")}),tab.classList.add("is-active"),render()})}),searchInput.addEventListener("input",render),render()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Hero grille interactive — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-interactive-grid-hero-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Hero grille interactive
 # id : AlphaKorner/spaceui-interactive-grid-hero
 # catégorie : landing
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant hero autonome (HTML/CSS/JS vanilla, sans dépendance) qui superpose à une section plein cadre une grille de cellules carrées générées dynamiquement pour remplir la largeur disponible (nombre de colonnes calculé à partir d'une taille de cellule cible), avec un texte de titre/sous-titre centré par-dessus. Au déplacement du curseur, chaque cellule dont le centre est à moins d'un rayon donné doit s'éclaircir et voir ses coins s'arrondir (via clip-path: inset() round) proportionnellement à sa proximité (fonction smoothstep), avec un lissage progressif de l'intensité globale (interpolation à chaque frame, pas de à-coup) qui redescend à zéro quand le curseur quitte la zone. La taille de cellule, le rayon de réaction et le style des coins (carré, arrondi, plein cercle) doivent être réglables, et la grille doit se reconstruire proprement au redimensionnement (ResizeObserver). Respecte prefers-reduced-motion en désactivant la réactivité au curseur. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -38,11 +46,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var hero=document.getElementById("igh-hero"),grid=document.getElementById("igh-grid"),cellRange=document.getElementById("igh-cell"),proxRange=document.getElementById("igh-proximity"),radiusSel=document.getElementById("igh-radius"),reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,GAP=4,pointer={x:-1e3,y:-1e3,active:0,smooth:0},cells=[];function smoothstep(t){return t*t*(3-2*t)}function maxCorner(cellSize){var mode=radiusSel.value;return mode==="square"?0:mode==="full"?9999:Math.round(cellSize*.35)}function build(){var rect=hero.getBoundingClientRect(),w=Math.max(1,rect.width),h=Math.max(1,rect.height),target=parseInt(cellRange.value,10),columns=Math.max(1,Math.ceil((w+GAP)/(target+GAP))),cellSize=Math.max(1,(w-GAP*(columns-1))/columns),rows=Math.max(1,Math.ceil((h+GAP)/(cellSize+GAP)));grid.style.gridTemplateColumns="repeat("+columns+","+cellSize+"px)",grid.style.gridAutoRows=cellSize+"px",grid.innerHTML="",cells=[];for(var mc=maxCorner(cellSize),r=0;r<rows;r++)for(var c=0;c<columns;c++){var div=document.createElement("div");div.className="su-igh-cell",grid.appendChild(div),cells.push({el:div,cx:(c+.5)*cellSize,cy:(r+.5)*cellSize,radius:cellSize*Math.max(1,parseFloat(proxRange.value)),maxCorner:mc})}}build(),new ResizeObserver(build).observe(hero),["input","change"].forEach(function(evt){cellRange.addEventListener(evt,build),proxRange.addEventListener(evt,build)}),radiusSel.addEventListener("change",build),hero.addEventListener("pointermove",function(e){if(!reduced){var rect=hero.getBoundingClientRect();pointer.x=e.clientX-rect.left,pointer.y=e.clientY-rect.top,pointer.active=1}}),hero.addEventListener("pointerleave",function(){pointer.active=0});function tick(){if(requestAnimationFrame(tick),!reduced){pointer.smooth+=(pointer.active-pointer.smooth)*.18;for(var i=0;i<cells.length;i++){var cell=cells[i],dist=Math.hypot(pointer.x-cell.cx,pointer.y-cell.cy),influence=0;pointer.smooth>.01&&dist<cell.radius&&(influence=smoothstep(1-dist/cell.radius)*pointer.smooth),cell.el.style.clipPath="inset("+influence*6+"% round "+influence*cell.maxCorner+"px)",cell.el.style.opacity=(.45+influence*.55).toFixed(3)}}}tick()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant hero autonome (HTML/CSS/JS vanilla, sans dépendance) qui superpose à une section plein cadre une grille de cellules carrées générées dynamiquement pour remplir la largeur disponible (nombre de colonnes calculé à partir d'une taille de cellule cible), avec un texte de titre/sous-titre centré par-dessus. Au déplacement du curseur, chaque cellule dont le centre est à moins d'un rayon donné doit s'éclaircir et voir ses coins s'arrondir (via clip-path: inset() round) proportionnellement à sa proximité (fonction smoothstep), avec un lissage progressif de l'intensité globale (interpolation à chaque frame, pas de à-coup) qui redescend à zéro quand le curseur quitte la zone. La taille de cellule, le rayon de réaction et le style des coins (carré, arrondi, plein cercle) doivent être réglables, et la grille doit se reconstruire proprement au redimensionnement (ResizeObserver). Respecte prefers-reduced-motion en désactivant la réactivité au curseur. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-interactive-grid-hero-p2.txt

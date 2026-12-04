@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Drawer Buttons — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-drawer-buttons-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Drawer Buttons
 # id : AlphaKorner/uselayouts-drawer-buttons
 # catégorie : overlays
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée deux boutons qui ouvrent chacun un tiroir latéral en overlay plein écran (fond assombri, z-index élevé). Le tiroir de paiement s'ouvre depuis la droite, le tiroir panier depuis la gauche. Au repos, chaque panneau est plié hors écran avec une perspective 3D (transform: translate3d + rotateY autour de 20° + scaleY réduit), puis il se déplie et se redresse en glissant à sa position finale en 480ms (cubic-bezier proche d'un easeOutExpo). Une fois ouvert, les champs du formulaire à l'intérieur apparaissent en cascade avec un délai de transition croissant (opacity + léger décalage horizontal + flou qui se dissipe). Le tiroir de paiement contient un formulaire de carte bancaire (nom, numéro, mois/année/CVV, case à cocher adresse identique, commentaires, boutons valider/annuler). Le tiroir panier contient une liste d'articles avec vignettes en dégradé, un stepper de quantité (+/-), un champ code promo (avec message d'erreur/succès), un récapitulatif sous-total/réduction/total et un bouton d'achat. Fermeture au clic sur l'overlay, sur la croix, ou avec Échap. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -17,86 +25,5 @@
 </style></head>
 <body>
 <div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Drawer Buttons</h1>
-<p>Deux boutons qui ouvrent des tiroirs latéraux avec un pli 3D. Le paiement vient de la droite, le panier de la gauche, et les champs apparaissent en cascade.</p>
-</div>
-<div class="reui-section">
-<h2>Démo interactive</h2>
-<p class="reui-section-desc">Le panneau démarre plié en perspective (rotateY) loin de l'écran, puis se déplie et se redresse en glissant à sa position finale. Les champs apparaissent ensuite en cascade avec un délai croissant.</p>
-<div class="reui-panel">
-<div class="usl-demo">
-<button class="usl-btn usl-btn-primary" id="usl-open-payment" type="button">Détails de paiement</button>
-<button class="usl-btn usl-btn-outline" id="usl-open-cart" type="button">Résumé du panier</button>
-</div>
-</div>
-</div>
-</div>
-<div class="usl-overlay" id="usl-overlay"></div>
-<div class="usl-drawer-stage" data-side="right">
-<div class="usl-drawer-panel" data-side="right" id="usl-drawer-payment" role="dialog" aria-modal="true" aria-label="Détails de paiement">
-<div class="usl-drawer-head">
-<div>
-<h3>Détails de paiement</h3>
-<p>Saisissez les informations de facturation et de paiement.</p>
-</div>
-<button class="usl-drawer-close" data-close aria-label="Fermer">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-</button>
-</div>
-<div class="usl-drawer-body">
-<div class="usl-field" style="transition-delay:.02s"><label>Nom sur la carte</label><input class="usl-input" placeholder="Jean Dupont"></div>
-<div class="usl-field" style="transition-delay:.07s"><label>Numéro de carte</label><input class="usl-input" placeholder="1234 5678 9012 3456"><div class="usl-desc">Saisissez vos 16 chiffres</div></div>
-<div class="usl-field usl-row3" style="transition-delay:.12s">
-<div><label>Mois</label><select class="usl-select"><option>MM</option><option>01</option><option>02</option><option>03</option></select></div>
-<div><label>Année</label><select class="usl-select"><option>AAAA</option><option>2026</option><option>2027</option></select></div>
-<div><label>CVV</label><input class="usl-input" placeholder="123"></div>
-</div>
-<div class="usl-field" style="transition-delay:.17s"><label style="display:flex;align-items:center;gap:6px;font-weight:500;"><input type="checkbox" checked style="width:14px;height:14px;"> Même adresse que la livraison</label></div>
-<div class="usl-field" style="transition-delay:.22s"><label>Commentaires</label><textarea class="usl-textarea" placeholder="Ajouter un commentaire..."></textarea></div>
-<div class="usl-field usl-actions" style="transition-delay:.27s">
-<button class="usl-btn usl-btn-primary" type="button">Valider</button>
-<button class="usl-btn usl-btn-outline" type="button" data-close>Annuler</button>
-</div>
-</div>
-</div>
-</div>
-<div class="usl-drawer-stage" data-side="left">
-<div class="usl-drawer-panel" data-side="left" id="usl-drawer-cart" role="dialog" aria-modal="true" aria-label="Résumé du panier">
-<div class="usl-drawer-head">
-<div>
-<h3>Votre panier</h3>
-<p>3 articles prêts pour la commande</p>
-</div>
-<button class="usl-drawer-close" data-close aria-label="Fermer">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-</button>
-</div>
-<div class="usl-drawer-body">
-<div id="usl-cart-items"></div>
-<div class="usl-field usl-coupon" style="transition-delay:.25s">
-<label>Code promo</label>
-<div class="usl-coupon-row">
-<input class="usl-input" id="usl-coupon-input" placeholder="Entrez un code…">
-<button class="usl-btn usl-btn-outline" id="usl-coupon-apply" type="button">Appliquer</button>
-</div>
-<div class="usl-coupon-msg" id="usl-coupon-msg" style="color:var(--muted-foreground);">Essayez SAVE10 pour 10% de réduction</div>
-</div>
-<div class="usl-field usl-summary" style="transition-delay:.3s">
-<div class="usl-summary-row"><span>Sous-total</span><span id="usl-subtotal">0,00 €</span></div>
-<div class="usl-summary-row" id="usl-discount-row" style="display:none;color:#059669;"><span>Réduction</span><span id="usl-discount">0,00 €</span></div>
-<div class="usl-summary-row total"><span>Total</span><span id="usl-total">0,00 €</span></div>
-</div>
-<div class="usl-field" style="transition-delay:.35s">
-<button class="usl-purchase" id="usl-purchase-btn" type="button">Commander</button>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var CART=[{id:"casque",name:"Casque sans fil",variant:"Noir minuit",price:149.99,qty:1},{id:"sac",name:"Sac en cuir",variant:"Camel \xB7 Medium",price:89,qty:2},{id:"mugs",name:"Set de mugs",variant:"Lot de 4",price:34.5,qty:1}],COUPON_CODE="SAVE10",COUPON_RATE=.1,appliedCoupon=null;function fmt(n){return n.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" \u20AC"}function renderCart(){var wrap=document.getElementById("usl-cart-items");wrap.innerHTML="",CART.forEach(function(item,idx){var el=document.createElement("div");el.className="usl-field usl-cart-item",el.style.transitionDelay=.02+idx*.05+"s",el.innerHTML='<div class="usl-cart-thumb"></div><div class="usl-cart-info"><p class="usl-cart-name">'+item.name+'</p><p class="usl-cart-variant">'+item.variant+'</p><div class="usl-qty"><button type="button" data-dec="'+item.id+'">\u2212</button><span>'+item.qty+'</span><button type="button" data-inc="'+item.id+'">+</button></div></div><div class="usl-cart-price">'+fmt(item.price*item.qty)+"</div>",wrap.appendChild(el)}),wrap.querySelectorAll("[data-inc]").forEach(function(b){b.addEventListener("click",function(){changeQty(b.getAttribute("data-inc"),1)})}),wrap.querySelectorAll("[data-dec]").forEach(function(b){b.addEventListener("click",function(){changeQty(b.getAttribute("data-dec"),-1)})}),renderSummary()}function changeQty(id,delta){CART.forEach(function(item){item.id===id&&(item.qty=Math.max(1,item.qty+delta))}),renderCart()}function renderSummary(){var subtotal=CART.reduce(function(s,i){return s+i.price*i.qty},0),discount=appliedCoupon?subtotal*COUPON_RATE:0,total=subtotal-discount;document.getElementById("usl-subtotal").textContent=fmt(subtotal),document.getElementById("usl-total").textContent=fmt(total),document.getElementById("usl-discount").textContent="-"+fmt(discount),document.getElementById("usl-discount-row").style.display=appliedCoupon?"flex":"none",document.getElementById("usl-purchase-btn").textContent="Commander \xB7 "+fmt(total)}document.getElementById("usl-coupon-apply").addEventListener("click",function(){var val=document.getElementById("usl-coupon-input").value.trim().toUpperCase(),msg=document.getElementById("usl-coupon-msg");if(!val){appliedCoupon=null,msg.style.color="var(--destructive)",msg.textContent="Entrez un code promo",renderSummary();return}if(val!==COUPON_CODE){appliedCoupon=null,msg.style.color="var(--destructive)",msg.textContent="Code promo invalide",renderSummary();return}appliedCoupon=val,msg.style.color="#059669",msg.textContent=val+" appliqu\xE9 \u2014 "+COUPON_RATE*100+"% de r\xE9duction",renderSummary()});var overlay=document.getElementById("usl-overlay"),drawers={payment:document.getElementById("usl-drawer-payment"),cart:document.getElementById("usl-drawer-cart")},openDrawer=null;function open(which){openDrawer&&close(),openDrawer=which,overlay.classList.add("open"),requestAnimationFrame(function(){drawers[which].classList.add("open")}),document.body.style.overflow="hidden"}function close(){openDrawer&&(drawers[openDrawer].classList.remove("open"),overlay.classList.remove("open"),openDrawer=null,document.body.style.overflow="")}document.getElementById("usl-open-payment").addEventListener("click",function(){open("payment")}),document.getElementById("usl-open-cart").addEventListener("click",function(){open("cart")}),overlay.addEventListener("click",close),document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",close)}),document.addEventListener("keydown",function(e){e.key==="Escape"&&close()}),renderCart()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée deux boutons qui ouvrent chacun un tiroir latéral en overlay plein écran (fond assombri, z-index élevé). Le tiroir de paiement s'ouvre depuis la droite, le tiroir panier depuis la gauche. Au repos, chaque panneau est plié hors écran avec une perspective 3D (transform: translate3d + rotateY autour de 20° + scaleY réduit), puis il se déplie et se redresse en glissant à sa position finale en 480ms (cubic-bezier proche d'un easeOutExpo). Une fois ouvert, les champs du formulaire à l'intérieur apparaissent en cascade avec un délai de transition croissant (opacity + léger décalage horizontal + flou qui se dissipe). Le tiroir de paiement contient un formulaire de carte bancaire (nom, numéro, mois/année/CVV, case à cocher adresse identique, commentaires, boutons valider/annuler). Le tiroir panier contient une liste d'articles avec vignettes en dégradé, un stepper de quantité (+/-), un champ code promo (avec message d'erreur/succès), un récapitulatif sous-total/réduction/total et un bouton d'achat. Fermeture au clic sur l'overlay, sur la croix, ou avec Échap. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-drawer-buttons-p2.txt

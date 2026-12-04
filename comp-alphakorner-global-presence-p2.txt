@@ -1,0 +1,73 @@
+# AK DESIGN — COMPOSANT Global Presence — Hero Terre 3D — PARTIE 2/3 (suite directe de comp-alphakorner-global-presence.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-global-presence-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<div class="gp-orbit-anim"><div class="gp-orbit-anim-rotor" style="animation-duration:18s"></div></div>
+</div>
+</div>
+<!-- Anneaux orbitaux (mobile) -->
+<div class="gp-orbit-layer is-mobile">
+<div class="gp-ring" style="width:297px;height:297px;margin-top:-3px;top:268px">
+<div class="gp-ring-line" style="opacity:.18"></div>
+</div>
+<div class="gp-ring" style="width:327px;height:327px;margin-top:0;top:268px">
+<div class="gp-ring-line" style="opacity:.1425"></div>
+</div>
+<div class="gp-ring" style="width:358px;height:358px;margin-top:0;top:268px">
+<div class="gp-ring-line" style="opacity:.105"></div>
+</div>
+<div class="gp-ring" style="width:381px;height:381px;margin-top:0;top:268px">
+<div class="gp-ring-line" style="opacity:.0675"></div>
+</div>
+<div class="gp-ring" style="width:416px;height:416px;margin-top:0;top:268px">
+<div class="gp-ring-line" style="opacity:.03"></div>
+</div>
+<div class="gp-ring" style="width:297px;height:297px;margin-top:-3px;top:268px">
+<div class="gp-orbit-anim"><div class="gp-orbit-anim-rotor" style="animation-duration:12s"></div></div>
+</div>
+<div class="gp-ring" style="width:327px;height:327px;margin-top:0;top:268px">
+<div class="gp-orbit-anim"><div class="gp-orbit-anim-rotor" style="animation-duration:18s"></div></div>
+</div>
+</div>
+<!-- Globe Three.js -->
+<div class="gp-globe-host" id="gpGlobeHost">
+<div class="gp-globe-canvas-wrap" id="gpGlobeCanvasWrap"></div>
+</div>
+</div>
+<div class="gp-bottom-fade"></div>
+</div>
+<div class="gp-content">
+<header class="gp-header">
+<p class="gp-kicker">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-6-4-9s1.5-6.4 4-9z"/>
+</svg>
+Global Presence
+</p>
+<div class="gp-heading-wrap">
+<h1 class="gp-h1" id="gp-heading">Connecting Worldwide Teams</h1>
+<p class="gp-sub">Empowering teams across the globe to collaborate seamlessly, driving innovation and success everywhere.</p>
+</div>
+</header>
+<div class="gp-spacer" aria-hidden="true"></div>
+<ul class="gp-metrics">
+<li class="gp-metric">
+<span class="gp-metric-value">100%</span>
+<span class="gp-metric-label">Increase in Progress Tracking</span>
+</li>
+<li class="gp-metric">
+<span class="gp-metric-sep"></span>
+<span class="gp-metric-value">50%</span>
+<span class="gp-metric-label">Faster Project Completion Rates</span>
+</li>
+<li class="gp-metric">
+<span class="gp-metric-sep"></span>
+<span class="gp-metric-value">90%</span>
+<span class="gp-metric-label">Satisfaction Rate Among Users</span>
+</li>
+</ul>
+</div>
+</section>
+</main><script>(function(){"use strict";function mapLinear(v,inMin,inMax,outMin,outMax){if(inMax===inMin)return outMin;var t=(v-inMin)/(inMax-inMin);return outMin+t*(outMax-outMin)}function mapSpeedUiToInternal(ui){if(ui===0)return 0;var c=Math.max(0,Math.min(10,ui));return mapLinear(c,0,10,0,.9)}function mapDensityUiToSpacing(ui){var c=Math.max(1,Math.min(10,ui));return mapLinear(c,1,10,24,8)}function mapScaleUiToMultiplier(ui){var c=Math.max(1,Math.min(20,ui));return mapLinear(c,1,20,.2,2)}function mapDotSizeUiToMultiplier(ui){var c=Math.max(1,Math.min(10,ui));return mapLinear(c,1,10,.1,.5)}function normalizeSmoothing(ui){return Math.max(0,Math.min(1,ui/10))}function mapDragSpeedUiToSensitivity(ui){return mapLinear(Math.max(0,Math.min(10,ui)),0,10,.001,.02)}function latLngToPosition(lat,lng){var latRad=lat*(Math.PI/180),lngRad=lng*(Math.PI/180);return{x:Math.cos(latRad)*Math.sin(lngRad),y:Math.sin(latRad),z:Math.cos(latRad)*Math.cos(lngRad)}}function initGlobe(THREE,host,canvasWrap){var opts={speed:1,smoothing:0,dotColor:"#737373",dotSize:10,density:4,allDots:!1,scale:9,stopOnHover:!1,direction:"right",initialLatitude:23,initialLongitude:-23,oceanColor:"#050505",dragSpeed:5},w=host.clientWidth||312,h=host.clientHeight||312,scene=new THREE.Scene,camera=new THREE.PerspectiveCamera(50,w/h,.1,1e3),scaleMultiplier=mapScaleUiToMultiplier(opts.scale),baseRadius=1,globeRadius=baseRadius*scaleMultiplier,cameraDistance=2.5/scaleMultiplier;camera.position.set(0,0,cameraDistance),camera.lookAt(0,0,0);var renderer=new THREE.WebGLRenderer({antialias:!0,alpha:!0});renderer.setSize(w,h),renderer.setPixelRatio(Math.min(window.devicePixelRatio,2)),renderer.outputColorSpace=THREE.SRGBColorSpace||renderer.outputColorSpace;var canvas=renderer.domElement;canvasWrap.appendChild(canvas);var oceanGeometry=new THREE.SphereGeometry(globeRadius,64,64),oceanMaterial=new THREE.MeshBasicMaterial({color:new THREE.Color(opts.oceanColor)}),oceanMesh=new THREE.Mesh(oceanGeometry,oceanMaterial),globeGroup=new THREE.Group,baseRotationSpeed=mapSpeedUiToInternal(opts.speed),rotationSpeed=opts.direction==="left"?-baseRotationSpeed:baseRotationSpeed,dotSpacing=mapDensityUiToSpacing(opts.density),dotSizeMultiplier=mapDotSizeUiToMultiplier(opts.dotSize),smoothingN=normalizeSmoothing(opts.smoothing),initialLongitudeRad=opts.initialLongitude*Math.PI/180,initialLatitudeRad=opts.initialLatitude*Math.PI/180;globeGroup.rotation.y=initialLongitudeRad,globeGroup.rotation.x=initialLatitudeRad,globeGroup.add(oceanMesh),scene.add(globeGroup);function fetchLandAndBuildDots(){fetch("https://raw.githubusercontent.com/martynafford/natural-earth-geojson/refs/heads/master/50m/physical/ne_50m_land.json").then(function(r){if(!r.ok)throw new Error("land data");return r.json()}).then(function(land){var bw=2048,bh=1024,off=document.createElement("canvas");off.width=bw,off.height=bh;var ctx=off.getContext("2d",{willReadFrequently:!0});ctx.fillStyle="#000",ctx.fillRect(0,0,bw,bh),ctx.fillStyle="#fff",ctx.beginPath();function project(lng2,lat2){return[(lng2+180)/360*bw,(90-lat2)/180*bh]}function drawRing(ring){if(!(!ring||ring.length<2)){var p0=project(ring[0][0],ring[0][1]);ctx.moveTo(p0[0],p0[1]);for(var i2=1;i2<ring.length;i2++){var p=project(ring[i2][0],ring[i2][1]);ctx.lineTo(p[0],p[1])}ctx.closePath()}}land.features.forEach(function(f){var g=f.geometry;!g||!g.coordinates||(g.type==="Polygon"?drawRing(g.coordinates[0]):g.type==="MultiPolygon"&&g.coordinates.forEach(function(poly){drawRing(poly[0])}))}),ctx.fill("evenodd");var pixels=ctx.getImageData(0,0,bw,bh).data;function isOnLand(lng2,lat2){var x=Math.round((lng2+180)/360*bw)%bw,y=Math.max(0,Math.min(bh-1,Math.round((90-lat2)/180*bh)));return pixels[(y*bw+x)*4]>128}for(var coords=[],baseStep=dotSpacing*.08,lat=-90;lat<=90;lat+=baseStep)for(var cosLat=Math.cos(Math.abs(lat)*Math.PI/180),lngStep=cosLat>.01?baseStep/Math.max(.3,cosLat):360,lng=-180;lng<180;lng+=lngStep)(opts.allDots||isOnLand(lng,lat))&&coords.push([lng,lat]);if(coords.length){for(var dotGeometry=new THREE.SphereGeometry(.01*dotSizeMultiplier,4,4),dotMaterial=new THREE.MeshBasicMaterial({color:new THREE.Color(opts.dotColor)}),inst=new THREE.InstancedMesh(dotGeometry,dotMaterial,coords.length),m=new THREE.Matrix4,i=0;i<coords.length;i++){var pos=latLngToPosition(coords[i][1],coords[i][0]);m.setPosition(pos.x*globeRadius,pos.y*globeRadius,pos.z*globeRadius),inst.setMatrixAt(i,m)}inst.instanceMatrix.needsUpdate=!0,globeGroup.add(inst)}renderer.render(scene,camera),canvas.classList.add("is-ready")}).catch(function(){renderer.render(scene,camera),canvas.classList.add("is-ready")})}fetchLandAndBuildDots();var rotation={x:initialLongitudeRad,y:initialLatitudeRad},target={x:initialLongitudeRad,y:initialLatitudeRad},velocity={x:0,y:0},isDragging=!1,lastX=0,lastY=0,raf=null,lerpFactor=smoothingN===0?1:mapLinear(smoothingN,0,1,.4,.03),velocityDecay=mapLinear(smoothingN,0,1,.7,.96);function animate(){var threshold=.01;!isDragging&&rotationSpeed!==0&&(target.x+=rotationSpeed*.01);var dx=target.x-rotation.x,dy=target.y-rotation.y;(Math.abs(dx)>threshold||Math.abs(dy)>threshold||rotationSpeed!==0||isDragging)&&(rotation.x+=dx*lerpFactor,rotation.y+=dy*lerpFactor,rotation.y=Math.max(-Math.PI/2,Math.min(Math.PI/2,rotation.y)),globeGroup.rotation.y=rotation.x,globeGroup.rotation.x=rotation.y,renderer.render(scene,camera)),raf=requestAnimationFrame(animate)}raf=requestAnimationFrame(animate);function pointerDown(clientX,clientY){isDragging=!0,velocity.x=0,velocity.y=0,lastX=clientX,lastY=clientY}function pointerMove(clientX,clientY){if(isDragging){var sens=mapDragSpeedUiToSensitivity(opts.dragSpeed),dx=clientX-lastX,dy=clientY-lastY;target.x+=dx*sens,target.y+=dy*sens,target.y=Math.max(-Math.PI/2,Math.min(Math.PI/2,target.y)),lastX=clientX,lastY=clientY}}function pointerUp(){isDragging=!1}canvas.addEventListener("mousedown",function(e){pointerDown(e.clientX,e.clientY)}),window.addEventListener("mousemove",function(e){pointerMove(e.clientX,e.clientY)}),window.addEventListener("mouseup",pointerUp),canvas.addEventListener("touchstart",function(e){var t=e.touches[0];pointerDown(t.clientX,t.clientY)},{passive:!0}),canvas.addEventListener("touchmove",function(e){var t=e.touches[0];pointerMove(t.clientX,t.clientY)},{passive:!0}),canvas.addEventListener("touchend",pointerUp),new ResizeObserver(function(){var nw=host.clien
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-global-presence-p3.txt

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Bandeaux d'alerte — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-ovl-alert-banners-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Bandeaux d'alerte
 # id : AlphaKorner/ovl-alert-banners
 # catégorie : notifications
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée 4 bandeaux d'alerte (620px, rayon 14px) teintés par une variable --c : succès #34d399, info #60a5fa, avertissement #fbbf24, erreur #f87171. Fond dégradé color-mix 12 % vers #111114, bordure 28 %, barre d'accent lumineuse à gauche, icône dont le tracé SVG se dessine, titre, texte gris, actions teintées et bouton fermer. Entrée en cascade (90 ms). L'erreur secoue son icône ; l'info a une barre de 9 s qui la masque, en pause au survol/focus. Fermeture : repli grid-template-rows 1fr→0fr + fondu en 450 ms cubic-bezier(.22,1,.36,1), focus sur la voisine. « Réessayer » charge puis passe l'erreur en succès. role=status / role=alert, bouton « Réafficher les alertes » quand tout est fermé. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -34,20 +42,5 @@
 <span class="ak-alr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="draw" d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.3v.1"/></svg></span>
 <div class="ak-alr-txt"><b>Stockage presque plein</b><p>Vous utilisez 92 % de vos 50 Go. Libérez de l'espace ou passez à l'offre Pro.</p>
 <div class="ak-alr-acts"><button class="ak-alr-btn" type="button">Voir les offres</button><button class="ak-alr-btn ghost" type="button">Nettoyer</button></div></div>
-<button class="ak-alr-x" type="button" aria-label="Fermer l'alerte « Stockage presque plein »"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-</div></div></div>
-<div class="ak-alr err" style="--i:3" role="alert"><div class="ak-alr-in"><div class="ak-alr-box">
-<span class="ak-alr-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="draw" cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span>
-<div class="ak-alr-txt"><b>Échec de la synchronisation</b><p>Connexion au serveur impossible (erreur 503). 3 modifications sont en attente.</p>
-<div class="ak-alr-acts"><button class="ak-alr-btn" type="button" data-retry>Réessayer</button><button class="ak-alr-btn ghost" type="button">Détails</button></div></div>
-<button class="ak-alr-x" type="button" aria-label="Fermer l'alerte « Échec de la synchronisation »"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-</div></div></div>
-<button class="ak-alr-reset" type="button">Réafficher les alertes</button>
-</main><script>(function(){var wrap=document.querySelector(".ak-alr-wrap"),snapshot=wrap.innerHTML;function all(){return[].slice.call(wrap.querySelectorAll(".ak-alr"))}function dismiss(a){var list=all().filter(function(x){return!x.classList.contains("gone")}),i=list.indexOf(a),reset=wrap.querySelector(".ak-alr-reset");a.classList.add("gone"),a.setAttribute("aria-hidden","true"),a.querySelectorAll("button").forEach(function(b){b.tabIndex=-1});var next=list[i+1]||list[i-1];all().every(function(x){return x.classList.contains("gone")})&&reset.classList.add("show"),a.contains(document.activeElement)&&(next?next.querySelector(".ak-alr-x"):reset).focus()}function bind(){var prog=wrap.querySelector(".ak-alr-prog");prog.addEventListener("animationend",function(){dismiss(prog.closest(".ak-alr"))});var retry=wrap.querySelector("[data-retry]");retry.addEventListener("click",function(){var a=retry.closest(".ak-alr");retry.setAttribute("aria-busy","true"),retry.textContent="Connexion\u2026",setTimeout(function(){a.classList.replace("err","ok"),a.setAttribute("role","status"),a.querySelector("b").textContent="Synchronisation r\xE9tablie",a.querySelector("p").textContent="Les 3 modifications en attente ont \xE9t\xE9 envoy\xE9es.",a.querySelector(".ak-alr-x").focus(),retry.parentNode.remove()},1200)})}wrap.addEventListener("click",function(e){var x=e.target.closest(".ak-alr-x");x&&dismiss(x.closest(".ak-alr")),e.target.closest(".ak-alr-reset")&&(wrap.innerHTML=snapshot,bind(),wrap.querySelector(".ak-alr-x").focus())}),bind()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée 4 bandeaux d'alerte (620px, rayon 14px) teintés par une variable --c : succès #34d399, info #60a5fa, avertissement #fbbf24, erreur #f87171. Fond dégradé color-mix 12 % vers #111114, bordure 28 %, barre d'accent lumineuse à gauche, icône dont le tracé SVG se dessine, titre, texte gris, actions teintées et bouton fermer. Entrée en cascade (90 ms). L'erreur secoue son icône ; l'info a une barre de 9 s qui la masque, en pause au survol/focus. Fermeture : repli grid-template-rows 1fr→0fr + fondu en 450 ms cubic-bezier(.22,1,.36,1), focus sur la voisine. « Réessayer » charge puis passe l'erreur en succès. role=status / role=alert, bouton « Réafficher les alertes » quand tout est fermé. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-ovl-alert-banners-p2.txt

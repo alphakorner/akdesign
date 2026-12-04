@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Dialogues empilés — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-dialog-stack-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Dialogues empilés
 # id : AlphaKorner/kibo-dialog-stack
 # catégorie : overlays
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de dialogues empilés autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/kibo-ui (dialog-stack). Il doit gérer : plusieurs dialogues qui s'empilent visuellement les uns derrière les autres (chaque dialogue non actif apparaît légèrement décalé vers le bas et avec une largeur légèrement réduite derrière le dialogue actif, façon pile de cartes), un bouton déclencheur qui ouvre la pile avec un fond overlay assombri, un bouton 'Suivant' dans chaque étape qui fait apparaître le dialogue suivant de la pile avec une transition animée, un bouton 'Précédent' qui referme le dialogue du dessus et révèle le précédent avec la même animation, un indicateur textuel de profondeur ('Étape X / N'), la fermeture au clic sur l'overlay ou sur la touche Échap, et un bouton de fermeture/terminer sur le dernier dialogue. Respecte les transitions CSS fluides (transform + opacity) et prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -65,11 +73,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var overlay=document.getElementById("dstack-overlay"),body=document.getElementById("dstack-body"),cards=Array.prototype.slice.call(document.querySelectorAll(".kib-dstack-card")),total=cards.length,activeIndex=0,OFFSET=10;function layout(){cards.forEach(function(card,index){var distance=index-activeIndex,translateY=distance===0?"0px":distance<0?"-"+Math.abs(distance)*OFFSET+"px":Math.abs(distance)*OFFSET+"px";card.style.zIndex=String(50-Math.abs(activeIndex-index)),card.style.transform="translateY("+translateY+")",card.style.width="calc(100% - "+Math.abs(distance)*10+"px)",card.style.marginLeft=Math.abs(distance)*5+"px",distance>0?(card.style.opacity="0",card.style.pointerEvents="none"):(card.style.opacity="1",card.style.pointerEvents=index===activeIndex?"auto":"none"),card.style.position="absolute"})}function open(){activeIndex=0,overlay.classList.add("kib-open"),body.classList.add("kib-open"),layout()}function close(){overlay.classList.remove("kib-open"),body.classList.remove("kib-open")}function next(){activeIndex<total-1&&(activeIndex++,layout())}function prev(){activeIndex>0&&(activeIndex--,layout())}document.getElementById("dstack-open").addEventListener("click",open),overlay.addEventListener("click",close),document.querySelectorAll("[data-dstack-close]").forEach(function(b){b.addEventListener("click",close)}),document.querySelectorAll("[data-dstack-next]").forEach(function(b){b.addEventListener("click",next)}),document.querySelectorAll("[data-dstack-prev]").forEach(function(b){b.addEventListener("click",prev)}),document.addEventListener("keydown",function(ev){ev.key==="Escape"&&body.classList.contains("kib-open")&&close()}),layout()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de dialogues empilés autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/kibo-ui (dialog-stack). Il doit gérer : plusieurs dialogues qui s'empilent visuellement les uns derrière les autres (chaque dialogue non actif apparaît légèrement décalé vers le bas et avec une largeur légèrement réduite derrière le dialogue actif, façon pile de cartes), un bouton déclencheur qui ouvre la pile avec un fond overlay assombri, un bouton 'Suivant' dans chaque étape qui fait apparaître le dialogue suivant de la pile avec une transition animée, un bouton 'Précédent' qui referme le dialogue du dessus et révèle le précédent avec la même animation, un indicateur textuel de profondeur ('Étape X / N'), la fermeture au clic sur l'overlay ou sur la touche Échap, et un bouton de fermeture/terminer sur le dernier dialogue. Respecte les transitions CSS fluides (transform + opacity) et prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-dialog-stack-p2.txt

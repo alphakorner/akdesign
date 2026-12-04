@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Barre de commande morphante — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-morphing-command-bar-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Barre de commande morphante
 # id : AlphaKorner/spaceui-morphing-command-bar
 # catégorie : formulaires
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de barre de commande autonome (HTML/CSS/JS vanilla, sans dépendance) façon palette de commandes (Cmd+K) : un champ de saisie avec un indicateur « / », qui au focus fait apparaître un menu de commandes suggérées juste en dessous (liste cliquable avec raccourcis clavier affichés) et détache un bouton d'envoi rond depuis le bord droit de la barre via un effet visuel « gluant » classique (filtre SVG feGaussianBlur + feColorMatrix à fort contraste alpha, feComposite atop). Le bouton d'envoi ne doit devenir actif/cliquable que lorsque du texte est saisi, et Entrée doit déclencher l'envoi (simulé par une alerte ou un log). Gère aussi la touche Échap pour vider et refermer. Propose une implémentation entièrement originale : ne copie aucun code propriétaire, invente ta propre structure CSS, tes propres classes et ta propre mise en page.
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -54,14 +62,5 @@
 </div>
 </div>
 </div>
-<p style="text-align:center;color:var(--muted-foreground);font-size:12px;margin:4px 0 0;">Cliquez dans le champ : la barre se déploie, un menu de commandes apparaît, et le bouton d'envoi se détache par effet gluant.</p>
-</div>
-</div>
-</div><script>(function(){"use strict";var root=document.getElementById("mcb-1"),input=document.getElementById("mcb-input"),sendBtn=document.getElementById("mcb-send"),menu=document.getElementById("mcb-menu");function updateExpanded(){var expanded=document.activeElement===input||!!input.value.trim();root.setAttribute("data-expanded",expanded?"true":"false"),root.setAttribute("data-has-text",input.value.trim()?"true":"false")}function updateMenu(show){root.setAttribute("data-menu",show?"true":"false")}input.addEventListener("focus",function(){updateExpanded(),updateMenu(!0)}),input.addEventListener("blur",function(){setTimeout(function(){updateExpanded(),updateMenu(!1)},140)}),input.addEventListener("input",updateExpanded),input.addEventListener("keydown",function(e){e.key==="Enter"&&input.value.trim()&&(alert("Commande envoy\xE9e : "+input.value.trim()),input.value="",updateExpanded()),e.key==="Escape"&&(input.value="",updateExpanded(),input.blur())}),sendBtn.addEventListener("click",function(){input.value.trim()&&(alert("Commande envoy\xE9e : "+input.value.trim()),input.value="",updateExpanded(),input.focus())}),Array.prototype.forEach.call(menu.querySelectorAll(".su-mcb-menu-item"),function(item){item.addEventListener("mousedown",function(e){e.preventDefault(),input.value=item.getAttribute("data-cmd"),updateExpanded(),input.focus()})}),updateExpanded()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de barre de commande autonome (HTML/CSS/JS vanilla, sans dépendance) façon palette de commandes (Cmd+K) : un champ de saisie avec un indicateur « / », qui au focus fait apparaître un menu de commandes suggérées juste en dessous (liste cliquable avec raccourcis clavier affichés) et détache un bouton d'envoi rond depuis le bord droit de la barre via un effet visuel « gluant » classique (filtre SVG feGaussianBlur + feColorMatrix à fort contraste alpha, feComposite atop). Le bouton d'envoi ne doit devenir actif/cliquable que lorsque du texte est saisi, et Entrée doit déclencher l'envoi (simulé par une alerte ou un log). Gère aussi la touche Échap pour vider et refermer. Propose une implémentation entièrement originale : ne copie aucun code propriétaire, invente ta propre structure CSS, tes propres classes et ta propre mise en page.
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-morphing-command-bar-p2.txt

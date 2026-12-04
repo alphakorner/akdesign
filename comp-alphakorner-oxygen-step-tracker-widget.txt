@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Suivi d'étapes de transaction — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-step-tracker-widget-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Suivi d'étapes de transaction
 # id : AlphaKorner/oxygen-step-tracker-widget
 # catégorie : timeline
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de suivi de progression par étapes autonome (HTML/CSS/JS vanilla, sans dépendance) sur fond sombre, représentant le pipeline d'une transaction (préparation, simulation, signature, diffusion, confirmation). En haut, un titre et une pile d'icônes colorées qui apparaissent une par une (avec petite animation d'entrée) au fur et à mesure que les étapes progressent. Au centre, une rangée de points cliquables reliés par des barres de progression : chaque point cliqué met à jour l'étape courante, les points déjà franchis affichent une coche et une couleur pleine avec halo lumineux, les barres entre points se remplissent avec une transition animée. En bas, un texte décrivant l'étape courante et un compteur "3 sur 5". Le clic sur n'importe quel point doit permettre d'avancer ou de reculer directement à cette étape. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -38,12 +46,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var ICON_DEFS=[{bg:"#3b82f6",color:"#fff",svg:'<path d="M13 2 3 14h7l-1 8 10-12h-7z" fill="currentColor"/>'},{bg:"#38bdf8",color:"#fff",svg:'<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" stroke="currentColor" stroke-width="2" fill="none"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2" fill="none"/>'},{bg:"#f4f4f5",color:"#18181b",svg:'<rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><rect x="9" y="9" width="6" height="6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" stroke="currentColor" stroke-width="2"/>'},{bg:"#6366f1",color:"#fff",svg:'<path d="M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2M8 15.5a5 5 0 0 1 0-7M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>'},{bg:"#34d399",color:"#022c22",svg:'<path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}],STEPS_INFO=["Preparing transaction payload...","Simulating contract state...","Requesting wallet signature...","Broadcasting to Solana RPC...","Transaction confirmed on-chain!"],TOTAL=5,current=3,iconsEl=document.getElementById("oxy-stw-icons"),trackEl=document.getElementById("oxy-stw-track"),infoEl=document.getElementById("oxy-stw-info"),countEl=document.getElementById("oxy-stw-count");function renderIcons(){for(var html="",i=0;i<current;i++){var d=ICON_DEFS[i%ICON_DEFS.length];html+='<div class="oxy-stw-icon" style="background:'+d.bg+";color:"+d.color+";z-index:"+(40-i)+'"><svg viewBox="0 0 24 24">'+d.svg+"</svg></div>"}iconsEl.innerHTML=html}function renderTrack(){for(var html="",i=0;i<TOTAL;i++){var isCompleted=i<current;if(html+='<button type="button" class="oxy-stw-dot'+(isCompleted?" done":"")+'" data-idx="'+i+'" aria-label="\xC9tape '+(i+1)+'">'+(isCompleted?'<svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':"")+"</button>",i!==TOTAL-1){var fillWidth=i<current-1?"100%":"0%";html+='<div class="oxy-stw-line"><div class="oxy-stw-line-fill" style="width:'+fillWidth+'"></div></div>'}}trackEl.innerHTML=html}function renderBottom(){infoEl.textContent=STEPS_INFO[current-1]||"Processing...",countEl.textContent=current+" of "+TOTAL}function renderAll(){renderIcons(),renderTrack(),renderBottom()}trackEl.addEventListener("click",function(e){var dot=e.target.closest("[data-idx]");dot&&(current=parseInt(dot.getAttribute("data-idx"),10)+1,renderAll())}),renderAll()})();
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de suivi de progression par étapes autonome (HTML/CSS/JS vanilla, sans dépendance) sur fond sombre, représentant le pipeline d'une transaction (préparation, simulation, signature, diffusion, confirmation). En haut, un titre et une pile d'icônes colorées qui apparaissent une par une (avec petite animation d'entrée) au fur et à mesure que les étapes progressent. Au centre, une rangée de points cliquables reliés par des barres de progression : chaque point cliqué met à jour l'étape courante, les points déjà franchis affichent une coche et une couleur pleine avec halo lumineux, les barres entre points se remplissent avec une transition animée. En bas, un texte décrivant l'étape courante et un compteur "3 sur 5". Le clic sur n'importe quel point doit permettre d'avancer ou de reculer directement à cette étape. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-step-tracker-widget-p2.txt

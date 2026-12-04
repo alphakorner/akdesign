@@ -1,0 +1,95 @@
+# AK DESIGN — COMPOSANT Onboarding Workspace Setup — PARTIE 2/2 (suite directe de comp-alphakorner-blocks-onboarding-02.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="blk-bar"><div class="blk-bar-fill" id="ob2-bar" style="width:0%"></div></div>
+</div>
+<div class="blk-step-list" id="ob2-list">
+<div class="blk-step-card" data-active="true" data-index="0">
+<div class="blk-step-row">
+<span class="blk-step-num" data-icon="0">1</span>
+<div style="flex:1;">
+<p class="blk-step-title">Créer votre espace de travail</p>
+<p class="blk-step-desc">Nommez votre espace et choisissez une URL.</p>
+</div>
+</div>
+<div class="blk-step-body">
+<div class="blk-field">
+<label class="blk-label" for="ob2-wsname">Nom de l'espace</label>
+<input class="blk-input" id="ob2-wsname" type="text" placeholder="Alpha Korner">
+<p class="blk-err" id="ob2-err-wsname">Le nom est requis.</p>
+</div>
+<div class="blk-field">
+<label class="blk-label" for="ob2-wsurl">URL</label>
+<input class="blk-input" id="ob2-wsurl" type="text" placeholder="alpha-korner">
+<p class="blk-err" id="ob2-err-wsurl">L'URL est requise.</p>
+</div>
+<button class="blk-btn" type="button" data-complete="0">Commencer</button>
+</div>
+</div>
+<div class="blk-step-card" data-active="false" data-index="1">
+<div class="blk-step-row">
+<span class="blk-step-num" data-icon="1">2</span>
+<div style="flex:1;">
+<p class="blk-step-title">Inviter votre équipe</p>
+<p class="blk-step-desc">Ajoutez des coéquipiers par email.</p>
+</div>
+</div>
+<div class="blk-step-body">
+<div class="blk-field">
+<label class="blk-label" for="ob2-invite">Adresse email</label>
+<input class="blk-input" id="ob2-invite" type="email" placeholder="collegue@entreprise.com">
+<p class="blk-err" id="ob2-err-invite">Ajoutez au moins un email valide.</p>
+</div>
+<div class="blk-chip-row" id="ob2-chips"></div>
+<button class="blk-btn" type="button" data-complete="1">Envoyer les invitations</button>
+</div>
+</div>
+<div class="blk-step-card" data-active="false" data-index="2">
+<div class="blk-step-row">
+<span class="blk-step-num" data-icon="2">3</span>
+<div style="flex:1;">
+<p class="blk-step-title">Configurer votre premier projet</p>
+<p class="blk-step-desc">Créez un projet pour organiser tâches et docs.</p>
+</div>
+</div>
+<div class="blk-step-body">
+<div class="blk-field">
+<label class="blk-label" for="ob2-project">Nom du projet</label>
+<input class="blk-input" id="ob2-project" type="text" placeholder="Refonte du site vitrine">
+<p class="blk-err" id="ob2-err-project">Le nom du projet est requis.</p>
+</div>
+<button class="blk-btn" type="button" data-complete="2">Créer le projet</button>
+</div>
+</div>
+<div class="blk-step-card" data-active="false" data-index="3">
+<div class="blk-step-row">
+<span class="blk-step-num" data-icon="3">4</span>
+<div style="flex:1;">
+<p class="blk-step-title">Connecter vos outils</p>
+<p class="blk-step-desc">Reliez Slack, GitHub ou Figma.</p>
+</div>
+</div>
+<div class="blk-step-body">
+<div class="blk-integration-grid" id="ob2-integrations">
+<label class="blk-integration"><input type="checkbox">Slack</label>
+<label class="blk-integration"><input type="checkbox">GitHub</label>
+<label class="blk-integration"><input type="checkbox">Figma</label>
+<label class="blk-integration"><input type="checkbox">Linear</label>
+</div>
+<button class="blk-btn" type="button" data-complete="3" style="margin-top:12px;">Terminer la configuration</button>
+</div>
+</div>
+</div>
+<div class="blk-nav">
+<button class="blk-btn-outline" type="button" id="ob2-prev">Étape précédente</button>
+<button class="blk-btn-outline" type="button" id="ob2-next">Étape suivante</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var cards=Array.prototype.slice.call(document.querySelectorAll(".blk-step-card")),completed=[!1,!1,!1,!1],active=0,chips=[];function isValidEmail(v){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}function renderProgress(){var count=completed.filter(Boolean).length;document.getElementById("ob2-count").textContent=String(count);var pct=Math.round(count/4*100);document.getElementById("ob2-percent").textContent=pct+"%",document.getElementById("ob2-bar").style.width=pct+"%"}function renderCards(){cards.forEach(function(card,i){card.setAttribute("data-active",i===active?"true":"false"),card.setAttribute("data-done",completed[i]?"true":"false");var numEl=card.querySelector(".blk-step-num");numEl.innerHTML=completed[i]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>':String(i+1)})}function goTo(i){i<0||i>3||(active=i,renderCards())}document.getElementById("ob2-prev").addEventListener("click",function(){goTo(active-1)}),document.getElementById("ob2-next").addEventListener("click",function(){goTo(active+1)});function setErr(input,errId,ok){input.setAttribute("aria-invalid",ok?"false":"true"),document.getElementById(errId).setAttribute("data-show",ok?"false":"true")}function complete(i){if(i===0){var wsname=document.getElementById("ob2-wsname"),wsurl=document.getElementById("ob2-wsurl"),ok1=wsname.value.trim().length>0,ok2=wsurl.value.trim().length>0;if(setErr(wsname,"ob2-err-wsname",ok1),setErr(wsurl,"ob2-err-wsurl",ok2),!ok1||!ok2)return}else if(i===1){var inviteInput=document.getElementById("ob2-invite");if(inviteInput.value.trim()){if(!isValidEmail(inviteInput.value.trim())){setErr(inviteInput,"ob2-err-invite",!1);return}chips.push(inviteInput.value.trim()),inviteInput.value="",renderChips()}if(setErr(inviteInput,"ob2-err-invite",!0),chips.length===0){setErr(inviteInput,"ob2-err-invite",!1);return}}else if(i===2){var proj=document.getElementById("ob2-project"),ok3=proj.value.trim().length>0;if(setErr(proj,"ob2-err-project",ok3),!ok3)return}completed[i]=!0,renderProgress(),renderCards(),i<3&&goTo(i+1)}function renderChips(){var wrap=document.getElementById("ob2-chips");wrap.innerHTML="",chips.forEach(function(email,idx){var chip=document.createElement("span");chip.className="blk-chip",chip.innerHTML='<span></span><button type="button" aria-label="Retirer">&times;</button>',chip.querySelector("span").textContent=email,chip.querySelector("button").addEventListener("click",function(){chips.splice(idx,1),renderChips()}),wrap.appendChild(chip)})}document.querySelectorAll("[data-complete]").forEach(function(btn){btn.addEventListener("click",function(){complete(parseInt(btn.getAttribute("data-complete"),10))})}),document.querySelectorAll("#ob2-integrations .blk-integration").forEach(function(label){var input=label.querySelector("input");input.addEventListener("change",function(){label.setAttribute("aria-pressed",input.checked?"true":"false")})}),renderProgress(),renderCards()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

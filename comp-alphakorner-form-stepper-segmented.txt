@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Stepper & segmented control — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-form-stepper-segmented-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Stepper & segmented control
 # id : AlphaKorner/form-stepper-segmented
 # catégorie : selecteurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un configurateur produit (carte 440px #0f1414, rayon 24px, accent #2dd4bf → #a3e635). Trois segmented controls en radios : indicateur ::before qui glisse (translateX(var(--i)*100%), ressort cubic-bezier(.34,1.56,.64,1)) piloté en CSS pur par :has(input:nth-of-type(n):checked), sous-textes prix/remise, icônes SVG. Stepper 1–12 : boutons −/+ 42px, appui long qui accélère, bornes désactivées avec secousse, chiffre qui défile verticalement, champ role=spinbutton (flèches, PageUp/Down, Home/End). Total en euros (Intl.NumberFormat) animé en requestAnimationFrame, prix barré si remise, « livraison offerte » dès 3, bouton dégradé Ajouter au panier, aria-live. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet : 
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -18,54 +26,5 @@
 </style></head>
 <body>
 <!-- ===== Configurateur : segmented controls + stepper ===== -->
-<form class="ak-qs" novalidate aria-labelledby="ak-qs-h">
-<div class="ak-qs-prod">
-<div class="ak-qs-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M9 3c-.8 1 .8 2 0 3M13 3c-.8 1 .8 2 0 3"/></svg></div>
-<div><h1 id="ak-qs-h">Coffret torréfaction</h1><p>Café de spécialité · grains fraîchement torréfiés</p></div>
-</div>
-<fieldset>
-<legend class="ak-qs-lbl">Format <span id="ak-qs-fmt">500 g</span></legend>
-<div class="ak-qs-seg" data-k="size">
-<input type="radio" name="size" id="ak-qs-s1" value="250" data-p="9.9"><label for="ak-qs-s1">250 g<small>9,90 €</small></label>
-<input type="radio" name="size" id="ak-qs-s2" value="500" data-p="17.5" checked><label for="ak-qs-s2">500 g<small>17,50 €</small></label>
-<input type="radio" name="size" id="ak-qs-s3" value="1000" data-p="31"><label for="ak-qs-s3">1 kg<small>31,00 €</small></label>
-</div>
-</fieldset>
-<fieldset>
-<legend class="ak-qs-lbl">Mouture</legend>
-<div class="ak-qs-seg icons" style="--n:3">
-<input type="radio" name="grind" id="ak-qs-g1" value="grains" checked><label for="ak-qs-g1"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6" ry="8.5" transform="rotate(30 12 12)"/><path d="M9 6c3 3 3 9 6 12"/></svg>Grains</label>
-<input type="radio" name="grind" id="ak-qs-g2" value="filtre"><label for="ak-qs-g2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 8v5l-4 2v-7z"/></svg>Filtre</label>
-<input type="radio" name="grind" id="ak-qs-g3" value="espresso"><label for="ak-qs-g3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h2a2 2 0 0 1 0 4h-2"/></svg>Espresso</label>
-</div>
-</fieldset>
-<fieldset>
-<legend class="ak-qs-lbl">Fréquence</legend>
-<div class="ak-qs-seg" data-k="freq">
-<input type="radio" name="freq" id="ak-qs-f1" value="1" data-r="0"><label for="ak-qs-f1">Unique</label>
-<input type="radio" name="freq" id="ak-qs-f2" value="2" data-r="0.1" checked><label for="ak-qs-f2">Mensuel<small>−10 %</small></label>
-<input type="radio" name="freq" id="ak-qs-f3" value="3" data-r="0.15"><label for="ak-qs-f3">Bimensuel<small>−15 %</small></label>
-</div>
-</fieldset>
-<div class="ak-qs-lbl" id="ak-qs-ql">Quantité <span>1 à 12</span></div>
-<div class="ak-qs-row">
-<div class="ak-qs-step">
-<button type="button" class="ak-qs-btn" data-d="-1" aria-label="Diminuer la quantité"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
-<div class="ak-qs-num"><input type="text" inputmode="numeric" role="spinbutton" aria-labelledby="ak-qs-ql" aria-valuemin="1" aria-valuemax="12" aria-valuenow="2" value="2"><span class="ak-qs-roll" aria-hidden="true"><span>2</span></span></div>
-<button type="button" class="ak-qs-btn" data-d="1" aria-label="Augmenter la quantité"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
-</div>
-<span class="ak-qs-hint" id="ak-qs-hint">Dès 3 coffrets : <b>livraison offerte</b></span>
-</div>
-<div class="ak-qs-total">
-<div><small>Total par livraison <span class="ak-qs-old" id="ak-qs-old"></span></small><span class="ak-qs-price" id="ak-qs-price">0 €</span></div>
-<button type="submit" class="ak-qs-cta">Ajouter au panier</button>
-</div>
-<p class="ak-qs-sr" role="status" id="ak-qs-live"></p>
-</form><script>(function(){var form=document.querySelector(".ak-qs"),input=form.querySelector(".ak-qs-num input"),roll=form.querySelector(".ak-qs-roll"),step=form.querySelector(".ak-qs-step"),btns=form.querySelectorAll(".ak-qs-btn"),price=document.getElementById("ak-qs-price"),old=document.getElementById("ak-qs-old"),hint=document.getElementById("ak-qs-hint"),live=document.getElementById("ak-qs-live"),MIN=1,MAX=12,q=2,shown=0,raf,eur=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"});function setQ(n,announce){if(n=Math.round(n),isNaN(n)&&(n=q),(n<MIN||n>MAX)&&(step.classList.remove("bound"),step.offsetWidth,step.classList.add("bound"),n=Math.min(MAX,Math.max(MIN,n))),n!==q){var up=n>q,cur=roll.lastElementChild,nx=document.createElement("span");cur.className=up?"up-out":"down-out",nx.className=up?"up-in":"down-in",nx.textContent=n,roll.appendChild(nx),setTimeout(function(){cur.parentNode&&cur.remove()},360),q=n}input.value=q,input.setAttribute("aria-valuenow",q),input.setAttribute("aria-valuetext",q+" coffret"+(q>1?"s":"")),btns[0].disabled=q<=MIN,btns[1].disabled=q>=MAX,total(),announce&&(live.textContent="Quantit\xE9 : "+q)}step.addEventListener("animationend",function(e){e.target===step&&step.classList.remove("bound")}),[].forEach.call(btns,function(b){var t,delay;function tick(){if(setQ(q+ +b.dataset.d),b.disabled)return stop();delay=Math.max(50,delay*.8),t=setTimeout(tick,delay)}function stop(){clearTimeout(t),t=null}b.addEventListener("pointerdown",function(e){e.button||(e.preventDefault(),b.focus(),setQ(q+ +b.dataset.d,!0),delay=380,t=setTimeout(tick,delay))}),["pointerup","pointerleave","pointercancel"].forEach(function(ev){b.addEventListener(ev,stop)}),b.addEventListener("click",function(e){e.detail===0&&setQ(q+ +b.dataset.d,!0)})}),input.addEventListener("keydown",function(e){var k={ArrowUp:1,ArrowDown:-1,PageUp:5,PageDown:-5}[e.key];k?(e.preventDefault(),setQ(q+k,!0)):e.key==="Home"?(e.preventDefault(),setQ(MIN,!0)):e.key==="End"?(e.preventDefault(),setQ(MAX,!0)):e.key==="Enter"&&(e.preventDefault(),input.blur())}),input.addEventListener("focus",function(){input.select()}),input.addEventListener("blur",function(){setQ(parseInt(input.value,10),!0)}),input.addEventListener("input",function(){input.value=input.value.replace(/\D/g,"").slice(0,2)});function total(){var s=form.querySelector("[name=size]:checked"),r=+form.querySelector("[name=freq]:checked").dataset.r,base=+s.dataset.p*q,val=base*(1-r);document.getElementById("ak-qs-fmt").textContent=s.nextElementSibling.firstChild.textContent,old.textContent=r?eur.format(base):"",hint.innerHTML=q>=3?"<b>Livraison offerte</b> \u2713":"D\xE8s 3 coffrets : <b>livraison offerte</b>",cancelAnimationFrame(raf);var from=shown,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);shown=from+(val-from)*e,price.textContent=eur.format(shown),k<1&&(raf=requestAnimationFrame(f))})(t0)}form.addEventListener("change",function(e){e.target.type==="radio"&&(total(),live.textContent=e.target.nextElementSibling.textContent+" s\xE9lectionn\xE9")}),form.addEventListener("submit",function(e){e.preventDefault();var c=form.querySelector(".ak-qs-cta");c.textContent="Ajout\xE9 \u2713",live.textContent=q+" coffret(s) ajout\xE9(s) au panier",setTimeout(function(){c.textContent="Ajouter au panier"},1600)}),setQ(2)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un configurateur produit (carte 440px #0f1414, rayon 24px, accent #2dd4bf → #a3e635). Trois segmented controls en radios : indicateur ::before qui glisse (translateX(var(--i)*100%), ressort cubic-bezier(.34,1.56,.64,1)) piloté en CSS pur par :has(input:nth-of-type(n):checked), sous-textes prix/remise, icônes SVG. Stepper 1–12 : boutons −/+ 42px, appui long qui accélère, bornes désactivées avec secousse, chiffre qui défile verticalement, champ role=spinbutton (flèches, PageUp/Down, Home/End). Total en euros (Intl.NumberFormat) animé en requestAnimationFrame, prix barré si remise, « livraison offerte » dès 3, bouton dégradé Ajouter au panier, aria-live. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet : 
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-form-stepper-segmented-p2.txt

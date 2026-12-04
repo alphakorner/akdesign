@@ -1,0 +1,20 @@
+# AK DESIGN — COMPOSANT Liste de tâches par statut — PARTIE 2/2 (suite directe de comp-alphakorner-kibo-list.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="kib-list-item" draggable="true" data-id="p2"><span class="kib-grip"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg></span><input type="checkbox"><span class="kib-item-name">Worker proxy CTS Strasbourg</span><span class="kib-item-status" style="background:#f59e0b;"></span></div>
+</div>
+</div>
+<div class="kib-list-group" data-status="done">
+<div class="kib-list-header"><span class="dot" style="background:#22c55e;"></span><p>Terminé</p></div>
+<div class="kib-list-items" data-group="done">
+<div class="kib-list-item is-done" draggable="true" data-id="d1"><span class="kib-grip"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg></span><input type="checkbox" checked><span class="kib-item-name">Déploiement GitHub Pages Bibliothèque</span><span class="kib-item-status" style="background:#22c55e;"></span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";document.querySelectorAll('.kib-list-item input[type="checkbox"]').forEach(function(cb){cb.addEventListener("change",function(){cb.closest(".kib-list-item").classList.toggle("is-done",cb.checked)})});var draggedItem=null;document.querySelectorAll(".kib-list-item").forEach(function(item){item.addEventListener("dragstart",function(e){draggedItem=item,item.classList.add("dragging"),e.dataTransfer.effectAllowed="move",e.dataTransfer.setData("text/plain",item.getAttribute("data-id"))}),item.addEventListener("dragend",function(){item.classList.remove("dragging"),draggedItem=null,document.querySelectorAll(".kib-list-group").forEach(function(g){g.classList.remove("kib-drop-over")})})}),document.querySelectorAll(".kib-list-items").forEach(function(container){container.addEventListener("dragover",function(e){e.preventDefault(),container.closest(".kib-list-group").classList.add("kib-drop-over");var after=getDragAfterElement(container,e.clientY);draggedItem&&(after==null?container.appendChild(draggedItem):container.insertBefore(draggedItem,after))}),container.addEventListener("dragleave",function(){container.closest(".kib-list-group").classList.remove("kib-drop-over")}),container.addEventListener("drop",function(e){e.preventDefault(),container.closest(".kib-list-group").classList.remove("kib-drop-over")})});function getDragAfterElement(container,y){var items=Array.prototype.slice.call(container.querySelectorAll(".kib-list-item:not(.dragging)")),closest={offset:Number.NEGATIVE_INFINITY,element:null};return items.forEach(function(child){var box=child.getBoundingClientRect(),offset=y-box.top-box.height/2;offset<0&&offset>closest.offset&&(closest={offset,element:child})}),closest.element}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

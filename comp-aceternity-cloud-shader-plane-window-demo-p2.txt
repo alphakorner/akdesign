@@ -1,0 +1,260 @@
+# AK DESIGN — COMPOSANT Hero Hublot d'avion — PARTIE 2/6 (suite directe de comp-aceternity-cloud-shader-plane-window-demo.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-cloud-shader-plane-window-demo-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+  IconPlayerTrackNext, IconPlayerTrackPrev, IconSearch, IconSignature, IconSquareRoundedX, IconTable, IconTableColumn,
+  IconTerminal, IconTerminal2, IconUpload, IconVolume, IconVolume2, IconVolume3, IconWorld, IconX, GoCopilot
+} = window.TablerIcons;
+const IconContainer_Tabler = window.TablerIcons.IconContainer;
+const Icon_Tabler = window.TablerIcons.Icon;
+function Toaster(props) { return null; }
+function toast(msg) { try { console.log("[toast]", msg); } catch(e){} }
+toast.success = function(msg) { try { console.log("[toast:success]", msg); } catch(e){} };
+toast.error = function(msg) { try { console.log("[toast:error]", msg); } catch(e){} };
+function reactElementToJSXString(el) { return "<Component />"; }
+const LabelPrimitive = {
+  Root: forwardRef(function(props, ref) {
+    return React.createElement("label", Object.assign({ref: ref}, props));
+  })
+};
+LabelPrimitive.Root.displayName = "LabelPrimitive.Root";
+function ButtonsCard({ children, onClick }) {
+  return React.createElement("div", {
+    onClick: onClick,
+    className: "flex flex-col items-center justify-center gap-4 p-8 rounded-2xl border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-900 transition cursor-pointer"
+  }, children);
+}
+function initParticlesEngine(fn) { return Promise.resolve().then(() => fn && fn({})); }
+function loadSlim() { return Promise.resolve(); }
+function Particles(props) {
+  const canvasRef = useRef(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let raf;
+    function resize() {
+      canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    const opts = (props.options && props.options.particles) || {};
+    const countVal = (opts.number && opts.number.value) || 80;
+    const color = (opts.color && opts.color.value) || "#FFFFFF";
+    const minSize = (opts.size && opts.size.value && opts.size.value.min) || 0.5;
+    const maxSize = (opts.size && opts.size.value && opts.size.value.max) || 1.5;
+    const speedVal = (opts.move && opts.move.speed) || 1;
+    const particles = Array.from({length: countVal}, () => ({
+      x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+      r: minSize + Math.random()*(maxSize-minSize),
+      vx: (Math.random()-0.5)*speedVal, vy: (Math.random()-0.5)*speedVal,
+      a: Math.random()
+    }));
+    function tick() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = color;
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x<0) p.x=canvas.width; if (p.x>canvas.width) p.x=0;
+        if (p.y<0) p.y=canvas.height; if (p.y>canvas.height) p.y=0;
+        p.a += (Math.random()-0.5)*0.05; p.a = Math.max(0.1, Math.min(1, p.a));
+        ctx.globalAlpha = p.a;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(tick);
+    }
+    tick();
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); };
+  }, []);
+  return React.createElement("canvas", {
+    ref: canvasRef,
+    id: props.id,
+    className: props.className,
+    style: {width: "100%", height: "100%", display: "block"}
+  });
+}
+
+function cn(...args) {
+  var classes = args.flat(Infinity).filter(Boolean).map(function(a) {
+    if (typeof a === "string") return a;
+    if (typeof a === "object" && a !== null) return Object.keys(a).filter(function(k){return a[k];}).join(" ");
+    return "";
+  }).join(" ").split(" ").filter(Boolean);
+  // Minimal tailwind-merge-like conflict resolution: within mutually-exclusive
+  // utility groups (position, inset/top/right/bottom/left, display, h-/w-/min-h-/
+  // min-w-/max-h-/max-w-, z-index, overflow), the LAST class wins, matching
+  // real tailwind-merge/cn() semantics instead of relying on generated-CSS
+  // source order (which silently breaks absolute-positioned overlays).
+  var groups = [
+    /^(static|fixed|absolute|relative|sticky)$/,
+    /^inset-/, /^inset-(x|y)-/,
+    /^top-/, /^right-/, /^bottom-/, /^left-/,
+    /^(hidden|block|inline|inline-block|flex|inline-flex|grid|inline-grid|table|contents)$/,
+    /^h-/, /^min-h-/, /^max-h-/,
+    /^w-/, /^min-w-/, /^max-w-/,
+    /^z-/,
+    /^overflow-/, /^overflow-x-/, /^overflow-y-/,
+  ];
+  var seen = {};
+  var order = [];
+  for (var ci = 0; ci < classes.length; ci++) {
+    var c = classes[ci];
+    var m = c.match(/^([a-z0-9-]+:)+/i);
+    var prefix = m ? m[0] : "";
+    var base = c.slice(prefix.length);
+    var gi = null;
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].test(base)) { gi = i; break; }
+    }
+    var key = gi !== null ? (prefix + "#g" + gi) : c;
+    if (gi !== null && seen.hasOwnProperty(key)) {
+      order[seen[key]] = c;
+    } else {
+      seen[key] = order.length;
+      order.push(c);
+    }
+  }
+  return order.join(" ");
+}
+const createGlobe = (window.__shims && window.__shims.createGlobe) || null;
+const createNoise3D = (window.__shims && window.__shims.createNoise3D) || null;
+const DottedMap = (window.__shims && window.__shims.DottedMap) || null;
+const THREE = (window.__shims && window.__shims.THREE) || null;
+const useDropzone = window.__useDropzoneShim || function() { return { getRootProps: () => ({}), getInputProps: () => ({}), isDragActive: false }; };
+const useTheme = function() { return { theme: "dark", setTheme: function(){} }; };
+
+
+
+// ---- ui/cloud-shader ----
+
+
+type CloudShaderProps = {
+  className?: string;
+  children?: React.ReactNode;
+  /** Animation speed multiplier. 1 = default drift. */
+  speed?: number;
+  /** Number of clouds (1-6). */
+  count?: number;
+  /** Cloud tint color (hex or rgb string). */
+  cloudColor?: string;
+  /** Sky color at the top (hex or rgb string). */
+  skyTopColor?: string;
+  /** Sky color at the bottom (hex or rgb string). */
+  skyBottomColor?: string;
+};
+
+const VERT = `
+attribute vec2 a_pos;
+varying vec2 v_uv;
+void main() {
+  v_uv = a_pos * 0.5 + 0.5;
+  gl_Position = vec4(a_pos, 0.0, 1.0);
+}
+`;
+
+// Original cloud shader for Aceternity UI.
+// Each cloud is an asymmetric envelope (dome top, flat base) filled with
+// domain-warped billow noise. A second density sample above the pixel
+// approximates self-shadowing. Clouds drift horizontally and wrap around.
+const FRAG = `
+precision highp float;
+
+varying vec2 v_uv;
+
+uniform vec2 u_res;
+uniform float u_time;
+uniform float u_count;
+uniform vec3 u_cloud;
+uniform vec3 u_skyTop;
+uniform vec3 u_skyBottom;
+
+const mat2 R = mat2(0.80, 0.60, -0.60, 0.80);
+
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(41.31, 289.17))) * 26737.367);
+}
+
+float vnoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = hash(i);
+  float b = hash(i + vec2(1.0, 0.0));
+  float c = hash(i + vec2(0.0, 1.0));
+  float d = hash(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+float fbm(vec2 p) {
+  float sum = 0.0;
+  float amp = 0.5;
+  for (int i = 0; i < 4; i++) {
+    sum += amp * vnoise(p);
+    p = R * p * 2.03 + 19.19;
+    amp *= 0.5;
+  }
+  return sum;
+}
+
+// billow noise: sharp puffy ridges, like cauliflower cloud tops
+float billow(vec2 p) {
+  float sum = 0.0;
+  float amp = 0.5;
+  for (int i = 0; i < 5; i++) {
+    sum += amp * (1.0 - abs(2.0 * vnoise(p) - 1.0));
+    p = R * p * 2.11 + 13.37;
+    amp *= 0.5;
+  }
+  return sum;
+}
+
+// raw density for one cloud at point p
+float cloudDensity(vec2 p, vec2 c, vec2 r, float seed, float t) {
+  vec2 q = p - c;
+
+  // envelope: dome above the center, flat base below
+  float ry = q.y > 0.0 ? r.y : r.y * 0.42;
+  float env = 1.0 - length(vec2(q.x / r.x, q.y / ry));
+  if (env < -0.35) return 0.0;
+
+  // domain-warped billow detail, moves with the cloud, evolves slowly
+  vec2 dp = q * (2.4 / r.x) + seed;
+  dp += 0.6 * vec2(
+    fbm(dp * 1.4 + t * 0.04),
+    fbm(dp * 1.4 + 7.7 - t * 0.03)
+  );
+  float detail = billow(dp * 1.6);
+
+  return env + (detail - 0.62) * 0.62;
+}
+
+// shades one cloud and blends it over the current color
+vec3 shadeCloud(vec3 color, vec3 sky, vec2 p, vec2 c, vec2 r, float seed, float t, float dist) {
+  float d = cloudDensity(p, c, r, seed, t);
+  if (d < 0.02) return color;
+
+  // sample density toward the sun (straight up) for self-shadowing
+  float dUp = cloudDensity(p + vec2(0.0, r.y * 0.55), c, r, seed, t);
+  float occl = clamp((dUp - d) * 1.1 + d * 0.55, 0.0, 1.0);
+
+  vec3 lit = u_cloud * 1.04;
+  vec3 shadow = mix(u_cloud * 0.60, sky, 0.38);
+  vec3 cloudCol = mix(lit, shadow, occl * 0.85);
+
+  float alpha = smoothstep(0.02, 0.38, d);
+
+  // silver lining on thin edges
+  float rim = smoothstep(0.02, 0.14, d) * (1.0 - smoothstep(0.14, 0.40, d));
+  cloudCol += rim * 0.10;
+
+  // atmospheric perspective: far clouds fade into the sky
+  cloudCol = mix(cloudCol, sky, dist * 0.35);
+  alpha *= mix(1.0, 0.8, dist);
+
+  return mix(color, cloudCol, alpha);
+}
+
+// one drifting cloud: horizontal wrap + gentle vertical bob
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-cloud-shader-plane-window-demo-p3.txt

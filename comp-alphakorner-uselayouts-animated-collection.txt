@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Animated Collection — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-animated-collection-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Animated Collection
 # id : AlphaKorner/uselayouts-animated-collection
 # catégorie : galeries
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un sélecteur à onglets pilule (Liste / Cartes / Pile) au-dessus d'une collection de deux éléments illustrés. En vue Liste, chaque élément est une ligne horizontale avec une vignette carrée à coins arrondis et un titre/sous-titre à côté. En vue Cartes, les mêmes éléments passent en grille 2 colonnes avec de grandes vignettes carrées et le texte en dessous. En vue Pile, les vignettes deviennent de grandes cartes carrées empilées avec une légère rotation et un décalage chacune (façon éventail), le texte disparaît et une légende commune apparaît en bas (titres concaténés + nombre de pièces). Chaque changement de vue anime la taille, la forme et la position des vignettes avec une transition CSS de type ressort (cubic-bezier avec léger dépassement), et le texte associé s'estompe en fondu + flou lors de l'apparition/disparition selon la vue. L'onglet actif est mis en évidence par une pastille de fond qui se déplace. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -44,11 +52,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var ITEMS=[{title:"Horizons cin\xE9matiques",sub:"Photographie",num:"209",color:"linear-gradient(140deg,#7a8fa6,#2f3b47)"},{title:"R\xEAves abstraits",sub:"Art num\xE9rique",num:"808",color:"linear-gradient(140deg,#c98fae,#5e3350)"}],listWrap=document.getElementById("usl-ac-list"),gridWrap=document.getElementById("usl-ac-grid"),packWrap=document.getElementById("usl-ac-pack"),itemsRoot=document.getElementById("usl-ac-items");ITEMS.forEach(function(item){var listRow=document.createElement("div");listRow.className="usl-ac-item mode-list",listRow.innerHTML='<div class="usl-ac-thumb" style="background:'+item.color+'"></div><div class="usl-ac-info"><h4>'+item.title+"</h4><p>"+item.sub+" \xB7 "+item.num+"</p></div>",listWrap.appendChild(listRow);var cardCell=document.createElement("div");cardCell.className="usl-ac-item mode-card",cardCell.innerHTML='<div class="usl-ac-thumb" style="background:'+item.color+'"></div><div class="usl-ac-info"><h4>'+item.title+"</h4><p>"+item.sub+" \xB7 "+item.num+"</p></div>",gridWrap.appendChild(cardCell)});var packPoses=[{rotate:-11,x:-22,y:6},{rotate:9,x:24,y:-8}];ITEMS.forEach(function(item,i){var card=document.createElement("div");card.className="usl-ac-pack-card",card.style.zIndex=String(ITEMS.length-i),card.style.background=item.color;var pose=packPoses[i]||{rotate:0,x:0,y:0};card.style.transform="translate("+pose.x+"px,"+pose.y+"px) rotate("+pose.rotate+"deg)",packWrap.appendChild(card)});var packCaption=document.createElement("div");packCaption.className="usl-ac-pack-caption",packCaption.style.top="230px",packCaption.innerHTML="<p>"+ITEMS.map(function(i){return i.title}).join(" \xB7 ")+"</p><span>"+ITEMS.length+" pi\xE8ces</span>",packWrap.appendChild(packCaption),document.querySelectorAll(".usl-ac-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".usl-ac-tab").forEach(function(t){t.classList.remove("active")}),tab.classList.add("active"),itemsRoot.setAttribute("data-view",tab.getAttribute("data-view"))})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un sélecteur à onglets pilule (Liste / Cartes / Pile) au-dessus d'une collection de deux éléments illustrés. En vue Liste, chaque élément est une ligne horizontale avec une vignette carrée à coins arrondis et un titre/sous-titre à côté. En vue Cartes, les mêmes éléments passent en grille 2 colonnes avec de grandes vignettes carrées et le texte en dessous. En vue Pile, les vignettes deviennent de grandes cartes carrées empilées avec une légère rotation et un décalage chacune (façon éventail), le texte disparaît et une légende commune apparaît en bas (titres concaténés + nombre de pièces). Chaque changement de vue anime la taille, la forme et la position des vignettes avec une transition CSS de type ressort (cubic-bezier avec léger dépassement), et le texte associé s'estompe en fondu + flou lors de l'apparition/disparition selon la vue. L'onglet actif est mis en évidence par une pastille de fond qui se déplace. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-animated-collection-p2.txt

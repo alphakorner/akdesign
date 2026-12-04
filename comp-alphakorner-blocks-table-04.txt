@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Table with Grouped Rows — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-table-04-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Table with Grouped Rows
 # id : AlphaKorner/blocks-table-04
 # catégorie : donnees
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un tableau HTML fonctionnel autonome (HTML/CSS/JS vanilla, sans dépendance, vraie balise table) affichant des tâches regroupées par équipe (Ingénierie, Marketing, Exploitation) : chaque groupe commence par une ligne d'en-tête grisée en pleine largeur affichant le nom de l'équipe, le nombre de tâches et le total du budget du groupe aligné à droite, suivie des lignes de tâches (nom, budget, échéance, pile d'avatars colorés superposés pour les personnes assignées, badge de statut avec pastille de couleur). Prévoit une bascule clair/sombre. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -44,11 +52,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var root=document.documentElement,themeBtn=document.getElementById("themeBtn");try{var saved=localStorage.getItem("blk-theme");saved&&root.setAttribute("data-theme",saved)}catch{}themeBtn.addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current?current==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("blk-theme",next)}catch{}});var avatarColors=["#3b82f6","#8b5cf6","#10b981","#06b6d4","#f43f5e","#6366f1","#f97316"];function colorFor(initials){var seed=initials.split("").reduce(function(a,c){return a+c.charCodeAt(0)},0);return avatarColors[seed%avatarColors.length]}function avatars(people){return'<div class="blk-avatars">'+people.map(function(p){return'<span class="blk-avatar" style="background:'+colorFor(p)+'" title="'+p+'">'+p+"</span>"}).join("")+"</div>"}var statusVariant={Termin\u00E9e:"success","En cours":"info",Planification:"secondary","En pause":"warning"},groups=[{name:"Ing\xE9nierie",items:[{task:"Refonte de l'int\xE9gration API",budget:32e3,deadline:"15 d\xE9c. 2024",people:["MC","PS"],status:"En cours"},{task:"Migration de base de donn\xE9es",budget:18500,deadline:"20 jan. 2025",people:["DK"],status:"Termin\xE9e"},{task:"Refonte de l'application mobile",budget:55e3,deadline:"28 f\xE9v. 2025",people:["LR","TA","NP"],status:"Planification"}]},{name:"Marketing",items:[{task:"Lancement campagne T1",budget:24e3,deadline:"5 jan. 2025",people:["RG","CE"],status:"En cours"},{task:"Projet de refonte de marque",budget:42e3,deadline:"1 mars 2025",people:["MG"],status:"Planification"}]},{name:"Exploitation",items:[{task:"Revue des contrats fournisseurs",budget:8e3,deadline:"30 d\xE9c. 2024",people:["JT","PB"],status:"Termin\xE9e"},{task:"Am\xE9nagement d'extension de bureaux",budget:12e4,deadline:"15 avr. 2025",people:["RG"],status:"En pause"}]}],body=document.getElementById("blkBody"),fmt=function(n){return n.toLocaleString("fr-FR")+" \u20AC"};body.innerHTML=groups.map(function(g){var total=g.items.reduce(function(a,i){return a+i.budget},0),groupRow='<tr class="blk-group-row"><td colspan="5">'+g.name+'<span class="cnt">'+g.items.length+'</span><span class="total">'+fmt(total)+"</span></td></tr>",rows=g.items.map(function(item){var variant=statusVariant[item.status]||"secondary";return'<tr><td class="blk-task">'+item.task+"</td><td>"+fmt(item.budget)+"</td><td>"+item.deadline+"</td><td>"+avatars(item.people)+'</td><td><span class="badge '+variant+'"><span class="dot"></span>'+item.status+"</span></td></tr>"}).join("");return groupRow+rows}).join("")})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un tableau HTML fonctionnel autonome (HTML/CSS/JS vanilla, sans dépendance, vraie balise table) affichant des tâches regroupées par équipe (Ingénierie, Marketing, Exploitation) : chaque groupe commence par une ligne d'en-tête grisée en pleine largeur affichant le nom de l'équipe, le nombre de tâches et le total du budget du groupe aligné à droite, suivie des lignes de tâches (nom, budget, échéance, pile d'avatars colorés superposés pour les personnes assignées, badge de statut avec pastille de couleur). Prévoit une bascule clair/sombre. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-table-04-p2.txt

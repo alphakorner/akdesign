@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Navbar rétractable au scroll — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-nav-shrink-scroll-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Navbar rétractable au scroll
 # id : AlphaKorner/nav-shrink-scroll
 # catégorie : navigation
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un en-tête fixe pleine largeur : 84px au repos, transparent ; après 24px de scroll il passe à 60px avec fond rgba(14,14,17,.72), blur 16px, bordure basse rgba(255,255,255,.08). Au-delà de 160px, il glisse hors écran (translateY(-100%)) quand on descend et revient dès qu'on remonte ; transitions 0,45 s cubic-bezier(.22,1,.36,1). Logo fictif carré dégradé ambre #f59e0b → rouge #ef4444 qui rétrécit, liens avec soulignement dégradé animé (scaleX), lien actif synchronisé avec la section visible, bouton CTA, barre de progression de lecture 2px dégradée en bas. Scroll géré en requestAnimationFrame, écouteur passif, le focus clavier réaffiche la barre. Mobile : liens masqués. Page de démo défilable avec sections et cartes. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -50,24 +58,5 @@ Orbe
 </div></section>
 <section class="ak-sh-section" id="methode"><h2>Méthode</h2><div class="ak-sh-grid">
 <div class="ak-sh-card"><span></span><b>01 — Écouter</b>Ateliers courts pour cadrer les objectifs et les contraintes.</div>
-<div class="ak-sh-card"><span></span><b>02 — Esquisser</b>Maquettes rapides, validées sur de vrais utilisateurs.</div>
-<div class="ak-sh-card"><span></span><b>03 — Livrer</b>Itérations hebdomadaires, mesures et ajustements continus.</div>
-</div></section>
-<section class="ak-sh-section" id="projets"><h2>Projets</h2><div class="ak-sh-grid">
-<div class="ak-sh-card"><span></span><b>Atelier Brume</b>Refonte d'une boutique de céramique artisanale.</div>
-<div class="ak-sh-card"><span></span><b>Quai 9</b>Réservation en ligne pour un tiers-lieu culturel.</div>
-<div class="ak-sh-card"><span></span><b>Sillon</b>Tableau de bord pour une coopérative agricole.</div>
-<div class="ak-sh-card"><span></span><b>Pixel Nord</b>Identité et site vitrine d'un studio de jeux.</div>
-</div></section>
-<section class="ak-sh-section" id="contact"><h2>Contact</h2><div class="ak-sh-grid">
-<div class="ak-sh-card"><span></span><b>Écrivez-nous</b>Réponse sous 24 h ouvrées, sans engagement.</div>
-</div></section>
-<p class="ak-sh-foot">Orbe — marque fictive de démonstration</p>
-</main><script>(function(){var header=document.getElementById("ak-sh-header"),bar=document.getElementById("ak-sh-progress"),links=[].slice.call(document.querySelectorAll(".ak-sh-links a")),lastY=window.scrollY,ticking=!1;function update(){var y=window.scrollY,max=document.documentElement.scrollHeight-window.innerHeight;header.classList.toggle("is-compact",y>24),y>160&&y>lastY+4?header.classList.add("is-hidden"):(y<lastY-4||y<=160)&&header.classList.remove("is-hidden"),lastY=y,bar.style.transform="scaleX("+(max>0?Math.min(1,y/max):0)+")";var active=links[0];links.forEach(function(a){var s=document.querySelector(a.getAttribute("href"));s&&s.getBoundingClientRect().top<window.innerHeight*.4&&(active=a)}),links.forEach(function(a){a.setAttribute("aria-current",a===active?"true":"false")}),ticking=!1}window.addEventListener("scroll",function(){ticking||(ticking=!0,requestAnimationFrame(update))},{passive:!0}),header.addEventListener("focusin",function(){header.classList.remove("is-hidden")}),update()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un en-tête fixe pleine largeur : 84px au repos, transparent ; après 24px de scroll il passe à 60px avec fond rgba(14,14,17,.72), blur 16px, bordure basse rgba(255,255,255,.08). Au-delà de 160px, il glisse hors écran (translateY(-100%)) quand on descend et revient dès qu'on remonte ; transitions 0,45 s cubic-bezier(.22,1,.36,1). Logo fictif carré dégradé ambre #f59e0b → rouge #ef4444 qui rétrécit, liens avec soulignement dégradé animé (scaleX), lien actif synchronisé avec la section visible, bouton CTA, barre de progression de lecture 2px dégradée en bas. Scroll géré en requestAnimationFrame, écouteur passif, le focus clavier réaffiche la barre. Mobile : liens masqués. Page de démo défilable avec sections et cartes. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-nav-shrink-scroll-p2.txt

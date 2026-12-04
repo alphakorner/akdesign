@@ -2,7 +2,7 @@
 """AK Design — générateur du context bubble.
 Usage (à la racine du dépôt akdesign) :  python3 -I ak-context-build.py [dossier]
 Produit / met à jour :
-  - llms-full.txt   : TOUT le contexte en un seul fichier (ce que l'IA lit en une requête)
+  - llms-full.txt   : l'ESSENTIEL (< 10 Ko, généré depuis ESSENTIEL.txt) ; contexte-complet.txt : tout concaténé
   - en-tête « CONTEXT BUBBLE » en haut de AGENTS.md, CLAUDE.md, GEMINI.md (idempotent)
 Lancé automatiquement par la GitHub Action .github/workflows/ak-context.yml à chaque push.
 """
@@ -12,8 +12,8 @@ ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
 SITE = "https://alphakorner.github.io/akdesign"
 RAW = "https://raw.githubusercontent.com/alphakorner/akdesign/main"
 CONTEXTE = ["CONTEXTE-PROFIL.md", "CONTEXTE-STACK.md", "CONTEXTE-PRATIQUES.md",
-            "CONTEXTE-PROJETS.md", "CONTEXTE-SECURITE.md", "CONTEXTE-PERSO.md"]
-FULL_ORDER = ["BOOT.md"] + CONTEXTE + ["PROTOCOLE.md", "catalogue.txt", "AGENTS.md"]
+            "CONTEXTE-PROJETS.md", "CONTEXTE-SECURITE.md", "CONTEXTE-PERSO.md", "CONTEXTE-PERSO-2.md"]
+FULL_ORDER = ["BOOT.md"] + CONTEXTE + ["PROTOCOLE.md", "PROTOCOLE-2.md", "catalogue.txt", "AGENTS.md"]
 AGENT_FILES = ["AGENTS.md", "CLAUDE.md", "GEMINI.md"]
 BEGIN, END = "<!-- AK-CONTEXT-BUBBLE:BEGIN -->", "<!-- AK-CONTEXT-BUBBLE:END -->"
 
@@ -38,18 +38,18 @@ def strip_bubble(txt):
 
 
 def header_block(v):
-    links = "\n".join(f"{i}. {SITE}/{f}" for i, f in enumerate(CONTEXTE + ["PROTOCOLE.md"], 1))
+    links = "\n".join(f"{i}. {SITE}/{f}" for i, f in enumerate(CONTEXTE + ["PROTOCOLE.md", "PROTOCOLE-2.md"], 1))
     return f"""{BEGIN}
 # CONTEXT BUBBLE AK DESIGN — LECTURE OBLIGATOIRE (version {v})
 
 Tu travailles pour **Brice Jacotet** (Alpha Korner / Groupe Alpha Nex Strasbourg).
-**Lis TOUS ces fichiers EN ENTIER avant de répondre** (ou, en une seule requête : {SITE}/llms-full.txt) :
+**Lis TOUS ces fichiers EN ENTIER avant de répondre** (l'essentiel en un fichier de moins de 10 Ko : {SITE}/llms-full.txt) :
 
 {links}
 
 Règles immédiates : réponds exclusivement en français, ton ingénieur à ingénieur, zéro blabla.
 **Ne prends de composants, effets, sites et icônes QUE depuis cette bibliothèque AK Design.**
-**Code SANS terminal** : {SITE}/catalogue.txt → SITES FLASH (`flash-….txt` : sites complets prêts à l'emploi, à reprendre à l'identique puis personnaliser) et COMPOSANTS (`comp-….txt` : briques à ajouter). Chaque fichier = code HTML+CSS+JS complet + prompt visuel. Jamais index.html.
+**Code SANS terminal** : {SITE}/catalogue.txt (fichiers < 10 Ko, les longs en parties …-p2.txt à lire toutes) → SITES FLASH (`flash-….txt` : sites complets prêts à l'emploi, à reprendre à l'identique puis personnaliser) et COMPOSANTS (`comp-….txt` : briques à ajouter). Chaque fichier = code HTML+CSS+JS complet + prompt visuel. Jamais index.html.
 Livrables complets, validés (node --check + balises équilibrées), livrés à plat ; changelog exhaustif en fin de session.
 Point légal : justifie précisément et propose l'alternative, ne bloque pas le reste.
 Sécurité : jamais de secret dans le code ni dans la conversation ; code sensible → IA locale (CONTEXTE-SECURITE.md).
@@ -79,8 +79,12 @@ def main():
             continue
         parts.append(f"\n\n{'=' * 78}\n# FICHIER : {f}  ({SITE}/{f})\n{'=' * 78}\n\n{strip_bubble(t).strip()}\n")
     parts.append(f"\n\n# FIN DU CONTEXTE — VERSION {v}\n")
-    open(os.path.join(ROOT, "llms-full.txt"), "w", encoding="utf-8").write("".join(parts))
-    size = os.path.getsize(os.path.join(ROOT, "llms-full.txt"))
+    open(os.path.join(ROOT, "contexte-complet.txt"), "w", encoding="utf-8").write("".join(parts).replace("CONTEXT BUBBLE COMPLET", "CONTEXTE INTÉGRAL (agents avec terminal ; les IA web lisent llms-full.txt)"))
+    # llms-full.txt = essentiel < 10 Ko, lisible sans troncature par les outils web (Gemini coupe vers 14 Ko)
+    ess = read("ESSENTIEL.txt")
+    if ess:
+        open(os.path.join(ROOT, "llms-full.txt"), "w", encoding="utf-8").write(ess.replace("{V}", v).replace("{S}", SITE + "/"))
+    size = os.path.getsize(os.path.join(ROOT, "llms-full.txt")) * 1024 // 1024
     print(f"OK version {v} — llms-full.txt {size // 1024} Ko — manquants : {missing or 'aucun'}")
 
 

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Carte Profil Glass — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-card-glass-profile-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Carte Profil Glass
 # id : AlphaKorner/card-glass-profile
 # catégorie : cartes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une carte profil glassmorphism (largeur 360px, rayon 28px, fond linear-gradient rgba(255,255,255,.14)→.04, backdrop-filter blur(22px) saturate(160%), bordure rgba(255,255,255,.18), ombre douce + liseré intérieur clair) posée sur trois orbes floues animées (violet #7c3aed, cyan #06b6d4, rose #f43f5e, dérive 14s). Contenu centré : avatar SVG dans un anneau conic-gradient avec pastille verte « en ligne » qui pulse, nom + badge vérifié, rôle, tags pilules, grille de 3 statistiques séparées par des filets, deux boutons (Suivre en dégradé violet → indigo, Message en verre). Le bouton Suivre bascule aria-pressed, change son libellé et incrémente le compteur d'abonnés. Hover : carte -4px, boutons scale(.96) à l'appui, focus-visible violet. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -44,11 +52,5 @@
 <button class="ak-cglass__btn ak-cglass__btn--primary" type="button" aria-pressed="false">Suivre</button>
 <button class="ak-cglass__btn" type="button">Message</button>
 </div>
-</article><script>(function(){var btn=document.querySelector(".ak-cglass__btn--primary"),dd=document.querySelector("[data-ak-followers]");if(!btn||!dd)return;var base=parseInt(dd.getAttribute("data-ak-followers"),10);function fmt(n){return(n/1e3).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" k"}btn.addEventListener("click",function(){var on=btn.getAttribute("aria-pressed")!=="true";btn.setAttribute("aria-pressed",String(on)),btn.textContent=on?"Abonn\xE9 \u2713":"Suivre",dd.textContent=fmt(base+(on?100:0))})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une carte profil glassmorphism (largeur 360px, rayon 28px, fond linear-gradient rgba(255,255,255,.14)→.04, backdrop-filter blur(22px) saturate(160%), bordure rgba(255,255,255,.18), ombre douce + liseré intérieur clair) posée sur trois orbes floues animées (violet #7c3aed, cyan #06b6d4, rose #f43f5e, dérive 14s). Contenu centré : avatar SVG dans un anneau conic-gradient avec pastille verte « en ligne » qui pulse, nom + badge vérifié, rôle, tags pilules, grille de 3 statistiques séparées par des filets, deux boutons (Suivre en dégradé violet → indigo, Message en verre). Le bouton Suivre bascule aria-pressed, change son libellé et incrémente le compteur d'abonnés. Hover : carte -4px, boutons scale(.96) à l'appui, focus-visible violet. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-card-glass-profile-p2.txt

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Touche clavier (Kbd) — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-kbd-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Touche clavier (Kbd)
 # id : AlphaKorner/reui-kbd
 # catégorie : textes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant "Kbd" autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/reui : une étiquette de touche clavier stylée (fond léger, bordure, ombre fine, police monospace) et un KbdGroup qui aligne plusieurs touches consécutives sans espace excessif entre elles. Fournis un constructeur interactif permettant de composer une combinaison de touches (ex. Ctrl+Shift+P) séparées par "+", avec une option pour préfixer la première touche d'une icône. Ajoute les compositions notables suivantes : un champ de recherche avec une touche "Espace" collée à droite de l'input, une info-bulle qui affiche un raccourci (ex. "Enregistrer" + touche S) au survol d'un bouton icône, et une liste de raccourcis clavier (ligne libellé + groupe de touches, séparées par une ligne de séparation) pour un panneau d'aide. Respecte l'accessibilité et prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -45,68 +53,5 @@
 <div class="reui-panel" style="gap:32px;flex-wrap:wrap;">
 <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
 <span style="font-size:11px;color:var(--muted-foreground);">Kbd isolés</span>
-<div style="display:flex;gap:8px;"><kbd class="cn-kbd">Ctrl</kbd><kbd class="cn-kbd">⌘K</kbd><kbd class="cn-kbd">Ctrl + B</kbd></div>
-</div>
-<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
-<span style="font-size:11px;color:var(--muted-foreground);">KbdGroup</span>
-<span class="cn-kbd-group"><kbd class="cn-kbd">Ctrl</kbd><kbd class="cn-kbd">Shift</kbd><kbd class="cn-kbd">P</kbd></span>
-</div>
-<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
-<span style="font-size:11px;color:var(--muted-foreground);">Avec icônes</span>
-<span class="cn-kbd-group">
-<kbd class="cn-kbd"><span data-icon="arrowleft"></span>Gauche</kbd>
-<kbd class="cn-kbd"><span data-icon="voice"></span>Voix activée</kbd>
-</span>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Cas d'usage notables (composés depuis les demos)</h2>
-<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
-<div id="cas-usage-grid">
-<div class="reui-variant-block" data-variant-name="Champ de recherche avec raccourci"><div class="reui-mini-label">Champ de recherche avec raccourci</div>
-<div class="reui-variant-demo"><div class="cn-input-group" style="max-width:260px;width:100%;">
-<span data-icon="search" style="display:flex;color:var(--muted-foreground);"></span>
-<input type="text" placeholder="Rechercher…">
-<kbd class="cn-kbd">Espace</kbd>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Champ de recherche</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Info-bulle avec raccourci"><div class="reui-mini-label">Info-bulle avec raccourci</div>
-<div class="reui-variant-demo"><div class="reui-tooltip-demo">
-<button class="reui-btn outline" id="tooltip-trigger" style="width:36px;height:36px;padding:0;"><span data-icon="save"></span></button>
-<div class="reui-tooltip-bubble" id="tooltip-bubble">Enregistrer <kbd class="cn-kbd">S</kbd></div>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Info-bulle</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Liste de raccourcis clavier"><div class="reui-mini-label">Liste de raccourcis clavier</div>
-<div class="reui-variant-demo"><div style="width:100%;max-width:320px;">
-<p style="margin:0 0 10px;font-size:13px;font-weight:600;">Raccourcis clavier</p>
-<hr style="border:none;border-top:1px solid var(--border);margin:0 0 4px;">
-<div id="shortcut-list"></div>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Liste de raccourcis</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
-</div><script>(function(){"use strict";function svg(path){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+"</svg>"}var ICONS={arrowleft:svg('<path d="M19 12H5M12 19l-7-7 7-7"/>'),voice:svg('<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/>'),search:svg('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),save:svg('<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>')};document.querySelectorAll("[data-icon]").forEach(function(el){el.innerHTML=ICONS[el.getAttribute("data-icon")]||""});var keysInput=document.getElementById("ctl-keys"),iconChk=document.getElementById("ctl-icon"),groupChk=document.getElementById("ctl-group"),panel=document.getElementById("live-kbd-panel");function renderLive(){var raw=keysInput.value.trim(),keys=raw.length?raw.split("+").map(function(s){return s.trim()}).filter(Boolean):["Ctrl"],html="";keys.forEach(function(k,i){var icon=i===0&&iconChk.checked?ICONS.arrowleft:"";html+='<kbd class="cn-kbd">'+icon+escapeHtml(k)+"</kbd>"}),groupChk.checked?panel.innerHTML='<span class="cn-kbd-group">'+html+"</span>":panel.innerHTML='<div style="display:flex;gap:8px;">'+html+"</div>"}function escapeHtml(s){var d=document.createElement("div");return d.textContent=s,d.innerHTML}[keysInput,iconChk,groupChk].forEach(function(el){el.addEventListener("input",renderLive),el.addEventListener("change",renderLive)}),renderLive();var trigger=document.getElementById("tooltip-trigger"),bubble=document.getElementById("tooltip-bubble");function show(){bubble.classList.add("show")}function hide(){bubble.classList.remove("show")}trigger.addEventListener("mouseenter",show),trigger.addEventListener("mouseleave",hide),trigger.addEventListener("focus",show),trigger.addEventListener("blur",hide);var shortcuts=[{label:"Rechercher",keys:["\u2318","K"]},{label:"Nouveau fichier",keys:["\u2318","N"]},{label:"Enregistrer",keys:["\u2318","S"]},{label:"Annuler",keys:["\u2318","Z"]},{label:"R\xE9tablir",keys:["\u2318","\u21E7","Z"]}],list=document.getElementById("shortcut-list");shortcuts.forEach(function(s){var row=document.createElement("div");row.className="reui-row";var keyHtml=s.keys.map(function(k){return'<kbd class="cn-kbd">'+k+"</kbd>"}).join("");row.innerHTML='<span class="lbl">'+s.label+'</span><span class="cn-kbd-group">'+keyHtml+"</span>",list.appendChild(row)});var TOOLTIP_ENGINE="(function(){var t=document.getElementById('tooltip-trigger'),b=document.getElementById('tooltip-bubble');if(!t||!b)return;function show(){b.classList.add('show');}function hide(){b.classList.remove('show');}t.addEventListener('mouseenter',show);t.addEventListener('mouseleave',hide);t.addEventListener('focus',show);t.addEventListener('blur',hide);})();";function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-<script>
-`+TOOLTIP_ENGINE+`
-<\/script>
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant "Kbd" autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/reui : une étiquette de touche clavier stylée (fond léger, bordure, ombre fine, police monospace) et un KbdGroup qui aligne plusieurs touches consécutives sans espace excessif entre elles. Fournis un constructeur interactif permettant de composer une combinaison de touches (ex. Ctrl+Shift+P) séparées par "+", avec une option pour préfixer la première touche d'une icône. Ajoute les compositions notables suivantes : un champ de recherche avec une touche "Espace" collée à droite de l'input, une info-bulle qui affiche un raccourci (ex. "Enregistrer" + touche S) au survol d'un bouton icône, et une liste de raccourcis clavier (ligne libellé + groupe de touches, séparées par une ligne de séparation) pour un panneau d'aide. Respecte l'accessibilité et prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-kbd-p2.txt

@@ -1,0 +1,244 @@
+# AK DESIGN — COMPOSANT Notch / île dynamique — PARTIE 2/4 (suite directe de comp-aceternity-notch-demo.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-notch-demo-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+  IconLayoutNavbarCollapse, IconMicrophone, IconMoon, IconNewSection, IconOutline, IconPlayerSkipForward,
+  IconPlayerTrackNext, IconPlayerTrackPrev, IconSearch, IconSignature, IconSquareRoundedX, IconTable, IconTableColumn,
+  IconTerminal, IconTerminal2, IconUpload, IconVolume, IconVolume2, IconVolume3, IconWorld, IconX, GoCopilot
+} = window.TablerIcons;
+const IconContainer_Tabler = window.TablerIcons.IconContainer;
+const Icon_Tabler = window.TablerIcons.Icon;
+function Toaster(props) { return null; }
+function toast(msg) { try { console.log("[toast]", msg); } catch(e){} }
+toast.success = function(msg) { try { console.log("[toast:success]", msg); } catch(e){} };
+toast.error = function(msg) { try { console.log("[toast:error]", msg); } catch(e){} };
+function reactElementToJSXString(el) { return "<Component />"; }
+const LabelPrimitive = {
+  Root: forwardRef(function(props, ref) {
+    return React.createElement("label", Object.assign({ref: ref}, props));
+  })
+};
+LabelPrimitive.Root.displayName = "LabelPrimitive.Root";
+function ButtonsCard({ children, onClick }) {
+  return React.createElement("div", {
+    onClick: onClick,
+    className: "flex flex-col items-center justify-center gap-4 p-8 rounded-2xl border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-900 transition cursor-pointer"
+  }, children);
+}
+function initParticlesEngine(fn) { return Promise.resolve().then(() => fn && fn({})); }
+function loadSlim() { return Promise.resolve(); }
+function Particles(props) {
+  const canvasRef = useRef(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let raf;
+    function resize() {
+      canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    const opts = (props.options && props.options.particles) || {};
+    const countVal = (opts.number && opts.number.value) || 80;
+    const color = (opts.color && opts.color.value) || "#FFFFFF";
+    const minSize = (opts.size && opts.size.value && opts.size.value.min) || 0.5;
+    const maxSize = (opts.size && opts.size.value && opts.size.value.max) || 1.5;
+    const speedVal = (opts.move && opts.move.speed) || 1;
+    const particles = Array.from({length: countVal}, () => ({
+      x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+      r: minSize + Math.random()*(maxSize-minSize),
+      vx: (Math.random()-0.5)*speedVal, vy: (Math.random()-0.5)*speedVal,
+      a: Math.random()
+    }));
+    function tick() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = color;
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x<0) p.x=canvas.width; if (p.x>canvas.width) p.x=0;
+        if (p.y<0) p.y=canvas.height; if (p.y>canvas.height) p.y=0;
+        p.a += (Math.random()-0.5)*0.05; p.a = Math.max(0.1, Math.min(1, p.a));
+        ctx.globalAlpha = p.a;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(tick);
+    }
+    tick();
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); };
+  }, []);
+  return React.createElement("canvas", {
+    ref: canvasRef,
+    id: props.id,
+    className: props.className,
+    style: {width: "100%", height: "100%", display: "block"}
+  });
+}
+
+function cn(...args) {
+  var classes = args.flat(Infinity).filter(Boolean).map(function(a) {
+    if (typeof a === "string") return a;
+    if (typeof a === "object" && a !== null) return Object.keys(a).filter(function(k){return a[k];}).join(" ");
+    return "";
+  }).join(" ").split(" ").filter(Boolean);
+  // Minimal tailwind-merge-like conflict resolution: within mutually-exclusive
+  // utility groups (position, inset/top/right/bottom/left, display, h-/w-/min-h-/
+  // min-w-/max-h-/max-w-, z-index, overflow), the LAST class wins, matching
+  // real tailwind-merge/cn() semantics instead of relying on generated-CSS
+  // source order (which silently breaks absolute-positioned overlays).
+  var groups = [
+    /^(static|fixed|absolute|relative|sticky)$/,
+    /^inset-/, /^inset-(x|y)-/,
+    /^top-/, /^right-/, /^bottom-/, /^left-/,
+    /^(hidden|block|inline|inline-block|flex|inline-flex|grid|inline-grid|table|contents)$/,
+    /^h-/, /^min-h-/, /^max-h-/,
+    /^w-/, /^min-w-/, /^max-w-/,
+    /^z-/,
+    /^overflow-/, /^overflow-x-/, /^overflow-y-/,
+  ];
+  var seen = {};
+  var order = [];
+  for (var ci = 0; ci < classes.length; ci++) {
+    var c = classes[ci];
+    var m = c.match(/^([a-z0-9-]+:)+/i);
+    var prefix = m ? m[0] : "";
+    var base = c.slice(prefix.length);
+    var gi = null;
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].test(base)) { gi = i; break; }
+    }
+    var key = gi !== null ? (prefix + "#g" + gi) : c;
+    if (gi !== null && seen.hasOwnProperty(key)) {
+      order[seen[key]] = c;
+    } else {
+      seen[key] = order.length;
+      order.push(c);
+    }
+  }
+  return order.join(" ");
+}
+const createGlobe = (window.__shims && window.__shims.createGlobe) || null;
+const createNoise3D = (window.__shims && window.__shims.createNoise3D) || null;
+const DottedMap = (window.__shims && window.__shims.DottedMap) || null;
+const THREE = (window.__shims && window.__shims.THREE) || null;
+const useDropzone = window.__useDropzoneShim || function() { return { getRootProps: () => ({}), getInputProps: () => ({}), isDragActive: false }; };
+const useTheme = function() { return { theme: "dark", setTheme: function(){} }; };
+
+
+
+// ---- ui/notch ----
+
+
+type NotchOption = {
+  /** Stable identifier passed back in callbacks. */
+  id: string;
+  /** What renders for this option. Can be text or any node. */
+  label: React.ReactNode;
+  /** Optional leading node (icon, swatch, etc.) shown before the label. */
+  icon?: React.ReactNode;
+};
+
+type NotchItem = {
+  /** Stable identifier for the group. */
+  id: string;
+  /** Trigger label shown in the bar. */
+  label: React.ReactNode;
+  /** Optional leading icon for the trigger. */
+  icon?: React.ReactNode;
+  /** The choices revealed when the group is opened. */
+  options: NotchOption[];
+  /** Uncontrolled initial selected option id. */
+  defaultValue?: string;
+  /** Controlled selected option id. */
+  value?: string;
+  /** Show the selected value next to the trigger label. Overrides `showSelectedValue`. */
+  showValue?: boolean;
+  /** Fires with the selected option whenever it changes. */
+  onChange?: (optionId: string, option: NotchOption) => void;
+};
+
+interface NotchProps {
+  /** The groups shown inside the notch. Pass one or many. */
+  items: NotchItem[];
+  /** Pin the notch to the top or bottom of the viewport. */
+  position?: "top" | "bottom";
+  /** Horizontal alignment of the floating notch. */
+  align?: "start" | "center" | "end";
+  /** Fired for any group change, in addition to the per-item callback. */
+  onItemChange?: (
+    itemId: string,
+    optionId: string,
+    option: NotchOption,
+  ) => void;
+  /** Close the panel after selecting an option. */
+  closeOnSelect?: boolean;
+  /** Show each group's selected value next to its trigger label. */
+  showSelectedValue?: boolean;
+  /** Render dotted dividers between groups. */
+  showDividers?: boolean;
+  /** Highlight color for the selected option. Any CSS color or variable. */
+  accentColor?: string;
+  /** Distance from the pinned edge, in pixels. */
+  offset?: number;
+  /** Play the entrance animation on mount. */
+  reveal?: boolean;
+  /** Classes applied to the floating shell. */
+  className?: string;
+  /** Classes applied to every trigger. */
+  itemClassName?: string;
+  /** Classes applied to the options panel. */
+  panelClassName?: string;
+}
+
+const SHELL_SPRING = { type: "spring" as const, stiffness: 380, damping: 34 };
+
+const LIST_VARIANTS = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.045, delayChildren: 0.08 } },
+};
+
+const OPTION_VARIANTS = {
+  hidden: { opacity: 0, y: -10, filter: "blur(4px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { type: "spring" as const, stiffness: 420, damping: 30 },
+  },
+};
+
+function NotchDivider() {
+  return (
+    <span
+      aria-hidden
+      className="mx-0.5 h-5 w-px shrink-0 self-center"
+      style={{
+        backgroundImage:
+          "repeating-linear-gradient(180deg, rgba(255,255,255,0.35) 0px, rgba(255,255,255,0.35) 1px, transparent 1px, transparent 5px)",
+        backgroundSize: "1px 4px",
+        backgroundRepeat: "repeat-y",
+      }}
+    />
+  );
+}
+
+const Notch = ({
+  items,
+  position = "bottom",
+  align = "center",
+  onItemChange,
+  closeOnSelect = true,
+  showSelectedValue = true,
+  showDividers = true,
+  accentColor = "var(--color-blue-500, #3b82f6)",
+  offset = 16,
+  reveal = true,
+  className,
+  itemClassName,
+  panelClassName,
+}: NotchProps) => {
+  const shellRef = useRef<HTMLDivElement>(null);
+  const shellLayoutId = useId();
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-notch-demo-p3.txt

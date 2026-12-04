@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Tactile Button — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-tactile-button-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Tactile Button
 # id : AlphaKorner/uselayouts-tactile-button
 # catégorie : boutons
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un bouton "poussoir" 3D façon interrupteur à bascule physique : un socle en creux (fond gris translucide avec ombre interne prononcée) contient une capsule en verre (fond blanc translucide en dégradé + flou d'arrière-plan + reflet spéculaire en haut) légèrement plus petite, avec une pastille LED à gauche du texte. Au survol, la capsule se soulève très légèrement (translateY -2px) et la LED + son ombre changent de couleur (bleu lumineux avec halo). À l'appui (mousedown/touchstart), la capsule s'incline comme une bascule physique (rotate ~-8°, translation vers le haut-droite en même temps, ombres internes qui se recreusent fortement) et le socle affiche une ombre interne plus marquée façon logement enfoncé ; au relâchement elle revient en position avec une transition ressort prononcée (cubic-bezier avec léger dépassement). Propose 3 tailles (sm/default/lg) avec des paddings, rayons et amplitudes d'inclinaison différents. Le tout doit rester utilisable au clavier (focus + activation espace/entrée) et tactile. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -30,11 +38,5 @@
 <div class="usl-tb-col"><div class="usl-tb-wrap usl-tb-lg" data-tactile><div class="usl-tb-socket"></div><div class="usl-tb-cap"><span class="usl-tb-led"></span><span>Activer</span></div></div><span class="reui-mini-label" style="margin:0;">lg</span></div>
 </div>
 </div>
-</div><script>(function(){"use strict";var buttons=document.querySelectorAll("[data-tactile]");Array.prototype.forEach.call(buttons,function(btn){function press(){btn.classList.add("pressed")}function release(){btn.classList.remove("pressed")}btn.addEventListener("pointerdown",press),btn.addEventListener("pointerup",release),btn.addEventListener("pointerleave",release),btn.addEventListener("pointercancel",release),btn.addEventListener("keydown",function(e){(e.key===" "||e.key==="Enter")&&press()}),btn.addEventListener("keyup",function(e){(e.key===" "||e.key==="Enter")&&release()}),btn.setAttribute("tabindex","0"),btn.setAttribute("role","button")})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un bouton "poussoir" 3D façon interrupteur à bascule physique : un socle en creux (fond gris translucide avec ombre interne prononcée) contient une capsule en verre (fond blanc translucide en dégradé + flou d'arrière-plan + reflet spéculaire en haut) légèrement plus petite, avec une pastille LED à gauche du texte. Au survol, la capsule se soulève très légèrement (translateY -2px) et la LED + son ombre changent de couleur (bleu lumineux avec halo). À l'appui (mousedown/touchstart), la capsule s'incline comme une bascule physique (rotate ~-8°, translation vers le haut-droite en même temps, ombres internes qui se recreusent fortement) et le socle affiche une ombre interne plus marquée façon logement enfoncé ; au relâchement elle revient en position avec une transition ressort prononcée (cubic-bezier avec léger dépassement). Propose 3 tailles (sm/default/lg) avec des paddings, rayons et amplitudes d'inclinaison différents. Le tout doit rester utilisable au clavier (focus + activation espace/entrée) et tactile. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-tactile-button-p2.txt

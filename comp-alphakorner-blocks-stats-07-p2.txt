@@ -1,0 +1,79 @@
+# AK DESIGN — COMPOSANT Stats with Circular Progress — PARTIE 2/2 (suite directe de comp-alphakorner-blocks-stats-07.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+stroke-dashoffset .7s ease}.blk-donut-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;color:var(--foreground)}.blk-donut-meta .name{font-size:13px;font-weight:600;color:var(--foreground)}.blk-donut-meta .sub{font-size:12px;color:var(--muted-foreground);margin-top:2px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header"><h1>Stats with Circular Progress</h1><p>Grille de 4 cartes avec cercle de progression SVG animé (stroke-dasharray/dashoffset calculé en JS) affichant le pourcentage d'utilisation au centre, sous un en-tête « Aperçu du forfait » avec lien vers les offres.</p></div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<div class="reui-panel">
+<div class="blk-plan-head">
+<h3>Aperçu du forfait</h3>
+<p>Vous êtes actuellement sur le <b style="color:var(--foreground);">forfait starter</b>. <a href="#">Voir les autres forfaits <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></p>
+</div>
+<div class="blk-stat-grid"><div class="blk-stat-card">
+<div class="blk-donut-row">
+<div class="blk-donut" data-percent="20">
+<svg viewBox="0 0 64 64">
+<circle class="track" cx="32.0" cy="32.0" r="26"></circle>
+<circle class="fill" cx="32.0" cy="32.0" r="26"></circle>
+</svg>
+<div class="blk-donut-label">20%</div>
+</div>
+<div class="blk-donut-meta">
+<div class="name">Espaces de travail</div>
+<div class="sub">1 sur 5 utilisés</div>
+</div>
+</div>
+</div><div class="blk-stat-card">
+<div class="blk-donut-row">
+<div class="blk-donut" data-percent="10">
+<svg viewBox="0 0 64 64">
+<circle class="track" cx="32.0" cy="32.0" r="26"></circle>
+<circle class="fill" cx="32.0" cy="32.0" r="26"></circle>
+</svg>
+<div class="blk-donut-label">10%</div>
+</div>
+<div class="blk-donut-meta">
+<div class="name">Tableaux de bord</div>
+<div class="sub">2 sur 20 utilisés</div>
+</div>
+</div>
+</div><div class="blk-stat-card">
+<div class="blk-donut-row">
+<div class="blk-donut" data-percent="30">
+<svg viewBox="0 0 64 64">
+<circle class="track" cx="32.0" cy="32.0" r="26"></circle>
+<circle class="fill" cx="32.0" cy="32.0" r="26"></circle>
+</svg>
+<div class="blk-donut-label">30%</div>
+</div>
+<div class="blk-donut-meta">
+<div class="name">Widgets graphiques</div>
+<div class="sub">15 sur 50 utilisés</div>
+</div>
+</div>
+</div><div class="blk-stat-card">
+<div class="blk-donut-row">
+<div class="blk-donut" data-percent="50">
+<svg viewBox="0 0 64 64">
+<circle class="track" cx="32.0" cy="32.0" r="26"></circle>
+<circle class="fill" cx="32.0" cy="32.0" r="26"></circle>
+</svg>
+<div class="blk-donut-label">50%</div>
+</div>
+<div class="blk-donut-meta">
+<div class="name">Stockage</div>
+<div class="sub">25 sur 100 utilisés</div>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+</div><script>(function(){"use strict";function initDonuts(root){var donuts=(root||document).querySelectorAll(".blk-donut[data-percent]");donuts.forEach(function(d){var pct=Math.max(0,Math.min(100,parseFloat(d.getAttribute("data-percent"))||0)),circle=d.querySelector(".fill"),r=parseFloat(circle.getAttribute("r")),c=2*Math.PI*r;circle.style.strokeDasharray=c.toFixed(2),circle.style.strokeDashoffset=(c*(1-pct/100)).toFixed(2)})}initDonuts(document),window.addEventListener("resize",function(){initDonuts(document)})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

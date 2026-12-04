@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Section Split Parallaxe — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-box-split-parallaxe-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Section Split Parallaxe
 # id : AlphaKorner/box-split-parallaxe
 # catégorie : conteneurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée deux sections split plein écran (grille 1fr / 1.05fr, largeur 1120px) alternant texte à gauche puis à droite. Texte : pastille orange #f97316, titre 30–56px dont la fin est en dégradé orange → framboise #e11d48 → violet #8b5cf6, texte, liste à coches, deux boutons. Visuel carré composé de calques absolus : grille masquée radialement, blob conic-gradient qui morphe (border-radius, 14s), anneau pointillé en rotation, panneau glass (blur 16px) avec barres qui poussent, puces flottantes. Chaque calque a une profondeur --d : translate3d = (pointeur −0,5→0,5 + position de scroll relative au centre) × d, lissé par transition 0,9s cubic-bezier(.22,1,.36,1), calcul en requestAnimationFrame. Indice « Défiler » qui disparaît au scroll. Empilement sous 860px, reduced-motion fige les calques. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -22,59 +30,5 @@
 <div class="ak-bxs__txt">
 <span class="ak-bxs__eyebrow"><i></i>Nouveau · Studio Brasa</span>
 <h1 id="ak-bxs-t1">Pilotez votre activité <span>sans perdre le fil.</span></h1>
-<p class="ak-bxs__lead">Réservations, équipe et chiffre d'affaires réunis dans un tableau vivant, mis à jour à la seconde. Conçu pour les commerces qui bougent vite.</p>
-<ul class="ak-bxs__list">
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Synchronisation instantanée sur tous vos écrans</li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Rapports hebdomadaires envoyés automatiquement</li>
-</ul>
-<div class="ak-bxs__cta">
-<a class="ak-bxs__btn ak-bxs__btn--p" href="#ak-bxs-t2">Voir la démo
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a class="ak-bxs__btn ak-bxs__btn--g" href="#ak-bxs-t2">Tarifs</a>
-</div>
-</div>
-<div class="ak-bxs__vis" data-ak-bxs-par role="img" aria-label="Aperçu du tableau de bord Studio Brasa avec graphique des ventes">
-<div class="ak-bxs__layer ak-bxs__grid" style="--d:-6"></div>
-<div class="ak-bxs__layer ak-bxs__blob" style="--d:-14"></div>
-<div class="ak-bxs__layer ak-bxs__ring" style="--d:-22"></div>
-<div class="ak-bxs__layer ak-bxs__panel" style="--d:10">
-<div class="ak-bxs__ph"><span class="ak-bxs__av"></span><div><b>Ventes de la semaine</b><small>Brasserie du Quai · Strasbourg</small></div></div>
-<div class="ak-bxs__bars"><i style="--h:42%;--i:0"></i><i style="--h:64%;--i:1"></i><i style="--h:50%;--i:2"></i><i style="--h:78%;--i:3"></i><i style="--h:60%;--i:4"></i><i style="--h:92%;--i:5"></i><i style="--h:84%;--i:6"></i></div>
-</div>
-<div class="ak-bxs__layer ak-bxs__chip ak-bxs__c1" style="--d:26">
-<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#16a34a" opacity=".2"/><path d="M9 16l4 4 8-9" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round"/></svg>
-<div><b>+128 couverts</b><small>vs semaine dernière</small></div></div>
-<div class="ak-bxs__layer ak-bxs__chip ak-bxs__c2" style="--d:34">
-<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#f97316" opacity=".2"/><path d="M15 8v8l5 3" fill="none" stroke="#fb923c" stroke-width="2.4" stroke-linecap="round"/></svg>
-<div><b>Service 19 h</b><small>42 réservations</small></div></div>
-</div>
-</div>
-</section>
-<!-- Section 2 : disposition inversée -->
-<section class="ak-bxs ak-bxs--rev" aria-labelledby="ak-bxs-t2">
-<div class="ak-bxs__in">
-<div class="ak-bxs__txt">
-<span class="ak-bxs__eyebrow"><i></i>Équipe</span>
-<h2 id="ak-bxs-t2">Des plannings qui <span>se font tout seuls.</span></h2>
-<p class="ak-bxs__lead">Brasa répartit les services selon l'affluence prévue et les disponibilités de chacun. Vous validez d'un geste.</p>
-<div class="ak-bxs__cta"><a class="ak-bxs__btn ak-bxs__btn--p" href="#ak-bxs-t1">Essayer gratuitement</a></div>
-</div>
-<div class="ak-bxs__vis" data-ak-bxs-par role="img" aria-label="Aperçu du planning d'équipe">
-<div class="ak-bxs__layer ak-bxs__grid" style="--d:-6"></div>
-<div class="ak-bxs__layer ak-bxs__blob" style="--d:-14;filter:hue-rotate(-60deg) blur(2px)"></div>
-<div class="ak-bxs__layer ak-bxs__panel" style="--d:10">
-<div class="ak-bxs__ph"><span class="ak-bxs__av" style="background:linear-gradient(135deg,#8b5cf6,#e11d48)"></span><div><b>Planning · semaine 42</b><small>6 membres · 38 services</small></div></div>
-<div class="ak-bxs__bars"><i style="--h:70%;--i:0"></i><i style="--h:55%;--i:1"></i><i style="--h:88%;--i:2"></i><i style="--h:40%;--i:3"></i><i style="--h:74%;--i:4"></i><i style="--h:96%;--i:5"></i><i style="--h:62%;--i:6"></i></div>
-</div>
-<div class="ak-bxs__layer ak-bxs__chip ak-bxs__c2" style="--d:30"><div><b>Julie · Salle</b><small>Ven. 18 h – 23 h</small></div></div>
-</div>
-</div>
-</section>
-<div class="ak-bxs__hint" aria-hidden="true"><i></i>Défiler</div><script>(function(){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var vis=[].slice.call(document.querySelectorAll("[data-ak-bxs-par]")),raf=0;function onScroll(){document.body.classList.toggle("is-scrolled",scrollY>40),!raf&&(raf=requestAnimationFrame(function(){raf=0,vis.forEach(function(v){var r=v.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)/innerHeight;v.style.setProperty("--sy",Math.max(-1.2,Math.min(1.2,p)).toFixed(3))})}))}vis.forEach(function(v){v.addEventListener("pointermove",function(e){var r=v.getBoundingClientRect();v.style.setProperty("--px",((e.clientX-r.left)/r.width-.5).toFixed(3)),v.style.setProperty("--py",((e.clientY-r.top)/r.height-.5).toFixed(3))}),v.addEventListener("pointerleave",function(){v.style.setProperty("--px",0),v.style.setProperty("--py",0)})}),addEventListener("scroll",onScroll,{passive:!0}),addEventListener("resize",onScroll),onScroll()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée deux sections split plein écran (grille 1fr / 1.05fr, largeur 1120px) alternant texte à gauche puis à droite. Texte : pastille orange #f97316, titre 30–56px dont la fin est en dégradé orange → framboise #e11d48 → violet #8b5cf6, texte, liste à coches, deux boutons. Visuel carré composé de calques absolus : grille masquée radialement, blob conic-gradient qui morphe (border-radius, 14s), anneau pointillé en rotation, panneau glass (blur 16px) avec barres qui poussent, puces flottantes. Chaque calque a une profondeur --d : translate3d = (pointeur −0,5→0,5 + position de scroll relative au centre) × d, lissé par transition 0,9s cubic-bezier(.22,1,.36,1), calcul en requestAnimationFrame. Indice « Défiler » qui disparaît au scroll. Empilement sous 860px, reduced-motion fige les calques. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-box-split-parallaxe-p2.txt

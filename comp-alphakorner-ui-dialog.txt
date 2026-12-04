@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Dialog modale accessible — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-ui-dialog-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Dialog modale accessible
 # id : AlphaKorner/ui-dialog
 # catégorie : overlays
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une modale de confirmation accessible (role alertdialog, aria-modal, aria-labelledby/describedby). Overlay rgba(4,4,6,.62) flouté 8px en fondu 300ms ; boîte 440px rayon 18px fond #18181c→#141417 qui entre en ressort (translateY 14px scale .96 → 1, cubic-bezier(.34,1.4,.64,1)). Icône corbeille rouge sur tuile rgba(239,68,68,.12), titre, texte, champ où taper « SUPPRIMER » qui active le bouton rouge #ef4444. Focus piégé (Tab / Maj+Tab bouclent), Échap, bouton croix, Annuler et clic sur le fond ferment ; le fond de page passe en inert et le scroll est bloqué ; le focus revient au bouton déclencheur. Focus-visible violet #8b7cff, boutons pleine largeur sur mobile. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet : 
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -34,11 +42,5 @@
 <button class="ak-dlg-btn danger" type="button" id="ak-dlg-ok" disabled>Supprimer le projet</button>
 </div>
 </div>
-</div><script>(function(){var ov=document.getElementById("ak-dlg-ov"),box=ov.querySelector(".ak-dlg"),main=document.getElementById("ak-dlg-main"),opener=document.getElementById("ak-dlg-open"),input=document.getElementById("ak-dlg-in"),ok=document.getElementById("ak-dlg-ok"),last=null,SEL='button:not([disabled]),input:not([disabled]),[href],select,textarea,[tabindex]:not([tabindex="-1"])';function focusables(){return[].slice.call(box.querySelectorAll(SEL))}function open(){var a=document.activeElement;last=a&&a!==document.body&&!box.contains(a)?a:opener,ov.classList.add("open"),main.setAttribute("inert",""),document.body.classList.add("ak-dlg-lock"),input.value="",ok.disabled=!0,setTimeout(function(){input.focus()},60)}function close(){ov.classList.remove("open"),main.removeAttribute("inert"),document.body.classList.remove("ak-dlg-lock"),(last||opener).focus()}document.addEventListener("keydown",function(e){if(ov.classList.contains("open")){if(e.key==="Escape"){e.preventDefault(),close();return}if(e.key==="Tab"){var f=focusables(),first=f[0],end=f[f.length-1];e.shiftKey&&(document.activeElement===first||document.activeElement===box)?(e.preventDefault(),end.focus()):!e.shiftKey&&document.activeElement===end&&(e.preventDefault(),first.focus())}}}),ov.addEventListener("mousedown",function(e){e.target===ov&&close()}),box.querySelectorAll("[data-close],.ak-dlg-close").forEach(function(b){b.addEventListener("click",close)}),input.addEventListener("input",function(){ok.disabled=input.value.trim().toUpperCase()!=="SUPPRIMER"}),ok.addEventListener("click",function(){main.querySelector("small").textContent="Projet supprim\xE9 (d\xE9mo) \u2014 rouvrez pour tester.",close()}),opener.addEventListener("click",open),setTimeout(open,350)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une modale de confirmation accessible (role alertdialog, aria-modal, aria-labelledby/describedby). Overlay rgba(4,4,6,.62) flouté 8px en fondu 300ms ; boîte 440px rayon 18px fond #18181c→#141417 qui entre en ressort (translateY 14px scale .96 → 1, cubic-bezier(.34,1.4,.64,1)). Icône corbeille rouge sur tuile rgba(239,68,68,.12), titre, texte, champ où taper « SUPPRIMER » qui active le bouton rouge #ef4444. Focus piégé (Tab / Maj+Tab bouclent), Échap, bouton croix, Annuler et clic sur le fond ferment ; le fond de page passe en inert et le scroll est bloqué ; le focus revient au bouton déclencheur. Focus-visible violet #8b7cff, boutons pleine largeur sur mobile. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet : 
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-ui-dialog-p2.txt

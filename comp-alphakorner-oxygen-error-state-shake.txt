@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Champ avec secousse d'erreur — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-error-state-shake-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Champ avec secousse d'erreur
 # id : AlphaKorner/oxygen-error-state-shake
 # catégorie : formulaires
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de champ de saisie avec état d'erreur animé autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system Oxygen UI (Solana), pour la validation d'une adresse de portefeuille ou d'un domaine '.sol'. À la soumission du formulaire, si la valeur ne se termine pas par '.sol' et fait moins de 32 caractères (ou est vide), le champ doit : passer en bordure et fond rouge, déclencher une animation de secousse horizontale courte (translateX oscillant, ~280ms, courbe d'accélération personnalisée) rejouée à chaque nouvelle tentative même identique (via un double requestAnimationFrame pour forcer le redémarrage de l'animation CSS), et faire apparaître un message d'erreur sous le champ avec un léger délai de transition sur la visibilité pour éviter un flash. L'état d'erreur doit se réinitialiser automatiquement après 3 secondes ou dès qu'une soumission valide est faite. Respecte scrupuleusement prefers-reduced-motion (désactive complètement l'animation de secousse). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -35,17 +43,5 @@
 <div class="reui-variant-footer">
 <span class="reui-variant-label">Champ de validation d'adresse avec shake</span>
 <button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
-</div><script type="text/plain" class="reui-variant-source" id="variant-source"></script></div>
-</div>
-<p class="oxy-attr">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</div><script>(function(){"use strict";function buildErrorShakeHTML(uid){return'<div class="oxy-errshake-wrap" data-uid="'+uid+'"><form data-form><div class="oxy-errshake-input" data-input-wrap><input type="text" data-address-input placeholder="Enter wallet address or .sol domain..."><button type="submit" class="oxy-errshake-btn">Verify</button></div><p class="oxy-errshake-msg">Invalid Solana public key or SNS domain format.</p></form></div>'}function wireErrorShake(root){var form=root.querySelector("[data-form]"),wrap=root.querySelector(".oxy-errshake-wrap")||root,inputWrap=root.querySelector("[data-input-wrap]"),input=root.querySelector("[data-address-input]"),resetTimer=null;form.addEventListener("submit",function(e){e.preventDefault();var address=input.value.trim(),isValid=address.slice(-4)===".sol"||address.length>=32;resetTimer&&(clearTimeout(resetTimer),resetTimer=null),!isValid||!address?(wrap.classList.add("is-error"),inputWrap.classList.remove("is-shaking"),requestAnimationFrame(function(){inputWrap.classList.add("is-shaking")}),resetTimer=setTimeout(function(){wrap.classList.remove("is-error"),inputWrap.classList.remove("is-shaking")},3e3)):(wrap.classList.remove("is-error"),inputWrap.classList.remove("is-shaking"))}),inputWrap.addEventListener("animationend",function(){inputWrap.classList.remove("is-shaking")})}document.getElementById("live-errshake").innerHTML=buildErrorShakeHTML("live"),wireErrorShake(document.getElementById("live-errshake"));var variantHTML=buildErrorShakeHTML("variant");document.getElementById("variant-demo").innerHTML=variantHTML,wireErrorShake(document.getElementById("variant-demo")),document.getElementById("variant-source").textContent=`<!-- Oxygen UI: Error State Shake -->
-<!-- Inclure le CSS .oxy-errshake* + la fonction JS wireErrorShake(root), puis appeler: -->
-<!-- wireErrorShake(document.getElementById('mon-conteneur')); -->
-`+variantHTML;function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}function akxCopyVariant(btn){var block=btn.closest(".reui-variant-block"),src=block.querySelector(".reui-variant-source"),code=src.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}window.akxCopyVariant=akxCopyVariant})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de champ de saisie avec état d'erreur animé autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system Oxygen UI (Solana), pour la validation d'une adresse de portefeuille ou d'un domaine '.sol'. À la soumission du formulaire, si la valeur ne se termine pas par '.sol' et fait moins de 32 caractères (ou est vide), le champ doit : passer en bordure et fond rouge, déclencher une animation de secousse horizontale courte (translateX oscillant, ~280ms, courbe d'accélération personnalisée) rejouée à chaque nouvelle tentative même identique (via un double requestAnimationFrame pour forcer le redémarrage de l'animation CSS), et faire apparaître un message d'erreur sous le champ avec un léger délai de transition sur la visibilité pour éviter un flash. L'état d'erreur doit se réinitialiser automatiquement après 3 secondes ou dès qu'une soumission valide est faite. Respecte scrupuleusement prefers-reduced-motion (désactive complètement l'animation de secousse). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-error-state-shake-p2.txt

@@ -1,0 +1,58 @@
+# AK DESIGN — COMPOSANT Chat IA avec saisie vocale — PARTIE 2/4 (suite directe de comp-alphakorner-blocks-ai-01.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-ai-01-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+@keyframes blkPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb, var(--destructive) 35%, transparent);}50%{box-shadow:0 0 0 8px color-mix(in srgb, var(--destructive) 0%, transparent);}}
+.blk-msglist{display:flex;flex-direction:column;gap:14px;max-width:640px;margin:0 auto;min-height:40px;}
+.blk-msg{display:flex;max-width:88%;}
+.blk-msg.user{align-self:flex-end;justify-content:flex-end;}
+.blk-msg.assistant{align-self:flex-start;}
+.blk-bubble{padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.5;white-space:pre-wrap;}
+.blk-msg.user .blk-bubble{background:var(--primary);color:var(--primary-foreground);border-bottom-right-radius:6px;}
+.blk-msg.assistant .blk-bubble{background:var(--muted);color:var(--foreground);border-bottom-left-radius:6px;}
+.blk-typing{display:inline-flex;gap:3px;padding:6px 2px;}
+.blk-typing span{width:6px;height:6px;border-radius:50%;background:var(--muted-foreground);animation:blkBounce 1s infinite ease-in-out;}
+.blk-typing span:nth-child(2){animation-delay:.15s;}
+.blk-typing span:nth-child(3){animation-delay:.3s;}
+@keyframes blkBounce{0%,80%,100%{transform:translateY(0);opacity:.5;}40%{transform:translateY(-4px);opacity:1;}}
+.blk-suggest-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+.blk-suggest{border:1px solid var(--border);background:var(--background);border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--foreground);cursor:pointer;font-family:var(--font);}
+.blk-suggest:hover{background:var(--muted);}
+
+.blk-ai01-hero{text-align:center;margin:8px 0 26px;}
+.blk-ai01-hero h2{font-size:26px;font-weight:600;margin:0;letter-spacing:-.01em;}
+
+</style></head>
+<body>
+<button class="blk-btn blk-btn-outline" id="themeToggle" type="button" style="position:absolute;top:24px;right:16px;" title="Basculer le theme">🌙</button>
+<div class="reui-wrap">
+<div class="reui-page-header"><h1>AI Chat avec saisie vocale</h1><p>Composeur de chat façon ChatGPT : zone de texte extensible, menu de pièces jointes, bouton micro avec état d'enregistrement animé et bouton d'envoi qui apparaît dès qu'un texte est saisi.</p></div>
+<div class="reui-section">
+<h2>Composeur principal</h2>
+<p class="reui-section-desc">Tapez un message et appuyez sur Entrée ou cliquez sur Envoyer. Le bouton micro bascule un état visuel d'enregistrement (pulsation rouge) sans capter de son.</p>
+<div class="reui-panel">
+<div class="blk-ai01-hero"><h2>Comment puis-je vous aider aujourd'hui ?</h2></div>
+<form class="blk-composer" id="ai01Form">
+<input type="file" id="ai01File" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;">
+<div class="blk-composer-row">
+<div class="blk-dropdown" id="ai01AttachDd">
+<button type="button" class="blk-btn blk-btn-ghost blk-icon-btn" aria-label="Ajouter des pieces jointes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<div class="blk-dropdown-menu">
+<div class="blk-dropdown-item" data-action="files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> Ajouter des photos et fichiers</div>
+<div class="blk-dropdown-item" data-action="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.94 14.06 8 20l-1.94-5.94L0 12l6.06-1.94L8 4l1.94 6.06L16 12Z"/><path d="M18 6l.8-2.4L21 3l-2.2-.8L18 0l-.8 2.2L15 3l2.2.6Z"/><path d="M19 15l.6-1.8L21.4 12.6 19.6 12 19 10.2l-.6 1.8-1.8.6 1.8.6Z"/></svg> Mode agent</div>
+<div class="blk-dropdown-item" data-action="research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Recherche approfondie</div>
+</div>
+</div><textarea id="ai01Input" class="blk-composer-input" rows="1" placeholder="Posez une question..."></textarea><div class="blk-composer-trailing">
+<button type="button" class="blk-btn blk-btn-ghost blk-icon-btn blk-mic" id="ai01Mic" aria-label="Message vocal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></button>
+<button type="button" class="blk-btn blk-btn-ghost blk-icon-btn" id="ai01Wave" aria-label="Visualisation audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2M6 8v8M10 5v14M14 8v8M18 10v4M22 12h-2"/></svg></button>
+<button type="submit" class="blk-btn blk-btn-primary blk-icon-btn" id="ai01Send" aria-label="Envoyer" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+</div>
+</div>
+</form>
+<p class="blk-hint">Fichiers joints via le menu « + » apparaissent ici sous forme de vignette avant l'envoi.</p>
+<div id="ai01Attachments" style="display:flex;gap:8px;flex-wrap:wrap;margin:-10px auto 14px;max-width:640px;"></div>
+<div class="blk-msglist" id="ai01Messages"></div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-ai-01-p3.txt

@@ -1,0 +1,79 @@
+# AK DESIGN — COMPOSANT Carte de pool de liquidité — PARTIE 2/2 (suite directe de comp-alphakorner-oxygen-pool-card.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<p class="oxy-pool-desc">Pool de liquidité concentrée, frais 0.05%</p>
+</div>
+<div class="oxy-pool-highlight">
+<span class="label">TVL</span>
+<span class="value">$4.2M</span>
+</div>
+<div class="oxy-pool-metrics">
+<div class="oxy-pool-metric"><span class="label">Volume 24h</span><span class="value">$820K</span></div>
+<div class="oxy-pool-metric"><span class="label">APY</span><span class="value" style="color:#10b981;">18.4%</span></div>
+</div>
+<div class="oxy-pool-spark">
+<svg id="live-pool-svg" viewBox="0 0 300 60" preserveAspectRatio="none"></svg>
+<span class="oxy-pool-spark-change up" id="live-pool-change">+4.20%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Pool simple (1 token)"><div class="reui-mini-label">Pool simple (1 token)</div>
+<div class="reui-variant-demo">
+<div class="oxy-pool" style="max-width:100%;">
+<div class="oxy-pool-title-row">
+<div class="oxy-pool-name">
+<div class="oxy-pool-icons"><div class="oxy-pool-icon"><div class="fallback" style="width:36px;height:36px;font-size:12.6px;">S</div></div></div>
+<span>SOL</span>
+</div>
+<span>$142.30</span>
+</div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Pool simple</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Sparkline baissière"><div class="reui-mini-label">Sparkline baissière</div>
+<div class="reui-variant-demo">
+<div class="oxy-pool-spark" style="max-width:280px;">
+<svg id="demo-pool-svg-down" viewBox="0 0 300 60" preserveAspectRatio="none"></svg>
+<span class="oxy-pool-spark-change down">-6.10%</span>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Sparkline baissière</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Avec contenu enfant"><div class="reui-mini-label">Avec contenu enfant (bouton d'action)</div>
+<div class="reui-variant-demo">
+<div class="oxy-pool" style="max-width:100%;">
+<div class="oxy-pool-title-row">
+<div class="oxy-pool-name">
+<div class="oxy-pool-icons"><div class="oxy-pool-icon"><div class="fallback" style="width:28px;height:28px;font-size:9.8px;">S</div></div><div class="oxy-pool-icon" style="margin-left:-10px;"><div class="fallback" style="width:28px;height:28px;font-size:9.8px;">U</div></div></div>
+<span>SOL/USDC</span>
+</div>
+</div>
+<button type="button" style="width:100%;height:36px;border-radius:10px;border:none;background:var(--primary);color:var(--primary-foreground);font-weight:600;font-size:12.5px;cursor:pointer;">Ajouter de la liquidité</button>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Contenu enfant</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</div><script>(function(){"use strict";var SERIES_UP=[10,14,12,18,16,22,20,26,24,30],SERIES_DOWN=[30,27,28,22,24,18,20,14,16,10];function buildSparkPath(series,w,h){for(var min=Math.min.apply(null,series),max=Math.max.apply(null,series),range=max-min||1,step=w/(series.length-1),points=series.map(function(v,i2){var x=i2*step,y=h-(v-min)/range*h;return[x,y]}),d="M "+points[0][0]+" "+points[0][1],i=1;i<points.length;i++){var prev=points[i-1],cur=points[i],midX=(prev[0]+cur[0])/2;d+=" C "+midX+" "+prev[1]+" "+midX+" "+cur[1]+" "+cur[0]+" "+cur[1]}return d}function renderSpark(svg,series,isUp){var w=300,h=60,color=isUp?"#10b981":"#f87171",path=buildSparkPath(series,w,h);svg.innerHTML='<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="600" stroke-dashoffset="600"><animate attributeName="stroke-dashoffset" from="600" to="0" dur="0.6s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/></path>'}function computeChange(series){var first=series[0],last=series[series.length-1],pct=first!==0?(last-first)/first*100:0;return pct}function buildIcons(container,tokens){container.innerHTML="",tokens.forEach(function(t,i){var wrap=document.createElement("div");wrap.className="oxy-pool-icon",i>0&&(wrap.style.marginLeft="-10px");var size=tokens.length>1?28:36;wrap.innerHTML='<div class="fallback" style="width:'+size+"px;height:"+size+"px;font-size:"+size*.35+'px;">'+t.charAt(0)+"</div>",container.appendChild(wrap)})}var ctlPair=document.getElementById("ctl-pair"),ctlTrend=document.getElementById("ctl-trend"),liveIcons=document.getElementById("live-pool-icons"),liveNameText=document.getElementById("live-pool-name-text"),liveSvg=document.getElementById("live-pool-svg"),liveChange=document.getElementById("live-pool-change");function applyLive(){var pairVal=ctlPair.value,tokens=pairVal.indexOf("/")>-1?pairVal.split("/"):[pairVal];buildIcons(liveIcons,tokens),liveNameText.textContent=pairVal;var isUp=ctlTrend.value==="up",series=isUp?SERIES_UP:SERIES_DOWN;renderSpark(liveSvg,series,isUp);var pct=computeChange(series);liveChange.textContent=(pct>=0?"+":"")+pct.toFixed(2)+"%",liveChange.className="oxy-pool-spark-change "+(isUp?"up":"down")}ctlPair.addEventListener("change",applyLive),ctlTrend.addEventListener("change",applyLive),applyLive();var demoDown=document.getElementById("demo-pool-svg-down");demoDown&&renderSpark(demoDown,SERIES_DOWN,!1);function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

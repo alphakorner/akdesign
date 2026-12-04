@@ -1,0 +1,44 @@
+# AK DESIGN — COMPOSANT Pricing toggle avec compteur de prix animé — PARTIE 2/2 (suite directe de comp-alphakorner-bag-pricing4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+125rem;font-weight:500;color:#fff;box-shadow:0 8px 24px #0003;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .25s,transform .25s}.bag-toast-msg.show{opacity:1;transform:translateY(0) scale(1)}@keyframes bagFadeUp{to{opacity:1;transform:translateY(0)}}@keyframes bagPop{to{opacity:1;transform:scale(1)}}@keyframes bagFeatureIn{to{opacity:1;transform:translate(0)}}@media(prefers-reduced-motion:reduce){.bag-fade,.bag-card,.bag-popular-tag,.bag-features li,.bag-icon-badge{animation:none!important;opacity:1!important;transform:none!important}}
+</style></head>
+<body>
+<section class="bag-section">
+<div class="bag-hero">
+<div class="bag-fade" style="animation-delay:0s;"><span class="bag-eyebrow"><span class="bag-dot"></span>Pricing</span></div>
+<h1 class="bag-fade" style="animation-delay:.05s;">Built for Growth at Every Stage</h1>
+<p class="bag-fade" style="animation-delay:.1s;">Whether you're starting small or scaling fast, we have an automation plan that fits.</p>
+<div class="bag-billing bag-fade" style="animation-delay:.15s;">
+<div class="bag-toggle">
+<button class="bag-label active" id="bag-lbl-m">Monthly</button>
+<button class="bag-switch" id="bag-switch" role="switch" aria-checked="false"><span class="bag-knob"></span></button>
+<button class="bag-label" id="bag-lbl-a">Annually <span class="bag-save">(Save 10%)</span></button>
+</div>
+</div>
+</div>
+<div class="bag-panel bag-fade" style="animation-delay:.2s;">
+<div class="bag-panel-inner">
+<div class="bag-cards" id="bag-cards"></div>
+</div>
+<div class="bag-banner" style="margin-top:16px;">
+<div class="bag-banner-avatar-wrap">
+<img class="bag-banner-avatar" src="https://api.dicebear.com/9.x/notionists/svg?seed=Amelia-Rhodes&amp;backgroundColor=ffd5dc" alt="">
+<span class="bag-banner-phone">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+</span>
+</div>
+<h3>Not sure which plan is right for you?</h3>
+<p>Book a free 30-minute AI strategy session.</p>
+<button class="bag-banner-btn" id="bag-book-btn">
+Book a Free Consultation
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+</button>
+</div>
+</div>
+</section>
+<div class="bag-toast"><div class="bag-toast-msg" id="bag-toast-msg"></div></div><script>(function(){var PLANS=[{id:"starter",name:"Starter Automation",description:"For small teams beginning their journey",monthlyPrice:499,featuresIntro:"What's included:",features:["Workflow setup (1\u20133 systems)","Basic AI chatbot","CRM integration"],cta:"Get Starter Package"},{id:"growth",name:"Growth Automation",description:"For scaling businesses",monthlyPrice:1199,featuresIntro:"Included everything in Starter, plus:",features:["Advanced workflow automation","Multi-channel AI chatbot","Sales & marketing automation","Dashboard & reporting"],cta:"Get Growth Package",popular:!0}],ANNUAL_DISCOUNT=.1;function priceFor(plan,annual2){var value=annual2?plan.monthlyPrice*(1-ANNUAL_DISCOUNT):plan.monthlyPrice;return Math.round(value*100)/100}var workflowSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect x="13" y="13" width="8" height="8" rx="2"></rect></svg>',sparklesSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2z"></path></svg>',starSvg='<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',checkSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>',annual=!1,cardsEl=document.getElementById("bag-cards"),switchEl=document.getElementById("bag-switch"),lblM=document.getElementById("bag-lbl-m"),lblA=document.getElementById("bag-lbl-a");function formatPrice(v){return"$"+v.toFixed(2)}function render(){cardsEl.innerHTML="",PLANS.forEach(function(plan){var card=document.createElement("div");card.className="bag-card"+(plan.popular?" bag-popular":"");var iconHtml=plan.popular?'<span class="bag-icon-badge gradient">'+sparklesSvg+"</span>":'<span class="bag-icon-badge">'+workflowSvg+"</span>",popularTag=plan.popular?'<span class="bag-popular-tag">'+starSvg+" Most Popular</span>":"",yearlySavings=Math.round(plan.monthlyPrice*12*ANNUAL_DISCOUNT),saveNoteHtml='<p class="bag-save-note'+(annual?" show":"")+'">Billed annually \xB7 save $'+yearlySavings+"/year</p>",featuresHtml=plan.features.map(function(f,i){return'<li style="animation-delay:'+.05*i+'s">'+checkSvg+f+"</li>"}).join("");card.innerHTML='<div class="bag-card-top">'+iconHtml+popularTag+'</div><h3 class="bag-card-name">'+plan.name+'</h3><p class="bag-card-desc">'+plan.description+'</p><div class="bag-price-wrap"><div class="bag-price-row"><span class="bag-price">'+formatPrice(priceFor(plan,annual))+'</span><span class="bag-price-per">/Month</span></div>'+saveNoteHtml+'</div><div class="bag-card-body"><p class="bag-features-label">'+plan.featuresIntro+'</p><ul class="bag-features">'+featuresHtml+'</ul></div><button class="bag-card-cta">'+plan.cta+"</button>";var ctaBtn=card.querySelector(".bag-card-cta");ctaBtn.addEventListener("click",function(){pushToast('"'+plan.cta+'" \u2014 connect this to your checkout flow.')}),cardsEl.appendChild(card),requestAnimationFrame(function(){card.querySelectorAll(".bag-features li").forEach(function(li){li.classList.add("bag-in")})})})}function updateToggleUI(){lblM.classList.toggle("active",!annual),lblA.classList.toggle("active",annual),lblA.querySelector(".bag-save").classList.toggle("active",annual),switchEl.classList.toggle("on",annual),switchEl.setAttribute("aria-checked",annual?"true":"false")}function setAnnual(v){annual=v,updateToggleUI(),render()}switchEl.addEventListener("click",function(){setAnnual(!annual)}),lblM.addEventListener("click",function(){setAnnual(!1)}),lblA.addEventListener("click",function(){setAnnual(!0)});var toastTimer=null;function pushToast(message){var el=document.getElementById("bag-toast-msg");el.textContent=message,el.classList.add("show"),toastTimer&&clearTimeout(toastTimer),toastTimer=setTimeout(function(){el.classList.remove("show")},2600)}document.getElementById("bag-book-btn").addEventListener("click",function(){pushToast("This is a demo \u2014 connect this to your booking flow.")}),updateToggleUI(),render()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

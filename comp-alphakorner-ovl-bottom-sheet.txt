@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Bottom sheet glissable — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-ovl-bottom-sheet-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Bottom sheet glissable
 # id : AlphaKorner/ovl-bottom-sheet
 # catégorie : overlays
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un écran mobile (cadre téléphone 380×780 rayon 44px sur desktop, plein écran sous 520px) avec une carte SVG sombre et un repère violet pulsant. Une feuille basse (rayon 26px en haut, #1a1a1f→#141417) se place par translateY sur 3 crans : réduite 78 %, mi-hauteur 45 %, plein écran 0, transition 500 ms cubic-bezier(.32,.72,0,1). Glisser au pointeur : suivi 1:1, résistance élastique aux bornes, lancer rapide qui saute au cran suivant, sinon accroche au plus proche. Voile noir proportionnel à la hauteur (max 50 %). Poignée role=slider focusable (flèches, Début/Fin, Entrée, aria-valuetext), Échap réduit. Contenu : titre, filtres aria-pressed, stations à pastilles colorées, temps cyan #22d3ee, CTA violet #8b7cff. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -43,20 +51,5 @@
 </div>
 <div class="ak-bs-body">
 <ul class="ak-bs-list">
-<li><span class="ak-bs-ic" style="background:rgba(139,124,255,.16);color:#c4b8ff">KL</span><div><b>Place Kléber</b><small>12 vélos · 4 trottinettes</small></div><em>2 min</em></li>
-<li><span class="ak-bs-ic" style="background:rgba(34,211,238,.14);color:#67e8f9">PF</span><div><b>Petite France</b><small>6 vélos · 9 trottinettes</small></div><em>5 min</em></li>
-<li><span class="ak-bs-ic" style="background:rgba(52,211,153,.14);color:#6ee7b7">OR</span><div><b>Parc de l'Orangerie</b><small>3 vélos · borne de recharge</small></div><em>9 min</em></li>
-<li><span class="ak-bs-ic" style="background:rgba(245,158,11,.14);color:#fcd34d">GA</span><div><b>Gare centrale</b><small>21 vélos · 14 trottinettes</small></div><em>12 min</em></li>
-<li><span class="ak-bs-ic" style="background:rgba(244,114,182,.14);color:#f9a8d4">NE</span><div><b>Neudorf Marché</b><small>8 vélos</small></div><em>15 min</em></li>
-</ul>
-<button class="ak-bs-cta" type="button">Réserver à Place Kléber</button>
-</div>
-</section>
-</div><script>(function(){var sheet=document.getElementById("ak-bs"),grab=document.getElementById("ak-bs-grab"),phone=document.getElementById("ak-bs-phone"),SNAPS=[.78,.45,0],NAMES=["r\xE9duite","mi-hauteur","plein \xE9cran"],idx=1,startY=0,startT=0,base=0,lastY=0,lastT=0,dragging=!1,downT=null;function H(){return sheet.offsetHeight}function setY(f,anim){sheet.classList.toggle("drag",!anim),sheet.style.setProperty("--ak-bs-y",f*100+"%"),phone.style.setProperty("--ak-bs-p",Math.max(0,Math.min(1,(SNAPS[0]-f)/SNAPS[0])))}function snap(i){idx=Math.max(0,Math.min(SNAPS.length-1,i)),setY(SNAPS[idx],!0),grab.setAttribute("aria-valuetext",NAMES[idx]),grab.setAttribute("aria-valuenow",idx)}function cur(){var m=/(-?[\d.]+)%/.exec(sheet.style.getPropertyValue("--ak-bs-y"));return m?+m[1]/100:SNAPS[idx]}var body=sheet.querySelector(".ak-bs-body");function down(e){e.button>0||e.target.closest(".ak-bs-chip,.ak-bs-cta")||body.contains(e.target)&&(idx===2&&body.scrollTop>0)||(downT=e.target,dragging=!0,startY=lastY=e.clientY,startT=lastT=performance.now(),base=cur(),sheet.setPointerCapture(e.pointerId))}function move(e){if(dragging){var f=base+(e.clientY-startY)/H();f<0&&(f=f*.25),f>.92&&(f=.92+(f-.92)*.25),setY(f,!1),lastY=e.clientY,lastT=performance.now(),Math.abs(e.clientY-startY)>4&&e.preventDefault()}}function up(e){if(dragging){dragging=!1;var f=cur();if(Math.abs(e.clientY-startY)<5){downT&&downT.closest(".ak-bs-grab")?snap(idx===2?0:idx+1):snap(idx);return}var vel=(e.clientY-startY)/Math.max(1,performance.now()-startT);if(Math.abs(vel)>.6){snap(idx+(vel>0?-1:1));return}var best=0;SNAPS.forEach(function(s,i){Math.abs(s-f)<Math.abs(SNAPS[best]-f)&&(best=i)}),snap(best)}}sheet.addEventListener("pointerdown",down),sheet.addEventListener("pointermove",move),sheet.addEventListener("pointerup",up),sheet.addEventListener("pointercancel",up),grab.addEventListener("keydown",function(e){e.key==="ArrowUp"?(e.preventDefault(),snap(idx+1)):e.key==="ArrowDown"?(e.preventDefault(),snap(idx-1)):e.key==="Home"?(e.preventDefault(),snap(2)):e.key==="End"?(e.preventDefault(),snap(0)):(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),snap(idx===2?0:idx+1))}),document.addEventListener("keydown",function(e){e.key==="Escape"&&idx>0&&snap(0)}),sheet.querySelectorAll(".ak-bs-chip").forEach(function(c,i,all){c.addEventListener("click",function(){all.forEach(function(x){x.setAttribute("aria-pressed",x===c)})})}),setY(1,!1),requestAnimationFrame(function(){requestAnimationFrame(function(){snap(1)})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un écran mobile (cadre téléphone 380×780 rayon 44px sur desktop, plein écran sous 520px) avec une carte SVG sombre et un repère violet pulsant. Une feuille basse (rayon 26px en haut, #1a1a1f→#141417) se place par translateY sur 3 crans : réduite 78 %, mi-hauteur 45 %, plein écran 0, transition 500 ms cubic-bezier(.32,.72,0,1). Glisser au pointeur : suivi 1:1, résistance élastique aux bornes, lancer rapide qui saute au cran suivant, sinon accroche au plus proche. Voile noir proportionnel à la hauteur (max 50 %). Poignée role=slider focusable (flèches, Début/Fin, Entrée, aria-valuetext), Échap réduit. Contenu : titre, filtres aria-pressed, stations à pastilles colorées, temps cyan #22d3ee, CTA violet #8b7cff. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-ovl-bottom-sheet-p2.txt

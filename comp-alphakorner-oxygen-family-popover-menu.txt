@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Menu Popover Family — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-family-popover-menu-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Menu Popover Family
 # id : AlphaKorner/oxygen-family-popover-menu
 # catégorie : overlays
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de menu popover flottant autonome (HTML/CSS/JS vanilla, sans dépendance) façon "bouton Family" iOS. Un bouton rond "+" en bas à gauche d'une zone, qui au clic se transforme (morphing animé de la largeur, hauteur, border-radius et position) en un panneau de liste arrondi contenant plusieurs items cliquables (icône + titre + description), chaque item ayant un léger retour visuel au clic (scale). Le bouton disparaît en fondu pendant que le panneau est ouvert. Le panneau se referme (retour au bouton rond) au clic en dehors de la zone. Toute la transition doit utiliser une courbe d'accélération douce (cubic-bezier) et respecter prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -29,11 +37,5 @@
 </div>
 </div>
 <p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</div><script>(function(){"use strict";var PLUS_SVG='<svg viewBox="0 0 15 15" fill="none"><path d="M7.5 1V14M1 7.5H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',USER_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',SWAP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>',SETTINGS_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',items=[{title:"Account",text:"Manage your wallet and profile",icon:USER_SVG},{title:"Transactions",text:"View recent activity and transfers",icon:SWAP_SVG},{title:"Settings",text:"Adjust preferences and security",icon:SETTINGS_SVG}],app=document.getElementById("app"),isSm=window.matchMedia("(max-width: 640px)").matches,itemsHtml=items.map(function(it){return'<li class="oxy-fam-item"><div class="oxy-fam-item-inner"><div class="oxy-fam-item-icon">'+it.icon+'</div><div><h3 class="oxy-fam-item-title">'+it.title+'</h3><p class="oxy-fam-item-text">'+it.text+"</p></div></div></li>"}).join("");app.innerHTML='<div class="oxy-fam-panel" data-panel><ul class="oxy-fam-list">'+itemsHtml+'</ul></div><button type="button" class="oxy-fam-btn" data-btn aria-label="Ouvrir le menu">'+PLUS_SVG+"</button>";var panel=app.querySelector("[data-panel]"),btn=app.querySelector("[data-btn]"),open=!1;function setOpen(v){open=v,panel.classList.toggle("open",open),btn.classList.toggle("hidden",open)}btn.addEventListener("click",function(e){e.stopPropagation(),setOpen(!0)}),panel.addEventListener("click",function(e){e.stopPropagation()}),document.addEventListener("click",function(e){open&&!panel.contains(e.target)&&e.target!==btn&&setOpen(!1)});function applyResponsiveWidth(){isSm=window.matchMedia("(max-width: 640px)").matches}window.addEventListener("resize",applyResponsiveWidth),applyResponsiveWidth()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de menu popover flottant autonome (HTML/CSS/JS vanilla, sans dépendance) façon "bouton Family" iOS. Un bouton rond "+" en bas à gauche d'une zone, qui au clic se transforme (morphing animé de la largeur, hauteur, border-radius et position) en un panneau de liste arrondi contenant plusieurs items cliquables (icône + titre + description), chaque item ayant un léger retour visuel au clic (scale). Le bouton disparaît en fondu pendant que le panneau est ouvert. Le panneau se referme (retour au bouton rond) au clic en dehors de la zone. Toute la transition doit utiliser une courbe d'accélération douce (cubic-bezier) et respecter prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-family-popover-menu-p2.txt

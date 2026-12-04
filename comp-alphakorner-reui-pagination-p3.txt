@@ -1,0 +1,72 @@
+# AK DESIGN — COMPOSANT Pagination — PARTIE 3/4 (suite directe de comp-alphakorner-reui-pagination-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-pagination-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<div class="reui-variant-footer"><span class="reui-variant-label">Aller à la page</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Page X sur Y">
+<div class="reui-demo-label">Texte « Page X sur Y » + flèches seules</div>
+<div class="reui-variant-demo" style="width:100%;">
+<nav class="cn-pagination"><ul class="cn-pagination-content full">
+<li><span class="reui-txt-muted xs">Page <strong style="color:var(--foreground);">1</strong> sur <strong style="color:var(--foreground);">10</strong></span></li>
+<li style="display:flex;gap:2px;">
+<a href="#" class="cn-pagination-link size-icon" aria-label="précédent">${'{'}svgChevronLeft()}</a>
+<a href="#" class="cn-pagination-link size-icon" aria-label="suivant">${'{'}svgChevronRight()}</a>
+</li>
+</ul></nav>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Page X sur Y</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Carte : actif rempli" style="background:var(--muted);">
+<div class="reui-demo-label">Carte : actif rempli + saut à la fin</div>
+<div class="reui-variant-demo" style="width:100%;">
+<div style="background:var(--card);border-radius:12px;padding:6px;border:1px solid var(--border);display:inline-flex;">
+<nav class="cn-pagination"><ul class="cn-pagination-content">
+<li><a href="#" class="cn-pagination-link size-icon" style="height:32px;width:32px;border-radius:999px;" aria-label="précédent">${'{'}svgChevronLeft()}</a></li>
+<li><a href="#" class="cn-pagination-link" data-active="true" style="background:var(--primary);color:var(--primary-foreground);">1</a></li>
+<li><a href="#" class="cn-pagination-link">2</a></li>
+<li><a href="#" class="cn-pagination-link">3</a></li>
+<li><span class="cn-pagination-ellipsis">${'{'}svgDots()}</span></li>
+<li><a href="#" class="cn-pagination-link">10</a></li>
+<li><a href="#" class="cn-pagination-link">11</a></li>
+<li><a href="#" class="cn-pagination-link">12</a></li>
+<li><a href="#" class="cn-pagination-link size-icon" style="height:32px;width:32px;border-radius:999px;" aria-label="suivant">${'{'}svgChevronRight()}</a></li>
+</ul></nav>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Carte</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Complet">
+<div class="reui-demo-label">Complet : compteur + pages + tri par page</div>
+<div class="reui-variant-demo" style="width:100%;">
+<nav class="cn-pagination"><ul class="cn-pagination-content full">
+<li><span class="reui-txt-muted">Page <strong style="color:var(--foreground);">1</strong> sur <strong style="color:var(--foreground);">10</strong></span></li>
+<li style="display:flex;align-items:center;gap:2px;">
+<a href="#" class="cn-pagination-link" style="gap:4px;padding:0 10px;">${'{'}svgChevronLeft()}<span class="sr-only"></span></a>
+<a href="#" class="cn-pagination-link" data-active="true">1</a>
+<a href="#" class="cn-pagination-link">2</a>
+<a href="#" class="cn-pagination-link">3</a>
+<a href="#" class="cn-pagination-link">4</a>
+<span class="cn-pagination-ellipsis">${'{'}svgDots()}</span>
+<a href="#" class="cn-pagination-link">${'{'}svgChevronRight()}</a>
+</li>
+<li>
+<span class="cn-native-select-wrapper"><select class="cn-native-select" style="width:96px;"><option>10 / page</option><option selected>20 / page</option><option>50 / page</option><option>100 / page</option></select><svg class="cn-native-select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+</li>
+</ul></nav>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Complet</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+</div><script>(function(){"use strict";function svg(path){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+"</svg>"}window.svgChevronLeft=function(){return svg('<path d="m15 18-6-6 6-6"/>')},window.svgChevronRight=function(){return svg('<path d="m9 18 6-6-6-6"/>')},window.svgChevronsLeft=function(){return svg('<path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/>')},window.svgChevronsRight=function(){return svg('<path d="m13 17 5-5-5-5M6 17l5-5-5-5"/>')},window.svgDots=function(){return svg('<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>')},document.querySelectorAll(".reui-panel").forEach(function(panel){panel.innerHTML=panel.innerHTML.replace(/\$\{'\{'\}svg([A-Za-z]+)\(\)\}/g,function(_,name){var fn=window["svg"+name];return fn?fn():""})});var totalInput=document.getElementById("ctl-total"),styleSel=document.getElementById("ctl-style"),list=document.getElementById("live-pagination"),current=1;function pageRange(total,current2){for(var delta=1,range=[],rangeWithDots=[],i=1;i<=total;i++)(i===1||i===total||i>=current2-delta&&i<=current2+delta)&&range.push(i);var last=0;return range.forEach(function(i2){last&&(i2-last===2?rangeWithDots.push(last+1):i2-last>2&&rangeWithDots.push("...")),rangeWithDots.push(i2),last=i2}),rangeWithDots}function styleFor(styleName){return styleName==="rounded"?"border-radius:999px;":styleName==="segmented"?"border-radius:0;":""}function render(){var total=Math.max(1,parseInt(totalInput.value,10)||1);current>total&&(current=total);var styleName=styleSel.value,extraStyle=styleFor(styleName),wrapSegmented=styleName==="segmented",html="";html+='<li><a href="#" class="cn-pagination-link size-icon" data-page="prev" aria-label="pr\xE9c\xE9dent" aria-disabled="'+(current===1?"true":"false")+'" style="'+extraStyle+(wrapSegmented?"border-right:1px solid var(--border);":"")+'">'+svgChevronLeft()+"</a></li>";var pages=pageRange(total,current);pages.forEach(function(p,idx){if(p==="...")html+='<li><span class="cn-pagination-ellipsis"'+(wrapSegmented?' style="border-right:1px solid var(--border);"':"")+">"+svgDots()+"</span></li>";else{var active=p===current,bg=wrapSegmented&&active?"background:var(--muted);":"";html+='<li><a href="#" class="cn-pagination-link" data-page="'+p+'" data-active="'+(active?"true":"false")+'" style="'+extraStyle+bg+(wrapSegmented?"border-right:1px solid var(--border);":"")+'">'+p+"</a></li>"}}),html+='<li><a href="#" class="cn-pagination-link size-icon" data-page="next" aria-label="suivant" aria-disabled="'+(current===total?"true":"false")+'" style="'+extraStyle+'">'+svgChevronRight()+"</a></li>",list.innerHTML=html,wrapSegmented?(list.style.gap="0",list.style.border="1px solid var(--border)",list.style.borderRadius="8px",list.style.overflow="hidden"):(list.style.gap="4px",list.style.border="none",list.style.borderRadius="0",list.style.overflow="visible")}list.addEventListener("click",function(e){var link=e.target.closest("[data-page]");if(!(!link||link.getAttribute("aria-disabled")==="true")){e.preventDefault();var total=Math.max(1,parseInt(totalInput.value,10)||1),p=link.getAttribute("data-page");p==="prev"?current=Math.max(1,current-1):p==="next"?current=Math.min(total,current+1):current=parseInt(p,10),render()}}),totalInput.addEventListener("input",render),styleSel.addEventListener("change",render),render();function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-pagination-p4.txt

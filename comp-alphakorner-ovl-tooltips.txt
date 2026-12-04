@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Infobulles 4 positions — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-ovl-tooltips-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Infobulles 4 positions
 # id : AlphaKorner/ovl-tooltips
 # catégorie : overlays
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un plateau sombre (#111114, rayon 26px, grille de points masquée) sur fond #0a0a0b avec 4 boutons icônes 48px (dégradé #202027→#16161b, rayon 14px) en croix. Chaque bouton a une infobulle (role=tooltip, aria-describedby) orientée vers le centre : bas, droite, gauche, haut. Bulle #1b1b21, bordure blanche 10 %, rayon 11px, flèche carrée à 45°, voile violet #8b7cff/cyan, sous-texte #9a9aa6 et touches <kbd> en relief. Apparition au survol et au focus clavier après 280 ms : opacité + translation 6px + scale .96→1 en cubic-bezier(.22,1,.36,1). Au chargement, démo des 4 bulles en cascade jusqu'au premier survol. Échap masque les bulles (WCAG 1.4.13). prefers-reduced-motion respecté. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -27,27 +35,5 @@
 </div>
 <div class="ak-tip l">
 <button class="ak-tip-btn" type="button" aria-label="Ajouter aux favoris" aria-describedby="ak-tip-2">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
-</button>
-<span class="ak-tip-bubble" role="tooltip" id="ak-tip-2"><i></i>Favoris<small>Bulle à droite</small></span>
-</div>
-<div class="ak-tip r">
-<button class="ak-tip-btn" type="button" aria-label="Partager" aria-describedby="ak-tip-3">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
-</button>
-<span class="ak-tip-bubble" role="tooltip" id="ak-tip-3"><i></i>Partager<small>Bulle à gauche</small></span>
-</div>
-<div class="ak-tip b">
-<button class="ak-tip-btn" type="button" aria-label="Supprimer" aria-describedby="ak-tip-4">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
-</button>
-<span class="ak-tip-bubble" role="tooltip" id="ak-tip-4"><i></i>Supprimer<small><kbd>Suppr</kbd> · irréversible</small></span>
-</div>
-</main><script>(function(){var pad=document.querySelector(".ak-tip-pad");function stop(){pad.classList.remove("is-demo")}pad.addEventListener("pointerover",stop,{once:!0}),document.addEventListener("keydown",function(e){stop(),e.key==="Escape"&&document.querySelectorAll(".ak-tip").forEach(function(t){t.classList.add("is-muted")})}),pad.addEventListener("pointerleave",function(){document.querySelectorAll(".ak-tip.is-muted").forEach(function(t){t.classList.remove("is-muted")})}),pad.addEventListener("focusin",function(e){var t=e.target.closest(".ak-tip");document.querySelectorAll(".ak-tip.is-muted").forEach(function(x){x!==t&&x.classList.remove("is-muted")})}),document.querySelectorAll(".ak-tip").forEach(function(t){t.addEventListener("pointerenter",function(){t.classList.remove("is-muted")})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un plateau sombre (#111114, rayon 26px, grille de points masquée) sur fond #0a0a0b avec 4 boutons icônes 48px (dégradé #202027→#16161b, rayon 14px) en croix. Chaque bouton a une infobulle (role=tooltip, aria-describedby) orientée vers le centre : bas, droite, gauche, haut. Bulle #1b1b21, bordure blanche 10 %, rayon 11px, flèche carrée à 45°, voile violet #8b7cff/cyan, sous-texte #9a9aa6 et touches <kbd> en relief. Apparition au survol et au focus clavier après 280 ms : opacité + translation 6px + scale .96→1 en cubic-bezier(.22,1,.36,1). Au chargement, démo des 4 bulles en cascade jusqu'au premier survol. Échap masque les bulles (WCAG 1.4.13). prefers-reduced-motion respecté. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-ovl-tooltips-p2.txt

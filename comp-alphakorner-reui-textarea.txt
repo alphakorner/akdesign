@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Textarea reui — zone de texte complète — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-textarea-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Textarea reui — zone de texte complète
 # id : AlphaKorner/reui-textarea
 # catégorie : formulaires
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une zone de texte (textarea) façon reui.io/shadcn, en HTML/CSS/JS vanille autonome, classes préfixées « reui- ». Champ à coins arrondis, bordure fine grise, fond transparent, anneau de focus coloré au clic/tab, bordure et anneau rouges quand invalide (aria-invalid), fond grisé et curseur interdit quand désactivé. Ajoute un panneau « Playground » avec un groupe de boutons segmentés (Défaut / Invalide / Désactivé) qui change l'état d'une zone de texte de démonstration en direct. Puis une grille de compositions : (1) zone simple avec placeholder ; (2) zone avec libellé au-dessus ; (3) zone avec libellé et texte d'aide sous le champ ; (4) zone désactivée avec libellé ; (5) zone invalide avec message d'erreur rouge sous le champ ; (6) zone « Bio » à auto-redimensionnement (la hauteur grandit avec le contenu, resize désactivé) accompagnée d'un compteur de caractères en direct (« x/280 ») qui passe en orange puis en rouge gras à l'approche et à l'atteinte de la limite, et qui bloque la saisie au-delà. Ajoute un bouton de bascule thème clair/sombre persistant, et respecte prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -61,17 +69,5 @@
 <div class="card">
 <p class="card-title">Auto-redimension + compteur de caractères</p>
 <div class="row-between">
-<label class="field-label" for="ta-count">Bio</label>
-<span class="counter" id="counterOut">0/280</span>
-</div><textarea class="reui-textarea" id="ta-count" rows="2" placeholder="Parlez-nous de vous…" style="resize:none;overflow:hidden"></textarea></div>
-</div>
-</section>
-<footer>reui — port statique HTML/CSS/JS · composant Textarea</footer>
-</div><script>(function(){"use strict";var root=document.documentElement;document.getElementById("themeBtn").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current?current==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}var playArea=document.getElementById("playArea");document.getElementById("stateSeg").addEventListener("click",function(e){var btn=e.target.closest("button");btn&&(this.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b===btn))}),playArea.disabled=!1,playArea.removeAttribute("aria-invalid"),btn.dataset.s==="invalid"&&playArea.setAttribute("aria-invalid","true"),btn.dataset.s==="disabled"&&(playArea.disabled=!0))});var MAX=280,ta=document.getElementById("ta-count"),counter=document.getElementById("counterOut");function resize(){ta.style.height="auto",ta.style.height=ta.scrollHeight+"px"}ta.addEventListener("input",function(){ta.value.length>MAX&&(ta.value=ta.value.slice(0,MAX));var remaining=MAX-ta.value.length;counter.textContent=ta.value.length+"/"+MAX,counter.classList.remove("warn","limit"),remaining===0?counter.classList.add("limit"):remaining<=20&&counter.classList.add("warn"),resize()})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une zone de texte (textarea) façon reui.io/shadcn, en HTML/CSS/JS vanille autonome, classes préfixées « reui- ». Champ à coins arrondis, bordure fine grise, fond transparent, anneau de focus coloré au clic/tab, bordure et anneau rouges quand invalide (aria-invalid), fond grisé et curseur interdit quand désactivé. Ajoute un panneau « Playground » avec un groupe de boutons segmentés (Défaut / Invalide / Désactivé) qui change l'état d'une zone de texte de démonstration en direct. Puis une grille de compositions : (1) zone simple avec placeholder ; (2) zone avec libellé au-dessus ; (3) zone avec libellé et texte d'aide sous le champ ; (4) zone désactivée avec libellé ; (5) zone invalide avec message d'erreur rouge sous le champ ; (6) zone « Bio » à auto-redimensionnement (la hauteur grandit avec le contenu, resize désactivé) accompagnée d'un compteur de caractères en direct (« x/280 ») qui passe en orange puis en rouge gras à l'approche et à l'atteinte de la limite, et qui bloque la saisie au-delà. Ajoute un bouton de bascule thème clair/sombre persistant, et respecte prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-textarea-p2.txt

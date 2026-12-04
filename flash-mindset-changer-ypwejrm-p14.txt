@@ -1,0 +1,200 @@
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 14/15 (suite directe de flash-mindset-changer-ypwejrm-p13.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p15.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+                        // Keep state empty so the user sees empty screen (and instructions to seed)
+                         setProducts([]);
+                    }
+                } catch (error) {
+                    console.error("Error loading products:", error);
+                } finally {
+                    setLoading(false);
+                }
+            };
+            
+            // Helper: Seed Database if empty
+            const seedDatabase = async () => {
+                 setLoading(true);
+                 try {
+                     const productsCol = collection(db, 'products');
+                     for (const product of MOCK_PRODUCTS_SEED) {
+                         // Use custom IDs based on MOCK IDs if desired, or let auto-id happen. 
+                         // Here we map using doc() with specific ID so duplicates aren't created easily on multi-click
+                         await setDoc(doc(db, "products", product.id), product);
+                     }
+                     showToast("Database seeded! Refreshing...", "success");
+                     fetchProducts();
+                 } catch (e) {
+                     showToast("Error seeding database: " + e.message, "error");
+                     setLoading(false);
+                 }
+            };
+
+            // 2. Authentication Listener
+            useEffect(() => {
+                const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+                    if (firebaseUser) {
+                        setUser({
+                            uid: firebaseUser.uid,
+                            email: firebaseUser.email,
+                            name: firebaseUser.displayName || 'User',
+                            profilePicture: firebaseUser.photoURL
+                        });
+                        // Could also fetch user-specific Cart/Wishlist from 'users' collection here
+                    } else {
+                        setUser(null);
+                    }
+                });
+                return () => unsubscribe();
+            }, []);
+
+            // 3. UI Helpers
+            useEffect(() => { 
+                const handleScroll = () => setShowGoToTop(window.scrollY > 400); 
+                window.addEventListener('scroll', handleScroll); 
+                return () => window.removeEventListener('scroll', handleScroll); 
+            }, []);
+
+            useEffect(() => {
+                if (theme === 'dark') { document.documentElement.classList.add('dark'); } 
+                else { document.documentElement.classList.remove('dark'); }
+                localStorage.setItem('theme', theme);
+            }, [theme]);
+
+            const toggleTheme = () => setTheme(prev => prev === 'light' ? 'dark' : 'light');
+            const goToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+            const showToast = (message, type = 'success') => setToast({ message, type });
+
+            const handleNavigate = (page) => { 
+                if (currentPage !== page) setNavigationHistory(prev => [...prev, currentPage]);
+                setSelectedProduct(null); 
+                setCurrentPage(page); 
+                window.scrollTo(0, 0); 
+            };
+
+            const handleBack = () => {
+                if (navigationHistory.length === 0) return;
+                const newHistory = [...navigationHistory];
+                const lastPage = newHistory.pop();
+                setNavigationHistory(newHistory);
+                if (lastPage) setCurrentPage(lastPage);
+            };
+
+            // Auth Functions
+            const handleAuthAction = async (data, isLogin) => {
+                setAuthError('');
+                setLoading(true);
+                try {
+                    if (isLogin) {
+                        await signInWithEmailAndPassword(auth, data.email, data.password);
+                    } else {
+                        const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
+                        await updateProfile(userCredential.user, { displayName: data.name });
+                        
+                        // Create User Doc in Firestore for persistent profile data
+                        await setDoc(doc(db, "users", userCredential.user.uid), {
+                            email: data.email,
+                            name: data.name,
+                            joined: serverTimestamp(),
+                            role: 'customer'
+                        });
+                    }
+                    handleNavigate('home');
+                    showToast(`Welcome ${data.name || ''}!`);
+                } catch (error) {
+                    console.error("Auth error", error);
+                    let msg = "Authentication failed";
+                    if(error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found' || error.code === "auth/invalid-credential") msg = "Invalid email or password.";
+                    else if(error.code === 'auth/email-already-in-use') msg = "Email already in use.";
+                    setAuthError(msg);
+                } finally {
+                    setLoading(false);
+                }
+            };
+            
+            const handleSignOut = async () => { 
+                await signOut(auth);
+                setUser(null); setCart([]); setWishlist([]); 
+                showToast('You have been signed out.'); 
+                handleNavigate('home'); 
+            };
+            
+            const updateUserProfile = async (data) => {
+                try {
+                    if (auth.currentUser) {
+                        await updateProfile(auth.currentUser, { 
+                            displayName: data.name,
+                            photoURL: data.profilePicture 
+                        });
+                        // Update state to reflect changes immediately
+                        setUser(prev => ({ ...prev, name: data.name, profilePicture: data.profilePicture }));
+                    }
+                } catch(e) {
+                    showToast("Failed to update profile", "error");
+                }
+            };
+            
+            const handleDeleteAccount = async () => { 
+                try {
+                    await deleteUser(auth.currentUser);
+                    showToast('Account deleted successfully.', 'error'); 
+                    setUser(null);
+                    handleNavigate('home');
+                } catch (e) {
+                    showToast("Error deleting account. Re-login required.", "error");
+                }
+            };
+
+            const handleProductSelect = (product) => { 
+                setNavigationHistory(prev => [...prev, currentPage]); 
+                setSelectedProduct(product); 
+                setCurrentPage('product'); 
+                window.scrollTo(0, 0); 
+            };
+
+            const handleAddToCart = (product, quantity = 1) => { 
+                setCart(prev => { 
+                    const exist = prev.find(i => i.product.id === product.id); 
+                    if (exist) return prev.map(i => i.product.id === product.id ? { ...i, quantity: i.quantity + quantity } : i); 
+                    return [...prev, { product, quantity }]; 
+                }); 
+                showToast(`${product.name} added to cart!`); 
+            };
+
+            const handlePlaceOrder = async (items) => {
+                 if (!user) {
+                     showToast("Please login to place an order", "error");
+                     handleNavigate('login');
+                     return;
+                 }
+                 setLoading(true);
+                 try {
+                     const total = items.reduce((acc, item) => acc + (item.product.price * item.quantity), 0);
+                     // Add to Firestore 'orders' collection
+                     await addDoc(collection(db, "orders"), {
+                         userId: user.uid,
+                         userEmail: user.email,
+                         userName: user.name,
+                         items: items.map(i => ({ 
+                             id: i.product.id, 
+                             name: i.product.name, 
+                             price: i.product.price, 
+                             quantity: i.quantity 
+                         })),
+                         amount: total,
+                         status: 'Pending',
+                         createdAt: serverTimestamp()
+                     });
+                     
+                     setCart([]); // Clear cart
+                     showToast("Order placed successfully!");
+                     handleNavigate('orders');
+                 } catch(e) {
+                     showToast("Failed to place order: " + e.message, "error");
+                 } finally {
+                     setLoading(false);
+                 }
+            };
+
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p15.txt

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Carte Produit Hover — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-card-product-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Carte Produit Hover
 # id : AlphaKorner/card-product
 # catégorie : pricing
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une carte produit (340×460px, rayon 26px, fond #141417) : scène supérieure en radial-gradient ambre #fde68a → #f59e0b avec grand mot en filigrane et illustration SVG de sneaker inclinée, badge « Nouveau » et bouton favori rond (aria-pressed, cœur rempli rose). En bas, panneau infos (catégorie, nom, prix barré, note étoilée). Au survol ou focus-within, en 0,6s cubic-bezier(.22,1,.36,1) : le panneau remonte, la scène se réduit de 72 % à 46 %, la chaussure rétrécit et pivote à -18°, et apparaissent un sélecteur de pointures (boutons aria-pressed, actif blanc) et un bouton « Ajouter au panier » en dégradé ambre qui affiche « Ajouté ✓ » 1,6s. Carte -6px avec ombre ambrée. Sur écrans tactiles (hover:none) le panneau est ouvert par défaut. reduced-motion supporté. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -40,29 +48,5 @@
 <p class="ak-cprod__cat">Running · Homme</p>
 <h3 class="ak-cprod__name">Nova Runner</h3>
 </div>
-<div class="ak-cprod__price">129 €<s>159 €</s></div>
-</div>
-<div class="ak-cprod__rating"><b aria-hidden="true">★★★★★</b><span>4,8 · 312 avis</span></div>
-<div class="ak-cprod__details">
-<p class="ak-cprod__label" id="ak-cprod-size">Pointure</p>
-<div class="ak-cprod__opts" role="group" aria-labelledby="ak-cprod-size">
-<button class="ak-cprod__opt" type="button" aria-pressed="false">40</button>
-<button class="ak-cprod__opt" type="button" aria-pressed="false">41</button>
-<button class="ak-cprod__opt" type="button" aria-pressed="true">42</button>
-<button class="ak-cprod__opt" type="button" aria-pressed="false">43</button>
-<button class="ak-cprod__opt" type="button" aria-pressed="false">44</button>
-</div>
-<button class="ak-cprod__cta" type="button">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.5 11h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-<span>Ajouter au panier</span>
-</button>
-</div>
-</div>
-</article><script>(function(){var card=document.querySelector(".ak-cprod");if(card){var fav=card.querySelector(".ak-cprod__fav");fav.addEventListener("click",function(){var on=fav.getAttribute("aria-pressed")!=="true";fav.setAttribute("aria-pressed",String(on)),fav.setAttribute("aria-label",on?"Retirer des favoris":"Ajouter aux favoris")});var opts=[].slice.call(card.querySelectorAll(".ak-cprod__opt"));opts.forEach(function(o){o.addEventListener("click",function(){opts.forEach(function(x){x.setAttribute("aria-pressed",String(x===o))})})});var cta=card.querySelector(".ak-cprod__cta"),label=cta.querySelector("span"),t=0;cta.addEventListener("click",function(){label.textContent="Ajout\xE9 \u2713",clearTimeout(t),t=setTimeout(function(){label.textContent="Ajouter au panier"},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une carte produit (340×460px, rayon 26px, fond #141417) : scène supérieure en radial-gradient ambre #fde68a → #f59e0b avec grand mot en filigrane et illustration SVG de sneaker inclinée, badge « Nouveau » et bouton favori rond (aria-pressed, cœur rempli rose). En bas, panneau infos (catégorie, nom, prix barré, note étoilée). Au survol ou focus-within, en 0,6s cubic-bezier(.22,1,.36,1) : le panneau remonte, la scène se réduit de 72 % à 46 %, la chaussure rétrécit et pivote à -18°, et apparaissent un sélecteur de pointures (boutons aria-pressed, actif blanc) et un bouton « Ajouter au panier » en dégradé ambre qui affiche « Ajouté ✓ » 1,6s. Carte -6px avec ombre ambrée. Sur écrans tactiles (hover:none) le panneau est ouvert par défaut. reduced-motion supporté. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-card-product-p2.txt

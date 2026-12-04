@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Compte à rebours fluide — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-fluid-countdown-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Compte à rebours fluide
 # id : AlphaKorner/spaceui-fluid-countdown
 # catégorie : progression
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de compte à rebours autonome (HTML/CSS/JS vanilla, sans dépendance) affichant de très grands chiffres MM:SS avec une transition de glissement + fondu à chaque changement de chiffre, calculé à partir d'un horodatage cible (Date.now() + durée) plutôt qu'un simple décrément pour rester précis même si l'onglet est mis en arrière-plan. Prévoit trois contrôles ronds : « +30 secondes », lecture/pause (icône qui bascule avec une petite rotation) avec une couleur d'accent personnalisable, et réinitialisation. Le minuteur doit pouvoir boucler automatiquement à zéro (option) ou s'arrêter et déclencher un callback de fin. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -52,11 +60,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var duration=33,loop=!1,accent="#ff3828",remaining=duration,active=!0,targetTime=Date.now()+duration*1e3,intervalId=null,digitsHost=document.getElementById("cd-digits"),toggleBtn=document.getElementById("cd-toggle"),toggleIcon=document.getElementById("cd-toggle-icon"),addBtn=document.getElementById("cd-add"),resetBtn=document.getElementById("cd-reset");function segments(total){var b=Math.max(0,Math.floor(total));return{m:Math.floor(b/60),s:b%60}}var lastMinStr=null,lastSecStr=null;function buildUnit(str,isNew){var span=document.createElement("span");span.className="su-cd-unit";var d=document.createElement("span");return d.className="digit"+(isNew?" enter":""),d.textContent=str,span.appendChild(d),span}function render(){var seg=segments(remaining),minStr=String(seg.m),secStr=String(seg.s).padStart(2,"0"),minChanged=minStr!==lastMinStr,secChanged=secStr!==lastSecStr;digitsHost.innerHTML="",digitsHost.appendChild(buildUnit(minStr,minChanged));var sep=document.createElement("span");sep.className="sep",sep.textContent=":",digitsHost.appendChild(sep),digitsHost.appendChild(buildUnit(secStr,secChanged)),lastMinStr=minStr,lastSecStr=secStr,toggleIcon.innerHTML=active?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>',toggleBtn.style.background=accent,document.getElementById("cd-reset").style.color=accent}function tick(){var remainingMs=targetTime-Date.now(),nextSec=Math.max(0,Math.ceil(remainingMs/1e3));nextSec<=0?loop?(targetTime=Date.now()+duration*1e3,remaining=duration):(active=!1,remaining=0,stopInterval()):remaining=nextSec,render()}function startInterval(){stopInterval(),targetTime=Date.now()+remaining*1e3,intervalId=setInterval(tick,250)}function stopInterval(){intervalId&&(clearInterval(intervalId),intervalId=null)}function handleToggle(){remaining<=0&&(remaining=duration),active=!active,active?startInterval():stopInterval(),render()}function handleReset(){active=!1,stopInterval(),remaining=duration,targetTime=Date.now()+duration*1e3,render()}function handleAdd(sec){targetTime+=sec*1e3,remaining+=sec,render()}toggleBtn.addEventListener("click",handleToggle),resetBtn.addEventListener("click",handleReset),addBtn.addEventListener("click",function(){handleAdd(30)});function applyDuration(){duration=parseInt(document.getElementById("ctl-duration").value,10),loop=document.getElementById("ctl-loop").value==="1",accent=document.getElementById("ctl-color").value,active=!0,remaining=duration,targetTime=Date.now()+duration*1e3,startInterval(),render()}["ctl-duration","ctl-loop","ctl-color"].forEach(function(id){document.getElementById(id).addEventListener("change",applyDuration)}),startInterval(),render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de compte à rebours autonome (HTML/CSS/JS vanilla, sans dépendance) affichant de très grands chiffres MM:SS avec une transition de glissement + fondu à chaque changement de chiffre, calculé à partir d'un horodatage cible (Date.now() + durée) plutôt qu'un simple décrément pour rester précis même si l'onglet est mis en arrière-plan. Prévoit trois contrôles ronds : « +30 secondes », lecture/pause (icône qui bascule avec une petite rotation) avec une couleur d'accent personnalisable, et réinitialisation. Le minuteur doit pouvoir boucler automatiquement à zéro (option) ou s'arrêter et déclencher un callback de fin. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-fluid-countdown-p2.txt

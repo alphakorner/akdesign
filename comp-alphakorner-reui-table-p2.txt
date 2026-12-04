@@ -1,0 +1,116 @@
+# AK DESIGN — COMPOSANT Table reui — tableau de données complet — PARTIE 2/3 (suite directe de comp-alphakorner-reui-table.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-table-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.muted{color:var(--muted-foreground)}.avatar{width:26px;height:26px;border-radius:var(--radius-full);flex-shrink:0;object-fit:cover;border:2px solid var(--card);background:var(--muted);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--muted-foreground)}.avatar-group{display:flex;align-items:center}.avatar-group .avatar{margin-left:-8px}.avatar-group .avatar:first-child{margin-left:0}.avatar-group-count{width:26px;height:26px;border-radius:var(--radius-full);background:var(--muted);display:flex;align-items:center;justify-content:center;margin-left:-8px;border:2px solid var(--card);font-size:10px;color:var(--muted-foreground);flex-shrink:0}.actions-btn{width:30px;height:30px;border-radius:var(--radius-md);border:1px solid transparent;background:transparent;color:var(--muted-foreground);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.actions-btn:hover{background:var(--accent);color:var(--foreground)}.dropdown{position:relative;display:inline-block}.dropdown-menu{position:absolute;right:0;top:calc(100% + 4px);min-width:150px;background:var(--popover);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:0 10px 24px -8px #00000040;padding:4px;z-index:30;display:none}.dropdown.open .dropdown-menu{display:block}.dropdown-menu button{all:unset;box-sizing:border-box;display:block;width:100%;text-align:left;padding:7px 9px;border-radius:var(--radius-sm);font-size:12.5px;cursor:pointer;color:var(--foreground)}.dropdown-menu button:hover{background:var(--accent)}.dropdown-menu button.danger{color:var(--destructive)}.dropdown-menu hr{border:none;border-top:1px solid var(--border);margin:4px 0}.search-input{position:relative;max-width:240px;margin-bottom:14px}.search-input svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted-foreground)}.search-input input{width:100%;height:34px;padding:0 10px 0 30px;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--background);color:inherit;font:inherit;outline:none}.search-input input:focus-visible{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 35%,transparent)}.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:28px}.toc a{border:1px solid var(--border);border-radius:var(--radius-md);padding:9px 11px;font-size:12.5px;color:var(--muted-foreground);text-decoration:none;background:var(--card)}.toc a:hover{color:var(--foreground);background:var(--accent)}footer{text-align:center;color:var(--muted-foreground);font-size:11.5px;margin-top:40px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<div class="wrap">
+<div class="top">
+<div>
+<h1>Table</h1>
+<p class="sub">Port HTML/CSS/JS autonome du composant Table de reui.io — tri par colonne, survol, et compositions notables des démos (badges, avatars, actions).</p>
+</div>
+<button class="theme-btn" id="themeBtn" type="button">Thème</button>
+</div>
+<div class="toc">
+<a href="#u1">Basique + légende</a>
+<a href="#u2">Pied de tableau (total)</a>
+<a href="#u3">Actions par ligne</a>
+<a href="#u4">Produits + stock</a>
+<a href="#u5">Projets + équipes</a>
+<a href="#u6">Suivi de tickets</a>
+<a href="#u7">Tri interactif</a>
+</div>
+<section id="u7">
+<h2 class="h">Playground — tri interactif</h2>
+<div class="panel">
+<p class="desc">Cliquez sur un en-tête pour trier (croissant / décroissant). Les lignes s'illuminent au survol.</p>
+<div class="search-input">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+<input type="text" id="tblSearch" placeholder="Filtrer les employés…">
+</div>
+<table class="reui-table" id="sortTable">
+<thead>
+<tr>
+<th data-key="name"><button class="sortbtn">Nom<span class="arrows"><svg class="up" viewBox="0 0 10 6" fill="currentColor"><path d="M5 0 10 6H0Z"/></svg><svg class="down" viewBox="0 0 10 6" fill="currentColor"><path d="M5 6 0 0h10Z"/></svg></span></button></th>
+<th data-key="role"><button class="sortbtn">Rôle<span class="arrows"><svg class="up" viewBox="0 0 10 6" fill="currentColor"><path d="M5 0 10 6H0Z"/></svg><svg class="down" viewBox="0 0 10 6" fill="currentColor"><path d="M5 6 0 0h10Z"/></svg></span></button></th>
+<th data-key="plan"><button class="sortbtn">Plan<span class="arrows"><svg class="up" viewBox="0 0 10 6" fill="currentColor"><path d="M5 0 10 6H0Z"/></svg><svg class="down" viewBox="0 0 10 6" fill="currentColor"><path d="M5 6 0 0h10Z"/></svg></span></button></th>
+<th class="num" data-key="mrr"><button class="sortbtn" style="justify-content:flex-end">MRR<span class="arrows"><svg class="up" viewBox="0 0 10 6" fill="currentColor"><path d="M5 0 10 6H0Z"/></svg><svg class="down" viewBox="0 0 10 6" fill="currentColor"><path d="M5 6 0 0h10Z"/></svg></span></button></th>
+</tr>
+</thead>
+<tbody id="sortBody"></tbody>
+</table>
+</div>
+</section>
+<section id="u1">
+<h2 class="h">Basique, avec légende</h2>
+<div class="panel">
+<table class="reui-table" style="max-width:560px">
+<thead><tr><th style="width:90px">Facture</th><th>Statut</th><th>Méthode</th><th class="num">Montant</th></tr></thead>
+<tbody>
+<tr><td style="font-weight:500">INV001</td><td>Payée</td><td>Carte bancaire</td><td class="num">250,00&nbsp;€</td></tr>
+<tr><td style="font-weight:500">INV002</td><td>En attente</td><td>PayPal</td><td class="num">150,00&nbsp;€</td></tr>
+<tr><td style="font-weight:500">INV003</td><td>Impayée</td><td>Virement</td><td class="num">350,00&nbsp;€</td></tr>
+</tbody>
+<caption>Liste de vos factures récentes.</caption>
+</table>
+</div>
+</section>
+<section id="u2">
+<h2 class="h">Pied de tableau avec total</h2>
+<div class="panel">
+<table class="reui-table" style="max-width:560px">
+<thead><tr><th>Facture</th><th>Statut</th><th class="num">Montant</th></tr></thead>
+<tbody>
+<tr><td style="font-weight:500">INV001</td><td>Payée</td><td class="num">250,00&nbsp;€</td></tr>
+<tr><td style="font-weight:500">INV002</td><td>En attente</td><td class="num">150,00&nbsp;€</td></tr>
+<tr><td style="font-weight:500">INV003</td><td>Impayée</td><td class="num">350,00&nbsp;€</td></tr>
+</tbody>
+<tfoot><tr><td colspan="2">Total</td><td class="num">750,00&nbsp;€</td></tr></tfoot>
+</table>
+</div>
+</section>
+<section id="u3">
+<h2 class="h">Menu d'actions par ligne</h2>
+<div class="panel">
+<table class="reui-table" style="max-width:560px">
+<thead><tr><th>Produit</th><th>Prix</th><th class="num" style="width:50px"></th></tr></thead>
+<tbody id="actionsBody">
+<tr><td style="font-weight:500">Souris sans fil</td><td>29,99&nbsp;€</td><td class="num"></td></tr>
+<tr><td style="font-weight:500">Clavier mécanique</td><td>129,99&nbsp;€</td><td class="num"></td></tr>
+<tr><td style="font-weight:500">Hub USB-C</td><td>49,99&nbsp;€</td><td class="num"></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="u4">
+<h2 class="h">Produits avec statut de stock</h2>
+<div class="panel">
+<table class="reui-table">
+<thead><tr><th>Produit</th><th>Catégorie</th><th>Stock</th><th class="num">Prix</th><th class="num" style="width:50px"></th></tr></thead>
+<tbody id="stockBody"></tbody>
+</table>
+</div>
+</section>
+<section id="u5">
+<h2 class="h">Projets avec équipe (avatars groupés)</h2>
+<div class="panel">
+<table class="reui-table">
+<thead><tr><th>Projet</th><th>Statut</th><th>Équipe</th><th class="num">Échéance</th></tr></thead>
+<tbody id="projBody"></tbody>
+</table>
+</div>
+</section>
+<section id="u6">
+<h2 class="h">Suivi de tickets (priorité + assigné + statut)</h2>
+<div class="panel">
+<table class="reui-table">
+<thead><tr><th style="width:70px">ID</th><th>Ticket</th><th>Assigné</th><th>Statut</th></tr></thead>
+<tbody id="issueBody"></tbody>
+</table>
+</div>
+</section>
+<footer>reui — port statique HTML/CSS/JS · composant Table</footer>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-table-p3.txt

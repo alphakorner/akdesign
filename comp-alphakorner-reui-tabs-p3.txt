@@ -1,0 +1,17 @@
+# AK DESIGN — COMPOSANT Tabs reui — onglets toutes variantes — PARTIE 3/3 (suite directe de comp-alphakorner-reui-tabs-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="reui-tabs-content t4c" data-value="weekly" hidden><div class="mini-card stat-box"><div class="num">8 942</div><div class="lbl">Visiteurs cette semaine</div></div></div>
+<div class="reui-tabs-content t4c" data-value="monthly" hidden><div class="mini-card stat-box"><div class="num">32 156</div><div class="lbl">Visiteurs ce mois</div></div></div>
+<div class="reui-tabs-content t4c" data-value="yearly" hidden><div class="mini-card stat-box"><div class="num">384 721</div><div class="lbl">Visiteurs cette année</div></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer>reui — port statique HTML/CSS/JS · composant Tabs</footer>
+</div><script>(function(){"use strict";var root=document.documentElement;document.getElementById("themeBtn").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current?current==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}function wireTabs(root2){var lists=root2.querySelectorAll(".reui-tabs-list");lists.forEach(function(list){var tabsRoot=list.closest(".reui-tabs"),triggers=Array.prototype.slice.call(list.querySelectorAll(".reui-tabs-trigger")),contents=Array.prototype.slice.call(tabsRoot.querySelectorAll(".reui-tabs-content"));function activate(value,focus){if(triggers.forEach(function(t){t.setAttribute("aria-selected",String(t.dataset.value===value))}),contents.forEach(function(c){c.hidden=c.dataset.value!==value}),focus){var target=triggers.filter(function(t){return t.dataset.value===value})[0];target&&target.focus()}}triggers.forEach(function(trigger,idx){trigger.addEventListener("click",function(){activate(trigger.dataset.value,!1)}),trigger.addEventListener("keydown",function(e){var horizontal=tabsRoot.getAttribute("data-orientation")!=="vertical",nextKey=horizontal?"ArrowRight":"ArrowDown",prevKey=horizontal?"ArrowLeft":"ArrowUp",newIdx=null;e.key===nextKey?newIdx=(idx+1)%triggers.length:e.key===prevKey?newIdx=(idx-1+triggers.length)%triggers.length:e.key==="Home"?newIdx=0:e.key==="End"&&(newIdx=triggers.length-1),newIdx!==null&&(e.preventDefault(),activate(triggers[newIdx].dataset.value,!0))})})})}wireTabs(document);var playTabs=document.getElementById("playTabs"),playList=playTabs.querySelector(".reui-tabs-list");document.getElementById("variantSeg").addEventListener("click",function(e){var btn=e.target.closest("button");btn&&(this.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b===btn))}),playList.setAttribute("data-variant",btn.dataset.v),playList.setAttribute("data-o",playTabs.getAttribute("data-orientation")))}),document.getElementById("orientSeg").addEventListener("click",function(e){var btn=e.target.closest("button");btn&&(this.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b===btn))}),playTabs.setAttribute("data-orientation",btn.dataset.o),playList.setAttribute("data-o",btn.dataset.o))})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

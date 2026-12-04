@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Onglets verticaux à galerie — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-vertical-tabs-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Onglets verticaux à galerie
 # id : AlphaKorner/uselayouts-vertical-tabs
 # catégorie : onglets
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant d'onglets verticaux autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du registre uselayouts (Vertical Tabs). En deux colonnes : à gauche une liste de services empilés verticalement, séparés par des filets horizontaux, chacun avec un numéro d'index, un titre et une description qui se révèle uniquement pour l'onglet actif (hauteur animée) ; une fine barre de progression verticale à gauche de chaque onglet actif se remplit linéairement sur 5 secondes avant de passer à l'onglet suivant automatiquement. À droite, une grande image dans un cadre arrondi change avec une transition de glissement vertical (l'image entrante vient du haut, la sortante part vers le bas), plus deux boutons flottants précédent/suivant en bas à droite de l'image. Survoler la galerie met en pause l'auto-play et la barre de progression. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -45,11 +53,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var SERVICES=[{id:"01",title:"Design Web",desc:"Cr\xE9er des exp\xE9riences num\xE9riques belles, fonctionnelles et centr\xE9es sur l'utilisateur.",grad:"linear-gradient(135deg,#c0c8d0,#4a5568)"},{id:"02",title:"D\xE9veloppement Framer",desc:"Construire des sites anim\xE9s et hautement performants avec Framer.",grad:"linear-gradient(135deg,#d0c0e0,#6a4a9e)"},{id:"03",title:"Branding",desc:"D\xE9finir l'identit\xE9 visuelle et la voix de votre marque pour une impression durable.",grad:"linear-gradient(135deg,#e0c8b0,#a0703f)"}],AUTO_MS=5e3,tablist=document.getElementById("usl-tablist"),gallery=document.getElementById("usl-gallery"),activeIndex=0,isPaused=!1,timer=null;SERVICES.forEach(function(s,idx){var tab=document.createElement("button");tab.type="button",tab.className="usl-tab",tab.innerHTML='<div class="usl-tab-rail"><div class="usl-tab-rail-fill"></div></div><span class="usl-tab-num">/'+s.id+'</span><div class="usl-tab-body"><span class="usl-tab-title">'+s.title+'</span><p class="usl-tab-desc">'+s.desc+"</p></div>",tab.addEventListener("click",function(){idx!==activeIndex&&(activeIndex=idx,isPaused=!1,render(!0),restartTimer())}),tablist.appendChild(tab)});var slides={};SERVICES.forEach(function(s,idx){var slide=document.createElement("div");slide.className="usl-slide",slide.innerHTML='<div class="usl-ph" style="background:'+s.grad+';width:100%;height:100%;"></div>',gallery.insertBefore(slide,gallery.firstChild),slides[idx]=slide});function render(animateRail){var tabs=tablist.querySelectorAll(".usl-tab");tabs.forEach(function(t,idx){t.classList.toggle("is-active",idx===activeIndex);var fill=t.querySelector(".usl-tab-rail-fill");idx===activeIndex?(fill.style.transition="none",fill.style.height="0%",fill.offsetWidth,fill.style.transition=isPaused?"none":"height "+AUTO_MS/1e3+"s linear",fill.style.height=isPaused?"0%":"100%"):(fill.style.transition="none",fill.style.height="0%")}),Object.keys(slides).forEach(function(k){slides[k].classList.toggle("is-current",parseInt(k,10)===activeIndex)})}function next(){activeIndex=(activeIndex+1)%SERVICES.length,render(!0)}function prev(){activeIndex=(activeIndex-1+SERVICES.length)%SERVICES.length,render(!0)}document.getElementById("usl-next").addEventListener("click",function(e){e.stopPropagation(),next(),restartTimer()}),document.getElementById("usl-prev").addEventListener("click",function(e){e.stopPropagation(),prev(),restartTimer()});function restartTimer(){timer&&clearInterval(timer),isPaused||(timer=setInterval(next,AUTO_MS))}gallery.addEventListener("mouseenter",function(){isPaused=!0,render(),timer&&clearInterval(timer)}),gallery.addEventListener("mouseleave",function(){isPaused=!1,render(!0),restartTimer()}),render(!0),restartTimer()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant d'onglets verticaux autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du registre uselayouts (Vertical Tabs). En deux colonnes : à gauche une liste de services empilés verticalement, séparés par des filets horizontaux, chacun avec un numéro d'index, un titre et une description qui se révèle uniquement pour l'onglet actif (hauteur animée) ; une fine barre de progression verticale à gauche de chaque onglet actif se remplit linéairement sur 5 secondes avant de passer à l'onglet suivant automatiquement. À droite, une grande image dans un cadre arrondi change avec une transition de glissement vertical (l'image entrante vient du haut, la sortante part vers le bas), plus deux boutons flottants précédent/suivant en bas à droite de l'image. Survoler la galerie met en pause l'auto-play et la barre de progression. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-vertical-tabs-p2.txt

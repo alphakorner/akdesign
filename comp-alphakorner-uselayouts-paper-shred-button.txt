@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Paper Shred Button — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-paper-shred-button-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Paper Shred Button
 # id : AlphaKorner/uselayouts-paper-shred-button
 # catégorie : boutons
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un bouton rouge "Supprimer" avec une icône de corbeille. Au survol (ou au focus clavier), une petite page blanche avec des lignes de texte factices apparaît juste au-dessus du bouton (fondu + léger décalage vertical), et le bouton se soulève légèrement avec une ombre rouge diffuse pendant que l'icône penche et grossit. Au clic, la page se découpe visuellement de haut en bas (clip-path animé) et disparaît pendant qu'en dessous du bouton une dizaine de lamelles verticales de papier se déploient chacune avec un `transition-delay` incrémental (environ 30-35ms d'écart) et une légère rotation aléatoire par lamelle, simulant une déchiqueteuse. Le bouton affiche alors "Supprimé", reste désactivé, puis après 2,5 secondes tout se réinitialise automatiquement à l'état initial (bouton "Supprimer" réactivé, lamelles et page cachées). `prefers-reduced-motion` accélère fortement les délais. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -37,11 +45,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";for(var stage=document.getElementById("usl-psb-stage"),btn=document.getElementById("usl-psb-btn"),label=document.getElementById("usl-psb-label"),stripsWrap=document.getElementById("usl-psb-strips"),reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,state="idle",shredTimer=null,resetTimer=null,N=11,i=0;i<N;i++){var s=document.createElement("div");s.className="usl-psb-strip";var rot=(Math.random()*10-5).toFixed(1);s.style.setProperty("--r",rot+"deg"),s.style.transitionDelay=reduceMotion?"0s":.25+i*.035+"s",stripsWrap.appendChild(s)}function setState(s2){state=s2,stage.setAttribute("data-state",s2)}function clearTimers(){shredTimer&&(clearTimeout(shredTimer),shredTimer=null),resetTimer&&(clearTimeout(resetTimer),resetTimer=null)}btn.addEventListener("mouseenter",function(){state==="idle"&&setState("preview")}),btn.addEventListener("mouseleave",function(){state==="preview"&&setState("idle")}),btn.addEventListener("focus",function(){state==="idle"&&setState("preview")}),btn.addEventListener("blur",function(){state==="preview"&&setState("idle")}),btn.addEventListener("click",function(){if(!(state!=="idle"&&state!=="preview")){clearTimers(),setState("shredding"),btn.disabled=!0,label.textContent="Supprimer";var shredDelay=reduceMotion?120:1500;shredTimer=window.setTimeout(function(){setState("shredded"),label.textContent="Supprim\xE9",resetTimer=window.setTimeout(function(){setState("idle"),btn.disabled=!1,label.textContent="Supprimer"},2500)},shredDelay)}})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un bouton rouge "Supprimer" avec une icône de corbeille. Au survol (ou au focus clavier), une petite page blanche avec des lignes de texte factices apparaît juste au-dessus du bouton (fondu + léger décalage vertical), et le bouton se soulève légèrement avec une ombre rouge diffuse pendant que l'icône penche et grossit. Au clic, la page se découpe visuellement de haut en bas (clip-path animé) et disparaît pendant qu'en dessous du bouton une dizaine de lamelles verticales de papier se déploient chacune avec un `transition-delay` incrémental (environ 30-35ms d'écart) et une légère rotation aléatoire par lamelle, simulant une déchiqueteuse. Le bouton affiche alors "Supprimé", reste désactivé, puis après 2,5 secondes tout se réinitialise automatiquement à l'état initial (bouton "Supprimer" réactivé, lamelles et page cachées). `prefers-reduced-motion` accélère fortement les délais. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-paper-shred-button-p2.txt

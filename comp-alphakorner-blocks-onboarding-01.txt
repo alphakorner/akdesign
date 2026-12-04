@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Onboarding — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-onboarding-01-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Onboarding
 # id : AlphaKorner/blocks-onboarding-01
 # catégorie : formulaires
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant d'onboarding autonome (HTML/CSS/JS vanilla, sans dépendance) porté de l'esprit shadcn/blocks.so : un formulaire de configuration initiale en 4 étapes réelles avec navigation Suivant/Précédent qui change le contenu affiché via JS d'état, et un indicateur de progression par points (point actif allongé, points terminés colorés). Étape 1 : nom de l'utilisateur (champ requis, validé avant de continuer). Étape 2 : nom de l'espace de travail (champ requis, validé). Étape 3 : taille d'équipe par choix cliquables façon boutons (Solo, 2-10, 11-50, 50+, un seul actif à la fois). Étape 4 : écran de récapitulatif avec icône de succès et résumé des valeurs saisies aux étapes précédentes, bouton final désactivé une fois la configuration terminée. Le bouton Précédent est désactivé à la première étape. Respecte le thème clair/sombre automatique. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -69,31 +77,5 @@
 <div class="blk-step blk-panel-hidden" data-step="4">
 <div class="blk-step-head">
 <div class="blk-done-icon">
-<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></svg>
-</div>
-<h3>Tout est prêt !</h3>
-<p>Vérifiez votre configuration avant de démarrer.</p>
-</div>
-<div class="blk-recap">
-<div><span>Nom</span><span id="ob1-recap-name">—</span></div>
-<div><span>Espace de travail</span><span id="ob1-recap-workspace">—</span></div>
-<div><span>Taille d'équipe</span><span id="ob1-recap-team">Solo</span></div>
-</div>
-</div>
-</form>
-<div class="blk-nav">
-<button class="blk-btn blk-btn-outline" type="button" id="ob1-prev">Précédent</button>
-<button class="blk-btn" type="button" id="ob1-next">Suivant</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";for(var TOTAL=4,current=1,teamSize="Solo",dotsEl=document.getElementById("ob1-dots"),i=1;i<=TOTAL;i++){var d=document.createElement("span");d.className="blk-dot",d.setAttribute("data-step",String(i)),dotsEl.appendChild(d)}var steps=document.querySelectorAll(".blk-step"),prevBtn=document.getElementById("ob1-prev"),nextBtn=document.getElementById("ob1-next");function renderDots(){dotsEl.querySelectorAll(".blk-dot").forEach(function(d2){var n=parseInt(d2.getAttribute("data-step"),10);d2.setAttribute("data-state",n<current?"done":n===current?"active":"upcoming")})}function render(){steps.forEach(function(s){s.classList.toggle("blk-panel-hidden",parseInt(s.getAttribute("data-step"),10)!==current)}),prevBtn.disabled=current===1,nextBtn.textContent=current===TOTAL?"Terminer":"Suivant",current===TOTAL&&(document.getElementById("ob1-recap-name").textContent=document.getElementById("ob1-name").value.trim()||"\u2014",document.getElementById("ob1-recap-workspace").textContent=document.getElementById("ob1-workspace").value.trim()||"\u2014",document.getElementById("ob1-recap-team").textContent=teamSize),renderDots()}function validateStep(n){if(n===1){var name=document.getElementById("ob1-name"),ok=name.value.trim().length>0;return name.setAttribute("aria-invalid",ok?"false":"true"),document.getElementById("ob1-err-name").setAttribute("data-show",ok?"false":"true"),ok}if(n===2){var ws=document.getElementById("ob1-workspace"),ok2=ws.value.trim().length>0;return ws.setAttribute("aria-invalid",ok2?"false":"true"),document.getElementById("ob1-err-workspace").setAttribute("data-show",ok2?"false":"true"),ok2}return!0}nextBtn.addEventListener("click",function(){validateStep(current)&&(current<TOTAL?(current++,render()):(nextBtn.textContent="Termin\xE9 \u2713",nextBtn.disabled=!0))}),prevBtn.addEventListener("click",function(){current>1&&(current--,render())});var teamButtons=document.querySelectorAll("#ob1-team-size .blk-choice");teamButtons.forEach(function(btn){btn.addEventListener("click",function(){teamButtons.forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")}),teamSize=btn.getAttribute("data-value")})}),render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant d'onboarding autonome (HTML/CSS/JS vanilla, sans dépendance) porté de l'esprit shadcn/blocks.so : un formulaire de configuration initiale en 4 étapes réelles avec navigation Suivant/Précédent qui change le contenu affiché via JS d'état, et un indicateur de progression par points (point actif allongé, points terminés colorés). Étape 1 : nom de l'utilisateur (champ requis, validé avant de continuer). Étape 2 : nom de l'espace de travail (champ requis, validé). Étape 3 : taille d'équipe par choix cliquables façon boutons (Solo, 2-10, 11-50, 50+, un seul actif à la fois). Étape 4 : écran de récapitulatif avec icône de succès et résumé des valeurs saisies aux étapes précédentes, bouton final désactivé une fois la configuration terminée. Le bouton Précédent est désactivé à la première étape. Respecte le thème clair/sombre automatique. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-onboarding-01-p2.txt

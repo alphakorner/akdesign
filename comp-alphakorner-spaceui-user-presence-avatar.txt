@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Avatars de présence — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-user-presence-avatar-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Avatars de présence
 # id : AlphaKorner/spaceui-user-presence-avatar
 # catégorie : social
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant d'avatars de présence autonome en HTML/CSS/JS vanilla, sans dépendance, inspiré du composant user-presence-avatar de Space UI (spaceui.one, dépôt adrielzimbril/spaceui). Les avatars des membres sont répartis en deux groupes en forme de pilule (« en ligne » et « hors ligne »), les avatars hors ligne étant en niveaux de gris ; cliquer sur un avatar bascule son statut et le fait glisser visuellement d'un groupe à l'autre grâce à une technique FLIP (mesure des positions avant/après puis animation par transformation, sans bibliothèque d'animation). Un groupe vide doit disparaître automatiquement. Chaque avatar expose son nom via title et aria-label pour l'accessibilité. Respecte prefers-reduced-motion en désactivant la transition FLIP. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -43,11 +51,5 @@
 <div class="reui-panel"><div class="reui-mini-label">Groupes qui se replient</div>Un groupe vide disparaît automatiquement, et le pilule voisine reprend sa largeur naturelle.</div>
 </div>
 </div>
-</div><script>(function(){"use strict";var USERS=[{id:1,name:"Camille Muller",color:"#2563eb",online:!0},{id:2,name:"Lucas Weber",color:"#16a34a",online:!0},{id:3,name:"Manon Fischer",color:"#d97706",online:!0},{id:4,name:"Hugo Klein",color:"#dc2626",online:!1},{id:5,name:"L\xE9a Meyer",color:"#7c3aed",online:!1},{id:6,name:"Nathan Schmitt",color:"#0891b2",online:!0}],reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;function initials(name){return name.split(" ").filter(Boolean).map(function(p){return p[0]}).join("").slice(0,2).toUpperCase()}var onlineGroup=document.getElementById("group-online"),offlineGroup=document.getElementById("group-offline");function makeAvatar(user){var btn=document.createElement("button");btn.type="button",btn.className="su-presence-avatar-btn",btn.dataset.userId=user.id,btn.dataset.online=user.online,btn.title=user.name+(user.online?" (en ligne \u2014 cliquer pour passer hors ligne)":" (hors ligne \u2014 cliquer pour passer en ligne)"),btn.setAttribute("aria-label",btn.title);var av=document.createElement("span");return av.className="av",av.style.background=user.color,av.textContent=initials(user.name),btn.appendChild(av),btn.addEventListener("click",function(){toggle(user.id)}),btn}function capturePositions(){var rects={};return document.querySelectorAll(".su-presence-avatar-btn").forEach(function(el){rects[el.dataset.userId]=el.getBoundingClientRect()}),rects}function animateFrom(rectsBefore){reduced||document.querySelectorAll(".su-presence-avatar-btn").forEach(function(el){var before=rectsBefore[el.dataset.userId];if(before){var after=el.getBoundingClientRect(),dx=before.left-after.left,dy=before.top-after.top;Math.abs(dx)<.5&&Math.abs(dy)<.5||el.animate&&el.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"translate(0,0)"}],{duration:420,easing:"cubic-bezier(.22,1,.36,1)"})}})}function render(){onlineGroup.innerHTML="",offlineGroup.innerHTML="";var online=USERS.filter(function(u){return u.online}),offline=USERS.filter(function(u){return!u.online});onlineGroup.style.display=online.length?"flex":"none",offlineGroup.style.display=offline.length?"flex":"none",online.forEach(function(u){onlineGroup.appendChild(makeAvatar(u))}),offline.forEach(function(u){offlineGroup.appendChild(makeAvatar(u))})}function toggle(id){var before=capturePositions(),user=USERS.find(function(u){return u.id===id});user&&(user.online=!user.online,USERS=USERS.filter(function(u){return u.id!==id}),USERS.push(user),render(),requestAnimationFrame(function(){animateFrom(before)}))}render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant d'avatars de présence autonome en HTML/CSS/JS vanilla, sans dépendance, inspiré du composant user-presence-avatar de Space UI (spaceui.one, dépôt adrielzimbril/spaceui). Les avatars des membres sont répartis en deux groupes en forme de pilule (« en ligne » et « hors ligne »), les avatars hors ligne étant en niveaux de gris ; cliquer sur un avatar bascule son statut et le fait glisser visuellement d'un groupe à l'autre grâce à une technique FLIP (mesure des positions avant/après puis animation par transformation, sans bibliothèque d'animation). Un groupe vide doit disparaître automatiquement. Chaque avatar expose son nom via title et aria-label pour l'accessibilité. Respecte prefers-reduced-motion en désactivant la transition FLIP. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-user-presence-avatar-p2.txt

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Mega-menu déroulant — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-nav-mega-menu-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Mega-menu déroulant
 # id : AlphaKorner/nav-mega-menu
 # catégorie : navigation
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une barre de navigation arrondie (16px, fond rgba(20,20,24,.8), blur) avec logo fictif, déclencheurs « Produits » et « Solutions » (chevron qui pivote), liens et CTA vert menthe #34d399. Sous la barre, un panneau unique #131317, rayon 18px, grosse ombre, dont la hauteur s'anime (0,45 s cubic-bezier(.22,1,.36,1)) d'un volet à l'autre ; les volets glissent en fondu. Volet Produits : 2 colonnes titrées d'items (tuile icône 36px trait vert, titre, description) + carte vedette à dégradés radiaux bleu #3b82f6 / vert avec badge « Nouveau ». Ouverture au survol (souris fine) et au clic, fermeture à la sortie (220 ms), clic extérieur ou Échap (focus rendu). aria-expanded, aria-controls, volets inactifs inert. Mobile : colonnes empilées, panneau défilable. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -25,57 +33,5 @@
 </a>
 <ul class="ak-mm-menu">
 <li><button class="ak-mm-trigger" type="button" aria-expanded="false" aria-controls="ak-mm-panel" data-pane="products">Produits<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></li>
-<li><button class="ak-mm-trigger" type="button" aria-expanded="false" aria-controls="ak-mm-panel" data-pane="solutions">Solutions<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></li>
-<li class="ak-mm-hide-sm"><a class="ak-mm-link" href="#">Ressources</a></li>
-<li class="ak-mm-hide-md"><a class="ak-mm-link" href="#">Tarifs</a></li>
-</ul>
-<div class="ak-mm-right">
-<a class="ak-mm-link ak-mm-hide-md" href="#">Connexion</a>
-<a class="ak-mm-cta" href="#">Essai gratuit</a>
-</div>
-</div>
-<!-- ===== Panneau partagé ===== -->
-<div class="ak-mm-panel" id="ak-mm-panel">
-<div class="ak-mm-pane ak-mm-pane--products" data-pane="products">
-<div class="ak-mm-col">
-<h3>Construire</h3>
-<a class="ak-mm-item" href="#"><span class="ak-mm-ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><span><b>Éditeur</b><small>Pages et contenus en blocs, collaboration en direct.</small></span></a>
-<a class="ak-mm-item" href="#"><span class="ak-mm-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><span><b>Composants</b><small>Bibliothèque réutilisable, tokens et variantes.</small></span></a>
-<a class="ak-mm-item" href="#"><span class="ak-mm-ico"><svg viewBox="0 0 24 24"><path d="M8 9 4 12l4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></span><span><b>API</b><small>REST et webhooks documentés, SDK JavaScript.</small></span></a>
-</div>
-<div class="ak-mm-col">
-<h3>Piloter</h3>
-<a class="ak-mm-item" href="#"><span class="ak-mm-ico"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><span><b>Analytique</b><small>Tableaux de bord temps réel, entonnoirs, cohortes.</small></span></a>
-<a class="ak-mm-item" href="#"><span class="ak-mm-ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Sécurité</b><small>SSO, rôles fins, journal d'audit complet.</small></span></a>
-<a class="ak-mm-item" href="#"><span class="ak-mm-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><span><b>Automatisations</b><small>Déclencheurs, règles et tâches planifiées.</small></span></a>
-</div>
-<a class="ak-mm-feature" href="#">
-<span>Nouveau</span>
-<b>Kairn Relais 2.0</b>
-<small>Synchronisez vos données entre outils en moins de cinq minutes.</small>
-<em>Découvrir →</em>
-</a>
-</div>
-<div class="ak-mm-pane ak-mm-pane--solutions" data-pane="solutions">
-<div class="ak-mm-col">
-<h3>Par équipe</h3>
-<a class="ak-mm-item" href="#"><span class="ak-mm-ico"><svg viewBox="0 0 24 24"><path d="M3 20c1-4 4-6 6-6s5 2 6 6M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg></span><span><b>Marketing</b><small>Landing pages, tests A/B, campagnes.</small></span></a>
-<a class="ak-mm-item" href="#"><span class="ak-mm-ico"><svg viewBox="0 0 24 24"><path d="M4 12h4l3-7 3 14 3-7h3"/></svg></span><span><b>Produit</b><small>Feuilles de route, retours et priorisation.</small></span></a>
-</div>
-<div class="ak-mm-col">
-<h3>Par taille</h3>
-<a class="ak-mm-item" href="#"><span class="ak-mm-ico"><svg viewBox="0 0 24 24"><path d="M5 20V10l7-6 7 6v10z"/></svg></span><span><b>Indépendants</b><small>Tout l'essentiel, sans configuration.</small></span></a>
-<a class="ak-mm-item" href="#"><span class="ak-mm-ico"><svg viewBox="0 0 24 24"><path d="M3 21V7l6-4v18M9 21h12V10l-6-3"/></svg></span><span><b>Entreprises</b><small>Déploiement accompagné et SLA dédié.</small></span></a>
-</div>
-</div>
-</div>
-</nav>
-<p class="ak-mm-note">Survolez ou cliquez « Produits » / « Solutions » · Échap pour fermer</p>
-</div><script>(function(){var nav=document.querySelector(".ak-mm"),panel=document.getElementById("ak-mm-panel"),triggers=[].slice.call(nav.querySelectorAll(".ak-mm-trigger")),panes=[].slice.call(panel.querySelectorAll(".ak-mm-pane")),hoverOK=window.matchMedia("(hover:hover) and (pointer:fine)").matches,current=null,closeTimer=0,hoverAt=0;function open(name){clearTimeout(closeTimer),current=name,triggers.forEach(function(t){t.setAttribute("aria-expanded",String(t.dataset.pane===name))}),panes.forEach(function(p){var on=p.dataset.pane===name;p.classList.toggle("is-active",on),p.setAttribute("aria-hidden",String(!on)),p.inert=!on,on&&(panel.style.height=p.offsetHeight+"px")}),panel.classList.add("is-open")}function close(){current=null,panel.classList.remove("is-open"),panel.style.height="0px",triggers.forEach(function(t){t.setAttribute("aria-expanded","false")}),panes.forEach(function(p){p.inert=!0})}triggers.forEach(function(t){t.addEventListener("click",function(){current===t.dataset.pane&&Date.now()-hoverAt>450?close():open(t.dataset.pane)}),hoverOK&&t.addEventListener("mouseenter",function(){current!==t.dataset.pane&&(hoverAt=Date.now()),open(t.dataset.pane)})}),hoverOK&&(nav.addEventListener("mouseleave",function(){closeTimer=setTimeout(close,220)}),nav.addEventListener("mouseenter",function(){clearTimeout(closeTimer)})),document.addEventListener("keydown",function(e){if(e.key==="Escape"&&current){var t=nav.querySelector('[aria-expanded="true"]');close(),t&&t.focus()}}),document.addEventListener("click",function(e){current&&!nav.contains(e.target)&&close()}),window.addEventListener("resize",function(){current&&open(current)}),close(),setTimeout(function(){open("products")},350)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une barre de navigation arrondie (16px, fond rgba(20,20,24,.8), blur) avec logo fictif, déclencheurs « Produits » et « Solutions » (chevron qui pivote), liens et CTA vert menthe #34d399. Sous la barre, un panneau unique #131317, rayon 18px, grosse ombre, dont la hauteur s'anime (0,45 s cubic-bezier(.22,1,.36,1)) d'un volet à l'autre ; les volets glissent en fondu. Volet Produits : 2 colonnes titrées d'items (tuile icône 36px trait vert, titre, description) + carte vedette à dégradés radiaux bleu #3b82f6 / vert avec badge « Nouveau ». Ouverture au survol (souris fine) et au clic, fermeture à la sortie (220 ms), clic extérieur ou Échap (focus rendu). aria-expanded, aria-controls, volets inactifs inert. Mobile : colonnes empilées, panneau défilable. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-nav-mega-menu-p2.txt

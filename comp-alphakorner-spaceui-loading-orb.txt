@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Loader grille 4×4 — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-loading-orb-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Loader grille 4×4
 # id : AlphaKorner/spaceui-loading-orb
 # catégorie : loaders
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un indicateur de chargement autonome (HTML/CSS/JS vanilla, sans dépendance) basé sur une grille de 4×4 cellules carrées : à chaque instant, un sous-ensemble de cellules est visible avec des opacités variables, dessinant un des 6 motifs (diamond, corners, bands, scatter, diagonal, glyph), et les motifs s'enchaînent en boucle avec une transition douce (fondu + mise à l'échelle, easing type spring-out). Prévoit un sélecteur de motif (cycle automatique ou motif figé) et de vitesse de cycle, un exemple en petite taille pour un bouton, un exemple en grande taille, et une carte « en cours de génération » combinant l'orbe avec un texte d'état et une barre de progression à effet de balayage lumineux (shimmer). Respecte prefers-reduced-motion (arrête le cycle automatique sur un motif fixe). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -56,47 +64,5 @@
 <div class="reui-variant-demo"><div class="su-orb orb-auto" data-size="28" style="width:28px;height:28px;color:var(--primary);"></div></div>
 <div class="reui-variant-footer"><span class="reui-variant-label">Petite taille</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
 <div class="reui-variant-block" data-variant-name="Grande taille"><div class="reui-mini-label">Grande taille</div>
-<div class="reui-variant-demo"><div class="su-orb orb-auto" data-size="80" style="width:80px;height:80px;color:var(--foreground);"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Grande taille</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Carte de génération"><div class="reui-mini-label">Carte de génération</div>
-<div class="reui-variant-demo"><div class="su-building">
-<div class="su-orb orb-auto" data-size="38" style="width:38px;height:38px;color:var(--foreground);"></div>
-<div class="su-building-text">
-<p class="su-building-state">Génération…</p>
-<p class="su-building-detail">Composition de la réponse depuis le contexte</p>
-<div class="su-building-bar"><span></span></div>
-</div>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Carte de génération</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
-</div><script>(function(){"use strict";var PATTERNS={diamond:[[1,2,.2],[1,3,.65],[2,1,.2],[2,2,1],[2,3,.65],[2,4,.2],[3,1,.2],[3,2,.65],[3,3,1],[3,4,.2],[4,2,.65],[4,3,.2]],corners:[[1,1,.85],[1,4,.85],[2,1,.2],[2,2,.65],[2,3,.65],[2,4,.2],[3,1,.2],[3,2,.65],[3,3,.65],[3,4,.2],[4,1,.85],[4,4,.85]],bands:[[1,1,.4],[1,2,.4],[1,3,.4],[1,4,.4],[2,1,.65],[2,2,.65],[2,3,.65],[2,4,.65],[3,1,.85],[3,2,.85],[3,3,.85],[3,4,.85],[4,1,.2],[4,2,.2],[4,3,.2],[4,4,.2]],scatter:[[1,2,.4],[1,3,.2],[2,1,.2],[2,2,.85],[2,3,.85],[3,2,.4],[3,3,.65],[4,1,.65],[4,2,.4],[4,4,.2]],diagonal:[[1,2,.2],[1,3,.4],[1,4,.65],[2,2,.65],[2,3,.85],[2,4,.85],[3,2,.85],[3,3,.65],[3,4,.2],[4,1,.4]],glyph:[[1,1,.4],[2,1,.65],[2,2,.65],[2,3,.65],[3,1,.85],[3,3,.85],[3,4,.85],[4,2,.2],[4,3,.2]]},ORDER=["diamond","corners","bands","scatter","diagonal","glyph"],reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function buildOrb(el,size){size=size||parseInt(el.getAttribute("data-size")||"64",10);var gap=Math.max(2,Math.round(size*.05)),cell=(size-gap*3)/4;el.style.gridTemplateColumns="repeat(4,"+cell+"px)",el.style.gridTemplateRows="repeat(4,"+cell+"px)",el.style.gap=gap+"px",el.setAttribute("role","status"),el.setAttribute("aria-label","Chargement");for(var cells=[],r=1;r<=4;r++)for(var c=1;c<=4;c++){var span=document.createElement("span");el.appendChild(span),cells.push({row:r,col:c,el:span})}return cells}function applyPattern(cells,name){var squares=PATTERNS[name];cells.forEach(function(cell){for(var match=null,i=0;i<squares.length;i++)if(squares[i][0]===cell.row&&squares[i][1]===cell.col){match=squares[i];break}match?(cell.el.style.opacity=String(match[2]),cell.el.style.transform="scale(1)"):(cell.el.style.opacity="0",cell.el.style.transform="scale(.35)")})}function startCycle(cells,getSpeed){var idx=0;if(applyPattern(cells,ORDER[0]),reduced)return function(){};var timer=setInterval(function(){idx=(idx+1)%ORDER.length,applyPattern(cells,ORDER[idx])},getSpeed());return function(){clearInterval(timer)}}var liveEl=document.getElementById("orb-live"),liveCells=buildOrb(liveEl,64),patternCtl=document.getElementById("orb-pattern"),speedCtl=document.getElementById("orb-speed"),stopCycle=null;function refreshLive(){stopCycle&&stopCycle();var p=patternCtl.value;p==="auto"?stopCycle=startCycle(liveCells,function(){return parseInt(speedCtl.value,10)}):(stopCycle=null,applyPattern(liveCells,p))}patternCtl.addEventListener("change",refreshLive),speedCtl.addEventListener("change",refreshLive),refreshLive(),Array.prototype.forEach.call(document.querySelectorAll(".orb-auto"),function(el){var cells=buildOrb(el);startCycle(cells,function(){return 750})});var ORB_ENGINE="var PATTERNS="+JSON.stringify(PATTERNS)+`;
-var ORDER=`+JSON.stringify(ORDER)+`;
-var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var buildOrb=`+buildOrb.toString()+`;
-var applyPattern=`+applyPattern.toString()+`;
-var startCycle=`+startCycle.toString()+";",ORB_MOUNT_CALL="Array.prototype.forEach.call(document.querySelectorAll('.orb-auto'),function(el){el.innerHTML='';var cells=buildOrb(el);startCycle(cells,function(){return 750;});});";function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-<script>
-`+ORB_ENGINE+`
-`+ORB_MOUNT_CALL+`
-<\/script>
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un indicateur de chargement autonome (HTML/CSS/JS vanilla, sans dépendance) basé sur une grille de 4×4 cellules carrées : à chaque instant, un sous-ensemble de cellules est visible avec des opacités variables, dessinant un des 6 motifs (diamond, corners, bands, scatter, diagonal, glyph), et les motifs s'enchaînent en boucle avec une transition douce (fondu + mise à l'échelle, easing type spring-out). Prévoit un sélecteur de motif (cycle automatique ou motif figé) et de vitesse de cycle, un exemple en petite taille pour un bouton, un exemple en grande taille, et une carte « en cours de génération » combinant l'orbe avec un texte d'état et une barre de progression à effet de balayage lumineux (shimmer). Respecte prefers-reduced-motion (arrête le cycle automatique sur un motif fixe). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-loading-orb-p2.txt

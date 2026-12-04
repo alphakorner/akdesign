@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Interrupteur toggle animé — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-animated-switch-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Interrupteur toggle animé
 # id : AlphaKorner/oxygen-animated-switch
 # catégorie : selecteurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant interrupteur (switch) toggle autonome en HTML/CSS/JS vanilla, sans dépendance (remplace la lib « motion »/Framer Motion par une transition CSS à courbe de type ressort). Présenté dans une carte arrondie avec à gauche une icône dans un badge coloré, un libellé en gras et une description courte en dessous, et à droite l'interrupteur lui-même : une piste arrondie qui change de couleur de fond selon l'état (activé/désactivé) et un curseur (thumb) blanc rond qui se déplace d'un côté à l'autre de la piste avec une transition à rebond léger (cubic-bezier façon ressort). L'interrupteur doit avoir le rôle ARIA switch avec aria-checked à jour, être activable au clic et au clavier (Espace/Entrée), et proposer un état désactivé avec opacité réduite et curseur non-autorisé. Fournis les 3 états comme variantes indépendantes : activé, désactivé (off) et champ désactivé (disabled), plus des exemples d'usage compact et dans une liste de réglages. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -41,203 +49,5 @@
 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/></svg>
 </div>
 <div class="oxy-switch-text">
-<span class="oxy-switch-label" id="live-switch-label">Priority Mode</span>
-<span class="oxy-switch-desc">Enable high performance processing</span>
-</div>
-</div>
-<button type="button" role="switch" class="oxy-switch-track on" id="live-switch-btn" aria-checked="true">
-<span class="oxy-switch-thumb"></span>
-</button>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Variantes</h2>
-<p class="reui-section-desc">Chaque variante ci-dessous est copiable indépendamment.</p>
-<div class="reui-variant-block" data-variant-name="Interrupteur activé">
-<div class="reui-variant-demo">
-<div class="oxy-switch-container">
-<div class="oxy-switch-left">
-<div class="oxy-switch-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/></svg></div>
-<div class="oxy-switch-text">
-<span class="oxy-switch-label">Priority Mode</span>
-<span class="oxy-switch-desc">Enable high performance processing</span>
-</div>
-</div>
-<button type="button" role="switch" class="oxy-switch-track on oxy-demo-toggle" aria-checked="true"><span class="oxy-switch-thumb"></span></button>
-</div>
-</div>
-<div class="reui-variant-footer">
-<span class="reui-variant-label">Interrupteur activé</span>
-<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
-</div><script type="text/plain" class="reui-variant-source">
-<div class="oxy-switch-container">
-  <div class="oxy-switch-left">
-    <div class="oxy-switch-icon">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/></svg>
-    </div>
-    <div class="oxy-switch-text">
-      <span class="oxy-switch-label">Priority Mode</span>
-      <span class="oxy-switch-desc">Enable high performance processing</span>
-    </div>
-  </div>
-  <button type="button" role="switch" class="oxy-switch-track on" aria-checked="true" onclick="oxySwitchToggle(this)">
-    <span class="oxy-switch-thumb"></span>
-  </button>
-</div>
-<style>
-.oxy-switch-container{display:flex;width:100%;max-width:22rem;align-items:center;justify-content:space-between;gap:16px;border-radius:24px;border:1px solid #e4e4e7;background:#fff;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.04);user-select:none;}
-.oxy-switch-left{display:flex;align-items:flex-start;gap:12px;}
-.oxy-switch-icon{margin-top:2px;display:flex;height:32px;width:32px;flex-shrink:0;align-items:center;justify-content:center;border-radius:12px;background:rgba(124,58,237,.12);color:#7c3aed;}
-.oxy-switch-icon svg{width:16px;height:16px;}
-.oxy-switch-text{display:flex;flex-direction:column;}
-.oxy-switch-label{font-size:13px;font-weight:700;color:#0a0a0a;}
-.oxy-switch-desc{font-size:11.5px;color:#71717a;line-height:1.4;margin-top:2px;}
-.oxy-switch-track{position:relative;display:inline-flex;height:28px;width:48px;flex-shrink:0;cursor:pointer;border-radius:999px;padding:4px;border:none;transition:background-color .18s ease;outline:none;}
-.oxy-switch-track.on{background:#7c3aed;}
-.oxy-switch-track.off{background:#e4e4e7;}
-.oxy-switch-thumb{pointer-events:none;display:block;height:20px;width:20px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(0.34,1.56,0.64,1);}
-.oxy-switch-track.on .oxy-switch-thumb{transform:translateX(20px);}
-</style>
-&lt;script&gt;
-function oxySwitchToggle(btn){
-  var on = btn.classList.toggle('on');
-  btn.classList.toggle('off', !on);
-  btn.setAttribute('aria-checked', on ? 'true' : 'false');
-}
-&lt;/script&gt;
-      </script></div>
-<div class="reui-variant-block" data-variant-name="Interrupteur désactivé (off)">
-<div class="reui-variant-demo">
-<div class="oxy-switch-container">
-<div class="oxy-switch-left">
-<div class="oxy-switch-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/></svg></div>
-<div class="oxy-switch-text">
-<span class="oxy-switch-label">Priority Mode</span>
-<span class="oxy-switch-desc">Enable high performance processing</span>
-</div>
-</div>
-<button type="button" role="switch" class="oxy-switch-track off oxy-demo-toggle" aria-checked="false"><span class="oxy-switch-thumb"></span></button>
-</div>
-</div>
-<div class="reui-variant-footer">
-<span class="reui-variant-label">Interrupteur désactivé (off)</span>
-<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
-</div><script type="text/plain" class="reui-variant-source">
-<div class="oxy-switch-container">
-  <div class="oxy-switch-left">
-    <div class="oxy-switch-icon">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/></svg>
-    </div>
-    <div class="oxy-switch-text">
-      <span class="oxy-switch-label">Priority Mode</span>
-      <span class="oxy-switch-desc">Enable high performance processing</span>
-    </div>
-  </div>
-  <button type="button" role="switch" class="oxy-switch-track off" aria-checked="false" onclick="oxySwitchToggle(this)">
-    <span class="oxy-switch-thumb"></span>
-  </button>
-</div>
-<style>
-.oxy-switch-container{display:flex;width:100%;max-width:22rem;align-items:center;justify-content:space-between;gap:16px;border-radius:24px;border:1px solid #e4e4e7;background:#fff;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.04);user-select:none;}
-.oxy-switch-left{display:flex;align-items:flex-start;gap:12px;}
-.oxy-switch-icon{margin-top:2px;display:flex;height:32px;width:32px;flex-shrink:0;align-items:center;justify-content:center;border-radius:12px;background:rgba(124,58,237,.12);color:#7c3aed;}
-.oxy-switch-icon svg{width:16px;height:16px;}
-.oxy-switch-text{display:flex;flex-direction:column;}
-.oxy-switch-label{font-size:13px;font-weight:700;color:#0a0a0a;}
-.oxy-switch-desc{font-size:11.5px;color:#71717a;line-height:1.4;margin-top:2px;}
-.oxy-switch-track{position:relative;display:inline-flex;height:28px;width:48px;flex-shrink:0;cursor:pointer;border-radius:999px;padding:4px;border:none;transition:background-color .18s ease;outline:none;}
-.oxy-switch-track.on{background:#7c3aed;}
-.oxy-switch-track.off{background:#e4e4e7;}
-.oxy-switch-thumb{pointer-events:none;display:block;height:20px;width:20px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(0.34,1.56,0.64,1);}
-.oxy-switch-track.on .oxy-switch-thumb{transform:translateX(20px);}
-</style>
-&lt;script&gt;
-function oxySwitchToggle(btn){
-  var on = btn.classList.toggle('on');
-  btn.classList.toggle('off', !on);
-  btn.setAttribute('aria-checked', on ? 'true' : 'false');
-}
-&lt;/script&gt;
-      </script></div>
-<div class="reui-variant-block" data-variant-name="Interrupteur désactivé (disabled)">
-<div class="reui-variant-demo">
-<div class="oxy-switch-container">
-<div class="oxy-switch-left">
-<div class="oxy-switch-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/></svg></div>
-<div class="oxy-switch-text">
-<span class="oxy-switch-label">Priority Mode</span>
-<span class="oxy-switch-desc">Locked by admin policy</span>
-</div>
-</div>
-<button type="button" role="switch" class="oxy-switch-track on" aria-checked="true" disabled><span class="oxy-switch-thumb"></span></button>
-</div>
-</div>
-<div class="reui-variant-footer">
-<span class="reui-variant-label">Champ désactivé (disabled)</span>
-<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
-</div><script type="text/plain" class="reui-variant-source">
-<div class="oxy-switch-container">
-  <div class="oxy-switch-left">
-    <div class="oxy-switch-icon">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/></svg>
-    </div>
-    <div class="oxy-switch-text">
-      <span class="oxy-switch-label">Priority Mode</span>
-      <span class="oxy-switch-desc">Locked by admin policy</span>
-    </div>
-  </div>
-  <button type="button" role="switch" class="oxy-switch-track on" aria-checked="true" disabled>
-    <span class="oxy-switch-thumb"></span>
-  </button>
-</div>
-<style>
-.oxy-switch-container{display:flex;width:100%;max-width:22rem;align-items:center;justify-content:space-between;gap:16px;border-radius:24px;border:1px solid #e4e4e7;background:#fff;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.04);user-select:none;}
-.oxy-switch-left{display:flex;align-items:flex-start;gap:12px;}
-.oxy-switch-icon{margin-top:2px;display:flex;height:32px;width:32px;flex-shrink:0;align-items:center;justify-content:center;border-radius:12px;background:rgba(124,58,237,.12);color:#7c3aed;}
-.oxy-switch-icon svg{width:16px;height:16px;}
-.oxy-switch-text{display:flex;flex-direction:column;}
-.oxy-switch-label{font-size:13px;font-weight:700;color:#0a0a0a;}
-.oxy-switch-desc{font-size:11.5px;color:#71717a;line-height:1.4;margin-top:2px;}
-.oxy-switch-track{position:relative;display:inline-flex;height:28px;width:48px;flex-shrink:0;cursor:not-allowed;border-radius:999px;padding:4px;border:none;opacity:.5;}
-.oxy-switch-track.on{background:#7c3aed;}
-.oxy-switch-thumb{pointer-events:none;display:block;height:20px;width:20px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(0.34,1.56,0.64,1);}
-.oxy-switch-track.on .oxy-switch-thumb{transform:translateX(20px);}
-</style>
-      </script></div>
-</div>
-<div class="reui-section">
-<h2>Cas d'usage</h2>
-<div class="reui-grid-3">
-<div class="reui-panel"><div class="reui-mini-label">Compact, sans description</div>
-<div class="oxy-switch-container" style="padding:12px 16px;max-width:220px;">
-<span class="oxy-switch-label">Notifications</span>
-<button type="button" role="switch" class="oxy-switch-track on oxy-demo-toggle" aria-checked="true" style="margin-left:auto;"><span class="oxy-switch-thumb"></span></button>
-</div>
-</div>
-<div class="reui-panel"><div class="reui-mini-label">Dans une liste de réglages</div>
-<div style="display:flex;flex-direction:column;gap:10px;width:100%;">
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="font-size:12.5px;font-weight:600;">Wi-Fi</span>
-<button type="button" role="switch" class="oxy-switch-track on oxy-demo-toggle" aria-checked="true" style="height:22px;width:38px;"><span class="oxy-switch-thumb" style="height:16px;width:16px;"></span></button>
-</div>
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="font-size:12.5px;font-weight:600;">Bluetooth</span>
-<button type="button" role="switch" class="oxy-switch-track off oxy-demo-toggle" aria-checked="false" style="height:22px;width:38px;"><span class="oxy-switch-thumb" style="height:16px;width:16px;"></span></button>
-</div>
-</div>
-</div>
-<div class="reui-panel"><div class="reui-mini-label">Feedback clavier (Tab + Entrée/Espace)</div>
-<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Tabulez jusqu'au switch et pressez Entrée ou Espace pour basculer — testez sur le switch principal en haut de page.</p>
-</div>
-</div>
-</div>
-<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</div><script>(function(){"use strict";function oxySwitchToggle(btn){if(!btn.disabled){var on=btn.classList.toggle("on");btn.classList.toggle("off",!on),btn.setAttribute("aria-checked",on?"true":"false")}}window.oxySwitchToggle=oxySwitchToggle,document.querySelectorAll(".oxy-demo-toggle").forEach(function(btn){btn.addEventListener("click",function(){oxySwitchToggle(btn)}),btn.addEventListener("keydown",function(e){(e.key===" "||e.key==="Enter")&&(e.preventDefault(),oxySwitchToggle(btn))})});var liveBtn=document.getElementById("live-switch-btn"),liveLabel=document.getElementById("live-switch-label"),ctlLabel=document.getElementById("ctl-label"),ctlChecked=document.getElementById("ctl-checked"),ctlDisabled=document.getElementById("ctl-disabled");liveBtn.addEventListener("click",function(){oxySwitchToggle(liveBtn)}),liveBtn.addEventListener("keydown",function(e){(e.key===" "||e.key==="Enter")&&(e.preventDefault(),oxySwitchToggle(liveBtn))});function syncLive(){liveLabel.textContent=ctlLabel.value;var on=ctlChecked.checked;liveBtn.classList.toggle("on",on),liveBtn.classList.toggle("off",!on),liveBtn.setAttribute("aria-checked",on?"true":"false"),liveBtn.disabled=ctlDisabled.checked}ctlLabel.addEventListener("change",syncLive),ctlChecked.addEventListener("change",syncLive),ctlDisabled.addEventListener("change",syncLive),syncLive()})();function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}function akxCopyVariant(btn){var block=btn.closest(".reui-variant-block"),src=block.querySelector(".reui-variant-source"),code=src.textContent.trim().replace(/&lt;(\/?)script&gt;/g,"<$1script>");akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant interrupteur (switch) toggle autonome en HTML/CSS/JS vanilla, sans dépendance (remplace la lib « motion »/Framer Motion par une transition CSS à courbe de type ressort). Présenté dans une carte arrondie avec à gauche une icône dans un badge coloré, un libellé en gras et une description courte en dessous, et à droite l'interrupteur lui-même : une piste arrondie qui change de couleur de fond selon l'état (activé/désactivé) et un curseur (thumb) blanc rond qui se déplace d'un côté à l'autre de la piste avec une transition à rebond léger (cubic-bezier façon ressort). L'interrupteur doit avoir le rôle ARIA switch avec aria-checked à jour, être activable au clic et au clavier (Espace/Entrée), et proposer un état désactivé avec opacité réduite et curseur non-autorisé. Fournis les 3 états comme variantes indépendantes : activé, désactivé (off) et champ désactivé (disabled), plus des exemples d'usage compact et dans une liste de réglages. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-animated-switch-p2.txt

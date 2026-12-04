@@ -1,0 +1,68 @@
+# AK DESIGN — COMPOSANT Spinner — PARTIE 2/3 (suite directe de comp-alphakorner-reui-spinner.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-spinner-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<div class="demo-card reui-variant-block" data-variant-name="Dans un bouton"><h3>Dans un bouton</h3>
+<div class="reui-variant-demo"><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+<button class="btn" id="btnLoad1"></button>
+<button class="btn outline" disabled id="btnLoad2"></button>
+<button class="btn outline icon-only" disabled aria-label="Chargement" id="btnLoad3"></button>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Dans un bouton</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Dans un badge"><h3>Dans un badge</h3>
+<div class="reui-variant-demo"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+<span class="badge" id="bd1"></span><span class="badge destructive-light" id="bd2"></span><span class="badge success-light" id="bd3"></span>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Dans un badge</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Dans un champ"><h3>Dans un champ</h3>
+<div class="reui-variant-demo"><div class="input-mini"><input placeholder="Recherche..." disabled><span id="s4"></span></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Dans un champ</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Overlay de carte" style="min-height:180px;"><h3>Overlay de carte</h3>
+<div class="reui-variant-demo" style="width:100%;height:100%;">
+<div style="width:100%;height:100%;position:relative;padding-top:24px;">
+<div style="font-size:13px;font-weight:600;">Aperçu du tableau de bord</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+<div style="border:1px solid var(--border);border-radius:8px;padding:8px;"><div style="font-size:11px;color:var(--muted-foreground);">Revenu</div><div style="font-weight:700;">12 450 €</div></div>
+<div style="border:1px solid var(--border);border-radius:8px;padding:8px;"><div style="font-size:11px;color:var(--muted-foreground);">Utilisateurs</div><div style="font-weight:700;">1 234</div></div>
+</div>
+<div class="overlay-card" id="s5"></div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Overlay de carte</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Message avec statut"><h3>Message avec statut</h3>
+<div class="reui-variant-demo" style="width:100%;">
+<div style="width:100%;display:flex;flex-direction:column;gap:8px;font-size:13px;">
+<div style="display:flex;align-items:center;gap:8px;"><span id="s6a"></span><span style="color:var(--muted-foreground);">Vérification en cours...</span></div>
+<div style="display:flex;align-items:center;gap:8px;"><span id="s6b"></span><span><strong style="color:var(--success);">Connecté</strong><span style="color:var(--muted-foreground);"> — synchronisation</span></span></div>
+<div style="display:flex;align-items:center;gap:8px;"><span id="s6c"></span><span><strong style="color:var(--warning);">Reconnexion</strong><span style="color:var(--muted-foreground);"> — tentative 3/5</span></span></div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Message avec statut</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Configuration en cours" style="min-height:150px;"><h3>Configuration en cours</h3>
+<div class="reui-variant-demo" style="flex-direction:column;">
+<div id="s7"></div>
+<p style="font-size:13px;font-weight:500;margin:6px 0 0;">Configuration de votre espace</p>
+<p style="font-size:12px;color:var(--muted-foreground);margin:0;">Cela peut prendre quelques secondes...</p>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Configuration en cours</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</section>
+<footer class="note">@ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</footer>
+</div><script>(function(){"use strict";function spinnerSVG(size,color){return size=size||20,color=color||"currentColor",'<svg class="reui-spinner" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" role="status" aria-label="Chargement"><path d="M21 12a9 9 0 11-3-6.7"/></svg>'}var liveEl=document.getElementById("liveSpinner"),ctrlSize=document.getElementById("ctrlSize"),ctrlColor=document.getElementById("ctrlColor");function rebuildLive(){liveEl.innerHTML=spinnerSVG(parseInt(ctrlSize.value,10)||24,ctrlColor.value)}ctrlSize.addEventListener("input",rebuildLive),ctrlColor.addEventListener("change",rebuildLive),rebuildLive(),document.getElementById("s1").innerHTML=spinnerSVG(24),document.getElementById("s2").innerHTML=["#3b82f6","#22c55e","#ef4444","#eab308","#a855f7"].map(function(c){return spinnerSVG(18,c)}).join(""),document.getElementById("btnLoad1").innerHTML=spinnerSVG(15)+" Traitement...",document.getElementById("btnLoad2").innerHTML=spinnerSVG(15)+" Chargement...",document.getElementById("btnLoad3").innerHTML=spinnerSVG(15),document.getElementById("bd1").innerHTML=spinnerSVG(12)+" Mise \xE0 jour",document.getElementById("bd2").innerHTML=spinnerSVG(12)+" Synchronisation",document.getElementById("bd3").innerHTML=spinnerSVG(12)+" Chargement",document.getElementById("s4").innerHTML=spinnerSVG(15),document.getElementById("s5").innerHTML=spinnerSVG(18)+'<span style="font-size:11px;color:var(--muted-foreground);">Actualisation des donn\xE9es...</span>',document.getElementById("s6a").innerHTML=spinnerSVG(13),document.getElementById("s6b").innerHTML=spinnerSVG(13,"var(--success)"),document.getElementById("s6c").innerHTML=spinnerSVG(13,"var(--warning)"),document.getElementById("s7").innerHTML=spinnerSVG(18,"currentColor");var root=document.documentElement,btn=document.getElementById("themeToggle");try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}btn.addEventListener("click",function(){var next=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;">
+`+innerHtml+`
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn2){var block=btn2.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn2.textContent;btn2.textContent="\u2713 Copi\xE9 !",btn2.classList.add("copied"),setTimeout(function(){btn2.textContent=old,btn2.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-spinner-p3.txt

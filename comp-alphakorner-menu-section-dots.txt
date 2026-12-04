@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Navigation par points latéraux — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-menu-section-dots-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Navigation par points latéraux
 # id : AlphaKorner/menu-section-dots
 # catégorie : navigation
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une page de 5 sections plein écran aux dégradés profonds (violet, pétrole, rouille, nuit, forêt) avec scroll-snap vertical et grands titres 132px max. À droite, un rail fixe en verre (rgba(10,10,14,.28), blur 12px, pilule) : flèches précédent/suivant, points de 9px blancs à 35 %, le point actif s'allonge en pilule de 30px en dégradé #fde68a→#fb7185 avec lueur (0,55 s cubic-bezier(.22,1,.36,1)), une ligne verticale se remplit selon la progression de lecture, compteur « 01 / 05 » vertical. Au survol/focus d'un point, une étiquette numérotée glisse à gauche. Clic = défilement doux vers la section, qui fait apparaître son contenu. Suivi via scroll + requestAnimationFrame, aria-current, zone de clic élargie, prefers-reduced-motion (défilement instantané). Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -27,11 +35,5 @@
 <ul class="ak-sd-list" id="ak-sd-list"></ul>
 <button class="ak-sd-arrow" id="ak-sd-next" type="button" aria-label="Section suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <span class="ak-sd-count" id="ak-sd-count" aria-hidden="true">01 / 05</span>
-</nav><script>(function(){var secs=[].slice.call(document.querySelectorAll(".ak-sd-sec")),list=document.getElementById("ak-sd-list"),count=document.getElementById("ak-sd-count"),prev=document.getElementById("ak-sd-prev"),next=document.getElementById("ak-sd-next"),dots=[],cur=-1,tick=!1;function pad(n){return(n<10?"0":"")+n}secs.forEach(function(s,i){var li=document.createElement("li"),b=document.createElement("button"),tip=document.createElement("span"),name=s.getAttribute("aria-label");b.className="ak-sd-dot",b.type="button",b.setAttribute("aria-label","Aller \xE0 la section "+(i+1)+" : "+name),tip.className="ak-sd-tip",tip.setAttribute("aria-hidden","true"),tip.innerHTML="<i>"+pad(i+1)+"</i>"+name,b.addEventListener("click",function(){go(i)}),li.appendChild(b),li.appendChild(tip),list.appendChild(li),dots.push(b)});function go(i){i=Math.max(0,Math.min(secs.length-1,i)),secs[i].scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}function update(){tick=!1;var y=scrollY,h=innerHeight,i=0;secs.forEach(function(s,k){s.offsetTop-h*.45<=y&&(i=k)}),i!==cur&&(cur=i,dots.forEach(function(d,k){d.setAttribute("aria-current",k===i)}),secs.forEach(function(s,k){s.classList.toggle("is-active",k===i)}),count.textContent=pad(i+1)+" / "+pad(secs.length),prev.disabled=i===0,next.disabled=i===secs.length-1);var max=document.documentElement.scrollHeight-h;list.style.setProperty("--ak-sd-p",max>0?(y/max).toFixed(3):0)}prev.addEventListener("click",function(){go(cur-1)}),next.addEventListener("click",function(){go(cur+1)}),addEventListener("scroll",function(){tick||(tick=!0,requestAnimationFrame(update))},{passive:!0}),addEventListener("resize",update),update(),setTimeout(function(){var li=dots[cur].parentNode;li.classList.add("is-peek"),setTimeout(function(){li.classList.remove("is-peek")},2600)},900)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une page de 5 sections plein écran aux dégradés profonds (violet, pétrole, rouille, nuit, forêt) avec scroll-snap vertical et grands titres 132px max. À droite, un rail fixe en verre (rgba(10,10,14,.28), blur 12px, pilule) : flèches précédent/suivant, points de 9px blancs à 35 %, le point actif s'allonge en pilule de 30px en dégradé #fde68a→#fb7185 avec lueur (0,55 s cubic-bezier(.22,1,.36,1)), une ligne verticale se remplit selon la progression de lecture, compteur « 01 / 05 » vertical. Au survol/focus d'un point, une étiquette numérotée glisse à gauche. Clic = défilement doux vers la section, qui fait apparaître son contenu. Suivi via scroll + requestAnimationFrame, aria-current, zone de clic élargie, prefers-reduced-motion (défilement instantané). Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-menu-section-dots-p2.txt

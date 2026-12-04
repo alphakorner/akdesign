@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Navbar transparente sur hero — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-menu-hero-transparent-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Navbar transparente sur hero
 # id : AlphaKorner/menu-hero-transparent
 # catégorie : navigation
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un en-tête fixe de 84px, transparent avec texte blanc et léger voile dégradé, posé sur un hero plein écran (dégradé #141a3a→#3a2a5c→#b4527a→#ff9a62, montagnes SVG en couches, soleil radial qui se lève). Titre 84px max, letter-spacing -0,045em. Après 80px de défilement l'en-tête passe à 64px, fond crème rgba(247,245,240,.86) avec blur 16px, texte #0e1116, bordure basse et ombre ; le logo pivote de -90°, le CTA pilule blanc devient noir ; une barre de progression de lecture (dégradé #ff7a45→#ffd166) apparaît en bas. Transitions 0,5 s cubic-bezier(.22,1,.36,1), défilement suivi via requestAnimationFrame. Indicateur « Défiler » animé. Mobile : liens masqués, CTA en icône. focus-visible orange, prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -34,35 +42,5 @@ Horizon
 <span class="ak-ht-prog" aria-hidden="true"></span>
 </header>
 <section class="ak-ht-hero" id="ak-ht-hero" aria-label="Accueil">
-<svg class="ak-ht-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><radialGradient id="ak-ht-sg"><stop offset="0" stop-color="#ffe3a3"/><stop offset=".55" stop-color="#ffb070"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient></defs>
-<g opacity=".7" fill="#fff"><circle cx="180" cy="120" r="1.4"/><circle cx="420" cy="80" r="1"/><circle cx="760" cy="140" r="1.2"/><circle cx="1040" cy="70" r="1.5"/><circle cx="1290" cy="160" r="1"/><circle cx="620" cy="220" r="1"/><circle cx="1180" cy="250" r="1.2"/><circle cx="300" cy="260" r="1"/></g>
-<circle class="ak-ht-sun" cx="720" cy="640" r="260" fill="url(#ak-ht-sg)"/>
-<path d="M0 700 L180 560 L320 640 L520 480 L700 620 L880 500 L1060 610 L1240 520 L1440 640 V900 H0Z" fill="#5a2d5e" opacity=".85"/>
-<path d="M0 760 L220 650 L420 730 L640 620 L860 740 L1080 650 L1300 730 L1440 690 V900 H0Z" fill="#35204a"/>
-<path d="M0 830 L260 760 L520 820 L780 750 L1040 830 L1300 770 L1440 800 V900 H0Z" fill="#1a1230"/>
-</svg>
-<div class="ak-ht-copy">
-<span class="ak-ht-kicker">Nouvelle saison · Hiver 2027</span>
-<h1>Là où le ciel<br>touche les crêtes.</h1>
-<p>Des voyages lents et sur mesure, au rythme des sommets. Faites défiler : la barre de navigation passe du transparent à l'opaque.</p>
-</div>
-<a class="ak-ht-scroll" href="#ak-ht-dest" aria-label="Défiler vers le contenu"><i></i>Défiler</a>
-</section>
-<section class="ak-ht-sec" id="ak-ht-dest">
-<h2>Des itinéraires pensés pour durer</h2>
-<p>La barre est maintenant opaque, compacte et lisible sur fond clair, avec une progression de lecture discrète.</p>
-<div class="ak-ht-grid">
-<article class="ak-ht-card"><b></b><h3>Refuges d'altitude</h3><p>Nuits en cabane, guides locaux et dîners au coin du feu.</p></article>
-<article class="ak-ht-card"><b></b><h3>Lacs gelés</h3><p>Raquettes, patin et silence absolu au lever du jour.</p></article>
-<article class="ak-ht-card"><b></b><h3>Aurores du Nord</h3><p>Cinq nuits sous les voiles verts, loin de toute lumière.</p></article>
-</div>
-</section>
-<div class="ak-ht-band" id="ak-ht-more" role="img" aria-label="Bandeau décoratif"></div><script>(function(){var head=document.getElementById("ak-ht-head"),hero=document.getElementById("ak-ht-hero"),ticking=!1;function update(){ticking=!1;var y=window.scrollY,limit=hero.offsetHeight-head.offsetHeight-40;head.classList.toggle("is-solid",y>Math.min(80,limit));var max=document.documentElement.scrollHeight-innerHeight;head.style.setProperty("--ak-ht-p",max>0?(y/max).toFixed(3):0)}addEventListener("scroll",function(){ticking||(ticking=!0,requestAnimationFrame(update))},{passive:!0}),addEventListener("resize",update),update()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un en-tête fixe de 84px, transparent avec texte blanc et léger voile dégradé, posé sur un hero plein écran (dégradé #141a3a→#3a2a5c→#b4527a→#ff9a62, montagnes SVG en couches, soleil radial qui se lève). Titre 84px max, letter-spacing -0,045em. Après 80px de défilement l'en-tête passe à 64px, fond crème rgba(247,245,240,.86) avec blur 16px, texte #0e1116, bordure basse et ombre ; le logo pivote de -90°, le CTA pilule blanc devient noir ; une barre de progression de lecture (dégradé #ff7a45→#ffd166) apparaît en bas. Transitions 0,5 s cubic-bezier(.22,1,.36,1), défilement suivi via requestAnimationFrame. Indicateur « Défiler » animé. Mobile : liens masqués, CTA en icône. focus-visible orange, prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-menu-hero-transparent-p2.txt

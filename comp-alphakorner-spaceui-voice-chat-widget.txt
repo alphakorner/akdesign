@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Widget de chat vocal — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-voice-chat-widget-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Widget de chat vocal
 # id : AlphaKorner/spaceui-voice-chat-widget
 # catégorie : premium
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un widget de chat vocal autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'un design system Space UI. À l'état replié, il affiche une pastille arrondie avec une icône d'onde sonore animée et un empilement d'avatars (initiales sur fond coloré généré, aucune image externe). Au clic, il se déploie en un panneau avec un en-tête (titre + bouton fermer), une grille d'avatars agrandis avec noms, un indicateur de « prise de parole » (mini barres sonores animées) sur les participants actifs, et un bouton « Rejoindre »/« Quitter » qui ajoute ou retire un avatar « Vous » avec une note indiquant que le micro est coupé au départ. Toutes les transitions doivent respecter prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -19,38 +27,5 @@
 <div class="reui-wrap">
 <div class="reui-page-header">
 <h1>Voice Chat Widget</h1>
-<p>Port HTML/CSS/JS autonome de <code>su__voice-chat-widget.tsx</code> — pastille repliée avec avatars empilés qui se déploie en panneau de participants, rejoindre/quitter et indicateur de prise de parole.</p>
-</div>
-<div class="reui-section">
-<h2>Démo</h2>
-<div class="reui-controls">
-<label class="reui-control chk"><input type="checkbox" id="ctl-speaking" checked> Simuler une personne qui parle</label>
-</div>
-<div class="reui-panel">
-<div class="su-vc-stage">
-<div class="su-vc" id="vc-root">
-<div class="su-vc-wave"><span class="su-vc-bar"></span><span class="su-vc-bar"></span><span class="su-vc-bar"></span></div>
-<div class="su-vc-header">
-<div style="width:28px;"></div>
-<h2>Chat vocal</h2>
-<button type="button" class="su-vc-close" id="vc-close" aria-label="Fermer">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-</button>
-</div>
-<div class="su-vc-divider"></div>
-<div class="su-vc-collapsed-avatars" id="vc-collapsed"></div>
-<div class="su-vc-grid" id="vc-grid"></div>
-<div class="su-vc-join"><button type="button" id="vc-join">Rejoindre</button></div>
-<p class="su-vc-footer">Le micro sera coupé au début.</p>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var PARTICIPANTS=[{id:"1",name:"Adriel",color:"#6366f1",speaking:!0},{id:"2",name:"Fatou",color:"#ec4899"},{id:"3",name:"Elon",color:"#0ea5e9"},{id:"4",name:"Guillermo",color:"#f59e0b"},{id:"5",name:"L\xE9a",color:"#10b981"},{id:"6",name:"Sacha",color:"#a855f7",speaking:!0},{id:"7",name:"Sam",color:"#ef4444"}],root=document.getElementById("vc-root"),closeBtn=document.getElementById("vc-close"),collapsed=document.getElementById("vc-collapsed"),grid=document.getElementById("vc-grid"),joinBtn=document.getElementById("vc-join"),speakingCtl=document.getElementById("ctl-speaking"),participants=PARTICIPANTS.slice(),expanded=!1,joined=!1;function initials(name){return name.split(" ").map(function(n){return n[0]}).join("").slice(0,2).toUpperCase()}function avatar(p,big){var speaking=p.speaking&&speakingCtl.checked,html='<div class="su-vc-avatar" style="background:'+p.color+";"+(big?"width:56px;height:56px;font-size:17px;":"")+'">'+initials(p.name);return speaking&&(html+='<span class="su-vc-speaking"><span class="su-vc-bar"></span><span class="su-vc-bar"></span><span class="su-vc-bar"></span></span>'),html+="</div>",html}function renderCollapsed(){var visible=participants.slice(0,4),html="";visible.forEach(function(p){html+=avatar(p,!1)}),participants.length>4&&(html+='<div class="su-vc-avatar" style="background:var(--muted);color:var(--foreground);margin-left:-10px;">+'+(participants.length-4)+"</div>"),collapsed.innerHTML=html}function renderGrid(){var html="";participants.forEach(function(p,i){var col=i<4?i:i-4,row=i<4?0:1,x=24+col*76,y=66+row*92;html+='<div class="su-vc-slot" style="left:'+x+"px;top:"+y+'px;">'+avatar(p,!0)+'<span class="su-vc-name">'+p.name+"</span></div>"}),grid.innerHTML=html}function renderAll(){renderCollapsed(),renderGrid()}renderAll(),root.addEventListener("click",function(){expanded||(expanded=!0,root.classList.add("expanded"))}),closeBtn.addEventListener("click",function(e){e.stopPropagation(),expanded=!1,root.classList.remove("expanded")}),joinBtn.addEventListener("click",function(e){e.stopPropagation(),joined?(participants=participants.filter(function(p){return p.name!=="Vous"}),joined=!1,joinBtn.textContent="Rejoindre",joinBtn.classList.remove("leave")):(participants.push({id:"you",name:"Vous",color:"#334155"}),joined=!0,joinBtn.textContent="Quitter",joinBtn.classList.add("leave")),renderAll()}),speakingCtl.addEventListener("change",renderAll)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un widget de chat vocal autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'un design system Space UI. À l'état replié, il affiche une pastille arrondie avec une icône d'onde sonore animée et un empilement d'avatars (initiales sur fond coloré généré, aucune image externe). Au clic, il se déploie en un panneau avec un en-tête (titre + bouton fermer), une grille d'avatars agrandis avec noms, un indicateur de « prise de parole » (mini barres sonores animées) sur les participants actifs, et un bouton « Rejoindre »/« Quitter » qui ajoute ou retire un avatar « Vous » avec une note indiquant que le micro est coupé au départ. Toutes les transitions doivent respecter prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-voice-chat-widget-p2.txt

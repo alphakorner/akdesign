@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Polaroids glissables — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-polaroid-drag-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Polaroids glissables
 # id : AlphaKorner/uselayouts-polaroid-drag
 # catégorie : galeries
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de galerie de photos façon Polaroid autonome (HTML/CSS/JS vanilla, sans dépendance) où plusieurs cartes Polaroid (photo carrée ou portrait avec bordure blanche épaisse et légende manuscrite) sont disposées en éventail sur une zone façon table, chacune avec une légère rotation de repos et, pour certaines, un ruban adhésif ou une épingle décorative en CSS pur. Chaque carte doit être glissable librement (pointer events complets : pointerdown/pointermove/pointerup) en restant contrainte à l'intérieur de la zone. Pendant le glisser, la vélocité horizontale du geste doit ajouter une inclinaison dynamique supplémentaire à la rotation de repos de la carte (plus on va vite, plus elle penche, jusqu'à un maximum) ; au relâchement, l'inclinaison additionnelle doit revenir progressivement à zéro pour retrouver la rotation de repos, avec un effet ressort/rebond (cubic-bezier proche d'un spring, ex. cubic-bezier(.34,1.56,.64,1)). Saisir une carte doit toujours l'amener au premier plan (gestion de z-index dynamique), et son ombre portée doit s'accentuer pendant le glisser. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -40,13 +48,5 @@
 <div class="usl-pol-caption">Murmures de la mer</div>
 </div>
 </div>
-<p class="usl-pol-hint">Astuce : glissez rapidement puis relâchez pour voir le rebond ressort de l'inclinaison ; les cartes restent contraintes à l'intérieur de la zone grise.</p>
-</div>
-</div><script>(function(){"use strict";var arena=document.getElementById("usl-pol-arena"),cards=Array.prototype.slice.call(document.querySelectorAll(".usl-pol-card")),zCounter=10,reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;cards.forEach(function(card){var baseRotate=parseFloat(card.getAttribute("data-rotate"))||0,match=/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(card.style.transform),x=match?parseFloat(match[1]):0,y=match?parseFloat(match[2]):0,isDragging=!1,startPX=0,startPY=0,startX=0,startY=0,lastX=0,lastT=0,velocity=0,tiltRaf=null,currentTilt=0;card.style.zIndex=String(zCounter++);function apply(rotateOverride){var rot=rotateOverride!==void 0?rotateOverride:baseRotate;card.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) rotate("+rot.toFixed(2)+"deg)"}apply();function clampToArena(nx,ny){var arenaRect=arena.getBoundingClientRect(),cardRect=card.getBoundingClientRect(),halfW=cardRect.width/2,halfH=cardRect.height/2,minX=-(arenaRect.width/2)+halfW,maxX=arenaRect.width/2-halfW,minY=-(arenaRect.height/2)+halfH,maxY=arenaRect.height/2-halfH;return[Math.max(minX,Math.min(maxX,nx)),Math.max(minY,Math.min(maxY,ny))]}function tiltLoop(){var target=isDragging?Math.max(-18,Math.min(18,velocity*.045)):0;currentTilt+=(target-currentTilt)*.25,apply(baseRotate+currentTilt),isDragging||Math.abs(currentTilt)>.05?tiltRaf=requestAnimationFrame(tiltLoop):(currentTilt=0,apply(baseRotate),tiltRaf=null)}function onPointerDown(e){isDragging=!0,card.classList.add("usl-dragging"),card.style.zIndex=String(zCounter++),card.setPointerCapture(e.pointerId),startPX=e.clientX,startPY=e.clientY,startX=x,startY=y,lastX=e.clientX,lastT=performance.now(),velocity=0,!tiltRaf&&!reduceMotion&&(tiltRaf=requestAnimationFrame(tiltLoop))}function onPointerMove(e){if(isDragging){var now=performance.now(),dt=now-lastT||16;velocity=(e.clientX-lastX)/dt*1e3,lastX=e.clientX,lastT=now;var nx=startX+(e.clientX-startPX),ny=startY+(e.clientY-startPY),clamped=clampToArena(nx,ny);x=clamped[0],y=clamped[1],reduceMotion&&apply(baseRotate)}}function onPointerUp(){isDragging&&(isDragging=!1,card.classList.remove("usl-dragging"))}card.addEventListener("pointerdown",onPointerDown),card.addEventListener("pointermove",onPointerMove),card.addEventListener("pointerup",onPointerUp),card.addEventListener("pointercancel",onPointerUp)})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de galerie de photos façon Polaroid autonome (HTML/CSS/JS vanilla, sans dépendance) où plusieurs cartes Polaroid (photo carrée ou portrait avec bordure blanche épaisse et légende manuscrite) sont disposées en éventail sur une zone façon table, chacune avec une légère rotation de repos et, pour certaines, un ruban adhésif ou une épingle décorative en CSS pur. Chaque carte doit être glissable librement (pointer events complets : pointerdown/pointermove/pointerup) en restant contrainte à l'intérieur de la zone. Pendant le glisser, la vélocité horizontale du geste doit ajouter une inclinaison dynamique supplémentaire à la rotation de repos de la carte (plus on va vite, plus elle penche, jusqu'à un maximum) ; au relâchement, l'inclinaison additionnelle doit revenir progressivement à zéro pour retrouver la rotation de repos, avec un effet ressort/rebond (cubic-bezier proche d'un spring, ex. cubic-bezier(.34,1.56,.64,1)). Saisir une carte doit toujours l'amener au premier plan (gestion de z-index dynamique), et son ombre portée doit s'accentuer pendant le glisser. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-polaroid-drag-p2.txt

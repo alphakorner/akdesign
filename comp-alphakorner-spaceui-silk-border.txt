@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Bordure satinée animée — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-silk-border-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Bordure satinée animée
 # id : AlphaKorner/spaceui-silk-border
 # catégorie : fonds
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de bordure animée « façon soie/satin » autonome (HTML/CSS/JS vanilla, sans dépendance, sans shader). Il s'agit d'une carte avec une bordure dégradée conique tournante en continu (via @property et animation d'angle personnalisé), déclinée en 8 thèmes de couleurs prédéfinis (aurora, ember, twilight, ocean, sunset, emerald, amber, violet), avec une option de grain léger en surimpression et un mode sans animation. La bordure doit être fine et ne pas déborder du conteneur, avec un contenu intérieur sur fond opaque parfaitement lisible dans les deux thèmes clair/sombre. Ceci est une implémentation originale inspirée de l'intention d'un composant « silk border » : n'invente aucune dépendance à un shader ou une librairie graphique. Voici la structure HTML + CSS + JS de référence à adapter à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -48,11 +56,5 @@
 <h2>Les 8 thèmes</h2>
 <div class="reui-grid-3" id="silk-grid" style="grid-template-columns:repeat(4,1fr);"></div>
 </div>
-</div><script>(function(){"use strict";var PRESETS={aurora:["#a855f7","#ec4899","#3b82f6"],ember:["#fbbf24","#f97316","#e11d48"],twilight:["#6366f1","#8b5cf6","#ec4899"],ocean:["#06b6d4","#3b82f6","#1e3a8a"],sunset:["#f43f5e","#fb923c","#fde047"],emerald:["#34d399","#10b981","#064e3b"],amber:["#fef08a","#f59e0b","#78350f"],violet:["#c084fc","#7c3aed","#2e1065"]};function applyPreset(el,name){var c=PRESETS[name]||PRESETS.aurora;el.style.setProperty("--su-c1",c[0]),el.style.setProperty("--su-c2",c[1]),el.style.setProperty("--su-c3",c[2])}var demo=document.getElementById("silk-demo"),presetCtl=document.getElementById("ctl-preset"),grainCtl=document.getElementById("ctl-grain"),animateCtl=document.getElementById("ctl-animate");function update(){applyPreset(demo,presetCtl.value),demo.classList.toggle("su-silk-grain",grainCtl.checked),demo.classList.toggle("no-anim",!animateCtl.checked)}[presetCtl,grainCtl,animateCtl].forEach(function(el){el.addEventListener("change",update)}),update();var grid=document.getElementById("silk-grid");Object.keys(PRESETS).forEach(function(name){var wrap=document.createElement("div");wrap.className="su-silk su-silk-thin",applyPreset(wrap,name),wrap.innerHTML='<div class="su-silk-inner" style="padding:16px;"><h3 style="font-size:13px;">'+name+"</h3></div>",grid.appendChild(wrap)})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de bordure animée « façon soie/satin » autonome (HTML/CSS/JS vanilla, sans dépendance, sans shader). Il s'agit d'une carte avec une bordure dégradée conique tournante en continu (via @property et animation d'angle personnalisé), déclinée en 8 thèmes de couleurs prédéfinis (aurora, ember, twilight, ocean, sunset, emerald, amber, violet), avec une option de grain léger en surimpression et un mode sans animation. La bordure doit être fine et ne pas déborder du conteneur, avec un contenu intérieur sur fond opaque parfaitement lisible dans les deux thèmes clair/sombre. Ceci est une implémentation originale inspirée de l'intention d'un composant « silk border » : n'invente aucune dépendance à un shader ou une librairie graphique. Voici la structure HTML + CSS + JS de référence à adapter à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-silk-border-p2.txt

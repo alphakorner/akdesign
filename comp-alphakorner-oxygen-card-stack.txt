@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Pile de cartes empilées — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-card-stack-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Pile de cartes empilées
 # id : AlphaKorner/oxygen-card-stack
 # catégorie : galeries
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant pile de cartes empilées (card stack) autonome en HTML/CSS/JS vanilla, sans dépendance, inspiré d'une pile de cartes/badges façon Apple Wallet. Plusieurs cartes rectangulaires arrondies sont empilées les unes sur les autres avec un léger décalage vertical vers le haut et une réduction d'échelle progressive pour chaque carte plus profonde dans la pile (effet de profondeur), chacune ayant un badge coloré, un titre, une description tronquée sur 2 lignes maximum, et un pied de carte avec texte d'aide. Au clic sur n'importe quelle carte (généralement celle du dessus, visible), la première carte de la pile doit passer en dernière position (rotation de pile), ce qui recalcule dynamiquement la position, l'échelle et l'ordre d'empilement (z-index) de toutes les cartes avec une transition animée fluide de type spring. Respecte prefers-reduced-motion (dans ce cas, les transitions peuvent être quasi instantanées). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -30,11 +38,5 @@
 </div>
 </div>
 <p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</div><script>(function(){"use strict";var ACCENT_COLORS={"bg-purple-600":{bg:"#9333ea20",text:"#7e22ce",badgeLight:"#f3e8ff",badgeDark:"#3b0764"},"bg-emerald-600":{bg:"#05966920",text:"#047857",badgeLight:"#d1fae5",badgeDark:"#064e3b"},"bg-amber-600":{bg:"#d9770620",text:"#b45309",badgeLight:"#fef3c7",badgeDark:"#78350f"},"bg-blue-600":{bg:"#2563eb20",text:"#1d4ed8",badgeLight:"#dbeafe",badgeDark:"#1e3a8a"}},DEFAULT_CARDS=[{id:1,title:"Solana Breakpoint 2026 VIP Pass",badge:"EVENT TICKET",description:"All-access developer pass for Solana Breakpoint in Dubai with exclusive workshop entries.",accent:"bg-purple-600"},{id:2,title:"Jupiter Pro Trader Pass",badge:"MEV REBATE",description:"Zero slippage fees and priority transaction routing across all Solana liquidity pools.",accent:"bg-emerald-600"},{id:3,title:"Phantom Hardware Key",badge:"SECURITY",description:"Ed25519 hardware key authentication for multi-sig vault approvals and staking.",accent:"bg-amber-600"},{id:4,title:"Superteam Ecosystem Leader",badge:"BADGE",description:"Top 1% builder badge granted for outstanding contributions to Solana core tools.",accent:"bg-blue-600"}];function CardStack(el,cards){this.el=el,this.cards=cards.slice(),this.render()}CardStack.prototype.swap=function(){var first=this.cards.shift();first&&this.cards.push(first),this.updatePositions()},CardStack.prototype.render=function(){var self=this;this.el.innerHTML=this.cards.map(function(card,index){var colors=ACCENT_COLORS[card.accent]||ACCENT_COLORS["bg-blue-600"];return'<div class="oxy-cs-card" data-id="'+card.id+'" style="top:'+index*-10+"px;transform:scale("+(1-index*.05)+");z-index:"+(self.cards.length-index)+';"><div><span class="oxy-cs-badge" style="background:'+colors.badgeLight+";color:"+colors.text+'">'+card.badge+'</span><h4 class="oxy-cs-title">'+card.title+'</h4><p class="oxy-cs-desc">'+card.description+'</p></div><div class="oxy-cs-footer"><span>Click to stack next</span><span>SOLANA WEB3</span></div></div>'}).join(""),this.el.querySelectorAll(".oxy-cs-card").forEach(function(node){node.addEventListener("click",function(){self.swap()})})},CardStack.prototype.updatePositions=function(){var self=this,nodesByCardId={};this.el.querySelectorAll(".oxy-cs-card").forEach(function(n){nodesByCardId[n.getAttribute("data-id")]=n}),this.cards.forEach(function(card,index){var node=nodesByCardId[card.id];node&&(node.style.top=index*-10+"px",node.style.transform="scale("+(1-index*.05)+")",node.style.zIndex=self.cards.length-index)})},new CardStack(document.getElementById("card-stack"),DEFAULT_CARDS)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant pile de cartes empilées (card stack) autonome en HTML/CSS/JS vanilla, sans dépendance, inspiré d'une pile de cartes/badges façon Apple Wallet. Plusieurs cartes rectangulaires arrondies sont empilées les unes sur les autres avec un léger décalage vertical vers le haut et une réduction d'échelle progressive pour chaque carte plus profonde dans la pile (effet de profondeur), chacune ayant un badge coloré, un titre, une description tronquée sur 2 lignes maximum, et un pied de carte avec texte d'aide. Au clic sur n'importe quelle carte (généralement celle du dessus, visible), la première carte de la pile doit passer en dernière position (rotation de pile), ce qui recalcule dynamiquement la position, l'échelle et l'ordre d'empilement (z-index) de toutes les cartes avec une transition animée fluide de type spring. Respecte prefers-reduced-motion (dans ce cas, les transitions peuvent être quasi instantanées). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-card-stack-p2.txt

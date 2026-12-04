@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Bucket — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-bucket-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Bucket
 # id : AlphaKorner/uselayouts-bucket
 # catégorie : cartes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'uselayouts, une trémie en verre qui projette des puces de fonctionnalités les unes après les autres, comme un panier de réception. Le verre (l'entonnoir et le bac de réception) doit être recréé en CSS pur avec des dégradés, un clip-path en trapèze et un reflet spéculaire diagonal, sans aucune image externe. Une seule puce (icône + titre + description) est visible à la fois : elle tombe dans le bac avec un fondu et une mise à l'échelle, patiente environ 1,5 seconde, puis s'efface vers le bas pour laisser place à la puce suivante, en boucle infinie sur 4 éléments. Respecte prefers-reduced-motion (dans ce cas, on bascule simplement le contenu sans animation d'entrée/sortie). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -38,11 +46,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var ITEMS=[{title:"Pr\xEAt pour la production",desc:"Enti\xE8rement typ\xE9 et test\xE9",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5l-8-3Z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>'},{title:"Mouvement fluide",desc:"Optimisations 60 im/s int\xE9gr\xE9es",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" stroke-linejoin="round"/></svg>'},{title:"Accessible",desc:"Fonctionne parfaitement pour tous",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/><path d="M12 11v6M9 14h6" stroke-linecap="round"/></svg>'},{title:"Design moderne",desc:"Pens\xE9 pour une finition haut de gamme",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2L12 2Z" stroke-linejoin="round"/></svg>'}],zone=document.getElementById("usl-bk-chip-zone"),belowTitle=document.getElementById("usl-bk-below-title"),reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,idx=0;function buildChip(item){var el=document.createElement("div");return el.className="usl-bk-chip usl-bk-enter",el.innerHTML='<span class="usl-bk-chip-icon">'+item.icon+'</span><span class="usl-bk-chip-text"><strong>'+item.title+"</strong><span>"+item.desc+"</span></span>",el}function cycle(){var item=ITEMS[idx];belowTitle.textContent=item.title;var chip=buildChip(item);if(zone.appendChild(chip),reduceMotion){chip.classList.remove("usl-bk-enter"),chip.classList.add("usl-bk-rest"),setTimeout(function(){chip.remove(),idx=(idx+1)%ITEMS.length,cycle()},1600);return}requestAnimationFrame(function(){requestAnimationFrame(function(){chip.classList.remove("usl-bk-enter"),chip.classList.add("usl-bk-rest")})}),setTimeout(function(){chip.classList.remove("usl-bk-rest"),chip.classList.add("usl-bk-exit"),setTimeout(function(){chip.remove(),idx=(idx+1)%ITEMS.length,cycle()},500)},1500)}cycle()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'uselayouts, une trémie en verre qui projette des puces de fonctionnalités les unes après les autres, comme un panier de réception. Le verre (l'entonnoir et le bac de réception) doit être recréé en CSS pur avec des dégradés, un clip-path en trapèze et un reflet spéculaire diagonal, sans aucune image externe. Une seule puce (icône + titre + description) est visible à la fois : elle tombe dans le bac avec un fondu et une mise à l'échelle, patiente environ 1,5 seconde, puis s'efface vers le bas pour laisser place à la puce suivante, en boucle infinie sur 4 éléments. Respecte prefers-reduced-motion (dans ce cas, on bascule simplement le contenu sans animation d'entrée/sortie). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-bucket-p2.txt

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Dotmatrix — Hero Enterprise AI — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-dotmatrix-enterprise-hero-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Dotmatrix — Hero Enterprise AI
 # id : AlphaKorner/dotmatrix-enterprise-hero
 # catégorie : landing
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Hero enterprise : fond plein écran en grille de points animée (bruit organique, dégradé bleu nuit), navbar minimaliste, badge, titre, sous-titre et double CTA.
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -71,19 +79,5 @@
 <span class="ok-h26-btn__label">Contact Us</span>
 <span class="ok-h26-btn__icon">
 <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="#9CD0FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</span>
-</a>
-</div>
-</div>
-</div>
-</div>
-</section><script>(function(){"use strict";var canvas=document.getElementById("okH26DotCanvas"),ctx=canvas.getContext("2d"),container=canvas.parentElement,PARAMS={frequency:1.5,speed:2,cellSizeUi:10,gammaUi:3,paletteBiasUi:8,colors:["#01050f","#052054","#0b43a2"]};function mapLinear(v,inMin,inMax,outMin,outMax){if(inMax===inMin)return outMin;var t=(v-inMin)/(inMax-inMin);return outMin+t*(outMax-outMin)}function mapFrequency(ui){return mapLinear(ui,1,10,.3,6)}function mapSpeed(ui){return ui*.05}function mapCellSize(ui){return mapLinear(ui,1,100,6,60)}function mapGamma(ui){return mapLinear(ui,1,20,.5,8)}function mapPaletteBias(ui){return ui*.05}var frequency=mapFrequency(PARAMS.frequency),speed=mapSpeed(PARAMS.speed),gamma=mapGamma(PARAMS.gammaUi),paletteBias=mapPaletteBias(PARAMS.paletteBiasUi);function currentCellSizeUi(){var w=window.innerWidth;return w<=640?PARAMS.cellSizeUi*.7:w<=1024?PARAMS.cellSizeUi*.85:PARAMS.cellSizeUi}function hexToRgb(hex){return hex=hex.replace("#",""),[parseInt(hex.substring(0,2),16),parseInt(hex.substring(2,4),16),parseInt(hex.substring(4,6),16)]}var palette=PARAMS.colors.map(hexToRgb);function samplePalette(t){var n=palette.length;if(n===1)return palette[0];var scaled=t*(n-1),i0=Math.floor(scaled);i0<0&&(i0=0),i0>n-2&&(i0=n-2);var f=scaled-i0,c0=palette[i0],c1=palette[i0+1];return[c0[0]+(c1[0]-c0[0])*f,c0[1]+(c1[1]-c0[1])*f,c0[2]+(c1[2]-c0[2])*f]}function hsv2rgb(h,s,v){h=(h%1+1)%1;var i=Math.floor(h*6),f=h*6-i,p=v*(1-s),q=v*(1-f*s),t=v*(1-(1-f)*s),r,g,b;switch(i%6){case 0:r=v,g=t,b=p;break;case 1:r=q,g=v,b=p;break;case 2:r=p,g=v,b=t;break;case 3:r=p,g=q,b=v;break;case 4:r=t,g=p,b=v;break;default:r=v,g=p,b=q;break}return[r,g,b]}var permTable=(function(){for(var p=new Uint8Array(256),i=0;i<256;i++)p[i]=i;var seed=1337;function rand(){return seed=(seed*9301+49297)%233280,seed/233280}for(var i2=255;i2>0;i2--){var j=Math.floor(rand()*(i2+1)),tmp=p[i2];p[i2]=p[j],p[j]=tmp}for(var perm=new Uint8Array(512),i3=0;i3<512;i3++)perm[i3]=p[i3&255];return perm})();function fade(t){return t*t*t*(t*(t*6-15)+10)}function lerp(t,a,b){return a+t*(b-a)}function grad(hash,x,y,z){var h=hash&15,u=h<8?x:y,v=h<4?y:h===12||h===14?x:z;return((h&1)===0?u:-u)+((h&2)===0?v:-v)}function perlin3(x,y,z){var X=Math.floor(x)&255,Y=Math.floor(y)&255,Z=Math.floor(z)&255;x-=Math.floor(x),y-=Math.floor(y),z-=Math.floor(z);var u=fade(x),v=fade(y),w=fade(z),p=permTable,A=p[X]+Y,AA=p[A]+Z,AB=p[A+1]+Z,B=p[X+1]+Y,BA=p[B]+Z,BB=p[B+1]+Z;return lerp(w,lerp(v,lerp(u,grad(p[AA],x,y,z),grad(p[BA],x-1,y,z)),lerp(u,grad(p[AB],x,y-1,z),grad(p[BB],x-1,y-1,z))),lerp(v,lerp(u,grad(p[AA+1],x,y,z-1),grad(p[BA+1],x-1,y,z-1)),lerp(u,grad(p[AB+1],x,y-1,z-1),grad(p[BB+1],x-1,y-1,z-1))))}var dpr=Math.min(window.devicePixelRatio||1,2),cssW=0,cssH=0;function resize(){cssW=container.clientWidth||window.innerWidth,cssH=container.clientHeight||window.innerHeight,dpr=Math.min(window.devicePixelRatio||1,2),canvas.width=Math.max(1,Math.round(cssW*dpr)),canvas.height=Math.max(1,Math.round(cssH*dpr))}var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;function draw(timeMs){var w=canvas.width,h=canvas.height;if(!(w===0||h===0)){var cell=Math.max(1,mapCellSize(currentCellSizeUi()))*dpr,aspect=w/Math.max(h,1),t=reduceMotion?0:timeMs*.001*speed;ctx.fillStyle="#000000",ctx.fillRect(0,0,w,h);for(var cols=Math.ceil(w/cell),rows=Math.ceil(h/cell),cy=0;cy<rows;cy++)for(var cx=0;cx<cols;cx++){var px=(cx+.5)*cell,py=(cy+.5)*cell,u=(px/w-.5)*aspect+.5,v=py/h-.5+.5,n=perlin3(u*frequency*3,v*frequency*3,t),hue=Math.abs(n),rgbNoise=hsv2rgb(hue,1,1),gray=.3*rgbNoise[0]+.59*rgbNoise[1]+.11*rgbNoise[2];gray=Math.pow(Math.max(gray,1e-4),gamma);var g2=Math.min(1,Math.max(0,gray+paletteBias)),radius=g2*.5*cell;if(!(radius<.4)){var col=samplePalette(g2);ctx.beginPath(),ctx.fillStyle="rgb("+(col[0]|0)+","+(col[1]|0)+","+(col[2]|0)+")",ctx.arc(px,py,radius,0,Math.PI*2),ctx.fill()}}}}var rafId=null;function loop(ts){draw(ts),reduceMotion||(rafId=requestAnimationFrame(loop))}function start(){resize(),rafId&&cancelAnimationFrame(rafId),reduceMotion?draw(0):rafId=requestAnimationFrame(loop)}var resizeTimer=null;window.addEventListener("resize",function(){clearTimeout(resizeTimer),resizeTimer=setTimeout(start,120)}),typeof ResizeObserver<"u"&&new ResizeObserver(function(){clearTimeout(resizeTimer),resizeTimer=setTimeout(start,120)}).observe(container),start()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Hero enterprise : fond plein écran en grille de points animée (bruit organique, dégradé bleu nuit), navbar minimaliste, badge, titre, sous-titre et double CTA.
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-dotmatrix-enterprise-hero-p2.txt

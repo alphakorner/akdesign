@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Carte de réservation double panneau — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-bag-contact1-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Carte de réservation double panneau
 # id : AlphaKorner/bag-contact1
 # catégorie : formulaires
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une carte de réservation centrée sur la page, divisée en deux panneaux (empilés en mobile, côte à côte dès 768px) dans un cadre noir aux coins arrondis. Le panneau gauche (fond très sombre) contient un logo dans un cercle, le nom de la marque et le titre du rendez-vous, une liste de détails avec icônes (durée, type d'appel, horaire, fuseau) qui apparaissent en cascade au chargement, et un bouton "Set Call Setting" en bas. Le panneau droit (fond blanc, léger retrait avec marge) est un formulaire avec un en-tête (titre + bouton fermer), des champs nom/email, un textarea avec compteur de caractères live, un groupe de deux choix façon radio custom (cercle avec point intérieur animé qui bascule au clic), un texte légal avec liens soulignés, puis un pied de formulaire avec mention d'annulation gratuite et deux boutons (Reset, Schedule Now). Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -54,17 +62,5 @@
 <div class="bag-footer">
 <span class="bag-footer-note">24 hours free cancellation</span>
 <div class="bag-footer-actions">
-<button type="button" class="bag-btn bag-btn-reset" id="bag-reset">Reset</button>
-<button type="submit" class="bag-btn bag-btn-submit">Schedule Now</button>
-</div>
-</div>
-</form>
-</div>
-</section><script>(function(){var calendarSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',videoSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg>',clockSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',globeSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>',details=[{icon:clockSvg,label:"60 minutes one-on-one session"},{icon:videoSvg,label:"Video Call (Google Meet)"},{icon:calendarSvg,label:"2:00 PM - 3:00 PM Tuesday, Feb 20, 2025"},{icon:globeSvg,label:"GMT +7"}],left=document.getElementById("bag-left"),logoSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>',itemsHtml='<div class="bag-item" style="animation-delay:0s;"><div class="bag-logo-circle">'+logoSvg+'</div></div><div class="bag-item bag-brand" style="animation-delay:.06s;"><p>Bag\\Ui - by Anelka</p><h2>Interview - Product Designer</h2></div><div class="bag-details">'+details.map(function(d,i){return'<div class="bag-item bag-detail" style="animation-delay:'+(.15+i*.06)+'s;">'+d.icon+"<span>"+d.label+"</span></div>"}).join("")+'</div><button type="button" class="bag-set-btn bag-item" style="animation-delay:.4s;">Set Call Setting</button>';left.innerHTML=itemsHtml;var textarea=document.getElementById("bag-message"),charCount=document.getElementById("bag-char-count");textarea.addEventListener("input",function(){charCount.textContent=textarea.value.length+"/200"});var radios=document.querySelectorAll(".bag-radio-label");radios.forEach(function(label){label.addEventListener("click",function(){radios.forEach(function(l){l.querySelector(".bag-radio-dot").classList.remove("checked")}),label.querySelector(".bag-radio-dot").classList.add("checked")})}),document.getElementById("bag-reset").addEventListener("click",function(){document.querySelectorAll(".bag-right input, .bag-right textarea").forEach(function(el){el.value=""}),charCount.textContent="0/200",radios.forEach(function(l,i){l.querySelector(".bag-radio-dot").classList.toggle("checked",i===0)})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une carte de réservation centrée sur la page, divisée en deux panneaux (empilés en mobile, côte à côte dès 768px) dans un cadre noir aux coins arrondis. Le panneau gauche (fond très sombre) contient un logo dans un cercle, le nom de la marque et le titre du rendez-vous, une liste de détails avec icônes (durée, type d'appel, horaire, fuseau) qui apparaissent en cascade au chargement, et un bouton "Set Call Setting" en bas. Le panneau droit (fond blanc, léger retrait avec marge) est un formulaire avec un en-tête (titre + bouton fermer), des champs nom/email, un textarea avec compteur de caractères live, un groupe de deux choix façon radio custom (cercle avec point intérieur animé qui bascule au clic), un texte légal avec liens soulignés, puis un pied de formulaire avec mention d'annulation gratuite et deux boutons (Reset, Schedule Now). Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-bag-contact1-p2.txt

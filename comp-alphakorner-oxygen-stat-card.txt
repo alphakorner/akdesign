@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Carte de métrique avec tendance — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-stat-card-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Carte de métrique avec tendance
 # id : AlphaKorner/oxygen-stat-card
 # catégorie : cartes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant carte de métrique (stat card) autonome (HTML/CSS/JS vanilla, sans dépendance) affichant en haut un libellé et une icône optionnelle alignés sur la même ligne, et en bas la valeur principale en grand à gauche avec un badge de variation (pourcentage ou montant, avec icône flèche haut/bas et fond teinté vert ou rouge) aligné à droite. Le badge de tendance doit être un sous-composant réutilisable indépendamment. Fournis un explorateur permettant de modifier le libellé, la valeur, la variation, le sens de la tendance et la présence de l'icône en direct, ainsi qu'une grille de 6 cartes de métriques différentes (avec et sans tendance, positive et négative) illustrant un tableau de bord de portefeuille crypto.
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -40,12 +48,5 @@
 <h2>Grille de métriques</h2>
 <div class="reui-grid-3" id="grid-cards"></div>
 </div>
-</div><script>(function(){"use strict";var UP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',DOWN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>',ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>';function trendBadge(trend,text){var isUp=trend==="up";return'<span class="oxy-trend '+(isUp?"oxy-trend-up":"oxy-trend-down")+'">'+(isUp?UP:DOWN)+"<span>"+text+"</span></span>"}function statCard(opts){var html='<div class="oxy-stat-top"><span class="oxy-stat-label">'+opts.label+"</span>";return opts.icon&&(html+='<span class="oxy-stat-icon">'+ICON+"</span>"),html+='</div><div class="oxy-stat-bottom"><span class="oxy-stat-value">'+opts.value+"</span>",opts.change&&(html+=trendBadge(opts.trend||"up",opts.change)),html+="</div>",html}function render(){var label=document.getElementById("ctl-label").value,value=document.getElementById("ctl-value").value,change=document.getElementById("ctl-change").value,trend=document.getElementById("ctl-trend").value,icon=document.getElementById("ctl-icon").checked;document.getElementById("live-card").innerHTML=statCard({label,value,change,trend,icon})}["ctl-label","ctl-value","ctl-change"].forEach(function(id){document.getElementById(id).addEventListener("input",render)}),["ctl-trend","ctl-icon"].forEach(function(id){document.getElementById(id).addEventListener("change",render)}),render();var demoCards=[{label:"Portfolio Value",value:"$18,204.55",change:"+2.4%",trend:"up",icon:!0},{label:"24h Volume",value:"$942.1K",change:"-1.8%",trend:"down",icon:!0},{label:"Active Positions",value:"7",icon:!1},{label:"Total Staked",value:"312.5 SOL",change:"+0.6%",trend:"up",icon:!0},{label:"Unrealized PnL",value:"-$412.90",change:"-3.2%",trend:"down",icon:!0},{label:"Liquidity Pools",value:"3",icon:!1}],grid=document.getElementById("grid-cards");demoCards.forEach(function(c){var el=document.createElement("div");el.className="oxy-stat-card",el.innerHTML=statCard(c),grid.appendChild(el)})})();
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant carte de métrique (stat card) autonome (HTML/CSS/JS vanilla, sans dépendance) affichant en haut un libellé et une icône optionnelle alignés sur la même ligne, et en bas la valeur principale en grand à gauche avec un badge de variation (pourcentage ou montant, avec icône flèche haut/bas et fond teinté vert ou rouge) aligné à droite. Le badge de tendance doit être un sous-composant réutilisable indépendamment. Fournis un explorateur permettant de modifier le libellé, la valeur, la variation, le sens de la tendance et la présence de l'icône en direct, ainsi qu'une grille de 6 cartes de métriques différentes (avec et sans tendance, positive et négative) illustrant un tableau de bord de portefeuille crypto.
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-stat-card-p2.txt

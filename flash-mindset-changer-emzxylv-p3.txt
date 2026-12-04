@@ -1,0 +1,157 @@
+# AK DESIGN — SITE FLASH Thumbnails That Convert — PARTIE 3/13 (suite directe de flash-mindset-changer-emzxylv-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+            },
+            animation: {
+              'infinite-scroll': 'infinite-scroll 40s linear infinite',
+              'infinite-scroll-slow': 'infinite-scroll 80s linear infinite',
+              'reverse-infinite-scroll': 'reverse-infinite-scroll 40s linear infinite',
+              'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'gradient-x': 'gradient-x 3s ease infinite',
+              'float': 'float 3s ease-in-out infinite',
+              'stagger-slide': 'staggerSlide 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards',
+            },
+            keyframes: {
+              'infinite-scroll': {
+                from: { transform: 'translateX(0)' },
+                to: { transform: 'translateX(-100%)' },
+              },
+              'reverse-infinite-scroll': {
+                from: { transform: 'translateX(-100%)' },
+                to: { transform: 'translateX(0)' },
+              },
+              fadeInUp: {
+                from: { opacity: '0', transform: 'translateY(20px)' },
+                to: { opacity: '1', transform: 'translateY(0)' },
+              },
+              staggerSlide: {
+                from: { opacity: '0', transform: 'translateY(20px) scale(0.95)' },
+                to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+              },
+              'gradient-x': {
+                '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-5px)' },
+              }
+            }
+          }
+        }
+      }
+
+// ----------------------------------------------------------------------
+// DATA & CONSTANTS (from constants.tsx)
+// ----------------------------------------------------------------------
+const NAV_LINKS = [
+  { label: 'Home', href: '#' },
+  { label: 'Project', href: '#thumbnail-row' },
+  { label: 'About', href: '#profile-card' },
+  { label: 'Testimonial', href: '#testimonials' },
+  { label: 'Users Say', href: '#social-proof' },
+  { label: 'Strategy', href: '#process' },
+  { label: 'FAQ', href: '#faq' },
+];
+
+const THUMBNAILS = [
+  "https://i.pinimg.com/736x/2b/85/27/2b85278f384a0c06819c51a7fd693d5e.jpg",
+  "https://i.pinimg.com/736x/a4/ce/60/a4ce6029b65f0b269516d9f9e2ec3365.jpg",
+  "https://i.pinimg.com/736x/c4/38/2d/c4382d4be5a9deb03cc56fef6d05b4fc.jpg",
+  "https://i.pinimg.com/736x/64/d6/10/64d6105aeb0944fc416eafaa0fec5315.jpg",
+  "https://i.pinimg.com/474x/97/1d/e4/971de4641909c141ef896bc30f69b1ab.jpg",
+  "https://i.pinimg.com/736x/4a/e0/c5/4ae0c57f9eb3cc9662806f26a4bf8202.jpg",
+  "https://i.pinimg.com/736x/ab/c3/ac/abc3ac0001bb2425a96c01919c6a42c3.jpg",
+  "https://i.pinimg.com/736x/c5/43/ee/c543ee33e318faebeb1b8e0812d9f9c0.jpg",
+  "https://i.pinimg.com/736x/b6/fc/50/b6fc50ee32bc39c4881e3d2450b5a401.jpg",
+  "https://i.pinimg.com/736x/d6/88/26/d68826fb7a93747dd8d5432019e85306.jpg",
+  "https://i.pinimg.com/736x/99/d3/4f/99d34fc76703d81c867bb18a404846e4.jpg",
+  "https://i.pinimg.com/736x/ab/03/a9/ab03a93193bc200a78624c5ef44f2d33.jpg",
+  "https://i.pinimg.com/736x/a2/2e/a5/a22ea56a662f94c3e5ea8e48dca2203a.jpg",
+  "https://i.pinimg.com/736x/a5/5d/5a/a55d5af061f601fa42314959413dd2aa.jpg",
+  "https://i.pinimg.com/736x/38/7c/b3/387cb3e765143db75eae932ead311223.jpg",
+  "https://i.pinimg.com/1200x/95/3e/4b/953e4b77e9191cf4c72f3a3ef20fee22.jpg",
+  "https://i.pinimg.com/736x/a0/b3/6a/a0b36a2e0c7b715b96e64644fc16f4ea.jpg",
+  "https://i.pinimg.com/736x/e5/e4/11/e5e411da52e9746c7a288e0b17e9883f.jpg",
+  "https://i.pinimg.com/736x/43/ac/5d/43ac5d15b557178848c1ef74340937df.jpg",
+  "https://i.pinimg.com/736x/0b/28/5a/0b285ac26896c462c15d595faa86879d.jpg"
+].map((src, idx) => ({ id: `thumb-${idx}`, src, alt: `Thumbnail ${idx + 1}` }));
+
+const FAQS = [
+  { question: "What software do you use?", answer: "I design everything manually in Adobe Photoshop. I may use AI for generating specific assets or backgrounds, but the composition and retouching are 100% human-crafted for maximum quality." },
+  { question: "What is your turnaround time?", answer: "For single orders, the standard turnaround is 24-48 hours. I prioritize quality to ensure your CTR actually sees a real boost." },
+  { question: "Do you offer A/B testing variations?", answer: "Yes! High-tier packages and custom bundles include alternate versions for A/B testing, focusing on different psychological hooks or color palettes." },
+  { question: "Do you provide the source files (PSD)?", answer: "Yes, source files are available upon request. While high-tier retainers include them by default, they can be added to any project for a small fee to ensure you have full control over your creative assets." },
+  { question: "What niches do you specialize in?", answer: "I work across all major YouTube sectors including Gaming, Finance, Tech, Storytelling, and Lifestyle. My strategy-first approach allows me to adapt to any audience's specific psychological triggers." }
+];
+
+const TESTIMONIALS_DATA = [
+  { id: 1, name: "JackOnTheBox", username: "@JackOnTheBox", avatar: "https://yt3.googleusercontent.com/ytc/AIdro_k6-e6J5b5t5F6x3F5x5x5x5x5x5x5x5x5x5=s160-c-k-c0x00ffffff-no-rj", text: "Top work!\nReally nice work bro:)*" },
+  { id: 2, name: "Alenka Trogrlić", username: "@alenkatrogrlic", avatar: "https://randomuser.me/api/portraits/women/44.jpg", text: "This is nice !!! I like it a lot.\nWhat is your Paypal?" },
+  { id: 3, name: "Andrej Bohinc", username: "@andrejbohinc", avatar: "https://randomuser.me/api/portraits/men/32.jpg", text: "BROOOOOOOOO that looks good\nThank you so much dude" },
+  { id: 4, name: "Obafemi Awodesu", username: "@obafemi", avatar: "https://randomuser.me/api/portraits/men/85.jpg", text: "I like it. What is your Paypal?" },
+  { id: 5, name: "Sarah Jenkins", username: "@sarahj_creatives", avatar: "https://randomuser.me/api/portraits/women/65.jpg", text: "The CTR on my videos went up by 5% instantly. Crazy stuff." },
+  { id: 6, name: "Mike Chen", username: "@mikechentv", avatar: "https://randomuser.me/api/portraits/men/22.jpg", text: "Best investment for my channel this year. Highly recommended." }
+];
+
+const PRICING_TIERS = [
+  {
+    name: "Standard Pilot", price: "$75", period: "/design", description: "Perfect for testing high-fidelity quality.",
+    features: ["Custom Strategy Audit", "High-End Retouching", "2 Revision Cycles", "24-48h Delivery"], cta: "Book Pilot",
+  },
+  {
+    name: "Dominance Bundle", price: "$600", period: "/10 units", description: "Our most requested high-volume package.",
+    features: ["Everything in Pilot", "Unlimited Revisions", "A/B Testing Variations", "Priority Rendering Queue", "20% Cost Efficiency"], highlight: true, badge: "MOST POPULAR", cta: "Secure Bundle",
+  },
+  {
+    name: "Empire Retainer", price: "$2,500", period: "/mo", description: "The ultimate weapon for daily channels.",
+    features: ["Unlimited Designs", "Guaranteed 24h Turnaround", "Direct VIP WhatsApp Access", "Monthly Growth Consulting", "Asset Library Storage"], cta: "Join Waitlist",
+  }
+];
+
+// ----------------------------------------------------------------------
+// COMPONENTS
+// ----------------------------------------------------------------------
+
+const { useState, useEffect, useRef } = React;
+
+// --- SecurityLayer.tsx ---
+const SecurityLayer = () => {
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+  const [isAdBlockerDetected, setIsAdBlockerDetected] = useState(false);
+
+  useEffect(() => {
+    // 1. Disable Right-Click
+    const handleContextMenu = (e) => {
+      e.preventDefault();
+      triggerToast('Security: Right-click is restricted.');
+    };
+
+    // 2. Disable Text Selection
+    const handleCopy = (e) => {
+      e.preventDefault();
+      triggerToast('Security: Content copying is restricted.');
+    };
+
+    const handleSelectStart = (e) => {
+      e.preventDefault();
+    };
+
+    document.body.style.userSelect = 'none';
+    document.body.style.webkitUserSelect = 'none';
+
+    // 3. Disable DevTools keys
+    const handleKeyDown = (e) => {
+      const isF12 = e.key === 'F12';
+      const isInspect = (e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j');
+      const isViewSource = (e.ctrlKey || e.metaKey) && (e.key === 'U' || e.key === 'u');
+      const isSelectElement = (e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'C' || e.key === 'c');
+      const isCopy = (e.ctrlKey || e.metaKey) && (e.key === 'C' || e.key === 'c');
+      const isCut = (e.ctrlKey || e.metaKey) && (e.key === 'X' || e.key === 'x');
+      const isPrint = (e.ctrlKey || e.metaKey) && (e.key === 'P' || e.key === 'p');
+
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p4.txt

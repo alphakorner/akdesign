@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Resizable — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-resizable-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Resizable
 # id : AlphaKorner/reui-resizable
 # catégorie : conteneurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -53,36 +61,5 @@
 <div class="demo-card reui-variant-block" data-variant-name="Header / contenu (vertical)">
 <h3>Header / contenu (vertical)</h3>
 <div class="reui-variant-demo" style="width:100%;"><div class="demo-frame" id="demoHeader" style="min-height:300px;"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Header / contenu</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Trois panneaux imbriqués">
-<h3>Trois panneaux imbriqués</h3>
-<div class="reui-variant-demo" style="width:100%;"><div class="demo-frame" id="demoNested" style="min-height:280px;"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Trois panneaux</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="demo-card reui-variant-block" data-variant-name="Poignée pilule">
-<h3>Poignée "pilule"</h3>
-<div class="reui-variant-demo" style="width:100%;"><div class="demo-frame" id="demoPill" style="min-height:220px;"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Poignée pilule</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</section>
-<footer class="note">@ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</footer>
-</div><script>(function(){"use strict";var GRIP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg>';function buildResizable(container,opts){opts=opts||{};var orientation=opts.orientation||"horizontal",panels=opts.panels||[],withHandle=!!opts.withHandle,pill=!!opts.pill;container.innerHTML="";var group=document.createElement("div");group.className="reui-resizable-group",group.setAttribute("data-orientation",orientation),container.appendChild(group);var sizes=panels.map(function(p){return p.defaultSize}),mins=panels.map(function(p){return p.minSize!=null?p.minSize:10}),panelEls=[];function renderSizes(){panelEls.forEach(function(el,i){el.style.flex="0 0 "+sizes[i]+"%"})}panels.forEach(function(p,i){var panelEl=document.createElement("div");if(panelEl.className="reui-resizable-panel",panelEl.innerHTML='<div class="cell"><span>'+p.content+"</span></div>",group.appendChild(panelEl),panelEls.push(panelEl),i<panels.length-1){var handle=document.createElement("div");handle.className="reui-resizable-handle"+(pill?" pill-handle":""),handle.tabIndex=0,withHandle&&!pill&&(handle.innerHTML='<div class="handle-icon">'+GRIP_SVG+"</div>"),group.appendChild(handle),attachDrag(handle,i)}}),renderSizes();function attachDrag(handle,leftIndex){var dragging=!1,startPos=0,startSizes=[],groupRect;function pointerDown(e){dragging=!0,groupRect=group.getBoundingClientRect(),startPos=orientation==="horizontal"?e.touches?e.touches[0].clientX:e.clientX:e.touches?e.touches[0].clientY:e.clientY,startSizes=sizes.slice(),document.body.style.userSelect="none",window.addEventListener("mousemove",pointerMove),window.addEventListener("mouseup",pointerUp),window.addEventListener("touchmove",pointerMove,{passive:!1}),window.addEventListener("touchend",pointerUp),e.preventDefault()}function pointerMove(e){if(dragging){var pos=orientation==="horizontal"?e.touches?e.touches[0].clientX:e.clientX:e.touches?e.touches[0].clientY:e.clientY,total=orientation==="horizontal"?groupRect.width:groupRect.height,deltaPct=(pos-startPos)/total*100,newLeft=startSizes[leftIndex]+deltaPct,newRight=startSizes[leftIndex+1]-deltaPct,minLeft=mins[leftIndex],minRight=mins[leftIndex+1];newLeft<minLeft&&(newRight-=minLeft-newLeft,newLeft=minLeft),newRight<minRight&&(newLeft-=minRight-newRight,newRight=minRight),!(newLeft<0||newRight<0)&&(sizes[leftIndex]=newLeft,sizes[leftIndex+1]=newRight,renderSizes(),e.cancelable&&e.preventDefault())}}function pointerUp(){dragging=!1,document.body.style.userSelect="",window.removeEventListener("mousemove",pointerMove),window.removeEventListener("mouseup",pointerUp),window.removeEventListener("touchmove",pointerMove),window.removeEventListener("touchend",pointerUp)}handle.addEventListener("mousedown",pointerDown),handle.addEventListener("touchstart",pointerDown,{passive:!1}),handle.addEventListener("keydown",function(e){var step=2;e.key==="ArrowLeft"||e.key==="ArrowUp"?(sizes[leftIndex]=Math.max(mins[leftIndex],sizes[leftIndex]-step),sizes[leftIndex+1]=Math.min(100,sizes[leftIndex+1]+step),renderSizes(),e.preventDefault()):(e.key==="ArrowRight"||e.key==="ArrowDown")&&(sizes[leftIndex+1]=Math.max(mins[leftIndex+1],sizes[leftIndex+1]-step),sizes[leftIndex]=Math.min(100,sizes[leftIndex]+step),renderSizes(),e.preventDefault())})}}var playFrame=document.getElementById("playgroundFrame"),ctrlOrientation=document.getElementById("ctrlOrientation"),ctrlHandle=document.getElementById("ctrlHandle"),ctrlPanel3=document.getElementById("ctrlPanel3");function rebuildPlayground(){var panels=ctrlPanel3.checked?[{content:"Panneau A",defaultSize:33,minSize:15},{content:"Panneau B",defaultSize:34,minSize:15},{content:"Panneau C",defaultSize:33,minSize:15}]:[{content:"Panneau A",defaultSize:50,minSize:15},{content:"Panneau B",defaultSize:50,minSize:15}];buildResizable(playFrame,{orientation:ctrlOrientation.value,panels,withHandle:ctrlHandle.checked})}[ctrlOrientation,ctrlHandle,ctrlPanel3].forEach(function(el){el.addEventListener("change",rebuildPlayground)}),rebuildPlayground(),buildResizable(document.getElementById("demoSidebar"),{orientation:"horizontal",withHandle:!0,panels:[{content:"Sidebar",defaultSize:25,minSize:15},{content:"Contenu",defaultSize:75,minSize:30}]}),buildResizable(document.getElementById("demoHeader"),{orientation:"vertical",withHandle:!0,panels:[{content:"En-t\xEAte",defaultSize:25,minSize:15},{content:"Contenu",defaultSize:75,minSize:30}]}),buildResizable(document.getElementById("demoNested"),{orientation:"horizontal",withHandle:!0,panels:[{content:"Panel A",defaultSize:35,minSize:15},{content:"Panel B",defaultSize:35,minSize:15},{content:"Panel C",defaultSize:30,minSize:15}]}),buildResizable(document.getElementById("demoPill"),{orientation:"horizontal",pill:!0,panels:[{content:"Un",defaultSize:50,minSize:15},{content:"Deux",defaultSize:50,minSize:15}]});var root=document.documentElement,btn=document.getElementById("themeToggle");try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}btn.addEventListener("click",function(){var next=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn2){var block=btn2.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn2.textContent;btn2.textContent="\u2713 Copi\xE9 !",btn2.classList.add("copied"),setTimeout(function(){btn2.textContent=old,btn2.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-resizable-p2.txt

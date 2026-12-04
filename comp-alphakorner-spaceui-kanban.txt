@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Tableau Kanban — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-kanban-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Tableau Kanban
 # id : AlphaKorner/spaceui-kanban
 # catégorie : conteneurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant tableau Kanban autonome (HTML/CSS/JS vanilla, sans dépendance, sans dnd-kit) inspiré d'un design system shadcn/spaceui. Il doit gérer : plusieurs colonnes (À faire / En cours / Terminé) réordonnables en glissant leur en-tête, des cartes glissables au pointeur (Pointer Events) qui peuvent être déposées dans une autre colonne ou à une autre position dans la même colonne avec un emplacement fantôme (placeholder) indiquant le point d'insertion, une carte désactivée qui ne peut pas être déplacée, des étiquettes de priorité colorées et un avatar d'assigné sur chaque carte, un compteur de cartes par colonne et un état de colonne vide. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -22,55 +30,5 @@
 <p>Port HTML/CSS/JS autonome d'un tableau Kanban <code>su/kanban.tsx</code> — colonnes glissables, cartes réordonnables entre colonnes, poignée dédiée, carte désactivée et emplacement fantôme d'insertion, sans dépendance (dnd-kit remplacé par des Pointer Events).</p>
 </div>
 <div class="reui-section">
-<h2>Tableau interactif</h2>
-<p class="reui-section-desc">Glissez une carte par sa poignée (⋮⋮) vers une autre colonne ou position. Glissez l'en-tête d'une colonne pour réordonner les colonnes.</p>
-<div class="reui-panel">
-<div class="su-kanban" id="su-kanban-board"></div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Cas d'usage</h2>
-<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
-<div class="reui-grid-3" id="cas-usage-grid">
-<div class="reui-panel reui-variant-block" data-variant-name="Étiquettes de priorité"><div class="reui-mini-label">Étiquettes de priorité</div>
-<div class="reui-variant-demo" style="width:100%;">
-<div class="su-kanban-card" style="cursor:default;">
-<div class="su-kanban-card-title">Refonte de la landing</div>
-<div class="su-kanban-card-meta"><span class="su-kanban-tag tag-high">Urgent</span><span class="su-kanban-avatar">BJ</span></div>
-</div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Étiquettes de priorité</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-panel reui-variant-block" data-variant-name="Carte désactivée"><div class="reui-mini-label">Carte désactivée</div>
-<div class="reui-variant-demo" style="width:100%;">
-<div class="su-kanban-card" data-disabled="true" style="cursor:not-allowed;">
-<div class="su-kanban-card-title">Bloquée en attente client</div>
-<div class="su-kanban-card-meta"><span class="su-kanban-tag tag-med">En pause</span><span class="su-kanban-avatar">YB</span></div>
-</div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Carte désactivée</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-panel reui-variant-block" data-variant-name="Colonne vide"><div class="reui-mini-label">Colonne vide</div>
-<div class="reui-variant-demo" style="width:100%;"><div class="su-kanban-empty">Aucune tâche — glissez une carte ici</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Colonne vide</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
-</div><script>(function(){"use strict";var COL_LABELS={todo:"\xC0 faire",doing:"En cours",done:"Termin\xE9"},colOrder=["todo","doing","done"],columns={todo:[{id:"t1",title:"Maquette page tarifs",tag:"med",avatar:"BJ",disabled:!1},{id:"t2",title:"R\xE9diger le contenu SEO",tag:"low",avatar:"YB",disabled:!1},{id:"t3",title:"Int\xE9grer le paiement Stripe",tag:"high",avatar:"BJ",disabled:!1}],doing:[{id:"t4",title:"Corriger le responsive mobile",tag:"high",avatar:"BJ",disabled:!1},{id:"t5",title:"Revue du client Alsa Services",tag:"med",avatar:"YB",disabled:!0}],done:[{id:"t6",title:"D\xE9ployer sur Cloudflare",tag:"low",avatar:"BJ",disabled:!1}]},TAG_LABEL={low:"Faible",med:"Moyen",high:"Urgent"},DOTS_SVG='<svg class="su-kanban-dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="6" r="0.6"/><circle cx="9" cy="12" r="0.6"/><circle cx="9" cy="18" r="0.6"/><circle cx="15" cy="6" r="0.6"/><circle cx="15" cy="12" r="0.6"/><circle cx="15" cy="18" r="0.6"/></svg>',board=document.getElementById("su-kanban-board");function findItem(id){for(var c=0;c<colOrder.length;c++)for(var list=columns[colOrder[c]],i=0;i<list.length;i++)if(list[i].id===id)return{col:colOrder[c],index:i,item:list[i]};return null}function cardEl(item){var el=document.createElement("div");return el.className="su-kanban-card",el.setAttribute("data-value",item.id),item.disabled&&el.setAttribute("data-disabled","true"),el.innerHTML='<div class="su-kanban-card-title">'+item.title+'</div><div class="su-kanban-card-meta"><span class="su-kanban-tag tag-'+item.tag+'">'+TAG_LABEL[item.tag]+'</span><span class="su-kanban-avatar">'+item.avatar+"</span></div>",el}function render(){board.innerHTML="",colOrder.forEach(function(colId){var list=columns[colId],colEl=document.createElement("div");colEl.className="su-kanban-col",colEl.setAttribute("data-col",colId);var head=document.createElement("div");head.className="su-kanban-col-head",head.innerHTML='<span class="su-kanban-col-title">'+DOTS_SVG+COL_LABELS[colId]+'</span><span class="su-kanban-count">'+list.length+"</span>",colEl.appendChild(head);var listEl=document.createElement("div");if(listEl.className="su-kanban-list",listEl.setAttribute("data-list",colId),list.length===0){var empty=document.createElement("div");empty.className="su-kanban-empty",empty.textContent="Aucune t\xE2che",listEl.appendChild(empty)}else list.forEach(function(item){listEl.appendChild(cardEl(item))});colEl.appendChild(listEl),board.appendChild(colEl),attachColumnDrag(head,colId)}),Array.prototype.forEach.call(board.querySelectorAll(".su-kanban-card"),function(card){attachCardDrag(card)})}function makeGhost(sourceEl){var rect=sourceEl.getBoundingClientRect(),ghost=sourceEl.cloneNode(!0);return ghost.className+=" su-kanban-ghost",ghost.style.width=rect.width+"px",ghost.style.left=rect.left+"px",ghost.style.top=rect.top+"px",document.body.appendChild(ghost),{el:ghost,offsetX:0,offsetY:0,rect}}function attachCardDrag(card){card.addEventListener("pointerdown",function(e){if(card.getAttribute("data-disabled")==="true")return;e.preventDefault();var id=card.getAttribute("data-value"),found=findItem(id);if(!found)return;var startRect=card.getBoundingClientRect(),grabX=e.clientX-startRect.left,grabY=e.clientY-startRect.top,ghost=document.createElement("div");ghost.className="su-kanban-card su-kanban-ghost",ghost.style.width=startRect.width+"px",ghost.innerHTML=card.innerHTML,document.body.appendChild(ghost),positionGhost(e.clientX,e.clientY);var placeholder=document.createElement("div");placeholder.className="su-kanban-placeholder",card.setAttribute("data-dragging","true"),card.style.display="none";var currentListEl=card.closest(".su-kanban-list");currentListEl.insertBefore(placeholder,card);function positionGhost(x,y){ghost.style.left=x-grabX+"px",ghost.style.top=y-grabY+"px"}function onMove(ev){positionGhost(ev.clientX,ev.clientY);var targetCol=elementFromPointClosest(ev.clientX,ev.clientY,".su-kanban-col");if(targetCol){Array.prototype.forEach.call(board.querySelectorAll(".su-kanban-col"),function(c){c.removeAttribute("data-over")}),targetCol.setAttribute("data-over","true");for(var listEl=targetCol.querySelector(".su-kanban-list"),cards=Array.prototype.filter.call(listEl.querySelectorAll(".su-kanban-card"),function(c){return c!==card}),before=null,i=0;i<cards.length;i++){var r=cards[i].getBoundingClientRect();if(ev.clientY<r.top+r.height/2){before=cards[i];break}}var empty=listEl.querySelector(".su-kanban-empty");empty&&empty.remove(),before?listEl.insertBefore(placeholder,before):listEl.appendChild(placeholder)}}function onUp(ev){window.removeEventListener("pointermove",onMove),window.removeEventListener("pointerup",onUp),ghost.remove(),Array.prototype.forEach.call(board.querySelectorAll(".su-kanban-col"),function(c){c.removeAttribute("data-over")});for(var destListEl=placeholder.closest(".su-kanban-list"),destCol=destListEl?destListEl.getAttribute("data-list"):found.col,siblingCards=Array.prototype.filter.call(destListEl?destListEl.querySelectorAll(".su-kanban-card"):[],function(c){return c!==card}),insertIndex=Array.prototype.indexOf.call(destListEl.children,placeholder),idx=0,i=0;i<destListEl.children.length&&destListEl.children[i]!==placeholder;i++)destListEl.children[i].classList.contains("su-kanban-card")&&idx++;placeholder.remove(),columns[found.col].splice(found.index,1),columns[destCol].splice(idx,0,found.item),card.style.display="",card.removeAttribute("data-dragging"),render()}window.addEventListener("pointermove",onMove),window.addEventListener("pointerup",onUp)})}function elementFromPointClosest(x,y,selector){for(var el=document.elementFromPoint(x,y);el&&!el.matches(selector);)el=el.parentElement;return el}function attachColumnDrag(head,colId){head.addEventListener("pointerdown",function(e){e.preventDefault();var colEl=head.closest(".su-kanban-col"),startRect=colEl.getBoundingClientRect(),grabX=e.clientX-startRect.left,ghost=colEl.cloneNode(!0);ghost.className="su-kanban-col su-kanban-ghost",ghost.style.width=startRect.width+"px",ghost.style.position="fixed",document.body.appendChild(ghost),ghost.style.top=startRect.top+"px",ghost.style.left=e.clientX-grabX+"px",colEl.style.opacity="0.35";function onMove(ev){ghost.style.left=ev.clientX-grabX+"px",ghost.style.top=startRect.top+"px";var overCol=elementFromPointClosest(ev.clientX,ev.clientY,".su-kanban-col");if(overCol&&overCol!==colEl){var overIdx=Array.prototype.indexOf.call(board.children,overCol),curIdx=colOrder.indexOf(colId),overColId=overCol.getAttribute("data-col"),overColIdx=colOrder.indexOf(overColId);overColIdx!==-1&&overColIdx!==curIdx&&(colOrder.splice(curIdx,1),colOrder.splice(overColIdx,0,colId),render(),colEl2Restore())}}function colEl2Restore(){var newColEl=board.querySelector('.su-kanban-col[data-col="'+colId+'"]');newColEl&&(newColEl.style.opacity="0.35")}function onUp(){window.removeEventListener("pointermove",onMove),window.removeEventListener("pointerup",onUp),ghost.remove();var finalColEl=board.querySelector('.su-kanban-col[data-col="'+colId+'"]');finalColEl&&(finalColEl.style.opacity="")}window.addEventListener("pointermove",onMove),window.addEventListener("pointerup",onUp)})}render();function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant tableau Kanban autonome (HTML/CSS/JS vanilla, sans dépendance, sans dnd-kit) inspiré d'un design system shadcn/spaceui. Il doit gérer : plusieurs colonnes (À faire / En cours / Terminé) réordonnables en glissant leur en-tête, des cartes glissables au pointeur (Pointer Events) qui peuvent être déposées dans une autre colonne ou à une autre position dans la même colonne avec un emplacement fantôme (placeholder) indiquant le point d'insertion, une carte désactivée qui ne peut pas être déplacée, des étiquettes de priorité colorées et un avatar d'assigné sur chaque carte, un compteur de cartes par colonne et un état de colonne vide. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-kanban-p2.txt

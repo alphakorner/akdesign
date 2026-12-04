@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Curseur règle graduée — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-tick-slider-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Curseur règle graduée
 # id : AlphaKorner/spaceui-tick-slider
 # catégorie : selecteurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de curseur autonome en HTML/CSS/JS vanilla, sans dépendance, dessiné comme une règle graduée plutôt qu'une piste pleine : un trait vertical par valeur possible (pas), les graduations correspondant à un multiple d'un intervalle « majeur » étant plus hautes que les autres, et les graduations à gauche ou égales à la valeur courante colorées différemment de celles à droite. Une pastille (poignée) flotte au-dessus, positionnée en pourcentage. Superpose un vrai `<input type=range>` totalement transparent (opacity:0) exactement à la même taille, pour conserver nativement le focus clavier, les flèches, et le support lecteur d'écran — la graduation dessinée n'est que visuelle (aria-hidden). Génère la fonction en JavaScript pour créer plusieurs instances avec des bornes, pas, intervalle majeur, unité et état désactivé différents, plus un affichage optionnel de la valeur numérique à droite. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -54,24 +62,5 @@
 </div><script type="text/plain" class="reui-variant-source"></script></div>
 </div>
 </div>
-</div><script>(function(){"use strict";function buildTickSlider(container,opts){var min=opts.min||0,max=opts.max,step=opts.step||1,majorEvery=opts.majorEvery||4,value=opts.value!==void 0?opts.value:min,unit=opts.unit||"",disabled=!!opts.disabled,wrap=document.createElement("div");wrap.className="su-tick"+(disabled?" disabled":"");var rail=document.createElement("div");rail.className="su-tick-rail";var marksWrap=document.createElement("div");marksWrap.className="su-tick-marks",marksWrap.setAttribute("aria-hidden","true");for(var count=Math.round((max-min)/step)+1,markEls=[],i=0;i<count;i++){var mark=document.createElement("span"),isMajor=i%majorEvery===0;mark.className="su-tick-mark "+(isMajor?"major":"minor"),marksWrap.appendChild(mark),markEls.push(mark)}var thumb=document.createElement("span");thumb.className="su-tick-thumb";var input=document.createElement("input");input.type="range",input.className="su-tick-input",input.min=String(min),input.max=String(max),input.step=String(step),input.value=String(value),input.disabled=disabled,input.setAttribute("aria-label",opts.label||"Curseur"),rail.appendChild(marksWrap),rail.appendChild(thumb),rail.appendChild(input),wrap.appendChild(rail);var valueEl=null;opts.showValue!==!1&&(valueEl=document.createElement("span"),valueEl.className="su-tick-value",wrap.appendChild(valueEl));function update(){var v=parseFloat(input.value),fraction=(v-min)/(max-min);markEls.forEach(function(mark2,i2){var markValue=min+i2*step;mark2.classList.toggle("active",markValue<=v)}),thumb.style.left="calc(14px + "+fraction+" * (100% - 28px))",valueEl&&(valueEl.innerHTML=Math.round(v)+(unit?'<span class="su-tick-unit">'+unit+"</span>":"")),opts.onChange&&opts.onChange(v)}input.addEventListener("input",update),update(),container.appendChild(wrap)}buildTickSlider(document.getElementById("tick1"),{min:0,max:20,step:1,majorEvery:4,value:6,label:"Nombre d'invit\xE9s"}),buildTickSlider(document.getElementById("tick2"),{min:0,max:100,step:5,majorEvery:2,value:65,unit:"%",label:"Volume"}),buildTickSlider(document.getElementById("tick3"),{min:0,max:12,step:1,majorEvery:3,value:4,unit:"km",disabled:!0,label:"Rayon de livraison"});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de curseur autonome en HTML/CSS/JS vanilla, sans dépendance, dessiné comme une règle graduée plutôt qu'une piste pleine : un trait vertical par valeur possible (pas), les graduations correspondant à un multiple d'un intervalle « majeur » étant plus hautes que les autres, et les graduations à gauche ou égales à la valeur courante colorées différemment de celles à droite. Une pastille (poignée) flotte au-dessus, positionnée en pourcentage. Superpose un vrai `<input type=range>` totalement transparent (opacity:0) exactement à la même taille, pour conserver nativement le focus clavier, les flèches, et le support lecteur d'écran — la graduation dessinée n'est que visuelle (aria-hidden). Génère la fonction en JavaScript pour créer plusieurs instances avec des bornes, pas, intervalle majeur, unité et état désactivé différents, plus un affichage optionnel de la valeur numérique à droite. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-tick-slider-p2.txt

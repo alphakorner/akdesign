@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Input Group — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-input-group-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Input Group
 # id : AlphaKorner/reui-input-group
 # catégorie : formulaires
@@ -7,199 +11,18 @@
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
 
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un système 'Input Group' complet en HTML/CSS/JS pur : un conteneur qui entoure un champ de saisie (ou textarea) avec des 'addons' accolés sur 4 positions possibles (début de ligne, fin de ligne, début de bloc au-dessus, fin de bloc en dessous), pouvant contenir des icônes, du texte simple, ou des boutons cliquables (plusieurs tailles de bouton dont des boutons icône compacts), avec un état invalide global. Fournis un sélecteur interactif pour activer/désactiver icône préfixe, texte suffixe, bouton suffixe et l'état invalide, ainsi que des exemples concrets fonctionnels : barre de recherche avec bouton d'effacement et menu déroulant de région personnalisé, préfixe/suffixe monétaire, téléphone avec sélecteur d'indicatif pays en menu déroulant, mot de passe avec bouton afficher/masquer, un compositeur de message façon chat IA avec zone de texte et barre d'outils en pied de bloc (boutons ajouter/micro/recherche/menu de modèle/envoyer), et une barre de recherche pleine largeur en forme de pilule.
+
+Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
+
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ReUI · Input Group</title><style>:root{--radius:.625rem;--radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--popover:#ffffff;--popover-foreground:#0a0a0a;--primary:#171717;--primary-foreground:#fafafa;--secondary:#f5f5f5;--secondary-foreground:#171717;--muted:#f5f5f5;--muted-foreground:#737373;--accent:#f5f5f5;--accent-foreground:#171717;--destructive:#e7000b;--destructive-foreground:#961a1a;--border:#e5e5e5;--input:#e5e5e5;--ring:#a1a1a1;--success:#10b981;--info:#8b5cf6;--warning:#eab308}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font:14px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}.reui-page{max-width:1080px;margin:0 auto;padding:32px 20px 100px}.reui-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px}.reui-h1{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}.reui-lead{color:var(--muted-foreground);font-size:13px;max-width:680px;margin:0}.reui-theme-toggle{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:var(--radius-md);width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}.reui-theme-toggle:hover{background:var(--muted)}.reui-theme-toggle svg{width:16px;height:16px}.reui-section{margin-top:36px}.reui-section-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:24px}.reui-controls{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}.reui-field{display:flex;flex-direction:column;gap:6px;min-width:140px}.reui-field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}.reui-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}.reui-seg button{appearance:none;border:0;background:transparent;color:var(--foreground);padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;border-right:1px solid var(--border)}.reui-seg button:last-child{border-right:0}.reui-seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}.reui-seg button:hover:not([aria-pressed=true]){background:var(--muted)}.reui-preview{display:flex;align-items:center;justify-content:center;min-height:140px;padding:20px;border-radius:var(--radius-lg);background:var(--muted)}.reui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.reui-usecase{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);overflow:hidden;display:flex;flex-direction:column}.reui-usecase-head{padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted-foreground)}.reui-usecase-body{flex:1;padding:20px;display:flex;align-items:center;justify-content:center;background:var(--background)}.reui-fwrap{width:100%;max-width:300px}.reui-ig{position:relative;display:flex;width:100%;min-width:0;align-items:center;outline:none;border:1px solid var(--input);background:color-mix(in srgb,var(--input) 18%,transparent);height:30px;border-radius:var(--radius-md);transition:border-color .15s,box-shadow .15s}.reui-ig:focus-within{border-color:var(--ring);box-shadow:0 0 0 2px color-mix(in srgb,var(--ring) 30%,transparent)}.reui-ig[data-invalid=true]{border-color:var(--destructive)}.reui-ig[data-invalid=true]:focus-within{box-shadow:0 0 0 2px color-mix(in srgb,var(--destructive) 20%,transparent)}.reui-ig[data-multiline=true]{height:auto;flex-direction:column;align-items:stretch}.reui-ig-input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:13px;color:var(--foreground);height:100%;padding:0 2px}.reui-ig-input::placeholder{color:var(--muted-foreground)}.reui-ig-textarea{flex:1;border:0;background:transparent;outline:none;font-size:13px;color:var(--foreground);resize:none;padding:8px 10px;font-family:inherit}.reui-ig-addon{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--muted-foreground);cursor:text;user-select:none}.reui-ig-addon[data-align=inline-start]{order:-1;padding-left:8px}.reui-ig-addon[data-align=inline-end]{order:1;padding-right:8px}.reui-ig-addon[data-align=block-start]{order:-1;width:100%;justify-content:flex-start;padding:8px 10px 0}.reui-ig-addon[data-align=block-end]{order:1;width:100%;justify-content:flex-start;padding:0 8px 8px}.reui-ig-addon svg{width:14px;height:14px;flex:none}.reui-ig-text{font-size:12px;color:var(--muted-foreground);white-space:nowrap}.reui-ig-btn{appearance:none;border:0;background:transparent;color:var(--foreground);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:var(--radius-sm);font-size:11.5px;font-weight:500;transition:background .15s}.reui-ig-btn:hover{background:var(--muted)}.reui-ig-btn[data-size=xs]{height:20px;padding:0 6px}.reui-ig-btn[data-size=icon-xs]{height:20px;width:20px;padding:0}.reui-ig-btn[data-size=icon-sm]{height:26px;width:26px;padding:0}.reui-ig-btn[data-variant=solid]{background:var(--primary);color:var(--primary-foreground)}.reui-ig-btn[data-variant=solid]:hover{opacity:.9}.reui-ig-btn svg{width:13px;height:13px}.reui-kbd{font-size:10.5px;font-family:ui-monospace,monospace;background:var(--muted);border:1px solid var(--border);border-radius:4px;padding:0 4px;color:var(--muted-foreground)}.reui-dd{position:relative;display:inline-block}.reui-dd-menu{position:absolute;top:calc(100% + 6px);left:0;min-width:120px;background:var(--popover);color:var(--popover-foreground);border-radius:var(--radius-md);box-shadow:0 6px 20px -4px #0003,0 0 0 1px color-mix(in srgb,var(--foreground) 8%,transparent);padding:4px;z-index:20;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .12s,transform .12s}.reui-dd[data-open=true] .reui-dd-menu{opacity:1;visibility:visible;transform:translateY(0)}.reui-dd-item{display:block;width:100%;text-align:left;border:0;background:transparent;padding:5px 8px;border-radius:var(--radius-sm);font-size:12px;cursor:pointer;color:var(--foreground)}.reui-dd-item:hover{background:var(--muted)}.reui-ai-toolbar{display:flex;align-items:center;gap:2px;width:100%}.reui-pill{border-radius:999px;padding:6px;height:56px}
-</style></head>
-<body>
-<div class="reui-page">
-<div class="reui-topbar">
-<div>
-<h1 class="reui-h1">Input Group</h1>
-<p class="reui-lead">Groupes d'inputs avec préfixe/suffixe — icônes, texte, boutons, menus. Port de <code>ui/input-group.tsx</code> : <code>InputGroup</code>, <code>InputGroupAddon</code> (aligné <code>inline-start / inline-end / block-start / block-end</code>), <code>InputGroupButton</code>, <code>InputGroupText</code>, <code>InputGroupInput</code>/<code>Textarea</code>.</p>
-</div>
-<button class="reui-theme-toggle" id="themeToggle" aria-label="Basculer le thème">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-</button>
-</div>
-<div class="reui-section">
-<p class="reui-section-title">Playground — addons</p>
-<div class="reui-panel">
-<div class="reui-controls">
-<div class="reui-field">
-<label>Icône préfixe</label>
-<div class="reui-seg" data-group="prefixIcon"><button data-value="off" aria-pressed="true">Non</button><button data-value="on">Oui</button></div>
-</div>
-<div class="reui-field">
-<label>Texte suffixe</label>
-<div class="reui-seg" data-group="suffixText"><button data-value="off" aria-pressed="true">Non</button><button data-value="on">Oui</button></div>
-</div>
-<div class="reui-field">
-<label>Bouton suffixe</label>
-<div class="reui-seg" data-group="suffixBtn"><button data-value="off" aria-pressed="true">Non</button><button data-value="on">Oui</button></div>
-</div>
-<div class="reui-field">
-<label>État</label>
-<div class="reui-seg" data-group="invalid"><button data-value="off" aria-pressed="true">Normal</button><button data-value="on">Invalide</button></div>
-</div>
-</div>
-<div class="reui-preview">
-<div class="reui-fwrap">
-<div class="reui-ig" id="igPreview" data-invalid="false">
-<div class="reui-ig-addon" data-align="inline-start" id="igPrefixIcon" style="display:none;padding-left:8px;">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.5-3.5"/></svg>
-</div>
-<input class="reui-ig-input" placeholder="username" style="padding-left:8px;">
-<div class="reui-ig-addon" data-align="inline-end" id="igSuffixText" style="display:none;">
-<span class="reui-ig-text">@gmail.com</span>
-</div>
-<div class="reui-ig-addon" data-align="inline-end" id="igSuffixBtn" style="display:none;">
-<button class="reui-ig-btn" data-size="icon-xs" type="button" aria-label="Effacer">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<p class="reui-section-title">Compositions notables</p>
-<div class="reui-grid">
-<div class="reui-usecase">
-<div class="reui-usecase-head">Recherche + effacer + région</div>
-<div class="reui-usecase-body">
-<div class="reui-fwrap">
-<div class="reui-ig">
-<div class="reui-ig-addon" data-align="inline-start" style="padding-left:8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.5-3.5"/></svg></div>
-<input class="reui-ig-input" id="searchInput" placeholder="Rechercher une entreprise…" style="padding-left:8px;">
-<div class="reui-ig-addon" data-align="inline-end" style="padding-right:6px;gap:2px;">
-<button class="reui-ig-btn" data-size="icon-xs" id="clearSearch" type="button" aria-label="Effacer" style="display:none;">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-</button>
-<div class="reui-dd" id="regionDD">
-<button class="reui-ig-btn" data-size="xs" type="button">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg>
-<span id="regionLabel">Global</span>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-</button>
-<div class="reui-dd-menu">
-<button class="reui-dd-item" data-region="Global">Global</button>
-<button class="reui-dd-item" data-region="États-Unis">États-Unis</button>
-<button class="reui-dd-item" data-region="Europe">Europe</button>
-<button class="reui-dd-item" data-region="APAC">APAC</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-usecase">
-<div class="reui-usecase-head">Montant + devise (préfixe/suffixe texte)</div>
-<div class="reui-usecase-body">
-<div class="reui-fwrap">
-<div class="reui-ig">
-<div class="reui-ig-addon" data-align="inline-start" style="padding-left:10px;"><span class="reui-ig-text">€</span></div>
-<input class="reui-ig-input" placeholder="0,00" style="padding-left:4px;border-left:1px solid var(--border);border-right:1px solid var(--border);">
-<div class="reui-ig-addon" data-align="inline-end" style="padding-right:10px;"><span class="reui-ig-text">EUR</span></div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-usecase">
-<div class="reui-usecase-head">Téléphone + indicatif (menu)</div>
-<div class="reui-usecase-body">
-<div class="reui-fwrap">
-<div class="reui-ig">
-<div class="reui-ig-addon" data-align="inline-start" style="padding-left:2px;">
-<div class="reui-dd" id="phoneDD">
-<button class="reui-ig-btn" data-size="xs" type="button" style="tab-size:4;">
-<span id="phoneCode" style="font-variant-numeric:tabular-nums;">+33</span>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-</button>
-<div class="reui-dd-menu">
-<button class="reui-dd-item" data-code="+33">+33 (FR)</button>
-<button class="reui-dd-item" data-code="+1">+1 (US)</button>
-<button class="reui-dd-item" data-code="+44">+44 (UK)</button>
-<button class="reui-dd-item" data-code="+61">+61 (AU)</button>
-</div>
-</div>
-</div>
-<input class="reui-ig-input" type="tel" placeholder="6 12 34 56 78">
-</div>
-</div>
-</div>
-</div>
-<div class="reui-usecase">
-<div class="reui-usecase-head">Mot de passe + bascule visibilité</div>
-<div class="reui-usecase-body">
-<div class="reui-fwrap">
-<div class="reui-ig">
-<input class="reui-ig-input" id="igPw" type="password" placeholder="••••••••" style="padding-left:10px;">
-<div class="reui-ig-addon" data-align="inline-end" style="padding-right:6px;">
-<button class="reui-ig-btn" data-size="icon-xs" id="igPwToggle" type="button" aria-label="Afficher le mot de passe">
-<svg id="igPwEye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
-</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-usecase" style="grid-column:1 / -1;">
-<div class="reui-usecase-head">Composeur IA — textarea + barre d'outils (block-end)</div>
-<div class="reui-usecase-body">
-<div style="width:100%;max-width:520px;">
-<div class="reui-ig" data-multiline="true"><textarea class="reui-ig-textarea" placeholder="Demandez n'importe quoi…" style="min-height:70px;"></textarea><div class="reui-ig-addon" data-align="block-end">
-<div class="reui-ai-toolbar">
-<button class="reui-ig-btn" data-size="icon-xs" type="button" aria-label="Ajouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
-<button class="reui-ig-btn" data-size="icon-xs" type="button" aria-label="Micro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg></button>
-<button class="reui-ig-btn" data-size="xs" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>Recherche</button>
-<div class="reui-dd" id="modelDD">
-<button class="reui-ig-btn" data-size="xs" type="button"><span class="reui-kbd">Σ</span><span id="modelLabel">GPT-4o</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-<div class="reui-dd-menu">
-<button class="reui-dd-item" data-model="GPT-4o">GPT-4o</button>
-<button class="reui-dd-item" data-model="GPT-4">GPT-4</button>
-<button class="reui-dd-item" data-model="Claude 3.5">Claude 3.5</button>
-</div>
-</div>
-<button class="reui-ig-btn" data-size="icon-xs" data-variant="solid" type="button" style="margin-left:auto;" aria-label="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-usecase" style="grid-column:1 / -1;">
-<div class="reui-usecase-head">Barre de recherche pleine largeur (pill)</div>
-<div class="reui-usecase-body">
-<div style="width:100%;max-width:560px;">
-<div class="reui-ig reui-pill">
-<div class="reui-ig-addon" data-align="inline-start" style="padding-left:6px;">
-<button class="reui-ig-btn" data-size="icon-sm" type="button" aria-label="Ajouter" style="border-radius:999px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
-</div>
-<input class="reui-ig-input" placeholder="Demandez n'importe quoi" style="font-size:15px;padding-left:6px;">
-<div class="reui-ig-addon" data-align="inline-end" style="padding-right:6px;gap:6px;">
-<button class="reui-ig-btn" data-size="icon-sm" type="button" aria-label="Micro" style="border-radius:999px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg></button>
-<button class="reui-ig-btn" data-size="icon-sm" data-variant="solid" type="button" aria-label="Envoyer" style="border-radius:999px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var root=document.documentElement;try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}document.getElementById("themeToggle").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current==="dark"||!current&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});var state={prefixIcon:"off",suffixText:"off",suffixBtn:"off",invalid:"off"},igPreview=document.getElementById("igPreview"),prefixIcon=document.getElementById("igPrefixIcon"),suffixText=document.getElementById("igSuffixText"),suffixBtn=document.getElementById("igSuffixBtn");document.querySelectorAll(".reui-seg[data-group]").forEach(function(seg){seg.addEventListener("click",function(e){var btn=e.target.closest("button[data-value]");if(btn){var group=seg.getAttribute("data-group");state[group]=btn.getAttribute("data-value"),seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")}),render()}})});function render(){prefixIcon.style.display=state.prefixIcon==="on"?"flex":"none",suffixText.style.display=state.suffixText==="on"?"flex":"none",suffixBtn.style.display=state.suffixBtn==="on"?"flex":"none",igPreview.setAttribute("data-invalid",state.invalid==="on"?"true":"false")}render();function wireDropdown(id,onPick){var dd=document.getElementById(id);if(dd){var trigger=dd.querySelector("button");trigger.addEventListener("click",function(ev){ev.stopPropagation();var isOpen=dd.getAttribute("data-open")==="true";document.querySelectorAll('.reui-dd[data-open="true"]').forEach(function(d){d.setAttribute("data-open","false")}),dd.setAttribute("data-open",isOpen?"false":"true")}),dd.querySelectorAll(".reui-dd-item").forEach(function(item){item.addEventListener("click",function(){onPick(item),dd.setAttribute("data-open","false")})})}}document.addEventListener("click",function(){document.querySelectorAll('.reui-dd[data-open="true"]').forEach(function(d){d.setAttribute("data-open","false")})}),wireDropdown("regionDD",function(item){document.getElementById("regionLabel").textContent=item.getAttribute("data-region")}),wireDropdown("phoneDD",function(item){document.getElementById("phoneCode").textContent=item.getAttribute("data-code")}),wireDropdown("modelDD",function(item){document.getElementById("modelLabel").textContent=item.getAttribute("data-model")});var searchInput=document.getElementById("searchInput"),clearSearch=document.getElementById("clearSearch");searchInput.addEventListener("input",function(){clearSearch.style.display=searchInput.value.length>0?"inline-flex":"none"}),clearSearch.addEventListener("click",function(){searchInput.value="",clearSearch.style.display="none",searchInput.focus()});var igPw=document.getElementById("igPw"),igPwToggle=document.getElementById("igPwToggle"),igPwEye=document.getElementById("igPwEye");igPwToggle.addEventListener("click",function(){var show=igPw.type==="password";igPw.type=show?"text":"password",igPwEye.innerHTML=show?'<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.6 21.6 0 0 1 5.06-6.06M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.6 21.6 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>':'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/>'}),document.querySelectorAll(".reui-ig-addon").forEach(function(addon){addon.addEventListener("mousedown",function(e){if(!e.target.closest("button")){var input=addon.closest(".reui-ig").querySelector(".reui-ig-input, .reui-ig-textarea");input&&input.focus()}})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un système 'Input Group' complet en HTML/CSS/JS pur : un conteneur qui entoure un champ de saisie (ou textarea) avec des 'addons' accolés sur 4 positions possibles (début de ligne, fin de ligne, début de bloc au-dessus, fin de bloc en dessous), pouvant contenir des icônes, du texte simple, ou des boutons cliquables (plusieurs tailles de bouton dont des boutons icône compacts), avec un état invalide global. Fournis un sélecteur interactif pour activer/désactiver icône préfixe, texte suffixe, bouton suffixe et l'état invalide, ainsi que des exemples concrets fonctionnels : barre de recherche avec bouton d'effacement et menu déroulant de région personnalisé, préfixe/suffixe monétaire, téléphone avec sélecteur d'indicatif pays en menu déroulant, mot de passe avec bouton afficher/masquer, un compositeur de message façon chat IA avec zone de texte et barre d'outils en pied de bloc (boutons ajouter/micro/recherche/menu de modèle/envoyer), et une barre de recherche pleine largeur en forme de pilule.
-
-Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<title>ReUI · Input Group</title><style>:root{--radius:.625rem;--radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--popover:#ffffff;--popover-foreground:#0a0a0a;--primary:#171717;--primary-foreground:#fafafa;--secondary:#f5f5f5;--secondary-foreground:#171717;--muted:#f5f5f5;--muted-foreground:#737373;--accent:#f5f5f5;--accent-foreground:#171717;--destructive:#e7000b;--destructive-foreground:#961a1a;--border:#e5e5e5;--input:#e5e5e5;--ring:#a1a1a1;--success:#10b981;--info:#8b5cf6;--warning:#eab308}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font:14px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}.reui-page{max-width:1080px;margin:0 auto;padding:32px 20px 100px}.reui-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px}.reui-h1{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}.reui-lead{color:var(--muted-foreground);font-size:13px;max-width:680px;margin:0}.reui-theme-toggle{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:var(--radius-md);width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}.reui-theme-toggle:hover{background:var(--muted)}.reui-theme-toggle svg{width:16px;height:16px}.reui-section{margin-top:36px}.reui-section-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:24px}.reui-controls{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}.reui-field{display:flex;flex-direction:column;gap:6px;min-width:140px}.reui-field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}.reui-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}.reui-seg button{appearance:none;border:0;background:transparent;color:var(--foreground);padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;border-right:1px solid var(--border)}.reui-seg button:last-child{border-right:0}.reui-seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}.reui-seg button:hover:not([aria-pressed=true]){background:var(--muted)}.reui-preview{display:flex;align-items:center;justify-content:center;min-height:140px;padding:20px;border-radius:var(--radius-lg);background:var(--muted)}.reui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.reui-usecase{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);overflow:hidden;display:flex;flex-direction:column}.reui-usecase-head{padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted-foreground)}.reui-usecase-body{flex:1;padding:20px;display:flex;align-items:center;justify-content:center;background:var(--background)}.reui-fwrap{width:100%;max-width:300px}.reui-ig{position:relative;display:flex;width:100%;min-width:0;align-items:center;outline:none;border:1px solid var(--input);background:color-mix(in srgb,var(--input) 18%,transparent);height:30px;border-radius:var(--radius-md);transition:border-color .15s,box-shadow .15s}.reui-ig:focus-within{border-color:var(--ring);box-shadow:0 0 0 2px color-mix(in srgb,var(--ring) 30%,transparent)}.reui-ig[data-invalid=true]{border-color:var(--destructive)}.reui-ig[data-invalid=true]:focus-within{box-shadow:0 0 0 2px color-mix(in srgb,var(--destructive) 20%,transparent)}.reui-ig[data-multiline=true]{height:auto;flex-direction:column;align-items:stretch}.reui-ig-input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:13px;color:var(--foreground);height:100%;padding:0 2px}.reui-ig-input::placeholder{color:var(--muted-foreground)}.reui-ig-textarea{flex:1;border:0;background:transparent;outline:none;font-size:13px;color:var(--foreground);resize:none;padding:8px 10px;font-family:inherit}.reui-ig-addon{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--muted-foreground);cursor:text;user-select:none}.reui-ig-addon[data-align=inline-start]{order:-1;padding-left:8px}.reui-ig-addon[data-align=inline-end]{order:1;padding-right:8px}.reui-ig-addon[data-align=block-start]{order:-1;width:100%;justify-content:flex-start;padding:8px 10px 0}.reui-ig-addon[data-align=block-end]{order:1;width:100%;justify-content:flex-start;padding:0 8px 8px}.reui-ig-addon svg{width:14px;height:14px;flex:none}.reui-ig-text{font-size:12px;color:var(--muted-foreground);white-space:nowrap}.reui-ig-btn{appearance:none;border:0;background:transparent;color:var(--foreground);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:var(--radius-sm);font-size:11.5px;font-weight:500;transition:background .15s}.reui-ig-btn:hover{background:var(--muted)}.reui-ig-btn[data-size=xs]{height:20px;padding:0 6px}.reui-ig-btn[data-size=icon-xs]{height:20px;width:20px;padding:0}.reui-ig-btn[data-size=icon-sm]{height:26px;width:26px;padding:0}.reui-ig-btn[data-variant=solid]{background:var(--primary);color:var(--primary-foreground)}.reui-ig-btn[data-variant=solid]:hover{opacity:.9}.reui-ig-btn svg{width:13px;height:13px}.reui-kbd{font-size:10.5px;font-family:ui-monospace,monospace;background:var(--muted);border:1px solid
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-input-group-p2.txt

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Texte fragmenté animé — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-splitting-text-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Texte fragmenté animé
 # id : AlphaKorner/spaceui-splitting-text
 # catégorie : textes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de texte fragmenté et animé autonome (HTML/CSS/JS vanilla, sans dépendance) qui découpe un texte en caractères, en mots ou en lignes selon un mode choisi, puis anime chaque fragment (translation horizontale + fondu) avec un décalage progressif (stagger) entre chaque fragment, dont la durée est réglable. Prévoit un déclenchement automatique à l'entrée dans le viewport via IntersectionObserver (une seule fois), un bouton « Rejouer l'animation » qui relance la séquence à la demande, et respecte prefers-reduced-motion en affichant le texte final sans animation. Illustre les 3 modes (caractères, mots, lignes) avec des exemples différents. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -54,43 +62,5 @@
 <div class="reui-variant-block" data-variant-name="Phrase — par mot"><div class="reui-mini-label">Phrase — par mot</div>
 <div class="reui-variant-demo"><div class="su-split-demo-sm" id="case-words"></div></div>
 <div class="reui-variant-footer"><span class="reui-variant-label">Par mot</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Paragraphe — par ligne"><div class="reui-mini-label">Paragraphe — par ligne</div>
-<div class="reui-variant-demo"><div class="su-split-demo-sm" id="case-lines"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Par ligne</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Déclenchement au scroll" style="grid-column:1 / -1;"><div class="reui-mini-label">Déclenchement au scroll (IntersectionObserver) — descendez pour voir le hero se révéler</div>
-<div class="reui-variant-demo" style="flex-direction:column;">
-<div style="height:80px;"></div>
-<div class="su-split-demo" id="case-inview" data-inview="true"></div>
-<div style="height:20px;"></div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Déclenchement au scroll</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
-</div><script>(function(){"use strict";var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;function splitInto(container,text,type,staggerSec,delayMs){container.innerHTML="",container.classList.add("su-split");var tokens;type==="lines"?tokens=Array.isArray(text)?text:String(text).split(`
-`):type==="words"?tokens=String(text).match(/\S+\s*/g)||[]:tokens=String(text).split(""),tokens.forEach(function(tok,i){var span=document.createElement("span");span.className="su-split-item",span.style.whiteSpace=type==="chars"?"pre":"normal",span.textContent=tok,reduceMotion||(span.style.opacity="0",span.style.animationDelay=delayMs/1e3+i*staggerSec+"s"),container.appendChild(span),type==="lines"&&i<tokens.length-1&&container.appendChild(document.createElement("br"))})}function play(container,text,type,staggerSec,delayMs){splitInto(container,text,type,staggerSec,delayMs||0),!reduceMotion&&requestAnimationFrame(function(){Array.prototype.forEach.call(container.querySelectorAll(".su-split-item"),function(el){el.classList.remove("su-split-anim"),el.offsetWidth,el.classList.add("su-split-anim"),el.addEventListener("animationend",function(){el.style.opacity="1"},{once:!0})})})}var liveEl=document.getElementById("live-split");function refreshLive(){var type=document.getElementById("ctl-type").value,stagger=parseFloat(document.getElementById("ctl-stagger").value),text=type==="lines"?["Alpha Korner","Biblioth\xE8que de composants","akdesign"]:"Texte qui se r\xE9v\xE8le en douceur";play(liveEl,text,type,stagger)}document.getElementById("ctl-type").addEventListener("change",refreshLive),document.getElementById("ctl-stagger").addEventListener("change",refreshLive),document.getElementById("live-replay").addEventListener("click",refreshLive),refreshLive(),play(document.getElementById("case-chars"),"Alpha OS","chars",.045,150),play(document.getElementById("case-words"),"Chaque mot appara\xEEt un par un, en douceur.","words",.14,150),play(document.getElementById("case-lines"),["Premi\xE8re ligne anim\xE9e","Deuxi\xE8me ligne, juste apr\xE8s","Troisi\xE8me et derni\xE8re ligne"],"lines",.25,150);var inviewEl=document.getElementById("case-inview");if(splitInto(inviewEl,"Ceci se r\xE9v\xE8le au scroll","chars",.03,0),"IntersectionObserver"in window&&!reduceMotion){var played=!1,io=new IntersectionObserver(function(entries){entries.forEach(function(entry){entry.isIntersecting&&!played&&(played=!0,play(inviewEl,"Ceci se r\xE9v\xE8le au scroll","chars",.03,0),io.disconnect())})},{threshold:.4});io.observe(inviewEl)}else play(inviewEl,"Ceci se r\xE9v\xE8le au scroll","chars",.03,0);var SPLIT_ENGINE=`var reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var splitInto=`+splitInto.toString()+`;
-var play=`+play.toString()+";",VARIANT_CALLS={"case-chars":'play(document.getElementById("case-chars"), "Alpha OS", "chars", 0.045, 150);',"case-words":'play(document.getElementById("case-words"), "Chaque mot appara\xEEt un par un, en douceur.", "words", 0.14, 150);',"case-lines":'play(document.getElementById("case-lines"), ["Premi\xE8re ligne anim\xE9e", "Deuxi\xE8me ligne, juste apr\xE8s", "Troisi\xE8me et derni\xE8re ligne"], "lines", 0.25, 150);',"case-inview":'(function(){var inviewEl=document.getElementById("case-inview");splitInto(inviewEl,"Ceci se r\xE9v\xE8le au scroll","chars",0.03,0);if("IntersectionObserver" in window && !reduceMotion){var played=false;var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting && !played){played=true;play(inviewEl,"Ceci se r\xE9v\xE8le au scroll","chars",0.03,0);io.disconnect();}});},{threshold:0.4});io.observe(inviewEl);}else{play(inviewEl,"Ceci se r\xE9v\xE8le au scroll","chars",0.03,0);}})();'};function standaloneVariantDoc(name,innerHtml,mountCall){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-<script>
-`+SPLIT_ENGINE+`
-`+mountCall+`
-<\/script>
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source"),mountEl=demo.querySelector("[id]"),mountId=mountEl?mountEl.id:"";srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim(),VARIANT_CALLS[mountId]||"")});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de texte fragmenté et animé autonome (HTML/CSS/JS vanilla, sans dépendance) qui découpe un texte en caractères, en mots ou en lignes selon un mode choisi, puis anime chaque fragment (translation horizontale + fondu) avec un décalage progressif (stagger) entre chaque fragment, dont la durée est réglable. Prévoit un déclenchement automatique à l'entrée dans le viewport via IntersectionObserver (une seule fois), un bouton « Rejouer l'animation » qui relance la séquence à la demande, et respecte prefers-reduced-motion en affichant le texte final sans animation. Illustre les 3 modes (caractères, mots, lignes) avec des exemples différents. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-splitting-text-p2.txt

@@ -1,0 +1,53 @@
+# AK DESIGN — COMPOSANT Formulaire de Connexion — PARTIE 20/20 (suite directe de comp-shadcnspace-field-01-p19.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+ta-slot=field-content]]:items-start has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px"],responsive:["flex-col @md/field-group:flex-row @md/field-group:items-center [&>*]:w-full @md/field-group:[&>*]:w-auto [&>.sr-only]:w-auto","@md/field-group:[&>[data-slot=field-label]]:flex-auto","@md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px"]}},defaultVariants:{orientation:"vertical"}});function Field({className,orientation="vertical",...props}){return(0,import_jsx_runtime7.jsx)("div",{role:"group","data-slot":"field","data-orientation":orientation,className:cn(fieldVariants({orientation}),className),...props})}function FieldLabel({className,...props}){return(0,import_jsx_runtime7.jsx)(Label3,{"data-slot":"field-label",className:cn("group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50","has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border [&>*]:data-[slot=field]:p-4","has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary/5 dark:has-data-[state=checked]:bg-primary/10",className),...props})}function FieldDescription({className,...props}){return(0,import_jsx_runtime7.jsx)("p",{"data-slot":"field-description",className:cn("text-sm leading-normal font-normal text-muted-foreground group-has-[[data-orientation=horizontal]]/field:text-balance","last:mt-0 nth-last-2:-mt-1 [[data-variant=legend]+&]:-mt-1.5","[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",className),...props})}function FieldSeparator({children,className,...props}){return(0,import_jsx_runtime7.jsxs)("div",{"data-slot":"field-separator","data-content":!!children,className:cn("relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2",className),...props,children:[(0,import_jsx_runtime7.jsx)(Separator3,{className:"absolute inset-0 top-1/2"}),children&&(0,import_jsx_runtime7.jsx)("span",{className:"relative mx-auto block w-fit bg-background px-2 text-muted-foreground","data-slot":"field-separator-content",children})]})}function FieldError({className,children,errors,...props}){const content=(0,import_react.useMemo)(()=>{if(children)return children;if(!errors?.length)return null;const uniqueErrors=[...new Map(errors.map(error=>[error?.message,error])).values()];return uniqueErrors?.length==1?uniqueErrors[0]?.message:(0,import_jsx_runtime7.jsx)("ul",{className:"ml-4 flex list-disc flex-col gap-1",children:uniqueErrors.map((error,index)=>error?.message&&(0,import_jsx_runtime7.jsx)("li",{children:error.message},index))})},[children,errors]);return content?(0,import_jsx_runtime7.jsx)("div",{role:"alert","data-slot":"field-error",className:cn("text-sm font-normal text-destructive",className),...props,children:content}):null}var import_jsx_runtime8=__toESM(require_jsx_runtime());function Input({className,type,...props}){return(0,import_jsx_runtime8.jsx)("input",{type,"data-slot":"input",className:cn("h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-input/30","focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50","aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",className),...props})}var import_jsx_runtime9=__toESM(require_jsx_runtime()),SignInFormDemo=()=>{const[email,setEmail]=(0,import_react2.useState)(""),[error,setError]=(0,import_react2.useState)(null),handleSubmit=event=>{if(event.preventDefault(),!email.includes("@")){setError("Please enter a valid email address.");return}setError(null)};return(0,import_jsx_runtime9.jsx)("form",{onSubmit:handleSubmit,className:"w-full max-w-sm rounded-xl border border-border p-6",children:(0,import_jsx_runtime9.jsxs)(FieldGroup,{children:[(0,import_jsx_runtime9.jsxs)(Field,{"data-invalid":!!error,children:[(0,import_jsx_runtime9.jsx)(FieldLabel,{htmlFor:"signin-email",children:"Email"}),(0,import_jsx_runtime9.jsx)(Input,{id:"signin-email",type:"email",placeholder:"you@example.com",value:email,"aria-invalid":!!error,onChange:event=>{setEmail(event.target.value),error&&setError(null)}}),(0,import_jsx_runtime9.jsx)(FieldError,{errors:error?[{message:error}]:void 0})]}),(0,import_jsx_runtime9.jsxs)(Field,{children:[(0,import_jsx_runtime9.jsxs)("div",{className:"flex items-center justify-between",children:[(0,import_jsx_runtime9.jsx)(FieldLabel,{htmlFor:"signin-password",children:"Password"}),(0,import_jsx_runtime9.jsx)("a",{href:"#",className:"text-muted-foreground text-sm underline-offset-4 hover:text-primary hover:underline",children:"Forgot password?"})]}),(0,import_jsx_runtime9.jsx)(Input,{id:"signin-password",type:"password",placeholder:"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"})]}),(0,import_jsx_runtime9.jsxs)(Field,{children:[(0,import_jsx_runtime9.jsx)(Button,{type:"submit",className:"hover:bg-primary/80 cursor-pointer",children:"Sign in"}),(0,import_jsx_runtime9.jsxs)(FieldDescription,{className:"text-center",children:["Don't have an account? ",(0,import_jsx_runtime9.jsx)("a",{href:"#",children:"Sign up"})]})]}),(0,import_jsx_runtime9.jsx)(FieldSeparator,{children:"Or continue with"}),(0,import_jsx_runtime9.jsxs)(Field,{orientation:"horizontal",children:[(0,import_jsx_runtime9.jsx)(Button,{type:"button",variant:"outline",className:"flex-1 cursor-pointer",children:"Google"}),(0,import_jsx_runtime9.jsx)(Button,{type:"button",variant:"outline",className:"flex-1 cursor-pointer",children:"GitHub"})]})]})})},field_01_default=SignInFormDemo,import_jsx_runtime10=__toESM(require_jsx_runtime());function Shell(){return(0,import_jsx_runtime10.jsx)("div",{className:"min-h-screen w-full flex items-center justify-center bg-background p-8",children:(0,import_jsx_runtime10.jsx)(field_01_default,{})})}var root=import_client.default.createRoot(document.getElementById("root"));root.render(import_react3.default.createElement(Shell))})();/*! Bundled license information:
+
+react/cjs/react.production.min.js:
+  (**
+   * @license React
+   * react.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+scheduler/cjs/scheduler.production.min.js:
+  (**
+   * @license React
+   * scheduler.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+react-dom/cjs/react-dom.production.min.js:
+  (**
+   * @license React
+   * react-dom.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+react/cjs/react-jsx-runtime.production.min.js:
+  (**
+   * @license React
+   * react-jsx-runtime.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+*/}catch(e){document.getElementById("root").innerHTML='<pre style="color:#dc2626;padding:2rem;white-space:pre-wrap;">'+(e&&e.stack||e)+"</pre>",console.error(e)}
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

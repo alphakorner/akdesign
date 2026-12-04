@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Texte dispersé (explosion de particules) — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-scatter-text-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Texte dispersé (explosion de particules)
 # id : AlphaKorner/spaceui-scatter-text
 # catégorie : textes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de champ de texte original autonome (HTML/CSS/JS vanilla, sans dépendance) où, à la validation (touche Entrée ou bouton), le texte saisi se transforme en un nuage de particules qui explose radialement depuis le centre de masse du texte (vitesse aléatoire, léger effet de gravité, disparition progressive par estompage), avant que le champ ne se réinitialise automatiquement et reprenne le focus. Le rendu des particules doit être fait en échantillonnant les pixels du texte dessiné sur un canvas caché (police/couleur héritées du champ). Respecte prefers-reduced-motion (dans ce cas, réinitialise immédiatement sans animation). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -35,11 +43,5 @@
 <div class="su-scatter-hint">Astuce : essayez avec « Alpha Korner » ou un message client.</div>
 </div>
 </div>
-</div><script>(function(){"use strict";var form=document.getElementById("sc-form"),input=document.getElementById("sc-input"),canvas=document.getElementById("sc-canvas"),ctx=canvas.getContext("2d"),reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,animating=!1;function sampleParticles(text){var dpr=Math.min(window.devicePixelRatio||1,2),w=input.clientWidth||300,h=input.clientHeight||56;canvas.width=Math.ceil(w*dpr),canvas.height=Math.ceil(h*dpr),canvas.style.width=w+"px",canvas.style.height=h+"px";var off=document.createElement("canvas");off.width=canvas.width,off.height=canvas.height;var octx=off.getContext("2d");octx.scale(dpr,dpr);var cs=getComputedStyle(input);octx.font=(cs.fontWeight||"400")+" "+(parseFloat(cs.fontSize)||22)+"px "+cs.fontFamily;var color=cs.color||"#111";octx.fillStyle=color;var metrics=octx.measureText(text),ascent=metrics.actualBoundingBoxAscent||18,descent=metrics.actualBoundingBoxDescent||5,baseline=(h+ascent-descent)/2;octx.fillText(text,2,baseline);for(var data=octx.getImageData(0,0,off.width,off.height).data,particles=[],step=Math.max(1,Math.round(dpr)),y=0;y<off.height;y+=step)for(var x=0;x<off.width;x+=step){var idx=(y*off.width+x)*4,a=data[idx+3];a>40&&particles.push({x:x/dpr,y:y/dpr,r:1.1,alpha:a/255,color})}return particles}function explode(text){if(animating||!text)return;animating=!0;var particles=sampleParticles(text);input.classList.add("is-hidden");var cx=0,cy=0;if(particles.forEach(function(p){cx+=p.x,cy+=p.y}),particles.length&&(cx/=particles.length,cy/=particles.length),particles.forEach(function(p){var dx=p.x-cx,dy=p.y-cy,dist=Math.hypot(dx,dy)||1,speed=1.8+Math.random()*2.4;p.vx=dx/dist*speed+(Math.random()-.5)*.6,p.vy=dy/dist*speed+(Math.random()-.5)*.6-.4}),reduced||particles.length===0){finish();return}function frame(){ctx.clearRect(0,0,canvas.width,canvas.height);var dpr=Math.min(window.devicePixelRatio||1,2);ctx.save(),ctx.scale(dpr,dpr);var alive=!1;particles.forEach(function(p){p.alpha<=.01||(alive=!0,p.x+=p.vx,p.y+=p.vy,p.vy+=.05,p.vx*=.985,p.vy*=.985,p.alpha-=.028,ctx.globalAlpha=Math.max(0,p.alpha),ctx.fillStyle=p.color,ctx.fillRect(p.x,p.y,p.r*1.6,p.r*1.6))}),ctx.restore(),alive?requestAnimationFrame(frame):finish()}requestAnimationFrame(frame);function finish(){ctx.clearRect(0,0,canvas.width,canvas.height),input.value="",input.classList.remove("is-hidden"),animating=!1,input.focus()}}form.addEventListener("submit",function(e){e.preventDefault(),explode(input.value.trim())}),input.addEventListener("keydown",function(e){animating&&e.preventDefault()})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de champ de texte original autonome (HTML/CSS/JS vanilla, sans dépendance) où, à la validation (touche Entrée ou bouton), le texte saisi se transforme en un nuage de particules qui explose radialement depuis le centre de masse du texte (vitesse aléatoire, léger effet de gravité, disparition progressive par estompage), avant que le champ ne se réinitialise automatiquement et reprenne le focus. Le rendu des particules doit être fait en échantillonnant les pixels du texte dessiné sur un canvas caché (police/couleur héritées du champ). Respecte prefers-reduced-motion (dans ce cas, réinitialise immédiatement sans animation). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-scatter-text-p2.txt

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Curseur fluide (thumb ressort) — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-smooth-slider-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Curseur fluide (thumb ressort)
 # id : AlphaKorner/spaceui-smooth-slider
 # catégorie : selecteurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant slider entièrement personnalisé autonome (HTML/CSS/JS vanilla, sans dépendance, sans réutiliser un <input type=range> comme base visuelle) avec une piste tactile (pointer events, setPointerCapture), un remplissage en dégradé de couleur configurable, une pastille (thumb) qui suit la valeur avec une transition élastique façon ressort (cubic-bezier avec dépassement) sauf pendant le glissement où elle suit le curseur sans latence, des graduations le long de la piste qui s'éclaircissent selon la densité de pas (avec un mécanisme d'éclaircissement si trop de graduations), min/max/pas configurables, un état désactivé, la navigation clavier complète (flèches, PageUp/PageDown, Home/End) avec les bons attributs ARIA de slider, et un double-clic qui réinitialise à une valeur par défaut. N'implémente pas cette fonctionnalité en copiant un composant existant : conçois ta propre structure de code. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -35,17 +43,5 @@
 <div class="su-ssl-track" id="ssl-track" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Valeur" style="--su-ssl-from:#7dd3fc;--su-ssl-to:#818cf8;">
 <div class="su-ssl-ticks" id="ssl-ticks"></div>
 <div class="su-ssl-fill" id="ssl-fill"></div>
-<div class="su-ssl-thumb" id="ssl-thumb"></div>
-</div>
-<div class="su-ssl-value" id="ssl-value">Valeur : 50 · double-clic pour réinitialiser</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var track=document.getElementById("ssl-track"),fill=document.getElementById("ssl-fill"),thumb=document.getElementById("ssl-thumb"),ticksBox=document.getElementById("ssl-ticks"),valueLabel=document.getElementById("ssl-value"),minField=document.getElementById("ssl-min"),maxField=document.getElementById("ssl-max"),stepField=document.getElementById("ssl-step"),disabledBox=document.getElementById("ssl-disabled"),DEFAULT_VALUE=50,state={min:0,max:100,step:1,value:DEFAULT_VALUE,dragging:!1},clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};function readConfig(){state.min=parseFloat(minField.value)||0,state.max=parseFloat(maxField.value)||100,state.step=parseFloat(stepField.value)||1,state.value=clamp(state.value,state.min,state.max)}function buildTicks(){ticksBox.innerHTML="";for(var count=Math.floor((state.max-state.min)/state.step)+1,maxTicks=21,thinning=count>maxTicks?Math.ceil(count/maxTicks):1,v=state.min;v<=state.max;v+=state.step*thinning){var frac=(v-state.min)/(state.max-state.min||1),t=document.createElement("span");t.className="su-ssl-tick",t.style.left=frac*100+"%",ticksBox.appendChild(t)}}function paint(){var frac=(state.value-state.min)/(state.max-state.min||1);fill.style.width=frac*100+"%",thumb.style.left=frac*100+"%",track.setAttribute("aria-valuemin",state.min),track.setAttribute("aria-valuemax",state.max),track.setAttribute("aria-valuenow",state.value),valueLabel.textContent="Valeur : "+Math.round(state.value*100)/100+" \xB7 double-clic pour r\xE9initialiser",track.classList.toggle("disabled",disabledBox.checked)}function commit(v){var quantized=clamp(state.min+Math.round((v-state.min)/state.step)*state.step,state.min,state.max);state.value=quantized,paint()}function fromClientX(clientX){var rect=track.getBoundingClientRect(),frac=clamp((clientX-rect.left)/rect.width,0,1);commit(state.min+frac*(state.max-state.min))}function setDragging(on){state.dragging=on,fill.classList.toggle("dragging",on),thumb.classList.toggle("dragging",on)}track.addEventListener("pointerdown",function(e){disabledBox.checked||(track.setPointerCapture(e.pointerId),setDragging(!0),fromClientX(e.clientX))}),track.addEventListener("pointermove",function(e){state.dragging&&fromClientX(e.clientX)}),track.addEventListener("pointerup",function(){setDragging(!1)}),track.addEventListener("pointercancel",function(){setDragging(!1)}),track.addEventListener("dblclick",function(){disabledBox.checked||commit(DEFAULT_VALUE)}),track.addEventListener("keydown",function(e){if(!disabledBox.checked){var page=(state.max-state.min)/10;if(e.key==="ArrowRight"||e.key==="ArrowUp")commit(state.value+state.step);else if(e.key==="ArrowLeft"||e.key==="ArrowDown")commit(state.value-state.step);else if(e.key==="PageUp")commit(state.value+page);else if(e.key==="PageDown")commit(state.value-page);else if(e.key==="Home")commit(state.min);else if(e.key==="End")commit(state.max);else return;e.preventDefault()}}),[minField,maxField,stepField].forEach(function(f){f.addEventListener("change",function(){readConfig(),buildTicks(),paint()})}),disabledBox.addEventListener("change",paint),readConfig(),buildTicks(),paint()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant slider entièrement personnalisé autonome (HTML/CSS/JS vanilla, sans dépendance, sans réutiliser un <input type=range> comme base visuelle) avec une piste tactile (pointer events, setPointerCapture), un remplissage en dégradé de couleur configurable, une pastille (thumb) qui suit la valeur avec une transition élastique façon ressort (cubic-bezier avec dépassement) sauf pendant le glissement où elle suit le curseur sans latence, des graduations le long de la piste qui s'éclaircissent selon la densité de pas (avec un mécanisme d'éclaircissement si trop de graduations), min/max/pas configurables, un état désactivé, la navigation clavier complète (flèches, PageUp/PageDown, Home/End) avec les bons attributs ARIA de slider, et un double-clic qui réinitialise à une valeur par défaut. N'implémente pas cette fonctionnalité en copiant un composant existant : conçois ta propre structure de code. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-smooth-slider-p2.txt

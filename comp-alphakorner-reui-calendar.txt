@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Calendrier de sélection — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-calendar-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Calendrier de sélection
 # id : AlphaKorner/reui-calendar
 # catégorie : selecteurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant calendrier de sélection de date autonome en HTML/CSS/JS vanilla, sans dépendance (remplace react-day-picker par une grille générée en JS). Il doit afficher un mois avec navigation précédent/suivant, semaine commençant le lundi, jours hors-mois grisés, le jour du jour surligné, et supporter 3 modes de sélection interchangeables via un sélecteur : single (une date), range (plage avec dégradé de fond entre le début et la fin) et multiple (plusieurs dates indépendantes cochées). Ajoute un exemple avec les week-ends désactivés (non cliquables, grisés) et un exemple de plage pré-remplie sur 5 jours à partir d'aujourd'hui. Le clic sur un jour met à jour un texte d'état résumant la sélection. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -44,34 +52,5 @@
 <div class="reui-variant-footer"><span class="reui-variant-label">Weekends désactivés</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
 <div class="reui-variant-block" data-variant-name="Plage pré-remplie (5 jours)"><div class="reui-mini-label">Plage pré-remplie (5 jours)</div>
 <div class="reui-variant-demo"><div class="cn-calendar" id="cal-range"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Plage pré-remplie</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
-</div><script id="cal-engine">(function(){"use strict";var WEEKDAYS=["lun","mar","mer","jeu","ven","sam","dim"],MONTHS=["janvier","f\xE9vrier","mars","avril","mai","juin","juillet","ao\xFBt","septembre","octobre","novembre","d\xE9cembre"],CHEV_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>',CHEV_R='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>';function sameDay(a,b){return a&&b&&a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}function fmt(d){return d?d.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"}):""}function Calendar(root,opts){opts=opts||{};var mode=opts.mode||"single",view=new Date;view.setDate(1);var selected=opts.initialSingle||null,range={from:opts.initialRange?opts.initialRange.from:null,to:opts.initialRange?opts.initialRange.to:null},multi=opts.initialMulti||[],disableFn=opts.disabled||function(){return!1},onChange=opts.onChange||function(){};function isSameArr(arr,d){return arr.some(function(x){return sameDay(x,d)})}function render(){var y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1),startOffset=(first.getDay()+6)%7,daysInMonth=new Date(y,m+1,0).getDate(),today=new Date,html='<div class="cn-cal-nav"><button data-nav="-1" aria-label="Mois pr\xE9c\xE9dent">'+CHEV_L+'</button><span class="cn-cal-caption">'+MONTHS[m]+" "+y+'</span><button data-nav="1" aria-label="Mois suivant">'+CHEV_R+"</button></div>";html+='<div class="cn-cal-grid">',WEEKDAYS.forEach(function(w){html+='<div class="cn-cal-weekday">'+w+"</div>"});for(var i=0;i<startOffset;i++){var prevDate=new Date(y,m,i-startOffset+1);html+=dayCell(prevDate,!0)}for(var d=1;d<=daysInMonth;d++)html+=dayCell(new Date(y,m,d),!1);for(var totalCells=startOffset+daysInMonth,trailing=(7-totalCells%7)%7,t=1;t<=trailing;t++)html+=dayCell(new Date(y,m+1,t),!0);html+="</div>",root.innerHTML=html;function dayCell(date,outside){var classes=["cn-cal-day"];outside&&classes.push("outside"),sameDay(date,today)&&classes.push("today");var disabled=disableFn(date);return disabled&&classes.push("disabled"),mode==="single"&&sameDay(date,selected)&&classes.push("selected"),mode==="multiple"&&isSameArr(multi,date)&&classes.push("selected"),mode==="range"&&(range.from&&sameDay(date,range.from)&&classes.push("range-start"),range.to&&sameDay(date,range.to)&&classes.push("range-end"),range.from&&range.to&&date>range.from&&date<range.to&&classes.push("range-middle")),'<div class="'+classes.join(" ")+'" data-time="'+date.getTime()+'"><button type="button"'+(disabled?" disabled":"")+">"+date.getDate()+"</button></div>"}root.querySelectorAll("[data-nav]").forEach(function(b){b.addEventListener("click",function(){view.setMonth(view.getMonth()+parseInt(this.getAttribute("data-nav"),10)),render()})}),root.querySelectorAll(".cn-cal-day:not(.disabled) button").forEach(function(b){b.addEventListener("click",function(){var cell=this.closest(".cn-cal-day"),date=new Date(parseInt(cell.getAttribute("data-time"),10));if(mode==="single")selected=date;else if(mode==="multiple"){var idx=multi.findIndex(function(x){return sameDay(x,date)});idx>-1?multi.splice(idx,1):multi.push(date)}else mode==="range"&&(!range.from||range.from&&range.to?range={from:date,to:null}:date<range.from?range={from:date,to:range.from}:range.to=date);render(),onChange({selected,range,multi})})})}return render(),{setMode:function(newMode){mode=newMode,selected=null,range={from:null,to:null},multi=[],render()},getState:function(){return{mode,selected,range,multi}}}}window.Calendar=Calendar,window.fmt=fmt})();
-</script><script>(function(){"use strict";var Calendar=window.Calendar,fmt=window.fmt,liveRoot=document.getElementById("live-cal"),liveInfo=document.getElementById("live-cal-info"),liveCal=Calendar(liveRoot,{mode:"single",initialSingle:new Date,onChange:function(s){updateInfo()}});function updateInfo(){var st=liveCal.getState();st.mode==="single"?liveInfo.textContent=st.selected?"S\xE9lection : "+fmt(st.selected):"Aucune date s\xE9lectionn\xE9e":st.mode==="range"?liveInfo.textContent="Plage : "+fmt(st.range.from)+" \u2192 "+fmt(st.range.to):liveInfo.textContent=st.multi.length+" date(s) s\xE9lectionn\xE9e(s)"}document.getElementById("ctl-mode").addEventListener("change",function(){liveCal.setMode(this.value),updateInfo()}),updateInfo();function demoWeekends(el){function isWeekend(d){return d.getDay()===0||d.getDay()===6}Calendar(el,{mode:"single",disabled:isWeekend})}function demoRange(el){var today=new Date,rangeEnd=new Date;rangeEnd.setDate(today.getDate()+5),Calendar(el,{mode:"range",initialRange:{from:today,to:rangeEnd}})}demoWeekends(document.getElementById("cal-weekends")),demoRange(document.getElementById("cal-range"));var VARIANT_FUNCS={"Weekends d\xE9sactiv\xE9s":demoWeekends,"Plage pr\xE9-remplie (5 jours)":demoRange},engineSrc=document.getElementById("cal-engine").textContent;function standaloneVariantDoc(name){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-<div style="border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--card);"><div class="cn-calendar" id="cal-mount"></div></div>
-<script>
-`+engineSrc+`
-<\/script>
-<script>
-(`+VARIANT_FUNCS[name].toString()+`)(document.getElementById("cal-mount"));
-<\/script>
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name)});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant calendrier de sélection de date autonome en HTML/CSS/JS vanilla, sans dépendance (remplace react-day-picker par une grille générée en JS). Il doit afficher un mois avec navigation précédent/suivant, semaine commençant le lundi, jours hors-mois grisés, le jour du jour surligné, et supporter 3 modes de sélection interchangeables via un sélecteur : single (une date), range (plage avec dégradé de fond entre le début et la fin) et multiple (plusieurs dates indépendantes cochées). Ajoute un exemple avec les week-ends désactivés (non cliquables, grisés) et un exemple de plage pré-remplie sur 5 jours à partir d'aujourd'hui. Le clic sur un jour met à jour un texte d'état résumant la sélection. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-calendar-p2.txt

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Liste de tâches par statut — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-list-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Liste de tâches par statut
 # id : AlphaKorner/kibo-list
 # catégorie : conteneurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de liste de tâches autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/kibo-ui (équivalent du composant list, habituellement basé sur dnd-kit, ici réécrit en HTML5 drag and drop natif). Les tâches sont réparties en colonnes par statut (À faire / En cours / Terminé), chaque colonne ayant un en-tête avec pastille de couleur et nom du statut. Chaque tâche est une carte avec une poignée de glisser-déposer (icône grip), une case à cocher réelle qui barre et grise le texte de la tâche quand elle est cochée, le nom de la tâche, et une pastille de couleur reprenant le statut. Implémente le glisser-déposer en JS vanilla (draggable + dragstart/dragover/drop) permettant de réordonner les tâches à l'intérieur d'une colonne et de les déplacer d'une colonne à l'autre, avec un retour visuel (colonne survolée en surbrillance, carte en cours de glissement semi-transparente). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -38,23 +46,5 @@
 <div class="kib-list-header"><span class="dot" style="background:#f59e0b;"></span><p>En cours</p></div>
 <div class="kib-list-items" data-group="progress">
 <div class="kib-list-item" draggable="true" data-id="p1"><span class="kib-grip"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg></span><input type="checkbox"><span class="kib-item-name">Intégration Supabase Osiris</span><span class="kib-item-status" style="background:#f59e0b;"></span></div>
-<div class="kib-list-item" draggable="true" data-id="p2"><span class="kib-grip"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg></span><input type="checkbox"><span class="kib-item-name">Worker proxy CTS Strasbourg</span><span class="kib-item-status" style="background:#f59e0b;"></span></div>
-</div>
-</div>
-<div class="kib-list-group" data-status="done">
-<div class="kib-list-header"><span class="dot" style="background:#22c55e;"></span><p>Terminé</p></div>
-<div class="kib-list-items" data-group="done">
-<div class="kib-list-item is-done" draggable="true" data-id="d1"><span class="kib-grip"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg></span><input type="checkbox" checked><span class="kib-item-name">Déploiement GitHub Pages Bibliothèque</span><span class="kib-item-status" style="background:#22c55e;"></span></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";document.querySelectorAll('.kib-list-item input[type="checkbox"]').forEach(function(cb){cb.addEventListener("change",function(){cb.closest(".kib-list-item").classList.toggle("is-done",cb.checked)})});var draggedItem=null;document.querySelectorAll(".kib-list-item").forEach(function(item){item.addEventListener("dragstart",function(e){draggedItem=item,item.classList.add("dragging"),e.dataTransfer.effectAllowed="move",e.dataTransfer.setData("text/plain",item.getAttribute("data-id"))}),item.addEventListener("dragend",function(){item.classList.remove("dragging"),draggedItem=null,document.querySelectorAll(".kib-list-group").forEach(function(g){g.classList.remove("kib-drop-over")})})}),document.querySelectorAll(".kib-list-items").forEach(function(container){container.addEventListener("dragover",function(e){e.preventDefault(),container.closest(".kib-list-group").classList.add("kib-drop-over");var after=getDragAfterElement(container,e.clientY);draggedItem&&(after==null?container.appendChild(draggedItem):container.insertBefore(draggedItem,after))}),container.addEventListener("dragleave",function(){container.closest(".kib-list-group").classList.remove("kib-drop-over")}),container.addEventListener("drop",function(e){e.preventDefault(),container.closest(".kib-list-group").classList.remove("kib-drop-over")})});function getDragAfterElement(container,y){var items=Array.prototype.slice.call(container.querySelectorAll(".kib-list-item:not(.dragging)")),closest={offset:Number.NEGATIVE_INFINITY,element:null};return items.forEach(function(child){var box=child.getBoundingClientRect(),offset=y-box.top-box.height/2;offset<0&&offset>closest.offset&&(closest={offset,element:child})}),closest.element}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de liste de tâches autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/kibo-ui (équivalent du composant list, habituellement basé sur dnd-kit, ici réécrit en HTML5 drag and drop natif). Les tâches sont réparties en colonnes par statut (À faire / En cours / Terminé), chaque colonne ayant un en-tête avec pastille de couleur et nom du statut. Chaque tâche est une carte avec une poignée de glisser-déposer (icône grip), une case à cocher réelle qui barre et grise le texte de la tâche quand elle est cochée, le nom de la tâche, et une pastille de couleur reprenant le statut. Implémente le glisser-déposer en JS vanilla (draggable + dragstart/dragover/drop) permettant de réordonner les tâches à l'intérieur d'une colonne et de les déplacer d'une colonne à l'autre, avec un retour visuel (colonne survolée en surbrillance, carte en cours de glissement semi-transparente). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-list-p2.txt

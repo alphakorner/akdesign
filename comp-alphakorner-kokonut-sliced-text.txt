@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Texte tranché — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-sliced-text-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Texte tranché
 # id : AlphaKorner/kokonut-sliced-text
 # catégorie : textes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) de texte « tranché » inspiré du design system shadcn/reui. Le texte doit être dupliqué en deux calques superposés découpés chacun à mi-hauteur via clip-path (le calque du haut affichant la moitié supérieure légèrement décalée vers le haut, le calque du bas affichant la moitié inférieure légèrement décalée vers le bas), avec un calque invisible supplémentaire pour conserver la mise en page. Au survol (et au focus clavier pour l'accessibilité), le calque du haut doit s'étendre à toute la hauteur puis disparaître en fondu tandis que le calque du bas s'étend et devient pleinement visible, donnant un effet de reconstruction du texte. Le texte doit être modifiable via un champ de saisie qui met à jour les trois calques en direct, et prévoit un bouton pour simuler l'effet sur écran tactile (sans survol possible). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -67,11 +75,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var input=document.getElementById("sl-input"),top=document.getElementById("sl-top"),bottom=document.getElementById("sl-bottom"),ghost=document.getElementById("sl-ghost"),toggle=document.getElementById("sl-toggle"),wrap=document.getElementById("sl-wrap");input.addEventListener("input",function(){var val=input.value||"Texte tranch\xE9";top.textContent=val,bottom.textContent=val,ghost.textContent=val}),toggle.addEventListener("click",function(){var active=wrap.classList.toggle("kok-sl-force");toggle.setAttribute("aria-pressed",active?"true":"false"),toggle.textContent=active?"Revenir \xE0 l'\xE9tat normal":"Simuler le survol (tactile)"})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) de texte « tranché » inspiré du design system shadcn/reui. Le texte doit être dupliqué en deux calques superposés découpés chacun à mi-hauteur via clip-path (le calque du haut affichant la moitié supérieure légèrement décalée vers le haut, le calque du bas affichant la moitié inférieure légèrement décalée vers le bas), avec un calque invisible supplémentaire pour conserver la mise en page. Au survol (et au focus clavier pour l'accessibilité), le calque du haut doit s'étendre à toute la hauteur puis disparaître en fondu tandis que le calque du bas s'étend et devient pleinement visible, donnant un effet de reconstruction du texte. Le texte doit être modifiable via un champ de saisie qui met à jour les trois calques en direct, et prévoit un bouton pour simuler l'effet sur écran tactile (sans survol possible). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-sliced-text-p2.txt

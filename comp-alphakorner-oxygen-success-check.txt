@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Coche de succès animée — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-success-check-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Coche de succès animée
 # id : AlphaKorner/oxygen-success-check
 # catégorie : loaders
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux une icône de coche de succès animée autonome (HTML/CSS/JS vanilla, sans dépendance) qui, à chaque déclenchement, rejoue une séquence d'animation combinée : fondu d'opacité, légère rotation de départ qui revient à zéro, flou qui se dissipe, léger rebond vertical, et le trait du SVG de la coche qui se dessine progressivement (technique stroke-dasharray/stroke-dashoffset animée). Fournis un bouton "Rejouer" qui relance l'animation depuis zéro à chaque clic (en retirant puis reappliquant l'état d'animation avec un court délai). Respecte scrupuleusement prefers-reduced-motion en désactivant toutes les animations et affichant directement l'état final. Propose des variantes d'usage : un toast de confirmation compact avec la coche à gauche et un message à droite, une version grande taille centrée, et un exemple dans un bouton désactivé de type "Envoyé".
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -36,52 +44,5 @@
 </div>
 </div>
 </div>
-<div class="reui-section">
-<h2>Cas d'usage</h2>
-<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
-<div class="reui-grid-3" id="cas-usage-grid">
-<div class="reui-variant-block" data-variant-name="Toast de confirmation"><div class="reui-mini-label">Toast de confirmation</div>
-<div class="reui-variant-demo"><div class="oxy-check-toast">
-<div class="oxy-check-circle">
-<span class="oxy-check-mark" data-state="in" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M14 24L21 31L34 17" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</div>
-<div style="font-size:13px;font-weight:600;">Transaction confirmée</div>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Toast de confirmation</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Grande taille"><div class="reui-mini-label">Grande taille</div>
-<div class="reui-variant-demo"><div style="display:flex;justify-content:center;">
-<div class="oxy-check-circle" style="height:96px;width:96px;">
-<span class="oxy-check-mark" data-state="in" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" style="width:56px;height:56px;"><path d="M14 24L21 31L34 17" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</div>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Grande taille</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Dans un bouton désactivé"><div class="reui-mini-label">Dans un bouton désactivé</div>
-<div class="reui-variant-demo"><button class="oxy-check-btn" style="background:#16a34a;display:flex;align-items:center;gap:8px;" disabled>
-<span class="oxy-check-mark" data-state="in" aria-hidden="true" style="opacity:1;"><svg viewBox="0 0 48 48" fill="none" style="width:16px;height:16px;color:#fff;"><path d="M14 24L21 31L34 17" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="stroke-dashoffset:0;"/></svg></span>
-Envoyé
-</button></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Bouton désactivé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
-</div><script>(function(){"use strict";var mark=document.getElementById("check-mark"),btn=document.getElementById("replay-btn");function trigger(){mark.setAttribute("data-state","out"),setTimeout(function(){mark.setAttribute("data-state","in")},50)}btn.addEventListener("click",trigger);function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn2){var block=btn2.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn2.textContent;btn2.textContent="\u2713 Copi\xE9 !",btn2.classList.add("copied"),setTimeout(function(){btn2.textContent=old,btn2.classList.remove("copied")},1600)})}})();
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux une icône de coche de succès animée autonome (HTML/CSS/JS vanilla, sans dépendance) qui, à chaque déclenchement, rejoue une séquence d'animation combinée : fondu d'opacité, légère rotation de départ qui revient à zéro, flou qui se dissipe, léger rebond vertical, et le trait du SVG de la coche qui se dessine progressivement (technique stroke-dasharray/stroke-dashoffset animée). Fournis un bouton "Rejouer" qui relance l'animation depuis zéro à chaque clic (en retirant puis reappliquant l'état d'animation avec un court délai). Respecte scrupuleusement prefers-reduced-motion en désactivant toutes les animations et affichant directement l'état final. Propose des variantes d'usage : un toast de confirmation compact avec la coche à gauche et un message à droite, une version grande taille centrée, et un exemple dans un bouton désactivé de type "Envoyé".
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-success-check-p2.txt

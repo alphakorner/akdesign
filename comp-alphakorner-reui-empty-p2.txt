@@ -1,0 +1,175 @@
+# AK DESIGN — COMPOSANT Empty State — PARTIE 2/3 (suite directe de comp-alphakorner-reui-empty.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-empty-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+r(--muted-foreground);margin:2px 0 0}.reui-card-mini-body{padding:6px 16px 18px}.reui-ig{display:flex;align-items:center;width:100%;border:1px solid var(--border);background:color-mix(in srgb,var(--input) 18%,transparent);border-radius:var(--radius-md);height:30px}.reui-ig-addon{display:flex;align-items:center;justify-content:center;padding:0 8px;color:var(--muted-foreground)}.reui-ig-addon svg{width:14px;height:14px}.reui-ig input{flex:1;border:0;background:transparent;outline:none;font-size:12px;color:var(--foreground);min-width:0}.reui-kbd{font-size:11px;font-family:ui-monospace,monospace;background:var(--muted);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--muted-foreground)}
+</style></head>
+<body>
+<div class="reui-page">
+<div class="reui-topbar">
+<div>
+<h1 class="reui-h1">Empty</h1>
+<p class="reui-lead">Conteneur d'état vide — en-tête, média, titre, description et actions. Port fidèle de <code>registry/bases/base/ui/empty.tsx</code> (aucune dépendance React/Radix).</p>
+</div>
+<button class="reui-theme-toggle" id="themeToggle" aria-label="Basculer le thème clair/sombre" title="Basculer le thème">
+<svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+</button>
+</div>
+<!-- ===================== PLAYGROUND ===================== -->
+<div class="reui-section">
+<p class="reui-section-title">Playground — variantes</p>
+<div class="reui-panel">
+<div class="reui-controls">
+<div class="reui-field">
+<label>Media (variant)</label>
+<div class="reui-seg" data-group="media">
+<button data-value="none" aria-pressed="true">Aucun</button>
+<button data-value="default">Default</button>
+<button data-value="icon">Icon</button>
+</div>
+</div>
+<div class="reui-field">
+<label>Fond</label>
+<div class="reui-seg" data-group="tint">
+<button data-value="none" aria-pressed="true">Transparent</button>
+<button data-value="muted">Muted</button>
+</div>
+</div>
+<div class="reui-field">
+<label>Bordure pointillée</label>
+<div class="reui-seg" data-group="border">
+<button data-value="false" aria-pressed="true">Non</button>
+<button data-value="true">Oui</button>
+</div>
+</div>
+<div class="reui-field">
+<label>Contenu</label>
+<div class="reui-seg" data-group="content">
+<button data-value="none" aria-pressed="true">Aucun</button>
+<button data-value="actions">Actions</button>
+<button data-value="search">Recherche</button>
+</div>
+</div>
+</div>
+<div class="reui-preview">
+<div class="reui-empty" id="emptyPreview" data-bordered="false" data-tint="none">
+<div class="reui-empty-header" id="emptyHeader">
+<div class="reui-empty-media" data-variant="default" id="emptyMedia" style="display:none;">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+</div>
+<div class="reui-empty-title" id="emptyTitle">Aucun projet</div>
+<div class="reui-empty-description" id="emptyDesc">Vous n'avez pas encore créé de projet. Commencez par en créer un.</div>
+</div>
+<div class="reui-empty-content" id="emptyContent" style="display:none;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- ===================== USE CASES ===================== -->
+<div class="reui-section">
+<p class="reui-section-title">Compositions notables</p>
+<div class="reui-grid">
+<div class="reui-usecase">
+<div class="reui-usecase-head">Actions + lien</div>
+<div class="reui-usecase-body">
+<div class="reui-empty">
+<div class="reui-empty-header">
+<div class="reui-empty-title">Aucun projet</div>
+<div class="reui-empty-description">Créez votre premier projet pour démarrer.</div>
+</div>
+<div class="reui-empty-content">
+<div style="display:flex;gap:8px;">
+<button class="reui-btn">Créer un projet</button>
+<button class="reui-btn" data-variant="outline">Importer</button>
+</div>
+<button class="reui-btn" data-variant="link">En savoir plus
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-usecase">
+<div class="reui-usecase-head">404 + recherche</div>
+<div class="reui-usecase-body">
+<div class="reui-empty" data-bordered="true" style="width:100%;">
+<div class="reui-empty-header">
+<div class="reui-empty-title">404 — Introuvable</div>
+<div class="reui-empty-description">La page demandée n'existe pas. Essayez une recherche.</div>
+</div>
+<div class="reui-empty-content">
+<div class="reui-ig" style="max-width:100%;">
+<div class="reui-ig-addon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" stroke-dasharray="3 3"/></svg></div>
+<input placeholder="Rechercher une page…">
+<div class="reui-ig-addon"><span class="reui-kbd">/</span></div>
+</div>
+<div class="reui-empty-description">Besoin d'aide ? <a href="#">Contacter le support</a></div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-usecase">
+<div class="reui-usecase-head">Dans une carte</div>
+<div class="reui-usecase-body">
+<div class="reui-card-mini">
+<div class="reui-card-mini-head">
+<p class="reui-card-mini-title">Documents récents</p>
+<p class="reui-card-mini-desc">Liste de vos documents ouverts récemment.</p>
+</div>
+<div class="reui-card-mini-body">
+<div class="reui-empty">
+<div class="reui-empty-header">
+<div class="reui-empty-media" data-variant="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+<div class="reui-empty-title">Aucun document</div>
+<div class="reui-empty-description">Vous n'avez ouvert aucun document récemment.</div>
+</div>
+<div class="reui-empty-content">
+<button class="reui-btn" data-size="sm">Créer un document</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-usecase">
+<div class="reui-usecase-head">Fond muted (notifications)</div>
+<div class="reui-usecase-body">
+<div class="reui-empty" data-tint="muted" style="width:100%;">
+<div class="reui-empty-header">
+<div class="reui-empty-media" data-variant="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.73 21a2 2 0 0 1-3.46 0M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/></svg></div>
+<div class="reui-empty-title">Aucune notification</div>
+<div class="reui-empty-description">Vos notifications apparaîtront ici.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-usecase">
+<div class="reui-usecase-head">Illustration SVG isométrique</div>
+<div class="reui-usecase-body">
+<div class="reui-empty">
+<div class="reui-empty-header">
+<div class="reui-empty-media">
+<svg width="150" height="130" viewBox="0 0 180 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<ellipse cx="90" cy="148" rx="60" ry="8" fill="currentColor" opacity=".06"></ellipse>
+<path d="M30 40 L90 10 L160 45 L100 75 Z" fill="currentColor" opacity=".08" stroke="var(--border)" stroke-width="1.5" stroke-linejoin="round"></path>
+<path d="M30 40 L100 75 L100 110 L30 75 Z" fill="currentColor" opacity=".14" stroke="var(--border)" stroke-width="1.5" stroke-linejoin="round"></path>
+<path d="M100 75 L160 45 L160 80 L100 110 Z" fill="var(--background)" stroke="var(--border)" stroke-width="1.5" stroke-linejoin="round"></path>
+<circle cx="62" cy="35" r="4" fill="var(--primary)" opacity=".3"></circle>
+<line x1="72" y1="33" x2="105" y2="17" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".2"></line>
+<circle cx="55" cy="50" r="4" fill="var(--primary)" opacity=".4"></circle>
+<line x1="65" y1="48" x2="100" y2="31" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".2"></line>
+</svg>
+</div>
+<div class="reui-empty-title">Soyez le premier à commenter</div>
+<div class="reui-empty-description">Ajoutez un commentaire sur le canevas pour démarrer la conversation.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-usecase">
+<div class="reui-usecase-head">Erreur + réessayer</div>
+<div class="reui-usecase-body">
+<div class="reui-empty" data-bordered="true" style="width:100%;">
+<div class="reui-empty-header">
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-empty-p3.txt

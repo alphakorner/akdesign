@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Onboarding Activity Feed — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-onboarding-05-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Onboarding Activity Feed
 # id : AlphaKorner/blocks-onboarding-05
 # catégorie : timeline
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de flux d'activité autonome (HTML/CSS/JS vanilla, sans dépendance) porté du registre shadcn/blocks.so : une timeline verticale avec ligne de connexion entre les points, chaque entrée affichant un petit point de statut, un avatar rond coloré avec initiale, le nom de l'auteur en gras, une description de l'action et un horodatage relatif atténué. Ajoute un bouton « Simuler un événement » qui insère dynamiquement une nouvelle entrée en tête de liste avec un avatar et une couleur aléatoires parmi un jeu prédéfini, l'horodatage « à l'instant », et une légère animation d'apparition (fondu + léger déplacement), qui respecte prefers-reduced-motion. Respecte le thème clair/sombre automatique. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -82,11 +90,5 @@ Simuler un événement
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var feed=document.getElementById("ob5-feed"),events=[{who:"Brice J.",color:"#0ea5e9",text:"a valid\xE9 le d\xE9ploiement de production"},{who:"L\xE9a D.",color:"#ef4444",text:"a ajout\xE9 3 nouvelles maquettes"},{who:"Team Ops",color:"#22c55e",text:"a cl\xF4tur\xE9 le sprint en cours"},{who:"Nicolas P.",color:"#f59e0b",text:"a r\xE9pondu \xE0 un ticket support"}],idx=0;function initials(name){return name.trim().charAt(0).toUpperCase()}document.getElementById("ob5-simulate").addEventListener("click",function(){var ev=events[idx%events.length];idx++;var firstLi=feed.querySelector("li");if(firstLi&&!firstLi.querySelector(".blk-line")){var line=document.createElement("div");line.className="blk-line",firstLi.insertBefore(line,firstLi.firstChild)}var li=document.createElement("li");li.className="blk-new",li.innerHTML='<div class="blk-line"></div><div class="blk-dot-wrap"><span class="blk-dot"><i></i></span><span class="blk-avatar" style="background:'+ev.color+';">'+initials(ev.who)+'</span></div><p class="blk-entry-text"><b>'+ev.who+'</b> <span class="blk-desc">'+ev.text+`</span> <span class="blk-time">&#8729; \xE0 l'instant</span></p>`,feed.insertBefore(li,feed.firstChild)})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de flux d'activité autonome (HTML/CSS/JS vanilla, sans dépendance) porté du registre shadcn/blocks.so : une timeline verticale avec ligne de connexion entre les points, chaque entrée affichant un petit point de statut, un avatar rond coloré avec initiale, le nom de l'auteur en gras, une description de l'action et un horodatage relatif atténué. Ajoute un bouton « Simuler un événement » qui insère dynamiquement une nouvelle entrée en tête de liste avec un avatar et une couleur aléatoires parmi un jeu prédéfini, l'horodatage « à l'instant », et une légère animation d'apparition (fondu + léger déplacement), qui respecte prefers-reduced-motion. Respecte le thème clair/sombre automatique. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-onboarding-05-p2.txt

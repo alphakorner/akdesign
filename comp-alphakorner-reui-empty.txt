@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Empty State — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-empty-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Empty State
 # id : AlphaKorner/reui-empty
 # catégorie : conteneurs
@@ -7,200 +11,18 @@
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
 
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant d'état vide (Empty State) réutilisable en HTML/CSS/JS pur (sans framework), avec : un média central configurable (aucun, icône dans un tuile arrondie, illustration SVG isométrique), un fond optionnel teinté (neutre ou muet), une bordure en pointillés optionnelle, un titre, une description, et une zone de contenu pouvant contenir des actions (boutons, lien) ou une barre de recherche. Le rendu doit être responsive, accessible (rôles ARIA corrects), supporter le mode sombre via prefers-color-scheme et un attribut data-theme, et inclure plusieurs exemples concrets prêts à copier : état vide avec actions et lien, page 404 avec recherche, empty imbriqué dans une carte, notification muette, illustration isométrique riche, et état d'erreur avec bouton de nouvelle tentative.
+
+Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
+
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ReUI · Empty</title><style>:root{--radius:.625rem;--radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--popover:#ffffff;--popover-foreground:#0a0a0a;--primary:#171717;--primary-foreground:#fafafa;--secondary:#f5f5f5;--secondary-foreground:#171717;--muted:#f5f5f5;--muted-foreground:#737373;--accent:#f5f5f5;--accent-foreground:#171717;--destructive:#e7000b;--destructive-foreground:#961a1a;--border:#e5e5e5;--input:#e5e5e5;--ring:#a1a1a1;--success:#10b981;--info:#8b5cf6;--warning:#eab308}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font:14px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}.reui-page{max-width:1080px;margin:0 auto;padding:32px 20px 80px}.reui-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px}.reui-h1{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}.reui-lead{color:var(--muted-foreground);font-size:13px;max-width:640px;margin:0}.reui-theme-toggle{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:var(--radius-md);width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:background .15s,border-color .15s}.reui-theme-toggle:hover{background:var(--muted)}.reui-theme-toggle svg{width:16px;height:16px}.reui-section{margin-top:36px}.reui-section-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:24px}.reui-controls{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}.reui-field{display:flex;flex-direction:column;gap:6px;min-width:140px}.reui-field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}.reui-seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--input-bg,transparent)}.reui-seg button{appearance:none;border:0;background:transparent;color:var(--foreground);padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;border-right:1px solid var(--border);transition:background .15s,color .15s}.reui-seg button:last-child{border-right:0}.reui-seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}.reui-seg button:hover:not([aria-pressed=true]){background:var(--muted)}.reui-preview{display:flex;align-items:center;justify-content:center;min-height:220px;padding:20px;border-radius:var(--radius-lg);background:var(--muted)}.reui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.reui-usecase{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);overflow:hidden;display:flex;flex-direction:column}.reui-usecase-head{padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted-foreground)}.reui-usecase-body{flex:1;padding:20px;display:flex;align-items:center;justify-content:center;background:var(--background)}.reui-empty{display:flex;width:100%;min-width:0;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-wrap:balance;gap:16px;border-radius:var(--radius-xl);padding:24px}.reui-empty[data-bordered=true]{border:1px dashed var(--border)}.reui-empty[data-tint=muted]{background:var(--muted);padding-top:64px;padding-bottom:64px}.reui-empty-header{display:flex;max-width:22rem;flex-direction:column;align-items:center;gap:4px}.reui-empty-media{display:flex;flex-shrink:0;align-items:center;justify-content:center;margin-bottom:8px}.reui-empty-media svg{pointer-events:none;flex-shrink:0}.reui-empty-media[data-variant=default]{background:transparent}.reui-empty-media[data-variant=default] svg{width:40px;height:40px;color:var(--muted-foreground);opacity:.7}.reui-empty-media[data-variant=icon]{background:var(--muted);color:var(--foreground);width:32px;height:32px;border-radius:var(--radius-md)}.reui-empty-media[data-variant=icon] svg{width:16px;height:16px}.reui-empty-title{font-size:14px;font-weight:500;letter-spacing:-.01em}.reui-empty-description{font-size:12px;line-height:1.6;color:var(--muted-foreground)}.reui-empty-description a{color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:4px}.reui-empty-description a:hover{color:var(--primary)}.reui-empty-content{display:flex;width:100%;max-width:22rem;min-width:0;flex-direction:column;align-items:center;gap:8px;text-wrap:balance}.reui-btn{appearance:none;border:1px solid transparent;border-radius:var(--radius-md);font-size:12px;font-weight:500;padding:6px 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:background .15s,border-color .15s,opacity .15s;background:var(--primary);color:var(--primary-foreground)}.reui-btn:hover{opacity:.9}.reui-btn[data-variant=outline]{background:transparent;color:var(--foreground);border-color:var(--border)}.reui-btn[data-variant=outline]:hover{background:var(--muted);opacity:1}.reui-btn[data-variant=link]{background:transparent;color:var(--muted-foreground);padding:0;border:0}.reui-btn[data-variant=link]:hover{color:var(--foreground)}.reui-btn[data-size=sm]{padding:4px 10px;font-size:11.5px}.reui-btn svg{width:13px;height:13px}.reui-card-mini{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);width:100%;max-width:360px;box-shadow:0 1px 2px #0000000a}.reui-card-mini-head{padding:14px 16px 10px}.reui-card-mini-title{font-size:13px;font-weight:600;margin:0}.reui-card-mini-desc{font-size:12px;color:var(--muted-foreground);margin:2px 0 0}.reui-card-mini-body{padding:6px 16px 18px}.reui-ig{display:flex;align-items:center;width:100%;border:1px solid var(--border);background:color-mix(in srgb,var(--input) 18%,transparent);border-radius:var(--radius-md);height:30px}.reui-ig-addon{display:flex;align-items:center;justify-content:center;padding:0 8px;color:var(--muted-foreground)}.reui-ig-addon svg{width:14px;height:14px}.reui-ig input{flex:1;border:0;background:transparent;outline:none;font-size:12px;color:var(--foreground);min-width:0}.reui-kbd{font-size:11px;font-family:ui-monospace,monospace;background:var(--muted);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--muted-foreground)}
-</style></head>
-<body>
-<div class="reui-page">
-<div class="reui-topbar">
-<div>
-<h1 class="reui-h1">Empty</h1>
-<p class="reui-lead">Conteneur d'état vide — en-tête, média, titre, description et actions. Port fidèle de <code>registry/bases/base/ui/empty.tsx</code> (aucune dépendance React/Radix).</p>
-</div>
-<button class="reui-theme-toggle" id="themeToggle" aria-label="Basculer le thème clair/sombre" title="Basculer le thème">
-<svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-</button>
-</div>
-<!-- ===================== PLAYGROUND ===================== -->
-<div class="reui-section">
-<p class="reui-section-title">Playground — variantes</p>
-<div class="reui-panel">
-<div class="reui-controls">
-<div class="reui-field">
-<label>Media (variant)</label>
-<div class="reui-seg" data-group="media">
-<button data-value="none" aria-pressed="true">Aucun</button>
-<button data-value="default">Default</button>
-<button data-value="icon">Icon</button>
-</div>
-</div>
-<div class="reui-field">
-<label>Fond</label>
-<div class="reui-seg" data-group="tint">
-<button data-value="none" aria-pressed="true">Transparent</button>
-<button data-value="muted">Muted</button>
-</div>
-</div>
-<div class="reui-field">
-<label>Bordure pointillée</label>
-<div class="reui-seg" data-group="border">
-<button data-value="false" aria-pressed="true">Non</button>
-<button data-value="true">Oui</button>
-</div>
-</div>
-<div class="reui-field">
-<label>Contenu</label>
-<div class="reui-seg" data-group="content">
-<button data-value="none" aria-pressed="true">Aucun</button>
-<button data-value="actions">Actions</button>
-<button data-value="search">Recherche</button>
-</div>
-</div>
-</div>
-<div class="reui-preview">
-<div class="reui-empty" id="emptyPreview" data-bordered="false" data-tint="none">
-<div class="reui-empty-header" id="emptyHeader">
-<div class="reui-empty-media" data-variant="default" id="emptyMedia" style="display:none;">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-</div>
-<div class="reui-empty-title" id="emptyTitle">Aucun projet</div>
-<div class="reui-empty-description" id="emptyDesc">Vous n'avez pas encore créé de projet. Commencez par en créer un.</div>
-</div>
-<div class="reui-empty-content" id="emptyContent" style="display:none;"></div>
-</div>
-</div>
-</div>
-</div>
-<!-- ===================== USE CASES ===================== -->
-<div class="reui-section">
-<p class="reui-section-title">Compositions notables</p>
-<div class="reui-grid">
-<div class="reui-usecase">
-<div class="reui-usecase-head">Actions + lien</div>
-<div class="reui-usecase-body">
-<div class="reui-empty">
-<div class="reui-empty-header">
-<div class="reui-empty-title">Aucun projet</div>
-<div class="reui-empty-description">Créez votre premier projet pour démarrer.</div>
-</div>
-<div class="reui-empty-content">
-<div style="display:flex;gap:8px;">
-<button class="reui-btn">Créer un projet</button>
-<button class="reui-btn" data-variant="outline">Importer</button>
-</div>
-<button class="reui-btn" data-variant="link">En savoir plus
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-</button>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-usecase">
-<div class="reui-usecase-head">404 + recherche</div>
-<div class="reui-usecase-body">
-<div class="reui-empty" data-bordered="true" style="width:100%;">
-<div class="reui-empty-header">
-<div class="reui-empty-title">404 — Introuvable</div>
-<div class="reui-empty-description">La page demandée n'existe pas. Essayez une recherche.</div>
-</div>
-<div class="reui-empty-content">
-<div class="reui-ig" style="max-width:100%;">
-<div class="reui-ig-addon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" stroke-dasharray="3 3"/></svg></div>
-<input placeholder="Rechercher une page…">
-<div class="reui-ig-addon"><span class="reui-kbd">/</span></div>
-</div>
-<div class="reui-empty-description">Besoin d'aide ? <a href="#">Contacter le support</a></div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-usecase">
-<div class="reui-usecase-head">Dans une carte</div>
-<div class="reui-usecase-body">
-<div class="reui-card-mini">
-<div class="reui-card-mini-head">
-<p class="reui-card-mini-title">Documents récents</p>
-<p class="reui-card-mini-desc">Liste de vos documents ouverts récemment.</p>
-</div>
-<div class="reui-card-mini-body">
-<div class="reui-empty">
-<div class="reui-empty-header">
-<div class="reui-empty-media" data-variant="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
-<div class="reui-empty-title">Aucun document</div>
-<div class="reui-empty-description">Vous n'avez ouvert aucun document récemment.</div>
-</div>
-<div class="reui-empty-content">
-<button class="reui-btn" data-size="sm">Créer un document</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-usecase">
-<div class="reui-usecase-head">Fond muted (notifications)</div>
-<div class="reui-usecase-body">
-<div class="reui-empty" data-tint="muted" style="width:100%;">
-<div class="reui-empty-header">
-<div class="reui-empty-media" data-variant="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.73 21a2 2 0 0 1-3.46 0M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/></svg></div>
-<div class="reui-empty-title">Aucune notification</div>
-<div class="reui-empty-description">Vos notifications apparaîtront ici.</div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-usecase">
-<div class="reui-usecase-head">Illustration SVG isométrique</div>
-<div class="reui-usecase-body">
-<div class="reui-empty">
-<div class="reui-empty-header">
-<div class="reui-empty-media">
-<svg width="150" height="130" viewBox="0 0 180 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<ellipse cx="90" cy="148" rx="60" ry="8" fill="currentColor" opacity=".06"></ellipse>
-<path d="M30 40 L90 10 L160 45 L100 75 Z" fill="currentColor" opacity=".08" stroke="var(--border)" stroke-width="1.5" stroke-linejoin="round"></path>
-<path d="M30 40 L100 75 L100 110 L30 75 Z" fill="currentColor" opacity=".14" stroke="var(--border)" stroke-width="1.5" stroke-linejoin="round"></path>
-<path d="M100 75 L160 45 L160 80 L100 110 Z" fill="var(--background)" stroke="var(--border)" stroke-width="1.5" stroke-linejoin="round"></path>
-<circle cx="62" cy="35" r="4" fill="var(--primary)" opacity=".3"></circle>
-<line x1="72" y1="33" x2="105" y2="17" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".2"></line>
-<circle cx="55" cy="50" r="4" fill="var(--primary)" opacity=".4"></circle>
-<line x1="65" y1="48" x2="100" y2="31" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".2"></line>
-</svg>
-</div>
-<div class="reui-empty-title">Soyez le premier à commenter</div>
-<div class="reui-empty-description">Ajoutez un commentaire sur le canevas pour démarrer la conversation.</div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-usecase">
-<div class="reui-usecase-head">Erreur + réessayer</div>
-<div class="reui-usecase-body">
-<div class="reui-empty" data-bordered="true" style="width:100%;">
-<div class="reui-empty-header">
-<div class="reui-empty-media" data-variant="icon" style="color:var(--destructive);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-<div class="reui-empty-title">Impossible de charger les données</div>
-<div class="reui-empty-description">Une erreur est survenue lors du chargement.</div>
-</div>
-<div class="reui-empty-content">
-<button class="reui-btn" data-variant="outline" data-size="sm">Réessayer</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var root=document.documentElement;try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}var toggle=document.getElementById("themeToggle");toggle.addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current==="dark"||!current&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});var state={media:"none",tint:"none",border:"false",content:"none"},groups=document.querySelectorAll(".reui-seg[data-group]");groups.forEach(function(seg){seg.addEventListener("click",function(e){var btn=e.target.closest("button[data-value]");if(btn){var group=seg.getAttribute("data-group");state[group]=btn.getAttribute("data-value"),seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")}),render()}})});var mediaEl=document.getElementById("emptyMedia"),emptyPreview=document.getElementById("emptyPreview"),contentEl=document.getElementById("emptyContent"),mediaIcons={default:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>'};function render(){emptyPreview.setAttribute("data-bordered",state.border),emptyPreview.setAttribute("data-tint",state.tint),state.media==="none"?mediaEl.style.display="none":(mediaEl.style.display="flex",mediaEl.setAttribute("data-variant",state.media),mediaEl.innerHTML=mediaIcons[state.media]),state.content==="none"?(contentEl.style.display="none",contentEl.innerHTML=""):state.content==="actions"?(contentEl.style.display="flex",contentEl.innerHTML='<div style="display:flex;gap:8px;"><button class="reui-btn">Cr\xE9er un projet</button><button class="reui-btn" data-variant="outline">Importer</button></div>'):state.content==="search"&&(contentEl.style.display="flex",contentEl.innerHTML='<div class="reui-ig" style="max-width:100%;"><div class="reui-ig-addon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.5-3.5"/></svg></div><input placeholder="Rechercher\u2026"></div>')}render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant d'état vide (Empty State) réutilisable en HTML/CSS/JS pur (sans framework), avec : un média central configurable (aucun, icône dans un tuile arrondie, illustration SVG isométrique), un fond optionnel teinté (neutre ou muet), une bordure en pointillés optionnelle, un titre, une description, et une zone de contenu pouvant contenir des actions (boutons, lien) ou une barre de recherche. Le rendu doit être responsive, accessible (rôles ARIA corrects), supporter le mode sombre via prefers-color-scheme et un attribut data-theme, et inclure plusieurs exemples concrets prêts à copier : état vide avec actions et lien, page 404 avec recherche, empty imbriqué dans une carte, notification muette, illustration isométrique riche, et état d'erreur avec bouton de nouvelle tentative.
-
-Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<title>ReUI · Empty</title><style>:root{--radius:.625rem;--radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--popover:#ffffff;--popover-foreground:#0a0a0a;--primary:#171717;--primary-foreground:#fafafa;--secondary:#f5f5f5;--secondary-foreground:#171717;--muted:#f5f5f5;--muted-foreground:#737373;--accent:#f5f5f5;--accent-foreground:#171717;--destructive:#e7000b;--destructive-foreground:#961a1a;--border:#e5e5e5;--input:#e5e5e5;--ring:#a1a1a1;--success:#10b981;--info:#8b5cf6;--warning:#eab308}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font:14px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}.reui-page{max-width:1080px;margin:0 auto;padding:32px 20px 80px}.reui-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px}.reui-h1{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}.reui-lead{color:var(--muted-foreground);font-size:13px;max-width:640px;margin:0}.reui-theme-toggle{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:var(--radius-md);width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:background .15s,border-color .15s}.reui-theme-toggle:hover{background:var(--muted)}.reui-theme-toggle svg{width:16px;height:16px}.reui-section{margin-top:36px}.reui-section-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:24px}.reui-controls{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}.reui-field{display:flex;flex-direction:column;gap:6px;min-width:140px}.reui-field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}.reui-seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--input-bg,transparent)}.reui-seg button{appearance:none;border:0;background:transparent;color:var(--foreground);padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;border-right:1px solid var(--border);transition:background .15s,color .15s}.reui-seg button:last-child{border-right:0}.reui-seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}.reui-seg button:hover:not([aria-pressed=true]){background:var(--muted)}.reui-preview{display:flex;align-items:center;justify-content:center;min-height:220px;padding:20px;border-radius:var(--radius-lg);background:var(--muted)}.reui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.reui-usecase{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);overflow:hidden;display:flex;flex-direction:column}.reui-usecase-head{padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted-foreground)}.reui-usecase-body{flex:1;padding:20px;display:flex;align-items:center;justify-content:center;background:var(--background)}.reui-empty{display:flex;width:100%;min-width:0;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-wrap:balance;gap:16px;border-radius:var(--radius-xl);padding:24px}.reui-empty[data-bordered=true]{border:1px dashed var(--border)}.reui-empty[data-tint=muted]{background:var(--muted);padding-top:64px;padding-bottom:64px}.reui-empty-header{display:flex;max-width:22rem;flex-direction:column;align-items:center;gap:4px}.reui-empty-media{display:flex;flex-shrink:0;align-items:center;justify-content:center;margin-bottom:8px}.reui-empty-media svg{pointer-events:none;flex-shrink:0}.reui-empty-media[data-variant=default]{background:transparent}.reui-empty-media[data-variant=default] svg{width:40px;height:40px;color:var(--muted-foreground);opacity:.7}.reui-empty-media[data-variant=icon]{background:var(--muted);color:var(--foreground);width:32px;height:32px;border-radius:var(--radius-md)}.reui-empty-media[data-variant=icon] svg{width:16px;height:16px}.reui-empty-title{font-size:14px;font-weight:500;letter-spacing:-.01em}.reui-empty-description{font-size:12px;line-height:1.6;color:var(--muted-foreground)}.reui-empty-description a{color:inherit;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:4px}.reui-empty-description a:hover{color:var(--primary)}.reui-empty-content{display:flex;width:100%;max-width:22rem;min-width:0;flex-direction:column;align-items:center;gap:8px;text-wrap:balance}.reui-btn{appearance:none;border:1px solid transparent;border-radius:var(--radius-md);font-size:12px;font-weight:500;padding:6px 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:background .15s,border-color .15s,opacity .15s;background:var(--primary);color:var(--primary-foreground)}.reui-btn:hover{opacity:.9}.reui-btn[data-variant=outline]{background:transparent;color:var(--foreground);border-color:var(--border)}.reui-btn[data-variant=outline]:hover{background:var(--muted);opacity:1}.reui-btn[data-variant=link]{background:transparent;color:var(--muted-foreground);padding:0;border:0}.reui-btn[data-variant=link]:hover{color:var(--foreground)}.reui-btn[data-size=sm]{padding:4px 10px;font-size:11.5px}.reui-btn svg{width:13px;height:13px}.reui-card-mini{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);width:100%;max-width:360px;box-shadow:0 1px 2px #0000000a}.reui-card-mini-head{padding:14px 16px 10px}.reui-card-mini-title{font-size:13px;font-weight:600;margin:0}.reui-card-mini-desc{font-size:12px;color:va
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-empty-p2.txt

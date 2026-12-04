@@ -1,0 +1,165 @@
+# AK DESIGN — SITE FLASH Get Inspired — Showcase — PARTIE 3/3 (suite directe de flash-mindset-changer-lerrgmr-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+    <section class="relative py-32 md:py-44 border-t border-border/30 overflow-hidden flex items-center justify-center min-h-[70vh]">
+        <video id="cta-video" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0"></video>
+        
+        <div class="absolute inset-0 bg-background/45 z-[1]"></div>
+
+        <div class="relative z-10 flex flex-col items-center text-center px-4 fade-up">
+            <div class="w-10 h-10 border-2 border-foreground/60 rounded-full flex items-center justify-center mb-8">
+                <div class="w-5 h-5 border border-foreground/60 rounded-full"></div>
+            </div>
+            
+            <h2 class="text-5xl md:text-7xl font-serif italic font-normal mb-6">
+                Start Your Journey
+            </h2>
+            <p class="text-muted-foreground text-lg mb-12 max-w-md">
+                Join the network of thinkers, writers, and explorers building the future of digital content.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button class="bg-foreground text-background font-medium rounded-lg px-8 py-3.5 hover:scale-105 transition-transform">
+                    Subscribe Now
+                </button>
+                <button class="liquid-glass text-foreground font-medium rounded-lg px-8 py-3.5 hover:scale-105 transition-transform">
+                    Start Writing
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 px-8 md:px-28 bg-background flex flex-col md:flex-row items-center justify-between gap-6 border-t border-border/10">
+        <p class="text-muted-foreground text-sm">
+            © 2026 Mindloop. All rights reserved.
+        </p>
+        <div class="flex items-center gap-6 text-sm text-muted-foreground">
+            <a href="#" class="hover:text-foreground transition-colors">Privacy</a>
+            <a href="#" class="hover:text-foreground transition-colors">Terms</a>
+            <a href="#" class="hover:text-foreground transition-colors">Contact</a>
+        </div>
+    </footer>
+
+    
+</body>
+</html>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: "hsl(var(--background))",
+                        foreground: "hsl(var(--foreground))",
+                        card: "hsl(var(--card))",
+                        "card-foreground": "hsl(var(--card-foreground))",
+                        primary: "hsl(var(--primary))",
+                        "primary-foreground": "hsl(var(--primary-foreground))",
+                        secondary: "hsl(var(--secondary))",
+                        "secondary-foreground": "hsl(var(--secondary-foreground))",
+                        muted: "hsl(var(--muted))",
+                        "muted-foreground": "hsl(var(--muted-foreground))",
+                        accent: "hsl(var(--accent))",
+                        "accent-foreground": "hsl(var(--accent-foreground))",
+                        border: "hsl(var(--border))",
+                        input: "hsl(var(--input))",
+                        ring: "hsl(var(--ring))",
+                        "hero-subtitle": "hsl(var(--hero-subtitle))",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Instrument Serif', 'serif'],
+                    }
+                }
+            }
+        }
+
+document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Fade Up Animations (Intersection Observer)
+            const fadeElements = document.querySelectorAll('.fade-up');
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        fadeObserver.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -100px 0px', threshold: 0.1 });
+            
+            fadeElements.forEach(el => fadeObserver.observe(el));
+
+            // 2. Scroll-Driven Word-by-Word Reveal
+            const prepareRevealText = (selector, highlightWords) => {
+                const el = document.querySelector(selector);
+                if (!el) return;
+                
+                const text = el.innerText;
+                el.innerHTML = '';
+                const words = text.split(' ');
+                
+                words.forEach(word => {
+                    const span = document.createElement('span');
+                    // Remove punctuation for exact word matching
+                    const cleanWord = word.replace(/[.,—]/g, ''); 
+                    
+                    span.textContent = word + ' ';
+                    span.className = 'reveal-word opacity-15 inline-block';
+                    
+                    if (highlightWords.includes(cleanWord)) {
+                        span.style.color = 'hsl(var(--foreground))';
+                    }
+                    
+                    el.appendChild(span);
+                });
+            };
+
+            // Prepare paragraphs based on instructions
+            prepareRevealText('#reveal-text-1', ['curiosity', 'meets', 'clarity']);
+            prepareRevealText('#reveal-text-2', []);
+
+            const container = document.querySelector('.scroll-reveal-container');
+            const allWords = container.querySelectorAll('.reveal-word');
+
+            window.addEventListener('scroll', () => {
+                const rect = container.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                
+                // Calculate progress mapping (start revealing when element enters view)
+                const start = windowHeight * 0.8; 
+                const end = windowHeight * 0.2;
+                
+                let progress = (start - rect.top) / (start - end);
+                progress = Math.max(0, Math.min(1, progress));
+
+                const wordsToReveal = Math.floor(progress * allWords.length);
+
+                allWords.forEach((word, index) => {
+                    if (index < wordsToReveal) {
+                        word.style.opacity = '1';
+                    } else {
+                        word.style.opacity = '0.15';
+                    }
+                });
+            });
+
+            // 3. Initialize HLS.js for CTA Background Video
+            const video = document.getElementById('cta-video');
+            const videoSrc = 'https://stream.mux.com/8wrHPCX2dC3msyYU9ObwqNdm00u3ViXvOSHUMRYSEe5Q.m3u8';
+            
+            if (Hls.isSupported()) {
+                const hls = new Hls();
+                hls.loadSource(videoSrc);
+                hls.attachMedia(video);
+            }
+            // Fallback for native HLS support (Safari)
+            else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                video.src = videoSrc;
+            }
+        });
+</script>
+</body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

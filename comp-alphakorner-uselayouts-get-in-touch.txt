@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Get In Touch — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-get-in-touch-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Get In Touch
 # id : AlphaKorner/uselayouts-get-in-touch
 # catégorie : formulaires
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'uselayouts : un bouton pilule sombre et brillant (dégradé + ombres internes façon Framer) affichant « PRENDRE CONTACT ». Au survol ou au focus clavier, le libellé par défaut se soulève et s'estompe avec un flou, puis après un court délai (environ 460ms, sautable si prefers-reduced-motion), une seconde couche apparaît : un avatar rond glisse depuis la gauche pendant qu'un rond « VOUS » glisse depuis la droite, un signe « + » apparaît brièvement entre eux puis disparaît quand ils fusionnent (chevauchement des marges négatives), et enfin un texte « On papote ! » s'écrit en glissant depuis la gauche avec un léger délai supplémentaire. Gère aussi bien la souris (mouseenter/mouseleave) que le clavier (focus/blur), avec les bons états ARIA. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -43,11 +51,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var END_STATE_DELAY_MS=460,btn=document.getElementById("usl-git-btn"),reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,phase="idle",endTimer=null,isHovered=!1,isFocused=!1;function setPhase(p){phase=p,btn.classList.toggle("usl-active",p!=="idle"),btn.classList.toggle("usl-end",p==="end")}function clearEndTimer(){endTimer&&(clearTimeout(endTimer),endTimer=null)}function interactionStart(){if(phase==="idle"){if(clearEndTimer(),reduceMotion){setPhase("end");return}setPhase("start"),endTimer=setTimeout(function(){setPhase("end"),endTimer=null},END_STATE_DELAY_MS)}}function interactionEnd(){isHovered||isFocused||(clearEndTimer(),setPhase("idle"))}btn.addEventListener("mouseenter",function(){isHovered=!0,interactionStart()}),btn.addEventListener("mouseleave",function(){isHovered=!1,interactionEnd()}),btn.addEventListener("focus",function(){isFocused=!0,interactionStart()}),btn.addEventListener("blur",function(){isFocused=!1,interactionEnd()})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'uselayouts : un bouton pilule sombre et brillant (dégradé + ombres internes façon Framer) affichant « PRENDRE CONTACT ». Au survol ou au focus clavier, le libellé par défaut se soulève et s'estompe avec un flou, puis après un court délai (environ 460ms, sautable si prefers-reduced-motion), une seconde couche apparaît : un avatar rond glisse depuis la gauche pendant qu'un rond « VOUS » glisse depuis la droite, un signe « + » apparaît brièvement entre eux puis disparaît quand ils fusionnent (chevauchement des marges négatives), et enfin un texte « On papote ! » s'écrit en glissant depuis la gauche avec un léger délai supplémentaire. Gère aussi bien la souris (mouseenter/mouseleave) que le clavier (focus/blur), avec les bons états ARIA. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-get-in-touch-p2.txt

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Édition en ligne avec validation — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-inline-edit-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Édition en ligne avec validation
 # id : AlphaKorner/uselayouts-inline-edit
 # catégorie : formulaires
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de champ éditable en ligne autonome (HTML/CSS/JS vanilla, sans dépendance), en forme de pilule contenant un champ de texte (par défaut en lecture seule, avec une couleur de texte atténuée) et un bouton rond superposé à droite affichant une icône de crayon. Au clic sur le crayon, le champ doit devenir éditable (texte en couleur normale, anneau de focus visible autour de la pilule, contenu automatiquement sélectionné, focus posé dans le champ), et le bouton doit se transformer en un bouton plein de couleur primaire affichant une coche de validation, avec une transition d'entrée en rebond ressort (l'icône glisse depuis la droite avec un léger dépassement avant de se stabiliser, cubic-bezier proche d'un spring). Au clic sur la coche (ou à la touche Entrée), le champ repasse en lecture seule et la valeur est conservée ; la touche Échap doit annuler la modification en cours et restaurer la valeur précédente avant de repasser en lecture seule. Ajoute 2-3 variantes montrant l'état repos, l'état édition, et une version pleine largeur. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -61,22 +69,5 @@
 </div>
 </div>
 </div>
-<div class="reui-panel">
-<div class="reui-mini-label">Champ pilule pleine largeur</div>
-<div class="usl-field" style="width:100%;pointer-events:none;">
-<input value="mon-pseudo-tres-long" style="width:100%;">
-<button class="usl-field-btn" type="button" tabindex="-1">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z"/></svg>
-</button>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var field=document.getElementById("usl-field"),input=document.getElementById("usl-input"),btn=document.getElementById("usl-btn"),PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z"/></svg>',CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',isEditing=!1,previousValue=input.value;function setEditing(next){isEditing=next,field.classList.toggle("is-editing",isEditing),input.readOnly=!isEditing,btn.classList.remove("usl-anim-in"),btn.offsetWidth,btn.classList.add("usl-anim-in"),isEditing?(btn.classList.add("usl-save"),btn.innerHTML=CHECK,btn.setAttribute("aria-label","Enregistrer"),previousValue=input.value,requestAnimationFrame(function(){input.focus(),input.select()})):(btn.classList.remove("usl-save"),btn.innerHTML=PEN,btn.setAttribute("aria-label","Modifier le nom d'utilisateur"))}btn.addEventListener("click",function(){setEditing(!isEditing)}),input.addEventListener("keydown",function(e){e.key==="Enter"?(e.preventDefault(),setEditing(!1)):e.key==="Escape"&&(e.preventDefault(),input.value=previousValue,setEditing(!1))})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de champ éditable en ligne autonome (HTML/CSS/JS vanilla, sans dépendance), en forme de pilule contenant un champ de texte (par défaut en lecture seule, avec une couleur de texte atténuée) et un bouton rond superposé à droite affichant une icône de crayon. Au clic sur le crayon, le champ doit devenir éditable (texte en couleur normale, anneau de focus visible autour de la pilule, contenu automatiquement sélectionné, focus posé dans le champ), et le bouton doit se transformer en un bouton plein de couleur primaire affichant une coche de validation, avec une transition d'entrée en rebond ressort (l'icône glisse depuis la droite avec un léger dépassement avant de se stabiliser, cubic-bezier proche d'un spring). Au clic sur la coche (ou à la touche Entrée), le champ repasse en lecture seule et la valeur est conservée ; la touche Échap doit annuler la modification en cours et restaurer la valeur précédente avant de repasser en lecture seule. Ajoute 2-3 variantes montrant l'état repos, l'état édition, et une version pleine largeur. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-inline-edit-p2.txt

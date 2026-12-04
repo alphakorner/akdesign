@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Glisser pour confirmer — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-slide-to-confirm-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Glisser pour confirmer
 # id : AlphaKorner/spaceui-slide-to-confirm
 # catégorie : selecteurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant « glisser pour confirmer » autonome (HTML/CSS/JS vanilla, sans dépendance, sans motion/react) inspiré d'un design system shadcn/spaceui. Il doit afficher une piste avec un texte d'invite qui s'estompe pendant le glissement, une poignée circulaire déplaçable au pointeur (Pointer Events) qui remplit la piste derrière elle (effet de lavage), un retour élastique en douceur si l'utilisateur relâche avant la fin de la course, une confirmation animée (coche + texte « Confirmé ») avec léger effet de rebond quand la poignée atteint le bout, une réinitialisation automatique après un délai configurable, un état désactivé, et des variantes de largeur et de couleur (validation, paiement, suppression destructive). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -42,51 +50,5 @@
 </button>
 <div class="su-slide-confirmed">
 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-Confirmé
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Cas d'usage</h2>
-<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
-<div class="reui-grid-3" id="cas-usage-grid">
-<div class="reui-panel reui-variant-block" data-variant-name="Paiement"><div class="reui-mini-label">Paiement</div>
-<div class="reui-variant-demo" style="width:100%;">
-<div class="su-slide su-slide-demo" data-label="Glissez pour payer 49 €" style="width:100%;height:52px;"><div class="su-slide-track"><i class="su-slide-wash" style="width:48px;"></i><span class="su-slide-label">Glissez pour payer 49 €</span><button type="button" class="su-slide-grip" style="transform:translateX(0px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="su-slide-confirmed"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></svg>Payé</div></div></div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Paiement</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-panel reui-variant-block" data-variant-name="Désactivé"><div class="reui-mini-label">Désactivé</div>
-<div class="reui-variant-demo" style="width:100%;">
-<div class="su-slide" data-disabled="true" style="width:100%;height:52px;"><div class="su-slide-track"><i class="su-slide-wash" style="width:48px;"></i><span class="su-slide-label">Indisponible</span><button type="button" class="su-slide-grip" style="transform:translateX(0px);" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Désactivé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-panel reui-variant-block" data-variant-name="Action destructive"><div class="reui-mini-label">Action destructive</div>
-<div class="reui-variant-demo" style="width:100%;">
-<div class="su-slide su-slide-demo" data-label="Glissez pour supprimer" style="width:100%;height:52px;"><div class="su-slide-track"><i class="su-slide-wash" style="width:48px;background:var(--destructive);"></i><span class="su-slide-label">Glissez pour supprimer</span><button type="button" class="su-slide-grip" style="transform:translateX(0px);background:var(--destructive);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="su-slide-confirmed"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></svg>Supprimé</div></div></div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Destructif</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
-</div><script>(function(){"use strict";var GRIP_W=48,PAD=4,clamp=function(v,lo,hi){return Math.min(hi,Math.max(lo,v))};function initSlide(root,onConfirm){var track=root.querySelector(".su-slide-track"),wash=root.querySelector(".su-slide-wash"),grip=root.querySelector(".su-slide-grip"),confirmedEl=root.querySelector(".su-slide-confirmed"),f=0,done=!1,resetTimer=null;function travel(){return track.clientWidth-PAD*2-GRIP_W}function apply(){var t=clamp(f,0,travel());grip.style.transform="translateX("+t+"px)",wash.style.width=t+GRIP_W+"px";var label=root.querySelector(".su-slide-label");label&&(label.style.opacity=String(clamp(1-t/Math.max(1,travel()*.55),0,1)))}function animateTo(target,ms,done_cb){var startVal=f,startTime=performance.now();function step(now){var p=clamp((now-startTime)/ms,0,1),eased=1-Math.pow(1-p,3);f=startVal+(target-startVal)*eased,apply(),p<1?requestAnimationFrame(step):done_cb&&done_cb()}requestAnimationFrame(step)}function triggerConfirm(){done=!0,root.setAttribute("data-done","true"),animateTo(0,260),onConfirm&&onConfirm(),resetTimer&&clearTimeout(resetTimer),resetTimer=setTimeout(function(){done=!1,root.removeAttribute("data-done")},1500)}var dragId=null,grabOffset=0;grip.addEventListener("pointerdown",function(e){done||root.getAttribute("data-disabled")==="true"||(dragId=e.pointerId,grabOffset=e.clientX-track.getBoundingClientRect().left-f,grip.setPointerCapture(e.pointerId))}),grip.addEventListener("pointermove",function(e){if(dragId===e.pointerId){var rel=e.clientX-track.getBoundingClientRect().left-grabOffset;f=clamp(rel,0,travel()),apply()}});function endDrag(e){dragId===e.pointerId&&(dragId=null,f>=travel()-2?triggerConfirm():animateTo(0,320))}return grip.addEventListener("pointerup",endDrag),grip.addEventListener("pointercancel",endDrag),window.addEventListener("resize",apply),apply(),{setTravel:apply}}var live=document.getElementById("slide-live"),widthSel=document.getElementById("slide-width"),labelSel=document.getElementById("slide-label"),disabledChk=document.getElementById("slide-disabled"),labelText=document.getElementById("slide-label-text"),confirmedText=live.querySelector(".su-slide-confirmed");initSlide(live,function(){}),widthSel.addEventListener("change",function(){live.style.width=widthSel.value+"px"}),labelSel.addEventListener("change",function(){labelText.textContent=labelSel.value}),disabledChk.addEventListener("change",function(){disabledChk.checked?live.setAttribute("data-disabled","true"):live.removeAttribute("data-disabled")}),Array.prototype.forEach.call(document.querySelectorAll(".su-slide-demo"),function(el){initSlide(el,function(){})});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant « glisser pour confirmer » autonome (HTML/CSS/JS vanilla, sans dépendance, sans motion/react) inspiré d'un design system shadcn/spaceui. Il doit afficher une piste avec un texte d'invite qui s'estompe pendant le glissement, une poignée circulaire déplaçable au pointeur (Pointer Events) qui remplit la piste derrière elle (effet de lavage), un retour élastique en douceur si l'utilisateur relâche avant la fin de la course, une confirmation animée (coche + texte « Confirmé ») avec léger effet de rebond quand la poignée atteint le bout, une réinitialisation automatique après un délai configurable, un état désactivé, et des variantes de largeur et de couleur (validation, paiement, suppression destructive). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-slide-to-confirm-p2.txt

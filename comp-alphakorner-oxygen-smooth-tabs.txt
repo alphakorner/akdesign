@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Onglets à transition fluide — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-smooth-tabs-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Onglets à transition fluide
 # id : AlphaKorner/oxygen-smooth-tabs
 # catégorie : onglets
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant d'onglets à transition fluide autonome en HTML/CSS/JS vanilla, sans dépendance (remplace la lib « motion »/Framer Motion par des transitions CSS pilotées en JS). La liste d'onglets doit afficher une pastille blanche/claire qui glisse sous l'onglet actif via une transition CSS sur transform, avec un design en pilule sur fond légèrement grisé. Le changement d'onglet doit determiner la direction de navigation (gauche ou droite selon l'ordre des onglets) et faire transitionner le panneau de contenu correspondant avec un fondu d'entrée, un léger décalage horizontal dans le sens de la navigation, et un flou progressif (blur) qui se dissipe à l'arrivée — le tout avec une temporisation type ressort. Supporte la navigation clavier (flèches gauche/droite avec déplacement du focus) et respecte prefers-reduced-motion en désactivant les transitions. Fournis un exemple à 2 onglets simples et un exemple à 4 onglets façon barre de navigation d'application. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -37,124 +45,5 @@
 <div class="oxy-tabs-list" role="tablist" aria-label="Sections du compte">
 <button class="oxy-tabs-tab active" role="tab" data-value="overview" aria-selected="true"><span class="oxy-tabs-pill"></span><span class="oxy-tabs-tab-label">Aperçu</span></button>
 <button class="oxy-tabs-tab" role="tab" data-value="activity" aria-selected="false"><span class="oxy-tabs-tab-label">Activité</span></button>
-<button class="oxy-tabs-tab" role="tab" data-value="settings" aria-selected="false"><span class="oxy-tabs-tab-label">Réglages</span></button>
-</div>
-<div class="oxy-tabs-panels">
-<div class="oxy-tabs-panel active" data-value="overview" role="tabpanel">
-<div class="oxy-tabs-demo-body"><h4>Aperçu du portefeuille</h4><p>Solde total, répartition des actifs et performance sur 30 jours.</p></div>
-</div>
-<div class="oxy-tabs-panel" data-value="activity" role="tabpanel">
-<div class="oxy-tabs-demo-body"><h4>Activité récente</h4><p>Historique des transferts, swaps et transactions de staking.</p></div>
-</div>
-<div class="oxy-tabs-panel" data-value="settings" role="tabpanel">
-<div class="oxy-tabs-demo-body"><h4>Réglages du compte</h4><p>Sécurité, notifications et préférences d'affichage.</p></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Variantes</h2>
-<p class="reui-section-desc">Chaque exemple ci-dessous est copiable indépendamment.</p>
-<div class="reui-variant-block" data-variant-name="2 onglets, contenu simple">
-<div class="reui-variant-demo">
-<div class="oxy-tabs oxy-demo-tabs" style="width:100%;max-width:360px;">
-<div class="oxy-tabs-list" role="tablist">
-<button class="oxy-tabs-tab active" role="tab" data-value="a" aria-selected="true"><span class="oxy-tabs-pill"></span><span class="oxy-tabs-tab-label">Acheter</span></button>
-<button class="oxy-tabs-tab" role="tab" data-value="b" aria-selected="false"><span class="oxy-tabs-tab-label">Vendre</span></button>
-</div>
-<div class="oxy-tabs-panels" style="min-height:60px;">
-<div class="oxy-tabs-panel active" data-value="a" role="tabpanel"><div class="oxy-tabs-demo-body" style="padding:10px;"><p>Formulaire d'achat</p></div></div>
-<div class="oxy-tabs-panel" data-value="b" role="tabpanel"><div class="oxy-tabs-demo-body" style="padding:10px;"><p>Formulaire de vente</p></div></div>
-</div>
-</div>
-</div>
-<div class="reui-variant-footer">
-<span class="reui-variant-label">2 onglets simples</span>
-<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
-</div><script type="text/plain" class="reui-variant-source">
-&lt;div class="oxy-tabs" data-oxy-tabs&gt;
-  &lt;div class="oxy-tabs-list" role="tablist"&gt;
-    &lt;button class="oxy-tabs-tab active" role="tab" data-value="a" aria-selected="true"&gt;&lt;span class="oxy-tabs-pill"&gt;&lt;/span&gt;&lt;span class="oxy-tabs-tab-label"&gt;Acheter&lt;/span&gt;&lt;/button&gt;
-    &lt;button class="oxy-tabs-tab" role="tab" data-value="b" aria-selected="false"&gt;&lt;span class="oxy-tabs-tab-label"&gt;Vendre&lt;/span&gt;&lt;/button&gt;
-  &lt;/div&gt;
-  &lt;div class="oxy-tabs-panels"&gt;
-    &lt;div class="oxy-tabs-panel active" data-value="a" role="tabpanel"&gt;Formulaire d'achat&lt;/div&gt;
-    &lt;div class="oxy-tabs-panel" data-value="b" role="tabpanel"&gt;Formulaire de vente&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;style&gt;
-.oxy-tabs-list{display:inline-flex;gap:4px;border-radius:16px;border:1px solid #e4e4e7;background:#f4f4f5;padding:6px;}
-.oxy-tabs-tab{position:relative;border-radius:12px;padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer;border:none;background:transparent;color:#71717a;}
-.oxy-tabs-tab.active{color:#0a0a0a;}
-.oxy-tabs-pill{position:absolute;inset:0;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08);z-index:0;transition:transform .32s cubic-bezier(0.22,1,0.36,1);}
-.oxy-tabs-tab-label{position:relative;z-index:1;}
-.oxy-tabs-panels{position:relative;overflow:hidden;margin-top:12px;min-height:50px;}
-.oxy-tabs-panel{opacity:0;transform:translateX(24px);filter:blur(4px);transition:all .3s cubic-bezier(0.22,1,0.36,1);position:absolute;inset:0;pointer-events:none;}
-.oxy-tabs-panel.active{opacity:1;transform:translateX(0);filter:blur(0);position:relative;pointer-events:auto;}
-&lt;/style&gt;
-&lt;script&gt;
-document.querySelectorAll('[data-oxy-tabs]').forEach(function(root){
-  var list = root.querySelector('.oxy-tabs-list');
-  var panelsWrap = root.querySelector('.oxy-tabs-panels');
-  list.querySelectorAll('.oxy-tabs-tab').forEach(function(tab, i, tabs){
-    tab.addEventListener('click', function(){
-      var value = tab.dataset.value;
-      tabs.forEach(function(t){ t.classList.toggle('active', t === tab); t.setAttribute('aria-selected', t === tab); });
-      panelsWrap.querySelectorAll('.oxy-tabs-panel').forEach(function(p){
-        p.classList.toggle('active', p.dataset.value === value);
-      });
-    });
-  });
-});
-&lt;/script&gt;
-      </script></div>
-<div class="reui-variant-block" data-variant-name="4 onglets, décalage large">
-<div class="reui-variant-demo">
-<div class="oxy-tabs oxy-demo-tabs" style="width:100%;max-width:420px;">
-<div class="oxy-tabs-list" role="tablist">
-<button class="oxy-tabs-tab active" role="tab" data-value="home" aria-selected="true"><span class="oxy-tabs-pill"></span><span class="oxy-tabs-tab-label">Accueil</span></button>
-<button class="oxy-tabs-tab" role="tab" data-value="trade" aria-selected="false"><span class="oxy-tabs-tab-label">Trade</span></button>
-<button class="oxy-tabs-tab" role="tab" data-value="predict" aria-selected="false"><span class="oxy-tabs-tab-label">Predict</span></button>
-<button class="oxy-tabs-tab" role="tab" data-value="explore" aria-selected="false"><span class="oxy-tabs-tab-label">Explore</span></button>
-</div>
-<div class="oxy-tabs-panels" style="min-height:60px;">
-<div class="oxy-tabs-panel active" data-value="home" role="tabpanel"><div class="oxy-tabs-demo-body" style="padding:10px;"><p>Contenu Accueil</p></div></div>
-<div class="oxy-tabs-panel" data-value="trade" role="tabpanel"><div class="oxy-tabs-demo-body" style="padding:10px;"><p>Contenu Trade</p></div></div>
-<div class="oxy-tabs-panel" data-value="predict" role="tabpanel"><div class="oxy-tabs-demo-body" style="padding:10px;"><p>Contenu Predict</p></div></div>
-<div class="oxy-tabs-panel" data-value="explore" role="tabpanel"><div class="oxy-tabs-demo-body" style="padding:10px;"><p>Contenu Explore</p></div></div>
-</div>
-</div>
-</div>
-<div class="reui-variant-footer">
-<span class="reui-variant-label">4 onglets navigation</span>
-<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
-</div><script type="text/plain" class="reui-variant-source">
-&lt;div class="oxy-tabs" data-oxy-tabs&gt;
-  &lt;div class="oxy-tabs-list" role="tablist"&gt;
-    &lt;button class="oxy-tabs-tab active" role="tab" data-value="home" aria-selected="true"&gt;&lt;span class="oxy-tabs-pill"&gt;&lt;/span&gt;&lt;span class="oxy-tabs-tab-label"&gt;Accueil&lt;/span&gt;&lt;/button&gt;
-    &lt;button class="oxy-tabs-tab" role="tab" data-value="trade" aria-selected="false"&gt;&lt;span class="oxy-tabs-tab-label"&gt;Trade&lt;/span&gt;&lt;/button&gt;
-    &lt;button class="oxy-tabs-tab" role="tab" data-value="predict" aria-selected="false"&gt;&lt;span class="oxy-tabs-tab-label"&gt;Predict&lt;/span&gt;&lt;/button&gt;
-    &lt;button class="oxy-tabs-tab" role="tab" data-value="explore" aria-selected="false"&gt;&lt;span class="oxy-tabs-tab-label"&gt;Explore&lt;/span&gt;&lt;/button&gt;
-  &lt;/div&gt;
-  &lt;div class="oxy-tabs-panels"&gt;
-    &lt;div class="oxy-tabs-panel active" data-value="home" role="tabpanel"&gt;Contenu Accueil&lt;/div&gt;
-    &lt;div class="oxy-tabs-panel" data-value="trade" role="tabpanel"&gt;Contenu Trade&lt;/div&gt;
-    &lt;div class="oxy-tabs-panel" data-value="predict" role="tabpanel"&gt;Contenu Predict&lt;/div&gt;
-    &lt;div class="oxy-tabs-panel" data-value="explore" role="tabpanel"&gt;Contenu Explore&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&lt;style&gt;
-/* voir la variante précédente pour le CSS de base .oxy-tabs-* (identique) */
-&lt;/style&gt;
-      </script></div>
-</div>
-<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</div><script>(function(){"use strict";function initTabs(root,contentOffset){var tabs=Array.prototype.slice.call(root.querySelectorAll(".oxy-tabs-tab")),panelsWrap=root.querySelector(".oxy-tabs-panels"),panels=Array.prototype.slice.call(root.querySelectorAll(".oxy-tabs-panel")),order=tabs.map(function(t){return t.dataset.value});function activate(value){var currentIndex=order.indexOf(getActiveValue()),nextIndex=order.indexOf(value);if(nextIndex!==currentIndex){var direction=nextIndex>currentIndex?1:-1;tabs.forEach(function(t){var active=t.dataset.value===value;t.classList.toggle("active",active),t.setAttribute("aria-selected",active?"true":"false")}),panels.forEach(function(p){var isTarget=p.dataset.value===value;isTarget?(p.style.transform="translateX("+direction*contentOffset+"px)",p.style.filter="blur(4px)",p.style.opacity="0",p.classList.remove("active"),p.offsetWidth,requestAnimationFrame(function(){p.classList.add("active"),p.style.transform="translateX(0)",p.style.filter="blur(0)",p.style.opacity="1"})):p.classList.remove("active")})}}function getActiveValue(){var activeTab=tabs.filter(function(t){return t.classList.contains("active")})[0];return activeTab?activeTab.dataset.value:order[0]}tabs.forEach(function(tab){tab.addEventListener("click",function(){activate(tab.dataset.value)}),tab.addEventListener("keydown",function(e){var idx=tabs.indexOf(tab);if(e.key==="ArrowRight"){e.preventDefault();var n=tabs[(idx+1)%tabs.length];n.focus(),activate(n.dataset.value)}if(e.key==="ArrowLeft"){e.preventDefault();var p2=tabs[(idx-1+tabs.length)%tabs.length];p2.focus(),activate(p2.dataset.value)}})})}document.querySelectorAll(".oxy-tabs").forEach(function(root){initTabs(root,50)});var ctlOffset=document.getElementById("ctl-offset"),liveRoot=document.getElementById("live-tabs");ctlOffset.addEventListener("change",function(){liveRoot.querySelectorAll(".oxy-tabs-tab").forEach(function(t){t.replaceWith(t.cloneNode(!0))}),initTabs(liveRoot,parseInt(ctlOffset.value,10))})})();function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}function akxCopyVariant(btn){var block=btn.closest(".reui-variant-block"),src=block.querySelector(".reui-variant-source"),code=src.textContent.trim().replace(/&lt;(\/?)([a-zA-Z][a-zA-Z0-9-]*)/g,"<$1$2").replace(/&gt;/g,">");akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant d'onglets à transition fluide autonome en HTML/CSS/JS vanilla, sans dépendance (remplace la lib « motion »/Framer Motion par des transitions CSS pilotées en JS). La liste d'onglets doit afficher une pastille blanche/claire qui glisse sous l'onglet actif via une transition CSS sur transform, avec un design en pilule sur fond légèrement grisé. Le changement d'onglet doit determiner la direction de navigation (gauche ou droite selon l'ordre des onglets) et faire transitionner le panneau de contenu correspondant avec un fondu d'entrée, un léger décalage horizontal dans le sens de la navigation, et un flou progressif (blur) qui se dissipe à l'arrivée — le tout avec une temporisation type ressort. Supporte la navigation clavier (flèches gauche/droite avec déplacement du focus) et respecte prefers-reduced-motion en désactivant les transitions. Fournis un exemple à 2 onglets simples et un exemple à 4 onglets façon barre de navigation d'application. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-smooth-tabs-p2.txt

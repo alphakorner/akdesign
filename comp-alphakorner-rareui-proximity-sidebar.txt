@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Sidebar magnétique (dock) — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-proximity-sidebar-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Sidebar magnétique (dock)
 # id : AlphaKorner/rareui-proximity-sidebar
 # catégorie : navigation
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de sidebar de navigation par ancres autonome en HTML/CSS/JS vanilla, sans dépendance, façon dock macOS : chaque section de la page est représentée par un simple trait horizontal dont la largeur augmente progressivement quand le curseur de la souris s'en approche verticalement (effet magnétique basé sur la distance, avec un rayon d'influence limité), et revient à sa largeur de base quand le curseur s'éloigne. Les traits doivent avoir 3 tailles selon le niveau de titre associé (titre, sous-titre, section). Le clic sur un trait doit faire défiler en douceur jusqu'à la section correspondante. Implémente aussi un repérage automatique de la section actuellement visible pendant le défilement (scroll-spy), qui met en évidence le trait correspondant même sans survol de la souris. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -32,13 +40,5 @@
 <div class="rui-psb-content" id="psb-content"></div>
 </div>
 </div>
-</div><script>(function(){"use strict";var SECTIONS=[{id:"intro",label:"Pr\xE9sentation",kind:"title"},{id:"produits",label:"Nos produits",kind:"subtitle"},{id:"saas",label:"Alpha Wheel",kind:"section"},{id:"apps",label:"Applications mobiles",kind:"section"},{id:"methode",label:"M\xE9thode",kind:"subtitle"},{id:"diagnostic",label:"Diagnostic",kind:"section"},{id:"livraison",label:"Livraison",kind:"section"},{id:"contact",label:"Contact",kind:"title"}],PRESET={title:{base:32,bump:56},subtitle:{base:28,bump:48},section:{base:22,bump:40}},RADIUS=40,MAXW=90,content=document.getElementById("psb-content"),dashwrap=document.getElementById("psb-dashwrap");content.innerHTML=SECTIONS.map(function(s){var tag=s.kind==="title"?"h1":s.kind==="subtitle"?"h2":"h3";return'<section id="'+s.id+'"><'+tag+">"+s.label+"</"+tag+"><p>Contenu de d\xE9monstration pour la section \xAB "+s.label+" \xBB. Fais d\xE9filer pour voir la section active se mettre \xE0 jour, et approche le curseur des traits \xE0 gauche pour l\u2019effet magn\xE9tique.</p><p>Alpha Korner accompagne les commerces de Strasbourg avec des outils web et IA sur mesure.</p></section>"}).join("");var dashEls=SECTIONS.map(function(s){var btn=document.createElement("button");btn.type="button",btn.className="rui-psb-dash-btn",btn.setAttribute("data-kind",s.kind),btn.setAttribute("aria-label","Aller \xE0 "+s.label);var dash=document.createElement("span");dash.className="rui-psb-dash";var preset=PRESET[s.kind];return dash.style.width=preset.base+"px",btn.appendChild(dash),btn.addEventListener("click",function(){document.getElementById(s.id).scrollIntoView({behavior:"smooth",block:"start"})}),dashwrap.appendChild(btn),{btn,dash,id:s.id,preset}});function setActive(id){dashEls.forEach(function(d){d.btn.classList.toggle("is-active",d.id===id)})}function updateProximity(mouseY){dashEls.forEach(function(d){var rect=d.dash.getBoundingClientRect(),center=rect.top+rect.height/2,dist=mouseY===null?1/0:Math.abs(mouseY-center),t=Math.max(0,1-dist/RADIUS),width=d.preset.base+d.preset.bump*t;d.dash.style.width=Math.min(width,MAXW)+"px"})}dashwrap.addEventListener("pointermove",function(e){updateProximity(e.clientY)}),dashwrap.addEventListener("pointerleave",function(){updateProximity(null)});var frame=0;function scanActive(){frame=0;var anchor=content.getBoundingClientRect().top+80,best=SECTIONS[0].id,bestDist=1/0;SECTIONS.forEach(function(s){var el=document.getElementById(s.id),rect=el.getBoundingClientRect(),dist=Math.abs(rect.top-anchor);rect.top<=anchor&&rect.bottom>=anchor&&(dist=0),dist<bestDist&&(bestDist=dist,best=s.id)}),setActive(best)}function schedule(){frame||(frame=requestAnimationFrame(scanActive))}content.addEventListener("scroll",schedule,{passive:!0}),scanActive()})();
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://rareui.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Rare UI</a></p>
-</div>
-</body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de sidebar de navigation par ancres autonome en HTML/CSS/JS vanilla, sans dépendance, façon dock macOS : chaque section de la page est représentée par un simple trait horizontal dont la largeur augmente progressivement quand le curseur de la souris s'en approche verticalement (effet magnétique basé sur la distance, avec un rayon d'influence limité), et revient à sa largeur de base quand le curseur s'éloigne. Les traits doivent avoir 3 tailles selon le niveau de titre associé (titre, sous-titre, section). Le clic sur un trait doit faire défiler en douceur jusqu'à la section correspondante. Implémente aussi un repérage automatique de la section actuellement visible pendant le défilement (scroll-spy), qui met en évidence le trait correspondant même sans survol de la souris. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-proximity-sidebar-p2.txt

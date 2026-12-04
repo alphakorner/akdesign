@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Champ de saisie à taille automatique — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-autoscale-input-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Champ de saisie à taille automatique
 # id : AlphaKorner/spaceui-autoscale-input
 # catégorie : formulaires
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un champ de saisie de montant autonome (HTML/CSS/JS vanilla, sans dépendance) dont la taille de police du texte saisi (avec un préfixe et un suffixe optionnels, ex. symbole monétaire) s'agrandit ou se réduit automatiquement pour occuper au mieux la largeur disponible du conteneur, en mesurant la largeur du texte avec un canvas hors-écran (measureText) plutôt qu'en manipulant le DOM à chaque frappe. Le champ doit reformater la saisie en temps réel selon un format numérique choisi (séparateur de milliers français avec espace fine, ou anglo-saxon avec virgule, ou brut sans formatage), gérer un placeholder à 0, recalculer la taille au redimensionnement du conteneur (ResizeObserver) et rester centré. Le préfixe et le suffixe doivent être modifiables dynamiquement. N'implémente pas cette fonctionnalité en copiant un composant existant : conçois ta propre logique de mesure et de formatage. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -41,11 +49,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var box=document.querySelector(".su-asi-box"),row=document.getElementById("asi-row"),input=document.getElementById("asi-input"),prefixSpan=document.getElementById("asi-prefix-span"),suffixSpan=document.getElementById("asi-suffix-span"),prefixField=document.getElementById("asi-prefix"),suffixField=document.getElementById("asi-suffix"),formatSel=document.getElementById("asi-format"),MIN_SIZE=20,MAX_SIZE=88,measureCanvas=document.createElement("canvas"),mctx=measureCanvas.getContext("2d");function fontString(px){return"700 "+px+"px "+getComputedStyle(document.body).fontFamily}function textWidth(text,px){return mctx.font=fontString(px),mctx.measureText(text).width}function formatNumber(raw){var mode=formatSel.value,digits=raw.replace(/[^0-9,.]/g,"");if(mode==="none"||!digits)return digits;var sep=mode==="fr"?",":".",otherSep=mode==="fr"?".":",";digits=digits.split(otherSep).join("");var idx=digits.lastIndexOf(sep),intPart=idx===-1?digits.replace(/\D/g,""):digits.slice(0,idx).replace(/\D/g,""),fracPart=idx===-1?"":digits.slice(idx+1).replace(/\D/g,"").slice(0,2);intPart||(intPart="0");var grouped=intPart.replace(/\B(?=(\d{3})+(?!\d))/g,mode==="fr"?"\u202F":",");return fracPart||idx!==-1?grouped+sep+fracPart:grouped}function fitFontSize(){for(var maxWidth=box.clientWidth-36,prefix=prefixSpan.textContent,suffix=suffixSpan.textContent,value=input.value||input.placeholder||"0",size=MAX_SIZE;size>MIN_SIZE;){var w=textWidth(prefix,size)+textWidth(value,size)+textWidth(suffix,size)+8;if(w<=maxWidth)break;size-=1}row.style.fontSize=size+"px"}input.addEventListener("input",function(){var caretAtEnd=input.selectionStart===input.value.length;input.value=formatNumber(input.value),caretAtEnd&&input.setSelectionRange(input.value.length,input.value.length),fitFontSize()}),prefixField.addEventListener("input",function(){prefixSpan.textContent=prefixField.value,fitFontSize()}),suffixField.addEventListener("input",function(){suffixSpan.textContent=suffixField.value,fitFontSize()}),formatSel.addEventListener("change",function(){input.value=formatNumber(input.value),fitFontSize()}),new ResizeObserver(fitFontSize).observe(box),fitFontSize()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un champ de saisie de montant autonome (HTML/CSS/JS vanilla, sans dépendance) dont la taille de police du texte saisi (avec un préfixe et un suffixe optionnels, ex. symbole monétaire) s'agrandit ou se réduit automatiquement pour occuper au mieux la largeur disponible du conteneur, en mesurant la largeur du texte avec un canvas hors-écran (measureText) plutôt qu'en manipulant le DOM à chaque frappe. Le champ doit reformater la saisie en temps réel selon un format numérique choisi (séparateur de milliers français avec espace fine, ou anglo-saxon avec virgule, ou brut sans formatage), gérer un placeholder à 0, recalculer la taille au redimensionnement du conteneur (ResizeObserver) et rester centré. Le préfixe et le suffixe doivent être modifiables dynamiquement. N'implémente pas cette fonctionnalité en copiant un composant existant : conçois ta propre logique de mesure et de formatage. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-autoscale-input-p2.txt

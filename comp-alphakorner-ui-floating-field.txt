@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Champs à label flottant — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-ui-floating-field-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Champs à label flottant
 # id : AlphaKorner/ui-floating-field
 # catégorie : formulaires
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un formulaire d'inscription style shadcn sombre : carte 420px, fond #111113, bordure #27272a, rayon 18px. Champs de 54px (rayon 12px, fond #0c0c0e) avec label qui flotte vers le haut (translateY(-10px) scale(.76), 280ms cubic-bezier(.22,1,.36,1)) au focus ou si rempli, via placeholder " " et :placeholder-shown. Focus : bordure violette #8b7cff + halo 4px rgba(139,124,255,.18). Validation au blur puis en direct : état valide = bordure verte #34d399 et coche SVG tracée (stroke-dashoffset) ; erreur = bordure #f87171, message qui se déplie (grid-template-rows 0fr→1fr), aria-invalid et aria-describedby, secousse au submit et focus sur le 1er champ invalide. Jauge de force du mot de passe en 4 segments (rouge→vert). Bouton blanc pleine largeur, prefers-reduced-motion respecté. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet : 
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -41,11 +49,5 @@
 </div>
 <button class="ak-ff-btn" type="submit">Continuer</button>
 <p class="ak-ff-status" role="status"></p>
-</form><script>(function(){var form=document.querySelector(".ak-ff"),status=form.querySelector(".ak-ff-status"),rules={nom:function(v){return v.trim().length<2?"Indiquez au moins 2 caract\xE8res.":""},email:function(v){return/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)?"":"Adresse e-mail invalide (ex. nom@domaine.fr)."},motdepasse:function(v){return v.length<8?"8 caract\xE8res minimum.":""}},colors=["#f87171","#fb923c","#facc15","#34d399"];function check(inp,force){var f=inp.closest(".ak-ff-field"),m=f.querySelector(".ak-ff-msg span"),e=rules[inp.name](inp.value);return!inp.value&&!force?(f.removeAttribute("data-state"),inp.removeAttribute("aria-invalid"),m.textContent="",!0):(f.setAttribute("data-state",e?"err":"ok"),inp.setAttribute("aria-invalid",e?"true":"false"),m.textContent=e,!e)}function meter(v){var s=0;v.length>=8&&s++,/[A-Z]/.test(v)&&/[a-z]/.test(v)&&s++,/\d/.test(v)&&s++,/[^\w]/.test(v)&&s++,form.querySelectorAll(".ak-ff-meter i").forEach(function(b,i){b.style.background=i<s?colors[s-1]:""})}form.querySelectorAll(".ak-ff-input").forEach(function(inp){inp.addEventListener("blur",function(){check(inp)}),inp.addEventListener("input",function(){inp.name==="motdepasse"&&meter(inp.value),inp.closest(".ak-ff-field").hasAttribute("data-state")&&check(inp)}),inp.value&&check(inp)}),form.addEventListener("submit",function(ev){ev.preventDefault();var first=null;form.querySelectorAll(".ak-ff-input").forEach(function(inp){if(!check(inp,!0)){var f=inp.closest(".ak-ff-field");f.classList.remove("ak-ff-shake"),f.offsetWidth,f.classList.add("ak-ff-shake"),first=first||inp}}),first?(first.focus(),status.textContent=""):status.textContent="Compte pr\xEAt \u2014 tout est valide."})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un formulaire d'inscription style shadcn sombre : carte 420px, fond #111113, bordure #27272a, rayon 18px. Champs de 54px (rayon 12px, fond #0c0c0e) avec label qui flotte vers le haut (translateY(-10px) scale(.76), 280ms cubic-bezier(.22,1,.36,1)) au focus ou si rempli, via placeholder " " et :placeholder-shown. Focus : bordure violette #8b7cff + halo 4px rgba(139,124,255,.18). Validation au blur puis en direct : état valide = bordure verte #34d399 et coche SVG tracée (stroke-dashoffset) ; erreur = bordure #f87171, message qui se déplie (grid-template-rows 0fr→1fr), aria-invalid et aria-describedby, secousse au submit et focus sur le 1er champ invalide. Jauge de force du mot de passe en 4 segments (rouge→vert). Bouton blanc pleine largeur, prefers-reduced-motion respecté. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet : 
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-ui-floating-field-p2.txt

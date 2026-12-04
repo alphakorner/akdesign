@@ -1,0 +1,86 @@
+# AK DESIGN — COMPOSANT Jauge à encoches — PARTIE 2/3 (suite directe de comp-alphakorner-oxygen-gauge.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-gauge-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+x;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Gauge</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/gauge.tsx</code> — jauge à encoches (notches) en arc ou linéaire, avec statistique centrale animée et curseur "élastique" (Elastic Slider) interactif inspiré du composant source.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Orientation</label>
+<select id="ctl-orientation">
+<option value="arc" selected>arc</option>
+<option value="linear">linear</option>
+</select>
+</div>
+<div class="reui-control"><label>Notches</label>
+<select id="ctl-notches">
+<option value="21">21</option>
+<option value="31" selected>31</option>
+<option value="45">45</option>
+</select>
+</div>
+<div class="reui-control"><label>Label</label>
+<input type="text" id="ctl-label" value="ARR run rate" style="width:140px;">
+</div>
+<div class="reui-control"><label>Valeur cible ($)</label>
+<input type="number" id="ctl-center" value="428000" step="1000" style="width:110px;">
+</div>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div class="oxy-gauge-card" id="gauge-card">
+<div class="oxy-gauge-graphic" id="gauge-graphic">
+<svg id="gauge-svg" viewBox="0 0 360 185" aria-hidden="true"></svg>
+<div class="oxy-gauge-stat" id="gauge-stat">
+<span class="oxy-gauge-stat-value" id="gauge-value">$0</span>
+<span class="oxy-gauge-stat-label" id="gauge-label">ARR run rate</span>
+</div>
+</div>
+<div class="oxy-gauge-linear-bar" id="gauge-linear-bar" style="display:none;">
+<span class="oxy-l" id="gauge-linear-label">ARR run rate</span>
+<span class="oxy-v" id="gauge-linear-value">$0</span>
+</div>
+<div class="oxy-gauge-slider-wrap">
+<div class="oxy-elastic" id="elastic">
+<span class="oxy-elastic-icon" id="elastic-left">-</span>
+<div class="oxy-elastic-track-wrap" id="elastic-track-wrap">
+<div class="oxy-elastic-scaler" id="elastic-scaler">
+<div class="oxy-elastic-track">
+<div class="oxy-elastic-fill" id="elastic-fill"></div>
+</div>
+</div>
+</div>
+<span class="oxy-elastic-icon" id="elastic-right">+</span>
+</div>
+<span class="oxy-gauge-pct" id="gauge-pct">66%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Non interactif (lecture seule)">
+<div class="reui-mini-label">Non interactif (lecture seule)</div>
+<div class="reui-variant-demo"><div id="gauge-static-1"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Lecture seule</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Orientation linéaire compacte">
+<div class="reui-mini-label">Orientation linéaire compacte</div>
+<div class="reui-variant-demo"><div id="gauge-static-2"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Linéaire compacte</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Valeur basse (alerte)">
+<div class="reui-mini-label">Valeur basse (alerte)</div>
+<div class="reui-variant-demo"><div id="gauge-static-3"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Valeur basse</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-gauge-p3.txt

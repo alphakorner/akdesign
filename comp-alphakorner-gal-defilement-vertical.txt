@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Carrousel infini vertical — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-gal-defilement-vertical-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Carrousel infini vertical
 # id : AlphaKorner/gal-defilement-vertical
 # catégorie : galeries
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une section 2 colonnes sur fond #0a0a0b : à gauche surtitre vert #d9f99d, grand titre Instrument Serif 40–76px avec italique accentué, texte, bouton pilule vert et bouton « Mettre en pause » (aria-pressed, WCAG 2.2.2). À droite un mur min(86vh,760px) de 3 colonnes masqué en fondu haut/bas : chaque colonne contient une bande de tuiles dupliquée (copie aria-hidden) animée en translateY(0 → calc(-50% - gap/2)) linéaire infini, 38 s, la 2e colonne en sens inverse ×0,8, la 3e ×1,25. Tuiles rayon 18px aux ratios 3/4, 1/1, 4/5, compositions CSS (soleil, feuille, montagnes, rosace, rayures, arche, prisme conique). Survol d'une colonne : pause ; survol d'une tuile : scale .97 et légende en verre qui monte. Mobile : 2 colonnes sous le texte ; reduced-motion : défilement manuel. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -34,34 +42,5 @@
 <figure class="ak-gvi__tile t1" aria-hidden="true"><figcaption>Halo<span>#01</span></figcaption></figure>
 <figure class="ak-gvi__tile t4" aria-hidden="true"><figcaption>Hypnose<span>#04</span></figcaption></figure>
 <figure class="ak-gvi__tile t7" aria-hidden="true"><figcaption>Portail<span>#07</span></figcaption></figure>
-<figure class="ak-gvi__tile t9" aria-hidden="true"><figcaption>Spectre<span>#10</span></figcaption></figure>
-</div></div>
-<div class="ak-gvi__col"><div class="ak-gvi__belt">
-<figure class="ak-gvi__tile t2"><figcaption>Feuillage<span>#02</span></figcaption></figure>
-<figure class="ak-gvi__tile t5"><figcaption>Horizon<span>#05</span></figcaption></figure>
-<figure class="ak-gvi__tile t8"><figcaption>Mousse<span>#08</span></figcaption></figure>
-<figure class="ak-gvi__tile t3"><figcaption>Crêtes<span>#11</span></figcaption></figure>
-<figure class="ak-gvi__tile t2" aria-hidden="true"><figcaption>Feuillage<span>#02</span></figcaption></figure>
-<figure class="ak-gvi__tile t5" aria-hidden="true"><figcaption>Horizon<span>#05</span></figcaption></figure>
-<figure class="ak-gvi__tile t8" aria-hidden="true"><figcaption>Mousse<span>#08</span></figcaption></figure>
-<figure class="ak-gvi__tile t3" aria-hidden="true"><figcaption>Crêtes<span>#11</span></figcaption></figure>
-</div></div>
-<div class="ak-gvi__col"><div class="ak-gvi__belt">
-<figure class="ak-gvi__tile t3"><figcaption>Sommets<span>#03</span></figcaption></figure>
-<figure class="ak-gvi__tile t6"><figcaption>Sonar<span>#06</span></figcaption></figure>
-<figure class="ak-gvi__tile t9"><figcaption>Prisme<span>#09</span></figcaption></figure>
-<figure class="ak-gvi__tile t1"><figcaption>Aube<span>#12</span></figcaption></figure>
-<figure class="ak-gvi__tile t3" aria-hidden="true"><figcaption>Sommets<span>#03</span></figcaption></figure>
-<figure class="ak-gvi__tile t6" aria-hidden="true"><figcaption>Sonar<span>#06</span></figcaption></figure>
-<figure class="ak-gvi__tile t9" aria-hidden="true"><figcaption>Prisme<span>#09</span></figcaption></figure>
-<figure class="ak-gvi__tile t1" aria-hidden="true"><figcaption>Aube<span>#12</span></figcaption></figure>
-</div></div>
-</div>
-</section><script>(function(){var root=document.querySelector(".ak-gvi"),b=root.querySelector(".ak-gvi__toggle");b.addEventListener("click",function(){var on=root.classList.toggle("is-paused");b.setAttribute("aria-pressed",on?"true":"false"),b.textContent=on?"Reprendre":"Mettre en pause"})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une section 2 colonnes sur fond #0a0a0b : à gauche surtitre vert #d9f99d, grand titre Instrument Serif 40–76px avec italique accentué, texte, bouton pilule vert et bouton « Mettre en pause » (aria-pressed, WCAG 2.2.2). À droite un mur min(86vh,760px) de 3 colonnes masqué en fondu haut/bas : chaque colonne contient une bande de tuiles dupliquée (copie aria-hidden) animée en translateY(0 → calc(-50% - gap/2)) linéaire infini, 38 s, la 2e colonne en sens inverse ×0,8, la 3e ×1,25. Tuiles rayon 18px aux ratios 3/4, 1/1, 4/5, compositions CSS (soleil, feuille, montagnes, rosace, rayures, arche, prisme conique). Survol d'une colonne : pause ; survol d'une tuile : scale .97 et légende en verre qui monte. Mobile : 2 colonnes sous le texte ; reduced-motion : défilement manuel. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-gal-defilement-vertical-p2.txt

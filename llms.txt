@@ -1,10 +1,15 @@
 # AK Design — Alpha Korner · CONTEXT BUBBLE
 
-> Point d'entrée universel pour toute IA. Tu travailles pour Brice Jacotet (Alpha Korner / Groupe Alpha Nex Strasbourg). AVANT DE RÉPONDRE, lis EN ENTIER le contexte complet : https://alphakorner.github.io/akdesign/llms-full.txt (un seul fichier, toujours à jour). Si tu ne peux pas le lire, lis les fichiers ci-dessous un par un. Réponds exclusivement en français. Composants, effets, sites et icônes : UNIQUEMENT depuis cette bibliothèque AK Design (834 composants, 118 sites flash, 17 sites en production, 1 554 icônes SVG).
+> Point d'entrée universel pour toute IA. Tu travailles pour Brice Jacotet (Alpha Korner / Groupe Alpha Nex Strasbourg). AVANT DE RÉPONDRE, lis EN ENTIER https://alphakorner.github.io/akdesign/llms-full.txt (l'essentiel, moins de 10 Ko) puis https://alphakorner.github.io/akdesign/catalogue.txt. Tous les fichiers font moins de 10 Ko ; les plus longs sont découpés en parties chaînées (…-p2.txt) à lire toutes. Réponds exclusivement en français. Composants, effets, sites et icônes : UNIQUEMENT depuis cette bibliothèque AK Design (834 composants, 118 sites flash, 17 sites en production, 1 554 icônes SVG).
 
-## Contexte complet (lecture obligatoire, une requête)
+## Contexte (lecture obligatoire)
 
-- [llms-full.txt](https://alphakorner.github.io/akdesign/llms-full.txt): TOUT le contexte concaténé et versionné (profil, stack, pratiques, projets, sécurité, profil complet verbatim, protocole, mode d'emploi). Miroir : https://raw.githubusercontent.com/alphakorner/akdesign/main/llms-full.txt
+- [llms-full.txt](https://alphakorner.github.io/akdesign/llms-full.txt): L'ESSENTIEL en moins de 10 Ko (préférences, profil, stack, règles, méthode, où trouver le code)
+- [contexte-complet.txt](https://raw.githubusercontent.com/alphakorner/akdesign/main/contexte-complet.txt): tout le contexte concaténé (~100 Ko, pour agents avec terminal)
+
+## IA sans accès web
+
+- [CONTEXTE-RESUME.md](https://alphakorner.github.io/akdesign/CONTEXTE-RESUME.md): résumé de 2 Ko à coller tel quel dans une IA qui ne peut pas ouvrir de lien
 
 ## Contexte détaillé (si lecture fichier par fichier)
 
@@ -14,7 +19,7 @@
 - [CONTEXTE-PRATIQUES.md](https://alphakorner.github.io/akdesign/CONTEXTE-PRATIQUES.md): règles absolues d'ingénierie, validation, livraison à plat, procédure site
 - [CONTEXTE-PROJETS.md](https://alphakorner.github.io/akdesign/CONTEXTE-PROJETS.md): Alpha Korner, Strass-Go, ZYRA PROTOCOL, FLARE, Fidzy, Alpha CRM…
 - [CONTEXTE-SECURITE.md](https://alphakorner.github.io/akdesign/CONTEXTE-SECURITE.md): classification des données, anti-fuite, secrets, connexions aux comptes
-- [CONTEXTE-PERSO.md](https://alphakorner.github.io/akdesign/CONTEXTE-PERSO.md): profil complet verbatim (préférences, identité, finances, emploi, réseau, pratiques, stack, design)
+- [CONTEXTE-PERSO.md](https://alphakorner.github.io/akdesign/CONTEXTE-PERSO.md) + [CONTEXTE-PERSO-2.md](https://alphakorner.github.io/akdesign/CONTEXTE-PERSO-2.md): profil complet verbatim (préférences, identité, finances, emploi, réseau, pratiques, stack, design)
 
 ## Code de la bibliothèque — accès direct SANS terminal (toutes les IA)
 
@@ -23,12 +28,12 @@
 - `catalogue-composants-<famille>.txt` : COMPOSANTS = briques à AJOUTER dans un site, une section = un composant. Code : fichiers `comp-<id>.txt`
 - [catalogue-mes-sites.txt](https://alphakorner.github.io/akdesign/catalogue-mes-sites.txt): projets en production de Brice (références de style, dépôts)
 - `icones-<catégorie>.txt` : une icône `<svg>` prête à coller par ligne
-- Chaque `flash-….txt` / `comp-….txt` contient le code HTML+CSS+JS COMPLET et autonome + le prompt détaillé qui décrit le rendu visuel
+- Chaque `flash-….txt` / `comp-….txt` contient le prompt qui décrit le rendu visuel + le code HTML+CSS+JS COMPLET et autonome. Au-delà de 9 Ko, découpé en parties `…-p2.txt`, `…-p3.txt` chaînées : les lire toutes et recoller le code entre >>>DÉBUT et <<<FIN
 - Ne jamais lire ni copier `index.html` (21 Mo, code compressé illisible sans script)
 
 ## Bibliothèque de composants (méthode obligatoire)
 
-- [PROTOCOLE.md](https://alphakorner.github.io/akdesign/PROTOCOLE.md): sélection des effets (20 à 30 candidats par section, notation /100, profils de style, source unique)
+- [PROTOCOLE.md](https://alphakorner.github.io/akdesign/PROTOCOLE.md) + [PROTOCOLE-2.md](https://alphakorner.github.io/akdesign/PROTOCOLE-2.md): sélection des effets (20 à 30 candidats par section, notation /100, profils de style, source unique)
 - [AGENTS.md](https://alphakorner.github.io/akdesign/AGENTS.md): où est le code, extraction, assemblage, publication GitHub Pages, catalogue
 - [akdesign.py](https://raw.githubusercontent.com/alphakorner/akdesign/main/akdesign.py): build / fams / list / search / get (décompresse et extrait le vrai code)
 - [Dépôt GitHub](https://github.com/alphakorner/akdesign): `git clone --depth 1 https://github.com/alphakorner/akdesign`

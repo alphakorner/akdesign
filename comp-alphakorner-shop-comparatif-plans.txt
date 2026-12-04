@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Tableau comparatif de plans — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-shop-comparatif-plans-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Tableau comparatif de plans
 # id : AlphaKorner/shop-comparatif-plans
 # catégorie : pricing
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un tableau comparatif de 3 formules (Essentiel, Studio, Agence) (conteneur #111113, rayon 22px, fond #0a0a0b). En-tête : nom, prix animé (sortie vers le haut 180ms puis retour) et bouton ; la colonne Studio est mise en avant (liseré haut 3px #c8f169, fond teinté, pastille « Populaire », bouton citron). Lignes groupées (Essentiels, Collaboration, Sécurité & support) repliables via boutons aria-expanded à chevron rotatif. Cellules : coche SVG dans pastille citron à 14 %, tiret gris si absent, valeurs texte avec sous-note. Survol : surlignage de toute la colonne (data-col) et de la ligne. Bascule Mensuel/Annuel (−20 %) aria-pressed. Première colonne sticky, défilement horizontal interne sous 640px avec indication. Reduced-motion respecté. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -36,32 +44,5 @@
 <tr>
 <th scope="col"><span class="ak-cmp__hint">Toutes les formules incluent l'hébergement européen et le SSL.</span></th>
 <th scope="col" data-c="1"><div class="ak-cmp__plan"><span class="ak-cmp__pname">Essentiel</span><span class="ak-cmp__price" data-m="0" data-y="0">0 €</span><button class="ak-cmp__cta" type="button">Commencer</button></div></th>
-<th scope="col" data-c="2" class="is-hot"><div class="ak-cmp__plan"><span class="ak-cmp__tag">Populaire</span><span class="ak-cmp__pname">Studio</span><span class="ak-cmp__price" data-m="29" data-y="23">23 €</span><button class="ak-cmp__cta" type="button">Essai 14 jours</button></div></th>
-<th scope="col" data-c="3"><div class="ak-cmp__plan"><span class="ak-cmp__pname">Agence</span><span class="ak-cmp__price" data-m="89" data-y="71">71 €</span><button class="ak-cmp__cta" type="button">Contacter</button></div></th>
-</tr>
-</thead>
-<tbody>
-<tr class="ak-cmp__group"><th colspan="4" scope="colgroup"><button class="ak-cmp__gbtn" type="button" aria-expanded="true" data-g="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Essentiels</button></th></tr>
-<tr data-g="a"><th scope="row">Projets actifs</th><td data-c="1"><span class="ak-cmp__val">3</span></td><td data-c="2" class="is-hot"><span class="ak-cmp__val">Illimités</span></td><td data-c="3"><span class="ak-cmp__val">Illimités</span></td></tr>
-<tr data-g="a"><th scope="row">Stockage</th><td data-c="1"><span class="ak-cmp__val">5 Go</span></td><td data-c="2" class="is-hot"><span class="ak-cmp__val">200 Go</span></td><td data-c="3"><span class="ak-cmp__val">2 To</span></td></tr>
-<tr data-g="a"><th scope="row">Domaine personnalisé</th><td data-c="1"><span class="ak-cmp__no" aria-label="Non inclus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg></span></td><td data-c="2" class="is-hot"><span class="ak-cmp__yes" aria-label="Inclus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></td><td data-c="3"><span class="ak-cmp__yes" aria-label="Inclus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></td></tr>
-<tr class="ak-cmp__group"><th colspan="4" scope="colgroup"><button class="ak-cmp__gbtn" type="button" aria-expanded="true" data-g="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Collaboration</button></th></tr>
-<tr data-g="b"><th scope="row">Membres inclus</th><td data-c="1"><span class="ak-cmp__val">1</span></td><td data-c="2" class="is-hot"><span class="ak-cmp__val">5</span><span class="ak-cmp__hint">+6 €/membre</span></td><td data-c="3"><span class="ak-cmp__val">Illimités</span></td></tr>
-<tr data-g="b"><th scope="row">Commentaires en direct</th><td data-c="1"><span class="ak-cmp__yes" aria-label="Inclus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></td><td data-c="2" class="is-hot"><span class="ak-cmp__yes" aria-label="Inclus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></td><td data-c="3"><span class="ak-cmp__yes" aria-label="Inclus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></td></tr>
-<tr data-g="b"><th scope="row">Rôles &amp; permissions</th><td data-c="1"><span class="ak-cmp__no" aria-label="Non inclus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg></span></td><td data-c="2" class="is-hot"><span class="ak-cmp__val">Basiques</span></td><td data-c="3"><span class="ak-cmp__val">Avancés</span></td></tr>
-<tr class="ak-cmp__group"><th colspan="4" scope="colgroup"><button class="ak-cmp__gbtn" type="button" aria-expanded="true" data-g="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Sécurité &amp; support</button></th></tr>
-<tr data-g="c"><th scope="row">Authentification SSO</th><td data-c="1"><span class="ak-cmp__no" aria-label="Non inclus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg></span></td><td data-c="2" class="is-hot"><span class="ak-cmp__no" aria-label="Non inclus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg></span></td><td data-c="3"><span class="ak-cmp__yes" aria-label="Inclus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></td></tr>
-<tr data-g="c"><th scope="row">Journal d'audit</th><td data-c="1"><span class="ak-cmp__no" aria-label="Non inclus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg></span></td><td data-c="2" class="is-hot"><span class="ak-cmp__val">30 jours</span></td><td data-c="3"><span class="ak-cmp__val">1 an</span></td></tr>
-<tr data-g="c"><th scope="row">Support</th><td data-c="1"><span class="ak-cmp__val">E-mail</span></td><td data-c="2" class="is-hot"><span class="ak-cmp__val">Prioritaire</span><span class="ak-cmp__hint">réponse &lt; 4 h</span></td><td data-c="3"><span class="ak-cmp__val">Dédié 24/7</span></td></tr>
-</tbody>
-</table>
-</div>
-<p class="ak-cmp__foot">Prix HT par mois · <span data-note>facturés annuellement</span></p>
-</section><script>(function(){var root=document.querySelector(".ak-cmp"),prices=root.querySelectorAll(".ak-cmp__price"),note=root.querySelector("[data-note]");function setPeriod(p){root.querySelectorAll(".ak-cmp__period button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.p===p))}),note.textContent=p==="y"?"factur\xE9s annuellement":"factur\xE9s mensuellement",prices.forEach(function(el){el.classList.add("is-swap"),setTimeout(function(){el.innerHTML=el.dataset[p]+" \u20AC<small> /mois</small>",el.classList.remove("is-swap")},180)})}root.querySelectorAll(".ak-cmp__period button").forEach(function(b){b.addEventListener("click",function(){setPeriod(b.dataset.p)})}),prices.forEach(function(el){el.innerHTML=el.dataset.y+" \u20AC<small> /mois</small>"}),root.querySelectorAll(".ak-cmp__gbtn").forEach(function(b){b.addEventListener("click",function(){var open=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(open)),root.querySelectorAll('tr[data-g="'+b.dataset.g+'"]').forEach(function(tr){tr.hidden=!open})})}),root.addEventListener("pointerover",function(e){var c=e.target.closest("[data-c]");root.dataset.col=c?c.dataset.c:""}),root.addEventListener("pointerleave",function(){root.dataset.col=""})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un tableau comparatif de 3 formules (Essentiel, Studio, Agence) (conteneur #111113, rayon 22px, fond #0a0a0b). En-tête : nom, prix animé (sortie vers le haut 180ms puis retour) et bouton ; la colonne Studio est mise en avant (liseré haut 3px #c8f169, fond teinté, pastille « Populaire », bouton citron). Lignes groupées (Essentiels, Collaboration, Sécurité & support) repliables via boutons aria-expanded à chevron rotatif. Cellules : coche SVG dans pastille citron à 14 %, tiret gris si absent, valeurs texte avec sous-note. Survol : surlignage de toute la colonne (data-col) et de la ligne. Bascule Mensuel/Annuel (−20 %) aria-pressed. Première colonne sticky, défilement horizontal interne sous 640px avec indication. Reduced-motion respecté. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-shop-comparatif-plans-p2.txt

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Comparaison avant/après — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-comparison-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Comparaison avant/après
 # id : AlphaKorner/kibo-comparison
 # catégorie : galeries
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de comparaison d'images avant/après autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/kibo-ui. Deux calques superposés (utilise des dégradés CSS distincts pour "avant" et "après", pas d'images réseau) occupent tout le cadre ; un diviseur vertical avec une poignée ronde (icône flèches gauche-droite en SVG inline) permet de révéler plus ou moins le calque "après" par rapport au calque "avant", en mettant à jour un clip-path en JS pendant le déplacement (pointer events, support tactile). Implémente le mode "glisser" (l'utilisateur doit maintenir le clic pour déplacer le curseur, avec support des flèches clavier une fois le composant focus) sur un premier exemple, et un mode "survol" (le curseur suit directement la position de la souris sans clic à maintenir, et revient au centre quand la souris quitte le cadre) sur un second exemple. Ajoute des étiquettes "avant"/"après" superposées. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -58,11 +66,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";function clamp(v,min,max){return Math.min(Math.max(v,min),max)}function setPosition(pct,handle,afterLayer){handle.style.left=pct+"%",afterLayer.style.clipPath="inset(0 "+(100-pct)+"% 0 0)"}function initDrag(rootId,handleId,afterId){var root=document.getElementById(rootId),handle=document.getElementById(handleId),after=document.getElementById(afterId),dragging=!1;function update(clientX){var rect=root.getBoundingClientRect(),pct=clamp((clientX-rect.left)/rect.width*100,0,100);setPosition(pct,handle,after)}function pointerDown(e){dragging=!0,update(e.clientX),root.setPointerCapture&&root.setPointerCapture(e.pointerId)}function pointerMove(e){dragging&&update(e.clientX)}function pointerUp(){dragging=!1}root.addEventListener("pointerdown",pointerDown),root.addEventListener("pointermove",pointerMove),root.addEventListener("pointerup",pointerUp),root.addEventListener("pointercancel",pointerUp),root.addEventListener("pointerleave",function(){dragging=!1}),root.tabIndex=0,root.addEventListener("keydown",function(e){var current=parseFloat(handle.style.left)||50;e.key==="ArrowLeft"&&(setPosition(clamp(current-5,0,100),handle,after),e.preventDefault()),e.key==="ArrowRight"&&(setPosition(clamp(current+5,0,100),handle,after),e.preventDefault())})}function initHover(rootId,handleId,afterId){var root=document.getElementById(rootId),handle=document.getElementById(handleId),after=document.getElementById(afterId);root.addEventListener("pointermove",function(e){var rect=root.getBoundingClientRect(),pct=clamp((e.clientX-rect.left)/rect.width*100,0,100);setPosition(pct,handle,after)}),root.addEventListener("pointerleave",function(){setPosition(50,handle,after)})}initDrag("kib-cmp-drag","kib-cmp-drag-handle","kib-cmp-drag-after"),initHover("kib-cmp-hover","kib-cmp-hover-handle","kib-cmp-hover-after")})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de comparaison d'images avant/après autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/kibo-ui. Deux calques superposés (utilise des dégradés CSS distincts pour "avant" et "après", pas d'images réseau) occupent tout le cadre ; un diviseur vertical avec une poignée ronde (icône flèches gauche-droite en SVG inline) permet de révéler plus ou moins le calque "après" par rapport au calque "avant", en mettant à jour un clip-path en JS pendant le déplacement (pointer events, support tactile). Implémente le mode "glisser" (l'utilisateur doit maintenir le clic pour déplacer le curseur, avec support des flèches clavier une fois le composant focus) sur un premier exemple, et un mode "survol" (le curseur suit directement la position de la souris sans clic à maintenir, et revient au centre quand la souris quitte le cadre) sur un second exemple. Ajoute des étiquettes "avant"/"après" superposées. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-comparison-p2.txt

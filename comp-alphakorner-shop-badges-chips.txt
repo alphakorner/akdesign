@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Badges, tags & chips — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-shop-badges-chips-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Badges, tags & chips
 # id : AlphaKorner/shop-badges-chips
 # catégorie : social
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une planche de badges sur fond #0a0a0c en 3 panneaux #111114 rayon 22px. Statuts de commande en pilules soft (couleur via variable --c, fond à 14 % et liseré à 28 % grâce à color-mix, point coloré, variante clignotante « En préparation », variante pleine « Livrée », variante contour « Annulée »). Badges produit : « Nouveau » citron #a3e635 avec reflet qui balaie en boucle, « −30 % » rouge incliné, Bestseller flamme, Éco-conçu feuille, « Édition limitée » à bordure dégradée or. Chips de filtre aria-pressed dont la coche apparaît en élargissant la chip (0,35s), pastilles couleur et compteurs, total d'actifs. Champ de mots-clés : tags supprimables, ajout par Entrée ou virgule, Retour arrière supprime le dernier, bouton Tout effacer. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -26,51 +34,5 @@
 <span class="ak-chip__st ak-chip__st--live" style="--c:#f59e0b">En préparation</span>
 <span class="ak-chip__st" style="--c:#38bdf8">Expédiée</span>
 <span class="ak-chip__st ak-chip__st--solid" style="--c:#4ade80">Livrée</span>
-<span class="ak-chip__st" style="--c:#a1a1aa">Remboursée</span>
-<span class="ak-chip__st ak-chip__st--ghost" style="--c:#f43f5e">Annulée</span>
-<span class="ak-chip__st" style="--c:#a78bfa">Précommande</span>
-</div>
-<p class="ak-chip__sub">Badges produit</p>
-<div class="ak-chip__wrap" style="align-items:center">
-<span class="ak-chip__b ak-chip__b--new">Nouveau</span>
-<span class="ak-chip__b ak-chip__b--sale">−30 %</span>
-<span class="ak-chip__b ak-chip__b--hot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5Z"/></svg>Bestseller</span>
-<span class="ak-chip__b ak-chip__b--eco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 12 12"/></svg>Éco-conçu</span>
-<span class="ak-chip__b ak-chip__b--gold">Édition limitée</span>
-<span class="ak-chip__b ak-chip__b--dark">Panier <span class="ak-chip__cnt">4</span></span>
-<span class="ak-chip__b ak-chip__b--dark">Rechercher <kbd>⌘ K</kbd></span>
-</div>
-</section>
-<section class="ak-chip__panel" aria-labelledby="ak-chip-h2">
-<h2 class="ak-chip__h" id="ak-chip-h2">Filtres <span data-n style="letter-spacing:0;text-transform:none">3 actifs</span></h2>
-<div class="ak-chip__wrap" role="group" aria-label="Taille">
-<button class="ak-chip__f" type="button" aria-pressed="false"><span class="ak-chip__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>S</button>
-<button class="ak-chip__f" type="button" aria-pressed="true"><span class="ak-chip__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>M</button>
-<button class="ak-chip__f" type="button" aria-pressed="false"><span class="ak-chip__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>L</button>
-<button class="ak-chip__f" type="button" aria-pressed="false"><span class="ak-chip__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>XL</button>
-</div>
-<div class="ak-chip__wrap" role="group" aria-label="Couleur" style="margin-top:9px">
-<button class="ak-chip__f" type="button" aria-pressed="true"><span class="ak-chip__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><i class="ak-chip__dot" style="--c:#f5f0e6"></i>Écru<small>24</small></button>
-<button class="ak-chip__f" type="button" aria-pressed="false"><span class="ak-chip__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><i class="ak-chip__dot" style="--c:#3f6b4f"></i>Sapin<small>11</small></button>
-<button class="ak-chip__f" type="button" aria-pressed="false"><span class="ak-chip__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><i class="ak-chip__dot" style="--c:#b5523b"></i>Brique<small>8</small></button>
-<button class="ak-chip__f" type="button" aria-pressed="true"><span class="ak-chip__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Livraison 24 h</button>
-</div>
-</section>
-<section class="ak-chip__panel" style="grid-column:1/-1" aria-labelledby="ak-chip-h3">
-<h2 class="ak-chip__h" id="ak-chip-h3">Mots-clés du produit <button class="ak-chip__clear" type="button" data-clear>Tout effacer</button></h2>
-<div class="ak-chip__field" data-field>
-<span class="ak-chip__t">lin lavé<button type="button" aria-label="Retirer lin lavé"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>
-<span class="ak-chip__t">fait en Alsace<button type="button" aria-label="Retirer fait en Alsace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>
-<span class="ak-chip__t">été 2026<button type="button" aria-label="Retirer été 2026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>
-<input type="text" placeholder="Ajouter un mot-clé…" aria-label="Ajouter un mot-clé" maxlength="24">
-</div>
-<p class="ak-chip__hint">Entrée ou virgule pour valider · Retour arrière pour supprimer le dernier.</p>
-</section>
-</div><script>(function(){var root=document.querySelector(".ak-chip"),filters=root.querySelectorAll(".ak-chip__f"),nEl=root.querySelector("[data-n]");function count(){var n=root.querySelectorAll('.ak-chip__f[aria-pressed="true"]').length;nEl.textContent=n?n+" actif"+(n>1?"s":""):"aucun"}filters.forEach(function(b){b.addEventListener("click",function(){b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true")),count()})});var field=root.querySelector("[data-field]"),input=field.querySelector("input"),X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';function remove(t){t.classList.add("is-out"),setTimeout(function(){t.remove()},240)}function add(v){if(v=v.trim().replace(/,$/,""),!!v){var exists=[].some.call(field.querySelectorAll(".ak-chip__t"),function(t2){return t2.firstChild.textContent.toLowerCase()===v.toLowerCase()});if(!exists){var t=document.createElement("span");t.className="ak-chip__t",t.appendChild(document.createTextNode(v));var b=document.createElement("button");b.type="button",b.setAttribute("aria-label","Retirer "+v),b.innerHTML=X,t.appendChild(b),field.insertBefore(t,input)}}}field.addEventListener("click",function(e){var b=e.target.closest(".ak-chip__t button");b?(remove(b.parentNode),input.focus()):e.target===field&&input.focus()}),input.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===",")e.preventDefault(),add(input.value),input.value="";else if(e.key==="Backspace"&&!input.value){var all=field.querySelectorAll(".ak-chip__t:not(.is-out)");all.length&&remove(all[all.length-1])}}),root.querySelector("[data-clear]").addEventListener("click",function(){field.querySelectorAll(".ak-chip__t").forEach(remove),input.focus()}),count()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une planche de badges sur fond #0a0a0c en 3 panneaux #111114 rayon 22px. Statuts de commande en pilules soft (couleur via variable --c, fond à 14 % et liseré à 28 % grâce à color-mix, point coloré, variante clignotante « En préparation », variante pleine « Livrée », variante contour « Annulée »). Badges produit : « Nouveau » citron #a3e635 avec reflet qui balaie en boucle, « −30 % » rouge incliné, Bestseller flamme, Éco-conçu feuille, « Édition limitée » à bordure dégradée or. Chips de filtre aria-pressed dont la coche apparaît en élargissant la chip (0,35s), pastilles couleur et compteurs, total d'actifs. Champ de mots-clés : tags supprimables, ajout par Entrée ou virgule, Retour arrière supprime le dernier, bouton Tout effacer. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-shop-badges-chips-p2.txt

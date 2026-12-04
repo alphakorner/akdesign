@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Day Picker — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-day-picker-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Day Picker
 # id : AlphaKorner/uselayouts-day-picker
 # catégorie : selecteurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'uselayouts : une puce arrondie « Fréquence » qui, au clic, se déploie en une rangée de quatre options (Quotidien, Hebdomadaire, Mensuel, Annuel) avec un fond blanc qui glisse et se redimensionne pour suivre l'option sélectionnée (mesure des dimensions réelles du bouton actif via getBoundingClientRect, puis transition CSS sur transform/width), et un bouton de validation en forme de coche qui referme le sélecteur. Quand l'option « Hebdomadaire » est choisie, une seconde rangée de jours de la semaine (Dim à Sam) se déploie juste en dessous avec un effet de cascade (délai incrémental par jour, fondu + léger flou + translation), chaque jour ayant lui aussi un fond glissant pour le jour sélectionné. En dehors du mode ouvert, la puce fermée affiche le libellé courant (avec le jour si Hebdomadaire) et un chevron. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -46,11 +54,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var DAYS=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],OPTIONS=["Quotidien","Hebdomadaire","Mensuel","Annuel"],state={option:"Quotidien",day:1,optionsOpen:!1,selectorOpen:!0},dpRow=document.getElementById("usl-dp-row"),closedEl=document.getElementById("usl-dp-closed"),closedText=document.getElementById("usl-dp-closed-text"),openEl=document.getElementById("usl-dp-open"),optionsEl=document.getElementById("usl-dp-options"),optionsBg=document.getElementById("usl-dp-options-bg"),confirmEl=document.getElementById("usl-dp-confirm"),daysEl=document.getElementById("usl-dp-days");function renderClosedLabel(){closedText.textContent=state.option==="Hebdomadaire"?state.option+", "+DAYS[state.day]:state.option}function renderOptions(){optionsEl.querySelectorAll(".usl-dp-opt").forEach(function(n){n.remove()}),OPTIONS.forEach(function(op){var el=document.createElement("div");el.className="usl-dp-opt"+(op===state.option?" usl-selected":""),el.textContent=op;var hl=document.createElement("div");hl.className="usl-dp-opt-hl",el.appendChild(hl),el.addEventListener("click",function(){state.option=op,state.selectorOpen=!0,renderOptions(),renderDays()}),optionsEl.appendChild(el)}),requestAnimationFrame(positionOptionsBg)}function positionOptionsBg(){var target=null;optionsEl.querySelectorAll(".usl-dp-opt").forEach(function(n){n.classList.contains("usl-selected")&&(target=n)}),target&&(optionsBg.style.width=target.offsetWidth+"px",optionsBg.style.transform="translateX("+target.offsetLeft+"px)")}function renderDays(){var show=state.selectorOpen&&state.option==="Hebdomadaire";daysEl.innerHTML="",DAYS.forEach(function(d,i){var el=document.createElement("div");el.className="usl-dp-day"+(i===state.day?" usl-selected":""),el.textContent=d;var hl=document.createElement("div");hl.className="usl-dp-day-hl",el.appendChild(hl),el.addEventListener("click",function(){state.day=i,renderDays(),renderClosedLabel()}),daysEl.appendChild(el)}),daysEl.classList.toggle("usl-shown",show)}function openOptions(){state.optionsOpen=!0,dpRow.classList.add("usl-open"),closedEl.style.display="none",openEl.style.display="flex",renderOptions()}function closeOptions(){state.optionsOpen=!1,state.selectorOpen=!1,dpRow.classList.remove("usl-open"),closedEl.style.display="inline-flex",openEl.style.display="none",renderClosedLabel(),renderDays()}closedEl.addEventListener("click",openOptions),confirmEl.addEventListener("click",closeOptions),confirmEl.addEventListener("keydown",function(e){(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),closeOptions())}),window.addEventListener("resize",positionOptionsBg),renderClosedLabel(),renderDays()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'uselayouts : une puce arrondie « Fréquence » qui, au clic, se déploie en une rangée de quatre options (Quotidien, Hebdomadaire, Mensuel, Annuel) avec un fond blanc qui glisse et se redimensionne pour suivre l'option sélectionnée (mesure des dimensions réelles du bouton actif via getBoundingClientRect, puis transition CSS sur transform/width), et un bouton de validation en forme de coche qui referme le sélecteur. Quand l'option « Hebdomadaire » est choisie, une seconde rangée de jours de la semaine (Dim à Sam) se déploie juste en dessous avec un effet de cascade (délai incrémental par jour, fondu + léger flou + translation), chaque jour ayant lui aussi un fond glissant pour le jour sélectionné. En dehors du mode ouvert, la puce fermée affiche le libellé courant (avec le jour si Hebdomadaire) et un chevron. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-day-picker-p2.txt

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Bouton copier — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-copy-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Bouton copier
 # id : AlphaKorner/spaceui-copy
 # catégorie : boutons
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un bouton de copie dans le presse-papiers autonome en HTML/CSS/JS vanilla, sans dépendance : au clic, le texte fourni est copié via `navigator.clipboard.writeText` (avec repli sur un `<textarea>` + `document.execCommand('copy')` si l'API n'est pas disponible ou le contexte non sécurisé), l'icône passe en 200ms environ d'une icône de copie à une coche verte avec une petite rotation/échelle façon morph, puis revient à l'état initial après quelques secondes. Prévoit 3 tailles de bouton (petit/normal/grand), un exemple isolé, un exemple intégré dans une ligne de commande façon terminal avec le texte tronqué si trop long, et un `aria-label` qui reflète l'état (« Copier » / « Copié ! »). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -51,63 +59,5 @@
 <div class="reui-variant-demo">
 <button type="button" class="su-copy lg" data-copy="https://alpha-korner.com" aria-label="Copier le lien">
 <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-<svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
-</button>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Grande taille</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
-</div><script>(function(){"use strict";function copyText(text){return navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(text).catch(function(){fallbackCopy(text)}):(fallbackCopy(text),Promise.resolve())}function fallbackCopy(text){var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.opacity="0",document.body.appendChild(ta),ta.select();try{document.execCommand("copy")}catch{}document.body.removeChild(ta)}Array.prototype.forEach.call(document.querySelectorAll(".su-copy"),function(btn){var timer=null;btn.addEventListener("click",function(){var text=btn.getAttribute("data-copy")||"";copyText(text),btn.classList.add("copied"),btn.setAttribute("aria-label","Copi\xE9 !"),clearTimeout(timer),timer=setTimeout(function(){btn.classList.remove("copied"),btn.setAttribute("aria-label","Copier")},3e3)})});var COPY_ENGINE_JS=`function copyText(text){
-  if(navigator.clipboard && window.isSecureContext){
-    return navigator.clipboard.writeText(text).catch(function(){ fallbackCopy(text); });
-  }
-  fallbackCopy(text);
-  return Promise.resolve();
-}
-function fallbackCopy(text){
-  var ta=document.createElement("textarea");
-  ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
-  document.body.appendChild(ta); ta.select();
-  try{document.execCommand("copy");}catch(e){}
-  document.body.removeChild(ta);
-}
-Array.prototype.forEach.call(document.querySelectorAll(".su-copy"),function(btn){
-  var timer=null;
-  btn.addEventListener("click",function(){
-    var text=btn.getAttribute("data-copy")||"";
-    copyText(text);
-    btn.classList.add("copied");
-    btn.setAttribute("aria-label","Copi\xE9 !");
-    clearTimeout(timer);
-    timer=setTimeout(function(){
-      btn.classList.remove("copied");
-      btn.setAttribute("aria-label","Copier");
-    },3000);
-  });
-});`;function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-<script>
-(function(){
-"use strict";
-`+COPY_ENGINE_JS+`
-})();
-<\/script>
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un bouton de copie dans le presse-papiers autonome en HTML/CSS/JS vanilla, sans dépendance : au clic, le texte fourni est copié via `navigator.clipboard.writeText` (avec repli sur un `<textarea>` + `document.execCommand('copy')` si l'API n'est pas disponible ou le contexte non sécurisé), l'icône passe en 200ms environ d'une icône de copie à une coche verte avec une petite rotation/échelle façon morph, puis revient à l'état initial après quelques secondes. Prévoit 3 tailles de bouton (petit/normal/grand), un exemple isolé, un exemple intégré dans une ligne de commande façon terminal avec le texte tronqué si trop long, et un `aria-label` qui reflète l'état (« Copier » / « Copié ! »). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-copy-p2.txt

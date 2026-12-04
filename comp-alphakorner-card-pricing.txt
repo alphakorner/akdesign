@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Cartes Pricing 3 plans — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-card-pricing-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Cartes Pricing 3 plans
 # id : AlphaKorner/card-pricing
 # catégorie : pricing
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une section tarifs avec interrupteur pilule Mensuel/Annuel (−20 %) dont l'indicateur blanc glisse en 0,45s cubic-bezier(.22,1,.36,1), puis 3 cartes (#111114, rayon 22px, padding 28px) : Starter, Pro, Entreprise. Le plan Pro est mis en avant : bordure dégradée 1,5px violet #8b5cf6 → cyan #22d3ee (padding-box/border-box), halo radial interne, ombre colorée, scale(1.04) sur desktop, badge « Le plus populaire » centré en haut, bouton en dégradé violet. Liste de fonctionnalités avec coches SVG vertes #34d399 et éléments désactivés grisés. Au changement de période, les montants sortent vers le haut en fondu puis reviennent avec la nouvelle valeur. Hover carte -6px, boutons scale(.97), focus-visible cyan, aria-pressed sur la bascule. Empilement en une colonne sous 860px. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -39,34 +47,5 @@
 <article class="ak-cprice__card ak-cprice__card--featured" aria-label="Plan Pro, le plus populaire">
 <span class="ak-cprice__badge">Le plus populaire</span>
 <h3 class="ak-cprice__name">Pro</h3>
-<p class="ak-cprice__desc">Pour les commerces qui veulent convertir.</p>
-<p class="ak-cprice__price"><span class="ak-cprice__amount" data-month="49" data-year="39">49 €</span><span class="ak-cprice__per">/ mois</span></p>
-<ul class="ak-cprice__list">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Pages illimitées</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Réservation &amp; paiement</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Assistant IA intégré</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Support prioritaire</li>
-</ul>
-<button class="ak-cprice__btn" type="button">Essai gratuit 14 jours</button>
-</article>
-<article class="ak-cprice__card" aria-label="Plan Entreprise">
-<h3 class="ak-cprice__name">Entreprise</h3>
-<p class="ak-cprice__desc">Multi-sites, équipes et intégrations.</p>
-<p class="ak-cprice__price"><span class="ak-cprice__amount" data-month="129" data-year="103">129 €</span><span class="ak-cprice__per">/ mois</span></p>
-<ul class="ak-cprice__list">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Tout le plan Pro</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>SSO &amp; rôles avancés</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>API &amp; webhooks</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Chef de projet dédié</li>
-</ul>
-<button class="ak-cprice__btn" type="button">Nous contacter</button>
-</article>
-</div>
-</section><script>(function(){var root=document.querySelector(".ak-cprice");if(root){var btns=[].slice.call(root.querySelectorAll(".ak-cprice__toggle button")),amounts=[].slice.call(root.querySelectorAll(".ak-cprice__amount"));btns.forEach(function(b){b.addEventListener("click",function(){var p=b.getAttribute("data-period");root.getAttribute("data-period")!==p&&(root.setAttribute("data-period",p),btns.forEach(function(x){x.setAttribute("aria-pressed",String(x===b))}),amounts.forEach(function(a){a.classList.add("is-swap"),setTimeout(function(){a.textContent=a.getAttribute("data-"+p)+" \u20AC",a.classList.remove("is-swap")},200)}))})})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une section tarifs avec interrupteur pilule Mensuel/Annuel (−20 %) dont l'indicateur blanc glisse en 0,45s cubic-bezier(.22,1,.36,1), puis 3 cartes (#111114, rayon 22px, padding 28px) : Starter, Pro, Entreprise. Le plan Pro est mis en avant : bordure dégradée 1,5px violet #8b5cf6 → cyan #22d3ee (padding-box/border-box), halo radial interne, ombre colorée, scale(1.04) sur desktop, badge « Le plus populaire » centré en haut, bouton en dégradé violet. Liste de fonctionnalités avec coches SVG vertes #34d399 et éléments désactivés grisés. Au changement de période, les montants sortent vers le haut en fondu puis reviennent avec la nouvelle valeur. Hover carte -6px, boutons scale(.97), focus-visible cyan, aria-pressed sur la bascule. Empilement en une colonne sous 860px. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-card-pricing-p2.txt

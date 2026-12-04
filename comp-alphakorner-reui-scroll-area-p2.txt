@@ -1,0 +1,56 @@
+# AK DESIGN — COMPOSANT Scroll Area — PARTIE 2/3 (suite directe de comp-alphakorner-reui-scroll-area.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-scroll-area-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+</div><script>(function(){"use strict";function buildScrollArea(container,opts){opts=opts||{};var orientation=opts.orientation||"vertical";container.innerHTML="";var viewport=document.createElement("div");viewport.className="reui-scroll-area-viewport",viewport.style.width="100%",viewport.style.height="100%",container.style.padding&&(viewport.style.padding=container.style.padding,container.style.padding=""),container.appendChild(viewport);var content=document.createElement("div");viewport.appendChild(content),opts.buildContent&&opts.buildContent(content);var vBar,vThumb,hBar,hThumb;(orientation==="vertical"||orientation==="both")&&(vBar=document.createElement("div"),vBar.className="reui-scroll-area-scrollbar",vBar.setAttribute("data-orientation","vertical"),vThumb=document.createElement("div"),vThumb.className="reui-scroll-area-thumb",vBar.appendChild(vThumb),container.appendChild(vBar)),(orientation==="horizontal"||orientation==="both")&&(hBar=document.createElement("div"),hBar.className="reui-scroll-area-scrollbar",hBar.setAttribute("data-orientation","horizontal"),hThumb=document.createElement("div"),hThumb.className="reui-scroll-area-thumb",hBar.appendChild(hThumb),container.appendChild(hBar));function updateThumbs(){if(vThumb){var ratio=viewport.clientHeight/viewport.scrollHeight,trackH=vBar.clientHeight,thumbH=Math.max(24,ratio*trackH),maxTravel=trackH-thumbH,scrollRatio=viewport.scrollTop/(viewport.scrollHeight-viewport.clientHeight||1);vThumb.style.height=thumbH+"px",vThumb.style.transform="translateY("+scrollRatio*maxTravel+"px)",vBar.style.display=ratio>=1?"none":"flex"}if(hThumb){var ratioH=viewport.clientWidth/viewport.scrollWidth,trackW=hBar.clientWidth,thumbW=Math.max(24,ratioH*trackW),maxTravelH=trackW-thumbW,scrollRatioH=viewport.scrollLeft/(viewport.scrollWidth-viewport.clientWidth||1);hThumb.style.width=thumbW+"px",hThumb.style.transform="translateX("+scrollRatioH*maxTravelH+"px)",hBar.style.display=ratioH>=1?"none":"flex"}}viewport.addEventListener("scroll",updateThumbs),window.addEventListener("resize",updateThumbs),setTimeout(updateThumbs,30);function dragThumb(thumb,bar,axis){var dragging=!1,startPos=0,startScroll=0;thumb.addEventListener("mousedown",function(e){dragging=!0,startPos=axis==="y"?e.clientY:e.clientX,startScroll=axis==="y"?viewport.scrollTop:viewport.scrollLeft,document.body.style.userSelect="none",e.preventDefault()}),window.addEventListener("mousemove",function(e){if(dragging)if(axis==="y"){var trackH=bar.clientHeight,thumbH=thumb.clientHeight,deltaPx=e.clientY-startPos,scrollableH=viewport.scrollHeight-viewport.clientHeight,travel=trackH-thumbH;viewport.scrollTop=startScroll+deltaPx/(travel||1)*scrollableH}else{var trackW=bar.clientWidth,thumbW=thumb.clientWidth,deltaPxX=e.clientX-startPos,scrollableW=viewport.scrollWidth-viewport.clientWidth,travelX=trackW-thumbW;viewport.scrollLeft=startScroll+deltaPxX/(travelX||1)*scrollableW}}),window.addEventListener("mouseup",function(){dragging=!1,document.body.style.userSelect=""})}return vThumb&&dragThumb(vThumb,vBar,"y"),hThumb&&dragThumb(hThumb,hBar,"x"),{viewport,update:updateThumbs}}buildScrollArea(document.getElementById("demoList"),{orientation:"vertical",buildContent:function(content){content.style.padding="16px";var h=document.createElement("h4");h.textContent="Releases",h.style.margin="0 0 12px",h.style.fontSize="13px",h.style.fontWeight="500",content.appendChild(h);for(var i=30;i>=1;i--){var row=document.createElement("div");row.className="release-row",row.textContent="v1.2.0-beta."+i,content.appendChild(row)}}}),buildScrollArea(document.getElementById("demoGallery"),{orientation:"horizontal",buildContent:function(content){content.style.display="flex",content.style.gap="14px",content.style.padding="16px",content.style.width="max-content";for(var i=1;i<=10;i++){var card=document.createElement("div");card.className="img-card",card.style.width="150px",card.style.height="130px",card.textContent="Image "+i,content.appendChild(card)}}}),buildScrollArea(document.getElementById("demoTable"),{orientation:"horizontal",buildContent:function(content){var cols=["Plan","Prix","Stockage","Utilisateurs","Support","API","Sauvegardes","Analytics"],rows=[["Starter","9\u20AC/mo","10GB","1","Email","Limit\xE9e","Hebdo","Basique"],["Pro","29\u20AC/mo","100GB","5","Prioritaire","Standard","Quotidienne","Avanc\xE9e"],["Business","79\u20AC/mo","500GB","20","D\xE9di\xE9","Compl\xE8te","Temps r\xE9el","Premium"]],table=document.createElement("table");table.className="pricing";var thead="<thead><tr>"+cols.map(function(c){return"<th>"+c+"</th>"}).join("")+"</tr></thead>",tbody="<tbody>"+rows.map(function(r){return"<tr>"+r.map(function(c){return"<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</tbody>";table.innerHTML=thead+tbody,content.appendChild(table)}});var fadeContainer=document.getElementById("demoFade"),fadeSA=buildScrollArea(fadeContainer,{orientation:"vertical",buildContent:function(content){content.style.display="flex",content.style.flexDirection="column",content.style.gap="14px",content.style.padding="16px";for(var i=1;i<=10;i++){var card=document.createElement("div");card.className="img-card",card.style.width="150px",card.style.height="120px",card.textContent="Photo "+i,content.appendChild(card)}}});function applyFade(){var v=fadeSA.viewport,top=v.scrollTop>4,bottom=v.scrollTop<v.scrollHeight-v.clientHeight-4,mask="linear-gradient(to bottom,"+(top?"transparent, black 24px":"black")+" , black "+(bottom?"calc(100% - 24px), transparent":"100%")+")";v.style.maskImage=mask,v.style.webkitMaskImage=mask}fadeSA.viewport.addEventListener("scroll",applyFade),setTimeout(applyFade,40),buildScrollArea(document.getElementById("demoPad"),{orientation:"vertical",buildContent:function(content){content.style.display="flex",content.style.flexDirection="column",content.style.gap="14px",content.style.padding="8px",content.style.alignItems="center";for(var i=1;i<=10;i++){var card=document.createElement("div");card.className="img-card",card.style.width="100%",card.style.height="120px",card.textContent="Photo "+i,content.appendChild(card)}}});var root=document.documentElement,btn=document.getElementById("themeToggle");try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}btn.addEventListener("click",function(){var next=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});var SA_ENGINE_JS=buildScrollArea.toString(),VARIANT_MOUNTS={"Liste verticale":`buildScrollArea(document.getElementById("demoList"), {
+  orientation:"vertical",
+  buildContent:function(content){
+    content.style.padding = "16px";
+    var h = document.createElement("h4");
+    h.textContent = "Releases";
+    h.style.margin = "0 0 12px"; h.style.fontSize="13px"; h.style.fontWeight="500";
+    content.appendChild(h);
+    for(var i=30;i>=1;i--){
+      var row = document.createElement("div");
+      row.className = "release-row";
+      row.textContent = "v1.2.0-beta." + i;
+      content.appendChild(row);
+    }
+  }
+});`,"Galerie horizontale":`buildScrollArea(document.getElementById("demoGallery"), {
+  orientation:"horizontal",
+  buildContent:function(content){
+    content.style.display="flex"; content.style.gap="14px"; content.style.padding="16px"; content.style.width="max-content";
+    for(var i=1;i<=10;i++){
+      var card = document.createElement("div");
+      card.className = "img-card";
+      card.style.width="150px"; card.style.height="130px";
+      card.textContent = "Image " + i;
+      content.appendChild(card);
+    }
+  }
+});`,"Tableau avec scroll horizontal":`buildScrollArea(document.getElementById("demoTable"), {
+  orientation:"horizontal",
+  buildContent:function(content){
+    var cols = ["Plan","Prix","Stockage","Utilisateurs","Support","API","Sauvegardes","Analytics"];
+    var rows = [
+      ["Starter","9\u20AC/mo","10GB","1","Email","Limit\xE9e","Hebdo","Basique"],
+      ["Pro","29\u20AC/mo","100GB","5","Prioritaire","Standard","Quotidienne","Avanc\xE9e"],
+      ["Business","79\u20AC/mo","500GB","20","D\xE9di\xE9","Compl\xE8te","Temps r\xE9el","Premium"]
+    ];
+    var table = document.createElement("table");
+    table.className = "pricing";
+    var thead = "<thead><tr>" + cols.map(function(c){return "<th>"+c+"</th>";}).join("") + "</tr></thead>";
+    var tbody = "<tbody>" + rows.map(function(r){ return "<tr>" + r.map(function(c){return "<td>"+c+"</td>";}).join("") + "</tr>"; }).join("") + "</tbody>";
+    table.innerHTML = thead+tbody;
+    content.appendChild(table);
+  }
+});`,"Fondu sur les bords (mask)":`var fadeContainer = document.getElementById("demoFade");
+var fadeSA = buildScrollArea(fadeContainer, {
+  orientation:"vertical",
+  buildContent:function(content){
+    content.style.display="flex"; content.style.flexDirection="column"; content.style.gap="14px"; content.style.padding="16px";
+    for(var i=1;i<=10;i++){
+      var card = document.createElement("div");
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-scroll-area-p3.txt

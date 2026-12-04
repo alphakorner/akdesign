@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Champ autocomplétion — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-autocomplete-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Champ autocomplétion
 # id : AlphaKorner/reui-autocomplete
 # catégorie : selecteurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de champ d'autocomplétion autonome en HTML/CSS/JS vanilla, sans dépendance (remplace les primitives Radix/Base UI par une implémentation JS maison). Fonctionnalités attendues : filtrage en direct de la liste au fil de la frappe, ouverture/fermeture du popup au focus et à l'extérieur (clic outside), navigation clavier complète (flèche bas/haut pour parcourir, Entrée pour valider, Échap pour fermer) avec surlignage de l'item actif et scroll automatique dans la vue, regroupement des options par catégorie avec libellés de groupe, un état vide explicite quand aucun résultat ne correspond, un bouton d'effacement (croix) qui réinitialise la sélection, 3 tailles (sm, default, lg), et une variante multi-sélection avec des chips supprimables (tags input) où Backspace sur champ vide retire le dernier tag. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -39,63 +47,5 @@
 </div>
 </div>
 </div>
-<div class="reui-section">
-<h2>Cas d'usage notables</h2>
-<div class="reui-grid-2" id="cas-usage-grid">
-<div class="reui-variant-block" data-variant-name="Avec groupes"><div class="reui-mini-label">Avec groupes (villes d'Alsace / hors région)</div>
-<div class="reui-variant-demo"><div class="cn-ac ac-sz-default" id="group-ac">
-<div class="cn-ac-input-wrap"><input class="cn-ac-input" placeholder="Choisir une ville…" autocomplete="off"></div>
-<div class="cn-ac-popup"></div>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Avec groupes</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="État vide"><div class="reui-mini-label">État vide (aucun résultat)</div>
-<div class="reui-variant-demo"><div class="cn-ac ac-sz-default open" id="empty-ac" style="position:relative;">
-<div class="cn-ac-input-wrap"><input class="cn-ac-input" value="xyzabc" readonly></div>
-<div class="cn-ac-popup" style="display:block;position:static;margin-top:6px;box-shadow:none;"><div class="cn-ac-empty">Aucun résultat trouvé.</div></div>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">État vide</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Multi-sélection avec chips"><div class="reui-mini-label">Multi-sélection avec chips</div>
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;gap:0;">
-<div class="cn-ac-chips" id="chips-wrap">
-<input placeholder="Ajouter des technologies…" id="chips-input" autocomplete="off">
-</div>
-<div class="cn-ac ac-sz-default" id="chips-ac" style="position:relative;"><div class="cn-ac-popup"></div></div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Chips</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="3 tailles côte à côte"><div class="reui-mini-label">3 tailles côte à côte</div>
-<div class="reui-variant-demo"><div style="display:flex;flex-direction:column;gap:8px;">
-<div class="cn-ac ac-sz-sm" style="max-width:220px;"><div class="cn-ac-input-wrap"><input class="cn-ac-input" placeholder="sm" readonly></div></div>
-<div class="cn-ac ac-sz-default" style="max-width:220px;"><div class="cn-ac-input-wrap"><input class="cn-ac-input" placeholder="default" readonly></div></div>
-<div class="cn-ac ac-sz-lg" style="max-width:220px;"><div class="cn-ac-input-wrap"><input class="cn-ac-input" placeholder="lg" readonly></div></div>
-</div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">3 tailles</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
-</div><script id="rui-ac-engine">(function(){"use strict";var FRAMEWORKS=["React","Vue","Svelte","Angular","Next.js","Nuxt","SolidJS","Astro","Remix","Qwik"],CITIES={Alsace:["Strasbourg","Schiltigheim","Colmar","Mulhouse","Haguenau"],"Hors r\xE9gion":["Paris","Lyon","Bordeaux","Nantes"]};function CHECK(){return'<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>'}function Autocomplete(root,opts){opts=opts||{};var input=root.querySelector(".cn-ac-input"),popup=root.querySelector(".cn-ac-popup"),clearBtn=root.querySelector(".cn-ac-clear"),items=opts.items,grouped=!Array.isArray(items),selected=null,hlIndex=-1,flatVisible=[];function allItems(){if(!grouped)return items.slice();var out=[];return Object.keys(items).forEach(function(g){items[g].forEach(function(i){out.push(i)})}),out}function renderList(query){query=(query||"").toLowerCase(),popup.innerHTML="",flatVisible=[];function matches(v){return v.toLowerCase().indexOf(query)>-1}if(grouped?Object.keys(items).forEach(function(g){var filtered=items[g].filter(matches);if(filtered.length){var lbl=document.createElement("div");lbl.className="cn-ac-group-label",lbl.textContent=g,popup.appendChild(lbl),filtered.forEach(function(v){popup.appendChild(makeItem(v)),flatVisible.push(v)})}}):items.filter(matches).forEach(function(v){popup.appendChild(makeItem(v)),flatVisible.push(v)}),flatVisible.length===0){var empty=document.createElement("div");empty.className="cn-ac-empty",empty.textContent="Aucun r\xE9sultat trouv\xE9.",popup.appendChild(empty)}hlIndex=-1}function makeItem(v){var el=document.createElement("div");if(el.className="cn-ac-item"+(v===selected?" selected":""),el.textContent=v,v===selected){var chk=document.createElement("span");chk.innerHTML=CHECK(),el.appendChild(chk.firstChild)}return el.addEventListener("mousedown",function(e){e.preventDefault(),choose(v)}),el}function choose(v){selected=v,input.value=v,close(),clearBtn&&(clearBtn.style.display="flex"),opts.onChange&&opts.onChange(v)}function open(){root.classList.add("open"),renderList(input.value)}function close(){root.classList.remove("open")}input.addEventListener("focus",open),input.addEventListener("input",function(){open(),renderList(input.value),clearBtn&&(clearBtn.style.display=input.value?"flex":"none")}),input.addEventListener("keydown",function(e){e.key==="ArrowDown"?(e.preventDefault(),root.classList.contains("open")||open(),hlIndex=Math.min(hlIndex+1,flatVisible.length-1),paintHl()):e.key==="ArrowUp"?(e.preventDefault(),hlIndex=Math.max(hlIndex-1,0),paintHl()):e.key==="Enter"?hlIndex>-1&&flatVisible[hlIndex]&&(e.preventDefault(),choose(flatVisible[hlIndex])):e.key==="Escape"&&close()});function paintHl(){var els=popup.querySelectorAll(".cn-ac-item");els.forEach(function(el,i){el.classList.toggle("hl",i===hlIndex),i===hlIndex&&el.scrollIntoView({block:"nearest"})})}return clearBtn&&clearBtn.addEventListener("mousedown",function(e){e.preventDefault(),selected=null,input.value="",clearBtn.style.display="none",renderList(""),input.focus()}),document.addEventListener("click",function(e){root.contains(e.target)||close()}),{getValue:function(){return selected}}}function mountChipsPicker(wrap,input,acRoot,pool,initialChosen){var popup=acRoot.querySelector(".cn-ac-popup"),chosen=[];function renderChips(){wrap.querySelectorAll(".cn-ac-chip").forEach(function(c){c.remove()}),chosen.forEach(function(v){var chip=document.createElement("span");chip.className="cn-ac-chip",chip.innerHTML=v+'<button aria-label="Retirer">\u2715</button>',chip.querySelector("button").addEventListener("click",function(){chosen=chosen.filter(function(x){return x!==v}),renderChips()}),wrap.insertBefore(chip,input)})}function renderPopup(query){query=(query||"").toLowerCase(),popup.innerHTML="";var avail=pool.filter(function(v){return chosen.indexOf(v)===-1&&v.toLowerCase().indexOf(query)>-1});if(!avail.length){var e=document.createElement("div");e.className="cn-ac-empty",e.textContent="Aucun r\xE9sultat.",popup.appendChild(e);return}avail.forEach(function(v){var el=document.createElement("div");el.className="cn-ac-item",el.textContent=v,el.addEventListener("mousedown",function(ev){ev.preventDefault(),chosen.push(v),input.value="",renderChips(),openPopup()}),popup.appendChild(el)})}function openPopup(){acRoot.classList.add("open"),popup.style.display="block",popup.style.position="absolute",popup.style.top="calc(100% + 6px)",popup.style.left="0",popup.style.right="0",renderPopup(input.value)}function closePopup(){acRoot.classList.remove("open"),popup.style.display="none"}return input.addEventListener("focus",openPopup),input.addEventListener("input",function(){openPopup()}),input.addEventListener("keydown",function(e){e.key==="Backspace"&&!input.value&&chosen.length&&(chosen.pop(),renderChips())}),document.addEventListener("click",function(e){!wrap.contains(e.target)&&!acRoot.contains(e.target)&&closePopup()}),chosen=(initialChosen||[]).slice(),renderChips(),{getChosen:function(){return chosen.slice()}}}window.AC_FRAMEWORKS=FRAMEWORKS,window.AC_CITIES=CITIES,window.Autocomplete=Autocomplete,window.mountChipsPicker=mountChipsPicker})();
-</script><script>(function(){"use strict";var FRAMEWORKS=window.AC_FRAMEWORKS,CITIES=window.AC_CITIES;Autocomplete(document.getElementById("live-ac"),{items:FRAMEWORKS}),document.getElementById("ctl-size").addEventListener("change",function(){var el=document.getElementById("live-ac");el.className="cn-ac ac-sz-"+this.value}),Autocomplete(document.getElementById("group-ac"),{items:CITIES}),mountChipsPicker(document.getElementById("chips-wrap"),document.getElementById("chips-input"),document.getElementById("chips-ac"),FRAMEWORKS,["React","Next.js"]);var engineSrc=document.getElementById("rui-ac-engine").textContent;function standaloneVariantDoc(name,innerHtml,bootScript){var fullCss=document.querySelector("style").textContent,scriptsHtml=bootScript?`
-<script>
-`+engineSrc+`
-<\/script>
-<script>
-`+bootScript+`
-<\/script>`:"";return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+scriptsHtml+`
-</body>
-</html>`}var BOOT={"Avec groupes":'Autocomplete(document.getElementById("group-ac"), {items: window.AC_CITIES});',"\xC9tat vide":null,"Multi-s\xE9lection avec chips":'mountChipsPicker(document.getElementById("chips-wrap"), document.getElementById("chips-input"), document.getElementById("chips-ac"), window.AC_FRAMEWORKS, ["React","Next.js"]);',"3 tailles c\xF4te \xE0 c\xF4te":null};document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim(),BOOT[name])});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de champ d'autocomplétion autonome en HTML/CSS/JS vanilla, sans dépendance (remplace les primitives Radix/Base UI par une implémentation JS maison). Fonctionnalités attendues : filtrage en direct de la liste au fil de la frappe, ouverture/fermeture du popup au focus et à l'extérieur (clic outside), navigation clavier complète (flèche bas/haut pour parcourir, Entrée pour valider, Échap pour fermer) avec surlignage de l'item actif et scroll automatique dans la vue, regroupement des options par catégorie avec libellés de groupe, un état vide explicite quand aucun résultat ne correspond, un bouton d'effacement (croix) qui réinitialise la sélection, 3 tailles (sm, default, lg), et une variante multi-sélection avec des chips supprimables (tags input) où Backspace sur champ vide retire le dernier tag. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-autocomplete-p2.txt

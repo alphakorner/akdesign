@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Fond « bulles gooey » — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-bubble-background-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Fond « bulles gooey »
 # id : AlphaKorner/spaceui-bubble-background
 # catégorie : fonds
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de fond animé autonome (HTML/CSS/JS vanilla, sans dépendance) reproduisant un effet de bulles « gooey » : plusieurs formes en dégradé radial coloré (mix-blend-mode hard-light) qui dérivent et tournent en boucle infinie (les unes en translation verticale ou horizontale, les autres en orbite autour d'un point excentré via rotation d'un conteneur), le tout passé dans un filtre SVG (feGaussianBlur suivi d'un feColorMatrix qui accentue le contraste alpha) pour que les bulles fusionnent visuellement entre elles comme du liquide, plus un flou CSS supplémentaire par-dessus. Ajoute un mode interactif optionnel où une bulle supplémentaire suit la position du curseur avec un lissage (interpolation), et propose au moins 3 palettes de couleurs commutables. Respecte prefers-reduced-motion en coupant les animations de dérive/rotation. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -33,23 +41,5 @@
 <select id="bub-palette"><option value="default" selected>défaut</option><option value="warm">chaude</option><option value="cool">froide</option></select>
 </div>
 </div>
-<div class="reui-panel" style="padding:0;">
-<div class="su-bub-stage" id="bub-stage">
-<div class="su-bub-goo">
-<div class="su-bub-blob su-bub-1"></div>
-<div class="su-bub-2-orbit"><div class="su-bub-blob su-bub-2"></div></div>
-<div class="su-bub-3-orbit"><div class="su-bub-blob su-bub-3"></div></div>
-<div class="su-bub-blob su-bub-4" style="opacity:.7;"></div>
-<div class="su-bub-blob su-bub-cursor" id="bub-cursor" style="display:none;opacity:.7;"></div>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var stage=document.getElementById("bub-stage"),cursorBlob=document.getElementById("bub-cursor"),interactiveBox=document.getElementById("bub-interactive"),paletteSel=document.getElementById("bub-palette"),reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,PALETTES={default:"linear-gradient(135deg,#4c1d95,#1e3a8a)",warm:"linear-gradient(135deg,#7c2d12,#7f1d1d)",cool:"linear-gradient(135deg,#0c4a6e,#134e4a)"};paletteSel.addEventListener("change",function(){stage.style.background=PALETTES[paletteSel.value]}),interactiveBox.addEventListener("change",function(){cursorBlob.style.display=interactiveBox.checked?"block":"none"});var target={x:0,y:0},current={x:0,y:0};stage.addEventListener("mousemove",function(e){if(interactiveBox.checked){var rect=stage.getBoundingClientRect();target.x=e.clientX-rect.left-rect.width/2,target.y=e.clientY-rect.top-rect.height/2}});function tick(){requestAnimationFrame(tick),!(reduced||!interactiveBox.checked)&&(current.x+=(target.x-current.x)*.12,current.y+=(target.y-current.y)*.12,cursorBlob.style.transform="translate("+current.x+"px,"+current.y+"px)")}tick(),reduced&&document.querySelectorAll(".su-bub-blob, .su-bub-2-orbit, .su-bub-3-orbit").forEach(function(el){el.style.animation="none"})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de fond animé autonome (HTML/CSS/JS vanilla, sans dépendance) reproduisant un effet de bulles « gooey » : plusieurs formes en dégradé radial coloré (mix-blend-mode hard-light) qui dérivent et tournent en boucle infinie (les unes en translation verticale ou horizontale, les autres en orbite autour d'un point excentré via rotation d'un conteneur), le tout passé dans un filtre SVG (feGaussianBlur suivi d'un feColorMatrix qui accentue le contraste alpha) pour que les bulles fusionnent visuellement entre elles comme du liquide, plus un flou CSS supplémentaire par-dessus. Ajoute un mode interactif optionnel où une bulle supplémentaire suit la position du curseur avec un lissage (interpolation), et propose au moins 3 palettes de couleurs commutables. Respecte prefers-reduced-motion en coupant les animations de dérive/rotation. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-bubble-background-p2.txt

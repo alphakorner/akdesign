@@ -1,0 +1,65 @@
+# AK DESIGN — COMPOSANT Panneau de wallet — PARTIE 3/4 (suite directe de comp-alphakorner-oxygen-wallet-sheet-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-wallet-sheet-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M22 10H2"/></svg>
+<span>0x71...9E3f</span>
+</button>
+<div class="oxy-ws-overlay" id="overlay-bottom"></div>
+</div>
+</div>
+</div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Drawer (bas, mobile)</span>
+<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source">
+&lt;div class="oxy-ws-sheet side-bottom" id="my-wallet-sheet-bottom"&gt;
+  &lt;!-- même structure interne (adresse, solde, actions, tokens) --&gt;
+&lt;/div&gt;
+&lt;style&gt;
+.oxy-ws-sheet.side-bottom{position:fixed;inset-inline:0;bottom:0;max-height:85vh;background:#09090b;border-top:1px solid #27272a;border-radius:20px 20px 0 0;transform:translateY(100%);transition:transform .3s cubic-bezier(0.16,1,0.3,1);}
+.oxy-ws-sheet.side-bottom.open{transform:translateY(0);}
+&lt;/style&gt;
+      </script></div>
+<div class="reui-variant-block" data-variant-name="Modal (centré)">
+<div class="reui-variant-demo">
+<div style="width:100%;">
+<div class="oxy-ws-stage" id="stage-modal">
+<button type="button" class="oxy-ws-trigger" id="trigger-modal" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M22 10H2"/></svg>
+<span>Connect Wallet</span>
+</button>
+<div class="oxy-ws-overlay" id="overlay-modal"></div>
+</div>
+</div>
+</div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Modal (centré)</span>
+<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source">
+&lt;div class="oxy-ws-sheet side-modal" id="my-wallet-sheet-modal"&gt;
+  &lt;!-- même structure interne, sans liste de tokens scrollable si l'espace est réduit --&gt;
+&lt;/div&gt;
+&lt;style&gt;
+.oxy-ws-sheet.side-modal{position:fixed;left:50%;top:50%;width:92vw;max-width:420px;background:#09090b;border:1px solid #27272a;border-radius:24px;transform:translate(-50%,-50%) scale(.95);opacity:0;transition:transform .25s cubic-bezier(0.16,1,0.3,1),opacity .2s ease;}
+.oxy-ws-sheet.side-modal.open{transform:translate(-50%,-50%) scale(1);opacity:1;}
+&lt;/style&gt;
+      </script></div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-grid-3">
+<div class="reui-panel"><div class="reui-mini-label">Copie d'adresse</div>
+<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Le bouton copie utilise <code>navigator.clipboard</code> et affiche une icône de validation verte pendant 2 secondes, exactement comme <code>AddressDisplay</code> dans le composant source.</p>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Fermeture</div>
+<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Chaque panneau se ferme via la croix, le clic sur le voile ou la touche Échap — équivalent du comportement natif de Radix Dialog.</p>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Liste de tokens</div>
+<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">La zone de tokens défile indépendamment (<code>overflow-y:auto</code>) pendant que l'en-tête (adresse, solde, actions) reste fixe en haut du panneau.</p>
+</div>
+</div>
+</div>
+<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-wallet-sheet-p4.txt

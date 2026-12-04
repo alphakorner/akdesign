@@ -1,0 +1,44 @@
+# AK DESIGN — COMPOSANT Galerie de loaders — PARTIE 2/2 (suite directe de comp-alphakorner-kokonut-loader.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div style="color:var(--muted-foreground);font-size:13px;margin-top:2px;">Merci de patienter pendant que nous préparons tout</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var SIZES={sm:{box:56,circle:26,dot:6,bars:1.2,ring:56},md:{box:80,circle:38,dot:9,bars:1.6,ring:80},lg:{box:104,circle:52,dot:12,bars:2,ring:104},xl:{box:130,circle:66,dot:15,bars:2.4,ring:130}},COLORS={fg:"var(--foreground)",blue:"#2563eb",violet:"#7c3aed",orange:"#ea580c",green:"#16a34a"},VARIANTS=[{key:"circle",label:"Cercle"},{key:"dots",label:"Points"},{key:"bars",label:"Barres"},{key:"ring",label:"Anneau segment\xE9"},{key:"pulse",label:"Pulsation"}],gallery=document.getElementById("kld-gallery"),ctlSize=document.getElementById("kld-ctl-size"),ctlColor=document.getElementById("kld-ctl-color");function markup(key,sz){var s=SIZES[sz];return key==="circle"?'<div class="kld-circle" style="width:'+s.circle+"px;height:"+s.circle+"px;--kld-w:"+Math.max(2,Math.round(s.circle*.09))+'px;"></div>':key==="dots"?'<div class="kld-dots" style="--kld-dot:'+s.dot+'px;"><span></span><span></span><span></span></div>':key==="bars"?'<div class="kld-bars" style="height:'+s.circle*.9+"px;transform:scale("+s.bars+');"><span></span><span></span><span></span><span></span><span></span></div>':key==="ring"?'<div class="kld-ring" style="width:'+s.ring+"px;height:"+s.ring+'px;"></div>':key==="pulse"?'<div class="kld-pulse" style="width:'+s.circle+"px;height:"+s.circle+'px;"></div>':""}var LOADER_CSS=`.kok-ld-box{display:flex;align-items:center;justify-content:center;}
+.kok-ld-box *{color:inherit;}
+.kld-circle{border-radius:50%;border:var(--kld-w,3px) solid color-mix(in srgb, currentColor 18%, transparent);border-top-color:currentColor;animation:kld-spin .8s linear infinite;}
+@keyframes kld-spin{to{transform:rotate(360deg);}}
+.kld-dots{display:flex;gap:.5em;}
+.kld-dots span{width:var(--kld-dot,.3em);height:var(--kld-dot,.3em);border-radius:50%;background:currentColor;animation:kld-bounce 1s ease-in-out infinite;}
+.kld-dots span:nth-child(2){animation-delay:.15s;}
+.kld-dots span:nth-child(3){animation-delay:.3s;}
+@keyframes kld-bounce{0%,80%,100%{transform:scale(.6);opacity:.4;}40%{transform:scale(1);opacity:1;}}
+.kld-bars{display:flex;align-items:center;gap:.28em;height:1.6em;}
+.kld-bars span{width:.22em;height:100%;background:currentColor;border-radius:2px;animation:kld-bar 1s ease-in-out infinite;}
+.kld-bars span:nth-child(1){animation-delay:0s;} .kld-bars span:nth-child(2){animation-delay:.12s;} .kld-bars span:nth-child(3){animation-delay:.24s;} .kld-bars span:nth-child(4){animation-delay:.36s;} .kld-bars span:nth-child(5){animation-delay:.48s;}
+@keyframes kld-bar{0%,100%{transform:scaleY(.35);}50%{transform:scaleY(1);}}
+.kld-ring{border-radius:50%;position:relative;animation:kld-spin 1.6s linear infinite;}
+.kld-ring{background:conic-gradient(currentColor 0deg 70deg, transparent 90deg 180deg, color-mix(in srgb, currentColor 45%, transparent) 200deg 270deg, transparent 290deg 360deg);}
+.kld-ring::before{content:"";position:absolute;inset:22%;border-radius:50%;background:#fff;}
+.kld-pulse{border-radius:50%;background:currentColor;animation:kld-pulse 1.4s ease-in-out infinite;}
+@keyframes kld-pulse{0%{transform:scale(.55);opacity:1;}70%{transform:scale(1.15);opacity:0;}100%{transform:scale(.55);opacity:0;}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;}}
+`;function standaloneLoaderDoc(v,sz,color){return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loader \u2014 `+v.label+`</title>
+<style>
+body{margin:0;padding:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;color:#0a0a0a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+`+LOADER_CSS+`</style>
+</head>
+<body>
+<div class="kok-ld-box" style="color:`+color+';">'+markup(v.key,sz)+`</div>
+</body>
+</html>`}function render(){var sz=ctlSize.value,color=COLORS[ctlColor.value];gallery.innerHTML="",VARIANTS.forEach(function(v){var cell=document.createElement("div");cell.className="reui-panel kok-ld-cell reui-variant-block",cell.style.border="1px solid var(--border)",cell.setAttribute("data-variant-name",v.label);var box=document.createElement("div");box.className="kok-ld-box",box.style.color=color,box.innerHTML=markup(v.key,sz);var label=document.createElement("div");label.className="kok-ld-label",label.textContent=v.label;var footer=document.createElement("div");footer.className="reui-variant-footer";var btn=document.createElement("button");btn.type="button",btn.className="reui-variant-copy-btn",btn.textContent="\u{1F4CB} Copier cette variante",btn.addEventListener("click",function(){akxCopyVariant(btn)}),footer.appendChild(btn);var srcTag=document.createElement("script");srcTag.type="text/plain",srcTag.className="reui-variant-source",srcTag.textContent=standaloneLoaderDoc(v,sz,color),cell.appendChild(box),cell.appendChild(label),cell.appendChild(footer),cell.appendChild(srcTag),gallery.appendChild(cell)})}function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}function akxCopyVariant(btn){var block=btn.closest(".reui-variant-block"),srcTag=block.querySelector(".reui-variant-source"),code=srcTag.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}ctlSize.addEventListener("change",render),ctlColor.addEventListener("change",render),render()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

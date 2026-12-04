@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Bac à sable de code — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-sandbox-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Bac à sable de code
 # id : AlphaKorner/kibo-sandbox
 # catégorie : conteneurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant bac à sable de code autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system kibo-ui (à l'origine basé sur Sandpack). Il doit présenter un éditeur à gauche avec trois onglets de fichiers (index.html, style.css, script.js), chacun dans un textarea en police monospace avec un exemple simple pré-rempli et fonctionnel (une carte avec un titre, un texte et un bouton qui incrémente un compteur au clic), et un aperçu en direct à droite dans une iframe sandboxée qui recompose les trois fichiers (HTML + CSS inline + JS inline) et se met à jour automatiquement à chaque frappe avec un léger debounce (environ 400 ms) pour éviter de recalculer à chaque caractère. Affiche un indicateur d'état (« frappe… » / « mise à jour… » / « à jour ») et une barre de titre façon fenêtre d'aperçu. Le changement d'onglet doit basculer instantanément entre les trois éditeurs sans perdre leur contenu respectif. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -82,13 +90,5 @@ const out = document.getElementById("count");
 btn.addEventListener("click", () => {
   count++;
   out.textContent = count + " clic(s)";
-});`,edHtml=document.getElementById("ed-html"),edCss=document.getElementById("ed-css"),edJs=document.getElementById("ed-js");edHtml.value=DEFAULT_HTML,edCss.value=DEFAULT_CSS,edJs.value=DEFAULT_JS;var tabs=document.querySelectorAll(".kib-sb-tab"),editors={html:edHtml,css:edCss,js:edJs};tabs.forEach(function(tab){tab.addEventListener("click",function(){tabs.forEach(function(t){t.removeAttribute("data-active")}),Object.values(editors).forEach(function(ed){ed.removeAttribute("data-active")}),tab.setAttribute("data-active","true"),editors[tab.getAttribute("data-tab")].setAttribute("data-active","true")})});var preview=document.getElementById("sb-preview"),statusEl=document.getElementById("sb-status"),debounceTimer=null;function buildSrcdoc(){return"<!doctype html><html><head><meta charset='utf-8'><style>"+edCss.value+"</style></head><body>"+edHtml.value+`<script>try{
-`+edJs.value+`
-}catch(e){document.body.insertAdjacentHTML('beforeend','<pre style="color:red;font-size:11px;padding:8px;">'+e+'</pre>');}<\/script></body></html>`}function updatePreview(){statusEl.textContent="mise \xE0 jour\u2026",preview.srcdoc=buildSrcdoc(),clearTimeout(debounceTimer),debounceTimer=setTimeout(function(){statusEl.textContent="\xE0 jour"},250)}[edHtml,edCss,edJs].forEach(function(ed){ed.addEventListener("input",function(){clearTimeout(debounceTimer),statusEl.textContent="frappe\u2026",debounceTimer=setTimeout(updatePreview,400)})}),updatePreview()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant bac à sable de code autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system kibo-ui (à l'origine basé sur Sandpack). Il doit présenter un éditeur à gauche avec trois onglets de fichiers (index.html, style.css, script.js), chacun dans un textarea en police monospace avec un exemple simple pré-rempli et fonctionnel (une carte avec un titre, un texte et un bouton qui incrémente un compteur au clic), et un aperçu en direct à droite dans une iframe sandboxée qui recompose les trois fichiers (HTML + CSS inline + JS inline) et se met à jour automatiquement à chaque frappe avec un léger debounce (environ 400 ms) pour éviter de recalculer à chaque caractère. Affiche un indicateur d'état (« frappe… » / « mise à jour… » / « à jour ») et une barre de titre façon fenêtre d'aperçu. Le changement d'onglet doit basculer instantanément entre les trois éditeurs sans perdre leur contenu respectif. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-sandbox-p2.txt

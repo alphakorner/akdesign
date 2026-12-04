@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Dialog de préférences (style Family) — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-family-dialog-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Dialog de préférences (style Family)
 # id : AlphaKorner/oxygen-family-dialog
 # catégorie : overlays
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant dialog modal autonome en HTML/CSS/JS vanilla, sans dépendance, inspiré du style de l'application "Family" (Apple-like). Un bouton déclencheur ouvre une modale centrée avec fond assombri et flouté (backdrop-filter blur), qui doit se fermer au clic sur le fond, via un bouton de fermeture (×), ou avec la touche Échap. La modale contient un en-tête avec titre dynamique et, selon l'écran affiché, soit une icône statique soit un bouton de retour en arrière (flèche gauche) qui ramène à l'écran précédent. Le contenu principal navigue entre au moins deux écrans internes sans recharger la modale : un écran "menu" listant des options cliquables (avec icône, titre, sous-titre, chevron ou badge de statut) et un écran "détail" (ex: sécurité) accessible en cliquant sur une option, affichant des informations complémentaires et un bouton de validation qui referme la modale. La transition entre écrans doit être fluide (fondu + léger décalage horizontal) et l'ouverture/fermeture de la modale doit utiliser une animation de type spring (scale + translation). Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -23,21 +31,5 @@
 </div>
 <div class="reui-section">
 <h2>Démo interactive</h2>
-<p class="reui-section-desc">Ouvrez le dialog, naviguez vers "Security &amp; Keys", puis revenez en arrière ou fermez. Cliquer en dehors de la carte ferme aussi le dialog.</p>
-<div class="reui-panel" style="display:flex;justify-content:center;padding:40px;">
-<button type="button" class="oxy-fd-trigger" id="fd-trigger">Account Settings</button>
-</div>
-</div>
-<div class="oxy-fd-overlay" id="fd-overlay">
-<div class="oxy-fd-backdrop" id="fd-backdrop"></div>
-<div class="oxy-fd-card" id="fd-card"></div>
-</div>
-<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</div><script>(function(){"use strict";var ICONS={x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>',back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>',lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>',chevronR:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>'},overlay=document.getElementById("fd-overlay"),card=document.getElementById("fd-card"),currentStep="menu",isOpen=!1;function renderMenu(){return'<div class="oxy-fd-header"><div class="oxy-fd-icon-placeholder">'+ICONS.shield+'</div><span class="oxy-fd-title">Preferences</span><button type="button" class="oxy-fd-icon-btn" id="fd-close">'+ICONS.x+'</button></div><div class="oxy-fd-view"><button type="button" class="oxy-fd-item" id="fd-goto-security"><div class="oxy-fd-item-left">'+ICONS.lock.replace("currentColor","#10b981")+'<div><p class="oxy-fd-item-title" style="margin:0;">Security &amp; Keys</p><p class="oxy-fd-item-sub" style="margin:0;">Manage multi-factor login</p></div></div><span class="oxy-fd-chevron">'+ICONS.chevronR+'</span></button><div class="oxy-fd-item" style="cursor:default;"><div class="oxy-fd-item-left">'+ICONS.bell.replace("currentColor","#f59e0b")+'<div><p class="oxy-fd-item-title" style="margin:0;">Notifications</p><p class="oxy-fd-item-sub" style="margin:0;">Push notifications enabled</p></div></div><span class="oxy-fd-active">Active</span></div></div>'}function renderSecurity(){return'<div class="oxy-fd-header"><button type="button" class="oxy-fd-icon-btn" id="fd-back">'+ICONS.back+'</button><span class="oxy-fd-title">Security</span><button type="button" class="oxy-fd-icon-btn" id="fd-close">'+ICONS.x+'</button></div><div class="oxy-fd-view"><div class="oxy-fd-security-box"><p>Passkey Authentication</p><p>Biometric FaceID hardware key is linked</p></div><button type="button" class="oxy-fd-done-btn" id="fd-done">Done</button></div>'}function renderCard(){card.innerHTML=currentStep==="menu"?renderMenu():renderSecurity();var closeBtn=card.querySelector("#fd-close");closeBtn&&closeBtn.addEventListener("click",close);var backBtn=card.querySelector("#fd-back");backBtn&&backBtn.addEventListener("click",function(){currentStep="menu",renderCard()});var gotoBtn=card.querySelector("#fd-goto-security");gotoBtn&&gotoBtn.addEventListener("click",function(){currentStep="security",renderCard()});var doneBtn=card.querySelector("#fd-done");doneBtn&&doneBtn.addEventListener("click",close)}function open(){isOpen=!0,currentStep="menu",overlay.classList.add("open"),renderCard()}function close(){isOpen=!1,overlay.classList.remove("open"),setTimeout(function(){currentStep="menu"},300)}document.getElementById("fd-trigger").addEventListener("click",open),document.getElementById("fd-backdrop").addEventListener("click",close),document.addEventListener("keydown",function(e){e.key==="Escape"&&isOpen&&close()})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant dialog modal autonome en HTML/CSS/JS vanilla, sans dépendance, inspiré du style de l'application "Family" (Apple-like). Un bouton déclencheur ouvre une modale centrée avec fond assombri et flouté (backdrop-filter blur), qui doit se fermer au clic sur le fond, via un bouton de fermeture (×), ou avec la touche Échap. La modale contient un en-tête avec titre dynamique et, selon l'écran affiché, soit une icône statique soit un bouton de retour en arrière (flèche gauche) qui ramène à l'écran précédent. Le contenu principal navigue entre au moins deux écrans internes sans recharger la modale : un écran "menu" listant des options cliquables (avec icône, titre, sous-titre, chevron ou badge de statut) et un écran "détail" (ex: sécurité) accessible en cliquant sur une option, affichant des informations complémentaires et un bouton de validation qui referme la modale. La transition entre écrans doit être fluide (fondu + léger décalage horizontal) et l'ouverture/fermeture de la modale doit utiliser une animation de type spring (scale + translation). Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-family-dialog-p2.txt

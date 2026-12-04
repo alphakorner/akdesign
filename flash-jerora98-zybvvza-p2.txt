@@ -1,0 +1,442 @@
+# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 2/7 (suite directe de flash-jerora98-zybvvza.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+	overflow: hidden;
+	background: var(--lime);
+	border-bottom: 2px solid var(--black);
+	padding: 10px 0;
+}
+.ticker__inner {
+	display: flex;
+	white-space: nowrap;
+	animation: ticker 20s linear infinite;
+}
+.ticker__inner span {
+	font-family: var(--mono);
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--black);
+	padding: 0 32px;
+}
+.ticker__inner span.sep {
+	color: rgba(0, 0, 0, 0.35);
+	padding: 0 8px;
+}
+@keyframes ticker {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+/* ── SHOP TOOLBAR ────────────────────────────────────────────────── */
+.toolbar {
+	display: grid;
+	grid-template-columns: 1fr auto auto;
+	gap: 0;
+	border-bottom: 1px solid var(--border);
+	background: var(--grey);
+	align-items: stretch;
+}
+
+.search-wrap {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 0 20px;
+	border-right: 1px solid var(--border);
+}
+.search-wrap svg {
+	flex-shrink: 0;
+	color: var(--muted);
+}
+#search-input {
+	border: none;
+	background: none;
+	font-family: var(--mono);
+	font-size: 13px;
+	color: var(--black);
+	width: 100%;
+	outline: none;
+}
+#search-input::placeholder {
+	color: var(--grey3);
+}
+
+#sort-select {
+	appearance: none;
+	-webkit-appearance: none;
+	background: none;
+	border: none;
+	border-right: 1px solid var(--border);
+	padding: 14px 40px 14px 20px;
+	font-family: var(--mono);
+	font-size: 11px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--muted);
+	cursor: pointer;
+	outline: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888880' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 14px center;
+}
+
+.results-row {
+	display: flex;
+	align-items: center;
+	padding: 0 20px;
+	font-family: var(--mono);
+	font-size: 11px;
+	letter-spacing: 0.08em;
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+/* ── FILTER PILLS ────────────────────────────────────────────────── */
+#filters {
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+	padding: 16px 28px;
+	border-bottom: 1px solid var(--border);
+	background: var(--white);
+}
+
+.pill {
+	font-family: var(--mono);
+	font-size: 10px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	padding: 7px 16px;
+	border: 1.5px solid var(--border);
+	background: transparent;
+	color: var(--muted);
+	cursor: pointer;
+	transition: all 0.15s;
+}
+.pill:hover {
+	border-color: var(--black);
+	color: var(--black);
+}
+.pill--active {
+	background: var(--black);
+	color: var(--lime);
+	border-color: var(--black);
+}
+
+/* ── GRID ────────────────────────────────────────────────────────── */
+#grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	border-left: 1px solid var(--border);
+}
+
+/* ── CARD ────────────────────────────────────────────────────────── */
+.card {
+	background: var(--white);
+	border-right: 1px solid var(--border);
+	border-bottom: 1px solid var(--border);
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	min-width: 0;
+	overflow: hidden;
+	opacity: 0;
+	transform: translateY(20px);
+	transition: opacity 0.5s, transform 0.5s, box-shadow 0.2s;
+}
+.card.revealed {
+	opacity: 1;
+	transform: none;
+}
+.card:hover {
+	box-shadow: 0 0 0 2px var(--black) inset;
+	z-index: 2;
+}
+
+.card__img-wrap {
+	aspect-ratio: 1/1;
+	overflow: hidden;
+	position: relative;
+	background: var(--grey);
+}
+.card__img {
+	transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.card:hover .card__img {
+	transform: scale(1.06);
+}
+
+.card__badges {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+.badge {
+	display: inline-block;
+	padding: 4px 10px;
+	font-family: var(--mono);
+	font-size: 9px;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+.badge--free {
+	background: var(--lime);
+	color: var(--black);
+}
+.badge--ltd {
+	background: var(--red);
+	color: var(--white);
+}
+.badge--info {
+	background: var(--black);
+	color: var(--white);
+}
+
+.card__hover-actions {
+	position: absolute;
+	bottom: 12px;
+	right: 12px;
+	display: flex;
+	gap: 6px;
+	opacity: 0;
+	transform: translateY(6px);
+	transition: opacity 0.2s, transform 0.2s;
+}
+.card:hover .card__hover-actions {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.btn-zoom {
+	width: 36px;
+	height: 36px;
+	background: var(--white);
+	border: 1.5px solid var(--black);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s;
+}
+.btn-zoom:hover {
+	background: var(--black);
+	color: var(--white);
+}
+.btn-zoom svg {
+	width: 16px;
+	height: 16px;
+}
+
+.card__body {
+	padding: 20px 22px 22px;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+.card__meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 10px;
+}
+.card__cat {
+	font-family: var(--mono);
+	font-size: 9px;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.shipping-note {
+	font-family: var(--mono);
+	font-size: 9px;
+	letter-spacing: 0.08em;
+	color: var(--lime-d);
+	font-weight: 500;
+}
+
+.card__name {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: clamp(18px, 2vw, 22px);
+	letter-spacing: -0.01em;
+	color: var(--black);
+	margin-bottom: 10px;
+	line-height: 1.05;
+}
+
+.card__desc {
+	font-size: 12.5px;
+	line-height: 1.7;
+	color: var(--muted);
+	margin-bottom: 18px;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* options */
+.card__opts {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 18px;
+}
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+.field label {
+	font-family: var(--mono);
+	font-size: 9.5px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.field select,
+.field input[type="text"] {
+	background: var(--grey);
+	border: 1.5px solid var(--grey2);
+	color: var(--black);
+	font-family: var(--mono);
+	font-size: 12px;
+	padding: 9px 12px;
+	outline: none;
+	appearance: none;
+	-webkit-appearance: none;
+	transition: border-color 0.15s;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+}
+.field select:focus,
+.field input[type="text"]:focus {
+	border-color: var(--black);
+}
+.field input[type="text"] {
+	text-transform: uppercase;
+	letter-spacing: 0.3em;
+	max-width: 72px;
+}
+
+.card__footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: auto;
+	padding-top: 16px;
+	border-top: 1px solid var(--border);
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.card__price {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: 22px;
+	color: var(--black);
+	white-space: nowrap;
+}
+.card__price small {
+	font-family: var(--mono);
+	font-size: 10px;
+	font-weight: 400;
+	color: var(--muted);
+	letter-spacing: 0.08em;
+}
+
+.btn-atc {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 10px 14px;
+	background: var(--black);
+	color: var(--white);
+	border: 1.5px solid var(--black);
+	font-family: var(--mono);
+	font-size: 10px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	cursor: pointer;
+	white-space: nowrap;
+	flex-shrink: 0;
+	transition: background 0.15s, color 0.15s;
+}
+.btn-atc svg {
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+}
+.btn-atc:hover {
+	background: var(--lime);
+	color: var(--black);
+	border-color: var(--lime);
+}
+.btn-atc:disabled {
+	background: var(--grey);
+	color: var(--muted);
+	border-color: var(--grey2);
+	cursor: default;
+}
+
+/* no-results */
+.no-results {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	padding: 80px 24px;
+	font-family: var(--mono);
+	font-size: 14px;
+	color: var(--muted);
+	text-align: center;
+}
+.no-results button {
+	padding: 10px 24px;
+	background: var(--black);
+	color: var(--white);
+	border: none;
+	cursor: pointer;
+	font-family: var(--mono);
+	font-size: 12px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+.load-error {
+	grid-column: 1 / -1;
+	padding: 60px;
+	font-family: var(--mono);
+	font-size: 13px;
+	color: var(--red);
+	text-align: center;
+	line-height: 2;
+}
+
+/* ── CART DRAWER ─────────────────────────────────────────────────── */
+#cart-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	background: rgba(10, 10, 10, 0.5);
+	backdrop-filter: blur(4px);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.3s, visibility 0.3s;
+}
+#cart-backdrop.open {
+	opacity: 1;
+	visibility: visible;
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p3.txt

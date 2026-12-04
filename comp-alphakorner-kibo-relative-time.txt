@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Relative Time — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-relative-time-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Relative Time
 # id : AlphaKorner/kibo-relative-time
 # catégorie : textes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant "Relative Time" qui affiche plusieurs horodatages convertis en texte relatif ("à l'instant", "il y a 5 minutes", "il y a 3 heures", "il y a 2 jours"...), calculés en JavaScript à partir d'un vrai timestamp et de l'heure actuelle. Ces valeurs doivent se mettre à jour automatiquement toutes les secondes, de sorte que le texte change naturellement au fil du temps. Au survol d'un horodatage, une infobulle doit afficher la date et l'heure complètes et exactes. J'aimerais aussi une section secondaire affichant l'heure actuelle synchronisée pour plusieurs fuseaux horaires différents. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -33,11 +41,5 @@
 <p class="reui-section-desc">Affichage synchronisé, mis à jour chaque seconde.</p>
 <div class="kib-rt-zones" id="kib-rt-zones"></div>
 </div>
-</div><script>(function(){"use strict";var now=Date.now(),EVENTS=[{title:"Nouveau commentaire",sub:"Sofia Muller a comment\xE9 votre publication",ts:now-8*1e3},{title:"Paiement re\xE7u",sub:"Facture #2451 r\xE9gl\xE9e \u2014 640 \u20AC",ts:now-52*1e3},{title:"Nouvelle commande",sub:"R\xE9servation en ligne \u2014 Alsa Services",ts:now-660*1e3},{title:"Mise \xE0 jour d\xE9ploy\xE9e",sub:"Cin\xE9Go v2.3 \u2014 correctif Xtream",ts:now-10800*1e3},{title:"Nouveau client",sub:"Inscription via le formulaire de contact",ts:now-1440*60*1e3},{title:"Rapport mensuel",sub:"Volt&Go \u2014 synth\xE8se d'utilisation ao\xFBt",ts:now-12960*60*1e3}];function fullDate(ts){return new Intl.DateTimeFormat("fr-FR",{dateStyle:"full",timeStyle:"medium"}).format(new Date(ts))}function relative(ts){var diff=Math.max(0,Math.round((Date.now()-ts)/1e3));if(diff<5)return"\xE0 l'instant";if(diff<60)return"il y a "+diff+" seconde"+(diff>1?"s":"");var min=Math.floor(diff/60);if(min<60)return"il y a "+min+" minute"+(min>1?"s":"");var h=Math.floor(min/60);if(h<24)return"il y a "+h+" heure"+(h>1?"s":"");var d=Math.floor(h/24);if(d<30)return"il y a "+d+" jour"+(d>1?"s":"");var mo=Math.floor(d/30);if(mo<12)return"il y a "+mo+" mois";var y=Math.floor(mo/12);return"il y a "+y+" an"+(y>1?"s":"")}var list=document.getElementById("kib-rt-list");EVENTS.forEach(function(ev,i){var row=document.createElement("div");row.className="kib-rt-row",row.innerHTML='<div class="kib-rt-event"><span class="kib-rt-title">'+ev.title+'</span><span class="kib-rt-sub">'+ev.sub+'</span></div><span class="kib-rt-value"><span class="kib-rt-chip" data-ts="'+ev.ts+'" id="kib-rt-chip-'+i+'"></span><span class="kib-rt-tooltip" id="kib-rt-tip-'+i+'"></span></span>',list.appendChild(row)});var ZONES=[{label:"Europe/Paris",zone:"Europe/Paris"},{label:"America/New_York",zone:"America/New_York"},{label:"Asia/Tokyo",zone:"Asia/Tokyo"}],zonesEl=document.getElementById("kib-rt-zones");ZONES.forEach(function(z,i){var el=document.createElement("div");el.className="kib-rt-zone",el.innerHTML='<span class="kib-rt-zone-label">'+z.label+'</span><div class="kib-rt-zone-time" id="kib-rt-zone-time-'+i+'"></div><div class="kib-rt-zone-date" id="kib-rt-zone-date-'+i+'"></div>',zonesEl.appendChild(el)});function tick(){EVENTS.forEach(function(ev,i){var chip=document.getElementById("kib-rt-chip-"+i),tip=document.getElementById("kib-rt-tip-"+i);chip&&(chip.textContent=relative(ev.ts)),tip&&(tip.textContent=fullDate(ev.ts))}),ZONES.forEach(function(z,i){var d=new Date,timeEl=document.getElementById("kib-rt-zone-time-"+i),dateEl=document.getElementById("kib-rt-zone-date-"+i);timeEl&&(timeEl.textContent=new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:z.zone}).format(d)),dateEl&&(dateEl.textContent=new Intl.DateTimeFormat("fr-FR",{dateStyle:"long",timeZone:z.zone}).format(d))})}tick(),setInterval(tick,1e3)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant "Relative Time" qui affiche plusieurs horodatages convertis en texte relatif ("à l'instant", "il y a 5 minutes", "il y a 3 heures", "il y a 2 jours"...), calculés en JavaScript à partir d'un vrai timestamp et de l'heure actuelle. Ces valeurs doivent se mettre à jour automatiquement toutes les secondes, de sorte que le texte change naturellement au fil du temps. Au survol d'un horodatage, une infobulle doit afficher la date et l'heure complètes et exactes. J'aimerais aussi une section secondaire affichant l'heure actuelle synchronisée pour plusieurs fuseaux horaires différents. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-relative-time-p2.txt

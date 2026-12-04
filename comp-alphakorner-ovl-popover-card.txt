@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Popover carte de profil — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-ovl-popover-card-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Popover carte de profil
 # id : AlphaKorner/ovl-popover-card
 # catégorie : overlays
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une publication sombre (#121215, rayon 18px) avec des mentions @Nom en pastille violette. Clic ou survol (250 ms) ouvre un popover 320px (#16161a, rayon 18px) sous la mention, recalé à 12px des bords, flèche alignée sur la mention. Contenu : bannière à vagues SVG violet/rose, avatar 62px à initiales sur dégradé #8b7cff→#f472b6, badge « Disponible » vert #34d399 pulsant, nom + badge vérifié, rôle, bio, stats tabulaires, abonnés communs, boutons « Suivre » blanc (aria-pressed → « Abonné ✓ ») et « Message ». Un seul popover réutilisé pour plusieurs profils. Animation translateY(-6px) scale(.97)→1 en 300 ms cubic-bezier(.22,1,.36,1). role=dialog, aria-expanded, Échap rend le focus, clic extérieur ferme. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -28,25 +36,5 @@ pour les tests utilisateurs. On attaque la version mobile lundi.</p>
 <!-- Popover unique, repositionné sur la mention active -->
 <div class="ak-pop" id="ak-pop" role="dialog" aria-labelledby="ak-pop-name" aria-describedby="ak-pop-bio">
 <span class="ak-pop-arrow" aria-hidden="true"></span>
-<div class="ak-pop-banner" aria-hidden="true"><svg viewBox="0 0 320 74" preserveAspectRatio="none"><path d="M0 52 C60 20 110 70 170 40 S270 20 320 34 V74 H0Z" fill="rgba(139,124,255,.35)"/><path d="M0 62 C70 40 120 76 190 54 S280 44 320 56 V74 H0Z" fill="rgba(244,114,182,.25)"/></svg></div>
-<div class="ak-pop-body">
-<div class="ak-pop-top"><span class="av g1" id="ak-pop-av" aria-hidden="true">LM</span><span class="ak-pop-status" id="ak-pop-status">Disponible</span></div>
-<h2 id="ak-pop-name">Léa Marchand <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compte vérifié" role="img"><path d="m12 2 2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="m8.5 12 2.3 2.3 4.7-4.6" fill="none" stroke="#16161a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></h2>
-<p class="ak-pop-role" id="ak-pop-role">Lead Design System · Strasbourg</p>
-<p class="ak-pop-bio" id="ak-pop-bio">Je transforme les maquettes en composants accessibles. Fan de typographie et de tartes flambées.</p>
-<div class="ak-pop-stats"><span><b id="ak-pop-s1">128</b>projets</span><span><b id="ak-pop-s2">4,2 k</b>abonnés</span><span><b id="ak-pop-s3">312</b>abonnements</span></div>
-<div class="ak-pop-mutual"><span aria-hidden="true"><i class="g2"></i><i class="g3"></i><i class="g4"></i></span><span id="ak-pop-mut">Suivie par Camille, Noé et 9 autres</span></div>
-<div class="ak-pop-actions">
-<button class="ak-pop-btn primary" type="button" aria-pressed="false" id="ak-pop-follow">Suivre</button>
-<button class="ak-pop-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Message</button>
-</div>
-</div>
-</div>
-</article><script>(function(){var users=[{n:"L\xE9a Marchand",i:"LM",g:"g1",r:"Lead Design System \xB7 Strasbourg",b:"Je transforme les maquettes en composants accessibles. Fan de typographie et de tartes flamb\xE9es.",s:["128","4,2 k","312"],st:"Disponible",m:"Suivie par Camille, No\xE9 et 9 autres"},{n:"Hugo Weber",i:"HW",g:"g3",r:"UX Researcher \xB7 Colmar",b:"Entretiens, tests gu\xE9rilla et beaucoup de post-it. Je mesure ce que les gens font, pas ce qu'ils disent.",s:["64","1,8 k","205"],st:"En r\xE9union",m:"Suivi par Camille et 4 autres"}],pop=document.getElementById("ak-pop"),post=pop.parentElement,trigs=[].slice.call(document.querySelectorAll(".ak-pop-trigger")),follow=document.getElementById("ak-pop-follow"),cur=null,hoverT=0,leaveT=0,following={};function $(id){return document.getElementById(id)}function fill(k){var u=users[k];$("ak-pop-name").firstChild.nodeValue=u.n+" ",$("ak-pop-av").textContent=u.i,$("ak-pop-av").className="av "+u.g,$("ak-pop-role").textContent=u.r,$("ak-pop-bio").textContent=u.b,$("ak-pop-s1").textContent=u.s[0],$("ak-pop-s2").textContent=u.s[1],$("ak-pop-s3").textContent=u.s[2],$("ak-pop-mut").textContent=u.m;var st=$("ak-pop-status");st.textContent=u.st,st.style.filter=k?"hue-rotate(-110deg)":"",setFollow(!!following[k])}function setFollow(on){follow.setAttribute("aria-pressed",on),follow.textContent=on?"Abonn\xE9 \u2713":"Suivre"}function place(t){var pr=post.getBoundingClientRect(),tr=t.getBoundingClientRect(),w=pop.offsetWidth,m=12,cx=tr.left+tr.width/2,left=cx-w/2;left=Math.max(m,Math.min(left,document.documentElement.clientWidth-w-m)),pop.style.left=left-pr.left+"px",pop.style.top=tr.bottom-pr.top+12+"px";var ax=Math.max(22,Math.min(w-22,cx-left));pop.style.setProperty("--ak-pop-ax",ax+"px"),pop.style.setProperty("--ak-pop-ox",ax+"px")}function open(t,focus){cur&&cur!==t&&cur.setAttribute("aria-expanded","false"),cur=t,fill(+t.dataset.user),place(t),t.setAttribute("aria-expanded","true"),pop.classList.add("open"),focus&&follow.focus()}function close(back){cur&&(pop.classList.remove("open"),cur.setAttribute("aria-expanded","false"),back&&cur.focus(),cur=null)}trigs.forEach(function(t){t.addEventListener("click",function(e){e.stopPropagation(),cur===t&&pop.classList.contains("open")?close(!1):open(t,e.detail===0)}),t.addEventListener("pointerenter",function(e){e.pointerType==="mouse"&&(clearTimeout(leaveT),hoverT=setTimeout(function(){open(t,!1)},250))}),t.addEventListener("pointerleave",function(){clearTimeout(hoverT),leaveT=setTimeout(function(){close(!1)},300)})}),pop.addEventListener("pointerenter",function(){clearTimeout(leaveT)}),pop.addEventListener("pointerleave",function(e){e.pointerType==="mouse"&&(leaveT=setTimeout(function(){close(!1)},300))}),follow.addEventListener("click",function(){var k=+cur.dataset.user;following[k]=!following[k],setFollow(following[k])}),document.addEventListener("keydown",function(e){e.key==="Escape"&&cur&&close(!0)}),document.addEventListener("click",function(e){cur&&!pop.contains(e.target)&&close(!1)}),window.addEventListener("resize",function(){cur&&place(cur)}),setTimeout(function(){open(trigs[0],!1)},350)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une publication sombre (#121215, rayon 18px) avec des mentions @Nom en pastille violette. Clic ou survol (250 ms) ouvre un popover 320px (#16161a, rayon 18px) sous la mention, recalé à 12px des bords, flèche alignée sur la mention. Contenu : bannière à vagues SVG violet/rose, avatar 62px à initiales sur dégradé #8b7cff→#f472b6, badge « Disponible » vert #34d399 pulsant, nom + badge vérifié, rôle, bio, stats tabulaires, abonnés communs, boutons « Suivre » blanc (aria-pressed → « Abonné ✓ ») et « Message ». Un seul popover réutilisé pour plusieurs profils. Animation translateY(-6px) scale(.97)→1 en 300 ms cubic-bezier(.22,1,.36,1). role=dialog, aria-expanded, Échap rend le focus, clic extérieur ferme. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-ovl-popover-card-p2.txt

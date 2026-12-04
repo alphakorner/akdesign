@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Carte verre liquide — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-liquid-glass-card-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Carte verre liquide
 # id : AlphaKorner/kokonut-liquid-glass-card
 # catégorie : premium
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) de carte à effet de verre liquide avancé inspiré du design system shadcn/reui, présenté comme un mini lecteur musical. La carte doit utiliser un fort backdrop-filter (blur + saturate) avec une bordure et une ombre intérieure evoquant du verre, être posée sur un fond avec plusieurs formes floues (blobs) en dégradé qui se déplacent lentement en boucle via des @keyframes CSS, et avoir un reflet lumineux (radial-gradient) qui suit la position de la souris en direct via un listener mousemove mettant à jour des variables CSS --mx/--my. Le lecteur doit inclure : pochette, titre, artiste, barres de fréquence animées pendant la lecture, une barre de progression cliquable et navigable au clavier (flèches, Home, End) avec temps écoulé/total qui se met à jour chaque seconde, des boutons précédent/lecture-pause/suivant fonctionnels, et un bouton « plus d'options ». Respecte prefers-reduced-motion (désactive les animations de fond et de barres, garde les contrôles utilisables). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -21,48 +29,5 @@
 <h1>Carte verre liquide</h1>
 <p>Port HTML/CSS/JS autonome de <code>liquid-glass-card.tsx</code> (KokonutUI) — <code>backdrop-filter</code>, dégradés animés en arrière-plan et reflet qui suit la souris.</p>
 </div>
-<div class="reui-section">
-<h2>Démonstration — lecteur musical</h2>
-<p class="reui-section-desc">Déplacez le curseur sur la carte pour voir le reflet suivre la souris. Lecture, pause et navigation sont fonctionnels.</p>
-<div class="kok-lg-stage" id="lg-stage">
-<div class="kok-lg-blob kok-lg-b1"></div>
-<div class="kok-lg-blob kok-lg-b2"></div>
-<div class="kok-lg-blob kok-lg-b3"></div>
-<div class="kok-lg-card" id="lg-card">
-<div class="kok-lg-sheen" id="lg-sheen"></div>
-<div class="kok-lg-row">
-<div class="kok-lg-art"></div>
-<div class="kok-lg-meta"><h3>Glow</h3><p>Echo</p></div>
-<div class="kok-lg-bars kok-lg-playing" id="lg-bars">
-<div class="kok-lg-bar"></div><div class="kok-lg-bar"></div><div class="kok-lg-bar"></div><div class="kok-lg-bar"></div>
-<div class="kok-lg-bar"></div><div class="kok-lg-bar"></div><div class="kok-lg-bar"></div><div class="kok-lg-bar"></div>
-</div>
-</div>
-<div class="kok-lg-progress-wrap">
-<div class="kok-lg-times"><span id="lg-cur">0:00</span><span id="lg-tot">0:45</span></div>
-<div class="kok-lg-seek" id="lg-seek" role="slider" tabindex="0" aria-label="Barre de progression" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0">
-<div class="kok-lg-seek-fill" id="lg-fill"></div>
-</div>
-</div>
-<div class="kok-lg-controls">
-<div class="kok-lg-transport">
-<button class="kok-lg-btn" id="lg-prev" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 20L9 12l10-8v16z"/><path d="M5 19V5"/></svg></button>
-<button class="kok-lg-btn kok-lg-btn-lg" id="lg-play" aria-label="Pause">
-<svg id="lg-icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-<svg id="lg-icon-play" class="kok-hidden-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-</button>
-<button class="kok-lg-btn" id="lg-next" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4l10 8-10 8V4z"/><path d="M19 5v14"/></svg></button>
-</div>
-<button class="kok-lg-btn" id="lg-more" aria-label="Plus d'options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
-</div>
-</div>
-</div>
-</div>
-</div><style>.kok-hidden-lg{display:none!important;}</style><script>(function(){"use strict";var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,TOTAL=45,card=document.getElementById("lg-card"),sheen=document.getElementById("lg-sheen"),bars=document.getElementById("lg-bars"),seek=document.getElementById("lg-seek"),fill=document.getElementById("lg-fill"),curEl=document.getElementById("lg-cur"),totEl=document.getElementById("lg-tot"),playBtn=document.getElementById("lg-play"),iconPlay=document.getElementById("lg-icon-play"),iconPause=document.getElementById("lg-icon-pause"),prevBtn=document.getElementById("lg-prev"),nextBtn=document.getElementById("lg-next"),current=0,playing=!0,timer=null;function fmt(s){var m=Math.floor(s/60),sec=Math.floor(s%60);return m+":"+(sec<10?"0":"")+sec}function render(){curEl.textContent=fmt(current),totEl.textContent=fmt(TOTAL);var pct=current/TOTAL*100;fill.style.width=pct+"%",seek.setAttribute("aria-valuenow",Math.round(current))}function tick(){current=Math.min(current+1,TOTAL),render(),current>=TOTAL&&pause()}function play(){playing=!0,bars.classList.add("kok-lg-playing"),iconPlay.classList.add("kok-hidden-lg"),iconPause.classList.remove("kok-hidden-lg"),playBtn.setAttribute("aria-label","Pause"),reduceMotion||(clearInterval(timer),timer=setInterval(tick,1e3))}function pause(){playing=!1,bars.classList.remove("kok-lg-playing"),iconPlay.classList.remove("kok-hidden-lg"),iconPause.classList.add("kok-hidden-lg"),playBtn.setAttribute("aria-label","Lecture"),clearInterval(timer)}function setTime(t){current=Math.max(0,Math.min(TOTAL,t)),render(),current<TOTAL&&!playing&&play()}playBtn.addEventListener("click",function(){playing?pause():play()}),prevBtn.addEventListener("click",function(){setTime(0)}),nextBtn.addEventListener("click",function(){setTime(TOTAL),pause()}),seek.addEventListener("click",function(e){var rect=seek.getBoundingClientRect(),pct=(e.clientX-rect.left)/rect.width;setTime(pct*TOTAL)}),seek.addEventListener("keydown",function(e){e.key==="ArrowRight"?(e.preventDefault(),setTime(current+5)):e.key==="ArrowLeft"?(e.preventDefault(),setTime(current-5)):e.key==="Home"?(e.preventDefault(),setTime(0)):e.key==="End"&&(e.preventDefault(),setTime(TOTAL))}),reduceMotion||card.addEventListener("mousemove",function(e){var rect=card.getBoundingClientRect(),mx=((e.clientX-rect.left)/rect.width*100).toFixed(1),my=((e.clientY-rect.top)/rect.height*100).toFixed(1);sheen.style.setProperty("--mx",mx+"%"),sheen.style.setProperty("--my",my+"%")}),render(),reduceMotion?bars.classList.remove("kok-lg-playing"):play()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) de carte à effet de verre liquide avancé inspiré du design system shadcn/reui, présenté comme un mini lecteur musical. La carte doit utiliser un fort backdrop-filter (blur + saturate) avec une bordure et une ombre intérieure evoquant du verre, être posée sur un fond avec plusieurs formes floues (blobs) en dégradé qui se déplacent lentement en boucle via des @keyframes CSS, et avoir un reflet lumineux (radial-gradient) qui suit la position de la souris en direct via un listener mousemove mettant à jour des variables CSS --mx/--my. Le lecteur doit inclure : pochette, titre, artiste, barres de fréquence animées pendant la lecture, une barre de progression cliquable et navigable au clavier (flèches, Home, End) avec temps écoulé/total qui se met à jour chaque seconde, des boutons précédent/lecture-pause/suivant fonctionnels, et un bouton « plus d'options ». Respecte prefers-reduced-motion (désactive les animations de fond et de barres, garde les contrôles utilisables). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-liquid-glass-card-p2.txt

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Cartes de statistiques générales — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-stats-general-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Cartes de statistiques générales
 # id : AlphaKorner/spaceui-stats-general
 # catégorie : donnees
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un bloc de statistiques générales autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'un design system Space UI. Il affiche une grille de cartes (3 colonnes en desktop, empilées en mobile), chacune avec une icône SVG inline dans un badge carré, une valeur numérique qui s'anime en comptant depuis 0 jusqu'à sa valeur finale au chargement (avec easing), un suffixe optionnel (« jours », « tasses »...), un libellé, une courte description, et une grande décoration emoji semi-transparente en filigrane dans le coin de la carte. Le composant doit être réutilisable pour construire n'importe quelle grille de statistiques (pas seulement les 3 exemples fournis), en réimplémentant en ligne l'équivalent des sous-composants « carte de stat » et « en-tête de section » d'origine. Respecte prefers-reduced-motion (valeur affichée directement, sans comptage). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -34,11 +42,5 @@
 <div class="su-stats-grid" id="stats-grid-2"></div>
 </div>
 </div>
-</div><script>(function(){"use strict";var EYE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>',MUG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h1a3 3 0 0 1 0 6h-1v1a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6h15v2zm0 2v2h1a1 1 0 0 0 0-2h-1z"/></svg>',CAL='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zM5 9h14v11H5V9z"/></svg>',reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function statCard(opts){return'<div class="su-stat-card"><span class="su-stat-deco">'+opts.decoration+'</span><div class="su-stat-icon">'+opts.icon+'</div><div><span class="su-stat-value" data-count-to="'+opts.value+'" data-suffix="'+(opts.suffix||"")+'">0</span></div><div class="su-stat-label">'+opts.label+'</div><div class="su-stat-desc">'+opts.description+"</div></div>"}function renderStats(container,items){container.innerHTML=items.map(statCard).join(""),container.querySelectorAll("[data-count-to]").forEach(function(el){var target=parseInt(el.getAttribute("data-count-to"),10)||0,suffix=el.getAttribute("data-suffix")||"";if(reduced){el.textContent=target.toLocaleString("fr-FR")+(suffix?" ":""),suffix&&(el.innerHTML=target.toLocaleString("fr-FR")+'<span class="su-stat-suffix">'+suffix+"</span>");return}var start=performance.now(),duration=1100;function tick(now){var p=Math.min(1,(now-start)/duration),eased=1-Math.pow(1-p,3),val=Math.round(target*eased);el.innerHTML=val.toLocaleString("fr-FR")+(suffix?'<span class="su-stat-suffix">'+suffix+"</span>":""),p<1&&requestAnimationFrame(tick)}requestAnimationFrame(tick)})}renderStats(document.getElementById("stats-grid"),[{label:"Vues totales du site",value:128450,icon:EYE,decoration:"\u{1F441}\uFE0F",description:"Depuis le lancement"},{label:"Tasses de caf\xE9",value:342,suffix:"tasses",icon:MUG,decoration:"\u2615",description:"1 tasse par 500 mots"},{label:"\xC2ge du site",value:612,suffix:"jours",icon:CAL,decoration:"\u{1F4C5}",description:"Lanc\xE9 le 1 janv. 2024"}]),renderStats(document.getElementById("stats-grid-2"),[{label:"Clients actifs",value:87,icon:EYE,decoration:"\u{1F9D1}\u200D\u{1F4BC}",description:"Sur les 12 derniers mois"},{label:"Projets livr\xE9s",value:214,icon:MUG,decoration:"\u{1F680}",description:"Toutes cat\xE9gories confondues"},{label:"Note moyenne",value:5,suffix:"/5",icon:CAL,decoration:"\u2B50",description:"Sur les avis clients"}])})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un bloc de statistiques générales autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'un design system Space UI. Il affiche une grille de cartes (3 colonnes en desktop, empilées en mobile), chacune avec une icône SVG inline dans un badge carré, une valeur numérique qui s'anime en comptant depuis 0 jusqu'à sa valeur finale au chargement (avec easing), un suffixe optionnel (« jours », « tasses »...), un libellé, une courte description, et une grande décoration emoji semi-transparente en filigrane dans le coin de la carte. Le composant doit être réutilisable pour construire n'importe quelle grille de statistiques (pas seulement les 3 exemples fournis), en réimplémentant en ligne l'équivalent des sous-composants « carte de stat » et « en-tête de section » d'origine. Respecte prefers-reduced-motion (valeur affichée directement, sans comptage). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-stats-general-p2.txt

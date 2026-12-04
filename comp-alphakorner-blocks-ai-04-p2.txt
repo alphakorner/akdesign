@@ -1,0 +1,79 @@
+# AK DESIGN — COMPOSANT Chat IA avec pieces jointes — PARTIE 2/4 (suite directe de comp-alphakorner-blocks-ai-04.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-ai-04-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+.blk-mic.recording{background:color-mix(in srgb, var(--destructive) 18%, transparent);color:var(--destructive);animation:blkPulse 1.1s ease-in-out infinite;}
+.blk-mic.recording svg{color:var(--destructive);}
+@keyframes blkPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb, var(--destructive) 35%, transparent);}50%{box-shadow:0 0 0 8px color-mix(in srgb, var(--destructive) 0%, transparent);}}
+.blk-msglist{display:flex;flex-direction:column;gap:14px;max-width:640px;margin:0 auto;min-height:40px;}
+.blk-msg{display:flex;max-width:88%;}
+.blk-msg.user{align-self:flex-end;justify-content:flex-end;}
+.blk-msg.assistant{align-self:flex-start;}
+.blk-bubble{padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.5;white-space:pre-wrap;}
+.blk-msg.user .blk-bubble{background:var(--primary);color:var(--primary-foreground);border-bottom-right-radius:6px;}
+.blk-msg.assistant .blk-bubble{background:var(--muted);color:var(--foreground);border-bottom-left-radius:6px;}
+.blk-typing{display:inline-flex;gap:3px;padding:6px 2px;}
+.blk-typing span{width:6px;height:6px;border-radius:50%;background:var(--muted-foreground);animation:blkBounce 1s infinite ease-in-out;}
+.blk-typing span:nth-child(2){animation-delay:.15s;}
+.blk-typing span:nth-child(3){animation-delay:.3s;}
+@keyframes blkBounce{0%,80%,100%{transform:translateY(0);opacity:.5;}40%{transform:translateY(-4px);opacity:1;}}
+.blk-suggest-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px;}
+.blk-suggest{border:1px solid var(--border);background:var(--background);border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--foreground);cursor:pointer;font-family:var(--font);}
+.blk-suggest:hover{background:var(--muted);}
+
+.blk-ai04-hero{text-align:center;margin:4px 0 20px;}
+.blk-ai04-hero h2{font-size:26px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em;}
+.blk-ai04-hero p{color:var(--muted-foreground);font-size:14px;margin:0;}
+.blk-ai04-form{position:relative;max-width:600px;margin:0 auto;border:1px solid var(--border);border-radius:16px;padding:8px;transition:border-color .15s;}
+.blk-ai04-form.drag{border-color:var(--ring);}
+.blk-ai04-drop{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;gap:6px;border-radius:15px;border:1px dashed var(--border);background:var(--muted);font-size:13px;font-weight:500;color:var(--foreground);}
+.blk-ai04-form.drag .blk-ai04-drop{display:flex;}
+.blk-ai04-chips{display:flex;gap:8px;flex-wrap:wrap;padding:2px 2px 8px;}
+.blk-file-chip{display:inline-flex;align-items:center;gap:6px;height:26px;max-width:170px;border:1px solid var(--border);border-radius:999px;padding:0 4px 0 6px;font-size:12px;background:var(--background);position:relative;}
+.blk-file-chip .thumb{width:16px;height:16px;border-radius:4px;object-fit:cover;flex:none;}
+.blk-file-chip svg{width:13px;height:13px;color:var(--muted-foreground);flex:none;}
+.blk-file-chip .fname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.blk-file-chip .fsize{color:var(--muted-foreground);font-size:10.5px;flex:none;}
+.blk-file-chip .rm{width:14px;height:14px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted-foreground);margin-left:2px;}
+.blk-file-chip .rm:hover{background:var(--muted);color:var(--foreground);}
+.blk-file-chip .rm svg{width:10px;height:10px;}
+.blk-ai04-ta{width:100%;min-height:44px;max-height:200px;resize:none;border:0;background:transparent;padding:6px 8px;font-family:var(--font);font-size:14px;color:var(--foreground);outline:none;}
+.blk-ai04-bottom{display:flex;align-items:center;gap:4px;padding:4px 4px 2px;}
+.blk-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px;}
+.blk-switch-row .lbl{display:flex;align-items:center;gap:8px;font-size:12.5px;}
+.blk-switch-row svg{width:15px;height:15px;color:var(--muted-foreground);}
+.blk-ai04-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px;}
+.blk-action-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--background);font-size:13px;color:var(--foreground);cursor:pointer;font-family:var(--font);}
+.blk-action-btn:hover{background:var(--muted);}
+.blk-action-btn svg{width:15px;height:15px;}
+
+</style></head>
+<body>
+<button class="blk-btn blk-btn-outline" id="themeToggle" type="button" style="position:absolute;top:24px;right:16px;" title="Basculer le theme">🌙</button>
+<div class="reui-wrap">
+<div class="reui-page-header"><h1>AI Chat avec pieces jointes</h1><p>Composeur avec zone de glisser-deposer reelle, previsualisation des fichiers joints (nom, taille, icone selon le type), menu de reglages avec interrupteurs, et raccourcis d'actions rapides.</p></div>
+<div class="reui-section">
+<h2>Zone de depot et pieces jointes</h2>
+<p class="reui-section-desc">Glissez un ou plusieurs fichiers sur la zone, ou utilisez le menu « + ». Les images affichent un apercu reel, les autres types une icone dediee.</p>
+<div class="reui-panel">
+<div class="blk-ai04-hero"><h2>Decrivez. Affinez. Livrez.</h2><p>Construisez un vrai logiciel simplement en le decrivant</p></div>
+<form class="blk-ai04-form" id="ai04Form">
+<div class="blk-ai04-drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg> Deposez les fichiers ici pour les joindre</div>
+<input type="file" id="ai04File" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;">
+<div class="blk-ai04-chips" id="ai04Chips"></div><textarea class="blk-ai04-ta" id="ai04Input" rows="1" placeholder="Posez une question..."></textarea><div class="blk-ai04-bottom">
+<div class="blk-dropdown" id="ai04AttachDd">
+<button type="button" class="blk-btn blk-btn-ghost blk-icon-btn sm" aria-label="Ajouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<div class="blk-dropdown-menu">
+<div class="blk-dropdown-item" data-action="files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> Joindre des fichiers</div>
+<div class="blk-dropdown-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg> Importer depuis une URL</div>
+<div class="blk-dropdown-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/></svg> Coller depuis le presse-papiers</div>
+<div class="blk-dropdown-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg> Utiliser un modele</div>
+</div>
+</div>
+<div class="blk-dropdown" id="ai04SettingsDd">
+<button type="button" class="blk-btn blk-btn-ghost blk-icon-btn sm" aria-label="Reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button>
+<div class="blk-dropdown-menu" style="width:220px;">
+<div class="blk-switch-row"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.94 14.06 8 20l-1.94-5.94L0 12l6.06-1.94L8 4l1.94 6.06L16 12Z"/><path d="M18 6l.8-2.4L21 3l-2.2-.8L18 0l-.8 2.2L15 3l2.2.6Z"/><path d="M19 15l.6-1.8L21.4 12.6 19.6 12 19 10.2l-.6 1.8-1.8.6 1.8.6Z"/></svg> Auto-completion</span><button type="button" class="blk-switch on" data-key="autoComplete"></button></div>
+<div class="blk-switch-row"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18l15-9Z"/></svg> Diffusion (streaming)</span><button type="button" class="blk-switch" data-key="streaming"></button></div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-ai-04-p3.txt

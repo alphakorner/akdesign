@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Inscription/connexion animée avec bascule — PARTIE 1/4
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-bag-login2-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Inscription/connexion animée avec bascule
 # id : AlphaKorner/bag-login2
 # catégorie : formulaires
@@ -7,6 +11,10 @@
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
 
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un composant d'authentification centré en carte compacte (max ~380px) avec deux modes bascule 'inscription' et 'connexion' partageant le même formulaire. En mode inscription : titre 'Créez votre compte gratuit', un seul champ email, bouton 'Continuer'. En mode connexion : titre 'Bon retour', le champ mot de passe apparaît en accordéon animé (hauteur + opacité) sous l'email avec un bouton œil pour afficher/masquer et un lien 'Mot de passe oublié ?', bouton 'Se connecter'. Un bouton 'Continuer avec Google' au-dessus d'un séparateur 'ou', qui passe en spinner pendant le chargement puis affiche un toast en bas de l'écran (pastille arrondie sombre, apparition/disparition animée) indiquant que la démo ne connecte pas de vrai compte. À la soumission : si l'email est invalide, affiche un message d'erreur sous le champ ET déclenche une secousse horizontale du bloc de champs, avec focus sur le champ fautif ; en mode connexion, un mot de passe vide déclenche aussi la secousse. Une soumission valide passe le bouton en état de chargement (spinner) puis, en mode inscription, remplace toute la carte par un écran de succès animé (icône check dans un cercle vert avec effet pop, titre 'Vérifiez votre email', texte citant l'email saisi en gras, bouton 'Utiliser un autre email' qui revient au formulaire et vide le champ) ; en mode connexion, affiche un toast de confirmation et vide le mot de passe. En bas, mentions légales avec liens factices (toast au clic), une ligne pour basculer entre les deux modes, et une section 'Utilisé par des équipes chez' avec 4 noms de marques qui apparaissent en fondu échelonné. Respecte prefers-reduced-motion (désactive secousse et transitions). Palette noir/blanc minimaliste, coins très arrondis (pilule), focus bleu clair sur les champs, mode sombre automatique. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
+
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
 <html lang="fr">
@@ -14,104 +22,5 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inscription / connexion animée</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>:root{--ak-bg:#ffffff;--ak-fg:#171717;--ak-muted:#737373;--ak-muted2:#a3a3a3;--ak-border:#e5e5e5;--ak-field-focus-bg:rgba(239,246,255,.4);--ak-field-focus-border:#60a5fa;--ak-field-focus-ring:rgba(191,219,254,.7);--ak-err:#f43f5e;--ak-err-bg:rgba(255,228,230,.4);--ak-err-ring:rgba(254,205,211,.7);--ak-ok-bg:#ecfdf5;--ak-ok-fg:#10b981;--ak-primary:#171717;--ak-primary-hover:#262626;--ak-toast-bg:#171717}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ak-bg:#0a0a0a;--ak-fg:#fafafa;--ak-muted:#a3a3a3;--ak-muted2:#737373;--ak-border:#2b2b2b;--ak-field-focus-bg:rgba(30,41,59,.4);--ak-field-focus-border:#60a5fa;--ak-field-focus-ring:rgba(30,58,95,.7);--ak-err:#fb7185;--ak-err-bg:rgba(76,20,25,.4);--ak-err-ring:rgba(90,20,30,.7);--ak-ok-bg:#052e21;--ak-ok-fg:#34d399;--ak-primary:#fafafa;--ak-primary-hover:#e5e5e5;--ak-toast-bg:#262626}}:root[data-theme=dark]{--ak-bg:#0a0a0a;--ak-fg:#fafafa;--ak-muted:#a3a3a3;--ak-muted2:#737373;--ak-border:#2b2b2b;--ak-field-focus-bg:rgba(30,41,59,.4);--ak-field-focus-border:#60a5fa;--ak-field-focus-ring:rgba(30,58,95,.7);--ak-err:#fb7185;--ak-err-bg:rgba(76,20,25,.4);--ak-err-ring:rgba(90,20,30,.7);--ak-ok-bg:#052e21;--ak-ok-fg:#34d399;--ak-primary:#fafafa;--ak-primary-hover:#e5e5e5;--ak-toast-bg:#262626}*,*:before,*:after{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;min-height:100dvh;width:100%;background:var(--ak-bg);color:var(--ak-fg);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;padding:64px 24px}.ak-login2-wrap{width:100%;max-width:380px;position:relative}.ak-login2-success{display:flex;flex-direction:column;align-items:center;text-align:center;animation:ak-login2-fadein .22s ease both}.ak-login2-success[hidden]{display:none}.ak-login2-check-circle{margin-bottom:20px;width:56px;height:56px;border-radius:50%;background:var(--ak-ok-bg);display:flex;align-items:center;justify-content:center;animation:ak-login2-pop .3s cubic-bezier(.34,1.56,.64,1) .05s both}.ak-login2-check-circle svg{width:24px;height:24px;color:var(--ak-ok-fg)}.ak-login2-success h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}.ak-login2-success p{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--ak-muted);max-width:320px}.ak-login2-success p strong{font-weight:500;color:var(--ak-fg)}.ak-login2-diff-email{margin-top:24px;display:flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--ak-fg);text-decoration:underline;text-underline-offset:2px;font-family:inherit}.ak-login2-diff-email:hover{color:var(--ak-muted)}.ak-login2-diff-email svg{width:14px;height:14px}.ak-login2-form-state[hidden]{display:none}.ak-login2-form-state{animation:ak-login2-fadein .22s ease both}.ak-login2-brand{margin-bottom:28px;display:flex;justify-content:center}.ak-login2-brand svg{width:34px;height:34px}.ak-login2-heading-wrap{text-align:center;animation:ak-login2-fadein .16s ease both}.ak-login2-heading-wrap h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.01em}.ak-login2-heading-wrap p{margin:8px auto 0;max-width:300px;font-size:14px;line-height:1.6;color:var(--ak-muted)}.ak-login2-google{margin-top:28px;display:flex;width:100%;align-items:center;justify-content:center;gap:10px;border-radius:999px;border:1px solid var(--ak-border);background:var(--ak-bg);padding:12px;font-size:14px;font-weight:500;color:var(--ak-fg);cursor:pointer;font-family:inherit;transition:background .15s ease,opacity .15s ease}.ak-login2-google:hover:not(:disabled){background:var(--ak-field-focus-bg)}.ak-login2-google:disabled{opacity:.6;cursor:not-allowed}.ak-login2-google:active:not(:disabled){transform:scale(.98)}.ak-login2-google svg{width:16px;height:16px}.ak-login2-spinner{width:16px;height:16px;border-radius:50%;border:2px solid var(--ak-border);border-top-color:var(--ak-muted);animation:ak-login2-spin .7s linear infinite;flex:none}@keyframes ak-login2-spin{to{transform:rotate(360deg)}}.ak-login2-sep{margin:20px 0;display:flex;align-items:center;gap:12px}.ak-login2-sep span.line{height:1px;flex:1;background:var(--ak-border)}.ak-login2-sep span.txt{font-size:12.5px;color:var(--ak-muted2)}.ak-login2-shake-wrap{display:flex;flex-direction:column;gap:10px}.ak-login2-shake-wrap.shake{animation:ak-login2-shake .4s ease}@keyframes ak-login2-shake{0%{transform:translate(0)}20%{transform:translate(-8px)}40%{transform:translate(8px)}60%{transform:translate(-6px)}80%{transform:translate(6px)}to{transform:translate(0)}}.ak-login2-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ak-login2-input{width:100%;border-radius:16px;border:1px solid var(--ak-border);background:var(--ak-bg);padding:12px 16px;font-size:14px;color:var(--ak-fg);transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;font-family:inherit;outline:none}.ak-login2-input::placeholder{color:var(--ak-muted2)}.ak-login2-input:focus{border-color:var(--ak-field-focus-border);background:var(--ak-field-focus-bg);box-shadow:0 0 0 2px var(--ak-field-focus-ring)}.ak-login2-input[aria-invalid=true]{border-color:var(--ak-err)}.ak-login2-input[aria-invalid=true]:focus{border-color:var(--ak-err);box-shadow:0 0 0 2px var(--ak-err-ring)}.ak-login2-pw-block{overflow:hidden;transition:height .18s ease,opacity .18s ease}.ak-login2-pw-block[hidden]{display:none}.ak-login2-pw-wrap{position:relative}.ak-login2-pw-wrap .ak-login2-input{padding-right:44px}.ak-login2-eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--ak-muted2);cursor:pointer;padding:0;display:flex;transition:color .15s ease}.ak-login2-eye:hover{color:var(--ak-muted)}.ak-login2-eye svg{width:16px;height:16px}.ak-login2-forgot{margin:6px 0 0 4px;background:none;border:0;padding:0;font-size:12.5px;color:var(--ak-muted);cursor:pointer;font-family:inherit}.ak-login2-forgot:hover{color:var(--ak-fg)}.ak-login2-email-error{margin:8px 0 0;font-size:12.5px;color:var(--ak-err);animation:ak-login2-fadein .15s ease both}.ak-login2-email-error[hidden]{display:none}.ak-login2-submit{margin-top:16px;display:flex;width:100%;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:0;background:var(--ak-primary);color:var(--ak-bg);padding:12px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:background .15s ease,opacity .15s ease}.ak-login2-submit:hover:not(:disabled){background:var(--ak-primary-hover)}.ak-login2-submit:disabled{opacity:.7;cursor:not-allowed}.ak-login2-submit:active:not(:disabled){transform:scale(.98)}.ak-login2-submit .ak-login2-spinner{border-color:#ffffff4d;border-top-color:currentColor}.ak-login2-legal{margin:16px 0 0;text-align:center;font-size:12.5px;line-height:1.6;color:var(--ak-muted)}.ak-login2-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}.ak-login2-legal a:hover{color:var(--ak-fg)}.ak-login2-switch{margin:24px 0 0;text-align:center;font-size:13.5px;color:var(--ak-muted)}.ak-login2-switch button{background:none;border:0;padding:0;font-weight:600;color:var(--ak-fg);cursor:pointer;font-family:inherit;font-size:inherit}.ak-login2-switch button:hover{text-decoration:underline}.ak-login2-trust{margin-top:48px}.ak-login2-trust p{text-align:center;font-size:12px;color:var(--ak-muted2);margin:0}.ak-login2-trust-list{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px}.ak-login2-trust-list span{display:flex;height:24px;align-items:center;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ak-border);opacity:.9;animation:ak-login2-fadein .3s ease both}.ak-login2-toast-host{position:fixed;left:0;right:0;bottom:24px;z-index:50;display:flex;justify-content:center;padding:0 16px;pointer-events:none}.ak-login2-toast{pointer-events:auto;border-radius:999px;background:var(--ak-toast-bg);color:#fff;padding:10px 16px;font-size:13px;font-weight:500;box-shadow:0 10px 30px -8px #0006;animation:ak-login2-toast-in .3s cubic-bezier(.2,.9,.3,1.2) both}.ak-login2-toast.out{animation:ak-login2-toast-out .2s ease both}@keyframes ak-login2-toast-in{0%{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes ak-login2-toast-out{0%{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(10px) scale(.96)}}@keyframes ak-login2-fadein{0%{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@keyframes ak-login2-pop{0%{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.ak-login2-shake-wrap.shake,.ak-login2-success,.ak-login2-form-state,.ak-login2-heading-wrap,.ak-login2-check-circle,.ak-login2-toast,.ak-login2-email-error,.ak-login2-trust-list span{animation:none}.ak-login2-spinner{animation-duration:1.4s}}
-</style></head>
-<body>
-<div class="ak-login2-wrap">
-<!-- Success state -->
-<div class="ak-login2-success" id="ak-login2-success" hidden>
-<div class="ak-login2-check-circle">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-</div>
-<h1>Vérifiez votre email</h1>
-<p>Nous avons envoyé un lien de confirmation à <strong id="ak-login2-success-email"></strong>. Ouvrez-le pour terminer la création de votre compte.</p>
-<button class="ak-login2-diff-email" id="ak-login2-diff-email" type="button">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-Utiliser un autre email
-</button>
-</div>
-<!-- Form state -->
-<div class="ak-login2-form-state" id="ak-login2-form-state">
-<div class="ak-login2-brand">
-<svg viewBox="0 0 34 34" aria-hidden="true">
-<rect width="34" height="34" rx="9" fill="var(--ak-fg)"/>
-<path d="M10 22 17 10l7 12" stroke="var(--ak-bg)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</div>
-<div class="ak-login2-heading-wrap" id="ak-login2-heading">
-<h1 id="ak-login2-title">Créez votre compte gratuit</h1>
-<p id="ak-login2-subtext">Créez votre compte gratuit pour commencer. Aucune carte bancaire requise.</p>
-</div>
-<button type="button" class="ak-login2-google" id="ak-login2-google-btn">
-<span id="ak-login2-google-icon-wrap">
-<svg viewBox="0 0 48 48" aria-hidden="true" width="16" height="16">
-<path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12s5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
-<path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
-<path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
-<path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571l0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
-</svg>
-</span>
-Continuer avec Google
-</button>
-<div class="ak-login2-sep"><span class="line"></span><span class="txt">ou</span><span class="line"></span></div>
-<form id="ak-login2-form" novalidate>
-<div class="ak-login2-shake-wrap" id="ak-login2-shake-wrap">
-<div>
-<label for="ak-login2-email" class="ak-login2-sr-only">Adresse email</label>
-<input
-id="ak-login2-email"
-type="email"
-placeholder="vous@exemple.com"
-class="ak-login2-input"
-autocomplete="email"
->
-</div>
-<div class="ak-login2-pw-block" id="ak-login2-pw-block" hidden>
-<div class="ak-login2-pw-wrap">
-<label for="ak-login2-password" class="ak-login2-sr-only">Mot de passe</label>
-<input
-id="ak-login2-password"
-type="password"
-placeholder="Mot de passe"
-class="ak-login2-input"
-autocomplete="current-password"
->
-<button type="button" class="ak-login2-eye" id="ak-login2-toggle-pw" tabindex="-1" aria-label="Afficher le mot de passe">
-<svg id="ak-login2-eye-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-<svg id="ak-login2-eye-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-</button>
-</div>
-<button type="button" class="ak-login2-forgot" id="ak-login2-forgot">Mot de passe oublié ?</button>
-</div>
-</div>
-<p class="ak-login2-email-error" id="ak-login2-email-error" hidden>Saisissez une adresse email valide.</p>
-<button type="submit" class="ak-login2-submit" id="ak-login2-submit">
-<span id="ak-login2-submit-label">Continuer</span>
-</button>
-</form>
-<p class="ak-login2-legal">
-En continuant, vous acceptez nos <a href="#" data-demo-link="Conditions d'utilisation">Conditions d'utilisation</a> et notre <a href="#" data-demo-link="Politique de confidentialité">Politique de confidentialité</a>.
-</p>
-<p class="ak-login2-switch">
-<span id="ak-login2-prompt">Vous n'avez pas de compte ?</span>
-<button type="button" id="ak-login2-switch-btn">Se connecter</button>
-</p>
-<div class="ak-login2-trust">
-<p>Utilisé par des équipes chez</p>
-<div class="ak-login2-trust-list">
-<span style="animation-delay:0s">Headspace</span>
-<span style="animation-delay:.05s">Airbnb</span>
-<span style="animation-delay:.1s">Revolut</span>
-<span style="animation-delay:.15s">Duolingo</span>
-</div>
-</div>
-</div>
-</div>
-<div class="ak-login2-toast-host" id="ak-login2-toast-host" aria-live="polite"></div><script>(function(){"use strict";var COPY={signup:{heading:"Cr\xE9ez votre compte gratuit",subtext:"Cr\xE9ez votre compte gratuit pour commencer. Aucune carte bancaire requise.",cta:"Continuer",prompt:"Vous n'avez pas de compte ?",action:"S'inscrire"},login:{heading:"Bon retour",subtext:"Connectez-vous \xE0 votre compte pour continuer.",cta:"Se connecter",prompt:"Vous n'avez pas de compte ?",action:"S'inscrire"}},EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,mode="signup",successEl=document.getElementById("ak-login2-success"),successEmailEl=document.getElementById("ak-login2-success-email"),formState=document.getElementById("ak-login2-form-state"),titleEl=document.getElementById("ak-login2-title"),subtextEl=document.getElementById("ak-login2-subtext"),googleBtn=document.getElementById("ak-login2-google-btn"),googleIconWrap=document.getElementById("ak-login2-google-icon-wrap"),form=document.getElementById("ak-login2-form"),shakeWrap=document.getElementById("ak-login2-shake-wrap"),emailInput=document.getElementById("ak-login2-email"),pwBlock=document.getElementById("ak-login2-pw-block"),passwordInput=document.getElementById("ak-login2-password"),toggleBtn=document.getElementById("ak-login2-toggle-pw"),eyeOpen=document.getElementById("ak-login2-eye-open"),eyeOff=document.getElementById("ak-login2-eye-off"),forgotBtn=document.getElementById("ak-login2-forgot"),emailError=document.getElementById("ak-login2-email-error"),submitBtn=document.getElementById("ak-login2-submit"),submitLabel=document.getElementById("ak-login2-submit-label"),promptEl=document.getElementById("ak-login2-prompt"),switchBtn=document.getElementById("ak-login2-switch-btn"),diffEmailBtn=document.getElementById("ak-login2-diff-email"),toastHost=document.getElementById("ak-login2-toast-host"),showPassword=!1,googleLoading=!1,toastTimer=null;function pushToast(message){var existing=toastHost.querySelector(".ak-login2-toast");existing&&existing.remove();var el=document.createElement("div");el.className="ak-login2-toast",el.textContent=message,toastHost.appendChild(el),toastTimer&&clearTimeout(toastTimer),toastTimer=setTimeout(function(){el.classList.add("out"),setTimeout(function(){el.remove()},200)},2400)}function setShowPassword(next){showPassword=next,passwordInput.type=showPassword?"text":"password",eyeOpen.style.display=showPassword?"none":"",eyeOff.style.display=showPassword?"":"none",toggleBtn.setAttribute("aria-label",showPassword?"Masquer le mot de passe":"Afficher le mot de passe")}function triggerShake(){shakeWrap.classList.remove("shake"),shakeWrap.offsetWidth,shakeWrap.classList.add("shake")}shakeWrap.addEventListener("animationend",function(){shakeWrap.classList.remove("shake")});function renderMode(){var copy=COPY[mode];titleEl.textContent=copy.heading,subtextEl.textContent=copy.subtext,submitLabel.textContent=copy.cta,promptEl.textContent=copy.prompt,switchBtn.textContent=copy.action,pwBlock.hidden=mode!=="login",mode==="login"&&setTimeout(function(){passwordInput.focus()},180)}function switchMode(){mode=mode==="signup"?"login":"signup",emailError.hidden=!0,emailInput.removeAttribute("aria-invalid"),passwordInput.value="",renderMode()}switchBtn.addEventListener("click",switchMode),toggleBtn.addEventListener("click",function(){setShowPassword(!showPassword)}),forgotBtn.addEventListener("click",function(){pushToast("La r\xE9initialisation du mot de passe n'est pas connect\xE9e dans cette d\xE9mo.")}),document.querySelectorAll("[data-demo-link]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault(),pushToast(a.getAttribute("data-demo-link")+" n'est qu'un lien de d\xE9monstration ici.")})}),googleBtn.addEventListener("click",function(){if(!googleLoading){googleLoading=!0,googleBtn.disabled=!0;var spinner=document.createElement("span");spinner.className="ak-login2-spinner",googleIconWrap.replaceWith(spinner),setTimeout(function(){googleLoading=!1,googleBtn.disabled=!1,spinner.replaceWith(googleIconWrap),pushToast("Cette d\xE9mo ne se connecte pas \xE0 un vrai compte Google.")},900)}}),emailInput.addEventListener("input",function(){emailError.hidden||(emailError.hidden=!0,emailInput.removeAttribute("aria-invalid"))}),form.addEventListener("submit",function(e){if(e.preventDefault(),!EMAIL_RE.test(emailInput.value.trim())){emailError.hidden=!1,emailInput.setAttribute("aria-invalid","true"),triggerShake(),emailInput.focus();return}if(mode==="login"&&passwordInput.value.length===0){triggerShake(),passwordInput.focus();return}emailError.hidden=!0,emailInput.removeAttribute("aria-invalid"),submitBtn.disabled=!0;var spinner=document.createElement("span");spinner.className="ak-login2-spinner",submitBtn.insertBefore(spinner,submitLabel),setTimeout(function(){submitBtn.disabled=!1,spinner.remove(),mode==="signup"?(successEmailEl.textContent=emailInput.value,formState.hidden=!0,successEl.hidden=!1):(pushToast("Connect\xE9 en tant que "+emailInput.value+" \u2014 d\xE9mo uniquement."),passwordInput.value="")},1100)}),diffEmailBtn.addEventListener("click",function(){successEl.hidden=!0,formState.hidden=!1,emailInput.value="",setTimeout(function(){emailInput.focus()},50)}),renderMode(),setTimeout(function(){emailInput.focus()},0)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un composant d'authentification centré en carte compacte (max ~380px) avec deux modes bascule 'inscription' et 'connexion' partageant le même formulaire. En mode inscription : titre 'Créez votre compte gratuit', un seul champ email, bouton 'Continuer'. En mode connexion : titre 'Bon retour', le champ mot de passe apparaît en accordéon animé (hauteur + opacité) sous l'email avec un bouton œil pour afficher/masquer et un lien 'Mot de passe oublié ?', bouton 'Se connecter'. Un bouton 'Continuer avec Google' au-dessus d'un séparateur 'ou', qui passe en spinner pendant le chargement puis affiche un toast en bas de l'écran (pastille arrondie sombre, apparition/disparition animée) indiquant que la démo ne connecte pas de vrai compte. À la soumission : si l'email est invalide, affiche un message d'erreur sous le champ ET déclenche une secousse horizontale du bloc de champs, avec focus sur le champ fautif ; en mode connexion, un mot de passe vide déclenche aussi la secousse. Une soumission valide passe le bouton en état de chargement (spinner) puis, en mode inscription, remplace toute la carte par un écran de succès animé (icône check dans un cercle vert avec effet pop, titre 'Vérifiez votre email', texte citant l'email saisi en gras, bouton 'Utiliser un autre email' qui revient au formulaire et vide le champ) ; en mode connexion, affiche un toast de confirmation et vide le mot de passe. En bas, mentions légales avec liens factices (toast au clic), une ligne pour basculer entre les deux modes, et une section 'Utilisé par des équipes chez' avec 4 noms de marques qui apparaissent en fondu échelonné. Respecte prefers-reduced-motion (désactive secousse et transitions). Palette noir/blanc minimaliste, coins très arrondis (pilule), focus bleu clair sur les champs, mode sombre automatique. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-bag-login2-p2.txt

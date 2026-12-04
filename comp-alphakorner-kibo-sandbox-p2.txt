@@ -1,0 +1,10 @@
+# AK DESIGN — COMPOSANT Bac à sable de code — PARTIE 2/2 (suite directe de comp-alphakorner-kibo-sandbox.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+});`,edHtml=document.getElementById("ed-html"),edCss=document.getElementById("ed-css"),edJs=document.getElementById("ed-js");edHtml.value=DEFAULT_HTML,edCss.value=DEFAULT_CSS,edJs.value=DEFAULT_JS;var tabs=document.querySelectorAll(".kib-sb-tab"),editors={html:edHtml,css:edCss,js:edJs};tabs.forEach(function(tab){tab.addEventListener("click",function(){tabs.forEach(function(t){t.removeAttribute("data-active")}),Object.values(editors).forEach(function(ed){ed.removeAttribute("data-active")}),tab.setAttribute("data-active","true"),editors[tab.getAttribute("data-tab")].setAttribute("data-active","true")})});var preview=document.getElementById("sb-preview"),statusEl=document.getElementById("sb-status"),debounceTimer=null;function buildSrcdoc(){return"<!doctype html><html><head><meta charset='utf-8'><style>"+edCss.value+"</style></head><body>"+edHtml.value+`<script>try{
+`+edJs.value+`
+}catch(e){document.body.insertAdjacentHTML('beforeend','<pre style="color:red;font-size:11px;padding:8px;">'+e+'</pre>');}<\/script></body></html>`}function updatePreview(){statusEl.textContent="mise \xE0 jour\u2026",preview.srcdoc=buildSrcdoc(),clearTimeout(debounceTimer),debounceTimer=setTimeout(function(){statusEl.textContent="\xE0 jour"},250)}[edHtml,edCss,edJs].forEach(function(ed){ed.addEventListener("input",function(){clearTimeout(debounceTimer),statusEl.textContent="frappe\u2026",debounceTimer=setTimeout(updatePreview,400)})}),updatePreview()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

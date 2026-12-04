@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Révélation de texte « gooey » — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-gooey-text-reveal-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Révélation de texte « gooey »
 # id : AlphaKorner/spaceui-gooey-text-reveal
 # catégorie : textes
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de révélation de texte autonome (HTML/CSS/JS vanilla, sans dépendance) qui découpe un texte en mots, caractères ou lignes, et anime chaque segment d'un flou important vers la netteté (transition CSS sur filter: blur) combiné à un filtre SVG feColorMatrix qui durcit les bords du flou pour un rendu « gluant » plutôt qu'un fondu classique, avec un léger déplacement vertical (haut/bas/aucun) et une opacité qui monte à 1. Le déclenchement doit se faire à l'entrée dans le viewport via IntersectionObserver (une seule fois), avec une cascade réglable entre segments, un bouton pour rejouer l'animation, et le respect de prefers-reduced-motion (affichage immédiat sans animation). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -46,11 +54,5 @@
 </div>
 </div>
 </div><script>(function(){"use strict";function splitTextTo(container,mode){var text=container.getAttribute("data-text");container.innerHTML="";var parts;mode==="characters"?parts=Array.from(text):mode==="lines"?parts=text.split(`
-`):parts=text.split(" "),parts.forEach(function(p,i){var span=document.createElement("span");span.className="su-gtr-seg",span.textContent=mode==="words"?p+(i<parts.length-1?"\xA0":""):p===" "?"\xA0":p,container.appendChild(span)})}function reveal(container,dirDeg,staggerMs){var dirVal=dirDeg==="down"?"-8px":dirDeg==="up"?"8px":"0px",segs=container.querySelectorAll(".su-gtr-seg");segs.forEach(function(s){s.style.transform="translateY("+dirVal+")"}),segs.forEach(function(s,i){setTimeout(function(){s.classList.add("in")},i*staggerMs)})}function reset(container){container.querySelectorAll(".su-gtr-seg").forEach(function(s){s.classList.remove("in")})}var targets=[document.getElementById("gtr-target"),document.getElementById("gtr-target2")],splitSel=document.getElementById("gtr-split"),dirSel=document.getElementById("gtr-dir"),staggerRange=document.getElementById("gtr-stagger"),reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;function build(){if(targets.forEach(function(t){splitTextTo(t,splitSel.value)}),reduced){targets.forEach(function(t){t.querySelectorAll(".su-gtr-seg").forEach(function(s){s.classList.add("in")})});return}var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){entry.isIntersecting&&(reveal(entry.target,dirSel.value,parseInt(staggerRange.value,10)),io.unobserve(entry.target))})},{threshold:.3});targets.forEach(function(t){io.observe(t)})}build(),document.getElementById("gtr-replay").addEventListener("click",function(){targets.forEach(function(t){reset(t)}),requestAnimationFrame(function(){targets.forEach(function(t){reveal(t,dirSel.value,parseInt(staggerRange.value,10))})})}),splitSel.addEventListener("change",function(){targets.forEach(function(t){splitTextTo(t,splitSel.value),reveal(t,dirSel.value,parseInt(staggerRange.value,10))})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de révélation de texte autonome (HTML/CSS/JS vanilla, sans dépendance) qui découpe un texte en mots, caractères ou lignes, et anime chaque segment d'un flou important vers la netteté (transition CSS sur filter: blur) combiné à un filtre SVG feColorMatrix qui durcit les bords du flou pour un rendu « gluant » plutôt qu'un fondu classique, avec un léger déplacement vertical (haut/bas/aucun) et une opacité qui monte à 1. Le déclenchement doit se faire à l'entrée dans le viewport via IntersectionObserver (une seule fois), avec une cascade réglable entre segments, un bouton pour rejouer l'animation, et le respect de prefers-reduced-motion (affichage immédiat sans animation). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-gooey-text-reveal-p2.txt

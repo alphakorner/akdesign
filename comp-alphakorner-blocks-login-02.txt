@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Login with Email, Password and Google — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-login-02-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Login with Email, Password and Google
 # id : AlphaKorner/blocks-login-02
 # catégorie : formulaires
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de connexion autonome (HTML/CSS/JS vanilla, sans dépendance) porté du registre shadcn/blocks.so. Il doit contenir un champ email et un champ mot de passe réellement fonctionnels, avec un bouton d'affichage/masquage du mot de passe (icône œil qui bascule entre type="password" et type="text"), une validation visuelle au submit (message d'erreur par champ, aria-invalid, e.preventDefault(), pas de vrai backend), un séparateur « ou avec », puis un bouton « Continuer avec Google » avec le vrai logo Google multicolore en SVG inline. Ajoute le texte de bas de page (conditions d'utilisation, politique de confidentialité) et respecte le thème clair/sombre automatique. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -56,11 +64,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";function isValidEmail(v){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}var form=document.getElementById("l02-form"),email=document.getElementById("l02-email"),pw=document.getElementById("l02-password"),errEmail=document.getElementById("l02-err-email"),errPw=document.getElementById("l02-err-pw");form.addEventListener("submit",function(e){e.preventDefault();var okEmail=isValidEmail(email.value.trim()),okPw=pw.value.length>0;email.setAttribute("aria-invalid",okEmail?"false":"true"),pw.setAttribute("aria-invalid",okPw?"false":"true"),errEmail.setAttribute("data-show",okEmail?"false":"true"),errPw.setAttribute("data-show",okPw?"false":"true")});var toggle=document.getElementById("l02-toggle"),eye=document.getElementById("l02-eye");toggle.addEventListener("click",function(){var show=pw.type==="password";pw.type=show?"text":"password",toggle.setAttribute("aria-label",show?"Masquer le mot de passe":"Afficher le mot de passe"),eye.innerHTML=show?'<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.6 21.6 0 0 1 5.06-6.06M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.6 21.6 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>':'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/>'}),document.getElementById("l02-google").addEventListener("click",function(e){e.preventDefault()})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de connexion autonome (HTML/CSS/JS vanilla, sans dépendance) porté du registre shadcn/blocks.so. Il doit contenir un champ email et un champ mot de passe réellement fonctionnels, avec un bouton d'affichage/masquage du mot de passe (icône œil qui bascule entre type="password" et type="text"), une validation visuelle au submit (message d'erreur par champ, aria-invalid, e.preventDefault(), pas de vrai backend), un séparateur « ou avec », puis un bouton « Continuer avec Google » avec le vrai logo Google multicolore en SVG inline. Ajoute le texte de bas de page (conditions d'utilisation, politique de confidentialité) et respecte le thème clair/sombre automatique. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-login-02-p2.txt

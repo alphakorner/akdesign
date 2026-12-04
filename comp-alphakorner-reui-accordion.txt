@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Accordéon FAQ — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-accordion-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Accordéon FAQ
 # id : AlphaKorner/reui-accordion
 # catégorie : onglets
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant accordéon autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/reui. Il doit gérer : un mode d'ouverture single (un seul panneau ouvert) ou multiple, une icône de bascule au choix (chevron qui tourne de 180° ou icône plus/minus qui s'échange), l'ouverture/fermeture animée en hauteur (transition sur max-height calculée depuis scrollHeight, pas de saut), la navigation clavier (flèches haut/bas, Home, End) entre les en-têtes, un état désactivé par item (aria-disabled, pointer-events none, opacité réduite), et une variante bordée en carte avec séparateurs internes. Prévoit aussi une composition avec avatar + badge de rôle dans l'en-tête d'un item (cas d'usage liste de membres). Respecte l'accessibilité (aria-expanded, role region, focus visible) et prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -48,63 +56,5 @@
 <span>Intégration API</span>
 <span class="cn-accordion-trigger-icon icon-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
 <span class="cn-accordion-trigger-icon icon-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
-<span class="cn-accordion-trigger-icon icon-minus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></span>
-</button>
-<div class="cn-accordion-content"><div class="cn-accordion-content-inner">Connectez vos outils via notre API REST et nos connecteurs prêts à l'emploi.</div></div>
-</div>
-<div class="cn-accordion-item" data-open="false" data-disabled="true">
-<button class="cn-accordion-trigger" aria-expanded="false" disabled>
-<span>Fonctionnalité premium (verrouillée)</span>
-<span class="cn-accordion-trigger-icon icon-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
-</button>
-<div class="cn-accordion-content"><div class="cn-accordion-content-inner">Passez à un forfait supérieur pour débloquer ce contenu.</div></div>
-</div>
-<div class="cn-accordion-item" data-open="false">
-<button class="cn-accordion-trigger" aria-expanded="false">
-<span>Collaboration d'équipe</span>
-<span class="cn-accordion-trigger-icon icon-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
-<span class="cn-accordion-trigger-icon icon-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
-<span class="cn-accordion-trigger-icon icon-minus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></span>
-</button>
-<div class="cn-accordion-content"><div class="cn-accordion-content-inner">Invitez des membres, attribuez des rôles, travaillez en temps réel.</div></div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Cas d'usage notable — liste de membres (avatar + badge dans l'en-tête)</h2>
-<div class="reui-panel">
-<div class="cn-accordion" id="team-accordion">
-<div class="cn-accordion-item" style="border:none;" data-open="true">
-<button class="cn-accordion-trigger" aria-expanded="true" style="align-items:center;">
-<span style="display:flex;align-items:center;gap:10px;">
-<img class="acc-avatar" src="https://i.pravatar.cc/64?img=12" alt="">
-<span style="font-weight:600;">Alex Johnson</span>
-<span class="acc-badge success">Admin</span>
-</span>
-<span class="cn-accordion-trigger-icon icon-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
-</button>
-<div class="cn-accordion-content"><div class="cn-accordion-content-inner" style="padding-left:42px;">Accès administratif complet : facturation, utilisateurs, sécurité.</div></div>
-</div>
-<div class="cn-accordion-item" style="border:none;" data-open="false">
-<button class="cn-accordion-trigger" aria-expanded="false" style="align-items:center;">
-<span style="display:flex;align-items:center;gap:10px;">
-<img class="acc-avatar" src="https://i.pravatar.cc/64?img=45" alt="">
-<span style="font-weight:600;">Sarah Chen</span>
-<span class="acc-badge">Lecture seule</span>
-</span>
-<span class="cn-accordion-trigger-icon icon-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
-</button>
-<div class="cn-accordion-content"><div class="cn-accordion-content-inner" style="padding-left:42px;">Accès en lecture seule aux projets et rapports.</div></div>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";function initAccordion(root){var items=Array.prototype.slice.call(root.querySelectorAll(".cn-accordion-item"));function setOpen(item,open){item.setAttribute("data-open",open?"true":"false");var btn=item.querySelector(".cn-accordion-trigger");btn.setAttribute("aria-expanded",open?"true":"false");var content=item.querySelector(".cn-accordion-content"),inner=content.querySelector(".cn-accordion-content-inner");content.style.height=open?inner.scrollHeight+"px":"0px"}items.forEach(function(item){var btn=item.querySelector(".cn-accordion-trigger");btn.disabled||(btn.addEventListener("click",function(){var isOpen=item.getAttribute("data-open")==="true",mode=root.getAttribute("data-mode")||"single";mode==="single"&&!isOpen&&items.forEach(function(other){other!==item&&setOpen(other,!1)}),setOpen(item,!isOpen)}),btn.addEventListener("keydown",function(e){var idx=items.indexOf(item);if(e.key==="ArrowDown"){e.preventDefault();var n=items[(idx+1)%items.length];n.querySelector(".cn-accordion-trigger").focus()}if(e.key==="ArrowUp"){e.preventDefault();var p=items[(idx-1+items.length)%items.length];p.querySelector(".cn-accordion-trigger").focus()}e.key==="Home"&&(e.preventDefault(),items[0].querySelector(".cn-accordion-trigger").focus()),e.key==="End"&&(e.preventDefault(),items[items.length-1].querySelector(".cn-accordion-trigger").focus())}),setOpen(item,item.getAttribute("data-open")==="true"))})}var live=document.getElementById("live-accordion");live.setAttribute("data-mode","single"),initAccordion(live),initAccordion(document.getElementById("team-accordion")),document.getElementById("ctl-mode").addEventListener("change",function(){live.setAttribute("data-mode",this.value)}),document.getElementById("ctl-icon").addEventListener("change",function(){live.classList.toggle("icon-plusminus",this.value==="plusminus")}),document.getElementById("ctl-border").addEventListener("change",function(){live.classList.toggle("bordered",this.checked),live.querySelectorAll(".cn-accordion-content").forEach(function(c){var inner=c.querySelector(".cn-accordion-content-inner"),item=c.closest(".cn-accordion-item");item.getAttribute("data-open")==="true"&&(c.style.height=inner.scrollHeight+"px")})}),window.addEventListener("resize",function(){document.querySelectorAll(".cn-accordion-item[data-open='true']").forEach(function(item){var content=item.querySelector(".cn-accordion-content");content.style.height=content.querySelector(".cn-accordion-content-inner").scrollHeight+"px"})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant accordéon autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/reui. Il doit gérer : un mode d'ouverture single (un seul panneau ouvert) ou multiple, une icône de bascule au choix (chevron qui tourne de 180° ou icône plus/minus qui s'échange), l'ouverture/fermeture animée en hauteur (transition sur max-height calculée depuis scrollHeight, pas de saut), la navigation clavier (flèches haut/bas, Home, End) entre les en-têtes, un état désactivé par item (aria-disabled, pointer-events none, opacité réduite), et une variante bordée en carte avec séparateurs internes. Prévoit aussi une composition avec avatar + badge de rôle dans l'en-tête d'un item (cas d'usage liste de membres). Respecte l'accessibilité (aria-expanded, role region, focus visible) et prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-accordion-p2.txt

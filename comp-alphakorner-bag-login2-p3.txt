@@ -1,0 +1,99 @@
+# AK DESIGN — COMPOSANT Inscription/connexion animée avec bascule — PARTIE 3/4 (suite directe de comp-alphakorner-bag-login2-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-bag-login2-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+tion:1.4s}}
+</style></head>
+<body>
+<div class="ak-login2-wrap">
+<!-- Success state -->
+<div class="ak-login2-success" id="ak-login2-success" hidden>
+<div class="ak-login2-check-circle">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+</div>
+<h1>Vérifiez votre email</h1>
+<p>Nous avons envoyé un lien de confirmation à <strong id="ak-login2-success-email"></strong>. Ouvrez-le pour terminer la création de votre compte.</p>
+<button class="ak-login2-diff-email" id="ak-login2-diff-email" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+Utiliser un autre email
+</button>
+</div>
+<!-- Form state -->
+<div class="ak-login2-form-state" id="ak-login2-form-state">
+<div class="ak-login2-brand">
+<svg viewBox="0 0 34 34" aria-hidden="true">
+<rect width="34" height="34" rx="9" fill="var(--ak-fg)"/>
+<path d="M10 22 17 10l7 12" stroke="var(--ak-bg)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<div class="ak-login2-heading-wrap" id="ak-login2-heading">
+<h1 id="ak-login2-title">Créez votre compte gratuit</h1>
+<p id="ak-login2-subtext">Créez votre compte gratuit pour commencer. Aucune carte bancaire requise.</p>
+</div>
+<button type="button" class="ak-login2-google" id="ak-login2-google-btn">
+<span id="ak-login2-google-icon-wrap">
+<svg viewBox="0 0 48 48" aria-hidden="true" width="16" height="16">
+<path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12s5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
+<path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
+<path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
+<path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571l0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
+</svg>
+</span>
+Continuer avec Google
+</button>
+<div class="ak-login2-sep"><span class="line"></span><span class="txt">ou</span><span class="line"></span></div>
+<form id="ak-login2-form" novalidate>
+<div class="ak-login2-shake-wrap" id="ak-login2-shake-wrap">
+<div>
+<label for="ak-login2-email" class="ak-login2-sr-only">Adresse email</label>
+<input
+id="ak-login2-email"
+type="email"
+placeholder="vous@exemple.com"
+class="ak-login2-input"
+autocomplete="email"
+>
+</div>
+<div class="ak-login2-pw-block" id="ak-login2-pw-block" hidden>
+<div class="ak-login2-pw-wrap">
+<label for="ak-login2-password" class="ak-login2-sr-only">Mot de passe</label>
+<input
+id="ak-login2-password"
+type="password"
+placeholder="Mot de passe"
+class="ak-login2-input"
+autocomplete="current-password"
+>
+<button type="button" class="ak-login2-eye" id="ak-login2-toggle-pw" tabindex="-1" aria-label="Afficher le mot de passe">
+<svg id="ak-login2-eye-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+<svg id="ak-login2-eye-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+</button>
+</div>
+<button type="button" class="ak-login2-forgot" id="ak-login2-forgot">Mot de passe oublié ?</button>
+</div>
+</div>
+<p class="ak-login2-email-error" id="ak-login2-email-error" hidden>Saisissez une adresse email valide.</p>
+<button type="submit" class="ak-login2-submit" id="ak-login2-submit">
+<span id="ak-login2-submit-label">Continuer</span>
+</button>
+</form>
+<p class="ak-login2-legal">
+En continuant, vous acceptez nos <a href="#" data-demo-link="Conditions d'utilisation">Conditions d'utilisation</a> et notre <a href="#" data-demo-link="Politique de confidentialité">Politique de confidentialité</a>.
+</p>
+<p class="ak-login2-switch">
+<span id="ak-login2-prompt">Vous n'avez pas de compte ?</span>
+<button type="button" id="ak-login2-switch-btn">Se connecter</button>
+</p>
+<div class="ak-login2-trust">
+<p>Utilisé par des équipes chez</p>
+<div class="ak-login2-trust-list">
+<span style="animation-delay:0s">Headspace</span>
+<span style="animation-delay:.05s">Airbnb</span>
+<span style="animation-delay:.1s">Revolut</span>
+<span style="animation-delay:.15s">Duolingo</span>
+</div>
+</div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-bag-login2-p4.txt

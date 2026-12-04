@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Cartes empilées au scroll — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-box-stack-sticky-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Cartes empilées au scroll
 # id : AlphaKorner/box-stack-sticky
 # catégorie : conteneurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une section en deux colonnes : à gauche un titre collant (position:sticky) avec surtitre, texte et indicateur de progression en pilules (active élargie en dégradé violet #a78bfa → cyan #22d3ee) ; à droite une liste ordonnée de 4 cartes position:sticky avec top = 88px + index × 22px, hauteur min(400px,70vh), rayon 28px, fonds en dégradés saturés (violet, cyan, orange, vert), reflet radial, numéro « 01 / 04 », icône SVG dans un carré glass, titre, texte et tags. Au scroll (rAF), chaque carte calcule son recouvrement par les suivantes et applique scale(1 − 0,05 × profondeur) depuis le haut et brightness(1 − 0,18 × profondeur). Une colonne sous 860px. reduced-motion désactive la mise à l'échelle. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -49,11 +57,5 @@
 <a class="ak-bxk__link" href="#ak-bxk-t">Planifier un appel <span aria-hidden="true">→</span></a>
 </li>
 </ol>
-</section><script>(function(){var cards=[].slice.call(document.querySelectorAll(".ak-bxk__card")),dots=[].slice.call(document.querySelectorAll(".ak-bxk__dots li")),reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches,raf=0;function update(){raf=0,cards.forEach(function(c,i){for(var depth=0,j=i+1;j<cards.length;j++){var a=cards[i].getBoundingClientRect(),b=cards[j].getBoundingClientRect(),p=1-Math.max(0,Math.min(1,(b.top-a.top)/a.height));depth+=p}reduce||(c.style.setProperty("--s",(1-depth*.05).toFixed(4)),c.style.setProperty("--b",(1-depth*.18).toFixed(3)))});var idx=0;cards.forEach(function(c,i){c.getBoundingClientRect().top<innerHeight*.6&&(idx=i)}),dots.forEach(function(d,i){d.classList.toggle("is-on",i===idx)})}function req(){raf||(raf=requestAnimationFrame(update))}addEventListener("scroll",req,{passive:!0}),addEventListener("resize",req),update()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une section en deux colonnes : à gauche un titre collant (position:sticky) avec surtitre, texte et indicateur de progression en pilules (active élargie en dégradé violet #a78bfa → cyan #22d3ee) ; à droite une liste ordonnée de 4 cartes position:sticky avec top = 88px + index × 22px, hauteur min(400px,70vh), rayon 28px, fonds en dégradés saturés (violet, cyan, orange, vert), reflet radial, numéro « 01 / 04 », icône SVG dans un carré glass, titre, texte et tags. Au scroll (rAF), chaque carte calcule son recouvrement par les suivantes et applique scale(1 − 0,05 × profondeur) depuis le haut et brightness(1 − 0,18 × profondeur). Une colonne sous 860px. reduced-motion désactive la mise à l'échelle. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-box-stack-sticky-p2.txt

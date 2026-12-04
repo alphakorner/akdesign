@@ -1,0 +1,40 @@
+# AK DESIGN — COMPOSANT Theme Toggle — PARTIE 2/2 (suite directe de comp-alphakorner-uselayouts-theme-toggle.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="usl-knob" data-toggle-button><div class="usl-dots"><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div></div></div>
+</div>
+</div>
+<span>Compact</span>
+</div>
+</div>
+<div class="reui-panel">
+<div class="reui-mini-label">Moyen</div>
+<div class="usl-label-row">
+<div class="usl-switch usl-sz-md usl-switch-mini" data-on="1">
+<div class="usl-track usl-track-mini" data-on="1">
+<input class="usl-input" type="checkbox" checked aria-label="Interrupteur moyen">
+<div class="usl-knob" data-toggle-button><div class="usl-dots"><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div></div></div>
+</div>
+</div>
+<span>Activé par défaut</span>
+</div>
+</div>
+<div class="reui-panel">
+<div class="reui-mini-label">Grand</div>
+<div class="usl-label-row">
+<div class="usl-switch usl-sz-lg usl-switch-mini" data-on="0">
+<div class="usl-track usl-track-mini" data-on="0">
+<input class="usl-input" type="checkbox" aria-label="Interrupteur grand">
+<div class="usl-knob" data-toggle-button><div class="usl-dots"><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div></div></div>
+</div>
+</div>
+<span>Démonstratif</span>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";function wire(switchEl,onToggleOn){var track=switchEl.querySelector(".usl-track"),input=switchEl.querySelector(".usl-input");function sync(on){switchEl.setAttribute("data-on",on?"1":"0"),track.setAttribute("data-on",on?"1":"0"),onToggleOn&&onToggleOn(on)}input.addEventListener("change",function(){sync(input.checked)}),sync(input.checked)}var STORAGE_KEY="usl-theme-toggle-demo",mainSwitch=document.getElementById("usl-switch-main"),mainInput=document.getElementById("usl-input-main"),caption=document.getElementById("usl-caption-main");function applyTheme(dark){document.documentElement.setAttribute("data-theme",dark?"dark":"light");try{localStorage.setItem(STORAGE_KEY,dark?"dark":"light")}catch{}caption.textContent=dark?"Th\xE8me sombre actif":"Th\xE8me clair actif"}var saved=null;try{saved=localStorage.getItem(STORAGE_KEY)}catch{}var prefersDark=saved?saved==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;mainInput.checked=prefersDark,applyTheme(prefersDark),wire(mainSwitch,applyTheme),document.querySelectorAll(".usl-switch-mini").forEach(function(el){wire(el)})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

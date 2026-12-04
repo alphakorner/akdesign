@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Menu radial circulaire — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-menu-radial-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Menu radial circulaire
 # id : AlphaKorner/menu-radial
 # catégorie : navigation
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un bouton central de 76px en dégradé #ff5f8f→#ffb86b avec anneau pulsant. Au clic, l'icône + pivote de 135° et six boutons ronds en verre (58px, rgba(255,255,255,.07), blur 10px) se déploient sur un cercle de 128px de rayon, positionnés par rotate/translate/rotate, avec ressort cubic-bezier(.34,1.56,.64,1) décalé de 40 ms chacun. Derrière, un anneau SVG sombre apparaît en tournant ; un arc de 60° en dégradé pivote (transform) sous l'élément survolé, qui s'écarte, grossit à 1,12 et se remplit du dégradé ; son nom s'affiche en pastille sous le bouton central. Clavier : ↓ ou → ouvre, flèches pour tourner, Échap ferme, clic extérieur ferme. Statut aria-live après action. Mobile : rayon 108px. prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -33,19 +41,5 @@
 <li role="none"><button class="ak-rd-item" role="menuitem" style="--i:2" aria-label="Tâche" tabindex="-1"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></button></li>
 <li role="none"><button class="ak-rd-item" role="menuitem" style="--i:3" aria-label="Événement" tabindex="-1"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></li>
 <li role="none"><button class="ak-rd-item" role="menuitem" style="--i:4" aria-label="Message vocal" tabindex="-1"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></li>
-<li role="none"><button class="ak-rd-item" role="menuitem" style="--i:5" aria-label="Lien" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></li>
-</ul>
-<button class="ak-rd-fab" id="ak-rd-fab" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="ak-rd-menu" aria-label="Ouvrir les actions rapides">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-</button>
-<span class="ak-rd-label" id="ak-rd-label" aria-hidden="true"></span>
-</div>
-<p class="ak-rd-status" id="ak-rd-status" role="status" aria-live="polite"></p>
-</main><script>(function(){var rd=document.getElementById("ak-rd"),fab=document.getElementById("ak-rd-fab"),hl=document.getElementById("ak-rd-hl"),label=document.getElementById("ak-rd-label"),status=document.getElementById("ak-rd-status"),items=[].slice.call(rd.querySelectorAll(".ak-rd-item")),n=items.length;function set(o,focus){rd.classList.toggle("is-open",o),fab.setAttribute("aria-expanded",o),fab.setAttribute("aria-label",o?"Fermer les actions rapides":"Ouvrir les actions rapides"),items.forEach(function(b){b.tabIndex=o?0:-1}),o||rd.classList.remove("has-hot"),o&&focus&&setTimeout(function(){items[0].focus()},120)}function hot(i){rd.classList.add("has-hot"),label.textContent=items[i].getAttribute("aria-label"),hl.style.transform="rotate("+(i*360/n-90-180/n)+"deg)"}fab.addEventListener("click",function(){set(!rd.classList.contains("is-open"),!1)}),fab.addEventListener("keydown",function(e){(e.key==="ArrowDown"||e.key==="ArrowRight")&&!rd.classList.contains("is-open")&&(e.preventDefault(),set(!0,!0))}),items.forEach(function(b,i){b.addEventListener("mouseenter",function(){hot(i)}),b.addEventListener("focus",function(){hot(i)}),b.addEventListener("mouseleave",function(){document.activeElement!==b&&rd.classList.remove("has-hot")}),b.addEventListener("click",function(){status.textContent="\xAB "+b.getAttribute("aria-label")+" \xBB cr\xE9\xE9(e) \u2713",set(!1),fab.focus()}),b.addEventListener("keydown",function(e){e.key==="ArrowRight"||e.key==="ArrowDown"?(e.preventDefault(),items[(i+1)%n].focus()):(e.key==="ArrowLeft"||e.key==="ArrowUp")&&(e.preventDefault(),items[(i-1+n)%n].focus())})}),document.addEventListener("keydown",function(e){e.key==="Escape"&&rd.classList.contains("is-open")&&(set(!1),fab.focus())}),document.addEventListener("pointerdown",function(e){rd.contains(e.target)||set(!1)}),setTimeout(function(){set(!0),setTimeout(function(){rd.matches(":hover")||hot(2)},700)},500)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un bouton central de 76px en dégradé #ff5f8f→#ffb86b avec anneau pulsant. Au clic, l'icône + pivote de 135° et six boutons ronds en verre (58px, rgba(255,255,255,.07), blur 10px) se déploient sur un cercle de 128px de rayon, positionnés par rotate/translate/rotate, avec ressort cubic-bezier(.34,1.56,.64,1) décalé de 40 ms chacun. Derrière, un anneau SVG sombre apparaît en tournant ; un arc de 60° en dégradé pivote (transform) sous l'élément survolé, qui s'écarte, grossit à 1,12 et se remplit du dégradé ; son nom s'affiche en pastille sous le bouton central. Clavier : ↓ ou → ouvre, flèches pour tourner, Échap ferme, clic extérieur ferme. Statut aria-live après action. Mobile : rayon 108px. prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-menu-radial-p2.txt

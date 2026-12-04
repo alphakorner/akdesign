@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Login Full Page with Icons — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-login-07-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Login Full Page with Icons
 # id : AlphaKorner/blocks-login-07
 # catégorie : formulaires
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de connexion pleine page autonome (HTML/CSS/JS vanilla, sans dépendance) porté du registre shadcn/blocks.so, en mise en page à deux colonnes sur desktop (colonne décorative masquée sous 760px, une seule colonne formulaire en mobile). La colonne décorative est un dégradé sombre avec des formes géométriques CSS superposées (cercles semi-transparents), un en-tête logo + nom de marque, un titre accrocheur, et une liste de 3 fonctionnalités avec icônes SVG inline. La colonne formulaire contient : bouton Google (logo multicolore fidèle) en tête, séparateur, champ email avec icône enveloppe intégrée, champ mot de passe avec icône cadenas et bascule afficher/masquer par icône œil, lien « mot de passe oublié », case « se souvenir de moi », bouton de connexion avec icône flèche, et lien d'inscription. Validation visuelle complète au submit (erreurs par champ, aria-invalid, e.preventDefault(), pas de vrai backend). Respecte le thème clair/sombre automatique et prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -23,90 +31,5 @@
 </div>
 <div class="reui-section">
 <h2>Aperçu</h2>
-<p class="reui-section-desc">Colonne décorative masquée sous 760px ; formulaire avec icônes en tête de champ et bascule mot de passe.</p>
-<div class="reui-panel">
-<div class="blk-split">
-<div class="blk-illustration">
-<span class="blk-shape s1" aria-hidden="true"></span>
-<span class="blk-shape s2" aria-hidden="true"></span>
-<span class="blk-shape s3" aria-hidden="true"></span>
-<div class="blk-illustration-head">
-<svg width="20" height="24" viewBox="0 0 40 48" fill="currentColor" aria-hidden="true"><path d="m25.0887 5.05386-3.933-1.05386-3.3145 12.3696-2.9923-11.16736-3.9331 1.05386 3.233 12.0655-8.05262-8.0526-2.87919 2.8792 8.83271 8.8328-10.99975-2.9474-1.05385625 3.933 12.01860625 3.2204c-.1376-.5935-.2104-1.2119-.2104-1.8473 0-4.4976 3.646-8.1436 8.1437-8.1436 4.4976 0 8.1436 3.646 8.1436 8.1436 0 .6313-.0719 1.2459-.2078 1.8359l10.9227 2.9267 1.0538-3.933-12.0664-3.2332 11.0005-2.9476-1.0539-3.933-12.0659 3.233 8.0526-8.0526-2.8792-2.87916-8.7102 8.71026z"/><path d="m27.8723 26.2214c-.3372 1.4256-1.0491 2.7063-2.0259 3.7324l7.913 7.9131 2.8792-2.8792z"/><path d="m25.7665 30.0366c-.9886 1.0097-2.2379 1.7632-3.6389 2.1515l2.8794 10.746 3.933-1.0539z"/><path d="m21.9807 32.2274c-.65.1671-1.3313.2559-2.0334.2559-.7522 0-1.4806-.102-2.1721-.2929l-2.882 10.7558 3.933 1.0538z"/><path d="m17.6361 32.1507c-1.3796-.4076-2.6067-1.1707-3.5751-2.1833l-7.9325 7.9325 2.87919 2.8792z"/><path d="m13.9956 29.8973c-.9518-1.019-1.6451-2.2826-1.9751-3.6862l-10.95836 2.9363 1.05385 3.933z"/></svg>
-Acme
-</div>
-<div class="blk-illustration-body">
-<h2>Votre tableau de bord vous attend</h2>
-<p>Retrouvez vos projets, réglages et statistiques en un seul endroit sécurisé.</p>
-<div class="blk-feat">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>
-<span>Connexion sécurisée et chiffrée de bout en bout</span>
-</div>
-<div class="blk-feat">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
-<span>Statistiques en temps réel sur vos projets</span>
-</div>
-<div class="blk-feat">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-<span>Collaboration d'équipe en temps réel</span>
-</div>
-</div>
-<div class="blk-illustration-foot">© Acme Inc.</div>
-</div>
-<div class="blk-formside">
-<div class="blk-form-inner">
-<div class="blk-logo-center">
-<svg width="36" height="43" viewBox="0 0 40 48" fill="currentColor" aria-hidden="true"><path d="m25.0887 5.05386-3.933-1.05386-3.3145 12.3696-2.9923-11.16736-3.9331 1.05386 3.233 12.0655-8.05262-8.0526-2.87919 2.8792 8.83271 8.8328-10.99975-2.9474-1.05385625 3.933 12.01860625 3.2204c-.1376-.5935-.2104-1.2119-.2104-1.8473 0-4.4976 3.646-8.1436 8.1437-8.1436 4.4976 0 8.1436 3.646 8.1436 8.1436 0 .6313-.0719 1.2459-.2078 1.8359l10.9227 2.9267 1.0538-3.933-12.0664-3.2332 11.0005-2.9476-1.0539-3.933-12.0659 3.233 8.0526-8.0526-2.8792-2.87916-8.7102 8.71026z"/><path d="m27.8723 26.2214c-.3372 1.4256-1.0491 2.7063-2.0259 3.7324l7.913 7.9131 2.8792-2.8792z"/><path d="m25.7665 30.0366c-.9886 1.0097-2.2379 1.7632-3.6389 2.1515l2.8794 10.746 3.933-1.0539z"/><path d="m21.9807 32.2274c-.65.1671-1.3313.2559-2.0334.2559-.7522 0-1.4806-.102-2.1721-.2929l-2.882 10.7558 3.933 1.0538z"/><path d="m17.6361 32.1507c-1.3796-.4076-2.6067-1.1707-3.5751-2.1833l-7.9325 7.9325 2.87919 2.8792z"/><path d="m13.9956 29.8973c-.9518-1.019-1.6451-2.2826-1.9751-3.6862l-10.95836 2.9363 1.05385 3.933z"/></svg>
-</div>
-<h1 class="blk-h">Bon retour</h1>
-<p class="blk-sub">Connectez-vous pour accéder à votre tableau de bord, vos réglages et vos projets.</p>
-<a class="blk-btn blk-btn-outline" href="#" id="l07-google" style="margin-bottom:18px;">
-<svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.9 32.6 29.4 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.1 8.1 3l6-6C34.5 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15.1 18.9 12 24 12c3.1 0 5.9 1.1 8.1 3l6-6C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.7 13.5-4.7l-6.2-5.2C29.3 35.9 26.7 36.8 24 36.8c-5.2 0-9.6-3.3-11.3-8l-6.6 5.1C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1.1 3.1-3.4 5.6-6.3 7.1l6.2 5.2C39.6 36.8 44 31.1 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
-<span>Se connecter avec Google</span>
-</a>
-<div class="blk-sep"><span>ou se connecter par email</span></div>
-<form id="l07-form" novalidate>
-<div class="blk-field">
-<label class="blk-label" for="l07-email">Email</label>
-<div class="blk-relative">
-<span class="blk-icon-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
-<input class="blk-input" id="l07-email" type="email" placeholder="brice@alpha-korner.com">
-</div>
-<p class="blk-err" id="l07-err-email">Email invalide.</p>
-</div>
-<div class="blk-field">
-<div class="blk-row-between">
-<label class="blk-label" for="l07-pw" style="margin-bottom:0;">Mot de passe</label>
-<a href="#">Mot de passe oublié ?</a>
-</div>
-<div class="blk-relative">
-<span class="blk-icon-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-<input class="blk-input" id="l07-pw" type="password" placeholder="Votre mot de passe" style="padding-right:32px;">
-<button class="blk-pw-toggle" type="button" id="l07-toggle" aria-label="Afficher le mot de passe">
-<svg id="l07-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
-</button>
-</div>
-<p class="blk-err" id="l07-err-pw">Mot de passe requis.</p>
-</div>
-<div class="blk-check-row">
-<input class="blk-checkbox" id="l07-remember" type="checkbox">
-<label for="l07-remember">Se souvenir de moi 30 jours</label>
-</div>
-<button class="blk-btn" type="submit">
-<span>Se connecter</span>
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-</button>
-</form>
-<p class="blk-foot">Pas de compte ? <a href="#">Créer un compte</a></p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";function isValidEmail(v){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}document.getElementById("l07-form").addEventListener("submit",function(e){e.preventDefault();var email=document.getElementById("l07-email"),pw=document.getElementById("l07-pw"),okEmail=isValidEmail(email.value.trim()),okPw=pw.value.length>0;email.setAttribute("aria-invalid",okEmail?"false":"true"),pw.setAttribute("aria-invalid",okPw?"false":"true"),document.getElementById("l07-err-email").setAttribute("data-show",okEmail?"false":"true"),document.getElementById("l07-err-pw").setAttribute("data-show",okPw?"false":"true")});var toggle=document.getElementById("l07-toggle"),eye=document.getElementById("l07-eye"),pwInput=document.getElementById("l07-pw");toggle.addEventListener("click",function(){var show=pwInput.type==="password";pwInput.type=show?"text":"password",toggle.setAttribute("aria-label",show?"Masquer le mot de passe":"Afficher le mot de passe"),eye.innerHTML=show?'<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.6 21.6 0 0 1 5.06-6.06M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.6 21.6 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>':'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/>'}),document.getElementById("l07-google").addEventListener("click",function(e){e.preventDefault()})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de connexion pleine page autonome (HTML/CSS/JS vanilla, sans dépendance) porté du registre shadcn/blocks.so, en mise en page à deux colonnes sur desktop (colonne décorative masquée sous 760px, une seule colonne formulaire en mobile). La colonne décorative est un dégradé sombre avec des formes géométriques CSS superposées (cercles semi-transparents), un en-tête logo + nom de marque, un titre accrocheur, et une liste de 3 fonctionnalités avec icônes SVG inline. La colonne formulaire contient : bouton Google (logo multicolore fidèle) en tête, séparateur, champ email avec icône enveloppe intégrée, champ mot de passe avec icône cadenas et bascule afficher/masquer par icône œil, lien « mot de passe oublié », case « se souvenir de moi », bouton de connexion avec icône flèche, et lien d'inscription. Validation visuelle complète au submit (erreurs par champ, aria-invalid, e.preventDefault(), pas de vrai backend). Respecte le thème clair/sombre automatique et prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-login-07-p2.txt

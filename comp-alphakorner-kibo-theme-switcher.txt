@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Sélecteur de thème — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-theme-switcher-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Sélecteur de thème
 # id : AlphaKorner/kibo-theme-switcher
 # catégorie : selecteurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant sélecteur de thème autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré de kibo-ui : un contrôle segmenté à 3 icônes (soleil pour clair, lune pour sombre, moniteur pour système) dans une pilule arrondie, avec un fond qui glisse en animation derrière l'icône active (transition fluide type spring). Au clic sur une icône, le composant doit réellement changer l'attribut data-theme sur la balise html de la page, basculant effectivement toute la page entre des variables CSS claires et sombres définies dans :root et :root[data-theme="dark"] plus une media query prefers-color-scheme pour le mode système. Le choix doit être mémorisé en localStorage et restauré au chargement de la page. Respecte prefers-reduced-motion en coupant l'animation du fond glissant. Ajoute quelques cartes d'exemple montrant où placer ce composant (barre de navigation, page de paramètres, pied de page). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -63,11 +71,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var STORAGE_KEY="akdesign-theme-switcher-demo",root=document.documentElement,switcherEl=document.getElementById("theme-switcher"),thumb=document.getElementById("ts-thumb"),label=document.getElementById("theme-label"),buttons=Array.prototype.slice.call(switcherEl.querySelectorAll("button")),order=["system","light","dark"],labels={system:"syst\xE8me",light:"clair",dark:"sombre"};function apply(theme){theme==="system"?root.removeAttribute("data-theme"):root.setAttribute("data-theme",theme),buttons.forEach(function(b){b.classList.toggle("kib-active",b.getAttribute("data-theme-choice")===theme)});var idx=order.indexOf(theme);thumb.style.transform="translateX("+idx*30+"px)",label.textContent=labels[theme];try{localStorage.setItem(STORAGE_KEY,theme)}catch{}}buttons.forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-theme-choice"))})});var initial="system";try{var saved=localStorage.getItem(STORAGE_KEY);saved&&order.indexOf(saved)>-1&&(initial=saved)}catch{}apply(initial)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant sélecteur de thème autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré de kibo-ui : un contrôle segmenté à 3 icônes (soleil pour clair, lune pour sombre, moniteur pour système) dans une pilule arrondie, avec un fond qui glisse en animation derrière l'icône active (transition fluide type spring). Au clic sur une icône, le composant doit réellement changer l'attribut data-theme sur la balise html de la page, basculant effectivement toute la page entre des variables CSS claires et sombres définies dans :root et :root[data-theme="dark"] plus une media query prefers-color-scheme pour le mode système. Le choix doit être mémorisé en localStorage et restauré au chargement de la page. Respecte prefers-reduced-motion en coupant l'animation du fond glissant. Ajoute quelques cartes d'exemple montrant où placer ce composant (barre de navigation, page de paramètres, pied de page). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-theme-switcher-p2.txt

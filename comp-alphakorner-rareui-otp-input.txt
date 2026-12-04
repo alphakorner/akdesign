@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Saisie de code OTP — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-otp-input-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Saisie de code OTP
 # id : AlphaKorner/rareui-otp-input
 # catégorie : formulaires
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de saisie de code OTP autonome en HTML/CSS/JS vanilla, sans dépendance. Chaque case doit afficher son caractère avec une animation de « roulement » vertical (le caractère entre par le bas et sort par le haut/bas selon qu'on tape ou qu'on efface), un curseur clignotant qui glisse horizontalement pour indiquer la case active, la navigation clavier complète (flèches gauche/droite, retour arrière qui efface la case courante ou recule sur une case vide), le collage ou l'autofill SMS qui remplit plusieurs cases d'un coup, un clic qui recentre toujours sur la première case vide pour garder un code contigu, 3 tailles (sm/md/lg), un mode masqué façon mot de passe, un type de caractères (chiffres, lettres, ou les deux), un état de succès qui dessine un anneau vert autour de chaque case en séquence, et un état d'erreur qui secoue légèrement l'ensemble du champ. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -36,45 +44,5 @@
 <div class="reui-control"><label>Statut</label>
 <select id="otp-status"><option value="idle" selected>idle</option><option value="success">success</option><option value="error">error</option></select>
 </div>
-<label class="reui-control chk"><input type="checkbox" id="otp-mask"> Masquer (mot de passe)</label>
-</div>
-<div class="reui-panel" style="display:flex;justify-content:center;">
-<div id="otp-mount"></div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Cas d'usage</h2>
-<div class="reui-grid-3" id="cas-usage-grid">
-<div class="reui-variant-block" data-variant-name="Succès (anneau tracé)"><div class="reui-mini-label">Succès (anneau tracé)</div>
-<div class="reui-variant-demo"><div id="otp-mount-success"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Succès</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Erreur (secousse)"><div class="reui-mini-label">Erreur (secousse)</div>
-<div class="reui-variant-demo"><div id="otp-mount-error"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Erreur</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Code masqué"><div class="reui-mini-label">Code masqué</div>
-<div class="reui-variant-demo"><div id="otp-mount-mask"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Masqué</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div><script>(function(){"use strict";var PATTERNS={numbers:/^[0-9]$/,letters:/^[a-zA-Z]$/,both:/^[a-zA-Z0-9]$/},SIZES={sm:{px:40,radius:10},md:{px:48,radius:12},lg:{px:56,radius:16}},reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function toSlots(code,length){for(var out=[],i=0;i<length;i++)out.push(code[i]||"");return out}function createOtp(target,opts){var length=opts.length||6,type=opts.type||"numbers",size=opts.size||"md",status=opts.status||"idle",mask=!!opts.mask,onComplete=opts.onComplete||function(){},slots=toSlots(opts.defaultValue||"",length),inputs=[],cells=[],caretIndex=null,root=document.createElement("div");root.className="rui-otp",root.setAttribute("data-status",status);var row=document.createElement("div");row.className="rui-otp-row rui-otp-sz-"+size,root.appendChild(row);var caret=document.createElement("span");caret.className="rui-otp-caret",caret.style.display="none";var scale=SIZES[size];caret.style.height=Math.round(scale.px*.5)+"px";for(var i=0;i<length;i++)(function(index){var cell=document.createElement("div");cell.className="rui-otp-cell";var input=document.createElement("input");input.type=mask?"password":"text",input.className="rui-otp-slot",input.setAttribute("inputmode",type==="numbers"?"numeric":"text"),input.setAttribute("autocomplete",index===0?"one-time-code":"off"),input.setAttribute("aria-label",(type==="numbers"?"Chiffre ":"Caract\xE8re ")+(index+1)+" sur "+length),input.value=slots[index];var charLayer=document.createElement("span");charLayer.className="rui-otp-char";var charSpan=document.createElement("span");charSpan.textContent="",charLayer.appendChild(charSpan);var ringSvg=null;ringSvg=document.createElementNS("http://www.w3.org/2000/svg","svg"),ringSvg.setAttribute("viewBox","0 0 "+scale.px+" "+scale.px),ringSvg.setAttribute("class","rui-otp-ring");var rect=document.createElementNS("http://www.w3.org/2000/svg","rect");rect.setAttribute("x",1),rect.setAttribute("y",1),rect.setAttribute("width",scale.px-2),rect.setAttribute("height",scale.px-2),rect.setAttribute("rx",scale.radius-1),rect.setAttribute("fill","none"),rect.setAttribute("stroke","#34C759"),rect.setAttribute("stroke-width","2"),rect.setAttribute("pathLength","1"),ringSvg.appendChild(rect),cell.appendChild(input),cell.appendChild(charLayer),ringSvg&&cell.appendChild(ringSvg),row.appendChild(cell),inputs.push(input),cells.push(cell);function refreshChar(){var v=slots[index];charSpan.textContent=mask?v?"\u2022":"":v,charLayer.classList.toggle("is-filled",!!v)}refreshChar();function commit(){var code=slots.join("");opts.onChange&&opts.onChange(code),slots.every(Boolean)&&onComplete(code)}function setAt(idx,ch){slots[idx]=ch,refreshChar(),commit()}function focusAt(idx){var el=inputs[Math.min(Math.max(idx,0),length-1)];el.focus(),el.select(),moveCaret(idx)}function moveCaret(idx){caretIndex=idx;var c=cells[idx];caret.style.left=c.offsetLeft+c.offsetWidth/2-1+"px",caret.style.display=slots[idx]?"none":"block"}input.addEventListener("focus",function(){moveCaret(index)}),input.addEventListener("blur",function(){setTimeout(function(){row.contains(document.activeElement)||(caret.style.display="none")},0)}),input.addEventListener("pointerdown",function(e){var firstEmpty=slots.findIndex(function(s){return!s}),target2=firstEmpty===-1?index:Math.min(index,firstEmpty);target2!==index&&(e.preventDefault(),focusAt(target2))}),input.addEventListener("change",refreshChar),input.addEventListener("input",function(e){var raw=e.target.value,chars=raw.split("").filter(function(c){return PATTERNS[type].test(c)});if(!chars.length){input.value=slots[index];return}if(chars.length>1){for(var room=Math.min(chars.length,length-index),k=0;k<room;k++)setAt(index+k,chars[k]);focusAt(index+room),input.value=slots[index];return}var typed=chars[0];setAt(index,typed),input.value=typed,focusAt(index+1)}),input.addEventListener("keydown",function(e){e.key==="ArrowLeft"?(e.preventDefault(),focusAt(index-1)):e.key==="ArrowRight"?(e.preventDefault(),focusAt(index+1)):e.key==="Backspace"&&(e.preventDefault(),slots[index]?(setAt(index,""),input.value="",moveCaret(index)):index>0&&(setAt(index-1,""),inputs[index-1].value="",focusAt(index-1)))}),input.addEventListener("paste",function(e){e.preventDefault();var pasted=(e.clipboardData||window.clipboardData).getData("text").split("").filter(function(c){return PATTERNS[type].test(c)});if(pasted.length){for(var room=Math.min(pasted.length,length-index),k=0;k<room;k++)setAt(index+k,pasted[k]);inputs.forEach(function(inp,i2){inp.value=mask?inp.value:slots[i2]}),focusAt(index+room)}})})(i);return row.appendChild(caret),target.innerHTML="",target.appendChild(root),root.setStatus=function(next){status=next,root.setAttribute("data-status",status),Array.prototype.forEach.call(root.querySelectorAll(".rui-otp-ring"),function(svg){svg.classList.toggle("is-visible",status==="success")}),status==="error"&&!reduceMotion&&(row.classList.remove("is-shaking"),row.offsetWidth,row.classList.add("is-shaking"))},root.setStatus(status),root}var mount=document.getElementById("otp-mount"),lengthSel=document.getElementById("otp-length"),typeSel=document.getElementById("otp-type"),sizeSel=document.getElementById("otp-size"),statusSel=document.getElementById("otp-status"),maskChk=document.getElementById("otp-mask");function renderMain(){createOtp(mount,{length:Number(lengthSel.value),type:typeSel.value,size:sizeSel.value,status:statusSel.value,mask:maskChk.checked,defaultValue:"12"})}[lengthSel,typeSel,sizeSel,statusSel,maskChk].forEach(function(el){el.addEventListener("change",renderMain)}),renderMain(),createOtp(document.getElementById("otp-mount-success"),{length:6,status:"success",defaultValue:"482913"}),createOtp(document.getElementById("otp-mount-error"),{length:6,status:"error",defaultValue:"48"}),createOtp(document.getElementById("otp-mount-mask"),{length:4,size:"lg",mask:!0,defaultValue:"73"});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://rareui.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Rare UI</a></p>
-</div>
-</body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de saisie de code OTP autonome en HTML/CSS/JS vanilla, sans dépendance. Chaque case doit afficher son caractère avec une animation de « roulement » vertical (le caractère entre par le bas et sort par le haut/bas selon qu'on tape ou qu'on efface), un curseur clignotant qui glisse horizontalement pour indiquer la case active, la navigation clavier complète (flèches gauche/droite, retour arrière qui efface la case courante ou recule sur une case vide), le collage ou l'autofill SMS qui remplit plusieurs cases d'un coup, un clic qui recentre toujours sur la première case vide pour garder un code contigu, 3 tailles (sm/md/lg), un mode masqué façon mot de passe, un type de caractères (chiffres, lettres, ou les deux), un état de succès qui dessine un anneau vert autour de chaque case en séquence, et un état d'erreur qui secoue légèrement l'ensemble du champ. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-otp-input-p2.txt

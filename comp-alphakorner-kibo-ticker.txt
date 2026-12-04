@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Ticker de cours — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-ticker-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Ticker de cours
 # id : AlphaKorner/kibo-ticker
 # catégorie : donnees
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant « Ticker » autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré de kibo-ui pour afficher des valeurs financières (actions, cryptos) qui se mettent à jour en direct. Une liste de lignes affichant une icône ronde colorée avec les initiales du symbole, le symbole, le nom complet, le prix formaté en devise, et la variation avec une flèche (vers le haut en vert, vers le bas et retournée en rouge) et le pourcentage. Un minuteur (setInterval) fait varier aléatoirement chaque prix toutes les 1,5 seconde et la ligne concernée flashe brièvement en vert ou en rouge selon le sens de la variation (classe CSS ajoutée puis retirée). Ajoute aussi une variante bandeau horizontal continu (façon bourse en direct), qui boucle sans coupure visible. Respecte prefers-reduced-motion en coupant les mises à jour automatiques et le défilement. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -36,11 +44,5 @@
 </div>
 </div>
 </div><style>@keyframes kib-scroll{0%{transform:translate(0)}to{transform:translate(-50%)}}@media(prefers-reduced-motion:reduce){#ticker-strip{animation:none!important}}
-</style><script>(function(){"use strict";var ASSETS=[{symbol:"AKC",name:"Alpha Korner Corp",price:128.42,color:"#2563eb"},{symbol:"STRB",name:"Strasbourg Tech Fund",price:64.1,color:"#dc2626"},{symbol:"NEXA",name:"Nex Alpha Holdings",price:812.55,color:"#16a34a"},{symbol:"OSIR",name:"Osiris AI Group",price:41.87,color:"#7c3aed"},{symbol:"ZYRA",name:"Zyra Protocol Coin",price:3.264,color:"#d97706"},{symbol:"VOLT",name:"Volt&Go Mobility",price:19.73,color:"#0891b2"}],formatter=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2});function initials(sym){return sym.slice(0,2).toUpperCase()}var list=document.getElementById("ticker-list"),rows=ASSETS.map(function(asset){var row=document.createElement("div");return row.className="kib-ticker-row",row.innerHTML='<div class="kib-ticker-icon" style="background:'+asset.color+'">'+initials(asset.symbol)+'</div><div class="kib-ticker-symbol">'+asset.symbol+'</div><div class="kib-ticker-name">'+asset.name+'</div><div class="kib-ticker-price"></div><div class="kib-ticker-change"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 22h-24l12-20z"/></svg><span></span></div>',list.appendChild(row),{asset,el:row,priceEl:row.querySelector(".kib-ticker-price"),changeEl:row.querySelector(".kib-ticker-change"),changeText:row.querySelector(".kib-ticker-change span"),price:asset.price}});function tick(){rows.forEach(function(r){var prev=r.price,pct=(Math.random()-.5)*.02,next=Math.max(.01,prev*(1+pct)),change=next-prev,changePct=change/prev*100;r.price=next,r.priceEl.textContent=formatter.format(next),r.changeText.textContent=(changePct>=0?"+":"")+changePct.toFixed(2)+"%";var up=change>=0;r.changeEl.className="kib-ticker-change "+(up?"kib-up":"kib-down"),r.el.classList.remove("kib-flash-up","kib-flash-down"),r.el.offsetWidth,r.el.classList.add(up?"kib-flash-up":"kib-flash-down"),setTimeout(function(){r.el.classList.remove("kib-flash-up","kib-flash-down")},550)})}rows.forEach(function(r){r.priceEl.textContent=formatter.format(r.price),r.changeText.textContent="+0.00%",r.changeEl.className="kib-ticker-change kib-up"});var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;reduceMotion||setInterval(tick,1500);var strip=document.getElementById("ticker-strip");function stripHTML(){return ASSETS.map(function(a){var up=Math.random()>.4,pct=(Math.random()*3).toFixed(2);return'<span class="kib-ticker-strip-item '+(up?"kib-up":"kib-down")+'"><span class="kib-sym">'+a.symbol+"</span><span>"+formatter.format(a.price)+"</span><span>"+(up?"\u25B2":"\u25BC")+" "+pct+"%</span></span>"}).join("")}var html=stripHTML();strip.innerHTML=html+html})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant « Ticker » autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré de kibo-ui pour afficher des valeurs financières (actions, cryptos) qui se mettent à jour en direct. Une liste de lignes affichant une icône ronde colorée avec les initiales du symbole, le symbole, le nom complet, le prix formaté en devise, et la variation avec une flèche (vers le haut en vert, vers le bas et retournée en rouge) et le pourcentage. Un minuteur (setInterval) fait varier aléatoirement chaque prix toutes les 1,5 seconde et la ligne concernée flashe brièvement en vert ou en rouge selon le sens de la variation (classe CSS ajoutée puis retirée). Ajoute aussi une variante bandeau horizontal continu (façon bourse en direct), qui boucle sans coupure visible. Respecte prefers-reduced-motion en coupant les mises à jour automatiques et le défilement. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-ticker-p2.txt

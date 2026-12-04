@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Data Table — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-table-05-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Data Table
 # id : AlphaKorner/blocks-table-05
 # catégorie : donnees
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux une data table HTML fonctionnelle complète et autonome (HTML/CSS/JS vanilla, sans dépendance, vraie balise table) listant 10 projets facturés (nom, date, badge de statut coloré, montant). Fonctionnalités : tri réel par colonne au clic sur l'en-tête (flèches indiquant le sens ascendant/descendant, un seul tri actif à la fois), pagination fonctionnelle avec boutons précédent/suivant, numéros de page cliquables et indicateur « page X sur Y », case à cocher de sélection par ligne plus une case « tout sélectionner » dans l'en-tête (état intermédiaire cohérent selon la page affichée) avec un compteur de lignes sélectionnées affiché dans la barre d'outils, et un champ de recherche qui filtre par nom en re-paginant. Prévoit une bascule clair/sombre. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -25,42 +33,5 @@
 <button class="reui-theme-btn" id="themeBtn" type="button">Thème</button>
 </div>
 <div class="reui-section">
-<h2>Facturation des projets</h2>
-<p class="reui-section-desc">Cliquez sur un en-tête pour trier, cochez des lignes pour les sélectionner.</p>
-<div class="reui-panel">
-<div class="blk-toolbar">
-<div class="blk-toolbar-left">
-<span id="blkSelCount">0 ligne(s) sélectionnée(s)</span>
-</div>
-<div class="blk-search">
-<input type="text" id="blkSearch" placeholder="Rechercher…">
-</div>
-</div>
-<div class="blk-scroll">
-<table class="blk-table">
-<thead>
-<tr>
-<th style="width:36px"><input type="checkbox" id="blkSelectAll" aria-label="Tout sélectionner"></th>
-<th data-key="name"><button class="blk-sortbtn">Nom<span class="blk-arrows"><svg class="up" viewBox="0 0 10 6" fill="currentColor"><path d="M5 0 10 6H0Z"/></svg><svg class="down" viewBox="0 0 10 6" fill="currentColor"><path d="M5 6 0 0h10Z"/></svg></span></button></th>
-<th data-key="date"><button class="blk-sortbtn">Date<span class="blk-arrows"><svg class="up" viewBox="0 0 10 6" fill="currentColor"><path d="M5 0 10 6H0Z"/></svg><svg class="down" viewBox="0 0 10 6" fill="currentColor"><path d="M5 6 0 0h10Z"/></svg></span></button></th>
-<th data-key="status"><button class="blk-sortbtn">Statut<span class="blk-arrows"><svg class="up" viewBox="0 0 10 6" fill="currentColor"><path d="M5 0 10 6H0Z"/></svg><svg class="down" viewBox="0 0 10 6" fill="currentColor"><path d="M5 6 0 0h10Z"/></svg></span></button></th>
-<th class="num" data-key="amount"><button class="blk-sortbtn" style="justify-content:flex-end">Montant<span class="blk-arrows"><svg class="up" viewBox="0 0 10 6" fill="currentColor"><path d="M5 0 10 6H0Z"/></svg><svg class="down" viewBox="0 0 10 6" fill="currentColor"><path d="M5 6 0 0h10Z"/></svg></span></button></th>
-</tr>
-</thead>
-<tbody id="blkBody"></tbody>
-</table>
-</div>
-<div class="blk-footer">
-<span id="blkRange"></span>
-<div class="blk-pagi" id="blkPagi"></div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var root=document.documentElement,themeBtn=document.getElementById("themeBtn");try{var saved=localStorage.getItem("blk-theme");saved&&root.setAttribute("data-theme",saved)}catch{}themeBtn.addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current?current==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("blk-theme",next)}catch{}});var statusMap={completed:{label:"Termin\xE9",cls:"completed"},pending:{label:"En attente",cls:"pending"},processing:{label:"En cours",cls:"processing"},cancelled:{label:"Annul\xE9",cls:"cancelled"}},data=[{id:"1",name:"Projet Alpha",dateLabel:"15 jan. 2024",dateSort:"2024-01-15",status:"completed",amount:2500},{id:"2",name:"Refonte site web",dateLabel:"3 f\xE9v. 2024",dateSort:"2024-02-03",status:"processing",amount:4200},{id:"3",name:"MVP application mobile",dateLabel:"18 f\xE9v. 2024",dateSort:"2024-02-18",status:"pending",amount:8750},{id:"4",name:"Identit\xE9 de marque",dateLabel:"5 mars 2024",dateSort:"2024-03-05",status:"completed",amount:1800},{id:"5",name:"Campagne marketing",dateLabel:"22 mars 2024",dateSort:"2024-03-22",status:"cancelled",amount:3400},{id:"6",name:"Dashboard analytique",dateLabel:"8 avr. 2024",dateSort:"2024-04-08",status:"processing",amount:5600},{id:"7",name:"Plateforme e-commerce",dateLabel:"25 avr. 2024",dateSort:"2024-04-25",status:"pending",amount:12e3},{id:"8",name:"Int\xE9gration API",dateLabel:"10 mai 2024",dateSort:"2024-05-10",status:"completed",amount:3200},{id:"9",name:"Programme de fid\xE9lit\xE9",dateLabel:"2 juin 2024",dateSort:"2024-06-02",status:"processing",amount:6100},{id:"10",name:"Audit de s\xE9curit\xE9",dateLabel:"19 juin 2024",dateSort:"2024-06-19",status:"completed",amount:2950}],state={sortKey:null,sortDir:1,page:1,pageSize:5,search:"",selected:{}};function filteredSorted(){var q=state.search.toLowerCase(),rows=data.filter(function(d){return!q||d.name.toLowerCase().indexOf(q)>-1});if(state.sortKey){var key=state.sortKey;rows=rows.slice().sort(function(a,b){var va=key==="date"?a.dateSort:a[key],vb=key==="date"?b.dateSort:b[key];return typeof va=="number"?(va-vb)*state.sortDir:String(va).localeCompare(String(vb))*state.sortDir})}return rows}function pageRows(){var rows=filteredSorted(),start=(state.page-1)*state.pageSize;return rows.slice(start,start+state.pageSize)}var body=document.getElementById("blkBody"),searchInput=document.getElementById("blkSearch"),selectAll=document.getElementById("blkSelectAll"),selCount=document.getElementById("blkSelCount"),rangeEl=document.getElementById("blkRange"),pagiEl=document.getElementById("blkPagi");function fmt(n){return n.toLocaleString("fr-FR")+" \u20AC"}function render(){var all=filteredSorted(),totalPages=Math.max(1,Math.ceil(all.length/state.pageSize));state.page>totalPages&&(state.page=totalPages);var rows=pageRows();body.innerHTML=rows.length?rows.map(function(d){var s=statusMap[d.status],checked=!!state.selected[d.id];return'<tr data-id="'+d.id+'" data-selected="'+checked+'"><td><input type="checkbox" data-row="'+d.id+'" '+(checked?"checked":"")+' aria-label="S\xE9lectionner la ligne"></td><td class="blk-name">'+d.name+"</td><td>"+d.dateLabel+'</td><td><span class="badge '+s.cls+'">'+s.label+'</span></td><td class="num" style="font-weight:600">'+fmt(d.amount)+"</td></tr>"}).join(""):'<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--muted-foreground)">Aucun r\xE9sultat.</td></tr>',Array.prototype.forEach.call(body.querySelectorAll("input[type=checkbox]"),function(cb){cb.addEventListener("change",function(){var id=cb.getAttribute("data-row");cb.checked?state.selected[id]=!0:delete state.selected[id],render()})});var start=all.length?(state.page-1)*state.pageSize+1:0,end=Math.min(all.length,state.page*state.pageSize);rangeEl.textContent=all.length?start+"\u2013"+end+" sur "+all.length+" entr\xE9es":"0 entr\xE9e";var pageRowIds=pageRows().map(function(r){return r.id}),allChecked=pageRowIds.length>0&&pageRowIds.every(function(id){return!!state.selected[id]});selectAll.checked=allChecked;var selCountN=Object.keys(state.selected).length;selCount.textContent=selCountN+" ligne"+(selCountN===1?"":"s")+" s\xE9lectionn\xE9e"+(selCountN===1?"":"s"),pagiEl.innerHTML="";function btn(label,page,opts){opts=opts||{};var b=document.createElement("button");return b.innerHTML=label,opts.active&&b.classList.add("active"),opts.disabled&&(b.disabled=!0),b.addEventListener("click",function(){state.page=page,render()}),b}var prevSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',nextSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';pagiEl.appendChild(btn(prevSvg,Math.max(1,state.page-1),{disabled:state.page===1}));for(var p=1;p<=totalPages;p++)pagiEl.appendChild(btn(String(p),p,{active:p===state.page}));pagiEl.appendChild(btn(nextSvg,Math.min(totalPages,state.page+1),{disabled:state.page===totalPages}));var pageLabel=document.createElement("span");pageLabel.style.marginLeft="8px",pageLabel.style.color="var(--muted-foreground)",pageLabel.textContent="page "+state.page+" sur "+totalPages,pagiEl.appendChild(pageLabel)}document.querySelectorAll("th[data-key]").forEach(function(th){th.addEventListener("click",function(){var key=th.getAttribute("data-key");state.sortKey===key?state.sortDir*=-1:(state.sortKey=key,state.sortDir=1),document.querySelectorAll("th[data-key]").forEach(function(h){h.removeAttribute("data-sort")}),th.setAttribute("data-sort",state.sortDir===1?"asc":"desc"),render()})}),searchInput.addEventListener("input",function(){state.search=searchInput.value,state.page=1,render()}),selectAll.addEventListener("change",function(){var ids=pageRows().map(function(r){return r.id});selectAll.checked?ids.forEach(function(id){state.selected[id]=!0}):ids.forEach(function(id){delete state.selected[id]}),render()}),render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux une data table HTML fonctionnelle complète et autonome (HTML/CSS/JS vanilla, sans dépendance, vraie balise table) listant 10 projets facturés (nom, date, badge de statut coloré, montant). Fonctionnalités : tri réel par colonne au clic sur l'en-tête (flèches indiquant le sens ascendant/descendant, un seul tri actif à la fois), pagination fonctionnelle avec boutons précédent/suivant, numéros de page cliquables et indicateur « page X sur Y », case à cocher de sélection par ligne plus une case « tout sélectionner » dans l'en-tête (état intermédiaire cohérent selon la page affichée) avec un compteur de lignes sélectionnées affiché dans la barre d'outils, et un champ de recherche qui filtre par nom en re-paginant. Prévoit une bascule clair/sombre. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-table-05-p2.txt

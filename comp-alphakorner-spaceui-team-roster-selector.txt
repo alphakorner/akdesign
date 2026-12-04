@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Sélecteur d'équipe — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-team-roster-selector-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Sélecteur d'équipe
 # id : AlphaKorner/spaceui-team-roster-selector
 # catégorie : selecteurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de sélection de membres d'équipe autonome (HTML/CSS/JS vanilla, sans dépendance) présenté comme une carte arrondie regroupant une liste de personnes (avatar en initiales colorées, nom, identifiant), avec une pastille de fond flottante qui se déplace en douceur pour suivre la ligne survolée ou focalisée, un indicateur circulaire à droite de chaque ligne qui se transforme en coche pleine (couleur primaire) quand la ligne est sélectionnée au clic, et un bouton d'action en bas de carte qui reste désactivé tant qu'aucun membre n'est sélectionné puis affiche un compteur entre parenthèses (« Assigner les membres (2) ») une fois des membres cochés. Prévoit plusieurs instances avec des jeux de membres différents et une présélection initiale possible. Respecte l'accessibilité (role=checkbox, aria-checked, focus visible). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -33,37 +41,5 @@
 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;" id="cas-usage-grid">
 <div class="reui-variant-block" data-variant-name="Petite équipe (3 membres)"><div class="reui-mini-label">Petite équipe (3 membres)</div>
 <div class="reui-variant-demo"><div class="su-rst" id="roster-2"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Petite équipe</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Présélection existante"><div class="reui-mini-label">Présélection existante</div>
-<div class="reui-variant-demo"><div class="su-rst" id="roster-3"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Présélection existante</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
-</div><script id="rst-engine">(function(){"use strict";var MEMBERS=[{id:"m1",name:"Camille Roussel",handle:"@camille"},{id:"m2",name:"Yanis Berthier",handle:"@yanisb"},{id:"m3",name:"L\xE9a Fontaine",handle:"@lea.f"},{id:"m4",name:"Thomas Weber",handle:"@tweber"},{id:"m5",name:"Sarah Meyer",handle:"@sarahm"}],COLORS=["#2563eb","#7c3aed","#db2777","#d97706","#059669","#0891b2"];function initials(name){var parts=name.trim().split(/\s+/);return((parts[0]||"")[0]+((parts[1]||"")[0]||"")).toUpperCase()}function colorFor(id){for(var sum=0,i=0;i<id.length;i++)sum+=id.charCodeAt(i);return COLORS[sum%COLORS.length]}var CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',USERPLUS_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>';function createRoster(container,members,opts){opts=opts||{};var actionLabel=opts.actionLabel||"Assigner les membres",selected=(opts.defaultSelected||[]).slice(),card=document.createElement("div");card.className="su-rst-card";var hovpill=document.createElement("div");hovpill.className="su-rst-hovpill",card.appendChild(hovpill);var rows=[];members.forEach(function(member,index){var row=document.createElement("button");row.type="button",row.className="su-rst-row",row.setAttribute("role","checkbox"),row.setAttribute("aria-checked",selected.indexOf(member.id)>-1?"true":"false"),row.innerHTML='<span class="su-rst-avatar" style="background:'+colorFor(member.id)+'">'+initials(member.name)+'</span><span class="su-rst-info"><span class="su-rst-name">'+member.name+'</span><span class="su-rst-handle">'+member.handle+'</span></span><span class="su-rst-check">'+CHECK_SVG+"</span>",row.addEventListener("pointerenter",function(){hovpill.style.opacity="1",hovpill.style.transform="translateY("+index*50+"px)"}),row.addEventListener("focus",function(){hovpill.style.opacity="1",hovpill.style.transform="translateY("+index*50+"px)"}),row.addEventListener("click",function(){var idx=selected.indexOf(member.id);idx>-1?selected.splice(idx,1):selected.push(member.id),row.setAttribute("aria-checked",idx>-1?"false":"true"),updateAction()}),card.appendChild(row),rows.push(row)}),card.addEventListener("pointerleave",function(){hovpill.style.opacity="0"});var action=document.createElement("button");action.type="button",action.className="su-rst-action",action.disabled=!0;function updateAction(){var count=selected.length;action.setAttribute("data-active",count>0?"true":"false"),action.disabled=count===0,action.innerHTML=USERPLUS_SVG+"<span>"+actionLabel+(count>0?" ("+count+")":"")+"</span>"}updateAction(),action.addEventListener("click",function(){selected.length&&alert("Membres assign\xE9s : "+selected.map(function(id){var m=members.filter(function(x){return x.id===id})[0];return m?m.name:id}).join(", "))}),container.appendChild(card),container.appendChild(action)}window.createRoster=createRoster,window.MEMBERS=MEMBERS})();
-</script><script>(function(){"use strict";var createRoster=window.createRoster,MEMBERS=window.MEMBERS;createRoster(document.getElementById("roster-1"),MEMBERS);var VARIANT_ARGS={"Petite \xE9quipe (3 membres)":{members:MEMBERS.slice(0,3),opts:{actionLabel:"Ajouter \xE0 l'\xE9quipe"}},"Pr\xE9s\xE9lection existante":{members:MEMBERS,opts:{defaultSelected:["m1","m3"],actionLabel:"Envoyer l'invitation"}}};createRoster(document.getElementById("roster-2"),VARIANT_ARGS["Petite \xE9quipe (3 membres)"].members,VARIANT_ARGS["Petite \xE9quipe (3 membres)"].opts),createRoster(document.getElementById("roster-3"),VARIANT_ARGS["Pr\xE9s\xE9lection existante"].members,VARIANT_ARGS["Pr\xE9s\xE9lection existante"].opts);var engineSrc=document.getElementById("rst-engine").textContent;function standaloneVariantDoc(name){var fullCss=document.querySelector("style").textContent,args=VARIANT_ARGS[name];return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-<div id="rst-mount"></div>
-<script>
-`+engineSrc+`
-<\/script>
-<script>
-window.createRoster(document.getElementById("rst-mount"), `+JSON.stringify(args.members)+", "+JSON.stringify(args.opts)+`);
-<\/script>
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name)});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant de sélection de membres d'équipe autonome (HTML/CSS/JS vanilla, sans dépendance) présenté comme une carte arrondie regroupant une liste de personnes (avatar en initiales colorées, nom, identifiant), avec une pastille de fond flottante qui se déplace en douceur pour suivre la ligne survolée ou focalisée, un indicateur circulaire à droite de chaque ligne qui se transforme en coche pleine (couleur primaire) quand la ligne est sélectionnée au clic, et un bouton d'action en bas de carte qui reste désactivé tant qu'aucun membre n'est sélectionné puis affiche un compteur entre parenthèses (« Assigner les membres (2) ») une fois des membres cochés. Prévoit plusieurs instances avec des jeux de membres différents et une présélection initiale possible. Respecte l'accessibilité (role=checkbox, aria-checked, focus visible). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-team-roster-selector-p2.txt

@@ -1,0 +1,101 @@
+# AK DESIGN — COMPOSANT Dropdown Menu — PARTIE 2/4 (suite directe de comp-alphakorner-reui-dropdown-menu.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-dropdown-menu-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+nter;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-shell">
+<div class="reui-header">
+<div>
+<h1>Dropdown Menu</h1>
+<p>Port du Dropdown Menu ReUI (Base UI Menu) : ouverture au clic, navigation clavier complète (flèches, Home/End, frappe), sous-menus, items case à cocher / radio, Échap, clic extérieur.</p>
+</div>
+<button class="reui-theme-btn" id="themeBtn" type="button">🌙 Thème</button>
+</div>
+<h2 class="reui-h2">Configurateur — menu complet</h2>
+<div class="reui-panel">
+<div class="reui-field"><label>Côté</label>
+<div class="reui-seg" id="segSide"><button aria-pressed="true" data-v="bottom">Bas</button><button data-v="top">Haut</button></div>
+</div>
+<div class="reui-field"><label>Alignement</label>
+<div class="reui-seg" id="segAlign"><button aria-pressed="true" data-v="start">Début</button><button data-v="end">Fin</button></div>
+</div>
+<button class="reui-btn" id="mainTrigger" type="button" aria-haspopup="menu" aria-expanded="false">
+Actions
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div class="reui-menu" id="mainMenu" role="menu">
+<div class="reui-menu-label">Fichier</div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Ouvrir</span><span class="shortcut">⌘O</span></div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Renommer</span><span class="shortcut">F2</span></div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1" data-submenu="export">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Exporter</span>
+<svg class="reui-menu-sub-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+</div>
+<div class="reui-menu-sep" role="separator"></div>
+<div class="reui-menu-label">Affichage</div>
+<div class="reui-menu-item" role="menuitemcheckbox" aria-checked="true" tabindex="-1" data-check="true"><span class="indicator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Barre latérale</span></div>
+<div class="reui-menu-item" role="menuitemcheckbox" aria-checked="false" tabindex="-1" data-check="false"><span class="indicator"></span><span>Mode compact</span></div>
+<div class="reui-menu-sep" role="separator"></div>
+<div class="reui-menu-label">Thème</div>
+<div class="reui-menu-item" role="menuitemradio" aria-checked="true" tabindex="-1" data-radio="theme" data-radio-value="light"><span class="indicator"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span><span>Clair</span></div>
+<div class="reui-menu-item" role="menuitemradio" aria-checked="false" tabindex="-1" data-radio="theme" data-radio-value="dark"><span class="indicator"></span><span>Sombre</span></div>
+<div class="reui-menu-item" role="menuitemradio" aria-checked="false" tabindex="-1" data-radio="theme" data-radio-value="system"><span class="indicator"></span><span>Système</span></div>
+<div class="reui-menu-sep" role="separator"></div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1" data-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/></svg><span>Archiver (indisponible)</span></div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1" data-variant="destructive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span>Supprimer</span><span class="shortcut">⌘⌫</span></div>
+</div>
+<div class="reui-menu" id="subExport" role="menu">
+<div class="reui-menu-item" role="menuitem" tabindex="-1"><span>PDF</span></div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1"><span>CSV</span></div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1"><span>PNG</span></div>
+</div>
+</div>
+<h2 class="reui-h2">Cas d'usage notables</h2>
+<p style="margin:-6px 0 14px;color:var(--muted-foreground);font-size:12px;">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid" id="cas-usage-grid">
+<div class="reui-card reui-variant-block" data-variant-name="Menu profil utilisateur">
+<h3>Menu profil utilisateur</h3>
+<p class="desc">c-dropdown-menu-9</p>
+<div class="reui-variant-demo" style="width:100%;">
+<button class="reui-btn js-open" data-menu="menuProfile" type="button" aria-haspopup="menu" aria-expanded="false">
+<span class="reui-menu-avatar" style="width:20px;height:20px;font-size:8px">BJ</span> Brice Jacotet
+</button>
+<div class="reui-menu" id="menuProfile" role="menu">
+<div class="reui-menu-item" role="menuitem" tabindex="-1"><span>Mon profil</span></div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1"><span>Facturation</span></div>
+<div class="reui-menu-sep"></div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1" data-variant="destructive"><span>Se déconnecter</span></div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Menu profil</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Changement d'espace de travail">
+<h3>Changement d'espace de travail</h3>
+<p class="desc">c-dropdown-menu-10</p>
+<div class="reui-variant-demo" style="width:100%;">
+<button class="reui-btn js-open" data-menu="menuWs" type="button" aria-haspopup="menu" aria-expanded="false">Alpha Korner<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+<div class="reui-menu" id="menuWs" role="menu">
+<div class="reui-menu-item active" role="menuitem" tabindex="-1"><span>Alpha Korner</span></div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1"><span>Alsa Services</span></div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1"><span>Volt&amp;Go</span></div>
+<div class="reui-menu-sep"></div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1"><span>+ Nouvel espace</span></div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Espace de travail</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Notifications">
+<h3>Notifications</h3>
+<p class="desc">c-dropdown-menu-11 / 17</p>
+<div class="reui-variant-demo" style="width:100%;">
+<button class="reui-btn js-open" data-menu="menuNotif" type="button" aria-haspopup="menu" aria-expanded="false">🔔 Notifications</button>
+<div class="reui-menu" id="menuNotif" role="menu" style="min-width:220px">
+<div class="reui-menu-label">Aujourd'hui</div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1"><span>Nouveau paiement reçu — 240 €</span></div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1"><span>Ticket support #82 assigné</span></div>
+<div class="reui-menu-sep"></div>
+<div class="reui-menu-item" role="menuitem" tabindex="-1"><span>Tout marquer comme lu</span></div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-dropdown-menu-p3.txt

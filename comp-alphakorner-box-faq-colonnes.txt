@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT FAQ deux colonnes — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-box-faq-colonnes-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : FAQ deux colonnes
 # id : AlphaKorner/box-faq-colonnes
 # catégorie : conteneurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une section FAQ (largeur 1100px) : titre avec mot en sable doré #f5c56b, sous-titre et champ de recherche à icône (focus doré). Deux colonnes indépendantes de 4 questions numérotées dans des cartes #121215 rayon 16px ; bouton pleine largeur aria-expanded/aria-controls, icône plus/moins dans un carré qui pivote de 180° et devient doré. Ouverture fluide par transition de grid-template-rows 0fr → 1fr en 0,5s cubic-bezier(.22,1,.36,1), texte qui glisse en fondu, carte ouverte teintée. La recherche filtre questions et réponses et surligne la correspondance avec <mark>, message « aucun résultat » sinon. Bandeau contact en pointillés avec bouton doré. Une colonne sous 820px, reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -36,23 +44,5 @@
 <div class="ak-bxq__a" role="region"><div><p>Oui, en trois fois sans frais : au lancement, à la validation des maquettes et à la mise en ligne.</p></div></div></div>
 </div>
 <div class="ak-bxq__col">
-<div class="ak-bxq__item"><button class="ak-bxq__q" type="button" aria-expanded="false"><span class="ak-bxq__n">05</span><span class="t">Mon site sera-t-il bien référencé ?</span><span class="ak-bxq__pm" aria-hidden="true"></span></button>
-<div class="ak-bxq__a" role="region"><div><p>Nous optimisons la structure, la vitesse et les balises dès la conception, et configurons votre fiche d'établissement locale.</p></div></div></div>
-<div class="ak-bxq__item is-open"><button class="ak-bxq__q" type="button" aria-expanded="true"><span class="ak-bxq__n">06</span><span class="t">Que se passe-t-il en cas de problème ?</span><span class="ak-bxq__pm" aria-hidden="true"></span></button>
-<div class="ak-bxq__a" role="region"><div><p>Le support répond sous quatre heures ouvrées par e-mail ou téléphone, et les correctifs critiques sont traités le jour même.</p></div></div></div>
-<div class="ak-bxq__item"><button class="ak-bxq__q" type="button" aria-expanded="false"><span class="ak-bxq__n">07</span><span class="t">Le site fonctionne-t-il sur mobile ?</span><span class="ak-bxq__pm" aria-hidden="true"></span></button>
-<div class="ak-bxq__a" role="region"><div><p>Toujours. Nous concevons d'abord pour le mobile, puis adaptons aux tablettes et grands écrans.</p></div></div></div>
-<div class="ak-bxq__item"><button class="ak-bxq__q" type="button" aria-expanded="false"><span class="ak-bxq__n">08</span><span class="t">Puis-je récupérer mon code source ?</span><span class="ak-bxq__pm" aria-hidden="true"></span></button>
-<div class="ak-bxq__a" role="region"><div><p>Vous êtes propriétaire de votre site : le code et les fichiers vous sont remis à tout moment, sur simple demande.</p></div></div></div>
-</div>
-<p class="ak-bxq__empty" hidden>Aucune question ne correspond. Écrivez-nous, on vous répond vite.</p>
-</div>
-<div class="ak-bxq__foot"><span><b>Une autre question ?</b> Notre équipe répond en moins de 4 h.</span><a class="ak-bxq__btn" href="#ak-bxq-t">Nous contacter <span aria-hidden="true">→</span></a></div>
-</section><script>(function(){var root=document.querySelector(".ak-bxq"),items=[].slice.call(root.querySelectorAll(".ak-bxq__item"));items.forEach(function(it,i){var b=it.querySelector(".ak-bxq__q"),a=it.querySelector(".ak-bxq__a");b.id="ak-bxq-q"+i,a.id="ak-bxq-a"+i,b.setAttribute("aria-controls",a.id),a.setAttribute("aria-labelledby",b.id),b.addEventListener("click",function(){var open=!it.classList.contains("is-open");it.classList.toggle("is-open",open),b.setAttribute("aria-expanded",open)})});var input=root.querySelector("input"),empty=root.querySelector(".ak-bxq__empty"),esc=function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")};items.forEach(function(it){var t=it.querySelector(".t");t.dataset.raw=t.textContent}),input.addEventListener("input",function(){var q=input.value.trim(),re=q?new RegExp("("+esc(q)+")","gi"):null,n=0;items.forEach(function(it){var t=it.querySelector(".t"),raw=t.dataset.raw,ans=it.querySelector("p").textContent,ok=!re||re.test(raw)||re.test(ans);re&&(re.lastIndex=0),it.hidden=!ok,ok&&n++,t.textContent=raw,re&&ok&&(t.innerHTML=raw.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]}).replace(re,"<mark>$1</mark>"))}),empty.hidden=n>0})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée une section FAQ (largeur 1100px) : titre avec mot en sable doré #f5c56b, sous-titre et champ de recherche à icône (focus doré). Deux colonnes indépendantes de 4 questions numérotées dans des cartes #121215 rayon 16px ; bouton pleine largeur aria-expanded/aria-controls, icône plus/moins dans un carré qui pivote de 180° et devient doré. Ouverture fluide par transition de grid-template-rows 0fr → 1fr en 0,5s cubic-bezier(.22,1,.36,1), texte qui glisse en fondu, carte ouverte teintée. La recherche filtre questions et réponses et surligne la correspondance avec <mark>, message « aucun résultat » sinon. Bandeau contact en pointillés avec bouton doré. Une colonne sous 820px, reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-box-faq-colonnes-p2.txt

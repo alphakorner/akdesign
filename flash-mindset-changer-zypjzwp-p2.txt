@@ -1,0 +1,306 @@
+# AK DESIGN — SITE FLASH Egg Runner — Game UI — PARTIE 2/4 (suite directe de flash-mindset-changer-zypjzwp.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+  const groundGeo = new THREE.BoxGeometry(20, 0.2, 20);
+  const ground = new THREE.Mesh(groundGeo, matGround);
+  ground.name = `ground_${zPos}`;
+  ground.position.set(0, -0.1, zPos);
+  ground.receiveShadow = true;
+  group.add(ground);
+
+  // Road
+  const roadGeo = new THREE.BoxGeometry(5, 0.05, 20);
+  const road = new THREE.Mesh(roadGeo, matRoad);
+  road.name = `road_${zPos}`;
+  road.position.set(0, 0.01, zPos);
+  road.receiveShadow = true;
+  group.add(road);
+
+  // Road stripes
+  for (let z = -9; z <= 9; z += 3) {
+    const stripeGeo = new THREE.BoxGeometry(0.15, 0.02, 1);
+    const stripe = new THREE.Mesh(stripeGeo, matStripe);
+    stripe.name = `stripe_${zPos}_${z}`;
+    stripe.position.set(-1.5, 0.05, zPos + z);
+    group.add(stripe);
+
+    const stripe2 = new THREE.Mesh(stripeGeo, matStripe);
+    stripe2.name = `stripe2_${zPos}_${z}`;
+    stripe2.position.set(1.5, 0.05, zPos + z);
+    group.add(stripe2);
+  }
+
+  scene.add(group);
+  return group;
+}
+
+for (let i = 0; i < 6; i++) {
+  gameState.groundTiles.push(createGroundTile(-i * 20));
+}
+
+// ============== DECORATIONS ==============
+function createTree(x, z) {
+  const group = new THREE.Group();
+  group.name = `tree_${x}_${z}`;
+
+  const trunkGeo = new THREE.CylinderGeometry(0.15, 0.2, 1.5, 8);
+  const trunk = new THREE.Mesh(trunkGeo, matTrunk);
+  trunk.name = `trunk_${x}_${z}`;
+  trunk.position.y = 0.75;
+  trunk.castShadow = true;
+  group.add(trunk);
+
+  const sizes = [1.2, 0.9, 0.6];
+  const heights = [1.5, 2.2, 2.8];
+  sizes.forEach((s, i) => {
+    const leafGeo = new THREE.SphereGeometry(s, 8, 8);
+    const leaf = new THREE.Mesh(leafGeo, matTree);
+    leaf.name = `leaf_${x}_${z}_${i}`;
+    leaf.position.y = heights[i];
+    leaf.castShadow = true;
+    group.add(leaf);
+  });
+
+  group.position.set(x, 0, z);
+  scene.add(group);
+  return group;
+}
+
+function createFlower(x, z) {
+  const group = new THREE.Group();
+  group.name = `flower_${x}_${z}`;
+
+  const stemGeo = new THREE.CylinderGeometry(0.02, 0.02, 0.4, 6);
+  const stem = new THREE.Mesh(stemGeo, new THREE.MeshStandardMaterial({ color: 0x4CAF50 }));
+  stem.name = `stem_${x}_${z}`;
+  stem.position.y = 0.2;
+  group.add(stem);
+
+  const colors = [0xFF69B4, 0xFFD700, 0xFF6B6B, 0x87CEEB, 0xDDA0DD];
+  const fColor = colors[Math.floor(Math.random() * colors.length)];
+  const petalGeo = new THREE.SphereGeometry(0.1, 8, 8);
+  const petalMat = new THREE.MeshStandardMaterial({ color: fColor });
+  for (let i = 0; i < 5; i++) {
+    const petal = new THREE.Mesh(petalGeo, petalMat);
+    petal.name = `petal_${x}_${z}_${i}`;
+    const angle = (i / 5) * Math.PI * 2;
+    petal.position.set(Math.cos(angle) * 0.1, 0.45, Math.sin(angle) * 0.1);
+    petal.scale.set(1, 0.7, 1);
+    group.add(petal);
+  }
+
+  group.position.set(x, 0, z);
+  scene.add(group);
+  return group;
+}
+
+function createCloud(x, y, z) {
+  const group = new THREE.Group();
+  group.name = `cloud_${x}_${z}`;
+
+  const positions = [
+    [0, 0, 0], [0.6, 0.1, 0], [-0.5, 0.1, 0.1],
+    [0.2, 0.3, 0], [-0.2, 0.25, -0.1]
+  ];
+  positions.forEach((p, i) => {
+    const r = 0.3 + Math.random() * 0.3;
+    const geo = new THREE.SphereGeometry(r, 12, 12);
+    const mesh = new THREE.Mesh(geo, matCloud);
+    mesh.name = `cloudPart_${x}_${z}_${i}`;
+    mesh.position.set(p[0], p[1], p[2]);
+    group.add(mesh);
+  });
+
+  group.position.set(x, y, z);
+  scene.add(group);
+  return group;
+}
+
+// Initial decorations
+for (let z = 0; z > -100; z -= 8) {
+  if (Math.random() > 0.3) {
+    const side = Math.random() > 0.5 ? 1 : -1;
+    gameState.decorations.push(createTree(side * (4 + Math.random() * 3), z));
+  }
+  if (Math.random() > 0.5) {
+    const side = Math.random() > 0.5 ? 1 : -1;
+    gameState.decorations.push(createFlower(side * (3.5 + Math.random() * 2), z));
+  }
+}
+
+for (let i = 0; i < 8; i++) {
+  const x = (Math.random() - 0.5) * 30;
+  const y = 8 + Math.random() * 6;
+  const z = -Math.random() * 80;
+  gameState.decorations.push(createCloud(x, y, z));
+}
+
+// ============== OBSTACLES ==============
+function createObstacle(lane, z) {
+  const type = Math.floor(Math.random() * 3);
+  let obstacle;
+
+  if (type === 0) {
+    // Box obstacle
+    const geo = new THREE.BoxGeometry(0.8, 0.8, 0.8);
+    obstacle = new THREE.Mesh(geo, matObstacle);
+    obstacle.position.y = 0.4;
+  } else if (type === 1) {
+    // Spike
+    const group = new THREE.Group();
+    for (let i = 0; i < 3; i++) {
+      const geo = new THREE.ConeGeometry(0.2, 0.7, 8);
+      const spike = new THREE.Mesh(geo, matObstacle2);
+      spike.name = `spike_${i}`;
+      spike.position.set((i - 1) * 0.35, 0.35, 0);
+      group.add(spike);
+    }
+    obstacle = group;
+  } else {
+    // Barrel
+    const geo = new THREE.CylinderGeometry(0.35, 0.35, 0.9, 12);
+    obstacle = new THREE.Mesh(geo, matObstacle);
+    obstacle.position.y = 0.45;
+    obstacle.rotation.z = Math.PI / 6;
+  }
+
+  obstacle.name = `obstacle_${z}_${lane}`;
+  obstacle.position.x = gameState.lanes[lane];
+  obstacle.position.z = z;
+  if (obstacle.isGroup) {
+    // already set
+  } else {
+    obstacle.castShadow = true;
+  }
+
+  obstacle.userData = { type: 'obstacle', lane, active: true };
+  scene.add(obstacle);
+  return obstacle;
+}
+
+function createCoin(lane, z) {
+  const geo = new THREE.CylinderGeometry(0.25, 0.25, 0.08, 16);
+  const coin = new THREE.Mesh(geo, matCoin);
+  coin.name = `coin_${z}_${lane}`;
+  coin.position.set(gameState.lanes[lane], 1.0, z);
+  coin.rotation.x = Math.PI / 2;
+  coin.castShadow = true;
+  coin.userData = { type: 'coin', lane, active: true };
+  scene.add(coin);
+  return coin;
+}
+
+// Spawn initial obstacles and coins
+function spawnRow(z) {
+  const hasObstacle = Math.random() > 0.3;
+  const hasCoin = Math.random() > 0.4;
+
+  if (hasObstacle) {
+    const lane = Math.floor(Math.random() * 3);
+    gameState.obstaclePool.push(createObstacle(lane, z));
+
+    if (hasCoin) {
+      let coinLane;
+      do { coinLane = Math.floor(Math.random() * 3); } while (coinLane === lane);
+      gameState.coinPool.push(createCoin(coinLane, z));
+    }
+  } else if (hasCoin) {
+    const coinLane = Math.floor(Math.random() * 3);
+    // Coin row
+    for (let cz = 0; cz < 3; cz++) {
+      gameState.coinPool.push(createCoin(coinLane, z - cz * 1.2));
+    }
+  }
+}
+
+for (let z = -15; z > -100; z -= 5) {
+  spawnRow(z);
+}
+
+let nextSpawnZ = -100;
+
+// ============== PARTICLE SYSTEM ==============
+const particleCount = 50;
+const particleGeo = new THREE.BufferGeometry();
+const particlePositions = new Float32Array(particleCount * 3);
+const particleSizes = new Float32Array(particleCount);
+const particles = [];
+
+for (let i = 0; i < particleCount; i++) {
+  particlePositions[i * 3] = 0;
+  particlePositions[i * 3 + 1] = -10;
+  particlePositions[i * 3 + 2] = 0;
+  particleSizes[i] = 0;
+  particles.push({ active: false, velocity: new THREE.Vector3(), life: 0 });
+}
+
+particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+particleGeo.setAttribute('size', new THREE.BufferAttribute(particleSizes, 1));
+
+const particleMat = new THREE.PointsMaterial({
+  color: 0xFFD700,
+  size: 0.15,
+  transparent: true,
+  opacity: 0.8,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+});
+
+const particleSystem = new THREE.Points(particleGeo, particleMat);
+particleSystem.name = 'particleSystem';
+scene.add(particleSystem);
+
+function emitParticles(pos, count = 10, color = 0xFFD700) {
+  particleMat.color.setHex(color);
+  let emitted = 0;
+  for (let i = 0; i < particleCount && emitted < count; i++) {
+    if (!particles[i].active) {
+      particles[i].active = true;
+      particles[i].life = 1.0;
+      particles[i].velocity.set(
+        (Math.random() - 0.5) * 3,
+        Math.random() * 3 + 1,
+        (Math.random() - 0.5) * 3
+      );
+      const arr = particleGeo.attributes.position.array;
+      arr[i * 3] = pos.x;
+      arr[i * 3 + 1] = pos.y;
+      arr[i * 3 + 2] = pos.z;
+      particleSizes[i] = 0.15;
+      emitted++;
+    }
+  }
+  particleGeo.attributes.position.needsUpdate = true;
+  particleGeo.attributes.size.needsUpdate = true;
+}
+
+function updateParticles(dt) {
+  const posArr = particleGeo.attributes.position.array;
+  for (let i = 0; i < particleCount; i++) {
+    if (particles[i].active) {
+      particles[i].life -= dt * 2;
+      if (particles[i].life <= 0) {
+        particles[i].active = false;
+        posArr[i * 3 + 1] = -10;
+        particleSizes[i] = 0;
+      } else {
+        posArr[i * 3] += particles[i].velocity.x * dt;
+        posArr[i * 3 + 1] += particles[i].velocity.y * dt;
+        posArr[i * 3 + 2] += particles[i].velocity.z * dt;
+        particles[i].velocity.y -= 5 * dt;
+        particleSizes[i] = 0.15 * particles[i].life;
+      }
+    }
+  }
+  particleGeo.attributes.position.needsUpdate = true;
+  particleGeo.attributes.size.needsUpdate = true;
+}
+
+// ============== UI ==============
+const uiContainer = document.createElement('div');
+uiContainer.id = 'gameUI';
+uiContainer.style.cssText = `
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p3.txt

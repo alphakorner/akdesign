@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Activité GitHub (heatmap) — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-github-activity-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Activité GitHub (heatmap)
 # id : AlphaKorner/spaceui-github-activity
 # catégorie : donnees
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) reproduisant la carte de contributions GitHub : une grille de 52 colonnes (semaines) × 7 lignes (jours), chaque cellule colorée selon un niveau d'intensité (0 à 4), avec une info-bulle au survol affichant le nombre de contributions et la date complète en français. Génère des données de démonstration aléatoires côté client (aucune requête réseau). Ajoute un en-tête avec badge/icône GitHub, nom d'utilisateur et compteur total de contributions, des étiquettes de mois au-dessus de la grille, des étiquettes de jours (Lun/Mer/Ven) à gauche, une légende « Moins → Plus » en bas, et un sélecteur de forme de cellule (carrée, arrondie, ronde) qui change aussi la forme du badge. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -39,42 +47,5 @@
 <div class="su-gha-head" id="gha-head">
 <div class="su-gha-user">
 <div class="su-gha-badge" id="gha-badge">
-<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-</div>
-<div>
-<a href="#" onclick="return false;">@brice-jct</a>
-<div class="su-gha-sub">52 dernières semaines</div>
-</div>
-</div>
-<div class="su-gha-total">
-<div class="num" id="gha-total">0</div>
-<div class="unit">contributions</div>
-</div>
-</div>
-<div class="su-gha-grid-wrap">
-<div class="su-gha-months" id="gha-months"></div>
-<div class="su-gha-body">
-<div class="su-gha-daylabels"><span></span><span>Lun</span><span></span><span>Mer</span><span></span><span>Ven</span><span></span></div>
-<div class="su-gha-weeks" id="gha-weeks"></div>
-</div>
-</div>
-<div class="su-gha-legend" id="gha-legend-el">
-<span>Moins</span>
-<span class="su-gha-cell" data-level="0"></span>
-<span class="su-gha-cell" data-level="1"></span>
-<span class="su-gha-cell" data-level="2"></span>
-<span class="su-gha-cell" data-level="3"></span>
-<span class="su-gha-cell" data-level="4"></span>
-<span>Plus</span>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var MONTHS=["janv.","f\xE9vr.","mars","avr.","mai","juin","juil.","ao\xFBt","sept.","oct.","nov.","d\xE9c."];function generateData(){for(var weeks=[],total=0,now=new Date,w=51;w>=0;w--){for(var days=[],d=0;d<7;d++){var date=new Date(now);date.setDate(date.getDate()-(w*7+(6-d)));var rand=Math.random(),count=rand>.45?Math.floor(rand*9):0;total+=count;var level=count===0?0:count<3?1:count<5?2:count<8?3:4;days.push({date,count,level})}weeks.push(days)}return{total,weeks}}function fmtDate(d){return d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}var data=generateData(),shapeCtl=document.getElementById("gha-shape"),headerCtl=document.getElementById("gha-header"),legendCtl=document.getElementById("gha-legend"),weeksEl=document.getElementById("gha-weeks"),monthsEl=document.getElementById("gha-months"),totalEl=document.getElementById("gha-total"),badgeEl=document.getElementById("gha-badge"),headEl=document.getElementById("gha-head"),legendEl=document.getElementById("gha-legend-el");function render(){var shape=shapeCtl.value;totalEl.textContent=data.total.toLocaleString("fr-FR"),headEl.style.display=headerCtl.checked?"flex":"none",legendEl.style.display=legendCtl.checked?"flex":"none",badgeEl.className="su-gha-badge shape-"+shape,weeksEl.innerHTML="",monthsEl.innerHTML="";var lastMonth=-1;data.weeks.forEach(function(week){var col=document.createElement("div");col.className="su-gha-week",week.forEach(function(day){var cell=document.createElement("div");cell.className="su-gha-cell shape-"+shape,cell.setAttribute("data-level",String(day.level));var unit=day.count===1?"contribution":"contributions";cell.setAttribute("data-tip",day.count+" "+unit+" \xB7 "+fmtDate(day.date)),col.appendChild(cell)}),weeksEl.appendChild(col);var m=week[0].date.getMonth(),label=document.createElement("span");label.style.width="13px",m!==lastMonth&&(lastMonth=m,label.textContent=MONTHS[m]),monthsEl.appendChild(label)}),Array.prototype.forEach.call(legendEl.querySelectorAll(".su-gha-cell"),function(c){c.className="su-gha-cell shape-"+shape})}[shapeCtl,headerCtl,legendCtl].forEach(function(el){el.addEventListener("change",render)}),render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) reproduisant la carte de contributions GitHub : une grille de 52 colonnes (semaines) × 7 lignes (jours), chaque cellule colorée selon un niveau d'intensité (0 à 4), avec une info-bulle au survol affichant le nombre de contributions et la date complète en français. Génère des données de démonstration aléatoires côté client (aucune requête réseau). Ajoute un en-tête avec badge/icône GitHub, nom d'utilisateur et compteur total de contributions, des étiquettes de mois au-dessus de la grille, des étiquettes de jours (Lun/Mer/Ven) à gauche, une légende « Moins → Plus » en bas, et un sélecteur de forme de cellule (carrée, arrondie, ronde) qui change aussi la forme du badge. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-github-activity-p2.txt

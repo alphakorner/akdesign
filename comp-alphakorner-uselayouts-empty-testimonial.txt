@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Empty Testimonial — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-empty-testimonial-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Empty Testimonial
 # id : AlphaKorner/uselayouts-empty-testimonial
 # catégorie : social
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un état vide pour un "mur de témoignages" : un titre "Mur d'Amour" où le mot "Amour" est dans une pilule colorée avec un emoji cœur qui palpite au survol (animation scale en boucle tant que le survol dure), puis en dessous un dossier illustré cliquable composé d'un fond de dossier (rectangle arrondi gris clair) contenant 3 "pages" rectangulaires légèrement décalées et pivotées différemment derrière un rabat de dossier dessiné en SVG (forme de languette de dossier avec deux pastilles et un trait, façon élastique) positionné devant. Au clic, le dossier "s'ouvre" : les 3 pages remontent et s'écartent en éventail (rotations et translations différentes par page, transition ressort décalée par page) pendant que le rabat bascule en arrière (rotateX négatif, transform-origin bas). En dessous, un texte "Oups… il n'y a pas encore de témoignages / Soyez le premier à en ajouter un" suivi d'un bouton pilule en bordure pointillée "Ajouter un témoignage" avec une icône plus dans un rond de couleur primaire, dont la bordure devient pleine et colorée au survol. Un second clic sur le dossier le referme. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -29,27 +37,5 @@
 <h2 class="usl-et-heading">Mur d'<span class="usl-et-love">Amour <span class="heart">💖</span></span></h2>
 <div class="usl-et-folder" id="et-folder">
 <div class="usl-et-back">
-<div class="usl-et-page usl-et-page-1"><div class="bar full"></div><div class="bar half"></div><div class="bar half"></div><div class="bar half"></div><div class="bar half"></div></div>
-<div class="usl-et-page usl-et-page-2"><div class="bar full"></div><div class="bar half"></div><div class="bar half"></div><div class="bar half"></div><div class="bar half"></div></div>
-<div class="usl-et-page usl-et-page-3"><div class="bar full"></div><div class="bar half"></div><div class="bar half"></div><div class="bar half"></div><div class="bar half"></div></div>
-</div>
-<div class="usl-et-front">
-<svg viewBox="0 0 235 121" fill="none" preserveAspectRatio="none">
-<path d="M104.615 0.35 33.13 0.84c-1.4 0-2.7.15-4.05.06L13.27.97h-.02c-.8.03-1.6-.02-2.4-.06H9.9C8.3.9 6.7 1.2 5.27 1.77c-.94.35-1.79.9-2.49 1.6l-.29.32C1.63 4.74 1 5.96.66 7.28c-.35 1.32-.4 2.7-.16 4.06l11.72 103.05c.39 2.15 1.51 4.09 3.18 5.48 1.66 1.4 3.76 2.15 5.93 2.14h194.06c2.38-.03 4.68-.86 6.54-2.35 1.73-1.31 2.93-3.21 3.38-5.35l10.6-60.96c.16-1.19.07-2.4-.27-3.55-.4-1.37-1.08-2.63-2-3.72l-.33-.38a8.2 8.2 0 0 0-3.11-2.49 8.3 8.3 0 0 0-3.53-.67h-79.87a15.9 15.9 0 0 1-9.55-3.1 16.3 16.3 0 0 1-4.98-6.06L113.55 5.06a8.2 8.2 0 0 0-3.82-4.3A8.15 8.15 0 0 0 104.95.37V.36Z" fill="#F2F2F2" stroke="#D1D1D1" stroke-width="1.5"/>
-</svg>
-<div class="dots"><div class="dots-row"><div class="dot"></div><div class="dot"></div></div><div class="line"></div></div>
-</div>
-</div>
-<p class="usl-et-copy">Oups… Il n'y a pas encore de témoignages<span class="sub">Soyez le premier à en ajouter un</span></p>
-<a class="usl-et-cta" href="#" onclick="return false;"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Ajouter un témoignage</a>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var folder=document.getElementById("et-folder");folder.addEventListener("click",function(){folder.classList.toggle("open")})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un état vide pour un "mur de témoignages" : un titre "Mur d'Amour" où le mot "Amour" est dans une pilule colorée avec un emoji cœur qui palpite au survol (animation scale en boucle tant que le survol dure), puis en dessous un dossier illustré cliquable composé d'un fond de dossier (rectangle arrondi gris clair) contenant 3 "pages" rectangulaires légèrement décalées et pivotées différemment derrière un rabat de dossier dessiné en SVG (forme de languette de dossier avec deux pastilles et un trait, façon élastique) positionné devant. Au clic, le dossier "s'ouvre" : les 3 pages remontent et s'écartent en éventail (rotations et translations différentes par page, transition ressort décalée par page) pendant que le rabat bascule en arrière (rotateX négatif, transform-origin bas). En dessous, un texte "Oups… il n'y a pas encore de témoignages / Soyez le premier à en ajouter un" suivi d'un bouton pilule en bordure pointillée "Ajouter un témoignage" avec une icône plus dans un rond de couleur primaire, dont la bordure devient pleine et colorée au survol. Un second clic sur le dossier le referme. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-empty-testimonial-p2.txt

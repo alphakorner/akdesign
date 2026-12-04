@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Liste réordonnable liquide — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-liquid-sortable-list-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Liste réordonnable liquide
 # id : AlphaKorner/spaceui-liquid-sortable-list
 # catégorie : conteneurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux une liste réordonnable autonome (HTML/CSS/JS vanilla, sans dépendance) où chaque ligne (avatar avec initiales, nom, rôle, indicateur de présence) peut être glissée verticalement au pointeur pour changer sa position dans la liste, les autres lignes se décalant avec une interpolation douce (spring simplifié en JS, pas de bibliothèque d'animation). Ajoute une couche de fond invisible dupliquant la forme (pilule) de chaque ligne aux mêmes positions, à laquelle un filtre SVG gooey (feGaussianBlur + feColorMatrix) est appliqué, pour que les pilules fusionnent visuellement comme du liquide quand deux lignes se croisent pendant le glissement, pendant que le contenu (texte, avatar) au premier plan reste net et non filtré. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -37,11 +45,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var STEP=50,WIDTH=220,MEMBERS=[{id:"a",name:"L\xE9a Muller",role:"Design",here:!0},{id:"b",name:"Karim Bensa\xEFd",role:"D\xE9veloppement",here:!1},{id:"c",name:"Sofia Weber",role:"Support client",here:!0},{id:"d",name:"Yanis BGH",role:"Coaching",here:!1},{id:"e",name:"Marc Zimmer",role:"Ventes",here:!1}],root=document.getElementById("lsl"),blobsEl=document.getElementById("lsl-blobs"),rowsEl=document.getElementById("lsl-rows");root.style.height=MEMBERS.length*STEP+12+"px";var order=MEMBERS.map(function(_,i){return i}),yCurrent=MEMBERS.map(function(_,i){return i*STEP}),yTarget=MEMBERS.map(function(_,i){return i*STEP}),dragIndex=null,pointer=null;function initials(name){return name.split(" ").map(function(w){return w[0]}).slice(0,2).join("").toUpperCase()}var blobEls=[],rowEls=[];MEMBERS.forEach(function(m,i){var blob=document.createElement("div");blob.className="su-lsl-blob",blob.style.width=WIDTH+"px",blobsEl.appendChild(blob),blobEls.push(blob);var row=document.createElement("div");row.className="su-lsl-row",row.style.width=WIDTH+"px",row.innerHTML='<div class="su-lsl-avatar">'+initials(m.name)+(m.here?'<span class="su-lsl-dot"></span>':"")+'</div><div style="min-width:0;flex:1;"><div class="su-lsl-name">'+m.name+'</div><div class="su-lsl-role">'+m.role+"</div></div>",rowsEl.appendChild(row),rowEls.push(row),row.addEventListener("pointerdown",function(e){dragIndex===null&&(row.setPointerCapture(e.pointerId),dragIndex=i,pointer={startY:e.clientY,startSlot:order.indexOf(i)},row.classList.add("dragging"),blobEls[i].classList.add("dragging"))})});function layoutStatic(){order.forEach(function(itemIdx,slot){itemIdx!==dragIndex&&(yTarget[itemIdx]=slot*STEP)})}layoutStatic(),root.addEventListener("pointermove",function(e){if(!(dragIndex===null||!pointer)){var dy=e.clientY-pointer.startY;yCurrent[dragIndex]=pointer.startSlot*STEP+dy,yTarget[dragIndex]=yCurrent[dragIndex];var targetSlot=Math.max(0,Math.min(MEMBERS.length-1,Math.round(yCurrent[dragIndex]/STEP))),curSlot=order.indexOf(dragIndex);targetSlot!==curSlot&&(order.splice(curSlot,1),order.splice(targetSlot,0,dragIndex),layoutStatic())}});function endDrag(){dragIndex!==null&&(rowEls[dragIndex].classList.remove("dragging"),blobEls[dragIndex].classList.remove("dragging"),yTarget[dragIndex]=order.indexOf(dragIndex)*STEP,dragIndex=null,pointer=null)}root.addEventListener("pointerup",endDrag),root.addEventListener("pointercancel",endDrag);function tick(){for(var i=0;i<MEMBERS.length;i++)i!==dragIndex&&(yCurrent[i]+=(yTarget[i]-yCurrent[i])*.24),rowEls[i].style.transform="translate(-50%,0) translateY("+yCurrent[i]+"px)",blobEls[i].style.transform="translateX(-50%) translateY("+yCurrent[i]+"px)";requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux une liste réordonnable autonome (HTML/CSS/JS vanilla, sans dépendance) où chaque ligne (avatar avec initiales, nom, rôle, indicateur de présence) peut être glissée verticalement au pointeur pour changer sa position dans la liste, les autres lignes se décalant avec une interpolation douce (spring simplifié en JS, pas de bibliothèque d'animation). Ajoute une couche de fond invisible dupliquant la forme (pilule) de chaque ligne aux mêmes positions, à laquelle un filtre SVG gooey (feGaussianBlur + feColorMatrix) est appliqué, pour que les pilules fusionnent visuellement comme du liquide quand deux lignes se croisent pendant le glissement, pendant que le contenu (texte, avatar) au premier plan reste net et non filtré. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-liquid-sortable-list-p2.txt

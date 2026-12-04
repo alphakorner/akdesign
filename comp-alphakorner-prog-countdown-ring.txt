@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Compte à rebours circulaire — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-prog-countdown-ring-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Compte à rebours circulaire
 # id : AlphaKorner/prog-countdown-ring
 # catégorie : progression
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un minuteur circulaire (taille clamp(220px,52vmin,330px)) sur fond #09090b. Cadran rond sombre avec 60 graduations SVG (majeures toutes les 5). Anneau r 84, trait 7 arrondi, dégradé #818cf8→#c084fc avec lueur, qui se vide dans le sens horaire via stroke-dashoffset (circonférence 527,79, transition 1 s linéaire) ; point blanc qui suit l'extrémité. Centre : libellé « Concentration », temps mm:ss tabulaire, heure de fin calculée. À 10 s ou moins : anneau et chiffres #fb7185 avec battement ; à 0 : cadran qui vibre 3 fois, statut « Temps écoulé ». Contrôles ronds : réinitialiser, lecture/pause principal 64px dégradé violet avec ombre, +10 s. Hover éclairci, active scale .92, focus-visible violet. role=timer, annonces aria-live. prefers-reduced-motion : sans animations. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -38,11 +46,5 @@
 <button class="ak-cdn__btn ak-cdn__add" type="button" aria-label="Ajouter 10 secondes">+10</button>
 </div>
 <p class="ak-cdn__live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
-</section><script>(function(){for(var root=document.querySelector(".ak-cdn"),arc=root.querySelector(".ak-cdn__arc"),knob=root.querySelector(".ak-cdn__knob"),time=root.querySelector(".ak-cdn__time"),end=root.querySelector(".ak-cdn__end"),play=root.querySelector(".ak-cdn__play"),live=root.querySelector(".ak-cdn__live"),ticks=root.querySelector(".ak-cdn__ticks"),NS="http://www.w3.org/2000/svg",C=527.79,DUR=90,total=DUR,left=DUR,running=!1,timer=null,PAUSE='<svg viewBox="0 0 20 20" fill="currentColor"><rect x="5" y="4" width="3.4" height="12" rx="1"/><rect x="11.6" y="4" width="3.4" height="12" rx="1"/></svg>',PLAY='<svg viewBox="0 0 20 20" fill="currentColor"><path d="M6.5 4.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8a.8.8 0 0 0-1.2.7z"/></svg>',i=0;i<60;i++){var a=i/60*Math.PI*2,big=i%5===0,l=document.createElementNS(NS,"line"),r1=96,r2=big?91:93.5;l.setAttribute("x1",100+r1*Math.cos(a)),l.setAttribute("y1",100+r1*Math.sin(a)),l.setAttribute("x2",100+r2*Math.cos(a)),l.setAttribute("y2",100+r2*Math.sin(a)),l.setAttribute("stroke",big?"rgba(255,255,255,.35)":"rgba(255,255,255,.12)"),l.setAttribute("stroke-width",big?1.6:1),ticks.appendChild(l)}function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}function render(){var k=left/total;if(arc.style.strokeDashoffset=C*(1-k),knob.style.transform="rotate("+-360*(1-k)+"deg)",arc.setAttribute("stroke",left<=10?"#fb7185":"url(#akCdnG)"),time.textContent=fmt(left),time.setAttribute("aria-label",Math.floor(left/60)+" minutes "+left%60+" secondes restantes"),root.classList.toggle("is-urgent",left<=10&&left>0),running){var d=new Date(Date.now()+left*1e3);end.textContent="Fin \xE0 "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}else end.textContent=left===0?"Temps \xE9coul\xE9":"En pause"}function tick(){left=Math.max(0,left-1),render(),left===0&&(stop(),root.classList.add("is-done"),live.textContent="Temps \xE9coul\xE9",play.innerHTML=PLAY,play.setAttribute("aria-label","Relancer"))}function start(){left===0&&(left=total=DUR,root.classList.remove("is-done")),running=!0,clearInterval(timer),timer=setInterval(tick,1e3),play.innerHTML=PAUSE,play.setAttribute("aria-label","Mettre en pause"),render()}function stop(){running=!1,clearInterval(timer),play.innerHTML=PLAY,play.setAttribute("aria-label","D\xE9marrer"),render()}play.addEventListener("click",function(){running?stop():start(),live.textContent=running?"Minuteur lanc\xE9":"Minuteur en pause"}),root.querySelector(".ak-cdn__reset").addEventListener("click",function(){left=total=DUR,root.classList.remove("is-done"),render()}),root.querySelector(".ak-cdn__add").addEventListener("click",function(){left+=10,total=Math.max(total,left),root.classList.remove("is-done"),render()}),start()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un minuteur circulaire (taille clamp(220px,52vmin,330px)) sur fond #09090b. Cadran rond sombre avec 60 graduations SVG (majeures toutes les 5). Anneau r 84, trait 7 arrondi, dégradé #818cf8→#c084fc avec lueur, qui se vide dans le sens horaire via stroke-dashoffset (circonférence 527,79, transition 1 s linéaire) ; point blanc qui suit l'extrémité. Centre : libellé « Concentration », temps mm:ss tabulaire, heure de fin calculée. À 10 s ou moins : anneau et chiffres #fb7185 avec battement ; à 0 : cadran qui vibre 3 fois, statut « Temps écoulé ». Contrôles ronds : réinitialiser, lecture/pause principal 64px dégradé violet avec ombre, +10 s. Hover éclairci, active scale .92, focus-visible violet. role=timer, annonces aria-live. prefers-reduced-motion : sans animations. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-prog-countdown-ring-p2.txt

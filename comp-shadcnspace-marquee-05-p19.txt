@@ -1,0 +1,120 @@
+# AK DESIGN — COMPOSANT Défilement de Cours Boursiers — PARTIE 19/19 (suite directe de comp-shadcnspace-marquee-05-p18.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+th:contextAbsoluteStrokeWidth=!1,nonScalingStroke:contextNonScalingStroke=!1,color:contextColor="currentColor",className:contextClass=""}=useLucideContext()??{},hasAccessibleProp=!!children||hasA11yProp(rest),[name,svgAttributes,builtIconNode=[]]=buildLucideIconForReact(icon,{color:color??contextColor,width:width??size??contextSize,height:height??size??contextSize,strokeWidth:strokeWidth??contextStrokeWidth,absoluteStrokeWidth:absoluteStrokeWidth??contextAbsoluteStrokeWidth,nonScalingStroke:nonScalingStroke??contextNonScalingStroke,className:mergeClasses(contextClass,className),hasA11yProp:hasAccessibleProp,attributes:rest});return(0,import_react2.createElement)(name,{ref,...svgAttributes},[...builtIconNode.map(([tag,attrs])=>(0,import_react2.createElement)(tag,attrs)),...Array.isArray(children)?children:[children]])});function createLucideIcon(iconDataOrName,iconNode=[],aliases=[]){const iconData=typeof iconDataOrName=="string"?toLucideIconData(iconDataOrName,iconNode,aliases):iconDataOrName,Component=(0,import_react3.forwardRef)(({className,...props},ref)=>(0,import_react3.createElement)(Icon,{ref,icon:iconData,className,...props}));return iconData.name&&(Component.displayName=toPascalCase(iconData.name)),Component}var __iconData={name:"trending-down",size:24,node:[["path",{d:"M16 17h6v-6",key:"t6n2it"}],["path",{d:"m22 17-8.5-8.5-5 5L2 7",key:"x473p"}]]};__iconData.node;var TrendingDown=createLucideIcon(__iconData),__iconData2={name:"trending-up",size:24,node:[["path",{d:"M16 7h6v6",key:"box55l"}],["path",{d:"m22 7-8.5 8.5-5-5L2 17",key:"1t1m79"}]]};__iconData2.node;var TrendingUp=createLucideIcon(__iconData2);function r(e){var t,f,n="";if(typeof e=="string"||typeof e=="number")n+=e;else if(typeof e=="object")if(Array.isArray(e)){var o=e.length;for(t=0;t<o;t++)e[t]&&(f=r(e[t]))&&(n&&(n+=" "),n+=f)}else for(f in e)e[f]&&(n&&(n+=" "),n+=f);return n}function clsx(){for(var e,t,f=0,n="",o=arguments.length;f<o;f++)(e=arguments[f])&&(t=r(e))&&(n&&(n+=" "),n+=t);return n}function cn(...inputs){return clsx(inputs)}var import_jsx_runtime=__toESM(require_jsx_runtime());function Marquee({className,reverse=!1,pauseOnHover=!1,children,vertical=!1,repeat=4,...props}){return(0,import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment,{children:[(0,import_jsx_runtime.jsx)("style",{children:`
+          @keyframes marquee {
+            from {
+              transform: translateX(0);
+            }
+            to {
+              transform: translateX(calc(-100% - var(--gap)));
+            }
+          }
+ 
+          @keyframes marquee-vertical {
+            from {
+              transform: translateY(0);
+            }
+            to {
+              transform: translateY(calc(-100% - var(--gap)));
+            }
+          }
+ 
+          @keyframes scroll {
+            to {
+              transform: translate(calc(-50% - 0.5rem));
+            }
+          }
+ 
+          .animate-marquee {
+            animation: marquee var(--duration) linear infinite;
+          }
+ 
+          .animate-marquee-vertical {
+            animation: marquee-vertical var(--duration) linear infinite;
+          }
+ 
+          .animate-reverse {
+            animation-direction: reverse !important;
+          }
+ 
+          .pause-on-hover:hover .animate-marquee,
+          .pause-on-hover:hover .animate-marquee-vertical {
+            animation-play-state: paused !important;
+          }
+ 
+          .animate-scroll {
+            animation: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite;
+          }
+        `}),(0,import_jsx_runtime.jsx)("div",{...props,className:cn("group flex gap-(--gap) overflow-hidden p-2 [--duration:40s] [--gap:1rem]",{"flex-row":!vertical,"flex-col":vertical,"pause-on-hover":pauseOnHover},className),children:Array(repeat).fill(0).map((_,i)=>(0,import_jsx_runtime.jsx)("div",{className:cn("flex shrink-0 justify-around gap-(--gap)",{"animate-marquee flex-row":!vertical,"animate-marquee-vertical flex-col":vertical,"animate-reverse":reverse}),children},i))})]})}var import_jsx_runtime2=__toESM(require_jsx_runtime()),stocks=[{symbol:"AAPL",name:"Apple",price:227.48,change:1.24,logoClass:"bg-blue-500"},{symbol:"MSFT",name:"Microsoft",price:418.92,change:-.63,logoClass:"bg-sky-400"},{symbol:"NVDA",name:"NVIDIA",price:131.76,change:3.41,logoClass:"bg-teal-400"},{symbol:"TSLA",name:"Tesla",price:248.5,change:-2.18,logoClass:"bg-red-500"},{symbol:"AMZN",name:"Amazon",price:186.3,change:.87,logoClass:"bg-orange-400"},{symbol:"GOOGL",name:"Alphabet",price:165.12,change:1.05,logoClass:"bg-amber-300"},{symbol:"META",name:"Meta",price:512.74,change:-1.32,logoClass:"bg-blue-500"},{symbol:"NFLX",name:"Netflix",price:689.05,change:2.76,logoClass:"bg-sky-400"}],StockItem=({symbol,name,price,change,logoClass})=>{const isUp=change>=0,TrendIcon=isUp?TrendingUp:TrendingDown;return(0,import_jsx_runtime2.jsxs)("div",{className:"flex items-center gap-3 px-6",children:[(0,import_jsx_runtime2.jsx)("div",{className:cn("flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white",logoClass),children:symbol.charAt(0)}),(0,import_jsx_runtime2.jsx)("p",{className:"text-sm font-medium text-foreground",children:name}),(0,import_jsx_runtime2.jsxs)("p",{className:"text-sm text-muted-foreground",children:["$",price.toFixed(2)]}),(0,import_jsx_runtime2.jsxs)("p",{className:cn("flex items-center gap-1 text-sm font-medium",isUp?"text-emerald-600 dark:text-emerald-400":"text-red-600 dark:text-red-400"),children:[(0,import_jsx_runtime2.jsx)(TrendIcon,{className:"size-4","aria-hidden":"true"}),isUp?"+":"",change.toFixed(2),"%"]})]})};function TrendingStocksMarqueeDemo(){return(0,import_jsx_runtime2.jsx)("div",{className:"w-full overflow-hidden rounded-xl border border-border bg-card",children:(0,import_jsx_runtime2.jsx)(Marquee,{pauseOnHover:!0,className:"py-4 [--duration:30s] [--gap:0rem]",children:stocks.map(stock=>(0,import_jsx_runtime2.jsx)(StockItem,{...stock},stock.symbol))})})}var import_jsx_runtime3=__toESM(require_jsx_runtime());function Shell(){return(0,import_jsx_runtime3.jsx)("div",{className:"min-h-screen w-full flex items-center justify-center bg-background",children:(0,import_jsx_runtime3.jsx)(TrendingStocksMarqueeDemo,{})})}var root=import_client.default.createRoot(document.getElementById("root"));root.render(import_react4.default.createElement(Shell))})();/*! Bundled license information:
+
+react/cjs/react.production.min.js:
+  (**
+   * @license React
+   * react.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+scheduler/cjs/scheduler.production.min.js:
+  (**
+   * @license React
+   * scheduler.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+react-dom/cjs/react-dom.production.min.js:
+  (**
+   * @license React
+   * react-dom.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+react/cjs/react-jsx-runtime.production.min.js:
+  (**
+   * @license React
+   * react-jsx-runtime.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs:
+lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs:
+lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs:
+lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs:
+lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs:
+lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs:
+lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs:
+lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs:
+lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs:
+lucide-react/dist/esm/context.mjs:
+lucide-react/dist/esm/Icon.mjs:
+lucide-react/dist/esm/createLucideIcon.mjs:
+lucide-react/dist/esm/icons/trending-down.mjs:
+lucide-react/dist/esm/icons/trending-up.mjs:
+lucide-react/dist/esm/lucide-react.mjs:
+  (**
+   * @license lucide-react v1.49.0 - ISC
+   *
+   * This source code is licensed under the ISC license.
+   * See the LICENSE file in the root directory of this source tree.
+   *)
+*/}catch(e){document.getElementById("root").innerHTML='<pre style="color:#dc2626;padding:2rem;white-space:pre-wrap;">'+(e&&e.stack||e)+"</pre>",console.error(e)}
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

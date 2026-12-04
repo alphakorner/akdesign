@@ -1,0 +1,144 @@
+# AK DESIGN — COMPOSANT Hero Hublot d'avion — PARTIE 6/6 (suite directe de comp-aceternity-cloud-shader-plane-window-demo-p5.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+          setFilterSvg("");
+          setFilterId("");
+          setRefract(false);
+        }
+        return;
+      }
+
+      const r = Math.min(radius, size.w / 2, size.h / 2);
+      // dpr capped at 1 — the pane covers the whole page and the map is O(w*h).
+      const mapUrl = await generateDisplacementBlobUrl({
+        width: size.w,
+        height: size.h,
+        radius: r,
+        bevelDepth: Math.min(bevelDepth, Math.min(size.w, size.h) / 2),
+        dpr: 1,
+      });
+
+      if (cancelled) {
+        URL.revokeObjectURL(mapUrl);
+        return;
+      }
+
+      if (blobRef.current) URL.revokeObjectURL(blobRef.current);
+      blobRef.current = mapUrl;
+
+      // Fresh id each rebuild — Safari caches filter output by id.
+      const id = `lg-${reactId}-${size.w}x${size.h}-${Date.now().toString(36)}`;
+      const svg = buildFilterSvg({
+        id,
+        mapUrl,
+        width: size.w,
+        height: size.h,
+        scale,
+        aberration,
+        frost,
+      });
+
+      // Ensure the map image is decoded before the filter attaches.
+      await new Promise<void>((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve();
+        img.onerror = () => resolve();
+        img.src = mapUrl;
+      });
+
+      if (cancelled) return;
+      setFilterId(id);
+      setFilterSvg(svg);
+      setRefract(true);
+    }
+
+    void build();
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    simpleGlass,
+    size.w,
+    size.h,
+    radius,
+    bevelDepth,
+    scale,
+    aberration,
+    frost,
+    reactId,
+  ]);
+
+  useEffect(() => {
+    return () => {
+      if (blobRef.current) {
+        URL.revokeObjectURL(blobRef.current);
+        blobRef.current = null;
+      }
+    };
+  }, []);
+
+  // Single filter in the chain — every extra step re-filters the whole
+  // backdrop each frame while the clouds animate.
+  const backdropFilter = refract
+    ? `url(#${filterId}) saturate(1.5)`
+    : simpleGlass
+      ? "blur(8px) saturate(1.4)"
+      : "blur(10px) saturate(1.6) brightness(1.04)";
+
+  const style: CSSProperties = {
+    borderRadius: radius,
+    background: `rgb(255 255 255 / ${simpleGlass ? 0.16 : tint})`,
+    backdropFilter,
+    WebkitBackdropFilter: backdropFilter,
+  };
+
+  return (
+    <div
+      ref={rootRef}
+      aria-hidden
+      className={`pointer-events-none overflow-hidden ${className ?? ""}`}
+      style={style}
+    >
+      {filterSvg ? (
+        <span
+          key={filterId}
+          className="pointer-events-none absolute size-0 overflow-hidden"
+          dangerouslySetInnerHTML={{ __html: filterSvg }}
+        />
+      ) : null}
+    </div>
+  );
+};
+
+const __DemoDefault__ = CloudShaderPlaneWindowDemo;
+
+
+const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
+const root = ReactDOM.createRoot(document.getElementById("root"));
+try {
+  root.render(React.createElement(RootComp));
+  setTimeout(function() {
+    var r = document.getElementById("root");
+    if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
+      var first = r.firstElementChild;
+      var cls = (first && first.className) || "";
+      var isFull = /min-h-screen|h-screen|w-screen|fixed|absolute/.test(String(cls));
+      if (!isFull) {
+        r.style.display = "flex";
+        r.style.alignItems = "center";
+        r.style.justifyContent = "center";
+        r.style.minHeight = "100vh";
+        r.style.padding = "2rem";
+      }
+    }
+  }, 50);
+} catch (e) {
+  document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
+  console.error(e);
+}
+</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
+`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

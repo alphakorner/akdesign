@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Menu contextuel clic droit — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-menu-context-clic-droit-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Menu contextuel clic droit
 # id : AlphaKorner/menu-context-clic-droit
 # catégorie : navigation
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un espace de fichiers sombre (#0a0a0c) en grille de vignettes dégradées. Le clic droit (ou appui long 480 ms, ou Maj+F10 / touche Menu) ouvre au curseur un menu de 248px en verre rgba(28,28,34,.82) blur 22px, radius 14px, qui grandit depuis le point de clic (0,22 s cubic-bezier(.2,.9,.3,1.2)) et reste dans l'écran. Contenu : nom du fichier, Ouvrir ↵, Renommer F2, Dupliquer ⌘D, Partager › (sous-menu à droite, à gauche ou dessous selon la place), « Épingler » en menuitemcheckbox avec coche, pastilles de couleur qui étiquettent le fichier, Supprimer en rouge #ff5d6c. Survol/focus = fond bleu #4f8bff. Clavier ↑ ↓ → ← Échap, focus rendu au fichier. Toast de confirmation en bas. Fermeture au clic extérieur, scroll, resize. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -27,40 +35,5 @@
 <div class="ak-cx-file" tabindex="0" aria-haspopup="menu" data-name="Charte graphique 2027.pdf"><div class="ak-cx-thumb t2"></div><b><i class="ak-cx-lab" style="--c:#d36bff"></i>Charte graphique 2027</b><small>Hier</small></div>
 <div class="ak-cx-file" tabindex="0" aria-haspopup="menu" data-name="Tableau de bord ventes.xlsx"><div class="ak-cx-thumb t3"></div><b><i class="ak-cx-lab"></i>Tableau de bord ventes</b><small>Lundi</small></div>
 <div class="ak-cx-file" tabindex="0" aria-haspopup="menu" data-name="Campagne automne.key"><div class="ak-cx-thumb t4"></div><b><i class="ak-cx-lab"></i>Campagne automne</b><small>Dimanche</small></div>
-<div class="ak-cx-file" tabindex="0" aria-haspopup="menu" data-name="Notes de réunion.md"><div class="ak-cx-thumb t5"></div><b><i class="ak-cx-lab"></i>Notes de réunion</b><small>Samedi</small></div>
-<div class="ak-cx-file" tabindex="0" aria-haspopup="menu" data-name="Maquette appli mobile.fig"><div class="ak-cx-thumb t6"></div><b><i class="ak-cx-lab"></i>Maquette appli mobile</b><small>12 sept.</small></div>
-</div>
-</main>
-<div class="ak-cx-menu" id="ak-cx-menu" role="menu" aria-label="Actions du fichier">
-<div class="ak-cx-title" id="ak-cx-title">Fichier</div>
-<button class="ak-cx-it" role="menuitem" data-a="Ouverture"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Ouvrir</span><kbd>↵</kbd></button>
-<button class="ak-cx-it" role="menuitem" data-a="Renommage"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Renommer</span><kbd>F2</kbd></button>
-<button class="ak-cx-it" role="menuitem" data-a="Copie créée"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Dupliquer</span><kbd>⌘D</kbd></button>
-<div style="position:relative">
-<button class="ak-cx-it" role="menuitem" aria-haspopup="menu" aria-expanded="false" id="ak-cx-share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Partager</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-<div class="ak-cx-menu ak-cx-sub" id="ak-cx-sub" role="menu" aria-label="Partager">
-<button class="ak-cx-it" role="menuitem" data-a="Partagé avec l'équipe"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5 6.5-5s5.7 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.5 5"/></svg><span>Équipe</span></button>
-<button class="ak-cx-it" role="menuitem" data-a="Lien copié"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copier le lien</span><kbd>⌘L</kbd></button>
-<button class="ak-cx-it" role="menuitem" data-a="Brouillon d'e-mail prêt"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Par e-mail</span></button>
-</div>
-</div>
-<div class="ak-cx-sep" role="separator"></div>
-<button class="ak-cx-it" role="menuitemcheckbox" aria-checked="false" id="ak-cx-pin"><svg class="ak-cx-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Épingler en haut</span><kbd>⌘P</kbd></button>
-<div class="ak-cx-colors" role="group" aria-label="Étiquette de couleur" id="ak-cx-colors">
-<button class="ak-cx-col" style="--c:#ff5d6c" aria-label="Rouge" aria-pressed="false"></button>
-<button class="ak-cx-col" style="--c:#ffb454" aria-label="Orange" aria-pressed="false"></button>
-<button class="ak-cx-col" style="--c:#3fd6a1" aria-label="Vert" aria-pressed="false"></button>
-<button class="ak-cx-col" style="--c:#4f8bff" aria-label="Bleu" aria-pressed="false"></button>
-<button class="ak-cx-col" style="--c:#d36bff" aria-label="Violet" aria-pressed="false"></button>
-</div>
-<div class="ak-cx-sep" role="separator"></div>
-<button class="ak-cx-it is-danger" role="menuitem" data-a="Déplacé dans la corbeille"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Supprimer</span><kbd>⌫</kbd></button>
-</div>
-<div class="ak-cx-toast" id="ak-cx-toast" role="status" aria-live="polite"></div><script>(function(){var menu=document.getElementById("ak-cx-menu"),sub=document.getElementById("ak-cx-sub"),share=document.getElementById("ak-cx-share"),board=document.getElementById("ak-cx-board"),title=document.getElementById("ak-cx-title"),toast=document.getElementById("ak-cx-toast"),pin=document.getElementById("ak-cx-pin"),target=null,tt,press;function its(m){return[].slice.call(m.querySelectorAll(":scope>.ak-cx-it,:scope>div>.ak-cx-it"))}function openAt(x,y,file){target=file,[].forEach.call(board.children,function(f){f.classList.toggle("is-target",f===file)}),title.textContent=file.dataset.name;var lab=file.querySelector(".ak-cx-lab").style.getPropertyValue("--c");[].forEach.call(document.querySelectorAll(".ak-cx-col"),function(c){c.setAttribute("aria-pressed",c.style.getPropertyValue("--c")===lab&&!!lab)}),menu.classList.remove("is-open"),closeSub();var w=menu.offsetWidth,h=menu.offsetHeight,vw=innerWidth,vh=innerHeight,l=Math.min(x,vw-w-8),t=Math.min(y,vh-h-8);l=Math.max(8,l),t=Math.max(8,t),menu.style.left=l+"px",menu.style.top=t+"px",menu.style.setProperty("--ox",x-l+"px"),menu.style.setProperty("--oy",y-t+"px");var narrow=vw<l+w+200&&l<200;sub.classList.toggle("is-below",narrow),sub.classList.toggle("is-left",!narrow&&l+w+200>vw),requestAnimationFrame(function(){menu.classList.add("is-open")})}function close(refocus){menu.classList.remove("is-open"),closeSub(),target&&(target.classList.remove("is-target"),refocus&&target.focus())}function openSub(){sub.classList.add("is-open"),share.classList.add("is-sub-open"),share.setAttribute("aria-expanded","true")}function closeSub(){sub.classList.remove("is-open"),share.classList.remove("is-sub-open"),share.setAttribute("aria-expanded","false")}function say(m){toast.textContent=m,toast.classList.add("is-on"),clearTimeout(tt),tt=setTimeout(function(){toast.classList.remove("is-on")},1800)}board.addEventListener("contextmenu",function(e){var f=e.target.closest(".ak-cx-file");f&&(e.preventDefault(),openAt(e.clientX,e.clientY,f))}),board.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"){var f=e.target.closest(".ak-cx-file");f&&(press=setTimeout(function(){openAt(e.clientX,e.clientY,f)},480))}}),["pointerup","pointercancel","pointermove"].forEach(function(t){board.addEventListener(t,function(e){(t!=="pointermove"||Math.abs(e.movementX)+Math.abs(e.movementY)>4)&&clearTimeout(press)})}),board.addEventListener("keydown",function(e){var f=e.target.closest(".ak-cx-file");if(f&&(e.key==="ContextMenu"||e.shiftKey&&e.key==="F10")){e.preventDefault();var r=f.getBoundingClientRect();openAt(r.left+24,r.top+40,f),setTimeout(function(){its(menu)[0].focus()},30)}}),menu.addEventListener("keydown",function(e){var m=e.target.closest(".ak-cx-menu"),list=its(m),i=list.indexOf(e.target);e.key==="ArrowDown"?(e.preventDefault(),list[(i+1)%list.length].focus()):e.key==="ArrowUp"?(e.preventDefault(),list[(i-1+list.length)%list.length].focus()):e.key==="ArrowRight"&&e.target===share?(e.preventDefault(),openSub(),its(sub)[0].focus()):e.key==="ArrowLeft"&&m===sub?(e.preventDefault(),closeSub(),share.focus()):e.key==="Escape"&&(e.preventDefault(),m===sub?(closeSub(),share.focus()):close(!0))}),share.addEventListener("mouseenter",openSub),share.addEventListener("click",function(e){e.stopPropagation(),openSub()}),its(menu).forEach(function(b){b!==share&&b.addEventListener("mouseenter",closeSub)}),[].forEach.call(menu.querySelectorAll("[data-a]"),function(b){b.addEventListener("click",function(){say(b.dataset.a+" \u2014 "+title.textContent),close(!0)})}),pin.addEventListener("click",function(){var on=pin.getAttribute("aria-checked")!=="true";pin.setAttribute("aria-checked",on),say(on?"\xC9pingl\xE9":"D\xE9s\xE9pingl\xE9"),on&&target&&board.insertBefore(target,board.firstChild),close(!0)}),[].forEach.call(document.querySelectorAll(".ak-cx-col"),function(c){c.addEventListener("click",function(){var col=c.style.getPropertyValue("--c"),lab=target.querySelector(".ak-cx-lab"),same=c.getAttribute("aria-pressed")==="true";lab.style.setProperty("--c",same?"transparent":col),say(same?"\xC9tiquette retir\xE9e":"\xC9tiquette "+c.getAttribute("aria-label").toLowerCase()),close(!0)})}),document.addEventListener("pointerdown",function(e){menu.contains(e.target)||close(!1)}),addEventListener("resize",function(){close(!1)}),addEventListener("scroll",function(){close(!1)},{passive:!0}),setTimeout(function(){var f=board.children[1],r=f.getBoundingClientRect();openAt(r.left+r.width*.55,r.top+r.height*.45,f),setTimeout(openSub,450)},600)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Crée un espace de fichiers sombre (#0a0a0c) en grille de vignettes dégradées. Le clic droit (ou appui long 480 ms, ou Maj+F10 / touche Menu) ouvre au curseur un menu de 248px en verre rgba(28,28,34,.82) blur 22px, radius 14px, qui grandit depuis le point de clic (0,22 s cubic-bezier(.2,.9,.3,1.2)) et reste dans l'écran. Contenu : nom du fichier, Ouvrir ↵, Renommer F2, Dupliquer ⌘D, Partager › (sous-menu à droite, à gauche ou dessous selon la place), « Épingler » en menuitemcheckbox avec coche, pastilles de couleur qui étiquettent le fichier, Supprimer en rouge #ff5d6c. Survol/focus = fond bleu #4f8bff. Clavier ↑ ↓ → ← Échap, focus rendu au fichier. Toast de confirmation en bas. Fermeture au clic extérieur, scroll, resize. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-menu-context-clic-droit-p2.txt

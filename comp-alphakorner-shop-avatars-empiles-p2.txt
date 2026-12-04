@@ -1,0 +1,69 @@
+# AK DESIGN — COMPOSANT Avatars empilés & statuts — PARTIE 2/2 (suite directe de comp-alphakorner-shop-avatars-empiles.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation:none!important}}
+</style></head>
+<body>
+<!-- Visage SVG réutilisable -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ak-av-f1" viewBox="0 0 40 40"><rect width="40" height="40" fill="#fde68a"/><circle cx="20" cy="16" r="8" fill="#b45309"/><path d="M6 40c1-9 7-13 14-13s13 4 14 13z" fill="#1e3a8a"/><path d="M11 14c0-7 5-10 9-10s10 3 9 11c-2-4-5-5-9-5s-7 1-9 4z" fill="#1f2937"/></symbol>
+<symbol id="ak-av-f2" viewBox="0 0 40 40"><rect width="40" height="40" fill="#bae6fd"/><path d="M8 26c0-14 4-21 12-21s12 7 12 21z" fill="#7c2d12"/><circle cx="20" cy="17" r="7.5" fill="#f5c9a8"/><path d="M6 40c1-9 7-12 14-12s13 3 14 12z" fill="#be185d"/></symbol>
+<symbol id="ak-av-f3" viewBox="0 0 40 40"><rect width="40" height="40" fill="#d9f99d"/><circle cx="20" cy="17" r="8" fill="#8d5a3b"/><path d="M6 40c1-9 7-12 14-12s13 3 14 12z" fill="#0f766e"/><path d="M12 13c1-5 5-7 8-7s8 2 8 8c-3-2-6-3-8-3s-5 1-8 2z" fill="#111827"/><rect x="14" y="15" width="12" height="3" rx="1.5" fill="#111827" opacity=".8"/></symbol>
+</defs></svg>
+<!-- ===== Composant : avatars empilés + badges de statut ===== -->
+<div class="ak-av">
+<section class="ak-av__panel" aria-labelledby="ak-av-h1">
+<h2 class="ak-av__h" id="ak-av-h1">Groupe empilé</h2>
+<div class="ak-av__stack" role="group" aria-label="Membres de l'équipe">
+<button class="ak-av__a" type="button" data-name="Léa Muller" aria-label="Léa Muller"><svg class="ak-av__face" aria-hidden="true"><use href="#ak-av-f2"/></svg></button>
+<button class="ak-av__a" type="button" data-name="Karim Haddad" aria-label="Karim Haddad" style="--g:linear-gradient(135deg,#a7f3d0,#10b981)">KH</button>
+<button class="ak-av__a" type="button" data-name="Tom Weber" aria-label="Tom Weber"><svg class="ak-av__face" aria-hidden="true"><use href="#ak-av-f1"/></svg></button>
+<button class="ak-av__a" type="button" data-name="Sarah Klein" aria-label="Sarah Klein" style="--g:linear-gradient(135deg,#fbcfe8,#f472b6)">SK</button>
+<button class="ak-av__a" type="button" data-name="Yanis Roth" aria-label="Yanis Roth"><svg class="ak-av__face" aria-hidden="true"><use href="#ak-av-f3"/></svg></button>
+<button class="ak-av__a ak-av__more" type="button" data-name="Voir les 12 autres" aria-label="Voir les 12 autres membres">+12</button>
+<button class="ak-av__a ak-av__invite" type="button" data-name="Inviter" aria-label="Inviter un membre" style="margin-left:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></button>
+</div>
+<p class="ak-av__note">Survolez le groupe : il s'évente et révèle chaque nom. <b>17 membres</b> dans l'espace « Boutique ».</p>
+</section>
+<section class="ak-av__panel" aria-labelledby="ak-av-h2">
+<h2 class="ak-av__h" id="ak-av-h2">Badges de statut</h2>
+<div class="ak-av__row">
+<div class="ak-av__cell"><span class="ak-av__a" role="img" aria-label="Léa, en ligne" style="cursor:default"><svg class="ak-av__face" aria-hidden="true"><use href="#ak-av-f2"/></svg><i class="ak-av__st" data-s="on"></i></span>En ligne</div>
+<div class="ak-av__cell"><span class="ak-av__a" role="img" aria-label="Karim, occupé" style="--g:linear-gradient(135deg,#a7f3d0,#10b981);cursor:default">KH<i class="ak-av__st" data-s="busy"></i></span>Occupé</div>
+<div class="ak-av__cell"><span class="ak-av__a" role="img" aria-label="Tom, absent" style="cursor:default"><svg class="ak-av__face" aria-hidden="true"><use href="#ak-av-f1"/></svg><i class="ak-av__st" data-s="away"></i></span>Absent</div>
+<div class="ak-av__cell"><span class="ak-av__a" role="img" aria-label="Sarah, hors ligne" style="--g:linear-gradient(135deg,#fbcfe8,#f472b6);cursor:default;filter:grayscale(.5)">SK<i class="ak-av__st" data-s="off"></i></span>Hors ligne</div>
+<div class="ak-av__cell"><span class="ak-av__a ak-av__sq" role="img" aria-label="Yanis, 3 notifications" style="cursor:default"><svg class="ak-av__face" aria-hidden="true"><use href="#ak-av-f3"/></svg><b class="ak-av__count">3</b></span>Notif.</div>
+<div class="ak-av__cell"><span class="ak-av__a" role="img" aria-label="Maison Sel, vendeur vérifié" style="--g:linear-gradient(135deg,#bae6fd,#38bdf8);cursor:default">MS<i class="ak-av__check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></span>Vérifié</div>
+</div>
+<div class="ak-av__me">
+<button class="ak-av__a" type="button" aria-label="Changer mon statut" data-cycle style="--g:linear-gradient(135deg,#fde68a,#fb923c)">AR<i class="ak-av__st" data-s="on"></i></button>
+<p>Anaïs Roth <small aria-live="polite">Statut : <span data-label>En ligne</span> · cliquez l'avatar pour changer</small></p>
+</div>
+</section>
+<section class="ak-av__panel" aria-labelledby="ak-av-h3">
+<h2 class="ak-av__h" id="ak-av-h3">Tailles &amp; formes</h2>
+<div class="ak-av__sizes">
+<span class="ak-av__a" role="img" aria-label="Avatar XS" style="--s:24px;--g:linear-gradient(135deg,#c4b5fd,#8b5cf6);cursor:default">A</span>
+<span class="ak-av__a" role="img" aria-label="Avatar S" style="--s:32px;cursor:default"><svg class="ak-av__face" aria-hidden="true"><use href="#ak-av-f1"/></svg></span>
+<span class="ak-av__a" role="img" aria-label="Avatar M" style="--s:44px;--g:linear-gradient(135deg,#fecaca,#f87171);cursor:default">NG</span>
+<span class="ak-av__a ak-av__sq" role="img" aria-label="Avatar L carré" style="--s:56px;cursor:default"><svg class="ak-av__face" aria-hidden="true"><use href="#ak-av-f2"/></svg><i class="ak-av__st" data-s="on"></i></span>
+<span class="ak-av__a ak-av__ringed" role="img" aria-label="Avatar XL avec story" style="--s:72px;cursor:default"><svg class="ak-av__face" aria-hidden="true"><use href="#ak-av-f3"/></svg></span>
+</div>
+<div class="ak-av__bar"><div class="ak-av__stack" aria-hidden="true"><span class="ak-av__a" style="cursor:default"><svg class="ak-av__face"><use href="#ak-av-f1"/></svg></span><span class="ak-av__a" style="--g:linear-gradient(135deg,#fde68a,#f59e0b);cursor:default;font-size:11px">JW</span><span class="ak-av__a" style="cursor:default"><svg class="ak-av__face"><use href="#ak-av-f2"/></svg></span></div><span>Relu par 3 personnes</span></div>
+</section>
+<section class="ak-av__panel" aria-labelledby="ak-av-h4">
+<h2 class="ak-av__h" id="ak-av-h4">Preuve sociale</h2>
+<div class="ak-av__live">
+<div class="ak-av__stack" style="padding:0" aria-hidden="true"><span class="ak-av__a"><svg class="ak-av__face"><use href="#ak-av-f3"/></svg></span><span class="ak-av__a" style="--g:linear-gradient(135deg,#fbcfe8,#f472b6);font-size:11px">IM</span><span class="ak-av__a"><svg class="ak-av__face"><use href="#ak-av-f2"/></svg></span><span class="ak-av__a" style="--g:linear-gradient(135deg,#bae6fd,#38bdf8);font-size:11px">PS</span></div>
+<p><span class="ak-av__pulse" aria-hidden="true"></span><b data-live>23 personnes</b> regardent ce produit en ce moment</p>
+</div>
+<div class="ak-av__live" style="background:linear-gradient(90deg,rgba(34,197,94,.08),transparent),#151820;border-color:rgba(34,197,94,.18)">
+<div class="ak-av__stack" style="padding:0" aria-hidden="true"><span class="ak-av__a" style="--g:linear-gradient(135deg,#a7f3d0,#10b981);font-size:11px">CL</span><span class="ak-av__a"><svg class="ak-av__face"><use href="#ak-av-f1"/></svg></span></div>
+<p><b>Chloé et Tom</b> ont acheté cet article aujourd'hui</p>
+</div>
+</section>
+</div><script>(function(){var S=[["on","En ligne"],["busy","Occup\xE9"],["away","Absent"],["off","Hors ligne"]],i=0,me=document.querySelector("[data-cycle]"),dot=me.querySelector(".ak-av__st"),lbl=document.querySelector("[data-label]");me.addEventListener("click",function(){i=(i+1)%S.length,dot.dataset.s=S[i][0],lbl.textContent=S[i][1],me.setAttribute("aria-label","Changer mon statut (actuel : "+S[i][1]+")")});var live=document.querySelector("[data-live]"),n=23;matchMedia("(prefers-reduced-motion: reduce)").matches||setInterval(function(){n=Math.max(12,Math.min(40,n+Math.round(Math.random()*4-2))),live.textContent=n+" personnes"},2600)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

@@ -1,0 +1,50 @@
+# AK DESIGN — COMPOSANT Dialogue avec bascule de confidentialité — PARTIE 2/2 (suite directe de comp-alphakorner-blocks-dialog-06.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+solute;right:0;top:0;height:36px;width:36px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:var(--muted-foreground);cursor:pointer;border-radius:0 8px 8px 0}.blk-icon-btn:hover{color:var(--foreground)}.blk-icon-btn:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}.blk-icon-swap{position:relative;width:16px;height:16px;display:inline-block}.blk-icon-swap svg{position:absolute;inset:0;transition:opacity .15s,transform .15s}.blk-switch{position:relative;width:38px;height:22px;border-radius:999px;background:var(--input);border:1px solid transparent;cursor:pointer;flex-shrink:0;padding:0;transition:background .15s}.blk-switch[aria-checked=true]{background:var(--primary)}.blk-switch-knob{position:absolute;top:1px;left:1px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0000004d;transition:transform .15s}.blk-switch[aria-checked=true] .blk-switch-knob{transform:translate(16px)}.blk-switch:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.blk-switch-row{display:flex;align-items:flex-start;gap:12px}.blk-switch-row .blk-switch{margin-top:2px}.blk-switch-text strong{display:block;font-size:13px;font-weight:500}.blk-switch-text p{margin:2px 0 0;font-size:12px;color:var(--muted-foreground)}.blk-icon-circle{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}.blk-icon-circle.success{background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)}.blk-icon-circle.warning{background:color-mix(in srgb,var(--destructive) 14%,transparent);color:var(--destructive)}.blk-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0}.blk-badge{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:500;color:var(--muted-foreground);background:var(--background)}@keyframes blk-spin{to{transform:rotate(360deg)}}.blk-d6-band{border-top:1px solid var(--border);background:var(--muted);padding:16px 24px;border-radius:0 0 calc(var(--radius) + 6px) calc(var(--radius) + 6px)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Dialogue avec bascule de confidentialité</h1>
+<p>Port du dialogue de création d'espace de travail : champ requis validé, et bande inférieure avec un commutateur de confidentialité entièrement fonctionnel (rôle switch, aria-checked, curseur animé).</p>
+</div>
+<div class="reui-section">
+<h2>Aperçu interactif</h2>
+<p class="reui-section-desc">Cliquez pour ouvrir le dialogue de création d'espace de travail.</p>
+<div class="reui-panel">
+<button class="reui-btn solid" id="open-d6" type="button">Créer un espace de travail</button>
+</div>
+</div>
+</div>
+<dialog class="blk-dialog" data-wide id="dlg-6" aria-labelledby="d6-title">
+<div class="blk-dialog-header bordered">
+<h3 class="blk-dialog-title" id="d6-title">Créer un espace de travail</h3>
+<p class="blk-dialog-desc">Les espaces de travail sont des environnements partagés où les équipes peuvent connecter des sources de données, exécuter des requêtes et créer des rapports.</p>
+</div>
+<form id="d6-form" novalidate>
+<div class="blk-dialog-body">
+<div class="blk-field">
+<label class="blk-label" for="d6-name">Nom de l'espace de travail<span class="req">*</span></label>
+<input class="blk-input" id="d6-name" name="workspace-name" type="text" placeholder="Mon espace de travail" required>
+<p class="blk-error-text" id="d6-error">Le nom de l'espace de travail est requis.</p>
+</div>
+<button class="reui-btn solid" type="submit" style="width:100%;margin-top:4px;">Créer l'espace de travail</button>
+</div>
+</form>
+<div class="blk-d6-band">
+<div class="blk-switch-row">
+<button type="button" class="blk-switch" id="d6-switch" role="switch" aria-checked="false" aria-labelledby="d6-switch-label">
+<span class="blk-switch-knob"></span>
+</button>
+<div class="blk-switch-text">
+<strong id="d6-switch-label">Rendre l'espace de travail privé</strong>
+<p>Seules les personnes invitées peuvent y accéder ou le consulter.</p>
+</div>
+</div>
+</div>
+</dialog><script>(function(){"use strict";function blkWireDialog(dialog,opts){opts=opts||{};function reduceMotion(){return window.matchMedia("(prefers-reduced-motion: reduce)").matches}function open(){typeof dialog.showModal=="function"&&dialog.showModal(),requestAnimationFrame(function(){requestAnimationFrame(function(){dialog.classList.add("show")})}),opts.onOpen&&opts.onOpen()}function close(){dialog.classList.remove("show");var delay=reduceMotion()?0:160;setTimeout(function(){try{dialog.close()}catch{}},delay),opts.onClose&&opts.onClose()}return dialog.querySelectorAll("[data-close]").forEach(function(btn){btn.addEventListener("click",function(e){e.preventDefault(),close()})}),dialog.addEventListener("cancel",function(e){e.preventDefault(),close()}),dialog.addEventListener("click",function(e){var rect=dialog.getBoundingClientRect(),inside=e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom;inside||close()}),{open,close}}var d6=document.getElementById("dlg-6"),d6switch=document.getElementById("d6-switch");d6switch.addEventListener("click",function(){var checked=d6switch.getAttribute("aria-checked")==="true";d6switch.setAttribute("aria-checked",checked?"false":"true")});var w6=blkWireDialog(d6,{onOpen:function(){document.getElementById("d6-name").value="",document.getElementById("d6-name").classList.remove("err"),document.getElementById("d6-error").classList.remove("show"),d6switch.setAttribute("aria-checked","false")}});document.getElementById("open-d6").addEventListener("click",w6.open),document.getElementById("d6-form").addEventListener("submit",function(e){e.preventDefault();var input=document.getElementById("d6-name"),err=document.getElementById("d6-error");if(input.value.trim().length===0){input.classList.add("err"),err.classList.add("show"),input.focus();return}input.classList.remove("err"),err.classList.remove("show"),w6.close()})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Badge multi-état (idle/processing/success/error) — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-multi-state-badge-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Badge multi-état (idle/processing/success/error)
 # id : AlphaKorner/oxygen-multi-state-badge
 # catégorie : notifications
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un badge de statut à 4 états autonome (HTML/CSS/JS vanilla, sans dépendance) représentant un pipeline de déploiement : "idle" (Deploy to Production, icône play, fond neutre), "processing" (Building container..., icône loader qui tourne en continu, fond bleu ciel), "success" (Deployed successfully, icône coche, fond vert émeraude) et "error" (Build failed, icône croix, fond rouge/rose). Le badge est un bouton pilule cliquable qui passe à l'état suivant dans le cycle à chaque clic, avec une légère mise à l'échelle au survol/clic, et l'icône comme le libellé doivent s'animer en fondu + léger décalage à chaque changement d'état (jamais de changement instantané sans transition). En dessous, affiche une rangée de 4 petites pastilles cliquables (une par état) permettant de sauter directement à un état donné, avec la pastille de l'état courant mise en évidence. Affiche aussi une grille montrant les 4 états côte à côte de façon statique pour référence.
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -32,12 +40,5 @@
 <h2>Les 4 états (statiques)</h2>
 <div class="reui-grid-3" id="msb-static"></div>
 </div>
-</div><script>(function(){"use strict";var ICONS={idle:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5v14l11-7z"/></svg>',processing:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="oxy-msb-spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>',success:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',error:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'},CONFIG={idle:{label:"Deploy to Production",cls:"oxy-msb-state-idle"},processing:{label:"Building container...",cls:"oxy-msb-state-processing"},success:{label:"Deployed successfully",cls:"oxy-msb-state-success"},error:{label:"Build failed (code 1)",cls:"oxy-msb-state-error"}},ORDER=["idle","processing","success","error"];function mount(container){var state="idle",btn=document.createElement("button");btn.type="button",btn.className="oxy-msb-btn";var pills=document.createElement("div");pills.className="oxy-msb-pills",ORDER.forEach(function(s){var p=document.createElement("button");p.type="button",p.className="oxy-msb-pill",p.textContent=s,p.addEventListener("click",function(){setState(s)}),pills.appendChild(p)});function render(){var cfg=CONFIG[state];btn.className="oxy-msb-btn "+cfg.cls,btn.innerHTML='<span class="oxy-msb-icon">'+ICONS[state]+'</span><span class="oxy-msb-label">'+cfg.label+"</span>",Array.prototype.forEach.call(pills.children,function(p,i){p.classList.toggle("oxy-msb-pill-active",ORDER[i]===state)})}function setState(s){state=s,render()}btn.addEventListener("click",function(){var idx=(ORDER.indexOf(state)+1)%ORDER.length;setState(ORDER[idx])}),container.appendChild(btn),container.appendChild(pills),render()}mount(document.getElementById("msb-demo"));var staticGrid=document.getElementById("msb-static");ORDER.forEach(function(s){var cfg=CONFIG[s],panel=document.createElement("div");panel.className="reui-panel",panel.innerHTML='<div class="reui-mini-label">'+s+'</div><div style="display:flex;justify-content:center;"><span class="oxy-msb-btn '+cfg.cls+'" style="cursor:default;"><span class="oxy-msb-icon">'+ICONS[s]+'</span><span class="oxy-msb-label">'+cfg.label+"</span></span></div>",staticGrid.appendChild(panel)})})();
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un badge de statut à 4 états autonome (HTML/CSS/JS vanilla, sans dépendance) représentant un pipeline de déploiement : "idle" (Deploy to Production, icône play, fond neutre), "processing" (Building container..., icône loader qui tourne en continu, fond bleu ciel), "success" (Deployed successfully, icône coche, fond vert émeraude) et "error" (Build failed, icône croix, fond rouge/rose). Le badge est un bouton pilule cliquable qui passe à l'état suivant dans le cycle à chaque clic, avec une légère mise à l'échelle au survol/clic, et l'icône comme le libellé doivent s'animer en fondu + léger décalage à chaque changement d'état (jamais de changement instantané sans transition). En dessous, affiche une rangée de 4 petites pastilles cliquables (une par état) permettant de sauter directement à un état donné, avec la pastille de l'état courant mise en évidence. Affiche aussi une grille montrant les 4 états côte à côte de façon statique pour référence.
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-multi-state-badge-p2.txt

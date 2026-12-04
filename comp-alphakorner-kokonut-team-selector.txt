@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Team Selector — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-team-selector-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Team Selector
 # id : AlphaKorner/kokonut-team-selector
 # catégorie : selecteurs
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un sélecteur d'équipe ou d'organisation présenté comme un bouton déclencheur affichant une pile de petits avatars colorés (initiales sur fond de couleur) qui se chevauchent légèrement, suivi du nom de l'équipe actuellement active et d'un chevron qui pivote à l'ouverture. Au clic, un menu déroulant doit apparaître avec une transition d'apparition (fondu + léger déplacement), contenant en haut un champ de recherche qui filtre la liste des équipes en temps réel, puis la liste des équipes disponibles, chacune avec son propre avatar coloré, son nom, et une coche visible sur l'équipe actuellement sélectionnée. Sélectionner une équipe dans la liste doit mettre à jour immédiatement le déclencheur et fermer le menu. Le menu doit également se fermer si l'utilisateur clique en dehors du composant ou appuie sur Échap, et afficher un message si la recherche ne donne aucun résultat. Aucune dépendance externe, tokens de couleurs clair/sombre. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -39,11 +47,5 @@
 </div>
 </div>
 </div>
-</div><script>(function(){"use strict";var TEAMS=[{id:"t1",name:"Alpha Korner",color:"#3b82f6"},{id:"t2",name:"Strasbourg Design",color:"#a855f7"},{id:"t3",name:"Volt&Go Ops",color:"#10b981"},{id:"t4",name:"Cin\xE9Go Studio",color:"#f59e0b"},{id:"t5",name:"AURA Product",color:"#ef4444"},{id:"t6",name:"ZYRA Fitness",color:"#06b6d4"}];function initials(name){var parts=name.split(" ");return((parts[0]||"")[0]||"")+((parts[1]||"")[0]||"")}var root=document.getElementById("kok-ts-root"),trigger=document.getElementById("kok-ts-trigger"),menu=document.getElementById("kok-ts-menu"),search=document.getElementById("kok-ts-search"),list=document.getElementById("kok-ts-list"),avatarsBox=document.getElementById("kok-ts-avatars"),activeName=document.getElementById("kok-ts-active-name"),active=TEAMS[0].id,isOpen=!1;function renderTrigger(){var team=TEAMS.filter(function(t){return t.id===active})[0];avatarsBox.innerHTML=TEAMS.slice(0,3).map(function(t){return'<div class="kok-ts-avatar" style="background:'+t.color+'">'+initials(t.name)+"</div>"}).join(""),activeName.textContent=team.name}function renderList(filter){var q=(filter||"").toLowerCase(),filtered=TEAMS.filter(function(t){return t.name.toLowerCase().indexOf(q)>-1});if(list.innerHTML="",!filtered.length){list.innerHTML='<div class="kok-ts-empty">Aucune \xE9quipe trouv\xE9e</div>';return}filtered.forEach(function(t){var btn=document.createElement("button");btn.className="kok-ts-item"+(t.id===active?" is-active":""),btn.type="button",btn.setAttribute("role","option"),btn.innerHTML='<span class="kok-ts-item-avatar" style="background:'+t.color+'">'+initials(t.name)+"</span><span>"+t.name+"</span>"+(t.id===active?'<svg class="kok-ts-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>':""),btn.addEventListener("click",function(){active=t.id,renderTrigger(),renderList(search.value),close()}),list.appendChild(btn)})}function open(){isOpen=!0,root.classList.add("is-open"),trigger.setAttribute("aria-expanded","true"),search.value="",renderList(""),setTimeout(function(){search.focus()},50)}function close(){isOpen=!1,root.classList.remove("is-open"),trigger.setAttribute("aria-expanded","false")}trigger.addEventListener("click",function(){isOpen?close():open()}),search.addEventListener("input",function(){renderList(search.value)}),document.addEventListener("click",function(e){isOpen&&!root.contains(e.target)&&close()}),document.addEventListener("keydown",function(e){e.key==="Escape"&&isOpen&&close()}),renderTrigger()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un sélecteur d'équipe ou d'organisation présenté comme un bouton déclencheur affichant une pile de petits avatars colorés (initiales sur fond de couleur) qui se chevauchent légèrement, suivi du nom de l'équipe actuellement active et d'un chevron qui pivote à l'ouverture. Au clic, un menu déroulant doit apparaître avec une transition d'apparition (fondu + léger déplacement), contenant en haut un champ de recherche qui filtre la liste des équipes en temps réel, puis la liste des équipes disponibles, chacune avec son propre avatar coloré, son nom, et une coche visible sur l'équipe actuellement sélectionnée. Sélectionner une équipe dans la liste doit mettre à jour immédiatement le déclencheur et fermer le menu. Le menu doit également se fermer si l'utilisateur clique en dehors du composant ou appuie sur Échap, et afficher un message si la recherche ne donne aucun résultat. Aucune dépendance externe, tokens de couleurs clair/sombre. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-team-selector-p2.txt

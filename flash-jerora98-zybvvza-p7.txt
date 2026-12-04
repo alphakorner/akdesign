@@ -1,0 +1,217 @@
+# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 7/7 (suite directe de flash-jerora98-zybvvza-p6.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+  document.body.style.overflow = "hidden";
+}
+function closeCart() {
+  document.getElementById("cart-drawer").classList.remove("open");
+  document.getElementById("cart-backdrop").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+// ── FILTER / SORT / SEARCH ────────────────────────────────────────
+const CATEGORIES = [
+{ value: "all", label: "All" },
+{ value: "essentials", label: "Essentials" },
+{ value: "outdoors", label: "Outdoors" },
+{ value: "gifting", label: "Gifting" },
+{ value: "limited", label: "Limited Ed." },
+{ value: "personalised", label: "Personalised" },
+{ value: "travel", label: "Travel" },
+{ value: "inspiration", label: "Inspiration" }];
+
+
+let activeFilter = "all";
+let activeSort = "default";
+let searchQuery = "";
+
+function renderFilters() {
+  const wrap = document.getElementById("filters");
+  wrap.innerHTML = CATEGORIES.map(
+  (c) =>
+  `<button class="pill${
+  c.value === activeFilter ? " pill--active" : ""
+  }" data-filter="${c.value}">${c.label}</button>`).
+  join("");
+  wrap.addEventListener("click", e => {
+    const btn = e.target.closest(".pill");
+    if (!btn) return;
+    activeFilter = btn.dataset.filter;
+    wrap.
+    querySelectorAll(".pill").
+    forEach((p) =>
+    p.classList.toggle("pill--active", p.dataset.filter === activeFilter));
+
+    renderGrid();
+  });
+}
+
+function renderGrid() {
+  let products = [...PRODUCTS];
+  if (activeFilter !== "all")
+  products = products.filter(p => p.category === activeFilter);
+  if (searchQuery)
+  products = products.filter(
+  (p) =>
+  p.name.toLowerCase().includes(searchQuery) ||
+  p.description.toLowerCase().includes(searchQuery) ||
+  p.tags.some(t => t.includes(searchQuery)));
+
+  if (activeSort === "price-asc") products.sort((a, b) => a.price - b.price);
+  if (activeSort === "price-desc") products.sort((a, b) => b.price - a.price);
+  if (activeSort === "name")
+  products.sort((a, b) => a.name.localeCompare(b.name));
+
+  const grid = document.getElementById("grid");
+  const count = document.getElementById("results-count");
+  if (count)
+  count.textContent = `${products.length} item${
+  products.length !== 1 ? "s" : ""
+  }`;
+
+  if (products.length === 0) {
+    grid.innerHTML = `<div class="no-results">
+      <span>Nothing found for "<em>${searchQuery || activeFilter}</em>"</span>
+      <button onclick="location.removedByCodePen()">Reset</button>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = products.map((p, i) => renderCard(p, i)).join("");
+  bindCardEvents(products);
+
+  // reveal animation
+  const obs = new IntersectionObserver(
+  entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add("revealed");
+        obs.unobserve(e.target);
+      }
+    });
+  },
+  { threshold: 0.06 });
+
+  document.
+  querySelectorAll(".card:not(.revealed)").
+  forEach(el => obs.observe(el));
+}
+
+// ── CARD EVENTS ───────────────────────────────────────────────────
+function collectOptions(container, product) {
+  const opts = {};
+  if (!container) return opts;
+  product.options.forEach(o => {
+    const el = container.querySelector(`[data-opt="${o.id}"]`);
+    if (el && el.value) opts[o.label] = el.value;
+  });
+  return opts;
+}
+
+function bindCardEvents(products) {
+  document.querySelectorAll(".btn-atc:not(.btn-atc--modal)").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const product = products.find(p => p.id === parseInt(btn.dataset.id));
+      if (!product) return;
+      const opts = collectOptions(btn.closest(".card"), product);
+      Cart.addItem(product, opts);
+      showToast(`${product.name} added to cart`);
+      openCart();
+      const orig = btn.innerHTML;
+      btn.innerHTML = "✓ Added!";
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.disabled = false;
+      }, 1800);
+    });
+  });
+
+  document.querySelectorAll(".btn-zoom").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const product = products.find(p => p.id === parseInt(btn.dataset.id));
+      if (product) openModal(product, products);
+    });
+  });
+}
+
+// ── MODAL ─────────────────────────────────────────────────────────
+function openModal(product, products) {
+  const existing = document.getElementById("modal-backdrop");
+  if (existing) existing.remove();
+  document.body.insertAdjacentHTML("beforeend", renderModal(product));
+  document.body.style.overflow = "hidden";
+  const backdrop = document.getElementById("modal-backdrop");
+  requestAnimationFrame(() => backdrop.classList.add("open"));
+
+  function close() {
+    backdrop.classList.remove("open");
+    setTimeout(() => {
+      backdrop.remove();
+      document.body.style.overflow = "";
+    }, 300);
+  }
+  document.getElementById("modal-close").addEventListener("click", close);
+  backdrop.addEventListener("click", e => {
+    if (e.target === backdrop) close();
+  });
+  document.addEventListener("keydown", function esc(e) {
+    if (e.key === "Escape") {
+      close();
+      document.removeEventListener("keydown", esc);
+    }
+  });
+  backdrop.querySelector(".btn-atc--modal").addEventListener("click", () => {
+    const opts = collectOptions(backdrop.querySelector(".modal"), product);
+    Cart.addItem(product, opts);
+    showToast(`${product.name} added to cart`);
+    close();
+    openCart();
+  });
+}
+
+// ── NAV / MOBILE ──────────────────────────────────────────────────
+function bindNav() {
+  document.getElementById("cart-btn").addEventListener("click", openCart);
+  const ham = document.getElementById("hamburger");
+  const mob = document.getElementById("mob-nav");
+  if (ham && mob) {
+    ham.addEventListener("click", () => {
+      const open = mob.classList.toggle("open");
+      ham.classList.toggle("is-open", open);
+      document.body.style.overflow = open ? "hidden" : "";
+    });
+    mob.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => {
+      mob.classList.remove("open");
+      ham.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }));
+
+  }
+}
+
+// ── BOOT ──────────────────────────────────────────────────────────
+(function init() {
+  injectCartDrawer();
+  bindNav();
+  Cart.subscribe(syncCartUI);
+
+  document.getElementById("sort-select").addEventListener("change", e => {
+    activeSort = e.target.value;
+    renderGrid();
+  });
+  document.getElementById("search-input").addEventListener("input", e => {
+    searchQuery = e.target.value.toLowerCase().trim();
+    renderGrid();
+  });
+
+  renderFilters();
+  renderGrid();
+})();
+//# sourceURL=pen.js
+</script>
+</body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

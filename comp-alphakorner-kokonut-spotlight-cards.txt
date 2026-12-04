@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Cartes spotlight — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-spotlight-cards-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Cartes spotlight
 # id : AlphaKorner/kokonut-spotlight-cards
 # catégorie : premium
@@ -6,6 +10,10 @@
 # USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) de grille de cartes « spotlight » inspiré du design system shadcn/reui, pour présenter des fonctionnalités produit. Chaque carte doit contenir une icône colorée dans un badge, un titre et une description. Au survol d'une carte : un halo lumineux (radial-gradient) doit suivre la position exacte du curseur au-dessus de la carte, calculée en JS via mousemove et rectangle englobant, un léger effet de bascule 3D (rotateX/rotateY) doit suivre la position du curseur, un trait d'accent doit se déployer en bas de la carte, et toutes les autres cartes de la grille doivent s'estomper (opacité réduite + léger rétrécissement) pour mettre en valeur la carte survolée. La grille doit être responsive (3 colonnes puis 2 puis 1) et les cartes doivent être accessibles au clavier (focus déclenche le même comportement que le survol). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
 
 ===== CODE (fichier .html complet) =====
 <!DOCTYPE html>
@@ -46,35 +54,5 @@
 <div class="kok-sp-card" style="--kok-sp-c:#34d399;">
 <div class="kok-sp-static-tint"></div><div class="kok-sp-glow"></div>
 <div class="kok-sp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"/></svg></div>
-<h3>Global</h3><p>Déployé en périphérie sur plus de 300 emplacements. Vos utilisateurs touchent toujours un serveur proche.</p>
-<div class="kok-sp-bottomline"></div>
-</div>
-<div class="kok-sp-card" style="--kok-sp-c:#a78bfa;">
-<div class="kok-sp-static-tint"></div><div class="kok-sp-glow"></div>
-<div class="kok-sp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
-<h3>Développeur d'abord</h3><p>SDK typés en cinq langages, une API REST complète et une documentation honnête.</p>
-<div class="kok-sp-bottomline"></div>
-</div>
-<div class="kok-sp-card" style="--kok-sp-c:#38bdf8;">
-<div class="kok-sp-static-tint"></div><div class="kok-sp-glow"></div>
-<div class="kok-sp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg></div>
-<h3>Évolutif</h3><p>Du projet personnel à la Série B sans toucher à votre configuration d'infrastructure.</p>
-<div class="kok-sp-bottomline"></div>
-</div>
-<div class="kok-sp-card" style="--kok-sp-c:#f472b6;">
-<div class="kok-sp-static-tint"></div><div class="kok-sp-glow"></div>
-<div class="kok-sp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.5 19H9a7 7 0 110-14 7.03 7.03 0 016.61 4.5H17.5a4.5 4.5 0 010 9z"/></svg></div>
-<h3>Sans serveur</h3><p>Aucun serveur à provisionner, à corriger ou à surveiller. Déployez et passez à autre chose.</p>
-<div class="kok-sp-bottomline"></div>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,grid=document.getElementById("sp-grid"),cards=Array.prototype.slice.call(grid.querySelectorAll(".kok-sp-card")),TILT_MAX=7;cards.forEach(function(card){card.addEventListener("mousemove",function(e){var rect=card.getBoundingClientRect(),nx=(e.clientX-rect.left)/rect.width,ny=(e.clientY-rect.top)/rect.height;if(card.style.setProperty("--mx",(nx*100).toFixed(1)+"%"),card.style.setProperty("--my",(ny*100).toFixed(1)+"%"),!reduceMotion){var rx=(.5-ny)*2*TILT_MAX,ry=(nx-.5)*2*TILT_MAX;card.style.transform="perspective(900px) rotateX("+rx.toFixed(2)+"deg) rotateY("+ry.toFixed(2)+"deg)"}}),card.addEventListener("mouseenter",function(){cards.forEach(function(c){c!==card&&c.classList.add("kok-sp-dim")})}),card.addEventListener("mouseleave",function(){card.style.setProperty("--mx","50%"),card.style.setProperty("--my","50%"),card.style.transform="",cards.forEach(function(c){c.classList.remove("kok-sp-dim")})}),card.addEventListener("focus",function(){cards.forEach(function(c){c!==card&&c.classList.add("kok-sp-dim")})}),card.addEventListener("blur",function(){cards.forEach(function(c){c.classList.remove("kok-sp-dim")})}),card.setAttribute("tabindex","0")})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-
-===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
-Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) de grille de cartes « spotlight » inspiré du design system shadcn/reui, pour présenter des fonctionnalités produit. Chaque carte doit contenir une icône colorée dans un badge, un titre et une description. Au survol d'une carte : un halo lumineux (radial-gradient) doit suivre la position exacte du curseur au-dessus de la carte, calculée en JS via mousemove et rectangle englobant, un léger effet de bascule 3D (rotateX/rotateY) doit suivre la position du curseur, un trait d'accent doit se déployer en bas de la carte, et toutes les autres cartes de la grille doivent s'estomper (opacité réduite + léger rétrécissement) pour mettre en valeur la carte survolée. La grille doit être responsive (3 colonnes puis 2 puis 1) et les cartes doivent être accessibles au clavier (focus déclenche le même comportement que le survol). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
-===== FIN DU PROMPT =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-spotlight-cards-p2.txt

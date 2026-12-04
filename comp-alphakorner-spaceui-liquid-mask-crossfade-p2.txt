@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Fondu liquide entre deux plans (curseur) — PARTIE 2/2 (suite directe de comp-alphakorner-spaceui-liquid-mask-crossfade.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+</div><script>(function(){"use strict";var stage=document.getElementById("lmc-stage"),layerB=document.getElementById("lmc-b"),cursor=document.getElementById("lmc-cursor"),radiusRange=document.getElementById("lmc-radius"),smoothRange=document.getElementById("lmc-smooth"),reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,target={x:50,y:50,r:0},current={x:50,y:50,r:0},inside=!1;function setVars(x,y,r){layerB.style.setProperty("--su-lmc-x",x+"%"),layerB.style.setProperty("--su-lmc-y",y+"%"),layerB.style.setProperty("--su-lmc-r",r+"px")}stage.addEventListener("pointermove",function(e){var rect=stage.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*100,y=(e.clientY-rect.top)/rect.height*100;target.x=x,target.y=y,target.r=parseFloat(radiusRange.value),inside=!0,cursor.style.left=e.clientX-rect.left+"px",cursor.style.top=e.clientY-rect.top+"px",cursor.style.opacity="1",reduced&&(current.x=x,current.y=y,current.r=target.r,setVars(current.x,current.y,current.r))}),stage.addEventListener("pointerleave",function(){inside=!1,target.r=0,cursor.style.opacity="0"});function loop(){if(requestAnimationFrame(loop),!reduced){var k=parseFloat(smoothRange.value);current.x+=(target.x-current.x)*k,current.y+=(target.y-current.y)*k,current.r+=(target.r-current.r)*k,setVars(current.x,current.y,Math.max(0,current.r))}}loop()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN
