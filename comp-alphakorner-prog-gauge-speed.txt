@@ -1,0 +1,56 @@
+# AK DESIGN — COMPOSANT : Jauge compteur de vitesse
+# id : AlphaKorner/prog-gauge-speed
+# catégorie : progression
+# description : Compteur demi-cercle SVG 0–240 km/h : arc dégradé cyan→rouge, aiguille à rebond et lecture numérique.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jauge compteur de vitesse</title><style>:root{--ak-gau-bg:#08090b;--ak-gau-text:#eef2f7;--ak-gau-muted:#7d8796;--ak-gau-a:#22d3ee;--ak-gau-b:#a3e635;--ak-gau-c:#f59e0b;--ak-gau-d:#ef4444;--ak-gau-size:min(460px,88vw);--ak-gau-ease:cubic-bezier(.34,1.45,.5,1)}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px 16px;box-sizing:border-box;background:radial-gradient(600px 380px at 50% 38%,#0f2027 0%,transparent 65%),radial-gradient(900px 500px at 50% 110%,#1d0f0f 0%,transparent 60%),var(--ak-gau-bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ak-gau-text);overflow-x:hidden}.ak-gau,.ak-gau *,.ak-gau *:before,.ak-gau *:after{box-sizing:border-box}.ak-gau{width:var(--ak-gau-size);text-align:center}.ak-gau__dial{position:relative;width:100%;aspect-ratio:2/1.12}.ak-gau__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.ak-gau__arc{transition:stroke-dashoffset .9s cubic-bezier(.22,1,.36,1)}.ak-gau__needle{transform-origin:200px 200px;transform:rotate(-90deg);transition:transform .9s var(--ak-gau-ease)}.ak-gau__glow{filter:drop-shadow(0 0 10px rgba(34,211,238,.55))}.ak-gau__tick-l{font:600 13px system-ui,sans-serif;fill:var(--ak-gau-muted)}.ak-gau__read{margin-top:-6px;display:flex;flex-direction:column;align-items:center}.ak-gau__num{font-size:clamp(42px,11vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#b7c3d3);-webkit-background-clip:text;background-clip:text;color:transparent}.ak-gau__unit{margin-top:4px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ak-gau-muted)}.ak-gau__mode{margin-top:10px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:#22d3ee1f;color:var(--ak-gau-a);transition:background .3s,color .3s}.ak-gau.is-hot .ak-gau__mode{background:#ef444426;color:#fca5a5}.ak-gau.is-warm .ak-gau__mode{background:#f59e0b24;color:#fcd34d}.ak-gau__ctrl{margin:28px auto 0;width:min(340px,100%);display:flex;align-items:center;gap:14px}.ak-gau__ctrl label{font-size:12px;color:var(--ak-gau-muted);white-space:nowrap}.ak-gau__range{flex:1;appearance:none;-webkit-appearance:none;height:6px;border-radius:99px;cursor:pointer;background:linear-gradient(90deg,var(--ak-gau-a),var(--ak-gau-b) 45%,var(--ak-gau-c) 72%,var(--ak-gau-d));outline:none}.ak-gau__range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #0b0d10;box-shadow:0 0 0 1px #ffffff4d,0 4px 12px #0009;transition:transform .2s}.ak-gau__range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid #0b0d10;box-shadow:0 0 0 1px #ffffff4d}.ak-gau__range:hover::-webkit-slider-thumb{transform:scale(1.15)}.ak-gau__range:active::-webkit-slider-thumb{transform:scale(.95)}.ak-gau__range:focus-visible{box-shadow:0 0 0 3px #08090b,0 0 0 5px var(--ak-gau-a)}@media(prefers-reduced-motion:reduce){.ak-gau__arc,.ak-gau__needle{transition:none}}
+</style></head>
+<body>
+<figure class="ak-gau" style="margin:0">
+<div class="ak-gau__dial" role="meter" aria-label="Vitesse" aria-valuemin="0" aria-valuemax="240" aria-valuenow="0" aria-valuetext="0 km/h">
+<svg class="ak-gau__svg" viewBox="0 0 400 224" aria-hidden="true">
+<defs>
+<linearGradient id="akGauG" x1="20" y1="0" x2="380" y2="0" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#22d3ee"/><stop offset=".45" stop-color="#a3e635"/><stop offset=".72" stop-color="#f59e0b"/><stop offset="1" stop-color="#ef4444"/></linearGradient>
+<radialGradient id="akGauHub"><stop offset="0" stop-color="#2a3340"/><stop offset="1" stop-color="#0c0f14"/></radialGradient>
+</defs>
+<!-- Rail + arc de valeur (demi-cercle r=170, longueur ≈ 534,07) -->
+<path d="M30 200 A170 170 0 0 1 370 200" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="18" stroke-linecap="round"/>
+<path class="ak-gau__arc ak-gau__glow" d="M30 200 A170 170 0 0 1 370 200" fill="none" stroke="url(#akGauG)" stroke-width="18" stroke-linecap="round" stroke-dasharray="534.07" stroke-dashoffset="534.07"/>
+<g class="ak-gau__ticks"></g>
+<!-- Aiguille -->
+<g class="ak-gau__needle">
+<path d="M200 58 L206 196 L200 214 L194 196 Z" fill="#fff"/>
+<path d="M200 58 L203 150 L197 150 Z" fill="#ef4444"/>
+</g>
+<circle cx="200" cy="200" r="15" fill="url(#akGauHub)" stroke="rgba(255,255,255,.18)"/>
+<circle cx="200" cy="200" r="4" fill="#ef4444"/>
+</svg>
+</div>
+<figcaption class="ak-gau__read">
+<span class="ak-gau__num">0</span>
+<span class="ak-gau__unit">km/h</span>
+<span class="ak-gau__mode">Éco</span>
+</figcaption>
+<div class="ak-gau__ctrl">
+<label for="akGauR">Accélérateur</label>
+<input class="ak-gau__range" id="akGauR" type="range" min="0" max="240" step="1" value="0" aria-label="Régler la vitesse">
+</div>
+</figure><script>(function(){for(var root=document.querySelector(".ak-gau"),g=root.querySelector(".ak-gau__ticks"),arc=root.querySelector(".ak-gau__arc"),needle=root.querySelector(".ak-gau__needle"),num=root.querySelector(".ak-gau__num"),mode=root.querySelector(".ak-gau__mode"),dial=root.querySelector(".ak-gau__dial"),range=root.querySelector(".ak-gau__range"),NS="http://www.w3.org/2000/svg",MAX=240,L=534.07,shown=0,raf=null,v=0;v<=MAX;v+=10){var a=Math.PI*(1-v/MAX),big=v%40===0,r1=150,r2=big?134:142,l=document.createElementNS(NS,"line");if(l.setAttribute("x1",200+r1*Math.cos(a)),l.setAttribute("y1",200-r1*Math.sin(a)),l.setAttribute("x2",200+r2*Math.cos(a)),l.setAttribute("y2",200-r2*Math.sin(a)),l.setAttribute("stroke",big?"rgba(255,255,255,.55)":"rgba(255,255,255,.2)"),l.setAttribute("stroke-width",big?2.5:1.5),l.setAttribute("stroke-linecap","round"),g.appendChild(l),big){var t=document.createElementNS(NS,"text");t.setAttribute("class","ak-gau__tick-l"),t.setAttribute("text-anchor","middle"),t.setAttribute("x",200+116*Math.cos(a)),t.setAttribute("y",205-116*Math.sin(a)),t.textContent=v,g.appendChild(t)}}function set(val){val=Math.max(0,Math.min(MAX,val));var k=val/MAX;arc.style.strokeDashoffset=L*(1-k),needle.style.transform="rotate("+(-90+180*k)+"deg)",dial.setAttribute("aria-valuenow",Math.round(val)),dial.setAttribute("aria-valuetext",Math.round(val)+" km/h"),root.classList.toggle("is-hot",val>=175),root.classList.toggle("is-warm",val>=110&&val<175),mode.textContent=val>=175?"Zone rouge":val>=110?"Sport":val>=50?"Confort":"\xC9co";var from=shown,t0=performance.now();cancelAnimationFrame(raf),(function step(t2){var p=Math.min(1,(t2-t0)/900),e=1-Math.pow(1-p,3);shown=from+(val-from)*e,num.textContent=Math.round(shown),p<1&&(raf=requestAnimationFrame(step))})(t0)}range.addEventListener("input",function(){set(+range.value)}),setTimeout(function(){range.value=186,set(186)},200),setTimeout(function(){range.value=132,set(132)},1300)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une jauge demi-cercle type compteur de vitesse (min(460px,88vw)) sur fond #08090b. SVG viewBox 400×224 : rail d'arc rayon 170, trait 18 arrondi rgba(255,255,255,.06) ; arc de valeur en dégradé #22d3ee→#a3e635→#f59e0b→#ef4444 piloté par stroke-dashoffset (longueur 534,07) avec lueur cyan. Graduations générées en JS tous les 10 km/h (chiffres tous les 40). Aiguille blanche à pointe rouge pivotant de −90° à +90° en .9s cubic-bezier(.34,1.45,.5,1) (léger dépassement). Lecture : nombre 42–68px, unité « km/h », pastille de mode (Éco, Confort, Sport ambre, Zone rouge). Curseur range « Accélérateur », hover scale 1,15, focus-visible anneau cyan. Démo au chargement : 186 puis 132. role=meter avec aria-valuetext. prefers-reduced-motion : sans transitions. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

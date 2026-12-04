@@ -1,0 +1,140 @@
+# AK DESIGN — COMPOSANT : Rating
+# id : AlphaKorner/reui-rating
+# catégorie : selecteurs
+# description : Composant d'évaluation par étoiles avec support des demi-étoiles, tailles sm/default/lg, mode éditable et affichage de la valeur numérique.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReUI · Rating</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#18181b;--primary:#18181b;--primary-foreground:#fafafa;--secondary:#f4f4f5;--secondary-foreground:#18181b;--accent:#f4f4f5;--accent-foreground:#18181b;--popover:#ffffff;--popover-foreground:#18181b;--card:#ffffff;--card-foreground:#18181b;--success:#00a63e;--warning:#d08700;--info:#2b7fff;--destructive:#e7000b;--star-empty: rgba(0,0,0,.15);--star-fill:#facc15;--radius:10px}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--muted:#27272a;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#27272a;--accent-foreground:#fafafa;--popover:#18181b;--popover-foreground:#fafafa;--card:#141414;--card-foreground:#fafafa;--star-empty: rgba(255,255,255,.18)}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--muted:#27272a;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#27272a;--accent-foreground:#fafafa;--popover:#18181b;--popover-foreground:#fafafa;--card:#141414;--card-foreground:#fafafa;--star-empty: rgba(255,255,255,.18)}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--foreground);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px;flex-wrap:wrap}h1{font-size:22px;font-weight:600;margin:0}.sub{color:var(--muted-foreground);font-size:14px;margin:4px 0 28px}button.theme-btn{border:1px solid var(--border);background:var(--secondary);color:var(--secondary-foreground);border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;transition:opacity .15s}button.theme-btn:hover{opacity:.8}section{margin-bottom:40px}h2.section-title{font-size:15px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:8px}p.section-desc{color:var(--muted-foreground);font-size:13px;margin:0 0 16px}.panel{border:1px solid var(--border);border-radius:16px;background:var(--card);padding:28px;display:flex;flex-direction:column;align-items:center;gap:24px}.controls{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:center;border-top:1px solid var(--border);padding-top:20px;width:100%}.control{display:flex;flex-direction:column;gap:6px;min-width:140px}.control label{font-size:12px;font-weight:500;color:var(--muted-foreground)}select,input[type=number]{border:1px solid var(--input);border-radius:8px;background:var(--background);color:var(--foreground);padding:7px 10px;font-size:13px;outline:none}select:focus,input:focus{border-color:var(--ring);box-shadow:0 0 0 2px color-mix(in srgb,var(--ring) 20%,transparent)}.checkbox-row{display:flex;align-items:center;gap:6px;font-size:13px}.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.demo-card{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;min-height:150px}.demo-card h3{font-size:12px;font-weight:600;margin:0;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em}.reui-rating{display:inline-flex;align-items:center;gap:.625rem}.reui-rating[data-size=sm]{gap:.5rem}.reui-rating[data-size=lg]{gap:.75rem}.reui-rating-stars{display:flex;align-items:center}.reui-rating-star{position:relative;width:1.25rem;height:1.25rem}.reui-rating[data-size=sm] .reui-rating-star{width:1rem;height:1rem}.reui-rating[data-size=lg] .reui-rating-star{width:1.5rem;height:1.5rem}.reui-rating[data-editable=true] .reui-rating-star{cursor:pointer}.reui-rating-star svg{position:absolute;inset:0;width:100%;height:100%}.reui-rating-star .star-empty{color:var(--star-empty);fill:var(--star-empty)}.reui-rating-star .star-fill-wrap{position:absolute;inset:0;overflow:hidden;width:0}.reui-rating-star .star-fill{color:var(--star-fill);fill:var(--star-fill);width:1.25rem;height:1.25rem}.reui-rating[data-size=sm] .star-fill{width:1rem;height:1rem}.reui-rating[data-size=lg] .star-fill{width:1.5rem;height:1.5rem}.reui-rating-value{color:var(--muted-foreground);font-size:.875rem;width:1.25rem}.reui-rating[data-size=sm] .reui-rating-value{font-size:.75rem}.reui-rating[data-size=lg] .reui-rating-value{font-size:1rem}.progress-track{height:6px;border-radius:99px;background:var(--muted);flex:1;overflow:hidden}.progress-fill{height:100%;border-radius:99px;background:var(--star-fill)}.sep-h{height:1px;background:var(--border);width:100%}.btn{border:1px solid var(--border);background:var(--primary);color:var(--primary-foreground);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:500;cursor:pointer;width:100%}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.outline{background:transparent;color:var(--foreground)}textarea{width:100%;border:1px solid var(--input);border-radius:8px;background:var(--background);color:var(--foreground);padding:8px 10px;font-size:13px;font-family:inherit;resize:vertical}.card-box{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;width:280px;display:flex;flex-direction:column;gap:14px}.emoji-row{display:flex;gap:8px}.emoji-btn{width:2.5rem;height:2.5rem;border-radius:10px;border:2px solid transparent;background:none;font-size:1.4rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s}.emoji-btn:hover{background:var(--muted)}.emoji-btn.selected{border-color:var(--border);background:var(--muted);transform:scale(1.1)}footer.note{margin-top:60px;font-size:12px;color:var(--muted-foreground);text-align:center}@media(prefers-reduced-motion:reduce){.emoji-btn{transition:none}}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px;flex-direction:column;gap:8px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);width:100%}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+<div>
+<h1>Rating</h1>
+</div>
+<button class="theme-btn" id="themeToggle" type="button">Basculer le thème</button>
+</header>
+<p class="sub">Composant d'évaluation par étoiles — support des demi-étoiles, tailles, mode éditable et valeur affichée. Port HTML/CSS/JS autonome, aucune dépendance.</p>
+<section>
+<h2 class="section-title">Variantes en direct</h2>
+<p class="section-desc">Toutes les combinaisons de la variante CVA <code>size</code> (sm / default / lg) plus les options rating / maxRating / showValue / editable.</p>
+<div class="panel">
+<div id="liveRating"></div>
+<div class="controls">
+<div class="control">
+<label for="ctrlSize">size</label>
+<select id="ctrlSize">
+<option value="sm">sm</option>
+<option value="default" selected>default</option>
+<option value="lg">lg</option>
+</select>
+</div>
+<div class="control">
+<label for="ctrlRating">rating</label>
+<input type="number" id="ctrlRating" min="0" max="5" step="0.5" value="3.5">
+</div>
+<div class="control">
+<label for="ctrlMax">maxRating</label>
+<input type="number" id="ctrlMax" min="1" max="10" step="1" value="5">
+</div>
+<div class="control">
+<label class="checkbox-row"><input type="checkbox" id="ctrlShowValue" checked> showValue</label>
+</div>
+<div class="control">
+<label class="checkbox-row"><input type="checkbox" id="ctrlEditable"> editable</label>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2 class="section-title">Cas d'usage notables</h2>
+<p class="section-desc">Compositions tirées des démos officielles.</p>
+<div class="demo-grid" id="cas-usage-grid">
+<div class="demo-card reui-variant-block" data-variant-name="Simple">
+<h3>Simple</h3>
+<div class="reui-variant-demo"><div class="reui-rating" data-size="default" data-static-rating="4"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Simple</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Demi-étoile">
+<h3>Demi-étoile</h3>
+<div class="reui-variant-demo"><div class="reui-rating" data-size="default" data-static-rating="3.5"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Demi-étoile</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Avec valeur">
+<h3>Avec valeur</h3>
+<div class="reui-variant-demo"><div class="reui-rating" data-size="default" data-static-rating="4.5" data-static-show-value="true"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Avec valeur</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Tailles">
+<h3>Tailles</h3>
+<div class="reui-variant-demo"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+<div class="reui-rating" data-size="sm" data-static-rating="4"></div>
+<div class="reui-rating" data-size="default" data-static-rating="4"></div>
+<div class="reui-rating" data-size="lg" data-static-rating="4"></div>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Tailles</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Répartition des avis" style="grid-column:span 2;min-width:280px;">
+<h3>Répartition des avis</h3>
+<div class="reui-variant-demo"><div style="width:100%;max-width:260px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+<span style="font-size:28px;font-weight:600;">4.6</span>
+<div class="reui-rating" data-size="sm" data-static-rating="4.6"></div>
+<span style="color:var(--muted-foreground);font-size:12px;">Basé sur 200 avis</span>
+<div class="sep-h"></div>
+<div id="distribution" style="width:100%;display:flex;flex-direction:column;gap:8px;"></div>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Répartition</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Éditable">
+<h3>Éditable</h3>
+<div class="reui-variant-demo"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+<div class="reui-rating" id="editableDemo" data-size="default" data-editable="true" data-static-rating="3.5"></div>
+<p style="font-size:13px;color:var(--muted-foreground);margin:0;">Votre note : <strong id="editableVal" style="color:var(--foreground);">3.5</strong> / 5</p>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Éditable</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Emoji rating">
+<h3>Emoji rating</h3>
+<div class="reui-variant-demo"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+<p style="font-size:13px;font-weight:500;margin:0;">Comment était votre expérience ?</p>
+<div class="emoji-row" id="emojiRow"></div>
+<p id="emojiLabel" style="font-size:13px;color:var(--muted-foreground);margin:0;min-height:16px;"></p>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Emoji</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Formulaire d'avis">
+<h3>Formulaire d'avis</h3>
+<div class="reui-variant-demo"><div class="card-box" style="width:100%;">
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+<h3 style="text-transform:none;font-size:13px;font-weight:600;color:var(--foreground);">Laisser un avis</h3>
+<div class="reui-rating" id="reviewRating" data-size="default" data-editable="true" data-static-rating="0"></div>
+<p id="reviewHint" style="font-size:12px;color:var(--muted-foreground);margin:0;min-height:14px;"></p>
+</div><textarea rows="3" placeholder="Dites-nous ce que vous pensez..."></textarea><button class="btn" id="reviewSubmit" disabled>Envoyer l'avis</button>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Formulaire</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</section>
+<footer class="note">@ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</footer>
+</div><script>(function(){"use strict";var STAR_PATH="M12 2l2.9 6.26 6.9.9-5.05 4.7 1.34 6.79L12 17.27 5.91 20.65l1.34-6.79L2.2 9.16l6.9-.9L12 2z";function starSVG(cls){return'<svg viewBox="0 0 24 24" class="'+cls+'" stroke="currentColor" stroke-width="0" xmlns="http://www.w3.org/2000/svg"><path d="'+STAR_PATH+'"/></svg>'}function buildRating(container,opts){opts=opts||{};var rating=opts.rating!=null?opts.rating:0,maxRating=opts.maxRating||5,size=opts.size||"default",showValue=!!opts.showValue,editable=!!opts.editable,onChange=opts.onChange,hovered=null;container.className="reui-rating",container.setAttribute("data-size",size),container.setAttribute("data-editable",editable?"true":"false"),container.innerHTML="";var starsWrap=document.createElement("div");starsWrap.className="reui-rating-stars",container.appendChild(starsWrap);var valueEl=null;showValue&&(valueEl=document.createElement("span"),valueEl.className="reui-rating-value",container.appendChild(valueEl));function render(){starsWrap.innerHTML="";for(var display=editable&&hovered!==null?hovered:rating,i=1;i<=maxRating;i++){var filled=display>=i,partial=display>i-1&&display<i,pct=partial?(display-(i-1))*100:0,starEl=document.createElement("div");starEl.className="reui-rating-star",starEl.innerHTML=starSVG("star-empty")+'<div class="star-fill-wrap" style="width:'+(filled?"100%":pct+"%")+'">'+starSVG("star-fill")+"</div>",(function(i2){starEl.addEventListener("click",function(){editable&&(rating=i2,onChange&&onChange(rating),render())}),starEl.addEventListener("mouseenter",function(){editable&&(hovered=i2,render())})})(i),starsWrap.appendChild(starEl)}starsWrap.addEventListener("mouseleave",function(){editable&&(hovered=null,render())}),valueEl&&(valueEl.textContent=display.toFixed(1))}return render(),{setRating:function(r){rating=r,render()},getRating:function(){return rating}}}var liveEl=document.getElementById("liveRating"),live=buildRating(liveEl,{rating:3.5,maxRating:5,size:"default",showValue:!0,editable:!1,onChange:function(r){document.getElementById("ctrlRating").value=r}}),ctrlSize=document.getElementById("ctrlSize"),ctrlRating=document.getElementById("ctrlRating"),ctrlMax=document.getElementById("ctrlMax"),ctrlShowValue=document.getElementById("ctrlShowValue"),ctrlEditable=document.getElementById("ctrlEditable");function rebuildLive(){live=buildRating(liveEl,{rating:parseFloat(ctrlRating.value)||0,maxRating:parseInt(ctrlMax.value,10)||5,size:ctrlSize.value,showValue:ctrlShowValue.checked,editable:ctrlEditable.checked,onChange:function(r){ctrlRating.value=r}})}[ctrlSize,ctrlRating,ctrlMax,ctrlShowValue,ctrlEditable].forEach(function(el){el.addEventListener("input",rebuildLive),el.addEventListener("change",rebuildLive)}),document.querySelectorAll(".reui-rating[data-static-rating]").forEach(function(el){buildRating(el,{rating:parseFloat(el.getAttribute("data-static-rating")),size:el.getAttribute("data-size")||"default",showValue:el.getAttribute("data-static-show-value")==="true",editable:el.getAttribute("data-editable")==="true"})});var editableValEl=document.getElementById("editableVal");buildRating(document.getElementById("editableDemo"),{rating:3.5,size:"default",editable:!0,onChange:function(r){editableValEl.textContent=r.toFixed(1)}});var distribution=[{stars:5,count:124,pct:62},{stars:4,count:45,pct:22},{stars:3,count:18,pct:9},{stars:2,count:8,pct:4},{stars:1,count:5,pct:3}],distEl=document.getElementById("distribution");distribution.forEach(function(row){var r=document.createElement("div");r.style.display="flex",r.style.alignItems="center",r.style.gap="10px",r.style.fontSize="12px",r.innerHTML='<span style="width:10px;text-align:right;color:var(--muted-foreground);">'+row.stars+'</span><div class="progress-track"><div class="progress-fill" style="width:'+row.pct+'%"></div></div><span style="width:26px;text-align:right;color:var(--muted-foreground);">'+row.count+"</span>",distEl.appendChild(r)});var emojis=[{value:1,emoji:"\u{1F61E}",label:"Terrible"},{value:2,emoji:"\u{1F615}",label:"Mauvais"},{value:3,emoji:"\u{1F610}",label:"Correct"},{value:4,emoji:"\u{1F60A}",label:"Bien"},{value:5,emoji:"\u{1F929}",label:"Incroyable"}],emojiRow=document.getElementById("emojiRow"),emojiLabel=document.getElementById("emojiLabel"),emojiSelected=null;emojis.forEach(function(item){var b=document.createElement("button");b.type="button",b.className="emoji-btn",b.textContent=item.emoji,b.addEventListener("click",function(){emojiSelected=item.value,Array.prototype.forEach.call(emojiRow.children,function(c){c.classList.remove("selected")}),b.classList.add("selected"),emojiLabel.textContent=item.label}),emojiRow.appendChild(b)});var reviewRatingVal=0,reviewHint=document.getElementById("reviewHint"),reviewSubmit=document.getElementById("reviewSubmit");buildRating(document.getElementById("reviewRating"),{rating:0,editable:!0,onChange:function(r){reviewRatingVal=r,reviewSubmit.disabled=r===0,reviewHint.textContent=r<=2?"Nous sommes d\xE9sol\xE9s de l'apprendre":r<=3?"Merci pour votre retour":"Ravis que \xE7a vous ait plu !"}});var root=document.documentElement,btn=document.getElementById("themeToggle");try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}btn.addEventListener("click",function(){var current=root.getAttribute("data-theme"),next=current==="dark"?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;">
+`+innerHtml+`
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btnEl){var block=btnEl.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btnEl.textContent;btnEl.textContent="\u2713 Copi\xE9 !",btnEl.classList.add("copied"),setTimeout(function(){btnEl.textContent=old,btnEl.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

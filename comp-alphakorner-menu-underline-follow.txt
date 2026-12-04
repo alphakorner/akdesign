@@ -1,0 +1,49 @@
+# AK DESIGN — COMPOSANT : Soulignement élastique
+# id : AlphaKorner/menu-underline-follow
+# catégorie : navigation
+# description : Soulignement lumineux qui s'étire vers le lien survolé puis se rétracte, et revient sur la page active.
+# dépendances CDN : https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navbar soulignement élastique qui suit le survol</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"><style>:root{--ak-uf-bg:#0a0a0c;--ak-uf-text:#8b8f9a;--ak-uf-on:#ffffff;--ak-uf-a:#7cf4c4;--ak-uf-b:#5aa8ff;--ak-uf-bar:3px;--ak-uf-fast:.28s;--ak-uf-slow:.55s;--ak-uf-ease:cubic-bezier(.3,1.35,.45,1)}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;overflow-x:hidden;background:var(--ak-uf-bg);color:#fff;font-family:Geist,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}.ak-uf-stage{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 16px;position:relative;isolation:isolate;background:radial-gradient(800px 420px at 50% 20%,rgba(90,168,255,.12),transparent 65%),radial-gradient(600px 400px at 50% 110%,rgba(124,244,196,.08),transparent 60%),var(--ak-uf-bg)}.ak-uf-stage:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}.ak-uf-wrap{width:min(920px,100%)}.ak-uf-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 26px;border-radius:22px;background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 80px -40px #000000e6}.ak-uf-logo{font-weight:700;letter-spacing:-.03em;font-size:18px;display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none}.ak-uf-logo i{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--ak-uf-a),var(--ak-uf-b));box-shadow:0 0 16px var(--ak-uf-a)}.ak-uf-nav{position:relative}.ak-uf-list{display:flex;gap:4px;margin:0;padding:0;list-style:none}.ak-uf-link{position:relative;display:block;padding:12px 16px 14px;color:var(--ak-uf-text);text-decoration:none;font-size:15px;font-weight:500;transition:color .3s,transform .35s var(--ak-uf-ease)}.ak-uf-link:hover,.ak-uf-link.is-hot{color:var(--ak-uf-on);transform:translateY(-1px)}.ak-uf-link[aria-current]{color:var(--ak-uf-on)}.ak-uf-link:focus-visible{outline:2px solid var(--ak-uf-b);outline-offset:-2px;border-radius:10px}.ak-uf-line{position:absolute;bottom:2px;left:var(--ak-uf-l,0px);right:var(--ak-uf-r,100%);height:var(--ak-uf-bar);border-radius:9px;pointer-events:none;background:linear-gradient(90deg,var(--ak-uf-a),var(--ak-uf-b));box-shadow:0 0 18px -2px var(--ak-uf-b),0 0 6px var(--ak-uf-a);transition:left var(--ak-uf-slow) var(--ak-uf-ease),right var(--ak-uf-fast) var(--ak-uf-ease),opacity .3s}.ak-uf-line.to-left{transition:left var(--ak-uf-fast) var(--ak-uf-ease),right var(--ak-uf-slow) var(--ak-uf-ease),opacity .3s}.ak-uf-glow{position:absolute;bottom:-18px;left:var(--ak-uf-l,0px);right:var(--ak-uf-r,100%);height:40px;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(90,168,255,.35),transparent);filter:blur(8px);transition:left .5s var(--ak-uf-ease),right .5s var(--ak-uf-ease)}.ak-uf-btn{height:40px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#ffffff0a;color:#fff;font:600 14px Geist,system-ui;cursor:pointer;transition:background .2s,border-color .2s}.ak-uf-btn:hover{background:#7cf4c41f;border-color:#7cf4c466}.ak-uf-btn:focus-visible{outline:2px solid var(--ak-uf-a);outline-offset:2px}.ak-uf-view{margin-top:26px;padding:clamp(26px,5vw,56px);border-radius:26px;border:1px solid rgba(255,255,255,.07);background:linear-gradient(135deg,rgba(124,244,196,.06),rgba(90,168,255,.04) 60%,transparent);position:relative;overflow:hidden}.ak-uf-view small{color:var(--ak-uf-a);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}.ak-uf-view h1{margin:10px 0;font-size:clamp(32px,6vw,64px);letter-spacing:-.045em;line-height:1}.ak-uf-view p{margin:0;max-width:520px;color:#a3a7b1;line-height:1.55}.ak-uf-view .is-swap{animation:ak-uf-swap .5s var(--ak-uf-ease)}@keyframes ak-uf-swap{0%{opacity:0;transform:translateY(12px)}}.ak-uf-view:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:conic-gradient(from 90deg,var(--ak-uf-a),var(--ak-uf-b),transparent 70%);opacity:.25;filter:blur(30px)}@media(max-width:760px){.ak-uf-bar{flex-direction:column;align-items:stretch;padding:16px 10px 8px}.ak-uf-logo{justify-content:center}.ak-uf-btn{display:none}.ak-uf-list{justify-content:space-between}.ak-uf-link{padding:12px 7px 14px;font-size:14px}}@media(max-width:370px){.ak-uf-link{padding:12px 5px 14px;font-size:13px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style></head>
+<body>
+<main class="ak-uf-stage">
+<div class="ak-uf-wrap">
+<header class="ak-uf-bar">
+<a class="ak-uf-logo" href="#" aria-label="Nordlys Studio, accueil"><i aria-hidden="true"></i>Nordlys</a>
+<nav class="ak-uf-nav" id="ak-uf-nav" aria-label="Navigation principale">
+<ul class="ak-uf-list">
+<li><a class="ak-uf-link" href="#" aria-current="page" data-k="Accueil" data-t="Design produit, sans bruit.">Accueil</a></li>
+<li><a class="ak-uf-link" href="#" data-k="Projets" data-t="42 produits lancés.">Projets</a></li>
+<li><a class="ak-uf-link" href="#" data-k="Studio" data-t="Huit personnes, un seul cap.">Studio</a></li>
+<li><a class="ak-uf-link" href="#" data-k="Journal" data-t="Notes de fabrication.">Journal</a></li>
+<li><a class="ak-uf-link" href="#" data-k="Contact" data-t="Parlons de votre idée.">Contact</a></li>
+</ul>
+<span class="ak-uf-glow" aria-hidden="true"></span>
+<span class="ak-uf-line" id="ak-uf-line" aria-hidden="true"></span>
+</nav>
+<button class="ak-uf-btn" type="button">Démarrer un projet</button>
+</header>
+<section class="ak-uf-view" aria-live="polite">
+<div id="ak-uf-content"><small>Accueil</small><h1>Design produit, sans bruit.</h1></div>
+<p>Survolez les liens : le soulignement s'étire vers la cible puis se rétracte, comme un élastique. Il revient sur la page active quand la souris quitte le menu.</p>
+</section>
+</div>
+</main><script>(function(){var nav=document.getElementById("ak-uf-nav"),line=document.getElementById("ak-uf-line"),links=[].slice.call(nav.querySelectorAll(".ak-uf-link")),content=document.getElementById("ak-uf-content"),cur=0,lastL=null;function moveTo(el){var n=nav.getBoundingClientRect(),r=el.getBoundingClientRect(),pad=Math.min(14,r.width*.18),l=r.left-n.left+pad,rr=n.right-r.right+pad;lastL!==null&&line.classList.toggle("to-left",l<lastL),lastL=l,nav.style.setProperty("--ak-uf-l",l+"px"),nav.style.setProperty("--ak-uf-r",rr+"px"),links.forEach(function(a){a.classList.toggle("is-hot",a===el)})}function home(){moveTo(links[cur]),links.forEach(function(a){a.classList.remove("is-hot")})}function setActive(i){links.forEach(function(a2,k){k===i?a2.setAttribute("aria-current","page"):a2.removeAttribute("aria-current")}),cur=i;var a=links[i];content.innerHTML="<small>"+a.dataset.k+'</small><h1 class="is-swap">'+a.dataset.t+"</h1>"}links.forEach(function(a,i){a.addEventListener("mouseenter",function(){moveTo(a)}),a.addEventListener("focus",function(){moveTo(a)}),a.addEventListener("click",function(e){e.preventDefault(),setActive(i),moveTo(a)})}),nav.addEventListener("mouseleave",home),nav.addEventListener("focusout",function(e){nav.contains(e.relatedTarget)||home()}),addEventListener("resize",home),line.style.transition="none",home(),line.offsetWidth,line.style.transition="",document.fonts&&document.fonts.ready&&document.fonts.ready.then(home),setTimeout(function(){nav.matches(":hover")||(setActive(2),moveTo(links[2]),links[2].classList.remove("is-hot"))},900)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une barre de navigation dans une carte sombre (#0a0a0c, bordure rgba(255,255,255,.08), radius 22px) avec 5 liens gris #8b8f9a. Un unique soulignement de 3px en dégradé #7cf4c4→#5aa8ff avec lueur suit le survol et le focus : ses bords gauche et droit sont animés séparément (0,28 s pour le bord qui mène, 0,55 s pour celui qui suit, cubic-bezier(.3,1.35,.45,1)), ce qui l'étire comme un élastique selon le sens du déplacement. Un halo flou suit aussi. En quittant le menu il revient sur le lien aria-current ; un clic change la page active et anime le titre de l'aperçu en dessous. Recalcul au redimensionnement et au chargement des polices. Mobile : liens répartis sur toute la largeur. focus-visible bleu, prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

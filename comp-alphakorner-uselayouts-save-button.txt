@@ -1,0 +1,43 @@
+# AK DESIGN — COMPOSANT : Bouton Enregistrer animé
+# id : AlphaKorner/uselayouts-save-button
+# catégorie : boutons
+# description : Bouton avec des états animés pour inactif, chargement (spinner) et succès (coche), texte qui se recompose lettre par lettre et badge d'état qui apparaît en rebond.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save Button — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:48px;display:flex;justify-content:center}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-sb-wrap{position:relative;display:inline-flex}.usl-sb-btn{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;height:48px;min-width:140px;padding:0 32px;border-radius:999px;background:var(--primary);color:var(--primary-foreground);font-size:15px;font-weight:600;cursor:pointer;transition:background-color .3s,color .3s}.usl-sb-btn.is-busy{background:var(--muted);color:var(--muted-foreground);cursor:not-allowed}.usl-sb-char{display:inline-block;transition:opacity .25s cubic-bezier(.34,1.56,.64,1),transform .25s cubic-bezier(.34,1.56,.64,1),filter .25s}.usl-sb-badge{position:absolute;top:-4px;right:-4px;width:24px;height:24px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--muted);color:var(--muted-foreground);box-shadow:0 0 0 3px var(--card);opacity:0;transform:scale(0) translate(-8px);transition:opacity .25s ease,transform .25s cubic-bezier(.34,1.56,.64,1)}.usl-sb-badge.is-visible{opacity:1;transform:scale(1) translate(0)}.usl-sb-badge.is-success{background:var(--primary);color:var(--primary-foreground)}.usl-sb-badge svg{width:14px;height:14px}.usl-sb-spinner{width:16px;height:16px;border-radius:999px;border:2px solid currentColor;border-top-color:transparent;animation:usl-spin .7s linear infinite}@keyframes usl-spin{to{transform:rotate(360deg)}}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Save Button</h1>
+<p>Port HTML/CSS/JS autonome de <code>save-button.tsx</code> — bouton avec des états animés pour inactif, chargement et succès, texte qui se recompose lettre par lettre.</p>
+</div>
+<div class="reui-section">
+<h2>Démo</h2>
+<p class="reui-section-desc">Cliquez pour lancer le cycle : Enregistrer → Enregistrement (spinner) → Enregistré (coche) → retour à l'état inactif.</p>
+<div class="reui-panel">
+<div class="usl-sb-wrap">
+<button type="button" class="usl-sb-btn" id="usl-sb-btn">
+<span id="usl-sb-text"></span>
+</button>
+<div class="usl-sb-badge" id="usl-sb-badge"></div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var btn=document.getElementById("usl-sb-btn"),textEl=document.getElementById("usl-sb-text"),badge=document.getElementById("usl-sb-badge"),status="idle",LABELS={idle:"Enregistrer",loading:"Enregistrement",success:"Enregistr\xE9"};function renderText(text){textEl.innerHTML="",text.split("").forEach(function(ch,i){var span=document.createElement("span");span.className="usl-sb-char",span.style.opacity="0",span.style.transform="scale(0)",span.style.filter="blur(4px)",span.textContent=ch===" "?"\xA0":ch,textEl.appendChild(span),setTimeout(function(){span.style.opacity="1",span.style.transform="scale(1)",span.style.filter="blur(0)"},10+i*12)})}function renderBadge(){if(status==="idle"){badge.classList.remove("is-visible","is-success"),badge.innerHTML="";return}badge.classList.add("is-visible"),badge.classList.toggle("is-success",status==="success"),status==="loading"?badge.innerHTML='<div class="usl-sb-spinner"></div>':status==="success"&&(badge.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>')}function setStatus(s){status=s,btn.classList.toggle("is-busy",s!=="idle"),btn.disabled=s!=="idle",renderText(LABELS[s]),renderBadge()}btn.addEventListener("click",function(){status==="idle"&&(setStatus("loading"),setTimeout(function(){setStatus("success"),setTimeout(function(){setStatus("idle")},2e3)},2500))}),setStatus("idle")})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de bouton autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du registre uselayouts (Save Button). Un bouton pilule cycle par clic entre trois états : « Enregistrer » (idle, couleur primaire), « Enregistrement » (loading, fond neutre désactivé, durée 2,5s), « Enregistré » (success, durée 2s) avant de revenir à idle. À chaque changement de texte, chaque lettre du nouveau libellé apparaît individuellement avec un effet ressort (scale 0→1, flou qui se dissipe, léger délai en cascade entre lettres). Un petit badge circulaire en haut à droite du bouton apparaît avec un rebond élastique dès qu'on quitte l'état idle : il affiche un spinner de chargement animé en rotation pendant loading, puis une coche qui apparaît en rebond pendant success, le badge changeant aussi de couleur (neutre → couleur primaire) à ce moment. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

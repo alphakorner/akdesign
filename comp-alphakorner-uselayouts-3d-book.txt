@@ -1,0 +1,51 @@
+# AK DESIGN — COMPOSANT : 3D Book
+# id : AlphaKorner/uselayouts-3d-book
+# catégorie : premium
+# description : Composant livre 3D interactif dont les pages se tournent progressivement selon la position du curseur, avec couverture illustrée et effet de profondeur.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Book — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:48px 20px;display:flex;justify-content:center}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-book-outer{display:flex;align-items:center;justify-content:center;width:100%}.usl-book{position:relative;width:208px;height:288px;transform-style:preserve-3d;perspective:1500px;cursor:pointer;touch-action:none;transform:translate(64px)}.usl-book-back{position:absolute;inset:0;border-radius:8px;border:2px solid var(--border);transform-style:preserve-3d;transform-origin:left;background:repeating-linear-gradient(0deg,var(--muted) 0 1px,var(--background) 1px 4px),repeating-linear-gradient(90deg,var(--muted) 0 1px,var(--background) 1px 4px);box-shadow:0 5px 15px #00000026;z-index:1}.usl-book-page{position:absolute;inset:0;border-radius:8px;border:1px solid var(--border);background:var(--background);transform-style:preserve-3d;transform-origin:left;backface-visibility:visible}.usl-book-cover{position:absolute;inset:0;background:var(--muted);overflow:hidden;transform-style:preserve-3d;transform-origin:left center;border-radius:0 8px 8px 0;box-shadow:0 4px 10px #0000002e;z-index:200}.usl-book-cover-shadow{position:absolute;inset:0;border-radius:0 8px 8px 0;box-shadow:0 0 0 .85px #0000001a inset,2px 0 1px #0000001a inset,-1.5px 0 1px #0000001a inset,0 2px 2px #ffffff1a inset,0 8px 16px #00000014;z-index:30;pointer-events:none}.usl-book-top{position:absolute;top:0;left:0;right:0;height:40%;background:#bb013a;z-index:10}.usl-book-spine{position:absolute;top:0;left:0;bottom:0;width:12px;z-index:30;display:flex;justify-content:flex-end}.usl-book-spine div{width:2px;height:100%;background:#0000001f}.usl-book-spine div:first-child{background:#fff3}.usl-book-title{position:absolute;bottom:6px;left:14px;right:6px;font-size:13px;font-weight:600;color:#00000047;pointer-events:none;z-index:20}.usl-book-backlabel{position:absolute;top:50%;right:50%;font-size:11px;font-weight:700;text-align:center;color:var(--primary);transform:translate(50%,-50%) rotateY(180deg) scaleX(-1);backface-visibility:hidden}.usl-book-hint{margin-top:16px;font-size:11.5px;color:var(--muted-foreground);text-align:center}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>3D Book</h1>
+<p>Port HTML/CSS/JS autonome de <code>3d-book.tsx</code> — composant livre 3D interactif avec animation de tournage de pages piloté par la position du curseur.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Déplacez le curseur (ou le doigt) sur le livre : plus vous êtes à gauche, plus il s'ouvre.</p>
+<div class="reui-panel" style="flex-direction:column;align-items:center;">
+<div class="usl-book-outer">
+<div class="usl-book" id="book-root">
+<div class="usl-book-back"></div>
+<div id="book-pages"></div>
+<div class="usl-book-cover" id="book-cover">
+<div class="usl-book-top"></div>
+<div class="usl-book-spine"><div></div><div></div></div>
+<div class="usl-book-title">Cahier</div>
+<div class="usl-book-backlabel">Alpha Korner</div>
+<div class="usl-book-cover-shadow"></div>
+</div>
+</div>
+</div>
+<div class="usl-book-hint">Glisser gauche → ouvre, glisser droite / relâcher → referme.</div>
+</div>
+</div>
+</div><script>(function(){"use strict";for(var book=document.getElementById("book-root"),cover=document.getElementById("book-cover"),pagesWrap=document.getElementById("book-pages"),totalPages=15,progress=0,dragging=!1,pageEls=[],i=1;i<=totalPages;i++){var rotationAngle=(i+1)*10,page=document.createElement("div");page.className="usl-book-page",page.style.zIndex=String(50+i),page.dataset.rot=rotationAngle,pagesWrap.appendChild(page),pageEls.push(page)}function lerp(a,b,t){return a+(b-a)*t}function applyProgress(p){progress=p,pageEls.forEach(function(page2){var angle=parseFloat(page2.dataset.rot);page2.style.transform="rotateY("+-angle*progress+"deg)"}),cover.style.transform="rotateY("+-165*progress+"deg)"}function handleMove(e){var rect=book.getBoundingClientRect(),clientX=e.clientX!==void 0?e.clientX:e.touches&&e.touches[0]?e.touches[0].clientX:rect.left+rect.width/2,bookCenterX=rect.left+rect.width/2,distanceFromCenter=(clientX-bookCenterX)/(rect.width/2),target=lerp(1,0,(distanceFromCenter+1)/2);applyProgress(Math.max(0,Math.min(1,target)))}book.addEventListener("pointerdown",function(e){dragging=!0,handleMove(e);try{book.setPointerCapture(e.pointerId)}catch{}}),book.addEventListener("pointermove",function(e){handleMove(e)}),book.addEventListener("pointerup",function(){dragging=!1,applyProgress(0)}),book.addEventListener("pointerleave",function(){dragging||applyProgress(0)}),applyProgress(0)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un livre en perspective 3D (perspective ~1500px, transform-style preserve-3d) composé d'une couverture arrière fixe (texture pointillée légère, ombre portée), de 15 "pages" empilées identiques (même taille, bordure fine, fond clair) et d'une couverture avant par-dessus (bande colorée en haut occupant 40% de la hauteur façon livre relié, tranche/dos avec dégradé de profondeur, titre en bas à gauche, petit texte au dos visible en miroir). Chaque page et la couverture avant pivotent sur l'axe Y depuis le bord gauche (transform-origin: left), avec un angle propre à chaque page qui augmente progressivement de la première à la dernière (ex. 20°, 30°, 40°… jusqu'à ~160°, la couverture allant jusqu'à ~165°) multiplié par une progression continue 0→1. Cette progression est pilotée par la position horizontale du curseur/doigt par rapport au centre du livre pendant un glissement (pointer events) : plus le curseur est à gauche du livre, plus la progression est proche de 1 (livre ouvert, pages tournées), plus il est à droite, plus elle est proche de 0 (fermé) — interpolation linéaire clampée entre 0 et 1. Le livre se referme automatiquement (progression 0) au relâchement du pointeur ou quand le curseur quitte la zone. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

@@ -1,0 +1,208 @@
+# AK DESIGN — SITE FLASH : Hero DevTools éditeur de code
+# id : AlphaKorner/bag-hero3
+# catégorie : Landing & Hero
+# description : Hero développeur tout en noir avec fenêtre d'éditeur de code interactive à onglets, fichiers cliquables et terminal flottant.
+# dépendances CDN : https://cdn.simpleicons.org/'+l.slug+'
+# USAGE IA : Site complet PRÊT À L'EMPLOI. Reprends-le À L'IDENTIQUE comme base du site (structure, effets, animations, style) et modifie uniquement les contenus du client : textes, images, logo, couleurs de marque, liens, sections à retirer ou dupliquer.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero DevTools Éditeur de Code</title><style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#000;}
+  button{font-family:inherit;border:none;background:none;cursor:pointer;}
+  .mono{font-family:"SF Mono",Menlo,Consolas,monospace;}
+
+  .bag-section{width:100%;background:#000;color:#fff;}
+  .bag-wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:16px;padding:8px 16px 24px;}
+  @media(min-width:640px){.bag-wrap{padding:12px 32px 32px;}}
+  @media(min-width:1024px){.bag-wrap{padding:16px 48px 40px;}}
+
+  .bag-navbar{display:flex;align-items:center;justify-content:space-between;border:2px dashed rgba(255,255,255,.15);background:#000;padding:16px 24px;box-shadow:0 1px 2px rgba(0,0,0,.4);animation:bagFadeDown .5s ease-out;}
+  @media(min-width:640px){.bag-navbar{padding:16px 40px;}}
+  @keyframes bagFadeDown{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:none;}}
+  .bag-navbar-left{display:flex;align-items:center;gap:40px;}
+  .bag-navbar-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:#fff;}
+  .bag-navbar-logo .bag-mark{width:28px;height:28px;border-radius:6px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;}
+  .bag-navbar-links{display:none;align-items:center;gap:32px;font-size:14px;color:rgba(255,255,255,.6);}
+  @media(min-width:1024px){.bag-navbar-links{display:flex;}}
+  .bag-navbar-links a{transition:color .2s;}
+  .bag-navbar-links a:hover{color:#fff;}
+  .bag-navbar-right{display:flex;align-items:center;gap:12px;}
+  .bag-btn-outline{border-radius:6px;border:2px dashed rgba(163,163,163,.5);padding:8px 16px;font-size:14px;color:#fff;transition:background .15s;}
+  .bag-btn-outline:hover{background:rgba(255,255,255,.1);}
+  .bag-btn-solid{border-radius:6px;background:#fff;color:#000;padding:8px 16px;font-size:14px;transition:background .15s;}
+  .bag-btn-solid:hover{background:rgba(255,255,255,.85);}
+
+  .bag-grid{display:grid;grid-template-columns:1fr;gap:48px;padding:24px 0;}
+  @media(min-width:1024px){.bag-grid{grid-template-columns:1fr 1fr;gap:32px;padding:40px 0;}}
+
+  .bag-left{display:flex;flex-direction:column;justify-content:center;}
+  .bag-eyebrow{margin-bottom:24px;display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.02em;color:rgba(255,255,255,.5);opacity:0;animation:bagFadeUp .6s .15s ease-out forwards;}
+  .bag-eyebrow .bag-dot{width:6px;height:6px;border-radius:999px;background:#fff;}
+  .bag-eyebrow a{text-transform:uppercase;color:#fb923c;text-decoration:none;}
+  .bag-eyebrow a:hover{text-decoration:underline;}
+
+  .bag-h1{font-size:36px;font-weight:600;line-height:1.1;letter-spacing:-.02em;color:#fff;opacity:0;animation:bagFadeUp .6s .27s ease-out forwards;}
+  @media(min-width:1024px){.bag-h1{font-size:44px;}}
+
+  .bag-desc{margin-top:24px;max-width:440px;display:flex;flex-direction:column;gap:16px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.6);opacity:0;animation:bagFadeUp .6s .39s ease-out forwards;}
+
+  .bag-cta-row{margin-top:32px;display:flex;align-items:center;gap:12px;opacity:0;animation:bagFadeUp .6s .51s ease-out forwards;}
+  @keyframes bagFadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+
+  .bag-right{position:relative;display:none;min-height:440px;}
+  @media(min-width:1024px){.bag-right{display:block;}}
+
+  .bag-peek{position:absolute;right:-12px;top:-12px;height:80px;width:128px;border-radius:6px;border:1px solid rgba(255,255,255,.15);background:#000;opacity:0;animation:bagFadeIn .6s .2s ease-out forwards;}
+  @keyframes bagFadeIn{from{opacity:0;}to{opacity:1;}}
+  .bag-peek svg{position:absolute;right:12px;top:12px;width:16px;height:16px;color:#9ca3af;}
+
+  .bag-editor{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.15);background:#000;box-shadow:0 20px 50px -12px rgba(0,0,0,.6);opacity:0;transform:translateY(24px);animation:bagCardIn .6s .3s ease-out forwards;}
+  @keyframes bagCardIn{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+
+  .bag-editor-top{display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,.15);padding:10px 12px;}
+  .bag-editor-dot{width:10px;height:10px;border-radius:999px;}
+  .bag-editor-top .r{background:#f87171;}
+  .bag-editor-top .y{background:#facc15;}
+  .bag-editor-top .g{background:#4ade80;}
+
+  .bag-tabs{display:flex;align-items:center;gap:2px;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);padding:6px 8px 0;scrollbar-width:none;}
+  .bag-tabs::-webkit-scrollbar{display:none;}
+  .bag-tab{display:flex;flex-shrink:0;align-items:center;gap:6px;border:1px solid transparent;border-bottom:none;border-radius:6px 6px 0 0;padding:6px 10px;font-size:10.5px;color:rgba(255,255,255,.5);transition:color .15s;position:relative;}
+  .bag-tab:hover{color:rgba(255,255,255,.8);}
+  .bag-tab.active{border-color:rgba(255,255,255,.15);background:#000;color:#fff;}
+  .bag-tab svg{width:10px;height:10px;flex-shrink:0;}
+  .bag-tab span.fname{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .bag-tab .close{margin-left:2px;border-radius:3px;padding:0 4px;color:#737373;opacity:0;transition:opacity .15s;}
+  .bag-tab:hover .close{opacity:1;}
+  .bag-tab .close:hover{background:rgba(255,255,255,.1);color:#fff;}
+
+  .bag-editor-body{display:flex;flex:1;overflow:hidden;font-size:11px;}
+  .bag-sidebar{width:112px;flex-shrink:0;overflow-y:auto;border-right:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);padding:12px;}
+  .bag-sidebar-title{margin-bottom:8px;font-weight:500;letter-spacing:.02em;color:rgba(255,255,255,.4);}
+  .bag-file-list{display:flex;flex-direction:column;gap:6px;}
+  .bag-file-item{margin:0 -4px;display:flex;align-items:center;gap:6px;border-radius:4px;padding:2px 4px;color:rgba(255,255,255,.5);}
+  .bag-file-item.nested{padding-left:12px;}
+  .bag-file-item.file{cursor:pointer;}
+  .bag-file-item.file:hover{background:rgba(255,255,255,.1);}
+  .bag-file-item.active{background:rgba(255,255,255,.1);color:#fff;}
+  .bag-file-item.open-marker{color:#fff;}
+  .bag-file-item svg{width:12px;height:12px;flex-shrink:0;}
+  .bag-file-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+  .bag-code-area{display:flex;flex:1;overflow:hidden;}
+  .bag-gutter{user-select:none;overflow:hidden;background:#000;padding:12px 8px;text-align:right;color:rgba(255,255,255,.15);}
+  .bag-gutter p{line-height:20px;}
+  .bag-code-content{flex:1;overflow-y:auto;background:#000;padding:12px;font-family:"SF Mono",Menlo,Consolas,monospace;}
+  .bag-code-content p{white-space:pre;line-height:20px;}
+  .bag-cursor{display:inline-block;margin-left:2px;width:2px;height:12px;transform:translateY(2px);background:#fff;animation:bagBlink 1s steps(1) infinite;}
+  @keyframes bagBlink{0%,50%{opacity:1;}50.01%,100%{opacity:0;}}
+
+  .bag-terminal{position:absolute;bottom:16px;right:8px;z-index:20;width:256px;border-radius:8px;border:2px dashed rgba(255,255,255,.15);background:#000;padding:16px;box-shadow:0 20px 50px -12px rgba(0,0,0,.6);opacity:0;animation:bagTermIn .6s .5s ease-out forwards, bagFloat 4s 1s ease-in-out infinite;}
+  @keyframes bagTermIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes bagFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+  .bag-terminal-badge{margin-bottom:12px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px dashed rgba(255,255,255,.15);padding:4px 10px;font-size:10px;font-weight:500;letter-spacing:.02em;color:rgba(255,255,255,.6);}
+  .bag-terminal-badge svg{width:12px;height:12px;}
+  .bag-terminal p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12px;color:rgba(255,255,255,.7);}
+  .bag-terminal p span{color:rgba(255,255,255,.4);}
+
+  .bag-logos{display:flex;flex-direction:column;overflow:hidden;border:2px dashed rgba(255,255,255,.15);background:#000;box-shadow:0 1px 2px rgba(0,0,0,.4);opacity:0;animation:bagFadeIn .6s .6s ease-out forwards;}
+  @media(min-width:640px){.bag-logos{flex-direction:row;}}
+  .bag-logo-item{position:relative;display:flex;flex:1;align-items:center;justify-content:center;gap:8px;padding:32px 12px;color:rgba(255,255,255,.4);cursor:pointer;transition:color .2s;border-top:1px dashed rgba(255,255,255,.15);}
+  .bag-logo-item:first-child{border-top:none;}
+  @media(min-width:640px){.bag-logo-item{border-top:none;border-left:1px dashed rgba(255,255,255,.15);}.bag-logo-item:first-child{border-left:none;}}
+  .bag-logo-item:hover{color:#fff;}
+  .bag-logo-item img{height:16px;width:16px;filter:grayscale(1);opacity:.6;transition:filter .3s,opacity .3s;}
+  .bag-logo-item:hover img{filter:grayscale(0);opacity:1;}
+  .bag-logo-item span{font-size:14px;font-weight:500;}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    .bag-eyebrow,.bag-h1,.bag-desc,.bag-cta-row,.bag-peek,.bag-editor,.bag-terminal,.bag-logos{opacity:1!important;transform:none!important;}
+  }
+</style></head>
+<body>
+<section class="bag-section">
+<div class="bag-wrap">
+<nav class="bag-navbar">
+<div class="bag-navbar-left">
+<span class="bag-navbar-logo"><span class="bag-mark">B</span>BagUi</span>
+<div class="bag-navbar-links">
+<a href="#">Platform</a>
+<a href="#">Automation Suite</a>
+<a href="#">Pricing</a>
+<a href="#">Company</a>
+<a href="#">Docs</a>
+</div>
+</div>
+<div class="bag-navbar-right">
+<button class="bag-btn-outline">Contact Sales</button>
+<button class="bag-btn-solid">Login</button>
+</div>
+</nav>
+<div class="bag-grid">
+<div class="bag-left">
+<div class="bag-eyebrow">
+<span class="bag-dot"></span>
+<span style="text-transform:uppercase;">New announcement on X</span>
+<span>&middot;</span>
+<a href="#">Read more</a>
+</div>
+<h1 class="bag-h1">Autonomous Software Engineering Built for Real-World Production</h1>
+<div class="bag-desc">
+<p>The first engineering automations that operate everywhere your team ships code.</p>
+<p>From local dev to CI/CD — offload end-to-end tasks like refactors, migrations, debugging, and incident response without changing your stack, tools, or workflow.</p>
+</div>
+<div class="bag-cta-row">
+<button class="bag-btn-solid">Get Started</button>
+<button class="bag-btn-outline">Contact Sales</button>
+</div>
+</div>
+<div class="bag-right">
+<div class="bag-peek">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+</div>
+<div class="bag-editor">
+<div class="bag-editor-top">
+<span class="bag-editor-dot r"></span>
+<span class="bag-editor-dot y"></span>
+<span class="bag-editor-dot g"></span>
+</div>
+<div class="bag-tabs" id="bagTabs"></div>
+<div class="bag-editor-body">
+<div class="bag-sidebar">
+<p class="bag-sidebar-title">BagUi App</p>
+<div class="bag-file-list" id="bagFileList"></div>
+</div>
+<div class="bag-code-area">
+<div class="bag-gutter" id="bagGutter"></div>
+<div class="bag-code-content" id="bagCodeContent"></div>
+</div>
+</div>
+</div>
+<div class="bag-terminal">
+<span class="bag-terminal-badge">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 9.3 10 12l-3 2.7M12.5 14.7H17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+MACOS / LINUX
+</span>
+<p><span>&gt;</span> curl -fsSL https://bagui.pro/docs/install | sh</p>
+</div>
+</div>
+</div>
+<div class="bag-logos" id="bagLogos"></div>
+</div>
+</section><script>(function(){var TOKEN_COLORS={comment:"#34d399",keyword:"#f472b6",string:"#fdba74",type:"#5eead4",function:"#fde047",property:"#7dd3fc",value:"#bef264",punctuation:"#a3a3a3",plain:"#e5e5e5",heading:"#fff",muted:"#a3a3a3"};function seg(text,token){return{text,token}}var blank=[seg("","plain")],FILE_CONTENTS={"DevOpsAssistant.ts":[[seg("// CSS Syntax Highlighter v2","comment")],[seg("// Manages the Figma plugin interface","comment")],[seg("import ","keyword"),seg("PluginManager","plain"),seg(" from ","keyword"),seg("'figma.js'","string")],blank,[seg("interface ","keyword"),seg("PluginSettings","type"),seg(" {","punctuation")],[seg("  colorScheme","property"),seg(": ","punctuation"),seg("ColorScheme","type"),seg(";","punctuation")],[seg("  opacity?","property"),seg(": { value: ","punctuation"),seg("number","type"),seg(" };","punctuation")],[seg("  enabled","property"),seg(": ","punctuation"),seg("boolean","type"),seg(";","punctuation")],[seg("}","punctuation")],blank,[seg("let ","keyword"),seg("settings","plain"),seg(": ","punctuation"),seg("PluginSettings","type"),seg(" = {","punctuation")],[seg("  colorScheme","property"),seg(": {","punctuation")],[seg("    selector","property"),seg(": { r: ","punctuation"),seg("0","value"),seg(", g: ","punctuation"),seg("0","value"),seg(", b: ","punctuation"),seg("0","value"),seg(" },","punctuation")],[seg("    property","property"),seg(": { r: ","punctuation"),seg("0","value"),seg(", g: ","punctuation"),seg("0","value"),seg(", b: ","punctuation"),seg("0","value"),seg(" },","punctuation")],[seg("    value","property"),seg(":    { r: ","punctuation"),seg("0","value"),seg(", g: ","punctuation"),seg("0","value"),seg(", b: ","punctuation"),seg("0","value"),seg(" },","punctuation")],[seg("    comment","property"),seg(":  { r: ","punctuation"),seg("0","value"),seg(", g: ","punctuation"),seg("0","value"),seg(", b: ","punctuation"),seg("0","value"),seg(" },","punctuation")],[seg("  },","punctuation")],[seg("  enabled","property"),seg(": ","punctuation"),seg("true","value"),seg(",","punctuation")],[seg("};","punctuation")]],"App.tsx":[[seg("// App.tsx","comment")],[seg("// Root application shell","comment")],blank,[seg("import ","keyword"),seg("{ BagProvider } ","plain"),seg("from ","keyword"),seg("'./lib/bag';","string")],[seg("import ","keyword"),seg("{ Dashboard } ","plain"),seg("from ","keyword"),seg("'./Dashboard';","string")],blank,[seg("export default function ","keyword"),seg("App","function"),seg("() {","punctuation")],[seg("  return ","keyword"),seg("(","punctuation")],[seg("    <","punctuation"),seg("BagProvider","type"),seg(" theme","property"),seg("=","punctuation"),seg('"dark"',"string"),seg(">","punctuation")],[seg("      <","punctuation"),seg("Dashboard","type"),seg(" />","punctuation")],[seg("    </","punctuation"),seg("BagProvider","type"),seg(">","punctuation")],[seg("  );","punctuation")],[seg("}","punctuation")]],"index.tsx":[[seg("// index.tsx","comment")],[seg("// Application entry point","comment")],blank,[seg("import ","keyword"),seg("{ ","plain"),seg("createRoot","function"),seg(" } ","plain"),seg("from ","keyword"),seg("'react-dom/client';","string")],[seg("import ","keyword"),seg("App ","plain"),seg("from ","keyword"),seg("'./App';","string")],blank,[seg("const ","keyword"),seg("root","plain"),seg(" = ","punctuation"),seg("createRoot","function"),seg("(","punctuation")],[seg("  document.getElementById","function"),seg("(","punctuation"),seg("'root'","string"),seg(")!","punctuation")],[seg(");","punctuation")],blank,[seg("root.render","function"),seg("(<","punctuation"),seg("App","type"),seg(" />);","punctuation")]],"package.json":[[seg("{","punctuation")],[seg('  "name"',"property"),seg(": ","punctuation"),seg('"bagui-app",',"string")],[seg('  "version"',"property"),seg(": ","punctuation"),seg('"1.4.2",',"string")],[seg('  "private"',"property"),seg(": ","punctuation"),seg("true,","value")],[seg('  "scripts"',"property"),seg(": {","punctuation")],[seg('    "dev"',"property"),seg(": ","punctuation"),seg('"next dev",',"string")],[seg('    "build"',"property"),seg(": ","punctuation"),seg('"next build"',"string")],[seg("  },","punctuation")],[seg('  "dependencies"',"property"),seg(": {","punctuation")],[seg('    "next"',"property"),seg(": ","punctuation"),seg('"15.0.0",',"string")],[seg('    "motion"',"property"),seg(": ","punctuation"),seg('"^11.0.0"',"string")],[seg("  }","punctuation")],[seg("}","punctuation")]],"README.md":[[seg("# BagUI App","heading")],blank,[seg("Autonomous engineering automations","muted")],[seg("for real-world production.","muted")],blank,[seg("## Getting started","heading")],blank,[seg("curl -fsSL https://bagui.pro/docs/install | sh","string")]],".gitignore":[[seg("node_modules","muted")],[seg(".next","muted")],[seg(".env.local","muted")],[seg("dist","muted")],[seg("*.log","muted")]],"tsconfig.json":[[seg("{","punctuation")],[seg('  "compilerOptions"',"property"),seg(": {","punctuation")],[seg('    "target"',"property"),seg(": ","punctuation"),seg('"ES2020",',"string")],[seg('    "jsx"',"property"),seg(": ","punctuation"),seg('"preserve",',"string")],[seg('    "strict"',"property"),seg(": ","punctuation"),seg("true,","value")],[seg('    "moduleResolution"',"property"),seg(": ","punctuation"),seg('"bundler"',"string")],[seg("  }","punctuation")],[seg("}","punctuation")]]},FILES=[{name:"github",type:"folder"},{name:"vscode",type:"folder"},{name:"node_modules",type:"folder"},{name:"public",type:"folder"},{name:"src",type:"folder",open:!0},{name:"CloudServices",type:"folder",nested:!0},{name:"DevOpsAssistant.ts",type:"file",nested:!0},{name:"App.tsx",type:"file",nested:!0},{name:"index.tsx",type:"file",nested:!0},{name:".gitignore",type:"file"},{name:"README.md",type:"file"},{name:"tsconfig.json",type:"file"},{name:"package.json",type:"file"}],LOGOS=[{name:"GitHub",slug:"github"},{name:"npm",slug:"npm"},{name:"shadcn/ui",slug:"shadcnui"},{name:"Vercel",slug:"vercel"},{name:"Next.js",slug:"nextdotjs"},{name:"Motion",slug:"framer"}];function folderSvg(){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M3 6.6c0-.6.5-1.1 1.1-1.1h4.2c.3 0 .6.1.8.4l1 1.1c.2.2.5.4.8.4H19.9c.6 0 1.1.5 1.1 1.1v9.4c0 .6-.5 1.1-1.1 1.1H4.1c-.6 0-1.1-.5-1.1-1.1V6.6Z"/></svg>'}function fileSvg(cls){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" class="'+(cls||"")+'"><path d="M6.3 3.5h7.4l4 4v12.6c0 .5-.4.9-.9.9H6.3c-.5 0-.9-.4-.9-.9V4.4c0-.5.4-.9.9-.9Z"/><path d="M13.7 3.5V7c0 .5.4 1 1 1h3.5"/></svg>'}function fileAccent(name){return name.endsWith(".tsx")?"color:#38bdf8;":name.endsWith(".ts")?"color:#60a5fa;":name.endsWith(".json")?"color:#fbbf24;":"color:#a3a3a3;"}var activeFile="DevOpsAssistant.ts",openTabs=["DevOpsAssistant.ts"];function openFile(name){FILE_CONTENTS[name]&&(activeFile=name,openTabs.indexOf(name)===-1&&(openTabs.push(name),openTabs.length>4&&(openTabs=openTabs.slice(-4))),render())}function closeTab(name,e){e.stopPropagation(),!(openTabs.length<=1)&&(openTabs=openTabs.filter(function(t){return t!==name}),activeFile===name&&(activeFile=openTabs[openTabs.length-1]),render())}function renderTabs(){var el=document.getElementById("bagTabs");el.innerHTML=openTabs.map(function(name){var active=activeFile===name;return'<button class="bag-tab'+(active?" active":"")+'" data-open="'+name+'">'+fileSvg("")+'<span class="fname" style="'+fileAccent(name)+'">'+name+"</span>"+(openTabs.length>1?'<span class="close" data-close="'+name+'">&times;</span>':"")+"</button>"}).join("")}function renderSidebar(){var el=document.getElementById("bagFileList");el.innerHTML=FILES.map(function(f){var isFile=f.type==="file",isActive=isFile&&f.name===activeFile,cls="bag-file-item"+(f.nested?" nested":"")+(isFile?" file":"")+(isActive?" active":f.open?" open-marker":""),iconHtml=f.type==="folder"?folderSvg():fileSvg();return'<div class="'+cls+'"'+(isFile?' data-open="'+f.name+'"':"")+">"+iconHtml+"<span>"+f.name+"</span></div>"}).join("")}function renderCode(){var lines=FILE_CONTENTS[activeFile]||FILE_CONTENTS["DevOpsAssistant.ts"],gutter=document.getElementById("bagGutter"),content=document.getElementById("bagCodeContent");gutter.innerHTML=lines.map(function(_,i){return"<p>"+(i+1)+"</p>"}).join(""),content.innerHTML=lines.map(function(segments,i){var isBlank=segments.length===1&&segments[0].text==="",inner=isBlank?"&nbsp;":segments.map(function(s){return'<span style="color:'+TOKEN_COLORS[s.token]+'">'+escapeHtml(s.text)+"</span>"}).join(""),cursor=i===lines.length-1?'<span class="bag-cursor"></span>':"";return"<p>"+inner+cursor+"</p>"}).join("")}function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function renderLogos(){var el=document.getElementById("bagLogos");el.innerHTML=LOGOS.map(function(l){return'<div class="bag-logo-item"><img src="https://cdn.simpleicons.org/'+l.slug+'" alt="'+l.name+' logo"><span>'+l.name+"</span></div>"}).join("")}function render(){renderTabs(),renderSidebar(),renderCode()}document.getElementById("bagTabs").addEventListener("click",function(e){var closeBtn=e.target.closest("[data-close]");if(closeBtn){closeTab(closeBtn.dataset.close,e);return}var tab=e.target.closest("[data-open]");tab&&(activeFile=tab.dataset.open,render())}),document.getElementById("bagFileList").addEventListener("click",function(e){var item=e.target.closest("[data-open]");item&&openFile(item.dataset.open)}),render(),renderLogos()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un hero développeur en noir pur avec navbar en pointillés (logo, liens Platform/Automation Suite/Pricing/Company/Docs, boutons Contact Sales et Login). Colonne gauche : bandeau d'annonce, titre « Autonomous Software Engineering Built for Real-World Production », description sur deux paragraphes, CTA « Get Started » et « Contact Sales », le tout en fade-up décalé à l'entrée. Colonne droite (visible dès tablette) : une petite carte qui dépasse en haut à droite façon profondeur, une fenêtre d'éditeur de code façon VS Code avec barre de titre à 3 points colorés, une rangée d'onglets de fichiers ouverts cliquables (fermables par une croix au survol, 4 onglets max), une sidebar de fichiers/dossiers (arborescence avec dossiers ouverts, fichiers cliquables qui changent le contenu affiché) et un panneau de code avec numéros de ligne et coloration syntaxique multi-token (mots-clés roses, chaînes orange, types turquoise, fonctions jaunes, propriétés bleues) pour plusieurs fichiers (DevOpsAssistant.ts, App.tsx, index.tsx, package.json, README.md, .gitignore, tsconfig.json), curseur clignotant en fin de fichier actif. Une carte terminal flottante en pointillés, animée en lévitation verticale continue, affiche une commande d'installation curl. En bas, une bande de logos de marques (GitHub, npm, shadcn/ui, Vercel, Next.js, Motion) en niveaux de gris qui repassent en couleur au survol. Reduced-motion respecté. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

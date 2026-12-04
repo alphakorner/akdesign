@@ -1,0 +1,67 @@
+# AK DESIGN — COMPOSANT : Cadre ratio fixe
+# id : AlphaKorner/reui-aspect-ratio
+# catégorie : conteneurs
+# description : Conteneur à ratio d'aspect maîtrisé (7 ratios usuels : 1:1 à 9:16) avec image en cover et légende superposée.
+# dépendances CDN : https://picsum.photos/1000/800?grayscale&random=1, https://picsum.photos/1000/800?grayscale&random=42, https://picsum.photos/600/600?grayscale&random='+(i+50)+'
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReUI Aspect Ratio — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--accent:#f4f4f5;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--accent:#1f1f23}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--accent:#1f1f23}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:960px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:820px){.reui-grid-4{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.reui-grid-4{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.cn-aspect-ratio{position:relative;width:100%;overflow:hidden;border-radius:12px;border:1px solid var(--border);background:var(--muted)}.cn-aspect-ratio>.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cn-aspect-ratio .overlay{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 60%);color:#fff;font-size:12.5px;font-weight:600}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Aspect Ratio</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/aspect-ratio.tsx</code> — le ratio est piloté par la propriété CSS <code>aspect-ratio</code>, 7 ratios usuels accessibles via sélecteur.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur de ratio</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Ratio</label>
+<select id="ctl-ratio">
+<option value="1/1">1:1 (carré)</option>
+<option value="4/3">4:3</option>
+<option value="16/9" selected>16:9</option>
+<option value="21/9">21:9 (cinéma)</option>
+<option value="3/2">3:2</option>
+<option value="2/3">2:3 (portrait)</option>
+<option value="9/16">9:16 (story)</option>
+</select>
+</div>
+</div>
+<div class="reui-panel">
+<div style="max-width:480px;margin:0 auto;">
+<div class="cn-aspect-ratio" id="live-ratio" style="aspect-ratio:16/9;">
+<img class="fill" src="https://picsum.photos/1000/800?grayscale&random=1" alt="">
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Les 7 ratios usuels</h2>
+<div class="reui-grid-4" id="matrix"></div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notable — vignette avec légende</h2>
+<div class="reui-panel" style="max-width:420px;">
+<div class="cn-aspect-ratio" style="aspect-ratio:16/9;">
+<img class="fill" src="https://picsum.photos/1000/800?grayscale&random=42" alt="">
+<div class="overlay">Refonte du site — étude de cas</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";document.getElementById("ctl-ratio").addEventListener("change",function(){document.getElementById("live-ratio").style.aspectRatio=this.value.replace("/"," / ")});var RATIOS=[["1/1","1:1"],["4/3","4:3"],["16/9","16:9"],["21/9","21:9"],["3/2","3:2"],["2/3","2:3"],["9/16","9:16"]],m=document.getElementById("matrix");RATIOS.forEach(function(r,i){var wrap=document.createElement("div"),label=document.createElement("div");label.className="reui-mini-label",label.textContent=r[1];var box=document.createElement("div");box.className="cn-aspect-ratio",box.style.aspectRatio=r[0].replace("/"," / "),box.innerHTML='<img class="fill" src="https://picsum.photos/600/600?grayscale&random='+(i+50)+'" alt="">',wrap.appendChild(label),wrap.appendChild(box),m.appendChild(wrap)})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de conteneur à ratio d'aspect fixe autonome en HTML/CSS/JS vanilla, sans dépendance, basé sur la propriété CSS native aspect-ratio (pas de padding-hack). Il doit permettre de choisir dynamiquement un ratio parmi : 1:1 (carré), 4:3, 16:9, 21:9 (cinéma), 3:2, 2:3 (portrait) et 9:16 (story/reel), avec l'image affichée en object-fit cover, coins arrondis et bordure. Prévoit aussi une variante avec une légende superposée en bas de l'image (dégradé sombre + titre + sous-titre), utile pour des vignettes d'étude de cas ou de portfolio. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

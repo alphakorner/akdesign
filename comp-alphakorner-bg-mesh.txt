@@ -1,0 +1,44 @@
+# AK DESIGN — COMPOSANT : Dégradé mesh animé
+# id : AlphaKorner/bg-mesh
+# catégorie : fonds
+# description : Dégradé mesh vivant : cinq sources de couleur qui migrent et se fondent en douceur.
+# dépendances CDN : https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dégradé mesh animé — Alpha Korner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"><style>:root{--ak-mesh-bg:#0c0a14;--ak-mesh-fg:#f5f5f7;--ak-mesh-muted:rgba(245,245,247,.66);--ak-mesh-a1:#ffd6a5;--ak-mesh-a2:#ff8fab;--ak-mesh-glow:rgba(255,143,171,.55);--ak-mesh-ease:cubic-bezier(.22,1,.36,1)}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--ak-mesh-bg);color:var(--ak-mesh-fg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}.ak-mesh{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow:hidden;isolation:isolate;padding:clamp(28px,6vw,72px) clamp(16px,4vw,48px)}.ak-mesh__bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.ak-mesh__grain{position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/></svg>");opacity:.07;mix-blend-mode:overlay}.ak-mesh__hero{position:relative;width:min(880px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.2vw,24px)}.ak-mesh__badge{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 11px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.01em;color:var(--ak-mesh-muted);background:#ffffff0d;border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.ak-mesh__dot{width:7px;height:7px;border-radius:50%;background:var(--ak-mesh-a1);box-shadow:0 0 0 3px color-mix(in srgb,var(--ak-mesh-a1) 25%,transparent),0 0 12px var(--ak-mesh-a1)}.ak-mesh__title{margin:0;font-size:clamp(2.35rem,7.2vw,5.6rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.35)}.ak-mesh__grad{background:linear-gradient(100deg,var(--ak-mesh-a1),var(--ak-mesh-a2));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}.ak-mesh__lead{margin:0;max-width:54ch;font-size:clamp(1rem,1.55vw,1.18rem);line-height:1.6;color:var(--ak-mesh-muted);text-wrap:pretty}.ak-mesh__cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}.ak-mesh__btn{appearance:none;border:0;font:inherit;font-size:15px;font-weight:600;padding:13px 22px;border-radius:12px;cursor:pointer;transition:transform .4s var(--ak-mesh-ease),box-shadow .4s var(--ak-mesh-ease),background-color .3s ease,border-color .3s ease}.ak-mesh__btn--primary{background:var(--ak-mesh-fg);color:#0a0a0b;box-shadow:0 8px 30px -10px var(--ak-mesh-glow)}.ak-mesh__btn--primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px var(--ak-mesh-glow)}.ak-mesh__btn--ghost{background:#ffffff0f;color:var(--ak-mesh-fg);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.ak-mesh__btn--ghost:hover{background:#ffffff1c;border-color:#ffffff42;transform:translateY(-2px)}.ak-mesh__btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}.ak-mesh__btn:focus-visible{outline:2px solid var(--ak-mesh-a1);outline-offset:3px}@property --ak-mesh-x1{syntax:"<percentage>";inherits:true;initial-value:15%}@property --ak-mesh-y1{syntax:"<percentage>";inherits:true;initial-value:20%}@property --ak-mesh-x2{syntax:"<percentage>";inherits:true;initial-value:85%}@property --ak-mesh-y2{syntax:"<percentage>";inherits:true;initial-value:15%}@property --ak-mesh-x3{syntax:"<percentage>";inherits:true;initial-value:70%}@property --ak-mesh-y3{syntax:"<percentage>";inherits:true;initial-value:85%}@property --ak-mesh-x4{syntax:"<percentage>";inherits:true;initial-value:20%}@property --ak-mesh-y4{syntax:"<percentage>";inherits:true;initial-value:80%}@property --ak-mesh-x5{syntax:"<percentage>";inherits:true;initial-value:50%}@property --ak-mesh-y5{syntax:"<percentage>";inherits:true;initial-value:50%}:root{--ak-mesh-c1:#ff6b6b;--ak-mesh-c2:#845ef7;--ak-mesh-c3:#22b8cf;--ak-mesh-c4:#fcc419;--ak-mesh-c5:#f06595}.ak-mesh__mesh{position:absolute;inset:-10%;background-color:#1b1030;background-image:radial-gradient(at var(--ak-mesh-x1) var(--ak-mesh-y1),var(--ak-mesh-c1) 0,transparent 48%),radial-gradient(at var(--ak-mesh-x2) var(--ak-mesh-y2),var(--ak-mesh-c2) 0,transparent 52%),radial-gradient(at var(--ak-mesh-x3) var(--ak-mesh-y3),var(--ak-mesh-c3) 0,transparent 50%),radial-gradient(at var(--ak-mesh-x4) var(--ak-mesh-y4),var(--ak-mesh-c4) 0,transparent 45%),radial-gradient(at var(--ak-mesh-x5) var(--ak-mesh-y5),var(--ak-mesh-c5) 0,transparent 40%);filter:blur(40px) saturate(120%);animation:ak-mesh-flow 20s ease-in-out infinite alternate}.ak-mesh__shade{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,#0c0a148c,#0c0a1433 70%,#0c0a1480)}@keyframes ak-mesh-flow{0%{--ak-mesh-x1:15%;--ak-mesh-y1:20%;--ak-mesh-x2:85%;--ak-mesh-y2:15%;--ak-mesh-x3:70%;--ak-mesh-y3:85%;--ak-mesh-x4:20%;--ak-mesh-y4:80%;--ak-mesh-x5:50%;--ak-mesh-y5:50%}33%{--ak-mesh-x1:40%;--ak-mesh-y1:10%;--ak-mesh-x2:75%;--ak-mesh-y2:45%;--ak-mesh-x3:45%;--ak-mesh-y3:90%;--ak-mesh-x4:10%;--ak-mesh-y4:50%;--ak-mesh-x5:65%;--ak-mesh-y5:30%}66%{--ak-mesh-x1:70%;--ak-mesh-y1:25%;--ak-mesh-x2:55%;--ak-mesh-y2:80%;--ak-mesh-x3:15%;--ak-mesh-y3:70%;--ak-mesh-x4:35%;--ak-mesh-y4:15%;--ak-mesh-x5:35%;--ak-mesh-y5:60%}to{--ak-mesh-x1:85%;--ak-mesh-y1:60%;--ak-mesh-x2:25%;--ak-mesh-y2:85%;--ak-mesh-x3:20%;--ak-mesh-y3:20%;--ak-mesh-x4:75%;--ak-mesh-y4:20%;--ak-mesh-x5:55%;--ak-mesh-y5:45%}}.ak-mesh__grain{opacity:.12}.ak-mesh__badge{color:#ffffffd9;background:#ffffff1f;border-color:#ffffff38}.ak-mesh__lead{color:#ffffffd1}.ak-mesh__grad{background-image:linear-gradient(100deg,#fff,var(--ak-mesh-a1) 45%,var(--ak-mesh-a2))}@media(prefers-reduced-motion:reduce){.ak-mesh__bg *,.ak-mesh__bg *:before,.ak-mesh__bg *:after{animation:none!important}.ak-mesh__btn{transition:none}}
+</style></head>
+<body>
+<main class="ak-mesh" aria-label="Hero avec dégradé mesh animé">
+<!-- Fond animé décoratif -->
+<div class="ak-mesh__bg" aria-hidden="true">
+<div class="ak-mesh__mesh"></div>
+<div class="ak-mesh__shade"></div>
+<div class="ak-mesh__grain"></div>
+</div>
+<!-- Contenu hero -->
+<section class="ak-mesh__hero">
+<span class="ak-mesh__badge"><span class="ak-mesh__dot"></span>Studio couleur · 2026</span>
+<h1 class="ak-mesh__title">Des couleurs qui <span class="ak-mesh__grad">bougent avec vous</span></h1>
+<p class="ak-mesh__lead">Un dégradé mesh vivant : cinq sources de couleur qui migrent lentement et se fondent, pour un hero chaleureux et moderne.</p>
+<div class="ak-mesh__cta">
+<button type="button" class="ak-mesh__btn ak-mesh__btn--primary" aria-label="Explorer la palette">Explorer la palette</button>
+<button type="button" class="ak-mesh__btn ak-mesh__btn--ghost" aria-label="Télécharger">Télécharger</button>
+</div>
+</section>
+</main>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Hero plein écran sur dégradé mesh animé, CSS pur. Fond #1b1030 recouvert de 5 radial-gradient (#ff6b6b, #845ef7, #22b8cf, #fcc419, #f06595) dont les centres sont 10 propriétés --x1…--y5 déclarées avec @property en <percentage>, animées ensemble par keyframes sur 20 s ease-in-out alternate (4 étapes), flou 40px, débord de 10 %. Voile radial sombre rgba(12,10,20,.55) au centre pour la lisibilité, grain 12 %. Hero : badge verre plus clair, titre Inter 800 blanc avec fin en dégradé blanc → #ffd6a5 → #ff8fab, sous-titre blanc 82 %, CTA blanc + ghost (hover -2px, focus-visible, active .97). prefers-reduced-motion : mesh figé. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

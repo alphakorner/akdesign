@@ -1,0 +1,31 @@
+# AK DESIGN — COMPOSANT : Morphing de formes
+# id : AlphaKorner/load-morph-shapes
+# catégorie : loaders
+# description : Forme dégradée ambre-rouge-violet qui se métamorphose : cercle, carré, losange, blob.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loader morphing de formes — Alpha Korner</title><style>:root{--ak-morph-size: clamp(90px, 16vmin, 160px);--ak-morph-a: #f59e0b;--ak-morph-b: #ef4444;--ak-morph-c: #a855f7;--ak-morph-dur: 3.2s;--ak-morph-ease: cubic-bezier(.68,-.25,.27,1.25)}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow-x:hidden;background:radial-gradient(900px 600px at 50% 45%,#1d1512,#0a0a0b 62%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e7e7ea}.ak-morph{position:relative;width:calc(var(--ak-morph-size)*1.8);aspect-ratio:1;display:grid;place-items:center;border-radius:24px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.ak-morph:hover{transform:scale(1.05)}.ak-morph:hover .ak-morph__shape{animation-duration:calc(var(--ak-morph-dur)*.6)}.ak-morph:active .ak-morph__shape{animation-play-state:paused}.ak-morph:focus-visible{outline:2px solid var(--ak-morph-a);outline-offset:4px}.ak-morph__shape{position:relative;z-index:1;width:var(--ak-morph-size);aspect-ratio:1;background:linear-gradient(135deg,var(--ak-morph-a),var(--ak-morph-b) 55%,var(--ak-morph-c));background-size:200% 200%;box-shadow:0 0 50px -8px color-mix(in srgb,var(--ak-morph-b) 70%,transparent),inset 0 -10px 30px #00000040;animation:ak-morph-shape var(--ak-morph-dur) var(--ak-morph-ease) infinite,ak-morph-hue calc(var(--ak-morph-dur)*2) linear infinite}.ak-morph__shape:before{content:"";position:absolute;left:18%;top:16%;width:36%;height:18%;border-radius:50%;background:#ffffff59;filter:blur(8px);pointer-events:none}.ak-morph:before{content:"";position:absolute;width:var(--ak-morph-size);aspect-ratio:1;border-radius:50%;background:var(--ak-morph-c);filter:blur(40px);opacity:.35;animation:ak-morph-halo var(--ak-morph-dur) ease-in-out infinite}.ak-morph:after{content:"";position:absolute;bottom:4%;width:calc(var(--ak-morph-size)*.8);height:10px;border-radius:50%;background:#0009;filter:blur(6px)}.ak-morph__label{margin-top:18px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#8e8378;text-align:center}.ak-morph-wrap{display:flex;flex-direction:column;align-items:center}@keyframes ak-morph-shape{0%,to{border-radius:50%;transform:rotate(0) scale(1)}25%{border-radius:22%;transform:rotate(90deg) scale(.9)}50%{border-radius:8% 50%;transform:rotate(225deg) scale(.82)}75%{border-radius:62% 38% 55% 45%/48% 60% 40% 52%;transform:rotate(315deg) scale(1.02)}}@keyframes ak-morph-hue{0%,to{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes ak-morph-halo{0%,to{transform:scale(.9);opacity:.3}50%{transform:scale(1.2);opacity:.5}}@media(prefers-reduced-motion:reduce){.ak-morph__shape{animation:ak-morph-hue 6s linear infinite}.ak-morph:before{animation:none}}
+</style></head>
+<body>
+<main class="ak-morph-wrap">
+<div class="ak-morph" role="status" aria-label="Chargement en cours" tabindex="0">
+<span class="ak-morph__shape"></span>
+</div>
+<p class="ak-morph__label" aria-hidden="true">Préparation</p>
+</main>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un loader morphing : une forme de clamp(90px, 16vmin, 160px) au dégradé 135° #f59e0b→#ef4444→#a855f7 (background-size 200 %, glissement 6,4 s) qui boucle en 3,2 s avec cubic-bezier(.68,-.25,.27,1.25) (léger rebond) : cercle → carré arrondi 22 % tourné 90° → feuille 8 %/50 % à 225° → blob organique à 315° → cercle. Reflet blanc flou en haut à gauche, ombre interne, lueur rouge, halo violet flou pulsant derrière et ombre ovale au sol. Fond #0a0a0b avec halo chaud #1d1512. Libellé « Préparation » capitales espacées .3em, #8e8378. Survol : scale 1,05 et morph accéléré ; clic maintenu : pause ; focus-visible : contour ambre. role=status + aria-label. prefers-reduced-motion : seul le dégradé bouge. Voici le code de référence HTML + CSS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

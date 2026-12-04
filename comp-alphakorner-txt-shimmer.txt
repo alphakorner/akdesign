@@ -1,0 +1,32 @@
+# AK DESIGN — COMPOSANT : Texte Shimmer
+# id : AlphaKorner/txt-shimmer
+# catégorie : textes
+# description : Titre et badge traversés en boucle par un reflet lumineux qui balaye les lettres, 100 % CSS.
+# dépendances CDN : https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texte Shimmer — Alpha Korner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap"><style>:root{--ak-shim-bg:#0a0a0b;--ak-shim-base:#7d7d88;--ak-shim-light:#ffffff;--ak-shim-width:240px;--ak-shim-speed:2.6s;--ak-shim-ease:cubic-bezier(.65,0,.35,1)}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% 40%,#17171c 0%,var(--ak-shim-bg) 60%);font-family:Inter,system-ui,sans-serif;color:#fff;overflow-x:hidden}.ak-shim-stage{display:flex;flex-direction:column;align-items:center;gap:28px;padding:24px;text-align:center}.ak-shim{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.05;font-size:clamp(2.2rem,7vw,5.6rem);color:var(--ak-shim-base);background:linear-gradient(100deg,transparent calc(50% - var(--ak-shim-width)),var(--ak-shim-light) 50%,transparent calc(50% + var(--ak-shim-width))) no-repeat,linear-gradient(var(--ak-shim-base),var(--ak-shim-base));background-size:250% 100%,100% 100%;background-position:150% 0,0 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ak-shim-sweep var(--ak-shim-speed) var(--ak-shim-ease) -1s infinite}@keyframes ak-shim-sweep{0%{background-position:150% 0,0 0}70%,to{background-position:-50% 0,0 0}}.ak-shim-pill{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;border:1px solid #ffffff1f;background:#ffffff08;backdrop-filter:blur(8px);font-size:.95rem;font-weight:500;cursor:pointer;transition:border-color .3s ease,background .3s ease,transform .3s cubic-bezier(.34,1.56,.64,1);font-family:inherit}.ak-shim-pill .ak-shim{font-size:inherit;font-weight:500;letter-spacing:0;--ak-shim-width:40px;--ak-shim-base:#9a9aa5}.ak-shim-pill:hover{border-color:#ffffff40;background:#ffffff10;transform:translateY(-2px)}.ak-shim-pill:active{transform:translateY(0) scale(.98)}.ak-shim-pill:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}.ak-shim-pill:hover .ak-shim{animation-duration:1.4s}.ak-shim-arrow{color:#9a9aa5;transition:transform .3s ease}.ak-shim-pill:hover .ak-shim-arrow{transform:translate(3px);color:#fff}@media(prefers-reduced-motion:reduce){.ak-shim{animation:none;-webkit-text-fill-color:currentColor;background:none;color:#d4d4da}}
+</style></head>
+<body>
+<main class="ak-shim-stage">
+<button class="ak-shim-pill" type="button" aria-label="Découvrir la nouveauté">
+<span class="ak-shim">✦ Nouveau : Alpha OS 2.0</span><span class="ak-shim-arrow" aria-hidden="true">→</span>
+</button>
+<h1 class="ak-shim">Concevez sans limite.</h1>
+</main>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un effet de texte « shimmer » : le texte (Inter 800, clamp 2.2rem→5.6rem, letter-spacing -0.035em) est gris #7d7d88 et un reflet blanc #ffffff de 120px de large, incliné à 100°, le traverse de droite à gauche en boucle. Technique : deux background-image (dégradé du reflet en 250% de large + aplat de base) clippés au texte (background-clip:text, text-fill-color transparent), animation de background-position 150% → -50% sur 70 % d'un cycle de 2,6s, easing cubic-bezier(.65,0,.35,1), délai -1s. Ajoute une variante pastille (badge « Nouveau », bord #ffffff1f, fond #ffffff08, blur 8px) dont le reflet accélère à 1,4s au survol, flèche qui glisse de 3px, translateY(-2px), focus-visible violet #a78bfa. Fond sombre radial #17171c→#0a0a0b. Sous prefers-reduced-motion, texte statique #d4d4da. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

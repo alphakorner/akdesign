@@ -1,0 +1,53 @@
+# AK DESIGN — COMPOSANT : Morphing Input
+# id : AlphaKorner/uselayouts-morphing-input
+# catégorie : formulaires
+# description : Champ de recherche dont les lettres du placeholder se retournent, et dont l'icône bascule le mode recherche/génération — sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morphing Input — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;display:flex;align-items:center;justify-content:center;min-height:110px}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-pill{display:flex;width:100%;max-width:380px;align-items:center;justify-content:center;overflow:hidden;border-radius:999px;background:var(--muted);padding:4px;gap:0}.usl-icon-btn{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;border-radius:999px;background:var(--background);padding:10px;border:none;cursor:pointer;box-shadow:0 1px 2px #0000000f}.usl-icon-btn:hover{background:color-mix(in srgb,var(--background) 80%,var(--muted-foreground) 6%)}.usl-icon-swap{position:relative;width:20px;height:20px;flex-shrink:0;overflow:hidden}.usl-icon-swap svg{position:absolute;inset:0;width:20px;height:20px;color:var(--foreground);transition:opacity .22s cubic-bezier(.32,.72,0,1),transform .22s cubic-bezier(.32,.72,0,1),filter .22s ease}.usl-icon-swap svg.usl-icon-hidden{opacity:0;transform:scale(.82) rotateY(90deg);filter:blur(3px);pointer-events:none}.usl-icon-swap svg.usl-icon-shown{opacity:1;transform:scale(1) rotateY(0);filter:blur(0)}.usl-chevron{width:11px;height:11px;flex-shrink:0;color:var(--muted-foreground)}.usl-field{flex:1;position:relative;min-width:0}.usl-field input{width:100%;border:none;outline:none;background:transparent;padding:0 0 0 8px;font-size:13.5px;font-family:var(--font);color:var(--foreground);height:36px}.usl-placeholder{pointer-events:none;position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;padding-left:8px;font-size:13.5px;color:var(--muted-foreground);white-space:nowrap;transition:opacity .15s ease}.usl-placeholder.usl-ph-hidden{opacity:0}.usl-letter{display:inline-block;opacity:0;transform:translateY(6px);filter:blur(2px);animation:usl-letter-in .2s cubic-bezier(.32,.72,0,1) forwards}@keyframes usl-letter-in{to{opacity:1;transform:translateY(0);filter:blur(0)}}.usl-send{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;align-self:stretch;border:none;background:var(--background);border-radius:999px;padding:0 14px;cursor:pointer;box-shadow:0 1px 2px #0000000f;transition:transform .15s ease}.usl-send:active{transform:scale(.94)}.usl-send svg{width:16px;height:16px;color:var(--foreground)}.usl-variant-row{display:flex;flex-direction:column;gap:8px;width:100%;max-width:380px}.usl-variant-row p{margin:0;font-size:11.5px;color:var(--muted-foreground)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Morphing Input</h1>
+<p>Port HTML/CSS/JS autonome de <code>morphing-input.tsx</code> (uselayouts) — champ de recherche dont les lettres du placeholder se retournent en cascade, et dont l'icône bascule le mode (recherche vs génération) avec un effet de retournement flouté.</p>
+</div>
+<div class="reui-section">
+<h2>Champ à mode basculant</h2>
+<p class="reui-section-desc">Cliquez sur l'icône de gauche pour changer de mode. Le texte de substitution se réécrit lettre par lettre tant que le champ est vide.</p>
+<div class="reui-panel">
+<div class="usl-variant-row">
+<div class="usl-pill" id="usl-mi-main">
+<button type="button" class="usl-icon-btn" id="usl-mi-icon-btn" aria-label="Changer de mode">
+<span class="usl-icon-swap" id="usl-mi-icon-swap"></span>
+<svg class="usl-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 8l5-5 5 5M7 16l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="usl-field">
+<div class="usl-placeholder" id="usl-mi-placeholder"></div>
+<input type="text" id="usl-mi-input" autocomplete="off">
+</div>
+<button type="button" class="usl-send" aria-label="Envoyer">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+</div>
+<p>Mode actif : <strong id="usl-mi-mode-label">Recherche</strong></p>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var ICONS={search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>',generate:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><path d="M21 15l-5-5L5 21" stroke-linecap="round" stroke-linejoin="round"/></svg>'},OPTIONS=[{id:0,placeholder:"Rechercher n'importe quoi...",icon:"search",label:"Recherche"},{id:1,placeholder:"G\xE9n\xE9rer une image",icon:"generate",label:"G\xE9n\xE9ration"}],wrap=document.getElementById("usl-mi-main"),iconBtn=document.getElementById("usl-mi-icon-btn"),iconSwap=document.getElementById("usl-mi-icon-swap"),placeholderEl=document.getElementById("usl-mi-placeholder"),input=document.getElementById("usl-mi-input"),modeLabel=document.getElementById("usl-mi-mode-label"),activeIndex=0,reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function renderIcon(idx){var prev=iconSwap.querySelector("svg.usl-icon-shown");prev&&(prev.classList.remove("usl-icon-shown"),prev.classList.add("usl-icon-hidden"),setTimeout(function(){prev.remove()},220));var span=document.createElement("span");span.innerHTML=ICONS[OPTIONS[idx].icon];var svg=span.firstElementChild;svg.classList.add("usl-icon-hidden"),iconSwap.appendChild(svg),requestAnimationFrame(function(){svg.classList.remove("usl-icon-hidden"),svg.classList.add("usl-icon-shown")})}function renderPlaceholder(idx){var text=OPTIONS[idx].placeholder;placeholderEl.classList.add("usl-ph-hidden"),setTimeout(function(){placeholderEl.innerHTML="";for(var i=0;i<text.length;i++){var ch=text[i],s=document.createElement("span");s.className="usl-letter",s.textContent=ch===" "?"\xA0":ch,reduceMotion?(s.style.opacity="1",s.style.transform="none",s.style.filter="none"):s.style.animationDelay=i*.02+"s",placeholderEl.appendChild(s)}placeholderEl.classList.remove("usl-ph-hidden")},reduceMotion?0:130)}function syncPlaceholderVisibility(){placeholderEl.style.display=input.value?"none":"flex"}function setActive(idx){activeIndex=idx,renderIcon(idx),renderPlaceholder(idx),modeLabel.textContent=OPTIONS[idx].label}iconBtn.addEventListener("click",function(){setActive((activeIndex+1)%OPTIONS.length)}),input.addEventListener("input",syncPlaceholderVisibility),setActive(0),syncPlaceholderVisibility()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'uselayouts : un champ de recherche en pilule avec, à gauche, un bouton rond dont l'icône bascule entre deux modes (recherche / génération d'image) avec un effet de retournement flouté (rotateY, scale, filter blur en transition) à chaque clic, un chevron indiquant qu'on peut cycler, et à droite un bouton d'envoi. Tant que le champ est vide, le texte de substitution correspondant au mode actif se réécrit lettre par lettre avec une cascade d'apparition (fondu + léger déplacement vertical + flou, délai incrémental par lettre) ; il disparaît dès que l'utilisateur commence à taper. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

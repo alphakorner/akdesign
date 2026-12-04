@@ -1,0 +1,58 @@
+# AK DESIGN — COMPOSANT : Discover Button
+# id : AlphaKorner/uselayouts-discover-button
+# catégorie : boutons
+# description : Bouton de recherche rond qui s'étire en champ de texte, pendant que le groupe d'onglets Populaire/Favoris se réduit en bouton de fermeture.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discover Button — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--muted);padding:32px 20px}@media(prefers-reduced-motion:reduce){*{transition-duration:.001ms!important;animation-duration:.001ms!important}}.usl-db{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}.usl-db-search{display:flex;align-items:center;height:56px;background:var(--card);border-radius:999px;box-shadow:0 6px 18px #0000001f;cursor:pointer;padding:0 17px;overflow:hidden;width:56px;transition:width .32s cubic-bezier(.2,.75,.3,1.1)}.usl-db-search.expanded{width:min(320px,70vw)}.usl-db-search svg{width:22px;height:22px;color:var(--foreground);flex-shrink:0}.usl-db-input-wrap{width:0;opacity:0;filter:blur(3px);margin-left:0;overflow:hidden;transition:width .32s cubic-bezier(.2,.75,.3,1.1),opacity .25s ease,filter .25s ease,margin-left .32s ease;display:flex;align-items:center}.usl-db-search.expanded .usl-db-input-wrap{width:220px;opacity:1;filter:blur(0);margin-left:10px}.usl-db-input-wrap input{border:none;outline:none;background:transparent;font-size:15px;width:100%;color:var(--foreground);font-family:var(--font)}.usl-db-tabs{position:relative;display:flex;align-items:center;background:var(--card);border-radius:999px;box-shadow:0 6px 18px #0000001f;height:56px;overflow:hidden;transition:width .32s cubic-bezier(.2,.75,.3,1.1)}.usl-db-tabs-inner{display:flex;align-items:center;gap:6px;padding:0 6px;white-space:nowrap;transition:opacity .2s ease,filter .2s ease}.usl-db-tabs.collapsed .usl-db-tabs-inner{opacity:0;filter:blur(4px);pointer-events:none}.usl-db-tab{position:relative;display:flex;align-items:center;gap:7px;padding:10px 18px;border-radius:999px;border:none;background:none;cursor:pointer;font-family:var(--font);font-weight:600;font-size:12.5px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted-foreground);z-index:1}.usl-db-tab.active{color:#dc2626}.usl-db-tab.active[data-tab=favorites]{color:var(--foreground)}.usl-db-tab .usl-db-bubble{position:absolute;inset:0;border-radius:999px;background:#fee2e2;z-index:-1;opacity:0;transition:opacity .2s ease}.usl-db-tab.active .usl-db-bubble{opacity:1}.usl-db-tab[data-tab=favorites] .usl-db-bubble{background:var(--muted)}.usl-db-tab svg{width:17px;height:17px}.usl-db-close-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s ease,filter .2s ease;filter:blur(4px)}.usl-db-tabs.collapsed .usl-db-close-wrap{opacity:1;pointer-events:auto;filter:blur(0)}.usl-db-close-wrap button{border:none;background:none;cursor:pointer;display:flex;color:var(--foreground)}.usl-db-close-wrap svg{width:20px;height:20px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Discover Button</h1>
+<p>Contrôle de recherche rond qui s'étire en un champ, avec des puces Popular et Favorites à côté.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Cliquez sur la loupe : elle s'étire en champ de recherche pendant que le groupe d'onglets se réduit à un simple bouton de fermeture. Cliquez sur la croix (ou en dehors) pour revenir à l'état initial.</p>
+<div class="reui-panel">
+<div class="usl-db">
+<div class="usl-db-search" id="usl-db-search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+<div class="usl-db-input-wrap"><input type="text" placeholder="Rechercher" id="usl-db-input"></div>
+</div>
+<div class="usl-db-tabs" id="usl-db-tabs">
+<div class="usl-db-tabs-inner">
+<button class="usl-db-tab active" data-tab="popular" type="button">
+<span class="usl-db-bubble"></span>
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-1 4.5-1 4.5C13 8 15 6 15 6c2 3 1 6-1 8-1 1-2 1.5-2 1.5s3-.5 4-3c1.5 2 1 5-1 6.5-3 2-8 1-9.5-2-1.2-2.4-.3-5 1.5-6 0 1.5.7 2.3.7 2.3-.7-2.5.3-5.5 2.8-6.8 0 1.5-.5 2.5-.5 2.5C10.5 6 10 3.5 12 2Z"/></svg>
+<span>Populaire</span>
+</button>
+<button class="usl-db-tab" data-tab="favorites" type="button">
+<span class="usl-db-bubble"></span>
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 2.5 5 6 5c2 0 3.5 1.2 4 2.4C10.5 6.2 12 5 14 5c3.5 0 5.5 3.5 3.5 7.5C19 16.65 12 21 12 21Z"/></svg>
+<span>Favoris</span>
+</button>
+</div>
+<div class="usl-db-close-wrap"><button type="button" id="usl-db-close" aria-label="Fermer la recherche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var search=document.getElementById("usl-db-search"),tabs=document.getElementById("usl-db-tabs"),input=document.getElementById("usl-db-input"),closeBtn=document.getElementById("usl-db-close");function expand(){search.classList.add("expanded"),tabs.classList.add("collapsed"),tabs.style.width="56px",setTimeout(function(){input.focus()},200)}function collapse(){search.classList.remove("expanded"),tabs.classList.remove("collapsed"),tabs.style.width="auto",input.value=""}search.addEventListener("click",function(){search.classList.contains("expanded")||expand()}),input.addEventListener("click",function(e){e.stopPropagation()}),closeBtn.addEventListener("click",function(e){e.stopPropagation(),collapse()}),document.querySelectorAll(".usl-db-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".usl-db-tab").forEach(function(t){t.classList.remove("active")}),tab.classList.add("active")})})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée deux éléments côte à côte : un bouton rond avec icône loupe, et un groupe pilule contenant deux onglets "Populaire" et "Favoris" (chacun avec icône, libellé, et une pastille de fond colorée qui se déplace vers l'onglet actif). Au clic sur le bouton loupe, celui-ci s'étire horizontalement en un champ de recherche complet (transition de largeur avec easing ressort), un champ de saisie apparaît en fondu avec un léger flou qui se dissipe, et simultanément le groupe d'onglets se réduit à la taille d'un simple rond affichant une croix de fermeture (les onglets internes s'estompent en flou, remplacés par le bouton de fermeture). Cliquer sur la croix (ou en dehors du champ) referme tout et revient à l'état initial. Toutes les transitions utilisent un easing type ressort (courbe avec léger rebond). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

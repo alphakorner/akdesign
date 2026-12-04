@@ -1,0 +1,151 @@
+# AK DESIGN — COMPOSANT : Frame
+# id : AlphaKorner/reui-frame
+# catégorie : conteneurs
+# description : Conteneur de mise en page (Frame/FramePanel) avec variantes default/inverse/ghost, espacements xs à lg, mode empilé et mode dense.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReUI · Frame</title><style>:root{--radius:.625rem;--radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--popover:#ffffff;--popover-foreground:#0a0a0a;--primary:#171717;--primary-foreground:#fafafa;--secondary:#f5f5f5;--secondary-foreground:#171717;--muted:#f5f5f5;--muted-foreground:#737373;--accent:#f5f5f5;--accent-foreground:#171717;--destructive:#e7000b;--destructive-foreground:#961a1a;--border:#e5e5e5;--input:#e5e5e5;--ring:#a1a1a1;--success:#10b981;--info:#8b5cf6;--warning:#eab308}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font:14px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}.reui-page{max-width:1080px;margin:0 auto;padding:32px 20px 100px}.reui-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px}.reui-h1{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}.reui-lead{color:var(--muted-foreground);font-size:13px;max-width:680px;margin:0}.reui-theme-toggle{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:var(--radius-md);width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}.reui-theme-toggle:hover{background:var(--muted)}.reui-theme-toggle svg{width:16px;height:16px}.reui-section{margin-top:36px}.reui-section-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:24px}.reui-controls{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}.reui-field-ctl{display:flex;flex-direction:column;gap:6px;min-width:140px}.reui-field-ctl label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}.reui-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}.reui-seg button{appearance:none;border:0;background:transparent;color:var(--foreground);padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;border-right:1px solid var(--border)}.reui-seg button:last-child{border-right:0}.reui-seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}.reui-seg button:hover:not([aria-pressed=true]){background:var(--muted)}.reui-preview{display:flex;align-items:center;justify-content:center;min-height:220px;padding:24px;border-radius:var(--radius-lg);background:var(--muted)}.reui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.reui-usecase{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);overflow:hidden;display:flex;flex-direction:column}.reui-usecase-head{padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted-foreground)}.reui-usecase-body{flex:1;padding:22px;display:flex;align-items:center;justify-content:center;background:var(--background)}.reui-frame{position:relative;display:flex;flex-direction:column;gap:3px;padding:3px;border-radius:var(--radius-lg);background:color-mix(in srgb,var(--muted) 50%,transparent)}.reui-frame[data-variant=default]{border:1px solid var(--border)}.reui-frame[data-variant=inverse]{border:1px solid var(--border);background:var(--background)}.reui-frame[data-variant=inverse] .reui-frame-panel{background:color-mix(in srgb,var(--muted) 40%,transparent)}.reui-frame[data-variant=ghost]{border:0}.reui-frame[data-stacked=true]{gap:0}.reui-frame[data-stacked=true] .reui-frame-panel{border-radius:0}.reui-frame[data-stacked=true] .reui-frame-panel:first-of-type{border-top-left-radius:calc(var(--radius-lg) - 4px);border-top-right-radius:calc(var(--radius-lg) - 4px)}.reui-frame[data-stacked=true] .reui-frame-panel:last-of-type{border-bottom-left-radius:calc(var(--radius-lg) - 4px);border-bottom-right-radius:calc(var(--radius-lg) - 4px)}.reui-frame[data-stacked=true] .reui-frame-panel+.reui-frame-panel{border-top:0}.reui-frame[data-dense=true]{padding:0;gap:0}.reui-frame[data-dense=true] .reui-frame-panel{border-radius:0;margin:-1px 0 0}.reui-frame-panel{position:relative;flex:1;overflow:hidden;border-radius:calc(var(--radius-lg) - 4px);border:1px solid var(--border);background:var(--card);box-shadow:0 1px 2px #0000000a}.reui-frame[data-spacing=xs] .reui-frame-panel{padding:8px}.reui-frame[data-spacing=sm] .reui-frame-panel{padding:12px 12px 14px}.reui-frame[data-spacing=default] .reui-frame-panel{padding:16px}.reui-frame[data-spacing=lg] .reui-frame-panel{padding:20px}.reui-frame-header{display:flex;flex-direction:column;padding:2px 8px 8px}.reui-frame[data-spacing=sm] .reui-frame-header{padding:6px 12px 12px}.reui-frame[data-spacing=lg] .reui-frame-header{padding:8px 20px 16px}.reui-frame-title{font-size:13px;font-weight:600}.reui-frame-desc{font-size:12px;color:var(--muted-foreground);margin-top:2px}.reui-frame-footer{padding:8px 8px 4px}.reui-frame-footer p{font-size:11.5px;color:var(--muted-foreground);margin:0}
+</style></head>
+<body>
+<div class="reui-page">
+<div class="reui-topbar">
+<div>
+<h1 class="reui-h1">Frame</h1>
+<p class="reui-lead">Cadre chromé qui encapsule un ou plusieurs panneaux — en-tête, panneau(x), pied. Port de <code>reui/frame.tsx</code> — variantes <code>default · inverse · ghost</code>, espacements <code>xs → lg</code>, options <code>stacked</code> et <code>dense</code>.</p>
+</div>
+<button class="reui-theme-toggle" id="themeToggle" aria-label="Basculer le thème">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+</button>
+</div>
+<div class="reui-section">
+<p class="reui-section-title">Playground — variant, spacing, stacked, dense</p>
+<div class="reui-panel">
+<div class="reui-controls">
+<div class="reui-field-ctl">
+<label>Variant</label>
+<div class="reui-seg" data-group="variant">
+<button data-value="default" aria-pressed="true">Default</button>
+<button data-value="inverse">Inverse</button>
+<button data-value="ghost">Ghost</button>
+</div>
+</div>
+<div class="reui-field-ctl">
+<label>Spacing</label>
+<div class="reui-seg" data-group="spacing">
+<button data-value="xs">xs</button>
+<button data-value="sm">sm</button>
+<button data-value="default" aria-pressed="true">default</button>
+<button data-value="lg">lg</button>
+</div>
+</div>
+<div class="reui-field-ctl">
+<label>Panneaux empilés</label>
+<div class="reui-seg" data-group="stacked">
+<button data-value="false" aria-pressed="true">Non</button>
+<button data-value="true">Oui (2 panneaux)</button>
+</div>
+</div>
+<div class="reui-field-ctl">
+<label>Dense</label>
+<div class="reui-seg" data-group="dense">
+<button data-value="false" aria-pressed="true">Non</button>
+<button data-value="true">Oui</button>
+</div>
+</div>
+</div>
+<div class="reui-preview">
+<div class="reui-frame" id="framePreview" data-variant="default" data-spacing="default" data-stacked="false" data-dense="false" style="width:100%;max-width:420px;">
+<div class="reui-frame-header">
+<div class="reui-frame-title">En-tête de section</div>
+<div class="reui-frame-desc">Description de la section</div>
+</div>
+<div class="reui-frame-panel">
+<h4 style="margin:0;font-size:13px;font-weight:600;">Titre de section</h4>
+<p style="margin:4px 0 0;font-size:12px;color:var(--muted-foreground);">Description de la section.</p>
+</div>
+<div class="reui-frame-panel" id="frameExtraPanel" style="display:none;">
+<h4 style="margin:0;font-size:13px;font-weight:600;">Panneau empilé</h4>
+<p style="margin:4px 0 0;font-size:12px;color:var(--muted-foreground);">Second panneau, même cadre.</p>
+</div>
+<div class="reui-frame-footer"><p>Pied de section</p></div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<p class="reui-section-title">Compositions notables</p>
+<div class="reui-grid">
+<div class="reui-usecase">
+<div class="reui-usecase-head">Ghost — pas de bordure externe</div>
+<div class="reui-usecase-body">
+<div class="reui-frame" data-variant="ghost" data-spacing="default" style="width:100%;">
+<div class="reui-frame-header">
+<div class="reui-frame-title">Sans bordure externe</div>
+<div class="reui-frame-desc">variant="ghost" retire la bordure du conteneur.</div>
+</div>
+<div class="reui-frame-panel">
+<p style="margin:0;font-size:12px;color:var(--muted-foreground);">Seuls le fond et les panneaux restent visibles.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-usecase">
+<div class="reui-usecase-head">Dashboard sidebar (spacing sm)</div>
+<div class="reui-usecase-body">
+<div class="reui-frame" data-spacing="sm" style="width:100%;max-width:300px;">
+<div class="reui-frame-header">
+<div class="reui-frame-title">Aperçu de la base</div>
+<div class="reui-frame-desc">Supervision de l'état et des performances</div>
+</div>
+<div class="reui-frame-panel">
+<h4 style="margin:0;font-size:13px;font-weight:600;">Connexions actives</h4>
+<p style="margin:4px 0 0;font-size:12px;color:var(--muted-foreground);">Un espacement réduit convient aux widgets de barre latérale.</p>
+</div>
+<div class="reui-frame-footer"><p>Statut : opérationnel</p></div>
+</div>
+</div>
+</div>
+<div class="reui-usecase">
+<div class="reui-usecase-head">Panneaux empilés</div>
+<div class="reui-usecase-body">
+<div class="reui-frame" data-stacked="true" style="width:100%;">
+<div class="reui-frame-header">
+<div class="reui-frame-title">Étapes du pipeline</div>
+<div class="reui-frame-desc">Chaque panneau se colle au suivant.</div>
+</div>
+<div class="reui-frame-panel"><h4 style="margin:0;font-size:13px;font-weight:600;">1. Build</h4></div>
+<div class="reui-frame-panel"><h4 style="margin:0;font-size:13px;font-weight:600;">2. Tests</h4></div>
+<div class="reui-frame-panel"><h4 style="margin:0;font-size:13px;font-weight:600;">3. Déploiement</h4></div>
+</div>
+</div>
+</div>
+<div class="reui-usecase">
+<div class="reui-usecase-head">Dense — panneaux affleurants</div>
+<div class="reui-usecase-body">
+<div class="reui-frame" data-dense="true" data-stacked="true" style="width:100%;">
+<div class="reui-frame-panel"><h4 style="margin:0;font-size:13px;font-weight:600;">Ligne compacte A</h4></div>
+<div class="reui-frame-panel"><h4 style="margin:0;font-size:13px;font-weight:600;">Ligne compacte B</h4></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var root=document.documentElement;try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}document.getElementById("themeToggle").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current==="dark"||!current&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});var state={variant:"default",spacing:"default",stacked:"false",dense:"false"},frame=document.getElementById("framePreview"),extraPanel=document.getElementById("frameExtraPanel");document.querySelectorAll(".reui-seg[data-group]").forEach(function(seg){seg.addEventListener("click",function(e){var btn=e.target.closest("button[data-value]");if(btn){var group=seg.getAttribute("data-group");state[group]=btn.getAttribute("data-value"),seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")}),render()}})});function render(){frame.setAttribute("data-variant",state.variant),frame.setAttribute("data-spacing",state.spacing),frame.setAttribute("data-stacked",state.stacked),frame.setAttribute("data-dense",state.dense),extraPanel.style.display=state.stacked==="true"?"block":"none"}render()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de conteneur de mise en page 'Frame' (avec FramePanel, FrameHeader, FrameTitle, FrameDescription, FrameFooter) en HTML/CSS/JS pur, avec 3 variantes visuelles (default avec bordure, inverse en fond sombre/inversé, ghost sans bordure extérieure), 4 niveaux d'espacement interne (xs, sm, default, lg) pilotés par des variables CSS, un mode 'stacked' pour empiler plusieurs panneaux avec une bordure commune, et un mode 'dense' qui supprime les espacements entre panneaux adjacents. Fournis un sélecteur interactif pour combiner variante et espacement avec les toggles stacked/dense, ainsi que des exemples concrets : un frame ghost sans bordure externe, un widget de tableau de bord en barre latérale avec espacement réduit, des panneaux empilés, et des panneaux denses et jointifs.
+
+Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

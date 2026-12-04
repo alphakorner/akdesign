@@ -1,0 +1,58 @@
+# AK DESIGN — COMPOSANT : Grille de fonctionnalités animées
+# id : AlphaKorner/box-features-icones
+# catégorie : conteneurs
+# description : Grille 3×2 de fonctionnalités à filets fins dont chaque icône SVG a sa micro-animation propre au survol.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grille de fonctionnalités animées — Alpha Korner</title><style>:root{--ak-bxf-bg:#0a0a0b;--ak-bxf-card:#111114;--ak-bxf-line:rgba(255,255,255,.08);--ak-bxf-text:#fafafa;--ak-bxf-muted:#a1a1aa;--ak-bxf-r:20px;--ak-bxf-ease:cubic-bezier(.22,1,.36,1);--ak-bxf-spring:cubic-bezier(.34,1.56,.64,1)}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:40px 16px;overflow-x:hidden;background:radial-gradient(900px 480px at 50% 0%,#17172a 0%,transparent 62%),var(--ak-bxf-bg);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ak-bxf-text)}.ak-bxf{width:min(1100px,100%)}.ak-bxf__head{text-align:center;max-width:620px;margin:0 auto 36px}.ak-bxf__pill{display:inline-block;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;color:#c7d2fe;background:#6366f11f;border:1px solid rgba(99,102,241,.3)}.ak-bxf__head h1{margin:14px 0 10px;font-size:clamp(28px,4vw,44px);letter-spacing:-.035em;line-height:1.06}.ak-bxf__head p{margin:0;color:var(--ak-bxf-muted);line-height:1.6}.ak-bxf__grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ak-bxf-line);border-radius:var(--ak-bxf-r);overflow:hidden;background:var(--ak-bxf-line);gap:1px}@media(max-width:900px){.ak-bxf__grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.ak-bxf__grid{grid-template-columns:1fr}}.ak-bxf__item{--c:#818cf8;position:relative;padding:28px 26px 30px;background:var(--ak-bxf-card);outline:none;overflow:hidden;transition:background .4s}.ak-bxf__item:before{content:"";position:absolute;inset:0;background:radial-gradient(360px 200px at 20% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%);opacity:0;transition:opacity .5s var(--ak-bxf-ease)}.ak-bxf__item:hover:before,.ak-bxf__item:focus-visible:before{opacity:1}.ak-bxf__item:focus-visible{box-shadow:inset 0 0 0 2px var(--c)}.ak-bxf__item h2{position:relative;margin:18px 0 6px;font-size:16.5px;letter-spacing:-.01em}.ak-bxf__item p{position:relative;margin:0;font-size:14px;line-height:1.6;color:var(--ak-bxf-muted)}.ak-bxf__ico{position:relative;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,#16161a),#16161a);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);box-shadow:0 10px 30px -12px var(--c),inset 0 1px #ffffff1f;transition:transform .5s var(--ak-bxf-spring)}.ak-bxf__item:hover .ak-bxf__ico,.ak-bxf__item:focus-visible .ak-bxf__ico{transform:translateY(-3px) rotate(-4deg)}.ak-bxf__ico svg{width:26px;height:26px;overflow:visible;fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ak-bxf__ico .d{stroke-dasharray:80;stroke-dashoffset:80;animation:ak-bxf-draw 1.4s var(--ak-bxf-ease) forwards;animation-delay:calc(var(--i)*.12s + .2s)}@keyframes ak-bxf-draw{to{stroke-dashoffset:0}}.ak-bxf__item:hover .ak-bxf__bolt,.ak-bxf__item:focus-visible .ak-bxf__bolt{animation:ak-bxf-flash .9s ease-in-out}@keyframes ak-bxf-flash{0%,to{opacity:1}20%{opacity:.2}35%{opacity:1;fill:var(--c)}55%{opacity:.4}70%{opacity:1}}.ak-bxf__ico--pulse:after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--c);opacity:0}.ak-bxf__item:hover .ak-bxf__ico--pulse:after,.ak-bxf__item:focus-visible .ak-bxf__ico--pulse:after{animation:ak-bxf-wave 1s var(--ak-bxf-ease)}@keyframes ak-bxf-wave{0%{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.5)}}.ak-bxf__item:hover .ak-bxf__check,.ak-bxf__item:focus-visible .ak-bxf__check{animation:ak-bxf-redraw .7s var(--ak-bxf-ease)}@keyframes ak-bxf-redraw{0%{stroke-dasharray:20;stroke-dashoffset:20}to{stroke-dasharray:20;stroke-dashoffset:0}}.ak-bxf__sync{transform-origin:12px 12px;animation:ak-bxf-spin 6s linear infinite}.ak-bxf__item:hover .ak-bxf__sync,.ak-bxf__item:focus-visible .ak-bxf__sync{animation-duration:1s}@keyframes ak-bxf-spin{to{transform:rotate(360deg)}}.ak-bxf__bar{transform-box:fill-box;transform-origin:bottom}.ak-bxf__item:hover .ak-bxf__bar,.ak-bxf__item:focus-visible .ak-bxf__bar{animation:ak-bxf-grow .8s var(--ak-bxf-spring) both}.ak-bxf__bar:nth-of-type(2){animation-delay:.08s!important}.ak-bxf__bar:nth-of-type(3){animation-delay:.16s!important}@keyframes ak-bxf-grow{0%{transform:scaleY(.2)}}.ak-bxf__bell{transform-origin:12px 3px}.ak-bxf__item:hover .ak-bxf__bell,.ak-bxf__item:focus-visible .ak-bxf__bell{animation:ak-bxf-ring 1s var(--ak-bxf-ease)}@keyframes ak-bxf-ring{15%{transform:rotate(16deg)}30%{transform:rotate(-14deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}.ak-bxf__badge{position:absolute;top:10px;right:10px;width:9px;height:9px;border-radius:50%;background:#f43f5e;box-shadow:0 0 0 2px #16161a;animation:ak-bxf-pop 2.4s ease-in-out infinite}@keyframes ak-bxf-pop{0%,70%,to{transform:scale(1)}80%{transform:scale(1.35)}}.ak-bxf__orb{transform-origin:12px 12px;animation:ak-bxf-spin 4s linear infinite}.ak-bxf__item:hover .ak-bxf__orb,.ak-bxf__item:focus-visible .ak-bxf__orb{animation-duration:1.2s}@media(prefers-reduced-motion:reduce){.ak-bxf *,.ak-bxf *:before,.ak-bxf *:after{animation:none!important;transition:none!important}.ak-bxf__ico .d{stroke-dashoffset:0}}
+</style></head>
+<body>
+<section class="ak-bxf" aria-labelledby="ak-bxf-t">
+<header class="ak-bxf__head">
+<span class="ak-bxf__pill">Fonctionnalités</span>
+<h1 id="ak-bxf-t">Tout ce qu'il faut, rien de superflu.</h1>
+<p>Six briques pensées pour les équipes qui veulent livrer vite sans sacrifier la qualité.</p>
+</header>
+<div class="ak-bxf__grid">
+<article class="ak-bxf__item" tabindex="0" style="--c:#fbbf24;--i:0">
+<div class="ak-bxf__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="d ak-bxf__bolt" d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+<h2>Ultra-rapide</h2><p>Pages servies en périphérie, chargement sous les 100 ms partout en Europe.</p>
+</article>
+<article class="ak-bxf__item" tabindex="0" style="--c:#34d399;--i:1">
+<div class="ak-bxf__ico ak-bxf__ico--pulse" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="d" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path class="ak-bxf__check" d="m9 12 2 2 4-4"/></svg></div>
+<h2>Sécurisé par défaut</h2><p>Chiffrement de bout en bout, sauvegardes horaires et audit complet des accès.</p>
+</article>
+<article class="ak-bxf__item" tabindex="0" style="--c:#60a5fa;--i:2">
+<div class="ak-bxf__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><g class="ak-bxf__sync"><path class="d" d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M21 4v5h-5M3 20v-5h5"/></g></svg></div>
+<h2>Synchro temps réel</h2><p>Chaque modification apparaît instantanément chez vos collègues, même hors ligne.</p>
+</article>
+<article class="ak-bxf__item" tabindex="0" style="--c:#a78bfa;--i:3">
+<div class="ak-bxf__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="d" d="M3 21h18"/><rect class="ak-bxf__bar" x="5" y="12" width="3" height="6" rx="1"/><rect class="ak-bxf__bar" x="10.5" y="7" width="3" height="11" rx="1"/><rect class="ak-bxf__bar" x="16" y="3" width="3" height="15" rx="1"/></svg></div>
+<h2>Analyses claires</h2><p>Des tableaux lisibles en un coup d'œil, exportables en un clic vers vos outils.</p>
+</article>
+<article class="ak-bxf__item" tabindex="0" style="--c:#f472b6;--i:4">
+<div class="ak-bxf__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><g class="ak-bxf__bell"><path class="d" d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></g></svg><span class="ak-bxf__badge"></span></div>
+<h2>Alertes intelligentes</h2><p>Seulement ce qui compte, au bon moment, sur le bon canal.</p>
+</article>
+<article class="ak-bxf__item" tabindex="0" style="--c:#22d3ee;--i:5">
+<div class="ak-bxf__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="d" cx="12" cy="12" r="6.5"/><path d="M5.5 12h13M12 5.5c2 2 2 11 0 13M12 5.5c-2 2-2 11 0 13" opacity=".6"/><g class="ak-bxf__orb"><circle cx="12" cy="1.5" r="1.6" fill="currentColor" style="color:#22d3ee"/></g></svg></div>
+<h2>Multilingue</h2><p>Traduction assistée en 24 langues et formats locaux gérés automatiquement.</p>
+</article>
+</div>
+</section>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une section fonctionnalités centrée (titre 28–44px, pastille indigo) avec une grille 3 colonnes de 6 cellules séparées par des filets de 1px (gap 1px sur fond rgba(255,255,255,.08), rayon 20px). Chaque cellule #111114 a une couleur --c et une pastille d'icône 52px teintée (dégradé, bordure et ombre colorées). Les tracés SVG se dessinent au chargement en cascade, puis au survol ou focus : éclair qui clignote, bouclier avec onde et coche redessinée, flèches de synchro qui accélèrent, barres qui rebondissent (cubic-bezier(.34,1.56,.64,1)), cloche qui balance avec pastille rose, satellite en orbite plus rapide. Halo radial coloré en fondu et pastille qui se soulève de 3px avec -4°. 2 colonnes sous 900px, 1 sous 560px, reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

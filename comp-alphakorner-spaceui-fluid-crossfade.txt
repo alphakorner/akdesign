@@ -1,0 +1,44 @@
+# AK DESIGN — COMPOSANT : Fondu fluide entre deux visuels
+# id : AlphaKorner/spaceui-fluid-crossfade
+# catégorie : fonds
+# description : Transition fluide entre deux dégradés générés en Canvas 2D, pilotée par le pointeur (grille de cellules à ressort/amortissement créant un effet de réfraction localisé autour du curseur) — sans dépendance, sans WebGL ni image externe.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluid Crossfade — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}.reui-grid-3{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-fcf{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:14px;background:var(--muted);cursor:crosshair}.su-fcf canvas{display:block;width:100%;height:100%}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Fluid Crossfade</h1>
+<p>Port HTML/CSS/JS autonome de <code>shader__fluid-crossfade.tsx</code> — fondu fluide entre deux visuels au passage du curseur : une simulation en grille (ressort + amortissement) fait apparaître le second visuel avec un léger effet de réfraction autour du pointeur, puis s'estompe une fois le curseur sorti. Les visuels sont générés en dégradés Canvas (aucune image externe).</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration — déplacez le curseur dessus</h2>
+<div class="reui-panel">
+<div class="su-fcf" id="fcf-1"><canvas></canvas></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Variantes</h2>
+<div class="reui-grid-3">
+<div class="reui-panel"><div class="reui-mini-label">Grille fine (réfraction douce)</div><div class="su-fcf" id="fcf-2"><canvas></canvas></div></div>
+<div class="reui-panel"><div class="reui-mini-label">Grille large (effet plus organique)</div><div class="su-fcf" id="fcf-3"><canvas></canvas></div></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;function makeGradientCanvas(w,h,stops,angle){var c=document.createElement("canvas");c.width=w,c.height=h;var ctx=c.getContext("2d"),g=ctx.createLinearGradient(0,0,w*Math.cos(angle),h*Math.sin(angle));stops.forEach(function(s){g.addColorStop(s[0],s[1])}),ctx.fillStyle=g,ctx.fillRect(0,0,w,h);var rg=ctx.createRadialGradient(w*.3,h*.25,0,w*.3,h*.25,w*.8);return rg.addColorStop(0,"rgba(255,255,255,0.18)"),rg.addColorStop(1,"rgba(255,255,255,0)"),ctx.fillStyle=rg,ctx.fillRect(0,0,w,h),c}function initFluidCrossfade(container,opts){opts=opts||{};var cellSize=opts.cellSize||28,brushRadius=opts.brushRadius||.22,damp=opts.damp||.9,spring=opts.spring||.18,canvas=container.querySelector("canvas"),ctx=canvas.getContext("2d"),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),imgA=null,imgB=null,pointer={x:.5,y:.5,active:!1},blendTarget=0,cols=1,rows=1,blend=null,offX=null,offY=null;function resize(){var rect=container.getBoundingClientRect();W=Math.max(1,Math.round(rect.width)),H=Math.max(1,Math.round(rect.height)),canvas.width=W*dpr,canvas.height=H*dpr,ctx.setTransform(dpr,0,0,dpr,0,0),imgA=makeGradientCanvas(W,H,[[0,"#2563eb"],[1,"#7c3aed"]],.6),imgB=makeGradientCanvas(W,H,[[0,"#059669"],[1,"#0891b2"]],2.1),cols=Math.max(4,Math.round(W/cellSize)),rows=Math.max(4,Math.round(H/cellSize)),blend=new Float32Array(cols*rows),offX=new Float32Array(cols*rows),offY=new Float32Array(cols*rows)}container.addEventListener("pointerenter",function(){pointer.active=!0,blendTarget=1}),container.addEventListener("pointerleave",function(){pointer.active=!1,blendTarget=0}),container.addEventListener("pointermove",function(e){var rect=container.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width,pointer.y=(e.clientY-rect.top)/rect.height});var raf=0;function step(){if(raf=requestAnimationFrame(step),!(!imgA||!imgB)){for(var cw=W/cols,ch=H/rows,aspect=W/H,j=0;j<rows;j++)for(var i=0;i<cols;i++){var idx=j*cols+i,cx=(i+.5)/cols,cy=(j+.5)/rows,dx=(cx-pointer.x)*aspect,dy=cy-pointer.y,dist=Math.sqrt(dx*dx+dy*dy),influence=pointer.active?Math.max(0,1-dist/brushRadius):0,target=Math.max(blendTarget*0,influence>0?influence:blendTarget*.15);blend[idx]+=(target-blend[idx])*spring,blend[idx]*=1;var pushX=dist>1e-4?dx/dist*influence*6:0,pushY=dist>1e-4?dy/dist*influence*6:0;offX[idx]=offX[idx]*damp+pushX*(1-damp),offY[idx]=offY[idx]*damp+pushY*(1-damp)}ctx.clearRect(0,0,W,H);for(var j2=0;j2<rows;j2++)for(var i2=0;i2<cols;i2++){var idx2=j2*cols+i2,sx=i2*cw,sy=j2*ch,b=blend[idx2],ox=offX[idx2],oy=offY[idx2];ctx.drawImage(imgA,sx,sy,cw,ch,sx+ox,sy+oy,cw+1,ch+1),b>.01&&(ctx.globalAlpha=Math.min(1,b),ctx.drawImage(imgB,sx,sy,cw,ch,sx-ox,sy-oy,cw+1,ch+1),ctx.globalAlpha=1)}}}var ro=new ResizeObserver(resize);ro.observe(container),resize(),reduceMotion?(ctx.drawImage(imgA,0,0,W,H),ctx.globalAlpha=.5,ctx.drawImage(imgB,0,0,W,H),ctx.globalAlpha=1):step()}initFluidCrossfade(document.getElementById("fcf-1"),{cellSize:26}),initFluidCrossfade(document.getElementById("fcf-2"),{cellSize:14,brushRadius:.18}),initFluidCrossfade(document.getElementById("fcf-3"),{cellSize:44,brushRadius:.3,damp:.85})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de fondu enchaîné fluide autonome (HTML/CSS/JS vanilla, Canvas 2D, sans WebGL/Three.js ni dépendance) qui fait apparaître progressivement un second visuel par-dessus un premier au passage du pointeur, avec un effet de réfraction localisé : découpe la zone en une grille de cellules, chacune ayant un niveau de fondu et un décalage de position qui évoluent avec une physique ressort + amortissement en fonction de la distance au pointeur (rayon de « pinceau » réglable), de sorte que l'effet se propage doucement autour du curseur puis s'estompe progressivement quand il s'éloigne ou quitte la zone. Les deux visuels doivent être générés par dégradés Canvas (aucune image externe, aucune requête réseau). Propose plusieurs réglages (taille de grille, rayon d'influence, amortissement) illustrés par au moins 2 variantes. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

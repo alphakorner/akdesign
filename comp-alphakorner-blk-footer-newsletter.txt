@@ -1,0 +1,89 @@
+# AK DESIGN — COMPOSANT : Footer riche + newsletter
+# id : AlphaKorner/blk-footer-newsletter
+# catégorie : footers
+# description : Footer multi-colonnes sombre : marque, newsletter validée en direct, 4 colonnes de liens, statut et langue.
+# dépendances CDN : https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer riche avec newsletter</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"><style>:root{--ak-fnl-bg:#0a0a0b;--ak-fnl-surface:#101013;--ak-fnl-line:rgba(255,255,255,.08);--ak-fnl-text:#ececef;--ak-fnl-muted:#8b8b95;--ak-fnl-accent:#7c5cff;--ak-fnl-accent2:#22d3ee;--ak-fnl-ok:#34d399;--ak-fnl-err:#fb7185;--ak-fnl-radius:14px;--ak-fnl-ease:cubic-bezier(.22,1,.36,1)}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(1200px 500px at 50% -10%,#1a1530 0%,transparent 60%),var(--ak-fnl-bg);color:var(--ak-fnl-text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}.ak-fnl-page{flex:1;display:grid;place-items:center;padding:48px 20px;text-align:center}.ak-fnl-page p{margin:0;color:var(--ak-fnl-muted);font-size:13px;letter-spacing:.2em;text-transform:uppercase}.ak-fnl-page h1{margin:10px 0 0;font-size:clamp(26px,4vw,44px);font-weight:800;letter-spacing:-.03em}.ak-fnl{position:relative;background:linear-gradient(180deg,var(--ak-fnl-surface),#0b0b0d);border-top:1px solid var(--ak-fnl-line);padding:clamp(40px,6vw,72px) clamp(20px,5vw,64px) 28px;overflow:hidden}.ak-fnl:before{content:"";position:absolute;top:-1px;left:50%;width:min(720px,80%);height:1px;transform:translate(-50%);background:linear-gradient(90deg,transparent,var(--ak-fnl-accent),var(--ak-fnl-accent2),transparent)}.ak-fnl:after{content:"";position:absolute;top:-160px;left:50%;width:600px;height:300px;transform:translate(-50%);background:radial-gradient(closest-side,rgba(124,92,255,.18),transparent);pointer-events:none}.ak-fnl__in{position:relative;z-index:1;max-width:1200px;margin:0 auto}.ak-fnl__grid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:40px 32px}.ak-fnl__brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:inherit;text-decoration:none}.ak-fnl__logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ak-fnl-accent),var(--ak-fnl-accent2));box-shadow:0 6px 20px -6px #7c5cffb3}.ak-fnl__tag{margin:14px 0 22px;color:var(--ak-fnl-muted);font-size:14px;line-height:1.6;max-width:340px}.ak-fnl__nl-t{margin:0 0 10px;font-size:14px;font-weight:600}.ak-fnl__form{display:flex;gap:6px;padding:5px;border-radius:calc(var(--ak-fnl-radius) + 4px);max-width:400px;background:#ffffff0a;border:1px solid var(--ak-fnl-line);transition:border-color .3s,box-shadow .3s}.ak-fnl__form:focus-within{border-color:#7c5cff99;box-shadow:0 0 0 4px #7c5cff26}.ak-fnl__form.is-error{border-color:var(--ak-fnl-err);animation:ak-fnl-shake .4s var(--ak-fnl-ease)}.ak-fnl__input{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:inherit;font-size:14px;padding:0 12px}.ak-fnl__input::placeholder{color:#6b6b75}.ak-fnl__btn{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px;color:#0a0a0b;background:#fff;padding:10px 16px;border-radius:var(--ak-fnl-radius);transition:transform .2s var(--ak-fnl-ease),background .3s,color .3s}.ak-fnl__btn svg{transition:transform .3s var(--ak-fnl-ease)}.ak-fnl__btn:hover svg{transform:translate(3px)}.ak-fnl__btn:active{transform:scale(.96)}.ak-fnl__btn:focus-visible{outline:2px solid var(--ak-fnl-accent2);outline-offset:2px}.ak-fnl__form.is-ok .ak-fnl__btn{background:var(--ak-fnl-ok)}.ak-fnl__msg{min-height:20px;margin:8px 2px 0;font-size:12.5px;color:var(--ak-fnl-muted)}.ak-fnl__msg.is-ok{color:var(--ak-fnl-ok)}.ak-fnl__msg.is-err{color:var(--ak-fnl-err)}.ak-fnl__col h3{margin:4px 0 16px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#a5a5b0}.ak-fnl__col ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}.ak-fnl__link{position:relative;color:var(--ak-fnl-muted);text-decoration:none;font-size:14px;transition:color .25s}.ak-fnl__link:after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ak-fnl-ease)}.ak-fnl__link:hover,.ak-fnl__link:focus-visible{color:var(--ak-fnl-text);outline:none}.ak-fnl__link:hover:after,.ak-fnl__link:focus-visible:after{transform:scaleX(1);transform-origin:left}.ak-fnl__new{margin-left:6px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:99px;color:#0a0a0b;background:linear-gradient(90deg,var(--ak-fnl-accent2),#a78bfa);vertical-align:1px}.ak-fnl__bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(40px,5vw,56px);padding-top:22px;border-top:1px solid var(--ak-fnl-line);font-size:13px;color:var(--ak-fnl-muted)}.ak-fnl__status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;border:1px solid var(--ak-fnl-line);background:#34d3990f;color:#c9f5e3;text-decoration:none;transition:background .3s}.ak-fnl__status:hover{background:#34d3991f}.ak-fnl__status:focus-visible{outline:2px solid var(--ak-fnl-ok);outline-offset:2px}.ak-fnl__dot{width:8px;height:8px;border-radius:50%;background:var(--ak-fnl-ok);box-shadow:0 0 #34d39999;animation:ak-fnl-pulse 2s infinite}.ak-fnl__right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.ak-fnl__lang{position:relative}.ak-fnl__lang select{appearance:none;background:#ffffff0a;color:var(--ak-fnl-text);border:1px solid var(--ak-fnl-line);border-radius:10px;padding:7px 30px 7px 12px;font:inherit;font-size:13px;cursor:pointer}.ak-fnl__lang select:focus-visible{outline:2px solid var(--ak-fnl-accent);outline-offset:2px}.ak-fnl__lang svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none}@keyframes ak-fnl-pulse{70%{box-shadow:0 0 0 8px #34d39900}to{box-shadow:0 0 #34d39900}}@keyframes ak-fnl-shake{20%,60%{transform:translate(-5px)}40%,80%{transform:translate(5px)}}@media(max-width:960px){.ak-fnl__grid{grid-template-columns:repeat(4,1fr)}.ak-fnl__main{grid-column:1/-1}}@media(max-width:620px){.ak-fnl__grid{grid-template-columns:1fr 1fr;gap:32px 20px}.ak-fnl__bottom{flex-direction:column;align-items:flex-start}}@media(max-width:380px){.ak-fnl__btn span{display:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<main class="ak-fnl-page" aria-label="Contenu de démonstration">
+<div><p>Fin de page</p><h1>Le footer qui travaille pour vous.</h1></div>
+</main>
+<footer class="ak-fnl" aria-label="Pied de page">
+<div class="ak-fnl__in">
+<div class="ak-fnl__grid">
+<!-- Marque + newsletter -->
+<div class="ak-fnl__main">
+<a class="ak-fnl__brand" href="#" aria-label="Lumora, accueil">
+<span class="ak-fnl__logo" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 19V5l7 7 7-7v14"/></svg>
+</span>Lumora
+</a>
+<p class="ak-fnl__tag">La plateforme qui transforme vos données clients en décisions claires, sans tableur ni migraine.</p>
+<p class="ak-fnl__nl-t" id="ak-fnl-nl">Recevez la lettre produit, une fois par mois.</p>
+<form class="ak-fnl__form" novalidate aria-labelledby="ak-fnl-nl">
+<label for="ak-fnl-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Adresse e-mail</label>
+<input class="ak-fnl__input" id="ak-fnl-email" type="email" placeholder="vous@entreprise.fr" autocomplete="email" required>
+<button class="ak-fnl__btn" type="submit"><span>S'abonner</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</button>
+</form>
+<p class="ak-fnl__msg" role="status" aria-live="polite">Zéro spam. Désinscription en un clic.</p>
+</div>
+<!-- Colonnes -->
+<nav class="ak-fnl__col" aria-label="Produit"><h3>Produit</h3><ul>
+<li><a class="ak-fnl__link" href="#">Fonctionnalités</a></li>
+<li><a class="ak-fnl__link" href="#">Intégrations</a></li>
+<li><a class="ak-fnl__link" href="#">Tarifs</a></li>
+<li><a class="ak-fnl__link" href="#">Assistant IA</a><span class="ak-fnl__new">Nouveau</span></li>
+</ul></nav>
+<nav class="ak-fnl__col" aria-label="Ressources"><h3>Ressources</h3><ul>
+<li><a class="ak-fnl__link" href="#">Documentation</a></li>
+<li><a class="ak-fnl__link" href="#">Guides</a></li>
+<li><a class="ak-fnl__link" href="#">Webinaires</a></li>
+<li><a class="ak-fnl__link" href="#">Journal des versions</a></li>
+</ul></nav>
+<nav class="ak-fnl__col" aria-label="Société"><h3>Société</h3><ul>
+<li><a class="ak-fnl__link" href="#">À propos</a></li>
+<li><a class="ak-fnl__link" href="#">Carrières</a></li>
+<li><a class="ak-fnl__link" href="#">Presse</a></li>
+<li><a class="ak-fnl__link" href="#">Contact</a></li>
+</ul></nav>
+<nav class="ak-fnl__col" aria-label="Légal"><h3>Légal</h3><ul>
+<li><a class="ak-fnl__link" href="#">Mentions légales</a></li>
+<li><a class="ak-fnl__link" href="#">Confidentialité</a></li>
+<li><a class="ak-fnl__link" href="#">CGU</a></li>
+<li><a class="ak-fnl__link" href="#">Cookies</a></li>
+</ul></nav>
+</div>
+<!-- Barre inférieure -->
+<div class="ak-fnl__bottom">
+<span>© 2026 Lumora SAS · Conçu à Strasbourg</span>
+<div class="ak-fnl__right">
+<a class="ak-fnl__status" href="#"><span class="ak-fnl__dot" aria-hidden="true"></span>Tous les systèmes opérationnels</a>
+<div class="ak-fnl__lang">
+<select aria-label="Langue"><option>Français</option><option>English</option><option>Deutsch</option></select>
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8b8b95" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</div>
+</div>
+</div>
+</div>
+</footer><script>(function(){var form=document.querySelector(".ak-fnl__form"),input=document.getElementById("ak-fnl-email"),msg=document.querySelector(".ak-fnl__msg"),label=form.querySelector(".ak-fnl__btn span");form.addEventListener("submit",function(e){e.preventDefault();var v=input.value.trim();if(form.classList.remove("is-error","is-ok"),msg.className="ak-fnl__msg",form.offsetWidth,!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){form.classList.add("is-error"),msg.classList.add("is-err"),msg.textContent="Adresse e-mail invalide, v\xE9rifiez la saisie.",input.focus();return}form.classList.add("is-ok"),msg.classList.add("is-ok"),label.textContent="Inscrit \u2713",msg.textContent="Merci ! Un e-mail de confirmation arrive dans votre bo\xEEte.",input.value="",setTimeout(function(){form.classList.remove("is-ok"),label.textContent="S'abonner"},2600)}),input.addEventListener("input",function(){form.classList.remove("is-error")})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un footer SaaS sombre (fond dégradé #101013 → #0b0b0d, bordure haute rgba(255,255,255,.08)) avec un liseré lumineux violet #7c5cff → cyan #22d3ee. Grille 1.6fr + 4 colonnes (Produit, Ressources, Société, Légal) : colonne marque avec logo en dégradé, accroche et formulaire newsletter en pilule (input + bouton blanc « S'abonner » à flèche qui glisse). Validation JS de l'e-mail : secousse 0,4s et bordure rose #fb7185 si invalide, bouton vert #34d399 « Inscrit ✓ » et message aria-live si valide. Liens gris #8b8b95 avec soulignement qui se dessine de gauche à droite (0,35s cubic-bezier(.22,1,.36,1)), badge « Nouveau ». Barre basse : copyright, pastille « Tous les systèmes opérationnels » qui pulse, sélecteur de langue. 4 colonnes à 960px, 2 colonnes à 620px. reduced-motion respecté. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

@@ -1,0 +1,130 @@
+# AK DESIGN — COMPOSANT : Barre de progression
+# id : AlphaKorner/reui-progress
+# catégorie : progression
+# description : Progress avec label/valeur, 3 hauteurs, couleurs personnalisées, simulation de téléchargement, mini-barres de fichiers et checklist d'étapes — sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReUI Progress — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#0a0a0a;--primary:#18181b;--primary-foreground:#fafafa;--success:#16a34a;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--success:#4ade80}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--success:#4ade80}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:900px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:36px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:22px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted);align-items:flex-end}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select,.reui-control input[type=range]{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control input[type=range]{padding:0;width:160px}.reui-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.reui-grid-2{grid-template-columns:1fr}}.reui-demo-label{font-size:12px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px}.cn-progress-root{display:flex;flex-wrap:wrap;gap:8px;width:100%}.cn-progress-header{display:flex;justify-content:space-between;width:100%;font-size:12.5px}.cn-progress-label{font-weight:500}.cn-progress-value{color:var(--muted-foreground)}.cn-progress-track{position:relative;display:flex;width:100%;align-items:center;overflow:hidden;border-radius:999px;background:var(--muted);height:8px}.cn-progress-track.h-1{height:4px}.cn-progress-track.h-3{height:12px}.cn-progress-indicator{height:100%;border-radius:999px;background:var(--primary);transition:width .25s ease}.reui-item{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12.5px}.reui-item .icon-box{width:26px;height:26px;border-radius:7px;background:var(--muted);display:flex;align-items:center;justify-content:center;color:var(--muted-foreground);flex-shrink:0}.reui-item .icon-box svg{width:14px;height:14px}.reui-step-row{display:flex;align-items:center;gap:8px;font-size:13px}.reui-step-row svg{width:16px;height:16px;flex-shrink:0}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:40px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Progress</h1>
+<p>Barre de progression avec label, valeur et hauteurs configurables — port HTML/CSS/JS autonome de <code>registry/bases/base/ui/progress.tsx</code>.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur en direct</h2>
+<div class="reui-controls">
+<div class="reui-control">
+<label>Valeur : <span id="val-out">56</span>%</label>
+<input type="range" id="ctl-value" min="0" max="100" value="56">
+</div>
+<div class="reui-control">
+<label>Hauteur de piste</label>
+<select id="ctl-height"><option value="">default (8px)</option><option value="h-1">petite (4px)</option><option value="h-3">grande (12px)</option></select>
+</div>
+<div class="reui-control">
+<label>Couleur indicateur</label>
+<select id="ctl-color">
+<option value="">primaire</option>
+<option value="#22c55e">vert</option>
+<option value="#eab308">jaune</option>
+<option value="#d946ef">fuchsia</option>
+<option value="#6366f1">indigo</option>
+<option value="#8b5cf6">violet</option>
+</select>
+</div>
+<div class="reui-control">
+<label>Label / valeur affichés</label>
+<select id="ctl-showlabel"><option value="yes">oui</option><option value="no">non</option></select>
+</div>
+</div>
+<div class="reui-panel">
+<div class="cn-progress-root" id="live-progress" style="max-width:320px;margin:0 auto;">
+<div class="cn-progress-header" id="live-header"><span class="cn-progress-label">Progression du téléversement</span><span class="cn-progress-value" id="live-value-text">56%</span></div>
+<div class="cn-progress-track" id="live-track"><div class="cn-progress-indicator" id="live-indicator" style="width:56%;"></div></div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables (composés depuis les demos)</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-2" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Simulation de téléchargement">
+<div class="reui-demo-label">Simulation de téléchargement (statut dynamique)</div>
+<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
+<div class="cn-progress-root" style="max-width:280px;">
+<div class="cn-progress-header"><span class="cn-progress-label">Configuration de l'espace</span><span class="cn-progress-value" id="sim-value">0%</span></div>
+<div class="cn-progress-track"><div class="cn-progress-indicator" id="sim-indicator" style="width:0%;"></div></div>
+</div>
+<div style="color:var(--muted-foreground);font-size:11.5px;margin-top:6px;" id="sim-status">Initialisation du téléchargement...</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Simulation</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Liste de fichiers">
+<div class="reui-demo-label">Liste de fichiers avec mini-barres</div>
+<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
+<div style="display:flex;flex-direction:column;gap:2px;max-width:280px;">
+<div class="reui-item"><span class="icon-box">${'{'}svgFile()}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">document.pdf</span><span style="width:80px;"><span class="cn-progress-track h-1"><span class="cn-progress-indicator" style="width:45%;"></span></span></span><span style="width:56px;text-align:right;">2m 30s</span></div>
+<div class="reui-item"><span class="icon-box">${'{'}svgFile()}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">presentation.pptx</span><span style="width:80px;"><span class="cn-progress-track h-1"><span class="cn-progress-indicator" style="width:78%;"></span></span></span><span style="width:56px;text-align:right;">45s</span></div>
+<div class="reui-item"><span class="icon-box">${'{'}svgFile()}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">spreadsheet.xlsx</span><span style="width:80px;"><span class="cn-progress-track h-1"><span class="cn-progress-indicator" style="width:12%;"></span></span></span><span style="width:56px;text-align:right;">5m 12s</span></div>
+<div class="reui-item"><span class="icon-box">${'{'}svgFile()}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">image.jpg</span><span style="width:80px;"><span class="cn-progress-track h-1"><span class="cn-progress-indicator" style="width:100%;background:var(--success);"></span></span></span><span style="width:56px;text-align:right;">Terminé</span></div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Liste de fichiers</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Progression liée à un slider">
+<div class="reui-demo-label">Progression liée à un slider</div>
+<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
+<div style="max-width:280px;display:flex;flex-direction:column;gap:16px;">
+<div class="cn-progress-track"><div class="cn-progress-indicator" id="linked-indicator" style="width:50%;"></div></div>
+<input type="range" id="linked-range" min="0" max="100" value="50" style="width:100%;">
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Lié à un slider</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Étapes de configuration">
+<div class="reui-demo-label">Étapes de configuration (checklist)</div>
+<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
+<div style="max-width:280px;display:flex;flex-direction:column;gap:12px;">
+<div style="display:flex;justify-content:space-between;font-size:13px;"><span style="font-weight:500;">Progression de la config</span><span style="color:var(--muted-foreground);font-size:12px;">2 sur 4 étapes</span></div>
+<div class="cn-progress-track"><div class="cn-progress-indicator" style="width:50%;"></div></div>
+<div style="display:flex;flex-direction:column;gap:8px;">
+<div class="reui-step-row" style="color:var(--foreground);">${'{'}svgCheckCircle()}<span>Compte</span></div>
+<div class="reui-step-row" style="color:var(--foreground);">${'{'}svgCheckCircle()}<span>Profil</span></div>
+<div class="reui-step-row" style="color:var(--muted-foreground);">${'{'}svgCircle()}<span>Préférences</span></div>
+<div class="reui-step-row" style="color:var(--muted-foreground);">${'{'}svgCircle()}<span>Vérification</span></div>
+</div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Checklist</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+</div><script>(function(){"use strict";function svg(path){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+"</svg>"}window.svgFile=function(){return svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/>')},window.svgCheckCircle=function(){return svg('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>').replace("<svg ",'<svg style="color:var(--success);" ')},window.svgCircle=function(){return svg('<circle cx="12" cy="12" r="10"/>')},document.body.innerHTML=document.body.innerHTML.replace(/\$\{'\{'\}svg([A-Za-z]+)\(\)\}/g,function(_,name){var fn=window["svg"+name];return fn?fn():""});var valueRange=document.getElementById("ctl-value"),heightSel=document.getElementById("ctl-height"),colorSel=document.getElementById("ctl-color"),showlabelSel=document.getElementById("ctl-showlabel"),valOut=document.getElementById("val-out"),track=document.getElementById("live-track"),indicator=document.getElementById("live-indicator"),header=document.getElementById("live-header"),valueText=document.getElementById("live-value-text");function render(){var v=valueRange.value;valOut.textContent=v,indicator.style.width=v+"%",valueText.textContent=v+"%",track.className="cn-progress-track"+(heightSel.value?" "+heightSel.value:""),indicator.style.background=colorSel.value||"var(--primary)",header.style.display=showlabelSel.value==="yes"?"flex":"none"}[valueRange,heightSel,colorSel,showlabelSel].forEach(function(el){el.addEventListener("input",render),el.addEventListener("change",render)}),render();var simIndicator=document.getElementById("sim-indicator"),simValue=document.getElementById("sim-value"),simStatus=document.getElementById("sim-status"),simProgress=0;function statusFor(p){return p<5?"Initialisation du t\xE9l\xE9chargement...":p<15?"Configuration de l'environnement...":p<25?"Connexion au serveur...":p<35?"V\xE9rification des permissions...":p<50?"T\xE9l\xE9chargement des fichiers principaux...":p<65?"T\xE9l\xE9chargement des ressources...":p<80?"T\xE9l\xE9chargement des d\xE9pendances...":p<90?"Extraction des fichiers...":p<95?"Validation de l'int\xE9grit\xE9...":p<100?"Finalisation de l'installation...":"T\xE9l\xE9chargement termin\xE9 !"}var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;reduceMotion?(simIndicator.style.width="45%",simValue.textContent="45%",simStatus.textContent=statusFor(45)):setInterval(function(){simProgress=simProgress>=100?0:simProgress+(Math.random()*3+1);var clamped=Math.min(100,simProgress);simIndicator.style.width=clamped+"%",simValue.textContent=Math.round(clamped)+"%",simStatus.textContent=statusFor(clamped)},150);var linkedRange=document.getElementById("linked-range"),linkedIndicator=document.getElementById("linked-indicator");linkedRange.addEventListener("input",function(){linkedIndicator.style.width=linkedRange.value+"%"});var VARIANT_WIRING_JS=`(function(){"use strict";var simIndicator=document.getElementById("sim-indicator"),simValue=document.getElementById("sim-value"),simStatus=document.getElementById("sim-status");if(simIndicator&&simValue&&simStatus){function statusFor(p){if(p<5)return "Initialisation du t\xE9l\xE9chargement...";if(p<15)return "Configuration de l'environnement...";if(p<25)return "Connexion au serveur...";if(p<35)return "V\xE9rification des permissions...";if(p<50)return "T\xE9l\xE9chargement des fichiers principaux...";if(p<65)return "T\xE9l\xE9chargement des ressources...";if(p<80)return "T\xE9l\xE9chargement des d\xE9pendances...";if(p<90)return "Extraction des fichiers...";if(p<95)return "Validation de l'int\xE9grit\xE9...";if(p<100)return "Finalisation de l'installation...";return "T\xE9l\xE9chargement termin\xE9 !";}var simProgress=0;var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!reduceMotion){setInterval(function(){simProgress=simProgress>=100?0:simProgress+(Math.random()*3+1);var clamped=Math.min(100,simProgress);simIndicator.style.width=clamped+"%";simValue.textContent=Math.round(clamped)+"%";simStatus.textContent=statusFor(clamped);},150);}else{simIndicator.style.width="45%";simValue.textContent="45%";simStatus.textContent=statusFor(45);}}var linkedRange=document.getElementById("linked-range"),linkedIndicator=document.getElementById("linked-indicator");if(linkedRange&&linkedIndicator){linkedRange.addEventListener("input",function(){linkedIndicator.style.width=linkedRange.value+"%";});}})();`;function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font);">
+`+innerHtml+`
+<script>`+VARIANT_WIRING_JS+`<\/script>
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant "Progress" autonome (HTML/CSS/JS vanilla, sans dépendance, remplaçant @base-ui/react/progress) inspiré du design system shadcn/reui : une barre de progression avec piste arrondie et indicateur qui anime sa largeur en transition douce, un en-tête optionnel affichant un label à gauche et la valeur en pourcentage à droite, 3 hauteurs de piste (petite 4px, défaut 8px, grande 12px) et une couleur d'indicateur personnalisable. Fournis un explorateur en direct (valeur via slider, hauteur, couleur, affichage ou non du label/valeur), puis les cas d'usage notables suivants : une simulation de téléchargement avec progression aléatoire en boucle et un message de statut textuel qui change selon le pourcentage (initialisation, connexion, téléchargement, extraction, finalisation...), une liste de fichiers avec mini-barres de progression fines et durée/statut à droite (dont une barre verte "Terminé" à 100%), une barre de progression pilotée en direct par un slider externe, et une checklist d'étapes de configuration (Compte/Profil/Préférences/Vérification) avec icônes coche/cercle et une barre de progression reflétant le nombre d'étapes complétées. Respecte prefers-reduced-motion (désactive l'animation de simulation aléatoire). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

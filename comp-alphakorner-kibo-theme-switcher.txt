@@ -1,0 +1,73 @@
+# AK DESIGN — COMPOSANT : Sélecteur de thème
+# id : AlphaKorner/kibo-theme-switcher
+# catégorie : selecteurs
+# description : Contrôle segmenté clair/sombre/système qui bascule réellement le thème de la page, avec anneau glissant animé et persistance locale.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sélecteur de thème — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kib-tswitch{position:relative;display:inline-flex;height:34px;border-radius:999px;background:var(--background);padding:3px;box-shadow:inset 0 0 0 1px var(--border);gap:2px}.kib-tswitch .kib-thumb{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:999px;background:var(--secondary);transition:transform .28s cubic-bezier(.22,1,.36,1);z-index:0}.kib-tswitch button{position:relative;z-index:1;width:28px;height:28px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted-foreground)}.kib-tswitch button.kib-active{color:var(--foreground)}.kib-tswitch button svg{width:16px;height:16px}.kib-tswitch button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}@media(prefers-reduced-motion:reduce){.kib-tswitch .kib-thumb{transition:none}}.kib-demo-card{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--card)}.kib-demo-card h3{margin:0 0 6px;font-size:14px}.kib-demo-card p{margin:0;color:var(--muted-foreground);font-size:12.5px}.kib-demo-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Sélecteur de thème</h1>
+<p>Port HTML/CSS/JS autonome de <code>theme-switcher/index.tsx</code> — contrôle segmenté clair / sombre / système qui bascule réellement <code>data-theme</code> sur <code>&lt;html&gt;</code>, avec persistance <code>localStorage</code> pour cette page.</p>
+</div>
+<div class="reui-section">
+<h2>Sélecteur en direct</h2>
+<p class="reui-section-desc">Cliquez une icône : toute la page bascule entre les jeux de variables clair/sombre définis dans <code>:root</code>. Le choix est mémorisé pour votre prochaine visite de cette page.</p>
+<div class="reui-panel">
+<div class="kib-demo-topbar">
+<div>
+<strong>Alpha Korner — Bibliothèque</strong>
+<div style="color:var(--muted-foreground);font-size:12px;">Thème actif : <span id="theme-label">système</span></div>
+</div>
+<div class="kib-tswitch" id="theme-switcher" role="radiogroup" aria-label="Choix du thème">
+<div class="kib-thumb" id="ts-thumb"></div>
+<button type="button" data-theme-choice="system" aria-label="Thème système" title="Système">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+</button>
+<button type="button" data-theme-choice="light" aria-label="Thème clair" title="Clair">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+</button>
+<button type="button" data-theme-choice="dark" aria-label="Thème sombre" title="Sombre">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+</div>
+</div>
+<p style="margin:0;color:var(--muted-foreground);font-size:12.5px;">« Système » suit la préférence <code>prefers-color-scheme</code> de votre navigateur/OS ; « Clair » et « Sombre » forcent l'un ou l'autre quel que soit ce réglage.</p>
+</div>
+</div>
+<div class="reui-section">
+<h2>Utilisation dans une interface</h2>
+<div class="reui-grid-3">
+<div class="kib-demo-card">
+<h3>Barre supérieure</h3>
+<p>Placé à droite d'une barre de navigation, à côté de l'avatar utilisateur.</p>
+</div>
+<div class="kib-demo-card">
+<h3>Paramètres</h3>
+<p>Dans une page de préférences, avec un libellé « Apparence » à gauche.</p>
+</div>
+<div class="kib-demo-card">
+<h3>Pied de page</h3>
+<p>Discret, en fin de page, près des liens légaux.</p>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var STORAGE_KEY="akdesign-theme-switcher-demo",root=document.documentElement,switcherEl=document.getElementById("theme-switcher"),thumb=document.getElementById("ts-thumb"),label=document.getElementById("theme-label"),buttons=Array.prototype.slice.call(switcherEl.querySelectorAll("button")),order=["system","light","dark"],labels={system:"syst\xE8me",light:"clair",dark:"sombre"};function apply(theme){theme==="system"?root.removeAttribute("data-theme"):root.setAttribute("data-theme",theme),buttons.forEach(function(b){b.classList.toggle("kib-active",b.getAttribute("data-theme-choice")===theme)});var idx=order.indexOf(theme);thumb.style.transform="translateX("+idx*30+"px)",label.textContent=labels[theme];try{localStorage.setItem(STORAGE_KEY,theme)}catch{}}buttons.forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-theme-choice"))})});var initial="system";try{var saved=localStorage.getItem(STORAGE_KEY);saved&&order.indexOf(saved)>-1&&(initial=saved)}catch{}apply(initial)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant sélecteur de thème autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré de kibo-ui : un contrôle segmenté à 3 icônes (soleil pour clair, lune pour sombre, moniteur pour système) dans une pilule arrondie, avec un fond qui glisse en animation derrière l'icône active (transition fluide type spring). Au clic sur une icône, le composant doit réellement changer l'attribut data-theme sur la balise html de la page, basculant effectivement toute la page entre des variables CSS claires et sombres définies dans :root et :root[data-theme="dark"] plus une media query prefers-color-scheme pour le mode système. Le choix doit être mémorisé en localStorage et restauré au chargement de la page. Respecte prefers-reduced-motion en coupant l'animation du fond glissant. Ajoute quelques cartes d'exemple montrant où placer ce composant (barre de navigation, page de paramètres, pied de page). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

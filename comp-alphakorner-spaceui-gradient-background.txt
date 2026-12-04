@@ -1,0 +1,44 @@
+# AK DESIGN — COMPOSANT : Fond en dégradé animé
+# id : AlphaKorner/spaceui-gradient-background
+# catégorie : fonds
+# description : Panneau plein cadre avec un dégradé diagonal sur-échantillonné (background-size: 400% 400%) dont la position anime en boucle infinie (aller-retour) pour un déplacement fluide et continu des couleurs — 4 palettes et vitesse réglables, sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fond en dégradé animé — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select,.reui-control input[type=text],.reui-control input[type=number]{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control input[type=range]{width:120px}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.reui-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}@media(max-width:820px){.reui-grid-3,.reui-grid-2{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}.su-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--background);color:var(--foreground);font-size:13px;font-family:var(--font);cursor:pointer;white-space:nowrap}.su-btn:hover{background:var(--muted)}.su-btn.primary{background:var(--primary);color:var(--primary-foreground);border-color:transparent}.su-btn.primary:hover{background:color-mix(in srgb,var(--primary) 85%,transparent)}.su-btn:disabled{opacity:.5;cursor:not-allowed}.su-btn svg{width:14px;height:14px;flex-shrink:0}@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}.su-gb-stage{width:100%;height:240px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}.su-gb-panel{width:100%;height:100%;background-size:400% 400%;animation:su-gb-move 15s ease-in-out infinite}@keyframes su-gb-move{0%{background-position:0% 50%}50%{background-position:100% 50%}to{background-position:0% 50%}}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Fond en dégradé animé</h1>
+<p>Port fidèle de <code>bg/gradient.tsx</code> — dégradé diagonal sur-échantillonné animé en boucle via background-position, 4 palettes et vitesse réglables.</p>
+</div>
+<div class="reui-section">
+<h2>Fond en dégradé animé</h2>
+<p class="reui-section-desc">Port fidèle de <code>bg/gradient.tsx</code> — dégradé sur-échantillonné (400% 400%) dont la position anime en boucle pour un déplacement fluide des couleurs.</p>
+<div class="reui-controls">
+<div class="reui-control"><label>Palette</label>
+<select id="gb-palette"><option value="violet" selected>bleu → violet → rose</option><option value="ocean">cyan → bleu → indigo</option><option value="sunset">orange → rouge → violet</option><option value="mono">gris clair → gris foncé</option></select>
+</div>
+<div class="reui-control"><label>Vitesse (s)</label><input type="range" id="gb-speed" min="4" max="40" step="1" value="15"></div>
+</div>
+<div class="reui-panel" style="padding:0;">
+<div class="su-gb-stage"><div class="su-gb-panel" id="gb-panel"></div></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var PALETTES={violet:"linear-gradient(to bottom right, #3b82f6, #a855f7, #ec4899)",ocean:"linear-gradient(to bottom right, #06b6d4, #3b82f6, #4338ca)",sunset:"linear-gradient(to bottom right, #f97316, #ef4444, #a855f7)",mono:"linear-gradient(to bottom right, #e4e4e7, #71717a, #27272a)"},panel=document.getElementById("gb-panel"),paletteSel=document.getElementById("gb-palette"),speedRange=document.getElementById("gb-speed");function apply(){panel.style.backgroundImage=PALETTES[paletteSel.value],panel.style.animationDuration=speedRange.value+"s"}paletteSel.addEventListener("change",apply),speedRange.addEventListener("input",apply),apply()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de fond en dégradé animé autonome (HTML/CSS/JS vanilla, sans dépendance) qui applique un dégradé linéaire diagonal à trois couleurs sur un panneau plein cadre, avec une taille de fond sur-échantillonnée (400% 400%) et une animation CSS qui fait glisser la position du dégradé de 0% 50% à 100% 50% puis retour, en boucle infinie et douce (ease-in-out). Prévoit au moins 4 palettes de couleurs commutables et un réglage de la durée de l'animation. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

@@ -1,0 +1,95 @@
+# AK DESIGN — COMPOSANT : Multi-Step Form
+# id : AlphaKorner/uselayouts-multi-step-form
+# catégorie : formulaires
+# description : Assistant de configuration de projet en 3 étapes (détails, équipe, ambiance) avec hauteur de carte qui suit le contenu.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Step Form — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;display:flex;justify-content:center}@media(prefers-reduced-motion:reduce){*{transition-duration:.001ms!important;animation-duration:.001ms!important}}.usl-msf{width:100%;max-width:560px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--background)}.usl-msf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 20px}.usl-msf-head h3{margin:0 0 3px;font-size:18px;font-weight:600}.usl-msf-head p{margin:0;font-size:12.5px;color:var(--muted-foreground)}.usl-msf-dots{display:flex;gap:6px;padding-top:4px;flex-shrink:0}.usl-msf-dot{height:8px;width:8px;border-radius:999px;background:color-mix(in srgb,var(--primary) 20%,transparent);transition:all .3s ease}.usl-msf-dot.active{width:32px;background:var(--primary)}.usl-msf-body-wrap{position:relative;overflow:hidden;transition:height .4s cubic-bezier(.32,.72,0,1)}.usl-msf-body{padding:8px 20px 16px}.usl-msf-step{transition:transform .4s cubic-bezier(.32,.72,0,1),opacity .4s cubic-bezier(.32,.72,0,1)}.usl-msf-field{margin-bottom:16px}.usl-msf-field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}.usl-input,.usl-select,.usl-textarea{width:100%;border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:9px 11px;font-size:13.5px;font-family:var(--font)}.usl-textarea{resize:vertical;min-height:96px}.usl-msf-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.usl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.usl-tag{display:inline-flex;align-items:center;gap:5px;background:var(--secondary);color:var(--secondary-foreground);border-radius:999px;padding:3px 8px 3px 10px;font-size:12px}.usl-tag button{border:none;background:none;cursor:pointer;color:inherit;font-size:13px;line-height:1;padding:0}.usl-mood-box{border:1px solid var(--border);border-radius:12px;overflow:hidden}.usl-mood-row{display:flex;border-bottom:1px solid var(--border)}.usl-mood-btn{flex:1;padding:12px 4px;font-size:26px;background:none;border:none;cursor:pointer;filter:grayscale(1);transition:all .15s ease;border-right:1px solid var(--border)}.usl-mood-btn:last-child{border-right:none}.usl-mood-btn:hover{filter:grayscale(0);background:var(--muted)}.usl-mood-btn.selected{filter:grayscale(0);background:color-mix(in srgb,var(--primary) 10%,transparent)}.usl-mood-comment{border:none;width:100%;min-height:120px;resize:none;padding:12px;font-size:13px;background:transparent;color:var(--foreground);font-family:var(--font)}.usl-msf-hint{margin-top:8px;font-size:12px;color:var(--muted-foreground)}.usl-msf-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding:14px 20px}.usl-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 16px;border-radius:8px;border:1px solid transparent;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font)}.usl-btn-primary{background:var(--primary);color:var(--primary-foreground)}.usl-btn-secondary{background:var(--secondary);color:var(--secondary-foreground)}.usl-btn:disabled{opacity:.45;cursor:not-allowed}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Multi-Step Form</h1>
+<p>Assistant de configuration de projet qui avance par étapes (détails, équipe, extras) avec une hauteur qui suit les champs.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Chaque étape glisse horizontalement (droite → gauche en avançant), et le conteneur anime sa hauteur pour épouser le contenu de l'étape affichée.</p>
+<div class="reui-panel">
+<div class="usl-msf">
+<div class="usl-msf-head">
+<div>
+<h3 id="usl-msf-title">Nouveau projet</h3>
+<p id="usl-msf-desc">Commencez par les informations essentielles de votre espace de travail.</p>
+</div>
+<div class="usl-msf-dots">
+<span class="usl-msf-dot active" data-dot="0"></span>
+<span class="usl-msf-dot" data-dot="1"></span>
+<span class="usl-msf-dot" data-dot="2"></span>
+</div>
+</div>
+<div class="usl-msf-body-wrap" id="usl-msf-body-wrap">
+<div class="usl-msf-body">
+<div class="usl-msf-step" data-step="0">
+<div class="usl-msf-field"><label>Nom du projet</label><input class="usl-input" placeholder="ex. Refonte du site"></div>
+<div class="usl-msf-field"><label>Date d'échéance</label><input class="usl-input" type="date"></div>
+<div class="usl-msf-field"><label>Description</label><textarea class="usl-textarea" placeholder="Décrivez les objectifs et le périmètre du projet..."></textarea></div>
+</div>
+<div class="usl-msf-step" data-step="1" style="display:none">
+<div class="usl-msf-grid2">
+<div class="usl-msf-field"><label>Taille de l'équipe</label>
+<select class="usl-select"><option>Sélectionner</option><option>1-5 membres</option><option>5-10 membres</option><option>10+ membres</option></select>
+</div>
+<div class="usl-msf-field"><label>Priorité</label>
+<select class="usl-select"><option>Sélectionner</option><option>Basse</option><option>Moyenne</option><option>Haute</option><option>Critique</option></select>
+</div>
+</div>
+<div class="usl-msf-field">
+<label>Étiquettes</label>
+<div class="usl-tags" id="usl-tags"></div>
+<input class="usl-input" id="usl-tag-input" placeholder="ex. Design, Marketing (Entrée pour ajouter)">
+</div>
+</div>
+<div class="usl-msf-step" data-step="2" style="display:none">
+<div class="usl-mood-box">
+<div class="usl-mood-row" id="usl-mood-row">
+<button class="usl-mood-btn" data-mood="anxieux" type="button" title="Anxieux">😰</button>
+<button class="usl-mood-btn" data-mood="inquiet" type="button" title="Inquiet">😟</button>
+<button class="usl-mood-btn" data-mood="neutre" type="button" title="Neutre">😐</button>
+<button class="usl-mood-btn" data-mood="bien" type="button" title="Bien">🙂</button>
+<button class="usl-mood-btn" data-mood="enthousiaste" type="button" title="Enthousiaste">🤩</button>
+</div><textarea class="usl-mood-comment" placeholder="Ajouter un commentaire..."></textarea></div>
+<p class="usl-msf-hint">Votre ressenti nous aide à comprendre l'ambiance de lancement du projet.</p>
+</div>
+</div>
+</div>
+<div class="usl-msf-foot">
+<button class="usl-btn usl-btn-secondary" id="usl-msf-back" type="button" disabled>
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+Précédent
+</button>
+<button class="usl-btn usl-btn-primary" id="usl-msf-next" type="button">
+Continuer
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var STEPS=[{title:"Nouveau projet",desc:"Commencez par les informations essentielles de votre espace de travail."},{title:"Configuration",desc:"D\xE9finissez l'acc\xE8s de l'\xE9quipe et la priorit\xE9 du projet."},{title:"Ambiance de lancement",desc:"\xC0 quel point \xEAtes-vous confiant pour ce nouveau projet ?"}],current=0,tags=[],reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,title=document.getElementById("usl-msf-title"),desc=document.getElementById("usl-msf-desc"),bodyWrap=document.getElementById("usl-msf-body-wrap"),steps=document.querySelectorAll(".usl-msf-step"),dots=document.querySelectorAll("[data-dot]"),backBtn=document.getElementById("usl-msf-back"),nextBtn=document.getElementById("usl-msf-next");function measure(){var visible=document.querySelector('.usl-msf-step[data-step="'+current+'"]');bodyWrap.style.height=visible.parentElement.getBoundingClientRect().height+"px"}function render(direction){title.textContent=STEPS[current].title,desc.textContent=STEPS[current].desc,dots.forEach(function(d,i){d.classList.toggle("active",i===current)}),steps.forEach(function(s){var idx=parseInt(s.getAttribute("data-step"),10);idx===current?(s.style.display="",!reduceMotion&&direction&&(s.style.transition="none",s.style.transform="translateX("+(direction>0?"40px":"-40px")+")",s.style.opacity="0",requestAnimationFrame(function(){s.style.transition="transform .4s cubic-bezier(.32,.72,0,1), opacity .4s cubic-bezier(.32,.72,0,1)",s.style.transform="translateX(0)",s.style.opacity="1"}))):s.style.display="none"}),backBtn.disabled=current===0,nextBtn.innerHTML=current===STEPS.length-1?'Terminer <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>':'Continuer <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>',requestAnimationFrame(measure)}nextBtn.addEventListener("click",function(){if(current===STEPS.length-1){nextBtn.textContent="Envoy\xE9 \u2713",setTimeout(function(){current=0,render(-1)},1200);return}current++,render(1)}),backBtn.addEventListener("click",function(){current!==0&&(current--,render(-1))});var tagsWrap=document.getElementById("usl-tags");function renderTags(){tagsWrap.innerHTML="",tags.forEach(function(t,i){var el=document.createElement("span");el.className="usl-tag",el.innerHTML=t+' <button type="button" data-idx="'+i+'">\xD7</button>',tagsWrap.appendChild(el)}),tagsWrap.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){tags.splice(parseInt(b.getAttribute("data-idx"),10),1),renderTags(),measure()})})}document.getElementById("usl-tag-input").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var val=e.target.value.trim();val&&tags.indexOf(val)===-1&&(tags.push(val),renderTags(),measure()),e.target.value=""}}),document.getElementById("usl-mood-row").querySelectorAll(".usl-mood-btn").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".usl-mood-btn").forEach(function(x){x.classList.remove("selected")}),b.classList.add("selected")})}),window.addEventListener("resize",measure),render(0)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un formulaire assistant en 3 étapes dans une carte : étape 1 (nom du projet, date d'échéance, description), étape 2 (taille d'équipe et priorité en deux menus déroulants, plus un champ d'étiquettes où Entrée ajoute un tag affiché en pastille supprimable), étape 3 (sélecteur d'humeur avec 5 emojis cliquables en dégradé de gris à couleur, plus un commentaire libre). L'en-tête affiche le titre et la description de l'étape courante ainsi que des puces de progression (la puce active s'élargit). Le contenu de l'étape glisse horizontalement lors de la navigation (translation + fondu, direction dépendant du sens avant/arrière), et le conteneur anime sa hauteur (transition CSS sur `height`, mesurée dynamiquement) pour épouser la taille du contenu de chaque étape. Pied de carte avec boutons Précédent (désactivé à l'étape 1) et Continuer/Terminer. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

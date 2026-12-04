@@ -1,0 +1,91 @@
+# AK DESIGN — COMPOSANT : Carte client CRM à anneaux
+# id : AlphaKorner/uselayouts-client-card
+# catégorie : cartes
+# description : Carte CRM client avec anneaux de progression SVG pour le paiement et l'échéance, plus une pile d'avatars qui se transforme en grille au clic.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Card — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:32px;display:flex;justify-content:center}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-outer{position:relative;display:grid;grid-template-columns:64px 320px;gap:10px;align-items:stretch}.usl-stack-slot{position:relative;width:64px}.usl-stack{position:relative;z-index:10;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:4px;box-shadow:0 1px 2px #0000000d;transition:opacity .2s}.usl-stack-thumb{aspect-ratio:1/1;width:56px;border-radius:11px;overflow:hidden;flex-shrink:0}.usl-stack-thumb .usl-ph{width:100%;height:100%;display:block}.usl-stack-more{display:flex;aspect-ratio:1/1;width:100%;border-radius:11px;align-items:center;justify-content:center;background:var(--muted);color:var(--muted-foreground);font-size:13px;cursor:pointer;border:none}.usl-expanded{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;box-shadow:0 12px 30px #00000026}.usl-outer.is-expanded .usl-expanded{display:flex}.usl-back-btn{all:unset;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted-foreground);cursor:pointer}.usl-back-btn:hover{color:var(--foreground)}.usl-back-btn svg{width:13px;height:13px}.usl-expanded-grid{display:flex;flex-wrap:wrap;gap:6px;overflow-y:auto}.usl-expanded-grid .usl-stack-thumb{width:52px}.usl-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:320px;border-radius:16px;background:var(--card);border:1px solid var(--border);box-shadow:0 1px 2px #0000000a;overflow:hidden}.usl-card-top{padding:16px;display:flex;flex-direction:column;gap:14px}.usl-card-head{display:flex;align-items:center;gap:10px}.usl-avatar{width:40px;height:40px;border-radius:999px;overflow:hidden;flex-shrink:0;border:1px solid var(--border)}.usl-avatar .usl-ph{width:100%;height:100%;display:block}.usl-name{font-size:14px;font-weight:600;letter-spacing:-.01em}.usl-loc{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted-foreground);margin-top:1px}.usl-loc svg{width:11px;height:11px}.usl-service{font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--muted-foreground) 90%,var(--foreground) 10%);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin:0}.usl-card-bottom{display:flex;align-items:center;gap:16px;background:color-mix(in srgb,var(--muted) 50%,transparent);padding:16px}.usl-metric{flex:1;display:flex;align-items:center;justify-content:center;gap:10px}.usl-metric-divider{width:1px;height:32px;background:var(--border)}.usl-ring{position:relative;width:34px;height:34px;flex-shrink:0}.usl-ring svg{transform:rotate(-90deg)}.usl-ring circle{fill:none}.usl-ring .usl-ring-bg{stroke:var(--border)}.usl-metric-label{font-size:11px;line-height:1;color:var(--muted-foreground)}.usl-metric-value{font-size:13.5px;margin-top:2px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Client Card</h1>
+<p>Port HTML/CSS/JS autonome de <code>client-card.tsx</code> — carte CRM client avec anneaux de progression (paiement, échéance) et pile d'avatars qui se transforme en grille au clic.</p>
+</div>
+<div class="reui-section">
+<h2>Démo</h2>
+<p class="reui-section-desc">Cliquez le « +5 » de la pile pour l'étendre en grille de projets ; « Retour » pour la refermer.</p>
+<div class="reui-panel">
+<div class="usl-outer" id="usl-outer">
+<div class="usl-stack-slot">
+<div class="usl-stack" id="usl-stack"></div>
+</div>
+<div class="usl-expanded" id="usl-expanded">
+<button type="button" class="usl-back-btn" id="usl-back">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+Retour
+</button>
+<div class="usl-expanded-grid" id="usl-expanded-grid"></div>
+</div>
+<div class="usl-card">
+<div class="usl-card-top">
+<div class="usl-card-head">
+<div class="usl-avatar"><div class="usl-ph" style="background:linear-gradient(135deg,#cfd6e0,#5c7290)"></div></div>
+<div>
+<div class="usl-name">Sarah Jenkins</div>
+<div class="usl-loc">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+<span>Royaume-Uni</span>
+</div>
+</div>
+</div>
+<p class="usl-service">Gestion des réseaux sociaux &amp; stratégie de contenu</p>
+</div>
+<div class="usl-card-bottom">
+<div class="usl-metric">
+<div class="usl-ring">
+<svg width="34" height="34" viewBox="0 0 34 34">
+<circle class="usl-ring-bg" cx="17" cy="17" r="15" stroke-width="3"/>
+<circle id="usl-ring-paid" cx="17" cy="17" r="15" stroke-width="3" stroke="#3b82f6" stroke-linecap="round"/>
+</svg>
+</div>
+<div>
+<div class="usl-metric-label">Montant payé</div>
+<div class="usl-metric-value" id="usl-paid-pct">75%</div>
+</div>
+</div>
+<div class="usl-metric-divider"></div>
+<div class="usl-metric">
+<div class="usl-ring">
+<svg width="34" height="34" viewBox="0 0 34 34">
+<circle class="usl-ring-bg" cx="17" cy="17" r="15" stroke-width="3"/>
+<circle id="usl-ring-deadline" cx="17" cy="17" r="15" stroke-width="3" stroke="#f97316" stroke-linecap="round"/>
+</svg>
+</div>
+<div>
+<div class="usl-metric-label">Échéance</div>
+<div class="usl-metric-value" id="usl-deadline-label">2mo left</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var PROFILES=["linear-gradient(135deg,#d9c8a9,#b98d5b)","linear-gradient(135deg,#c9b6d8,#7a5a9e)","linear-gradient(135deg,#a9d8c8,#3f8e73)","linear-gradient(135deg,#e0b8a0,#b0562e)","linear-gradient(135deg,#cfd6e0,#5c7290)","linear-gradient(135deg,#f0d9a0,#c98a2e)","linear-gradient(135deg,#d0e0f0,#4a7fb0)","linear-gradient(135deg,#e6c8d0,#a04a6a)"],stackEl=document.getElementById("usl-stack"),expandedGrid=document.getElementById("usl-expanded-grid"),outer=document.getElementById("usl-outer");PROFILES.slice(0,3).forEach(function(g){var d=document.createElement("div");d.className="usl-stack-thumb",d.innerHTML='<div class="usl-ph" style="background:'+g+'"></div>',stackEl.appendChild(d)});var moreBtn=document.createElement("button");moreBtn.type="button",moreBtn.className="usl-stack-more",moreBtn.textContent="+"+(PROFILES.length-3),moreBtn.addEventListener("click",function(e){e.stopPropagation(),outer.classList.add("is-expanded")}),stackEl.appendChild(moreBtn),PROFILES.forEach(function(g){var d=document.createElement("div");d.className="usl-stack-thumb",d.innerHTML='<div class="usl-ph" style="background:'+g+'"></div>',expandedGrid.appendChild(d)}),document.getElementById("usl-back").addEventListener("click",function(e){e.stopPropagation(),outer.classList.remove("is-expanded")}),document.getElementById("usl-expanded").addEventListener("click",function(){outer.classList.remove("is-expanded")});function setRing(circle,pct,size,stroke){var r=(size-stroke)/2,c=2*Math.PI*r;circle.setAttribute("r",r),circle.style.strokeDasharray=c,circle.style.strokeDashoffset=c-pct/100*c,circle.style.transition="stroke-dashoffset 1s ease"}var amountPaid=4500,totalAmount=6e3,paidPct=Math.min(amountPaid/totalAmount*100,100);setRing(document.getElementById("usl-ring-paid"),paidPct,34,3),document.getElementById("usl-paid-pct").textContent=Math.round(paidPct)+"%";var startDate=new Date("2024-01-01").getTime(),deadline=new Date("2024-06-01").getTime(),now=new Date("2024-04-15").getTime(),timePct=Math.min(Math.max((now-startDate)/(deadline-startDate)*100,0),100);setRing(document.getElementById("usl-ring-deadline"),timePct,34,3);var diffDays=Math.ceil((deadline-now)/(1e3*60*60*24)),label=diffDays<0?"En retard":diffDays===0?"Aujourd'hui":diffDays<30?diffDays+"j restants":diffDays<365?Math.floor(diffDays/30)+"mo restants":(diffDays/365).toFixed(1)+"an restant";document.getElementById("usl-deadline-label").textContent=label})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de carte client CRM autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du registre uselayouts (Client Card). À gauche, une pile verticale compacte de 3 miniatures de projets avec un bouton « +N » ; cliquer ce bouton fait apparaître un panneau qui recouvre toute la carte avec un bouton retour et la grille complète des miniatures (fondu + léger zoom en cascade). À droite, une carte client classique : avatar rond, nom, localisation avec icône, description du service (tronquée sur 4 lignes), puis un bandeau bas avec deux anneaux de progression SVG en dégradé (stroke-dasharray/stroke-dashoffset animés) — un anneau bleu pour le pourcentage du montant payé, un anneau orange pour le temps écoulé jusqu'à l'échéance (calculé à partir de vraies dates de début/fin), chacun accompagné d'un libellé et d'une valeur. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

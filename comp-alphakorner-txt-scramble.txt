@@ -1,0 +1,35 @@
+# AK DESIGN — COMPOSANT : Texte scramble hacker
+# id : AlphaKorner/txt-scramble
+# catégorie : textes
+# description : Au survol ou au focus, les caractères se brouillent aléatoirement puis se résolvent de gauche à droite.
+# dépendances CDN : https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;800&display=swap
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texte scramble — Alpha Korner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;800&display=swap"><style>:root{--ak-scr-bg:#070908;--ak-scr-text:#e7ffe9;--ak-scr-accent:#22c55e;--ak-scr-glitch:#86efac;--ak-scr-muted:#5b7a63}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow-x:hidden;background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 3px),radial-gradient(900px 500px at 50% 45%,#0c1a10 0%,var(--ak-scr-bg) 65%);font-family:JetBrains Mono,ui-monospace,Menlo,monospace;color:var(--ak-scr-text)}.ak-scr-stage{padding:24px;text-align:center;width:min(980px,100%);box-sizing:border-box}.ak-scr-prompt{margin:0 0 20px;color:var(--ak-scr-muted);font-size:.85rem}.ak-scr-prompt b{color:var(--ak-scr-accent);font-weight:500}.ak-scr{display:inline-block;margin:0;cursor:default;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-size:clamp(1.9rem,6.4vw,4.8rem);white-space:nowrap;text-shadow:0 0 24px #22c55e33;outline:none;border-radius:6px}.ak-scr:focus-visible{outline:2px solid var(--ak-scr-accent);outline-offset:8px}.ak-scr .ak-scr-g{color:var(--ak-scr-glitch);opacity:.85}.ak-scr-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}.ak-scr-link{font:500 .95rem JetBrains Mono,ui-monospace,monospace;color:#a7c4ad;text-decoration:none;padding:10px 16px;border:1px solid #22c55e26;border-radius:8px;background:#22c55e08;white-space:nowrap;transition:color .2s,border-color .25s,background .25s,transform .2s cubic-bezier(.34,1.56,.64,1)}.ak-scr-link:hover,.ak-scr-link:focus-visible{color:#fff;border-color:#22c55e80;background:#22c55e14}.ak-scr-link:focus-visible{outline:2px solid var(--ak-scr-accent);outline-offset:3px}.ak-scr-link:active{transform:scale(.96)}.ak-scr-link .ak-scr-g{color:var(--ak-scr-glitch)}
+</style></head>
+<body>
+<main class="ak-scr-stage">
+<p class="ak-scr-prompt"><b>root@alpha</b>:~$ survolez le texte</p>
+<h1 class="ak-scr" data-scramble tabindex="0" aria-label="ACCÈS AUTORISÉ">ACCÈS AUTORISÉ</h1>
+<nav class="ak-scr-nav" aria-label="Navigation démo">
+<a class="ak-scr-link" data-scramble href="#" aria-label="Projets">./projets</a>
+<a class="ak-scr-link" data-scramble href="#" aria-label="Services">./services</a>
+<a class="ak-scr-link" data-scramble href="#" aria-label="Contact">./contact</a>
+</nav>
+</main><script>(function(){var POOL="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+=<>/\\|{}[]",reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;function esc(c){return c==="<"?"&lt;":c===">"?"&gt;":c==="&"?"&amp;":c}function scramble(el){if(!(reduce||el._run)){var final=el.dataset.final||(el.dataset.final=el.textContent),len=final.length,frame=0,TOTAL=len*3+8;el._run=!0,(function tick(){for(var out="",done=Math.floor(frame/3)-2,k=0;k<len;k++){var c=final[k];c===" "||k<=done?out+=esc(c):out+='<span class="ak-scr-g">'+esc(POOL[Math.random()*POOL.length|0])+"</span>"}el.innerHTML=out,frame++,frame<=TOTAL?setTimeout(tick,32):(el.textContent=final,el._run=!1)})()}}document.querySelectorAll("[data-scramble]").forEach(function(el){el.style.minWidth=el.getBoundingClientRect().width+"px",el.addEventListener("mouseenter",function(){scramble(el)}),el.addEventListener("focus",function(){scramble(el)}),el.addEventListener("click",function(e){el.tagName==="A"&&e.preventDefault()})}),setTimeout(function(){scramble(document.querySelector(".ak-scr"))},500)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un effet texte « hacker scramble » en JetBrains Mono : au survol ou au focus d'un élément [data-scramble], chaque caractère est remplacé par un glyphe aléatoire (A–Z, 0–9, #$%&*+=<>/|{}[]) coloré #86efac, puis les lettres se figent une à une de gauche à droite (une lettre toutes les 3 frames de 32ms), les espaces restent intacts, et le texte final est restauré à la fin ; une seule animation à la fois par élément, largeur figée (min-width) pour éviter les sauts. Titre 800 clamp 1.9rem→4.8rem vert pâle #e7ffe9 avec lueur #22c55e33, lancé une fois au chargement ; liens de menu « ./projets » bordés #22c55e26 qui s'éclairent au survol. Fond sombre #070908 avec radial vert et fines scanlines. aria-label avec le texte réel ; prefers-reduced-motion : pas de brouillage. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

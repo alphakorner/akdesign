@@ -1,0 +1,34 @@
+# AK DESIGN — COMPOSANT : Texte lettre par lettre
+# id : AlphaKorner/load-text-letters
+# catégorie : loaders
+# description : Le mot « Chargement » s'allume lettre après lettre avec saut et halo néon bleu-lavande.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texte Chargement lettre par lettre — Alpha Korner</title><style>:root{--ak-ltr-size: clamp(28px, 7vw, 72px);--ak-ltr-dim: #2a2a33;--ak-ltr-on: #f8fafc;--ak-ltr-glow: #38bdf8;--ak-ltr-accent: #a78bfa;--ak-ltr-dur: 2.2s;--ak-ltr-step: .09s;--ak-ltr-ease: cubic-bezier(.22,1,.36,1)}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow-x:hidden;background:radial-gradient(1000px 500px at 50% 50%,#10151e,#0a0a0b 65%);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e7e7ea}.ak-ltr{display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px 16px;border-radius:16px;max-width:100%;box-sizing:border-box}.ak-ltr:focus-visible{outline:2px solid var(--ak-ltr-glow);outline-offset:4px}.ak-ltr__word{display:flex;font-size:var(--ak-ltr-size);font-weight:800;letter-spacing:.04em;line-height:1;text-transform:uppercase}.ak-ltr__c{display:inline-block;color:var(--ak-ltr-dim);animation:ak-ltr-wave var(--ak-ltr-dur) var(--ak-ltr-ease) infinite;animation-delay:calc(var(--i) * var(--ak-ltr-step))}.ak-ltr:hover .ak-ltr__c{animation-duration:calc(var(--ak-ltr-dur)*.6)}.ak-ltr:active .ak-ltr__c{animation-play-state:paused}.ak-ltr__dots{display:flex;gap:8px}.ak-ltr__dots i{width:6px;height:6px;border-radius:50%;background:var(--ak-ltr-accent);opacity:.25;animation:ak-ltr-dot 1.2s ease-in-out infinite;animation-delay:calc(var(--i)*.2s)}.ak-ltr__line{width:min(60vw,420px);height:2px;border-radius:2px;background:#ffffff0f;overflow:hidden;position:relative}.ak-ltr__line:after{content:"";position:absolute;inset:0;width:30%;background:linear-gradient(90deg,transparent,var(--ak-ltr-glow),var(--ak-ltr-accent),transparent);animation:ak-ltr-scan var(--ak-ltr-dur) var(--ak-ltr-ease) infinite}@keyframes ak-ltr-wave{0%,55%,to{color:var(--ak-ltr-dim);transform:translateY(0);text-shadow:none}18%{color:var(--ak-ltr-on);transform:translateY(-.14em);text-shadow:0 0 .25em var(--ak-ltr-glow),0 0 .6em color-mix(in srgb,var(--ak-ltr-accent) 60%,transparent)}35%{color:#cbd5e1;transform:translateY(0);text-shadow:0 0 .15em color-mix(in srgb,var(--ak-ltr-glow) 50%,transparent)}}@keyframes ak-ltr-dot{50%{opacity:1;transform:translateY(-4px)}}@keyframes ak-ltr-scan{0%{transform:translate(-100%)}to{transform:translate(340%)}}.ak-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media(prefers-reduced-motion:reduce){.ak-ltr__c{animation:none;color:#cbd5e1}.ak-ltr__line:after{animation:none;width:100%;opacity:.4}}
+</style></head>
+<body>
+<div class="ak-ltr" role="status" tabindex="0" aria-label="Chargement en cours">
+<span class="ak-sr">Chargement…</span>
+<!-- Chaque lettre porte son index --i pour le décalage -->
+<div class="ak-ltr__word" aria-hidden="true">
+<span class="ak-ltr__c" style="--i:0">C</span><span class="ak-ltr__c" style="--i:1">h</span><span class="ak-ltr__c" style="--i:2">a</span><span class="ak-ltr__c" style="--i:3">r</span><span class="ak-ltr__c" style="--i:4">g</span><span class="ak-ltr__c" style="--i:5">e</span><span class="ak-ltr__c" style="--i:6">m</span><span class="ak-ltr__c" style="--i:7">e</span><span class="ak-ltr__c" style="--i:8">n</span><span class="ak-ltr__c" style="--i:9">t</span>
+</div>
+<div class="ak-ltr__line" aria-hidden="true"></div>
+<div class="ak-ltr__dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>
+</div>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un loader texte : le mot « CHARGEMENT » en graisse 800, taille clamp(28px, 7vw, 72px), lettres au repos #2a2a33. Chaque lettre (span avec index --i) s'allume en vague : 2,2 s cubic-bezier(.22,1,.36,1), décalage 0,09 s ; à 18 % elle passe en #f8fafc, monte de −0,14em avec halo text-shadow #38bdf8 et lavande #a78bfa, redescend en #cbd5e1 puis s'éteint. Dessous, ligne fine de 2px avec balayage lumineux cyan→lavande, et trois points lavande qui pulsent (1,2 s, décalage 0,2 s). Fond #0a0a0b halo #10151e. Survol : vague 40 % plus rapide ; clic maintenu : pause ; focus-visible : contour cyan. role=status + texte lecteur d'écran, lettres aria-hidden. prefers-reduced-motion : lettres fixes #cbd5e1, ligne statique. Voici le code de référence HTML + CSS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

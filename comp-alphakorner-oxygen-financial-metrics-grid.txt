@@ -1,0 +1,45 @@
+# AK DESIGN — COMPOSANT : Grille de métriques financières
+# id : AlphaKorner/oxygen-financial-metrics-grid
+# catégorie : donnees
+# description : Grille responsive de cartes de métriques (TVL, volume, frais, APY) avec pastilles de variation colorées — sans dépendance.
+# dépendances CDN : https://github.com/Subhan-code/oxygen-ui-solana
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Metrics Grid — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.oxy-fmg-stage{border-radius:20px;background:#09090b;padding:24px}.oxy-fmg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;font-family:var(--font)}@media(max-width:820px){.oxy-fmg{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.oxy-fmg{grid-template-columns:1fr}}.oxy-fmg-card{display:flex;flex-direction:column;justify-content:space-between;border-radius:24px;background:#09090b99;border:1px solid rgba(255,255,255,.08);padding:20px;backdrop-filter:blur(20px);box-shadow:0 1px #ffffff0a inset;cursor:pointer;transition:border-color .2s,background .2s}.oxy-fmg-card:hover{border-color:#ffffff24;background:#09090bcc}.oxy-fmg-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.oxy-fmg-label{font-size:12px;font-weight:500;color:#a1a1aa;letter-spacing:-.01em}.oxy-fmg-pill{display:inline-flex;align-items:center;gap:2px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:500;font-family:ui-monospace,monospace;border:1px solid}.oxy-fmg-pill.up{color:#34d399;background:#10b9811a;border-color:#10b98133}.oxy-fmg-pill.down{color:#fb7185;background:#f43f5e1a;border-color:#f43f5e33}.oxy-fmg-value{margin-top:16px;font-family:ui-monospace,monospace;font-size:26px;font-weight:700;color:#fafafa;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Financial Metrics Grid</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/financial-metrics-grid.tsx</code> — grille responsive de métriques financières (TVL, volume, frais, APY) avec pastilles de variation colorées et effet de survol.</p>
+</div>
+<div class="reui-section">
+<h2>Démo</h2>
+<p class="reui-section-desc">Grille de 4 métriques par défaut, cliquables (log console), responsive 4 → 2 → 1 colonnes.</p>
+<div class="reui-panel oxy-fmg-stage">
+<div class="oxy-fmg" id="oxy-fmg-grid"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Autre jeu de métriques</h2>
+<div class="reui-panel oxy-fmg-stage">
+<div class="oxy-fmg" id="oxy-fmg-grid-2"></div>
+</div>
+</div>
+</div><script>(function(){"use strict";function arrowSvg(up){return up?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M7 7h10v10"/></svg>':'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 7 7 17M17 17H7V7"/></svg>'}function renderGrid(el,metrics){el.innerHTML=metrics.map(function(m){var isUp=m.isPositive!==!1;return'<div class="oxy-fmg-card" data-id="'+m.id+'"><div class="oxy-fmg-top"><span class="oxy-fmg-label">'+m.label+"</span>"+(m.change?'<span class="oxy-fmg-pill '+(isUp?"up":"down")+'">'+arrowSvg(isUp)+"<span>"+m.change+"</span></span>":"")+'</div><div class="oxy-fmg-value">'+m.value+"</div></div>"}).join(""),el.querySelectorAll(".oxy-fmg-card").forEach(function(card){card.addEventListener("click",function(){card.style.transform="scale(.98)",setTimeout(function(){card.style.transform=""},120)})})}renderGrid(document.getElementById("oxy-fmg-grid"),[{id:"tvl",label:"Total Value Locked",value:"$1.48B",change:"+4.2%",isPositive:!0},{id:"volume",label:"24h Volume",value:"$384.2M",change:"+12.8%",isPositive:!0},{id:"fees",label:"Protocol Fees (24h)",value:"$412.9K",change:"-1.5%",isPositive:!1},{id:"apy",label:"Network Staking APY",value:"7.84%",change:"+0.15%",isPositive:!0}]),renderGrid(document.getElementById("oxy-fmg-grid-2"),[{id:"mcap",label:"Market Cap",value:"$92.1B",change:"+2.1%",isPositive:!0},{id:"holders",label:"Token Holders",value:"1.2M",change:"+0.8%",isPositive:!0},{id:"txns",label:"Transactions (24h)",value:"48.9M",change:"-3.4%",isPositive:!1},{id:"validators",label:"Active Validators",value:"1,847",isPositive:!0}])})();
+</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de grille de métriques financières autonome (HTML/CSS/JS vanilla, sans dépendance), sur fond sombre avec effet de flou d'arrière-plan (glassmorphism). Chaque carte de la grille affiche un libellé de métrique en haut à gauche, une pastille de variation en pourcentage en haut à droite (verte avec flèche montante si positive, rouge avec flèche descendante si négative), puis une grosse valeur numérique en dessous. La grille doit être responsive : 4 colonnes sur desktop, 2 sur tablette, 1 colonne sur mobile. Chaque carte réagit au survol (bordure et fond légèrement éclaircis) et donne un léger retour visuel au clic. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

@@ -1,0 +1,103 @@
+# AK DESIGN — COMPOSANT : Icon Stack
+# id : AlphaKorner/reui-icon-stack
+# catégorie : cartes
+# description : Illustration empilée de cartes (Icon Stack) façon isométrique avec une icône flottante au-dessus, personnalisable en couleur et icône.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReUI · Icon Stack</title><style>:root{--radius:.625rem;--radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--popover:#ffffff;--popover-foreground:#0a0a0a;--primary:#171717;--primary-foreground:#fafafa;--secondary:#f5f5f5;--secondary-foreground:#171717;--muted:#f5f5f5;--muted-foreground:#737373;--accent:#f5f5f5;--accent-foreground:#171717;--destructive:#e7000b;--destructive-foreground:#961a1a;--border:#e5e5e5;--input:#e5e5e5;--ring:#a1a1a1;--success:#10b981;--info:#8b5cf6;--warning:#eab308}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#242424;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#272727;--secondary-foreground:#fafafa;--muted:#272727;--muted-foreground:#a1a1a1;--accent:#404040;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#fee2e2;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.15);--ring:#737373;--success:#34d399;--info:#a78bfa;--warning:#facc15}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font:14px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}.reui-page{max-width:1080px;margin:0 auto;padding:32px 20px 80px}.reui-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px}.reui-h1{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}.reui-lead{color:var(--muted-foreground);font-size:13px;max-width:640px;margin:0}.reui-theme-toggle{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:var(--radius-md);width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}.reui-theme-toggle:hover{background:var(--muted)}.reui-theme-toggle svg{width:16px;height:16px}.reui-section{margin-top:36px}.reui-section-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:24px}.reui-controls{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--border)}.reui-field{display:flex;flex-direction:column;gap:6px;min-width:140px}.reui-field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}.reui-seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}.reui-seg button{appearance:none;border:0;background:transparent;color:var(--foreground);padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;border-right:1px solid var(--border)}.reui-seg button:last-child{border-right:0}.reui-seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}.reui-seg button:hover:not([aria-pressed=true]){background:var(--muted)}.reui-preview{display:flex;align-items:center;justify-content:center;min-height:220px;padding:20px;border-radius:var(--radius-lg);background:var(--muted)}.reui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.reui-usecase{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);overflow:hidden;display:flex;flex-direction:column}.reui-usecase-head{padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted-foreground)}.reui-usecase-body{flex:1;padding:24px;display:flex;align-items:flex-end;justify-content:center;background:var(--background);gap:28px;flex-wrap:wrap}.reui-icon-stack{position:relative;height:80px;width:72px;color:var(--foreground);--stack-content-x:71%;--stack-content-y:58%}.reui-icon-stack svg.reui-icon-stack-svg{height:100%;width:100%;overflow:visible}.reui-icon-stack-layer{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:.5}.reui-icon-stack-content{position:absolute;top:var(--stack-content-y);left:var(--stack-content-x);pointer-events:none;color:var(--muted-foreground);display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%) scaleX(.9) skewY(-26deg)}.reui-icon-stack-content svg{width:16px;height:16px}.reui-label{font-size:11px;color:var(--muted-foreground);margin-top:8px;text-align:center}
+</style></head>
+<body>
+<div class="reui-page">
+<div class="reui-topbar">
+<div>
+<h1 class="reui-h1">Icon Stack</h1>
+<p class="reui-lead">Illustration de cartes empilées en couches, avec une icône posée en perspective. Port de <code>reui/icon-stack.tsx</code> — 3 couches SVG isométriques + zone de contenu inclinée.</p>
+</div>
+<button class="reui-theme-toggle" id="themeToggle" aria-label="Basculer le thème">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+</button>
+</div>
+<div class="reui-section">
+<p class="reui-section-title">Playground — couleur & icône</p>
+<div class="reui-panel">
+<div class="reui-controls">
+<div class="reui-field">
+<label>Teinte</label>
+<div class="reui-seg" data-group="tone">
+<button data-value="fg" aria-pressed="true">Neutre</button>
+<button data-value="primary">Primary</button>
+<button data-value="success">Succès</button>
+<button data-value="warning">Avert.</button>
+</div>
+</div>
+<div class="reui-field">
+<label>Icône</label>
+<div class="reui-seg" data-group="icon">
+<button data-value="layers" aria-pressed="true">Calques</button>
+<button data-value="sparkles">Étincelles</button>
+<button data-value="database">Base de données</button>
+</div>
+</div>
+</div>
+<div class="reui-preview">
+<div class="reui-icon-stack" id="stackPreview" style="color:var(--foreground);">
+<svg class="reui-icon-stack-svg" viewBox="0 0 72 81" fill="none" aria-hidden="true">
+<ellipse cx="36" cy="76" rx="30" ry="7" fill="currentColor" opacity=".055"></ellipse>
+<g opacity="0.4"><path d="M42.2538 2.046C41.4408 1.6325 40.3965 1.6677 39.2612 2.2424L7.9616 18.1934C5.3895 19.5039 3.301 23.1064 3.301 26.2322V64.3226C3.301 66.0677 3.9458 67.2943 4.962 67.8199L1.8363 66.229C0.8201 65.7104 0.1753 64.4771 0.1753 62.732V24.6412C0.1753 21.5085 2.2638 17.913 4.8359 16.6024L36.1355 0.6515C37.2778 0.0698 38.322 0.0416 39.128 0.4551L42.2538 2.046Z" class="reui-icon-stack-layer" stroke-opacity="0.2"></path><path d="M42.2545 2.0456C43.2707 2.5643 43.9155 3.7979 43.9155 5.543V43.6337C43.9155 46.7665 41.827 50.3616 39.2549 51.6722L7.9554 67.6235C6.813 68.2052 5.7687 68.2331 4.9628 67.8196C3.9465 67.301 3.3018 66.0673 3.3018 64.3222V26.2318C3.3018 23.0991 5.3903 19.5036 7.9624 18.193L39.2619 2.2421C40.4043 1.6604 41.4486 1.6321 42.2545 2.0456Z" class="reui-icon-stack-layer" stroke-opacity="0.2"></path></g>
+<g opacity="0.6" transform="translate(13.65 6.04)"><path d="M42.2538 2.046C41.4408 1.6325 40.3965 1.6677 39.2612 2.2424L7.9616 18.1934C5.3895 19.5039 3.301 23.1064 3.301 26.2322V64.3226C3.301 66.0677 3.9458 67.2943 4.962 67.8199L1.8363 66.229C0.8201 65.7104 0.1753 64.4771 0.1753 62.732V24.6412C0.1753 21.5085 2.2638 17.913 4.8359 16.6024L36.1355 0.6515C37.2778 0.0698 38.322 0.0416 39.128 0.4551L42.2538 2.046Z" class="reui-icon-stack-layer" stroke-opacity="0.2"></path><path d="M42.2545 2.0456C43.2707 2.5643 43.9155 3.7979 43.9155 5.543V43.6337C43.9155 46.7665 41.827 50.3616 39.2549 51.6722L7.9554 67.6235C6.813 68.2052 5.7687 68.2331 4.9628 67.8196C3.9465 67.301 3.3018 66.0673 3.3018 64.3222V26.2318C3.3018 23.0991 5.3903 19.5036 7.9624 18.193L39.2619 2.2421C40.4043 1.6604 41.4486 1.6321 42.2545 2.0456Z" class="reui-icon-stack-layer" stroke-opacity="0.2"></path></g>
+<g opacity="0.8" transform="translate(27.32 12.08)"><path d="M42.2538 2.046C41.4408 1.6325 40.3965 1.6677 39.2612 2.2424L7.9616 18.1934C5.3895 19.5039 3.301 23.1064 3.301 26.2322V64.3226C3.301 66.0677 3.9458 67.2943 4.962 67.8199L1.8363 66.229C0.8201 65.7104 0.1753 64.4771 0.1753 62.732V24.6412C0.1753 21.5085 2.2638 17.913 4.8359 16.6024L36.1355 0.6515C37.2778 0.0698 38.322 0.0416 39.128 0.4551L42.2538 2.046Z" class="reui-icon-stack-layer" stroke-opacity="0.3"></path><path d="M42.2545 2.0456C43.2707 2.5643 43.9155 3.7979 43.9155 5.543V43.6337C43.9155 46.7665 41.827 50.3616 39.2549 51.6722L7.9554 67.6235C6.813 68.2052 5.7687 68.2331 4.9628 67.8196C3.9465 67.301 3.3018 66.0673 3.3018 64.3222V26.2318C3.3018 23.0991 5.3903 19.5036 7.9624 18.193L39.2619 2.2421C40.4043 1.6604 41.4486 1.6321 42.2545 2.0456Z" class="reui-icon-stack-layer" stroke-opacity="0.3"></path></g>
+</svg>
+<div class="reui-icon-stack-content" id="stackContent">
+<svg id="stackIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<p class="reui-section-title">Compositions notables</p>
+<div class="reui-grid">
+<div class="reui-usecase">
+<div class="reui-usecase-head">Nuancier de teintes</div>
+<div class="reui-usecase-body">
+<div style="display:flex;flex-direction:column;align-items:center;">
+<div class="reui-icon-stack" style="color:var(--foreground);"><svg class="reui-icon-stack-svg" viewBox="0 0 72 81" fill="none" aria-hidden="true"><ellipse cx="36" cy="76" rx="30" ry="7" fill="currentColor" opacity=".055"></ellipse><g opacity="0.4"><path d="M42.2538 2.046C41.4408 1.6325 40.3965 1.6677 39.2612 2.2424L7.9616 18.1934C5.3895 19.5039 3.301 23.1064 3.301 26.2322V64.3226C3.301 66.0677 3.9458 67.2943 4.962 67.8199L1.8363 66.229C0.8201 65.7104 0.1753 64.4771 0.1753 62.732V24.6412C0.1753 21.5085 2.2638 17.913 4.8359 16.6024L36.1355 0.6515C37.2778 0.0698 38.322 0.0416 39.128 0.4551L42.2538 2.046Z" class="reui-icon-stack-layer"></path></g><g opacity="0.6" transform="translate(13.65 6.04)"><path d="M42.2538 2.046C41.4408 1.6325 40.3965 1.6677 39.2612 2.2424L7.9616 18.1934C5.3895 19.5039 3.301 23.1064 3.301 26.2322V64.3226C3.301 66.0677 3.9458 67.2943 4.962 67.8199L1.8363 66.229C0.8201 65.7104 0.1753 64.4771 0.1753 62.732V24.6412C0.1753 21.5085 2.2638 17.913 4.8359 16.6024L36.1355 0.6515C37.2778 0.0698 38.322 0.0416 39.128 0.4551L42.2538 2.046Z" class="reui-icon-stack-layer"></path></g><g opacity="0.8" transform="translate(27.32 12.08)"><path d="M42.2538 2.046C41.4408 1.6325 40.3965 1.6677 39.2612 2.2424L7.9616 18.1934C5.3895 19.5039 3.301 23.1064 3.301 26.2322V64.3226C3.301 66.0677 3.9458 67.2943 4.962 67.8199L1.8363 66.229C0.8201 65.7104 0.1753 64.4771 0.1753 62.732V24.6412C0.1753 21.5085 2.2638 17.913 4.8359 16.6024L36.1355 0.6515C37.2778 0.0698 38.322 0.0416 39.128 0.4551L42.2538 2.046Z" class="reui-icon-stack-layer" stroke-opacity="0.3"></path></g></svg><div class="reui-icon-stack-content" style="color:var(--muted-foreground);"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg></div></div>
+<span class="reui-label">Neutre</span>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;">
+<div class="reui-icon-stack" style="color:var(--primary);"><svg class="reui-icon-stack-svg" viewBox="0 0 72 81" fill="none" aria-hidden="true"><ellipse cx="36" cy="76" rx="30" ry="7" fill="currentColor" opacity=".055"></ellipse><g opacity="0.4"><path d="M42.2538 2.046C41.4408 1.6325 40.3965 1.6677 39.2612 2.2424L7.9616 18.1934C5.3895 19.5039 3.301 23.1064 3.301 26.2322V64.3226C3.301 66.0677 3.9458 67.2943 4.962 67.8199L1.8363 66.229C0.8201 65.7104 0.1753 64.4771 0.1753 62.732V24.6412C0.1753 21.5085 2.2638 17.913 4.8359 16.6024L36.1355 0.6515C37.2778 0.0698 38.322 0.0416 39.128 0.4551L42.2538 2.046Z" class="reui-icon-stack-layer"></path></g><g opacity="0.6" transform="translate(13.65 6.04)"><path d="M42.2538 2.046C41.4408 1.6325 40.3965 1.6677 39.2612 2.2424L7.9616 18.1934C5.3895 19.5039 3.301 23.1064 3.301 26.2322V64.3226C3.301 66.0677 3.9458 67.2943 4.962 67.8199L1.8363 66.229C0.8201 65.7104 0.1753 64.4771 0.1753 62.732V24.6412C0.1753 21.5085 2.2638 17.913 4.8359 16.6024L36.1355 0.6515C37.2778 0.0698 38.322 0.0416 39.128 0.4551L42.2538 2.046Z" class="reui-icon-stack-layer"></path></g><g opacity="0.8" transform="translate(27.32 12.08)"><path d="M42.2538 2.046C41.4408 1.6325 40.3965 1.6677 39.2612 2.2424L7.9616 18.1934C5.3895 19.5039 3.301 23.1064 3.301 26.2322V64.3226C3.301 66.0677 3.9458 67.2943 4.962 67.8199L1.8363 66.229C0.8201 65.7104 0.1753 64.4771 0.1753 62.732V24.6412C0.1753 21.5085 2.2638 17.913 4.8359 16.6024L36.1355 0.6515C37.2778 0.0698 38.322 0.0416 39.128 0.4551L42.2538 2.046Z" class="reui-icon-stack-layer" stroke-opacity="0.3"></path></g></svg><div class="reui-icon-stack-content" style="color:var(--primary);"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 4.6-4.6 1.9 4.6 1.9L12 16l1.9-4.6 4.6-1.9-4.6-1.9Z"/></svg></div></div>
+<span class="reui-label">Primary</span>
+</div>
+</div>
+</div>
+<div class="reui-usecase">
+<div class="reui-usecase-head">En-tête de carte feature</div>
+<div class="reui-usecase-body">
+<div style="max-width:260px;text-align:center;">
+<div class="reui-icon-stack" style="color:var(--success);margin:0 auto;"><svg class="reui-icon-stack-svg" viewBox="0 0 72 81" fill="none" aria-hidden="true"><ellipse cx="36" cy="76" rx="30" ry="7" fill="currentColor" opacity=".055"></ellipse><g opacity="0.4"><path d="M42.2538 2.046C41.4408 1.6325 40.3965 1.6677 39.2612 2.2424L7.9616 18.1934C5.3895 19.5039 3.301 23.1064 3.301 26.2322V64.3226C3.301 66.0677 3.9458 67.2943 4.962 67.8199L1.8363 66.229C0.8201 65.7104 0.1753 64.4771 0.1753 62.732V24.6412C0.1753 21.5085 2.2638 17.913 4.8359 16.6024L36.1355 0.6515C37.2778 0.0698 38.322 0.0416 39.128 0.4551L42.2538 2.046Z" class="reui-icon-stack-layer"></path></g><g opacity="0.6" transform="translate(13.65 6.04)"><path d="M42.2538 2.046C41.4408 1.6325 40.3965 1.6677 39.2612 2.2424L7.9616 18.1934C5.3895 19.5039 3.301 23.1064 3.301 26.2322V64.3226C3.301 66.0677 3.9458 67.2943 4.962 67.8199L1.8363 66.229C0.8201 65.7104 0.1753 64.4771 0.1753 62.732V24.6412C0.1753 21.5085 2.2638 17.913 4.8359 16.6024L36.1355 0.6515C37.2778 0.0698 38.322 0.0416 39.128 0.4551L42.2538 2.046Z" class="reui-icon-stack-layer"></path></g><g opacity="0.8" transform="translate(27.32 12.08)"><path d="M42.2538 2.046C41.4408 1.6325 40.3965 1.6677 39.2612 2.2424L7.9616 18.1934C5.3895 19.5039 3.301 23.1064 3.301 26.2322V64.3226C3.301 66.0677 3.9458 67.2943 4.962 67.8199L1.8363 66.229C0.8201 65.7104 0.1753 64.4771 0.1753 62.732V24.6412C0.1753 21.5085 2.2638 17.913 4.8359 16.6024L36.1355 0.6515C37.2778 0.0698 38.322 0.0416 39.128 0.4551L42.2538 2.046Z" class="reui-icon-stack-layer" stroke-opacity="0.3"></path></g></svg><div class="reui-icon-stack-content" style="color:var(--success);"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div></div>
+<div style="font-size:13px;font-weight:600;margin-top:10px;">Synchronisation fiable</div>
+<div style="font-size:12px;color:var(--muted-foreground);margin-top:2px;">Vos données restent cohérentes sur toutes vos couches.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var root=document.documentElement;try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}document.getElementById("themeToggle").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current==="dark"||!current&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});var TONES={fg:"var(--foreground)",primary:"var(--primary)",success:"var(--success)",warning:"var(--warning)"},ICONS={layers:'<path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',sparkles:'<path d="m12 3-1.9 4.6-4.6 1.9 4.6 1.9L12 16l1.9-4.6 4.6-1.9-4.6-1.9Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/>',database:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>'},state={tone:"fg",icon:"layers"},stack=document.getElementById("stackPreview"),content=document.getElementById("stackContent"),icon=document.getElementById("stackIcon");document.querySelectorAll(".reui-seg[data-group]").forEach(function(seg){seg.addEventListener("click",function(e){var btn=e.target.closest("button[data-value]");if(btn){var group=seg.getAttribute("data-group");state[group]=btn.getAttribute("data-value"),seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false")}),render()}})});function render(){stack.style.color=TONES[state.tone],content.style.color=state.tone==="fg"?"var(--muted-foreground)":TONES[state.tone],icon.innerHTML=ICONS[state.icon]}render()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux une petite illustration décorative 'Icon Stack' en HTML/CSS/JS pur : trois formes de cartes superposées façon isométrique (dessinées en SVG, tracés semi-transparents avec contour et léger décalage d'opacité entre les couches), avec une icône flottante positionnée au-dessus, inclinée et mise à l'échelle pour donner un effet de profondeur (transform avec skew et scale). La couleur du tracé et l'icône affichée doivent être configurables (au minimum : neutre, primaire, succès, avertissement pour la couleur ; et plusieurs icônes au choix comme des calques, des étincelles, une base de données). Fournis un sélecteur interactif pour tester toutes les combinaisons couleur/icône, ainsi que deux exemples de composition : un nuancier de teintes et un en-tête de carte feature utilisant cette illustration.
+
+Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

@@ -1,7 +1,7 @@
 # AK DESIGN — CONTEXT BUBBLE COMPLET
 # VERSION : 2026-12-04
 # Source : https://alphakorner.github.io/akdesign
-# Fichiers inclus : BOOT.md, CONTEXTE-PROFIL.md, CONTEXTE-STACK.md, CONTEXTE-PRATIQUES.md, CONTEXTE-PROJETS.md, CONTEXTE-SECURITE.md, CONTEXTE-PERSO.md, PROTOCOLE.md, AGENTS.md
+# Fichiers inclus : BOOT.md, CONTEXTE-PROFIL.md, CONTEXTE-STACK.md, CONTEXTE-PRATIQUES.md, CONTEXTE-PROJETS.md, CONTEXTE-SECURITE.md, CONTEXTE-PERSO.md, PROTOCOLE.md, catalogue.txt, AGENTS.md
 # Instruction : lis ce fichier EN ENTIER avant de répondre, puis applique-le à 100 %.
 
 
@@ -34,6 +34,8 @@ et demande-moi de coller le contenu de llms-full.txt. N'invente jamais le conten
 - applique CONTEXTE-PROFIL, CONTEXTE-STACK, CONTEXTE-PRATIQUES, CONTEXTE-PROJETS,
   CONTEXTE-SECURITE, CONTEXTE-PERSO, PROTOCOLE et AGENTS à 100 % ;
 - composants, effets, sites et icônes : UNIQUEMENT depuis la bibliothèque AK Design ;
+- code : https://alphakorner.github.io/akdesign/catalogue.txt → sites flash (flash-….txt, base à
+  reprendre à l'identique) ou composants (comp-….txt, à ajouter), jamais index.html ;
 - livrables complets, validés, à plat ; changelog exhaustif en fin de session ;
 - point légal : justifie précisément et propose l'alternative, ne bloque pas le reste.
 ```
@@ -268,9 +270,9 @@ Cette règle s'étend à tous les projets : **zéro contenu inventé présenté 
 
 1. Lire `CONTEXTE-*.md` (6 fichiers) + `PROTOCOLE.md` + `AGENTS.md`.
 2. Fiche projet (type, cible, profil de style, ambiance, sections, contraintes).
-3. Charger la bibliothèque AK Design via `akdesign.py` (build → fams → list → search).
+3. Charger la bibliothèque AK Design : sans terminal → `catalogue.txt`, puis `catalogue-flash.txt` (chercher d'abord un site flash qui sert de base) et les `catalogue-composants-<famille>.txt` utiles, lus EN ENTIER ; avec terminal → `akdesign.py` (build → fams → list → search).
 4. Short-list 20–30 candidats par section, notation /100, n°1 + réserves n°2/n°3 (voir `PROTOCOLE.md`).
-5. Extraire le vrai code (`get`), intégrer (une section = un composant, CSS préfixé, JS isolé).
+5. Extraire le vrai code : ouvrir le `flash-<id>.txt` ou `comp-<id>.txt` (ou `get` avec le script), intégrer (une section = un composant, CSS préfixé, JS isolé).
 6. Contenu réel du client, SEO complet (title, meta, OG, canonical, sitemap, robots, llms.txt).
 7. Validation (section 2), livraison à plat, changelog.
 
@@ -603,6 +605,7 @@ Sinon, déduis-la du type de site et annonce ton choix.
 
 ### Étape B : charger et lire TOUTE la bibliothèque
 
+0. **Sans terminal** (Gemini, ChatGPT, Claude.ai…) : lis https://alphakorner.github.io/akdesign/catalogue.txt. **Sites flash** (`catalogue-flash.txt`, code `flash-<id>.txt`) = sites complets prêts à l'emploi : si l'un correspond au besoin, il devient la BASE du site, reprise à l'identique puis personnalisée. **Composants** (`catalogue-composants-<famille>.txt`, code `comp-<id>.txt`) = briques à ajouter section par section. Lis chaque catalogue utile EN ENTIER. Les étapes suivantes s'appliquent pareil.
 1. `python3 -I akdesign.py build` puis `python3 -I akdesign.py fams`.
 2. Pour chaque section prévue, liste **la famille entière** (`list --fam <famille>`) et lis TOUTES les
    descriptions, pas seulement les premières lignes.
@@ -627,7 +630,7 @@ Pour **chaque section** du site :
 1. Rassemble **20 à 30 candidats** du même rôle et du même style (ou proches).
    S'il en existe moins, prends **tous** ceux qui existent, avec un minimum de 2 à 3.
    Si moins de 2 existent, élargis à la famille voisine (ex. `cartes` ↔ `conteneurs`, `fonds` ↔ `premium`).
-2. Pour chaque candidat : `get <id> --out ./candidats/<section>` puis **lis le code en entier**
+2. Pour chaque candidat : ouvre son `flash-<id>.txt` / `comp-<id>.txt` (ou `get <id> --out ./candidats/<section>`) puis **lis le code en entier**
    (HTML, CSS, JS) **et** son `.prompt.txt` s'il existe. Ne juge jamais sur le nom seul.
 3. Note chaque candidat avec la grille ci-dessous (sur 100) :
 
@@ -713,6 +716,89 @@ et des micro-interactions (boutons, loaders, notifications) prises elles aussi d
 - Empiler les effets lourds au point de ralentir le site sur mobile.
 - Utiliser une source extérieure à la bibliothèque AK Design.
 - Annoncer « terminé » sans le contrôle qualité de l'étape E.
+
+
+==============================================================================
+# FICHIER : catalogue.txt  (https://alphakorner.github.io/akdesign/catalogue.txt)
+==============================================================================
+
+# AK DESIGN — CATALOGUE GÉNÉRAL
+# Bibliothèque de Brice Jacotet · https://alphakorner.github.io/akdesign/
+# 118 sites flash · 834 composants · 19 sites en production · 1554 icônes · 916 fichiers de code complet
+# Contrôle : 860 codes embarqués dans la bibliothèque, 860 exportés, 0 manquant(s).
+
+# COMMENT TRAVAILLER (toute IA, même sans terminal)
+# 1. Pour un site : commence par les SITES FLASH. S'il en existe un proche du besoin, il sert de BASE, repris à l'identique puis personnalisé.
+# 2. Pour enrichir ou construire section par section : les COMPOSANTS, à ajouter dans le site.
+# 3. Lis le catalogue concerné EN ENTIER (toutes les lignes), applique PROTOCOLE.md (short-list, notation /100, n°1 + réserves).
+# 4. Ouvre le fichier « code » choisi : code HTML+CSS+JS complet + prompt qui décrit le rendu visuel. Copie à l'identique.
+# 5. Jamais index.html (21 Mo compressé), jamais un effet recréé de mémoire, jamais une source externe.
+
+## A. SITES FLASH — sites complets prêts à l'emploi, à reprendre à l'identique et personnaliser (118)
+- Tous les sites flash, par catégorie : https://alphakorner.github.io/akdesign/catalogue-flash.txt
+  - Dashboards : 7
+  - Landing & Hero : 78
+  - Effets & animations : 20
+  - Productivité : 6
+  - Communication : 2
+  - RH & finance : 2
+  - Organisation : 1
+  - Immobilier & cartes : 2
+
+## B. COMPOSANTS — briques à ajouter dans un site (834, 23 familles)
+- galeries (46) : https://alphakorner.github.io/akdesign/catalogue-composants-galeries.txt
+- animations (1) : https://alphakorner.github.io/akdesign/catalogue-composants-animations.txt
+- loaders (21) : https://alphakorner.github.io/akdesign/catalogue-composants-loaders.txt
+- textes (53) : https://alphakorner.github.io/akdesign/catalogue-composants-textes.txt
+- selecteurs (60) : https://alphakorner.github.io/akdesign/catalogue-composants-selecteurs.txt
+- premium (31) : https://alphakorner.github.io/akdesign/catalogue-composants-premium.txt
+- navigation (56) : https://alphakorner.github.io/akdesign/catalogue-composants-navigation.txt
+- formulaires (84) : https://alphakorner.github.io/akdesign/catalogue-composants-formulaires.txt
+- social (19) : https://alphakorner.github.io/akdesign/catalogue-composants-social.txt
+- donnees (52) : https://alphakorner.github.io/akdesign/catalogue-composants-donnees.txt
+- progression (25) : https://alphakorner.github.io/akdesign/catalogue-composants-progression.txt
+- conteneurs (55) : https://alphakorner.github.io/akdesign/catalogue-composants-conteneurs.txt
+- pricing (16) : https://alphakorner.github.io/akdesign/catalogue-composants-pricing.txt
+- cartes (61) : https://alphakorner.github.io/akdesign/catalogue-composants-cartes.txt
+- boutons (44) : https://alphakorner.github.io/akdesign/catalogue-composants-boutons.txt
+- landing (56) : https://alphakorner.github.io/akdesign/catalogue-composants-landing.txt
+- fonds (37) : https://alphakorner.github.io/akdesign/catalogue-composants-fonds.txt
+- notifications (17) : https://alphakorner.github.io/akdesign/catalogue-composants-notifications.txt
+- overlays (44) : https://alphakorner.github.io/akdesign/catalogue-composants-overlays.txt
+- onglets (17) : https://alphakorner.github.io/akdesign/catalogue-composants-onglets.txt
+- d3 (23) : https://alphakorner.github.io/akdesign/catalogue-composants-d3.txt
+- footers (6) : https://alphakorner.github.io/akdesign/catalogue-composants-footers.txt
+- timeline (10) : https://alphakorner.github.io/akdesign/catalogue-composants-timeline.txt
+
+## C. MES SITES — projets en production et réalisations de Brice (19 + 6)
+- https://alphakorner.github.io/akdesign/catalogue-mes-sites.txt
+
+## D. SÉLECTION DE L'ACCUEIL (20)
+- https://alphakorner.github.io/akdesign/catalogue-accueil.txt
+
+## E. ICÔNES SVG (1554, 22 catégories)
+- Flèches & navigation (120) : https://alphakorner.github.io/akdesign/icones-fleches-navigation.txt
+- Divers (80) : https://alphakorner.github.io/akdesign/icones-divers.txt
+- Utilisateurs & social (60) : https://alphakorner.github.io/akdesign/icones-utilisateurs-social.txt
+- Interface & actions (200) : https://alphakorner.github.io/akdesign/icones-interface-actions.txt
+- Formes & design (100) : https://alphakorner.github.io/akdesign/icones-formes-design.txt
+- Commerce & finance (100) : https://alphakorner.github.io/akdesign/icones-commerce-finance.txt
+- Média (80) : https://alphakorner.github.io/akdesign/icones-media.txt
+- Éducation (40) : https://alphakorner.github.io/akdesign/icones-education.txt
+- Météo & nature (80) : https://alphakorner.github.io/akdesign/icones-meteo-nature.txt
+- Communication (120) : https://alphakorner.github.io/akdesign/icones-communication.txt
+- Technologie (90) : https://alphakorner.github.io/akdesign/icones-technologie.txt
+- Fichiers & dossiers (90) : https://alphakorner.github.io/akdesign/icones-fichiers-dossiers.txt
+- Gaming (12) : https://alphakorner.github.io/akdesign/icones-gaming.txt
+- Business (80) : https://alphakorner.github.io/akdesign/icones-business.txt
+- Sécurité (60) : https://alphakorner.github.io/akdesign/icones-securite.txt
+- Transport (50) : https://alphakorner.github.io/akdesign/icones-transport.txt
+- Temps & calendrier (60) : https://alphakorner.github.io/akdesign/icones-temps-calendrier.txt
+- Localisation & cartes (50) : https://alphakorner.github.io/akdesign/icones-localisation-cartes.txt
+- Réseaux sociaux (27) : https://alphakorner.github.io/akdesign/icones-reseaux-sociaux.txt
+- Nourriture (23) : https://alphakorner.github.io/akdesign/icones-nourriture.txt
+- Émoticônes (12) : https://alphakorner.github.io/akdesign/icones-emoticones.txt
+- Santé (20) : https://alphakorner.github.io/akdesign/icones-sante.txt
 
 
 ==============================================================================

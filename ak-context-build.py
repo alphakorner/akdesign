@@ -13,7 +13,7 @@ SITE = "https://alphakorner.github.io/akdesign"
 RAW = "https://raw.githubusercontent.com/alphakorner/akdesign/main"
 CONTEXTE = ["CONTEXTE-PROFIL.md", "CONTEXTE-STACK.md", "CONTEXTE-PRATIQUES.md",
             "CONTEXTE-PROJETS.md", "CONTEXTE-SECURITE.md", "CONTEXTE-PERSO.md"]
-FULL_ORDER = ["BOOT.md"] + CONTEXTE + ["PROTOCOLE.md", "AGENTS.md"]
+FULL_ORDER = ["BOOT.md"] + CONTEXTE + ["PROTOCOLE.md", "catalogue.txt", "AGENTS.md"]
 AGENT_FILES = ["AGENTS.md", "CLAUDE.md", "GEMINI.md"]
 BEGIN, END = "<!-- AK-CONTEXT-BUBBLE:BEGIN -->", "<!-- AK-CONTEXT-BUBBLE:END -->"
 
@@ -49,6 +49,7 @@ Tu travailles pour **Brice Jacotet** (Alpha Korner / Groupe Alpha Nex Strasbourg
 
 Règles immédiates : réponds exclusivement en français, ton ingénieur à ingénieur, zéro blabla.
 **Ne prends de composants, effets, sites et icônes QUE depuis cette bibliothèque AK Design.**
+**Code SANS terminal** : {SITE}/catalogue.txt → SITES FLASH (`flash-….txt` : sites complets prêts à l'emploi, à reprendre à l'identique puis personnaliser) et COMPOSANTS (`comp-….txt` : briques à ajouter). Chaque fichier = code HTML+CSS+JS complet + prompt visuel. Jamais index.html.
 Livrables complets, validés (node --check + balises équilibrées), livrés à plat ; changelog exhaustif en fin de session.
 Point légal : justifie précisément et propose l'alternative, ne bloque pas le reste.
 Sécurité : jamais de secret dans le code ni dans la conversation ; code sensible → IA locale (CONTEXTE-SECURITE.md).

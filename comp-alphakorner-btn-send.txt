@@ -1,0 +1,37 @@
+# AK DESIGN — COMPOSANT : Bouton Envoyer → Succès
+# id : AlphaKorner/btn-send
+# catégorie : boutons
+# description : Bouton « Envoyer » qui se transforme en cercle de chargement puis en coche verte animée avant de revenir.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bouton Envoyer → Succès — Alpha Korner</title><style>:root{--ak-send-bg:#0a0a0b;--ak-send-btn:#18181b;--ak-send-text:#fafafa;--ak-send-accent:#8b5cf6;--ak-send-ok:#22c55e;--ak-send-h:clamp(56px,2vw + 44px,70px);--ak-send-w:clamp(190px,6vw + 150px,240px);--ak-send-ease:cubic-bezier(.65,0,.35,1);--ak-send-spring:cubic-bezier(.34,1.56,.64,1)}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow-x:hidden;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(45% 35% at 50% 50%,rgba(139,92,246,.14),transparent 70%),linear-gradient(180deg,#101014,var(--ak-send-bg));background-color:var(--ak-send-bg)}.ak-btn-send-wrap{display:grid;place-items:center;gap:18px}.ak-btn-send-hint{font-size:13px;color:#71717a;letter-spacing:.02em}.ak-btn-send{position:relative;width:var(--ak-send-w);height:var(--ak-send-h);border:0;border-radius:calc(var(--ak-send-h) / 2);display:grid;place-items:center;cursor:pointer;overflow:hidden;font:600 clamp(17px,.6vw + 13px,20px)/1 sans-serif;font-family:inherit;color:var(--ak-send-text);background:var(--ak-send-btn);box-shadow:inset 0 0 0 1px #ffffff1a,inset 0 1px #ffffff14,0 14px 34px -14px #8b5cf6b3;transition:width .5s var(--ak-send-ease),background-color .4s ease,box-shadow .4s ease,transform .25s ease;-webkit-tap-highlight-color:transparent}.ak-btn-send>*{grid-area:1/1}.ak-btn-send__spin,.ak-btn-send__check{position:absolute;inset:0;margin:auto}.ak-btn-send__idle{display:inline-flex;align-items:center;gap:.6em;transition:opacity .25s ease,transform .45s var(--ak-send-ease)}.ak-btn-send__plane{width:20px;height:20px;color:var(--ak-send-accent);transition:transform .3s var(--ak-send-spring)}.ak-btn-send__spin{width:26px;height:26px;border-radius:50%;opacity:0;border:2.5px solid rgba(255,255,255,.15);border-top-color:var(--ak-send-accent)}.ak-btn-send__check{width:28px;height:28px;opacity:0}.ak-btn-send__check path{stroke-dasharray:24;stroke-dashoffset:24}.ak-btn-send:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px #8b5cf680,0 18px 40px -14px #8b5cf6e6}.ak-btn-send:hover .ak-btn-send__plane{transform:translate(3px,-3px) rotate(-8deg)}.ak-btn-send:active{transform:scale(.97)}.ak-btn-send:focus-visible{outline:2px solid var(--ak-send-accent);outline-offset:4px}.ak-btn-send.is-sending,.ak-btn-send.is-done{width:var(--ak-send-h);cursor:default;transform:none}.ak-btn-send.is-sending .ak-btn-send__idle{opacity:0;transform:translate(40px)}.ak-btn-send.is-sending .ak-btn-send__plane{transform:translate(90px,-60px) rotate(-20deg) scale(.6)}.ak-btn-send.is-sending .ak-btn-send__spin{opacity:1;animation:ak-send-rot .8s linear infinite;transition:opacity .2s .25s}.ak-btn-send.is-done{background:var(--ak-send-ok);box-shadow:0 0 0 6px #22c55e2e,0 14px 34px -12px #22c55ecc}.ak-btn-send.is-done .ak-btn-send__idle{opacity:0}.ak-btn-send.is-done .ak-btn-send__check{opacity:1;animation:ak-send-pop .45s var(--ak-send-spring)}.ak-btn-send.is-done .ak-btn-send__check path{animation:ak-send-draw .4s .1s var(--ak-send-ease) forwards}@keyframes ak-send-rot{to{transform:rotate(360deg)}}@keyframes ak-send-draw{to{stroke-dashoffset:0}}@keyframes ak-send-pop{0%{transform:scale(.4)}}@media(prefers-reduced-motion:reduce){.ak-btn-send,.ak-btn-send *{transition-duration:.01ms!important;animation-duration:.01ms!important}.ak-btn-send.is-sending .ak-btn-send__spin{animation:ak-send-rot 1.6s linear infinite!important}}.ak-btn-send-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style></head>
+<body>
+<div class="ak-btn-send-wrap">
+<button class="ak-btn-send" type="button" aria-label="Envoyer le message">
+<span class="ak-btn-send__idle">
+Envoyer
+<svg class="ak-btn-send__plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>
+</span>
+<span class="ak-btn-send__spin" aria-hidden="true"></span>
+<svg class="ak-btn-send__check" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+</button>
+<span class="ak-btn-send-hint" aria-hidden="true">Cliquez pour tester</span>
+<span class="ak-btn-send-sr" role="status" aria-live="polite"></span>
+</div><script>(function(){var btn=document.querySelector(".ak-btn-send"),live=document.querySelector(".ak-btn-send-sr");if(btn){var busy=!1;btn.addEventListener("click",function(){busy||(busy=!0,btn.setAttribute("aria-busy","true"),btn.classList.add("is-sending"),live.textContent="Envoi en cours\u2026",setTimeout(function(){btn.classList.replace("is-sending","is-done"),btn.removeAttribute("aria-busy"),btn.setAttribute("aria-label","Message envoy\xE9"),live.textContent="Message envoy\xE9 avec succ\xE8s",setTimeout(function(){btn.classList.remove("is-done"),btn.setAttribute("aria-label","Envoyer le message"),live.textContent="",busy=!1},2200)},1400))})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un bouton pilule sombre #18181b (largeur fluide 190→240px, hauteur 56→70px, texte #fafafa 600) avec « Envoyer » et un avion en papier violet #8b5cf6. Au clic : l'avion s'envole en haut à droite, le libellé glisse et s'efface, le bouton se rétracte en cercle (.5 s cubic-bezier(.65,0,.35,1)) et un anneau de chargement violet tourne (.8 s). Après 1,4 s (à remplacer par la vraie requête), le cercle devient vert #22c55e avec halo, une coche blanche apparaît avec un pop élastique cubic-bezier(.34,1.56,.64,1) et se trace via stroke-dashoffset (.4 s). Retour à l'état initial après 2,2 s. Clics ignorés pendant le cycle, aria-busy, aria-label mis à jour et région aria-live polite (« Envoi en cours… » puis « Message envoyé avec succès »). Survol : -2px, avion incliné. Préfixe .ak-btn-send. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

@@ -1,0 +1,51 @@
+# AK DESIGN — COMPOSANT : Panneaux redimensionnables
+# id : AlphaKorner/spaceui-resizable
+# catégorie : conteneurs
+# description : Panneaux redimensionnables par glisser-déposer sur une poignée, en orientation horizontale ou verticale, sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resizable — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-rz-group{display:flex;width:100%;height:280px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--card)}.su-rz-group[data-orientation=vertical]{flex-direction:column}.su-rz-panel{overflow:auto;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;padding:16px;font-size:13px;color:var(--muted-foreground);background:var(--muted)}.su-rz-handle{position:relative;flex:0 0 auto;background:var(--border);outline:none;z-index:1}.su-rz-group[data-orientation=horizontal]>.su-rz-handle{width:1px;cursor:col-resize}.su-rz-group[data-orientation=vertical]>.su-rz-handle{height:1px;cursor:row-resize}.su-rz-handle:hover,.su-rz-handle:focus-visible{background:var(--ring)}.su-rz-handle-grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:14px;height:22px;border-radius:5px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;gap:2px}.su-rz-group[data-orientation=vertical]>.su-rz-handle .su-rz-handle-grip{transform:translate(-50%,-50%) rotate(90deg)}.su-rz-handle-grip span{width:2px;height:10px;border-radius:2px;background:var(--muted-foreground)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Resizable</h1>
+<p>Port HTML/CSS/JS autonome de panneaux redimensionnables par glisser-déposer sur une poignée, en orientation horizontale ou verticale, sans dépendance (remplace <code>react-resizable-panels</code>).</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Orientation</label>
+<select id="rz-orientation">
+<option value="horizontal" selected>horizontal</option>
+<option value="vertical">vertical</option>
+</select>
+</div>
+</div>
+<div class="reui-panel" style="padding:0;">
+<div class="su-rz-group" id="rz-group" data-orientation="horizontal">
+<div class="su-rz-panel" id="rz-p1" style="flex:0 0 30%;">Panneau 1 (30%)</div>
+<div class="su-rz-handle" id="rz-h1" tabindex="0" role="separator" aria-label="Redimensionner"><span class="su-rz-handle-grip"><span></span><span></span></span></div>
+<div class="su-rz-panel" id="rz-p2" style="flex:1 1 40%;background:var(--card);">Panneau 2 (40%)</div>
+<div class="su-rz-handle" id="rz-h2" tabindex="0" role="separator" aria-label="Redimensionner"><span class="su-rz-handle-grip"><span></span><span></span></span></div>
+<div class="su-rz-panel" id="rz-p3" style="flex:0 0 30%;">Panneau 3 (30%)</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var group=document.getElementById("rz-group"),orientationCtl=document.getElementById("rz-orientation"),p1=document.getElementById("rz-p1"),p2=document.getElementById("rz-p2"),p3=document.getElementById("rz-p3"),panels=[p1,p2,p3];function getSizes(){return panels.map(function(p){return parseFloat(p.style.flexBasis||p.style.flexGrow||"33.33")})}function setupHandle(handle,leftPanel,rightPanel){var dragging=!1,startPos=0,startLeftPct=0,startRightPct=0,containerSize=1;function isVertical(){return group.getAttribute("data-orientation")==="vertical"}function pct(el){var basis=el.style.flexBasis||"";return parseFloat(basis)||el.getBoundingClientRect()[isVertical()?"height":"width"]/containerSize*100}handle.addEventListener("pointerdown",function(e){dragging=!0,handle.setPointerCapture(e.pointerId);var rect=group.getBoundingClientRect();containerSize=isVertical()?rect.height:rect.width,startPos=isVertical()?e.clientY:e.clientX,startLeftPct=pct(leftPanel),startRightPct=pct(rightPanel)}),handle.addEventListener("pointermove",function(e){if(dragging){var pos=isVertical()?e.clientY:e.clientX,deltaPct=(pos-startPos)/containerSize*100,newLeft=Math.max(8,Math.min(startLeftPct+startRightPct-8,startLeftPct+deltaPct)),newRight=startLeftPct+startRightPct-newLeft;leftPanel.style.flex="0 0 "+newLeft+"%",rightPanel.style.flex="0 0 "+newRight+"%"}});function up(e){if(dragging){dragging=!1;try{handle.releasePointerCapture(e.pointerId)}catch{}}}handle.addEventListener("pointerup",up),handle.addEventListener("pointercancel",up),handle.addEventListener("keydown",function(e){var step=2,rect=group.getBoundingClientRect();containerSize=isVertical()?rect.height:rect.width;var leftPct=pct(leftPanel),rightPct=pct(rightPanel),forwardKey=isVertical()?"ArrowDown":"ArrowRight",backwardKey=isVertical()?"ArrowUp":"ArrowLeft";if(e.key===forwardKey){e.preventDefault();var nl=Math.min(leftPct+rightPct-8,leftPct+step);leftPanel.style.flex="0 0 "+nl+"%",rightPanel.style.flex="0 0 "+(leftPct+rightPct-nl)+"%"}else if(e.key===backwardKey){e.preventDefault();var nl2=Math.max(8,leftPct-step);leftPanel.style.flex="0 0 "+nl2+"%",rightPanel.style.flex="0 0 "+(leftPct+rightPct-nl2)+"%"}})}setupHandle(document.getElementById("rz-h1"),p1,p2),setupHandle(document.getElementById("rz-h2"),p2,p3),orientationCtl.addEventListener("change",function(){group.setAttribute("data-orientation",orientationCtl.value),panels.forEach(function(p){p.style.flex=""}),p1.style.flex="0 0 30%",p2.style.flex="1 1 40%",p3.style.flex="0 0 30%"})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un système de panneaux redimensionnables autonome en HTML/CSS/JS vanilla, sans dépendance (remplace `react-resizable-panels`) : un conteneur flex contenant plusieurs panneaux séparés par des poignées fines, chaque poignée permettant de glisser au pointeur pour redistribuer la taille (en pourcentage, via `flex-basis`) entre le panneau à gauche/au-dessus et celui à droite/en dessous, avec une taille minimale garantie pour chaque panneau. Les poignées doivent aussi être pilotables au clavier (flèches, avec pas de quelques pourcents) une fois focalisées, et afficher une petite prise visuelle (grip) au centre qui pivote selon l'orientation. Prévoit un sélecteur pour basculer toute la disposition entre horizontal et vertical, en réinitialisant les tailles. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

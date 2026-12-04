@@ -1,0 +1,359 @@
+# AK DESIGN — COMPOSANT : Checkbox
+# id : AlphaKorner/reui-checkbox
+# catégorie : formulaires
+# description : Case à cocher personnalisée avec formes (carré/rond), tailles, couleurs sémantiques, état indéterminé, et compositions (groupes, cartes, arborescence).
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReUI — Checkbox</title><style>
+:root{
+  --radius:.625rem;--radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);
+  --background:oklch(1 0 0);--foreground:oklch(.145 0 0);
+  --card:oklch(1 0 0);--card-foreground:oklch(.145 0 0);
+  --popover:oklch(1 0 0);--popover-foreground:oklch(.145 0 0);
+  --primary:oklch(.205 0 0);--primary-foreground:oklch(.985 0 0);
+  --secondary:oklch(.97 0 0);--secondary-foreground:oklch(.205 0 0);
+  --muted:oklch(.97 0 0);--muted-foreground:oklch(.556 0 0);
+  --accent:oklch(.97 0 0);--accent-foreground:oklch(.205 0 0);
+  --destructive:oklch(.577 .245 27.325);--destructive-foreground:#991b1b;
+  --success:#10b981;--success-foreground:#065f46;
+  --info:#8b5cf6;--info-foreground:#4c1d95;
+  --warning:#eab308;--warning-foreground:#713f12;
+  --border:oklch(.922 0 0);--input:oklch(.922 0 0);--ring:oklch(.708 0 0);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --background:oklch(.145 0 0);--foreground:oklch(.985 0 0);
+    --card:oklch(.205 0 0);--card-foreground:oklch(.985 0 0);
+    --popover:oklch(.269 0 0);--popover-foreground:oklch(.985 0 0);
+    --primary:oklch(.922 0 0);--primary-foreground:oklch(.205 0 0);
+    --secondary:oklch(.269 0 0);--secondary-foreground:oklch(.985 0 0);
+    --muted:oklch(.269 0 0);--muted-foreground:oklch(.708 0 0);
+    --accent:oklch(.371 0 0);--accent-foreground:oklch(.985 0 0);
+    --destructive:oklch(.704 .191 22.216);--destructive-foreground:#fca5a5;
+    --success:#34d399;--success-foreground:#a7f3d0;
+    --info:#a78bfa;--info-foreground:#ddd6fe;
+    --warning:#facc15;--warning-foreground:#fef08a;
+    --border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0);
+  }
+}
+:root[data-theme="dark"]{
+  --background:oklch(.145 0 0);--foreground:oklch(.985 0 0);
+  --card:oklch(.205 0 0);--card-foreground:oklch(.985 0 0);
+  --popover:oklch(.269 0 0);--popover-foreground:oklch(.985 0 0);
+  --primary:oklch(.922 0 0);--primary-foreground:oklch(.205 0 0);
+  --secondary:oklch(.269 0 0);--secondary-foreground:oklch(.985 0 0);
+  --muted:oklch(.269 0 0);--muted-foreground:oklch(.708 0 0);
+  --accent:oklch(.371 0 0);--accent-foreground:oklch(.985 0 0);
+  --destructive:oklch(.704 .191 22.216);--destructive-foreground:#fca5a5;
+  --success:#34d399;--success-foreground:#a7f3d0;
+  --info:#a78bfa;--info-foreground:#ddd6fe;
+  --warning:#facc15;--warning-foreground:#fef08a;
+  --border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.reui-shell{max-width:1080px;margin:0 auto;padding:36px 20px 90px}
+.reui-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.reui-header h1{font-size:22px;font-weight:600;margin:0 0 6px}
+.reui-header p{margin:0;color:var(--muted-foreground);font-size:13px;max-width:560px}
+.reui-theme-btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:var(--radius-md);height:32px;padding:0 12px;font-size:12.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.reui-theme-btn:hover{background:var(--accent)}
+h2.reui-h2{font-size:14px;font-weight:600;margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border);letter-spacing:.01em}
+.reui-panel{display:flex;flex-wrap:wrap;gap:20px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);margin-bottom:16px}
+.reui-field{display:flex;flex-direction:column;gap:6px;min-width:120px}
+.reui-field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}
+.reui-field select,.reui-field input[type=text]{height:28px;border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:var(--radius-sm);padding:0 8px;font-size:12.5px;font-family:inherit}
+.reui-seg{display:inline-flex;border:1px solid var(--input);border-radius:var(--radius-sm);overflow:hidden}
+.reui-seg button{border:0;background:var(--background);color:var(--foreground);font-size:12px;padding:5px 10px;cursor:pointer;border-right:1px solid var(--input)}
+.reui-seg button:last-child{border-right:0}
+.reui-seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}
+.reui-stage{min-height:140px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--border);border-radius:var(--radius-lg);background:repeating-linear-gradient(45deg,transparent,transparent 10px,color-mix(in oklch,var(--foreground) 3%,transparent) 10px,color-mix(in oklch,var(--foreground) 3%,transparent) 20px);padding:30px}
+.reui-code{margin-top:14px;background:var(--popover);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted-foreground);overflow-x:auto;white-space:pre}
+.reui-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.reui-card{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:16px;display:flex;flex-direction:column;gap:10px}
+.reui-card h3{font-size:12.5px;font-weight:600;margin:0}
+.reui-card p.desc{margin:0;color:var(--muted-foreground);font-size:11.5px}
+.reui-card .body{flex:1;display:flex;flex-direction:column;gap:8px;justify-content:center}
+
+/* === Checkbox base === */
+.reui-checkbox-row{display:flex;align-items:flex-start;gap:8px}
+.reui-checkbox-wrap{position:relative;display:inline-flex;flex:none}
+.reui-checkbox-wrap input[type=checkbox]{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.reui-checkbox{
+  --size:16px;width:var(--size);height:var(--size);border-radius:4px;border:1px solid var(--input);
+  background:color-mix(in oklch,var(--input) 30%,transparent);display:flex;align-items:center;justify-content:center;
+  transition:background-color .12s,border-color .12s,box-shadow .12s;flex:none;
+}
+.reui-checkbox svg{width:11px;height:11px;color:var(--primary-foreground);opacity:0;transform:scale(.6);transition:opacity .1s,transform .12s}
+.reui-checkbox-wrap input:checked + .reui-checkbox,
+.reui-checkbox-wrap input:indeterminate + .reui-checkbox{background:var(--cb-color,var(--primary));border-color:var(--cb-color,var(--primary))}
+.reui-checkbox-wrap input:checked + .reui-checkbox svg.i-check,
+.reui-checkbox-wrap input:indeterminate + .reui-checkbox svg.i-indeterminate{opacity:1;transform:scale(1)}
+.reui-checkbox-wrap input:not(:checked) + .reui-checkbox svg.i-check,
+.reui-checkbox-wrap input:not(:indeterminate) + .reui-checkbox svg.i-indeterminate{opacity:0}
+.reui-checkbox-wrap input:focus-visible + .reui-checkbox{border-color:var(--ring);box-shadow:0 0 0 2px color-mix(in oklch,var(--ring) 30%,transparent)}
+.reui-checkbox-wrap input:disabled + .reui-checkbox{opacity:.5;cursor:not-allowed}
+.reui-checkbox-wrap input:disabled{cursor:not-allowed}
+.reui-checkbox-wrap[data-invalid=true] .reui-checkbox{border-color:var(--destructive);box-shadow:0 0 0 2px color-mix(in oklch,var(--destructive) 20%,transparent)}
+.reui-checkbox-wrap[data-shape=circle] .reui-checkbox{border-radius:999px}
+.reui-checkbox-wrap[data-size=sm] .reui-checkbox{--size:14px}
+.reui-checkbox-wrap[data-size=lg] .reui-checkbox{--size:20px}
+.reui-checkbox-wrap[data-size=lg] .reui-checkbox svg{width:13px;height:13px}
+.reui-checkbox-label{font-size:12.5px;color:var(--foreground);cursor:pointer;user-select:none}
+.reui-checkbox-desc{font-size:11.5px;color:var(--muted-foreground);margin-top:1px}
+.reui-checkbox-textwrap{display:flex;flex-direction:column}
+
+/* card-style checkbox */
+.reui-cbcard{border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:border-color .12s,background .12s;background:var(--background)}
+.reui-cbcard:hover{background:var(--accent)}
+.reui-cbcard.checked{border-color:var(--cb-color,var(--primary));background:color-mix(in oklch,var(--cb-color,var(--primary)) 8%,transparent)}
+.reui-cbcard .icon{width:28px;height:28px;border-radius:var(--radius-sm);background:var(--muted);display:flex;align-items:center;justify-content:center;flex:none;color:var(--muted-foreground)}
+.reui-cbcard .icon svg{width:15px;height:15px}
+.reui-cbcard .meta{flex:1;display:flex;flex-direction:column;min-width:0}
+.reui-cbcard .meta b{font-size:12px;font-weight:600}
+.reui-cbcard .meta span{font-size:11px;color:var(--muted-foreground)}
+.reui-badge{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:600;background:var(--muted);color:var(--muted-foreground)}
+.reui-avatar{width:26px;height:26px;border-radius:999px;background:var(--muted);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--muted-foreground);flex:none}
+.reui-tooltip-wrap{position:relative;display:inline-flex}
+.reui-tooltip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%) translateY(2px);background:var(--foreground);color:var(--background);font-size:11px;padding:4px 7px;border-radius:5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s,transform .12s}
+.reui-tooltip-wrap:hover .reui-tooltip,.reui-tooltip-wrap:focus-within .reui-tooltip{opacity:1;transform:translateX(-50%) translateY(0)}
+.reui-info-ic{width:13px;height:13px;color:var(--muted-foreground);cursor:help}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* ===== Copie par variante (convention akdesign) ===== */
+.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;}
+.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:40px;}
+.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);}
+.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;}
+.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.reui-variant-copy-btn:hover{background:var(--muted);}
+.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a;}
+</style></head>
+<body>
+<div class="reui-shell">
+<div class="reui-header">
+<div>
+<h1>Checkbox</h1>
+<p>Port HTML/CSS/JS autonome du composant Checkbox ReUI (Base UI). Sélecteur de variantes en direct + compositions notables des démos officielles.</p>
+</div>
+<button class="reui-theme-btn" id="themeBtn" type="button">🌙 Thème</button>
+</div>
+<h2 class="reui-h2">Configurateur — toutes les variantes</h2>
+<div class="reui-panel">
+<div class="reui-field">
+<label>Forme</label>
+<div class="reui-seg" id="segShape">
+<button aria-pressed="true" data-v="square">Carré</button>
+<button aria-pressed="false" data-v="circle">Cercle</button>
+</div>
+</div>
+<div class="reui-field">
+<label>Taille</label>
+<div class="reui-seg" id="segSize">
+<button data-v="sm">Sm</button>
+<button aria-pressed="true" data-v="default">Default</button>
+<button data-v="lg">Lg</button>
+</div>
+</div>
+<div class="reui-field">
+<label>Couleur</label>
+<select id="selColor">
+<option value="var(--primary)">Primary (défaut)</option>
+<option value="var(--success)">Success</option>
+<option value="var(--warning)">Warning</option>
+<option value="var(--destructive)">Destructive</option>
+<option value="var(--info)">Info</option>
+</select>
+</div>
+<div class="reui-field">
+<label>État</label>
+<div class="reui-seg" id="segState">
+<button aria-pressed="true" data-v="unchecked">Vide</button>
+<button data-v="checked">Cochée</button>
+<button data-v="indeterminate">Indéterminée</button>
+</div>
+</div>
+<div class="reui-field">
+<label>Modificateurs</label>
+<div class="reui-seg" id="segMods">
+<button data-v="disabled">Disabled</button>
+<button data-v="invalid">Invalid</button>
+</div>
+</div>
+</div>
+<div class="reui-stage">
+<div class="reui-checkbox-row">
+<label class="reui-checkbox-wrap" id="liveWrap" data-shape="square" data-size="default">
+<input type="checkbox" id="liveInput">
+<span class="reui-checkbox" id="liveBox">
+<svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+<svg class="i-indeterminate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="position:absolute;opacity:0"><path d="M5 12h14"/></svg>
+</span>
+</label>
+<label class="reui-checkbox-label" for="liveInput" id="liveLabel">J'accepte les conditions générales</label>
+</div>
+</div>
+<div class="reui-code" id="codeOut"></div>
+<h2 class="reui-h2">Cas d'usage notables</h2>
+<p style="color:var(--muted-foreground);font-size:12px;margin:-8px 0 14px;">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid" id="cardsGrid">
+<div class="reui-card reui-variant-block" data-variant-name="Libellé + description">
+<h3>Libellé + description</h3>
+<p class="desc">c-checkbox-5 · texte secondaire sous le label</p>
+<div class="body reui-variant-demo">
+<div class="reui-checkbox-row">
+<label class="reui-checkbox-wrap" data-shape="square" data-size="default"><input type="checkbox" class="js-cb" checked><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+<div class="reui-checkbox-textwrap">
+<span class="reui-checkbox-label">Notifications e-mail</span>
+<span class="reui-checkbox-desc">Recevez un résumé hebdomadaire de l'activité.</span>
+</div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Libellé + description</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Colorée + Cercle">
+<h3>Colorée + Cercle</h3>
+<p class="desc">c-checkbox-6 / c-checkbox-7</p>
+<div class="body reui-variant-demo">
+<div class="reui-checkbox-row">
+<label class="reui-checkbox-wrap" data-shape="circle" data-size="default" style="--cb-color:var(--success)"><input type="checkbox" class="js-cb" checked><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+<span class="reui-checkbox-label">Tâche terminée</span>
+</div>
+<div class="reui-checkbox-row">
+<label class="reui-checkbox-wrap" data-shape="square" data-size="default" style="--cb-color:var(--info)"><input type="checkbox" class="js-cb" checked><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+<span class="reui-checkbox-label">Étape validée</span>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Colorée + cercle</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Groupe simple">
+<h3>Groupe simple</h3>
+<p class="desc">c-checkbox-8 · sélection multiple + compteur</p>
+<div class="body reui-variant-demo" id="groupSimple">
+<div class="reui-checkbox-row"><label class="reui-checkbox-wrap" data-size="default"><input type="checkbox" class="js-group" checked><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label><span class="reui-checkbox-label">Lundi</span></div>
+<div class="reui-checkbox-row"><label class="reui-checkbox-wrap" data-size="default"><input type="checkbox" class="js-group"><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label><span class="reui-checkbox-label">Mardi</span></div>
+<div class="reui-checkbox-row"><label class="reui-checkbox-wrap" data-size="default"><input type="checkbox" class="js-group" checked><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label><span class="reui-checkbox-label">Mercredi</span></div>
+<p style="margin:4px 0 0;font-size:11px;color:var(--muted-foreground)"><span id="groupCount">2</span> jour(s) sélectionné(s)</p>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Groupe simple</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Carte checkbox avec icône">
+<h3>Carte checkbox avec icône</h3>
+<p class="desc">c-checkbox-11 / 12 · cartes cliquables</p>
+<div class="body reui-variant-demo" id="cardGroup">
+<label class="reui-cbcard checked" data-color="var(--primary)">
+<input type="checkbox" class="js-cardcb" checked style="position:absolute;opacity:0">
+<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span>
+<span class="meta"><b>Facturation mensuelle</b><span>Prélevé le 1er du mois</span></span>
+</label>
+<label class="reui-cbcard" data-color="var(--info)">
+<input type="checkbox" class="js-cardcb" style="position:absolute;opacity:0">
+<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 4-8"/></svg></span>
+<span class="meta"><b>Rapport hebdomadaire</b><span>Chaque lundi à 8h</span></span>
+</label>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Carte + icône</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Carte + avatar">
+<h3>Carte + avatar</h3>
+<p class="desc">c-checkbox-15 · sélection d'assigné</p>
+<div class="body reui-variant-demo">
+<label class="reui-cbcard checked" style="--cb-color:var(--primary)">
+<input type="checkbox" class="js-cardcb" checked style="position:absolute;opacity:0">
+<span class="reui-avatar">BJ</span>
+<span class="meta"><b>Brice Jacotet</b><span>Développeur principal</span></span>
+</label>
+<label class="reui-cbcard" style="--cb-color:var(--primary);margin-top:8px">
+<input type="checkbox" class="js-cardcb" style="position:absolute;opacity:0">
+<span class="reui-avatar">YB</span>
+<span class="meta"><b>Yanis BGH</b><span>Coach sportif</span></span>
+</label>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Carte + avatar</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Groupe imbriqué">
+<h3>Groupe imbriqué</h3>
+<p class="desc">c-checkbox-16 · parent indéterminé</p>
+<div class="body reui-variant-demo" id="nestedGroup">
+<div class="reui-checkbox-row"><label class="reui-checkbox-wrap" data-size="default"><input type="checkbox" id="nestParent"><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label><span class="reui-checkbox-label" style="font-weight:600">Tous les modules</span></div>
+<div style="margin-left:22px;display:flex;flex-direction:column;gap:6px">
+<div class="reui-checkbox-row"><label class="reui-checkbox-wrap" data-size="sm"><input type="checkbox" class="nestChild" checked><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label><span class="reui-checkbox-label">Facturation</span></div>
+<div class="reui-checkbox-row"><label class="reui-checkbox-wrap" data-size="sm"><input type="checkbox" class="nestChild"><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label><span class="reui-checkbox-label">Stock</span></div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Groupe imbriqué</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Label + info-bulle">
+<h3>Label + info-bulle</h3>
+<p class="desc">c-checkbox-18 / 20 · tooltip d'aide</p>
+<div class="body reui-variant-demo">
+<div class="reui-checkbox-row">
+<label class="reui-checkbox-wrap" data-size="default"><input type="checkbox" class="js-cb"><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+<span class="reui-checkbox-label">Mode strict</span>
+<span class="reui-tooltip-wrap" tabindex="0">
+<svg class="reui-info-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+<span class="reui-tooltip" role="tooltip">Applique une validation renforcée</span>
+</span>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Info-bulle</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Groupe avec badge">
+<h3>Groupe avec badge</h3>
+<p class="desc">c-checkbox-19 · badge "Nouveau"</p>
+<div class="body reui-variant-demo">
+<div class="reui-checkbox-row">
+<label class="reui-checkbox-wrap" data-size="default"><input type="checkbox" class="js-cb" checked><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+<span class="reui-checkbox-label">Recherche IA</span>
+<span class="reui-badge">Nouveau</span>
+</div>
+<div class="reui-checkbox-row">
+<label class="reui-checkbox-wrap" data-size="default"><input type="checkbox" class="js-cb"><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+<span class="reui-checkbox-label">Export CSV</span>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Avec badge</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Groupe inline horizontal">
+<h3>Groupe inline horizontal</h3>
+<p class="desc">c-checkbox-21</p>
+<div class="body reui-variant-demo" style="flex-direction:row;flex-wrap:wrap;gap:14px">
+<div class="reui-checkbox-row"><label class="reui-checkbox-wrap" data-size="sm"><input type="checkbox" class="js-cb" checked><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label><span class="reui-checkbox-label">Wifi</span></div>
+<div class="reui-checkbox-row"><label class="reui-checkbox-wrap" data-size="sm"><input type="checkbox" class="js-cb"><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label><span class="reui-checkbox-label">Parking</span></div>
+<div class="reui-checkbox-row"><label class="reui-checkbox-wrap" data-size="sm"><input type="checkbox" class="js-cb" checked><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label><span class="reui-checkbox-label">Terrasse</span></div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Inline horizontal</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Disabled / Invalid">
+<h3>Disabled / Invalid</h3>
+<p class="desc">c-checkbox-2 / c-checkbox-3</p>
+<div class="body reui-variant-demo">
+<div class="reui-checkbox-row"><label class="reui-checkbox-wrap" data-size="default"><input type="checkbox" checked disabled><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label><span class="reui-checkbox-label" style="opacity:.5">Champ verrouillé</span></div>
+<div class="reui-checkbox-row"><label class="reui-checkbox-wrap" data-size="default" data-invalid="true"><input type="checkbox"><span class="reui-checkbox"><svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></label><span class="reui-checkbox-label">Champ requis</span></div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Disabled / Invalid</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div><script>(function(){"use strict";var wrap=document.getElementById("liveWrap"),input=document.getElementById("liveInput"),code=document.getElementById("codeOut"),state={shape:"square",size:"default",color:"var(--primary)",status:"unchecked",mods:new Set};function bindSeg(id,key,map){var seg=document.getElementById(id);seg.querySelectorAll("button").forEach(function(btn){btn.addEventListener("click",function(){seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed","false")}),btn.setAttribute("aria-pressed","true"),state[key]=btn.dataset.v,render()})})}bindSeg("segShape","shape"),bindSeg("segSize","size"),bindSeg("segState","status"),document.getElementById("selColor").addEventListener("change",function(e){state.color=e.target.value,render()});var modsSeg=document.getElementById("segMods");modsSeg.querySelectorAll("button").forEach(function(btn){btn.addEventListener("click",function(){var pressed=btn.getAttribute("aria-pressed")==="true";btn.setAttribute("aria-pressed",pressed?"false":"true"),pressed?state.mods.delete(btn.dataset.v):state.mods.add(btn.dataset.v),render()})});function render(){wrap.dataset.shape=state.shape,wrap.dataset.size=state.size,wrap.style.setProperty("--cb-color",state.color),input.checked=state.status==="checked",input.indeterminate=state.status==="indeterminate",input.disabled=state.mods.has("disabled"),wrap.dataset.invalid=state.mods.has("invalid")?"true":"false";var attrs=[];state.shape!=="square"&&attrs.push('shape="circle"'),state.size!=="default"&&attrs.push('size="'+state.size+'"'),state.color!=="var(--primary)"&&attrs.push('style="--cb-color:'+state.color+'"'),state.status==="checked"&&attrs.push("checked"),state.status==="indeterminate"&&attrs.push("indeterminate"),state.mods.has("disabled")&&attrs.push("disabled"),state.mods.has("invalid")&&attrs.push('aria-invalid="true"'),code.textContent="<Checkbox "+attrs.join(" ")+" />"}input.addEventListener("change",function(){state.status=input.checked?"checked":"unchecked",document.getElementById("segState").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===state.status?"true":"false")}),render()}),render(),document.querySelectorAll(".js-cb").forEach(function(cb){});var groupBoxes=document.querySelectorAll(".js-group"),counter=document.getElementById("groupCount");function updateCount(){counter.textContent=document.querySelectorAll(".js-group:checked").length}groupBoxes.forEach(function(b){b.addEventListener("change",updateCount)}),document.querySelectorAll(".js-cardcb").forEach(function(cb){cb.addEventListener("change",function(){cb.closest(".reui-cbcard").classList.toggle("checked",cb.checked)})});var nestParent=document.getElementById("nestParent"),nestChildren=document.querySelectorAll(".nestChild");function syncParent(){var checked=0;nestChildren.forEach(function(c){c.checked&&checked++}),nestParent.indeterminate=checked>0&&checked<nestChildren.length,nestParent.checked=checked===nestChildren.length}nestChildren.forEach(function(c){c.addEventListener("change",syncParent)}),nestParent.addEventListener("change",function(){nestChildren.forEach(function(c){c.checked=nestParent.checked}),nestParent.indeterminate=!1}),syncParent();var themeBtn=document.getElementById("themeBtn");try{var saved=localStorage.getItem("reui-theme");saved&&(document.documentElement.setAttribute("data-theme",saved),themeBtn.textContent=saved==="dark"?"\u2600\uFE0F Th\xE8me":"\u{1F319} Th\xE8me")}catch{}themeBtn.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme"),next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next),themeBtn.textContent=next==="dark"?"\u2600\uFE0F Th\xE8me":"\u{1F319} Th\xE8me";try{localStorage.setItem("reui-theme",next)}catch{}});var VARIANT_WIRING_JS='(function(){"use strict";var groupBoxes=document.querySelectorAll(".js-group"),counter=document.getElementById("groupCount");if(groupBoxes.length&&counter){function updateCount(){counter.textContent=document.querySelectorAll(".js-group:checked").length;}groupBoxes.forEach(function(b){b.addEventListener("change",updateCount);});}document.querySelectorAll(".js-cardcb").forEach(function(cb){cb.addEventListener("change",function(){cb.closest(".reui-cbcard").classList.toggle("checked",cb.checked);});});var nestParent=document.getElementById("nestParent"),nestChildren=document.querySelectorAll(".nestChild");if(nestParent&&nestChildren.length){function syncParent(){var c=0;nestChildren.forEach(function(x){if(x.checked)c++;});nestParent.indeterminate=c>0&&c<nestChildren.length;nestParent.checked=c===nestChildren.length;}nestChildren.forEach(function(c){c.addEventListener("change",syncParent);});nestParent.addEventListener("change",function(){nestChildren.forEach(function(c){c.checked=nestParent.checked;});nestParent.indeterminate=false;});syncParent();}})();';function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font);">
+`+innerHtml+`
+<script>`+VARIANT_WIRING_JS+`<\/script>
+</body>
+</html>`}document.querySelectorAll("#cardsGrid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code2=srcEl.textContent.trim();akxCopyToClipboard(code2,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Composant Checkbox : case à cocher stylée inspirée de reui.io, avec configurateur live pour la forme (carré/rond), la taille (sm/default/lg), la couleur sémantique (primary/success/warning/destructive/info) et l'état (non cochée/cochée/indéterminée), plus les modificateurs disabled et invalid. Galerie de cas notables : case avec label et description, groupe simple avec compteur en direct, carte à cocher avec icône, carte avec avatar, groupe parent/enfant indéterminé imbriqué, info-bulle, groupe de badges, groupe horizontal en ligne, paire désactivée/invalide. Basé sur un <input type="checkbox"> natif stylé, sans dépendance. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

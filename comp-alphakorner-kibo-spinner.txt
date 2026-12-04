@@ -1,0 +1,90 @@
+# AK DESIGN — COMPOSANT : Spinner
+# id : AlphaKorner/kibo-spinner
+# catégorie : loaders
+# description : Galerie de 7 variantes de loaders/spinners (throbber, pinwheel, cercle rempli, points, anneau, barres, infini) avec sélecteur de taille et de couleur.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spinner — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select,.reui-control input[type=color]{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kib-sp-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:820px){.kib-sp-gallery{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.kib-sp-gallery{grid-template-columns:1fr}}.kib-sp-cell{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 10px;border:1px solid var(--border);border-radius:12px;background:var(--card)}.kib-sp-cell span{font-size:11.5px;color:var(--muted-foreground);font-family:ui-monospace,monospace}.kib-sp-icon{display:inline-flex;color:var(--foreground)}@keyframes kib-spin{to{transform:rotate(360deg)}}.kib-sp-throbber,.kib-sp-pinwheel,.kib-sp-circle-filled .kib-sp-cf-fg,.kib-sp-circle-filled .kib-sp-cf-bg{animation:kib-spin 1s linear infinite}.kib-sp-circle-filled{position:relative;display:inline-block}.kib-sp-circle-filled .kib-sp-cf-bg{position:absolute;inset:0;opacity:.2;transform:rotate(180deg)}.kib-sp-live{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.reui-variant-block{border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:0;background:var(--card)}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:80px;padding:12px}.reui-variant-footer{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11.5px;font-weight:600;color:var(--muted-foreground);font-family:ui-monospace,monospace}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;width:100%}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Spinner</h1>
+<p>Port HTML/CSS/JS autonome de <code>kibo-ui/spinner</code> — 7 variantes de loaders, avec sélecteur de taille et de couleur.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Variante</label>
+<select id="kib-ctl-variant">
+<option value="default" selected>default</option>
+<option value="throbber">throbber</option>
+<option value="pinwheel">pinwheel</option>
+<option value="circle-filled">circle-filled</option>
+<option value="ellipsis">ellipsis</option>
+<option value="ring">ring</option>
+<option value="bars">bars</option>
+<option value="infinite">infinite</option>
+</select>
+</div>
+<div class="reui-control"><label>Taille</label>
+<select id="kib-ctl-size">
+<option value="16">16px</option>
+<option value="24" selected>24px</option>
+<option value="32">32px</option>
+<option value="48">48px</option>
+</select>
+</div>
+<div class="reui-control"><label>Couleur</label>
+<input type="color" id="kib-ctl-color" value="#2563eb">
+</div>
+</div>
+<div class="reui-panel kib-sp-live" id="kib-sp-live"></div>
+</div>
+<div class="reui-section">
+<h2>Toutes les variantes</h2>
+<p class="reui-section-desc">Galerie des 7 loaders disponibles, taille 28px.</p>
+<div class="kib-sp-gallery" id="kib-sp-gallery"></div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-panel" style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
+<div style="display:flex;align-items:center;gap:8px;"><span class="kib-sp-icon" data-variant="circle-filled" data-size="18"></span> Chargement des données…</div>
+<button style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:8px;border:1px solid transparent;background:var(--primary);color:var(--primary-foreground);font-size:13.5px;font-family:var(--font);cursor:pointer;"><span class="kib-sp-icon" data-variant="throbber" data-size="15"></span> Enregistrement…</button>
+</div>
+</div>
+</div><script>(function(){"use strict";var VARIANTS=["default","throbber","pinwheel","circle-filled","ellipsis","ring","bars","infinite"];function svgOpen(size,extra){return'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" '+(extra||"")+">"}function iconMarkup(variant,size,color){switch(size=size||24,color=color||"currentColor",variant){case"throbber":return'<span class="kib-sp-throbber" style="display:inline-flex;color:'+color+';">'+svgOpen(size)+'<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></span>';case"pinwheel":return'<span class="kib-sp-pinwheel" style="display:inline-flex;color:'+color+';">'+svgOpen(size)+'<path d="M12 12 4 7a8 8 0 0 1 8-2Zm0 0 8-5a8 8 0 0 1-2 8Zm0 0 5 8a8 8 0 0 1-8 2Zm0 0-8 5a8 8 0 0 1 2-8Z" fill="currentColor" opacity=".85"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg></span>';case"circle-filled":return'<span class="kib-sp-circle-filled" style="width:'+size+"px;height:"+size+"px;color:"+color+';"><span class="kib-sp-cf-bg" style="position:absolute;inset:0;">'+svgOpen(size)+'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="30 26" stroke-linecap="round"/></svg></span><span class="kib-sp-cf-fg" style="position:relative;display:block;">'+svgOpen(size)+'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="30 26" stroke-linecap="round"/></svg></span></span>';case"ellipsis":return'<span style="display:inline-flex;color:'+color+';">'+svgOpen(size)+'<circle cx="4" cy="12" r="2" fill="currentColor"><animate attributeName="cy" begin="0;kib-e3.end+0.25s" calcMode="spline" dur="0.6s" id="kib-e1" keySplines=".33,.66,.66,1;.33,0,.66,.33" values="12;6;12"/></circle><circle cx="12" cy="12" r="2" fill="currentColor"><animate attributeName="cy" begin="kib-e1.begin+0.1s" calcMode="spline" dur="0.6s" keySplines=".33,.66,.66,1;.33,0,.66,.33" values="12;6;12"/></circle><circle cx="20" cy="12" r="2" fill="currentColor"><animate attributeName="cy" begin="kib-e1.begin+0.2s" calcMode="spline" dur="0.6s" id="kib-e3" keySplines=".33,.66,.66,1;.33,0,.66,.33" values="12;6;12"/></circle></svg></span>';case"ring":return'<span style="display:inline-flex;color:'+color+';">'+svgOpen(size,'viewBox="0 0 44 44"')+'<g fill="none" fill-rule="evenodd" stroke-width="2" stroke="currentColor"><circle cx="22" cy="22" r="1"><animate attributeName="r" begin="0s" calcMode="spline" dur="1.8s" keySplines="0.165,0.84,0.44,1" keyTimes="0;1" repeatCount="indefinite" values="1;20"/><animate attributeName="stroke-opacity" begin="0s" calcMode="spline" dur="1.8s" keySplines="0.3,0.61,0.355,1" keyTimes="0;1" repeatCount="indefinite" values="1;0"/></circle><circle cx="22" cy="22" r="1"><animate attributeName="r" begin="-0.9s" calcMode="spline" dur="1.8s" keySplines="0.165,0.84,0.44,1" keyTimes="0;1" repeatCount="indefinite" values="1;20"/><animate attributeName="stroke-opacity" begin="-0.9s" calcMode="spline" dur="1.8s" keySplines="0.3,0.61,0.355,1" keyTimes="0;1" repeatCount="indefinite" values="1;0"/></circle></g></svg></span>';case"bars":return'<span style="display:inline-flex;color:'+color+';">'+svgOpen(size)+'<style>.kib-bar{animation:kib-bars .8s linear infinite;animation-delay:-.8s;}.kib-bar2{animation-delay:-.65s;}.kib-bar3{animation-delay:-.5s;}@keyframes kib-bars{0%{y:1px;height:22px;}93.75%{y:5px;height:14px;opacity:.2;}}</style><rect class="kib-bar" fill="currentColor" height="22" width="4" x="1" y="1"/><rect class="kib-bar kib-bar2" fill="currentColor" height="22" width="4" x="10" y="1"/><rect class="kib-bar kib-bar3" fill="currentColor" height="22" width="4" x="19" y="1"/></svg></span>';case"infinite":return'<span style="display:inline-flex;color:'+color+';">'+svgOpen(size,'viewBox="0 0 100 100"')+'<path d="M24.3 30C11.4 30 5 43.3 5 50s6.4 20 19.3 20c19.3 0 32.1-40 51.4-40C88.6 30 95 43.3 95 50s-6.4 20-19.3 20C56.4 70 43.6 30 24.3 30z" fill="none" stroke="currentColor" stroke-dasharray="205.27 51.32" stroke-linecap="round" stroke-width="10" style="transform:scale(.8);transform-origin:50px 50px;"><animate attributeName="stroke-dashoffset" dur="2s" keyTimes="0;1" repeatCount="indefinite" values="0;256.59"/></path></svg></span>';default:return'<span class="kib-sp-throbber" style="display:inline-flex;color:'+color+';">'+svgOpen(size)+'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="42 14" stroke-linecap="round"/></svg></span>'}}var live=document.getElementById("kib-sp-live");function renderLive(){var variant=document.getElementById("kib-ctl-variant").value,size=parseInt(document.getElementById("kib-ctl-size").value,10),color=document.getElementById("kib-ctl-color").value;live.innerHTML=iconMarkup(variant,size,color)+'<code style="font-size:11.5px;color:var(--muted-foreground);">variant="'+variant+'" size='+size+"</code>"}["kib-ctl-variant","kib-ctl-size","kib-ctl-color"].forEach(function(id){document.getElementById(id).addEventListener("input",renderLive),document.getElementById(id).addEventListener("change",renderLive)}),renderLive();function standaloneSpinnerDoc(variant){return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spinner \u2014 `+variant+`</title>
+<style>
+body{margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:#fff;color:#0a0a0a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+@keyframes kib-spin{to{transform:rotate(360deg);}}
+.kib-sp-throbber,.kib-sp-pinwheel,.kib-sp-circle-filled .kib-sp-cf-fg,.kib-sp-circle-filled .kib-sp-cf-bg{animation:kib-spin 1s linear infinite;}
+.kib-sp-circle-filled{position:relative;display:inline-block;}
+.kib-sp-circle-filled .kib-sp-cf-bg{position:absolute;inset:0;opacity:.2;transform:rotate(180deg);}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;}}
+</style>
+</head>
+<body>
+`+iconMarkup(variant,32,"currentColor")+`
+</body>
+</html>`}var gallery=document.getElementById("kib-sp-gallery");VARIANTS.forEach(function(v){var block=document.createElement("div");block.className="reui-variant-block",block.setAttribute("data-variant-name",v);var demo=document.createElement("div");demo.className="reui-variant-demo",demo.innerHTML=iconMarkup(v,28,"currentColor");var footer=document.createElement("div");footer.className="reui-variant-footer",footer.innerHTML='<span class="reui-variant-label">'+v+'</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">\u{1F4CB} Copier cette variante</button>';var src=document.createElement("script");src.type="text/plain",src.className="reui-variant-source",src.textContent=standaloneSpinnerDoc(v),block.appendChild(demo),block.appendChild(footer),block.appendChild(src),gallery.appendChild(block)}),document.querySelectorAll(".kib-sp-icon").forEach(function(el){var v=el.getAttribute("data-variant"),s=parseInt(el.getAttribute("data-size")||"20",10);el.innerHTML=iconMarkup(v,s,"currentColor")});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),src=block.querySelector(".reui-variant-source"),code=src.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de spinners/loaders autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/kibo-ui. Il doit proposer au moins 7 variantes visuellement distinctes générées en SVG inline : un throbber classique qui tourne, un pinwheel (moulinet), un cercle rempli avec anneau de fond semi-transparent, des points qui pulsent en séquence (ellipsis), un anneau à segments qui grossit et s'efface en boucle, des barres verticales qui s'animent en cascade, et un tracé en forme d'infini qui se dessine en boucle. Fournis un explorateur avec sélecteur de variante, de taille (16/24/32/48px) et de couleur (input color) qui met à jour un aperçu en direct et affiche le code d'utilisation correspondant, ainsi qu'une galerie affichant les 7 variantes côte à côte, et deux exemples d'usage réel (bouton en cours de chargement, texte "chargement des données"). Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

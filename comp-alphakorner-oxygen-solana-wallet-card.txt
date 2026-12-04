@@ -1,0 +1,80 @@
+# AK DESIGN — COMPOSANT : Carte de wallet Solana
+# id : AlphaKorner/oxygen-solana-wallet-card
+# catégorie : cartes
+# description : Carte de wallet crypto avec solde principal, copie d'adresse, pile de tokens superposés, badge PnL et actions Swap/Send — sans dépendance.
+# dépendances CDN : https://github.com/Subhan-code/oxygen-ui-solana
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solana Wallet Card — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.oxy-swc{position:relative;display:flex;flex-direction:column;gap:14px;width:100%;max-width:380px;border-radius:40px;border:1px solid color-mix(in srgb,var(--foreground) 6%,transparent);background:#eff3f8;padding:14px;box-shadow:0 20px 50px #0000001f;overflow:hidden;font-family:var(--font);opacity:0;transform:translateY(12px) scale(.96);animation:oxy-swc-in .35s ease forwards}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .oxy-swc{background:#111622;border-color:#ffffff14}}:root[data-theme=dark] .oxy-swc{background:#111622;border-color:#ffffff14}@keyframes oxy-swc-in{to{opacity:1;transform:translateY(0) scale(1)}}.oxy-swc-top{position:relative;display:flex;flex-direction:column;justify-content:space-between;border-radius:30px;border:1px solid rgba(255,255,255,.9);background:#f7f9fd;padding:22px}:root[data-theme=dark] .oxy-swc-top{background:#1a2130;border-color:#ffffff14}.oxy-swc-header{display:flex;align-items:flex-start;justify-content:space-between}.oxy-swc-label{font-size:12px;font-weight:500;color:var(--muted-foreground)}.oxy-swc-addr{font-family:ui-monospace,monospace;font-size:13.5px;font-weight:700;color:var(--foreground)}.oxy-swc-copy{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:12px;border:1px solid var(--border);background:var(--background);color:var(--muted-foreground);cursor:pointer;transition:transform .12s,background .12s}.oxy-swc-copy:hover{background:var(--muted)}.oxy-swc-copy:active{transform:scale(.94)}.oxy-swc-balance{margin:22px 0;font-size:38px;font-weight:900;letter-spacing:-.02em;color:var(--foreground)}.oxy-swc-bottom{display:flex;align-items:center;justify-content:space-between}.oxy-swc-tokens{display:flex;align-items:center}.oxy-swc-tok{width:32px;height:32px;border-radius:999px;overflow:hidden;box-shadow:0 0 0 2px var(--background);margin-left:-8px;flex-shrink:0;background:var(--muted)}.oxy-swc-tok:first-child{margin-left:0}.oxy-swc-tok svg{width:100%;height:100%;display:block}.oxy-swc-add{width:32px;height:32px;border-radius:999px;margin-left:-8px;background:var(--background);color:var(--muted-foreground);border:none;box-shadow:0 0 0 2px var(--background);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s}.oxy-swc-add:hover{color:var(--foreground)}.oxy-swc-add:active{transform:scale(.94)}.oxy-swc-pnl{display:inline-flex;align-items:center;border-radius:999px;background:#dcfce7;color:#15803d;padding:4px 12px;font-size:12px;font-weight:700}:root[data-theme=dark] .oxy-swc-pnl{background:#064e3bcc;color:#86efac}.oxy-swc-toast{text-align:center;font-size:12px;font-weight:600;color:#e4e4e7;background:#18181be6;border-radius:12px;padding:6px 0;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}.oxy-swc-toast.show{opacity:1;transform:translateY(0)}.oxy-swc-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.oxy-swc-action{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:24px;border:1px solid var(--border);background:var(--background);padding:12px 16px;font-weight:700;font-size:14px;color:var(--foreground);cursor:pointer;transition:transform .1s,box-shadow .15s,border-color .15s;font-family:var(--font)}.oxy-swc-action:hover{border-color:color-mix(in srgb,var(--foreground) 20%,var(--border))}.oxy-swc-action:active{transform:scale(.97)}.oxy-swc-action svg{color:#06f}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Solana Wallet Card</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/solana-wallet-card.tsx</code> — carte de wallet avec solde principal, copie d'adresse (feedback icône), pile de tokens superposés, badge de PnL, et boutons d'action Swap/Send avec toast temporaire.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Cliquez sur l'icône de copie ou sur Swap/Send pour voir les retours visuels.</p>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div class="oxy-swc">
+<div class="oxy-swc-top">
+<div class="oxy-swc-header">
+<div>
+<div class="oxy-swc-label">Main wallet</div>
+<div class="oxy-swc-addr">0x3ddedt...ac563</div>
+</div>
+<button class="oxy-swc-copy" id="oxy-swc-copy" title="Copy Wallet Address" aria-label="Copier l'adresse">
+<svg id="oxy-swc-copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+</button>
+</div>
+<div class="oxy-swc-balance">$37,521</div>
+<div class="oxy-swc-bottom">
+<div class="oxy-swc-tokens">
+<div class="oxy-swc-tok">
+<svg viewBox="0 0 32 32"><g fill="none" fill-rule="evenodd"><circle cx="16" cy="15" r="15" fill="#F7931A"/><path d="M23.19 13.02c.31-2.1-1.28-3.22-3.47-3.98l.71-2.84-1.73-.43-.69 2.76c-.45-.11-.92-.22-1.39-.32l.7-2.79-1.72-.43-.71 2.83c-.38-.08-.75-.17-1.11-.26l-2.38-.6-.46 1.85s1.28.29 1.25.31c.7.17.83.64.81 1.01l-1.97 7.9c-.09.18-.3.5-.79.37.02.03-1.25-.31-1.25-.31l-.86 1.98 2.24.56c.42.1.83.21 1.23.31l-.72 2.87 1.72.43.71-2.84c.47.13.93.24 1.38.35l-.71 2.83 1.73.43.72-2.87c2.95.56 5.16.33 6.1-2.33.75-2.15-.04-3.38-1.59-4.19 1.13-.26 1.98-1 2.21-2.53zm-3.95 5.54c-.53 2.15-4.15 1-5.32.7l.95-3.8c1.17.29 4.92.87 4.37 3.1zm.53-5.57c-.49 1.95-3.5.96-4.47.72l.86-3.45c.97.24 4.12.69 3.61 2.73z" fill="#FFF"/></g></svg>
+</div>
+<div class="oxy-swc-tok">
+<svg viewBox="0 0 36 36"><defs><linearGradient id="ws1a" x1="90.7%" y1="34.8%" x2="35.5%" y2="55.4%"><stop stop-color="#00FFA3" offset="0%"/><stop stop-color="#DC1FFF" offset="100%"/></linearGradient><linearGradient id="ws1b" x1="66.6%" y1="43.8%" x2="11.4%" y2="64.4%"><stop stop-color="#00FFA3" offset="0%"/><stop stop-color="#DC1FFF" offset="100%"/></linearGradient><linearGradient id="ws1c" x1="78.6%" y1="39.3%" x2="23.4%" y2="60%"><stop stop-color="#00FFA3" offset="0%"/><stop stop-color="#DC1FFF" offset="100%"/></linearGradient></defs><g fill="none" fill-rule="nonzero"><circle fill="#181E33" cx="18" cy="18" r="18"/><path d="M3.9 14.4a.79.79 0 0 1 .55-.23h19.15c.35 0 .53.42.28.67l-3.78 3.78a.79.79 0 0 1-.56.23H.39a.39.39 0 0 1-.28-.67l3.78-3.78z" fill="url(#ws1a)" transform="translate(6 9)"/><path d="M3.9.23C4.05.08 4.25 0 4.45 0h19.15c.35 0 .53.42.28.67l-3.78 3.78a.79.79 0 0 1-.56.23H.39a.39.39 0 0 1-.28-.67L3.9.23z" fill="url(#ws1b)" transform="translate(6 9)"/><path d="M20.1 7.25a.79.79 0 0 0-.55-.23H.39a.39.39 0 0 0-.28.67l3.78 3.78c.15.15.35.23.56.23h19.15c.35 0 .53-.42.28-.67L20.1 7.25z" fill="url(#ws1c)" transform="translate(6 9)"/></g></svg>
+</div>
+<div class="oxy-swc-tok">
+<svg viewBox="0 0 32 32"><g fill="none" fill-rule="evenodd"><circle cx="16" cy="15" r="15" fill="#627EEA"/><g fill="#FFF" fill-rule="nonzero" transform="translate(9 3)"><polygon fill-opacity=".6" points="7.5 0 7.5 8.87 15 12.22"/><polygon points="7.5 0 0 12.22 7.5 8.87"/><polygon fill-opacity=".6" points="7.5 17.97 7.5 24 15 13.62"/><polygon points="7.5 24 7.5 17.97 0 13.62"/><polygon fill-opacity=".2" points="7.5 16.57 15 12.22 7.5 8.87"/><polygon fill-opacity=".6" points="0 12.22 7.5 16.57 7.5 8.87"/></g></g></svg>
+</div>
+<button class="oxy-swc-add" id="oxy-swc-add" aria-label="Ajouter un token">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+</div>
+<div class="oxy-swc-pnl">+17.56%</div>
+</div>
+</div>
+<div class="oxy-swc-toast" id="oxy-swc-toast"></div>
+<div class="oxy-swc-actions">
+<button class="oxy-swc-action" id="oxy-swc-swap">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+Swap
+</button>
+<button class="oxy-swc-action" id="oxy-swc-send">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+Send
+</button>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var copyBtn=document.getElementById("oxy-swc-copy"),copyIcon=document.getElementById("oxy-swc-copy-icon"),toast=document.getElementById("oxy-swc-toast"),addBtn=document.getElementById("oxy-swc-add"),swapBtn=document.getElementById("oxy-swc-swap"),sendBtn=document.getElementById("oxy-swc-send"),address="0x3ddedt...ac563",toastTimer=null;function showToast(label){toast.textContent="Action: "+label,toast.classList.add("show"),clearTimeout(toastTimer),toastTimer=setTimeout(function(){toast.classList.remove("show")},1600)}copyBtn.addEventListener("click",function(){var done=function(){copyIcon.outerHTML='<svg id="oxy-swc-copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>',copyIcon=document.getElementById("oxy-swc-copy-icon"),setTimeout(function(){copyIcon.outerHTML='<svg id="oxy-swc-copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',copyIcon=document.getElementById("oxy-swc-copy-icon")},2e3)};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(address).then(done).catch(done):done()}),addBtn.addEventListener("click",function(){showToast("Add Token")}),swapBtn.addEventListener("click",function(){showToast("Swap")}),sendBtn.addEventListener("click",function(){showToast("Send")})})();
+</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de carte de wallet crypto autonome (HTML/CSS/JS vanilla, sans dépendance) avec un design arrondi façon carte bancaire premium. En-tête : libellé du wallet et adresse tronquée avec un bouton de copie qui affiche une coche verte de confirmation pendant 2 secondes (copie presse-papier réelle). Corps : un gros montant de solde en devise, une rangée basse avec une pile d'icônes de tokens superposées (chevauchement négatif) suivie d'un bouton "+" pour ajouter un token, et à droite un badge de variation de performance (PnL) coloré en vert. En bas, deux boutons d'action pleine largeur "Swap" et "Send" avec icônes, qui déclenchent un petit toast temporaire "Action: Swap"/"Action: Send" au clic. Anime l'apparition de la carte à l'ouverture (fade + scale) et donne un retour visuel (scale) au clic sur chaque bouton. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

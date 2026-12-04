@@ -1,0 +1,45 @@
+# AK DESIGN — COMPOSANT : Skeleton carte article
+# id : AlphaKorner/load-skeleton-card
+# catégorie : loaders
+# description : Carte d'article squelette (image, tag, titre, texte, auteur) avec shimmer synchronisé.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skeleton shimmer carte d'article — Alpha Korner</title><style>:root{--ak-skel-w: min(380px, 90vw);--ak-skel-base: #1a1a1f;--ak-skel-shine: #2c2c35;--ak-skel-card: #121216;--ak-skel-radius: 18px;--ak-skel-dur: 1.6s;--ak-skel-ease: cubic-bezier(.4,0,.2,1)}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow-x:hidden;background:radial-gradient(900px 600px at 50% 35%,#15151b,#0a0a0b 65%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e7e7ea}.ak-skel{width:var(--ak-skel-w);box-sizing:border-box;padding:14px;border-radius:var(--ak-skel-radius);background:var(--ak-skel-card);border:1px solid rgba(255,255,255,.06);box-shadow:0 30px 70px -30px #000000e6;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .4s ease,box-shadow .45s ease}.ak-skel:hover{transform:translateY(-4px);border-color:#ffffff1f;box-shadow:0 40px 80px -30px #000}.ak-skel:active{transform:translateY(-1px) scale(.99)}.ak-skel:focus-visible{outline:2px solid #818cf8;outline-offset:4px}.ak-skel__b{display:block;border-radius:8px;background:linear-gradient(100deg,var(--ak-skel-base) 30%,var(--ak-skel-shine) 50%,var(--ak-skel-base) 70%) var(--ak-skel-base);background-size:300% 100%;animation:ak-skel-shimmer var(--ak-skel-dur) var(--ak-skel-ease) infinite}.ak-skel__img{aspect-ratio:16/9;border-radius:12px;position:relative;overflow:hidden}.ak-skel__img:after{content:"";position:absolute;inset:0;margin:auto;width:42px;height:32px;border-radius:6px;border:2px solid rgba(255,255,255,.06);background:radial-gradient(circle at 30% 35%,rgba(255,255,255,.07) 4px,transparent 5px),linear-gradient(135deg,transparent 55%,rgba(255,255,255,.05) 56%)}.ak-skel__body{padding:16px 6px 6px}.ak-skel__tag{width:64px;height:18px;border-radius:999px;margin-bottom:14px}.ak-skel__t1{height:16px;width:92%;margin-bottom:9px}.ak-skel__t2{height:16px;width:64%;margin-bottom:18px}.ak-skel__p{height:10px;margin-bottom:8px}.ak-skel__p:nth-child(4){width:100%}.ak-skel__p:nth-child(5){width:96%}.ak-skel__p:nth-child(6){width:72%}.ak-skel__foot{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.05)}.ak-skel__av{width:36px;height:36px;border-radius:50%;flex:none}.ak-skel__meta{flex:1}.ak-skel__m1{height:10px;width:46%;margin-bottom:7px}.ak-skel__m2{height:8px;width:30%}.ak-skel__btn{width:70px;height:28px;border-radius:999px;flex:none}.ak-skel__body .ak-skel__b{animation-delay:.08s}.ak-skel__foot .ak-skel__b{animation-delay:.16s}.ak-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@keyframes ak-skel-shimmer{0%{background-position:100% 0}to{background-position:0 0}}@media(prefers-reduced-motion:reduce){.ak-skel__b{animation:ak-skel-pulse 2s ease-in-out infinite;background:var(--ak-skel-base)}@keyframes ak-skel-pulse{50%{opacity:.55}}}
+</style></head>
+<body>
+<article class="ak-skel" aria-busy="true" aria-label="Article en cours de chargement" tabindex="0">
+<span class="ak-sr" role="status">Chargement de l'article…</span>
+<div class="ak-skel__b ak-skel__img" aria-hidden="true"></div>
+<div class="ak-skel__body" aria-hidden="true">
+<span class="ak-skel__b ak-skel__tag"></span>
+<span class="ak-skel__b ak-skel__t1"></span>
+<span class="ak-skel__b ak-skel__t2"></span>
+<span class="ak-skel__b ak-skel__p"></span>
+<span class="ak-skel__b ak-skel__p"></span>
+<span class="ak-skel__b ak-skel__p"></span>
+</div>
+<div class="ak-skel__foot" aria-hidden="true">
+<span class="ak-skel__b ak-skel__av"></span>
+<div class="ak-skel__meta">
+<span class="ak-skel__b ak-skel__m1"></span>
+<span class="ak-skel__b ak-skel__m2"></span>
+</div>
+<span class="ak-skel__b ak-skel__btn"></span>
+</div>
+</article>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un skeleton screen de carte d'article (largeur min(380px, 90vw), padding 14px, rayon 18px, fond #121216, bordure rgba(255,255,255,.06)) : image 16/9 avec pictogramme fantôme, pastille tag 64×18px, deux lignes de titre (92 % et 64 %), trois lignes de texte (100/96/72 %), pied avec avatar rond 36px, deux lignes méta et bouton pilule 70×28px. Blocs #1a1a1f avec shimmer : dégradé 100° vers #2c2c35 (background-size 300 %) balayé en 1,6 s cubic-bezier(.4,0,.2,1), décalé de 0,08 s par zone (vague descendante). Survol : translateY −4px, ombre renforcée ; clic : scale .99 ; focus-visible : contour #818cf8. aria-busy=true, statut « Chargement de l'article… » pour lecteur d'écran, blocs aria-hidden. prefers-reduced-motion : pulsation d'opacité simple. Voici le code de référence HTML + CSS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

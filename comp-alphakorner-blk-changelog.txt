@@ -1,0 +1,79 @@
+# AK DESIGN — COMPOSANT : Changelog / historique
+# id : AlphaKorner/blk-changelog
+# catégorie : timeline
+# description : Journal des versions : dates collantes, badges Nouveau/Amélioré/Corrigé filtrables, archives repliables.
+# dépendances CDN : https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog historique des versions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"><style>:root{--ak-chl-bg:#0a0a0c;--ak-chl-card:#111114;--ak-chl-line:rgba(255,255,255,.08);--ak-chl-text:#efeff2;--ak-chl-muted:#8a8a95;--ak-chl-new:#38bdf8;--ak-chl-imp:#a78bfa;--ak-chl-fix:#fb923c;--ak-chl-ease:cubic-bezier(.22,1,.36,1)}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:28px 16px;background:radial-gradient(800px 420px at 70% 0%,rgba(56,189,248,.08),transparent 70%),var(--ak-chl-bg);color:var(--ak-chl-text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}.ak-chl{width:min(860px,100%)}.ak-chl__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}.ak-chl__head h2{margin:0;font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:-.03em}.ak-chl__head p{margin:4px 0 0;color:var(--ak-chl-muted);font-size:14px}.ak-chl__rss{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:1px solid var(--ak-chl-line);background:#ffffff08;color:var(--ak-chl-text);text-decoration:none;font-size:13px;font-weight:600;transition:background .25s,border-color .25s,transform .2s var(--ak-chl-ease)}.ak-chl__rss:hover{background:#fb923c1a;border-color:#fb923c66}.ak-chl__rss:active{transform:scale(.96)}.ak-chl__rss:focus-visible{outline:2px solid var(--ak-chl-fix);outline-offset:2px}.ak-chl__f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.ak-chl__f input{position:absolute;opacity:0;pointer-events:none}.ak-chl__f label{--c:#fff;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:600;border:1px solid var(--ak-chl-line);color:var(--ak-chl-muted);cursor:pointer;transition:all .25s var(--ak-chl-ease)}.ak-chl__f label:hover{color:var(--ak-chl-text);border-color:#fff3}.ak-chl__f input:checked+label{color:#0a0a0c;background:var(--c);border-color:var(--c)}.ak-chl__f input:focus-visible+label{outline:2px solid var(--ak-chl-new);outline-offset:2px}.ak-chl__list{list-style:none;margin:0;padding:0;position:relative}.ak-chl__list:before{content:"";position:absolute;left:131px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--ak-chl-new),var(--ak-chl-line) 40%)}.ak-chl__rel{display:grid;grid-template-columns:110px 1fr;gap:0 42px;padding-bottom:26px;animation:ak-chl-in .7s var(--ak-chl-ease) backwards;animation-delay:calc(var(--i) * .11s)}.ak-chl__side{position:sticky;top:16px;align-self:start;text-align:right}.ak-chl__ver{font-family:JetBrains Mono,ui-monospace,monospace;font-size:14px;font-weight:600}.ak-chl__date{display:block;margin-top:3px;font-size:12px;color:var(--ak-chl-muted)}.ak-chl__body{position:relative;background:var(--ak-chl-card);border:1px solid var(--ak-chl-line);border-radius:16px;padding:18px 20px;transition:border-color .3s,transform .35s var(--ak-chl-ease)}.ak-chl__body:hover{border-color:#ffffff29}.ak-chl__body:before{content:"";position:absolute;left:-26px;top:20px;width:11px;height:11px;border-radius:50%;background:var(--ak-chl-bg);border:2px solid #3a3a44}.ak-chl__rel--latest .ak-chl__body{border-color:#38bdf859;background:linear-gradient(180deg,rgba(56,189,248,.06),transparent 60%),var(--ak-chl-card)}.ak-chl__rel--latest .ak-chl__body:before{border-color:var(--ak-chl-new);background:var(--ak-chl-new);box-shadow:0 0 0 5px #38bdf82e;animation:ak-chl-pulse 2.2s infinite}.ak-chl__latest{display:inline-block;margin-top:8px;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;color:#04131c;background:var(--ak-chl-new)}.ak-chl__body h3{margin:0 0 12px;font-size:16px;font-weight:700;letter-spacing:-.01em}.ak-chl__items{list-style:none;margin:0;padding:0;display:grid;gap:9px}.ak-chl__item{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.55;color:#cfcfd6;transition:opacity .35s,max-height .45s var(--ak-chl-ease),margin .35s;max-height:120px}.ak-chl__tag{--c:#fff;flex:none;min-width:78px;text-align:center;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}[data-t=new]{--c:var(--ak-chl-new)}[data-t=imp]{--c:var(--ak-chl-imp)}[data-t=fix]{--c:var(--ak-chl-fix)}.ak-chl code{font-family:JetBrains Mono,ui-monospace,monospace;font-size:12.5px;padding:1px 6px;border-radius:6px;background:#ffffff12;color:#e6e6ea}.ak-chl:has(#ak-chl-new:checked) .ak-chl__item:not([data-t=new]),.ak-chl:has(#ak-chl-imp:checked) .ak-chl__item:not([data-t=imp]),.ak-chl:has(#ak-chl-fix:checked) .ak-chl__item:not([data-t=fix]){opacity:0;max-height:0;margin-top:-9px;overflow:hidden}.ak-chl__more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-left:152px;padding:8px 14px;border-radius:12px;font-size:13px;font-weight:600;color:var(--ak-chl-muted);border:1px dashed var(--ak-chl-line);transition:color .25s,border-color .25s}.ak-chl__more summary::-webkit-details-marker{display:none}.ak-chl__more summary:hover{color:var(--ak-chl-text);border-color:#ffffff40}.ak-chl__more summary:focus-visible{outline:2px solid var(--ak-chl-new);outline-offset:2px}.ak-chl__more summary svg{transition:transform .35s var(--ak-chl-ease)}.ak-chl__more[open] summary svg{transform:rotate(180deg)}.ak-chl__more[open] summary{margin-bottom:22px}.ak-chl__more[open] .ak-chl__rel{animation-delay:0s}@keyframes ak-chl-in{0%{opacity:0;transform:translateY(16px)}}@keyframes ak-chl-pulse{50%{box-shadow:0 0 0 9px #38bdf800}}@media(max-width:640px){.ak-chl__list:before{left:5px}.ak-chl__rel{grid-template-columns:1fr;gap:8px;padding-left:24px}.ak-chl__side{position:static;text-align:left;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.ak-chl__date,.ak-chl__latest{margin-top:0}.ak-chl__body:before{left:-25px}.ak-chl__item{flex-direction:column;gap:4px}.ak-chl__more summary{margin-left:24px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<section class="ak-chl" aria-labelledby="ak-chl-t">
+<div class="ak-chl__head">
+<div><h2 id="ak-chl-t">Journal des versions</h2><p>Toutes les nouveautés de Plume, semaine après semaine.</p></div>
+<a class="ak-chl__rss" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.6" fill="#fb923c"/></svg>S'abonner au flux</a>
+</div>
+<div class="ak-chl__f" role="radiogroup" aria-label="Filtrer par type de changement">
+<input type="radio" name="ak-chl-f" id="ak-chl-all" checked><label for="ak-chl-all">Tous</label>
+<input type="radio" name="ak-chl-f" id="ak-chl-new"><label for="ak-chl-new" style="--c:var(--ak-chl-new)">Nouveau</label>
+<input type="radio" name="ak-chl-f" id="ak-chl-imp"><label for="ak-chl-imp" style="--c:var(--ak-chl-imp)">Amélioré</label>
+<input type="radio" name="ak-chl-f" id="ak-chl-fix"><label for="ak-chl-fix" style="--c:var(--ak-chl-fix)">Corrigé</label>
+</div>
+<ol class="ak-chl__list">
+<li class="ak-chl__rel ak-chl__rel--latest" style="--i:0">
+<div class="ak-chl__side"><span class="ak-chl__ver">v3.2.0</span><time class="ak-chl__date" datetime="2026-09-24">24 sept. 2026</time><span class="ak-chl__latest">Dernière</span></div>
+<article class="ak-chl__body"><h3>Mode focus &amp; commandes rapides</h3>
+<ul class="ak-chl__items">
+<li class="ak-chl__item" data-t="new"><span class="ak-chl__tag">Nouveau</span><span>Mode focus plein écran qui masque tout sauf le paragraphe courant.</span></li>
+<li class="ak-chl__item" data-t="new"><span class="ak-chl__tag">Nouveau</span><span>Palette de commandes accessible via <code>Ctrl K</code>.</span></li>
+<li class="ak-chl__item" data-t="imp"><span class="ak-chl__tag">Amélioré</span><span>Ouverture des documents longs 2× plus rapide.</span></li>
+<li class="ak-chl__item" data-t="fix"><span class="ak-chl__tag">Corrigé</span><span>Le curseur ne saute plus en fin de ligne après un collage.</span></li>
+</ul></article>
+</li>
+<li class="ak-chl__rel" style="--i:1">
+<div class="ak-chl__side"><span class="ak-chl__ver">v3.1.4</span><time class="ak-chl__date" datetime="2026-09-10">10 sept. 2026</time></div>
+<article class="ak-chl__body"><h3>Correctifs de stabilité</h3>
+<ul class="ak-chl__items">
+<li class="ak-chl__item" data-t="imp"><span class="ak-chl__tag">Amélioré</span><span>Synchronisation hors-ligne plus fiable sur réseau mobile.</span></li>
+<li class="ak-chl__item" data-t="fix"><span class="ak-chl__tag">Corrigé</span><span>Export PDF : les tableaux ne sont plus coupés entre deux pages.</span></li>
+</ul></article>
+</li>
+<li class="ak-chl__rel" style="--i:2">
+<div class="ak-chl__side"><span class="ak-chl__ver">v3.1.0</span><time class="ak-chl__date" datetime="2026-08-27">27 août 2026</time></div>
+<article class="ak-chl__body"><h3>Collaboration en temps réel</h3>
+<ul class="ak-chl__items">
+<li class="ak-chl__item" data-t="new"><span class="ak-chl__tag">Nouveau</span><span>Curseurs partagés et commentaires ancrés au texte.</span></li>
+<li class="ak-chl__item" data-t="imp"><span class="ak-chl__tag">Amélioré</span><span>Historique des versions avec aperçu côte à côte.</span></li>
+</ul></article>
+</li>
+</ol>
+<details class="ak-chl__more">
+<summary>Versions précédentes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<ol class="ak-chl__list">
+<li class="ak-chl__rel" style="--i:0">
+<div class="ak-chl__side"><span class="ak-chl__ver">v3.0.0</span><time class="ak-chl__date" datetime="2026-07-15">15 juil. 2026</time></div>
+<article class="ak-chl__body"><h3>Plume 3 : nouvelle interface</h3>
+<ul class="ak-chl__items">
+<li class="ak-chl__item" data-t="new"><span class="ak-chl__tag">Nouveau</span><span>Thème sombre natif et typographie variable.</span></li>
+<li class="ak-chl__item" data-t="fix"><span class="ak-chl__tag">Corrigé</span><span>Raccourcis clavier sur claviers AZERTY.</span></li>
+</ul></article>
+</li>
+</ol>
+</details>
+</section>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un journal des versions sombre (#0a0a0c, largeur 860px) : à gauche une colonne collante (sticky) avec numéro de version en JetBrains Mono, date et badge « Dernière » cyan ; à droite des cartes #111114 rayon 16px reliées par une ligne verticale dégradée avec nœuds (la dernière version pulse en cyan #38bdf8 et a un fond teinté). Chaque ligne commence par une étiquette colorée : Nouveau #38bdf8, Amélioré #a78bfa, Corrigé #fb923c (fond color-mix 14 %, bordure 30 %). Filtres pilules en CSS pur (radios + :has) qui replient les lignes hors catégorie (opacité, max-height). Bouton « S'abonner au flux » RSS, versions précédentes dans un details/summary dont le chevron pivote. Entrée en cascade 110 ms. Mobile : date au-dessus de la carte, ligne à gauche. reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

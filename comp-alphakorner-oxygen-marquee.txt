@@ -1,0 +1,81 @@
+# AK DESIGN — COMPOSANT : Bandeau Défilant Infini
+# id : AlphaKorner/oxygen-marquee
+# catégorie : fonds
+# description : Bandeau défilant en boucle infinie (animation CSS pure), 4 directions, pause au survol, fondu sur les bords, vitesse réglable — sans dépendance.
+# dépendances CDN : https://github.com/Subhan-code/oxygen-ui-solana
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oxygen Marquee — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select,.reui-control input{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.reui-variant-block{border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--card)}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:80px;padding:12px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:12px;font-weight:600;color:var(--muted-foreground);font-family:ui-monospace,monospace}.reui-variant-copy-btn{font-size:12px;padding:6px 12px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}.oxy-mq{display:flex;width:100%;overflow:hidden}.oxy-mq.vertical{flex-direction:column;height:180px}.oxy-mq-scroller{display:flex;flex-shrink:0;width:max-content;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}.oxy-mq-scroller.horizontal{flex-direction:row}.oxy-mq-scroller.vertical{flex-direction:column;height:max-content}.oxy-mq-scroller.dir-left{animation-name:oxy-mq-x}.oxy-mq-scroller.dir-right{animation-name:oxy-mq-x-rev}.oxy-mq-scroller.dir-up{animation-name:oxy-mq-y}.oxy-mq-scroller.dir-down{animation-name:oxy-mq-y-rev}.oxy-mq.pause-hover:hover .oxy-mq-scroller{animation-play-state:paused}.oxy-mq-segment{display:flex;flex-shrink:0}.oxy-mq-segment.horizontal{flex-direction:row;align-items:center}.oxy-mq-segment.vertical{flex-direction:column;width:100%}@keyframes oxy-mq-x{0%{transform:translate(0)}to{transform:translate(-50%)}}@keyframes oxy-mq-x-rev{0%{transform:translate(-50%)}to{transform:translate(0)}}@keyframes oxy-mq-y{0%{transform:translateY(0)}to{transform:translateY(-50%)}}@keyframes oxy-mq-y-rev{0%{transform:translateY(-50%)}to{transform:translateY(0)}}.oxy-mq-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;margin:0 6px;border-radius:12px;background:var(--muted);border:1px solid var(--border);font-size:13px;font-weight:600;white-space:nowrap}.oxy-mq-chip .dot{width:8px;height:8px;border-radius:999px;background:#2563eb}.oxy-mq-vitem{padding:8px 0;text-align:center;font-size:13px;font-weight:600}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Marquee</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/marquee.tsx</code> — bandeau défilant infini (boucle transform translate en CSS pur, sans JS d'animation), 4 directions, pause au survol, effet de fondu sur les bords, vitesse réglable.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Direction</label>
+<select id="ctl-dir">
+<option value="left" selected>left</option>
+<option value="right">right</option>
+<option value="up">up</option>
+<option value="down">down</option>
+</select>
+</div>
+<div class="reui-control"><label>Durée (s)</label>
+<input type="range" id="ctl-duration" min="3" max="40" value="20">
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-pause" checked> Pause au survol</label>
+<label class="reui-control chk"><input type="checkbox" id="ctl-fade" checked> Fondu sur les bords</label>
+</div>
+<div class="reui-panel">
+<div id="live-marquee"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Les 4 directions</h2>
+<p class="reui-section-desc">Chaque variante est copiable indépendamment (HTML + CSS pur, aucune dépendance JS pour l'animation elle-même).</p>
+<div id="variant-dirs"></div>
+</div>
+<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</div><script>(function(){"use strict";var LABELS=["Solana","Jupiter","Phantom","Magic Eden","Marinade","Helius","Bonk","Drift"];function chipsHtml(vertical){return LABELS.map(function(l){return vertical?'<div class="oxy-mq-vitem">'+l+"</div>":'<span class="oxy-mq-chip"><span class="dot"></span>'+l+"</span>"}).join("")}function buildMarquee(opts){opts=opts||{};var duration=opts.duration||20,pauseOnHover=!!opts.pauseOnHover,direction=opts.direction||"left",fade=opts.fade!==!1,fadeAmount=opts.fadeAmount!==void 0?opts.fadeAmount:10,isVertical=direction==="up"||direction==="down",wrap2=document.createElement("div");if(wrap2.className="oxy-mq"+(isVertical?" vertical":"")+(pauseOnHover?" pause-hover":""),fade){var start=Math.min(Math.max(fadeAmount,0),50),end=100-start,mask=isVertical?"linear-gradient(to bottom, transparent 0%, black "+start+"%, black "+end+"%, transparent 100%)":"linear-gradient(to right, transparent 0%, black "+start+"%, black "+end+"%, transparent 100%)";wrap2.style.maskImage=mask,wrap2.style.webkitMaskImage=mask}isVertical&&(wrap2.style.height="180px");var scroller=document.createElement("div");scroller.className="oxy-mq-scroller "+(isVertical?"vertical":"horizontal")+" dir-"+direction,scroller.style.animationDuration=Math.max(duration,.01)+"s";var seg1=document.createElement("div");seg1.className="oxy-mq-segment "+(isVertical?"vertical":"horizontal"),seg1.innerHTML=chipsHtml(isVertical);var seg2=seg1.cloneNode(!0);return seg2.setAttribute("aria-hidden","true"),scroller.appendChild(seg1),scroller.appendChild(seg2),wrap2.appendChild(scroller),wrap2}var liveHost=document.getElementById("live-marquee");function renderLive(){liveHost.innerHTML="",liveHost.appendChild(buildMarquee({direction:document.getElementById("ctl-dir").value,duration:parseInt(document.getElementById("ctl-duration").value,10),pauseOnHover:document.getElementById("ctl-pause").checked,fade:document.getElementById("ctl-fade").checked}))}["ctl-dir","ctl-duration","ctl-pause","ctl-fade"].forEach(function(id){document.getElementById(id).addEventListener("input",renderLive),document.getElementById(id).addEventListener("change",renderLive)}),renderLive();var dirs=["left","right","up","down"],wrap=document.getElementById("variant-dirs");dirs.forEach(function(dir){var block=document.createElement("div");block.className="reui-variant-block",block.setAttribute("data-variant-name","Marquee \u2014 "+dir);var demo=document.createElement("div");demo.className="reui-variant-demo",demo.style.padding="0",demo.appendChild(buildMarquee({direction:dir,duration:dir==="up"||dir==="down"?12:18,pauseOnHover:!0,fade:!0}));var footer=document.createElement("div");footer.className="reui-variant-footer",footer.innerHTML='<span class="reui-variant-label">Marquee \u2014 '+dir+'</span><button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">\u{1F4CB} Copier cette variante</button>';var isV=dir==="up"||dir==="down",itemsMarkup=chipsHtml(!!isV),src=document.createElement("script");src.type="text/plain",src.className="reui-variant-source",src.textContent='<div class="oxy-mq'+(isV?" vertical":"")+' pause-hover"'+(isV?' style="height:180px;"':"")+`>
+  <div class="oxy-mq-scroller `+(isV?"vertical":"horizontal")+" dir-"+dir+'" style="animation-duration:'+(isV?12:18)+`s;">
+    <div class="oxy-mq-segment `+(isV?"vertical":"horizontal")+'">'+itemsMarkup+`</div>
+    <div class="oxy-mq-segment `+(isV?"vertical":"horizontal")+'" aria-hidden="true">'+itemsMarkup+`</div>
+  </div>
+</div>
+<style>
+.oxy-mq{display:flex;width:100%;overflow:hidden;mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent);}
+.oxy-mq.vertical{flex-direction:column;}
+.oxy-mq-scroller{display:flex;flex-shrink:0;width:max-content;animation-timing-function:linear;animation-iteration-count:infinite;}
+.oxy-mq-scroller.vertical{flex-direction:column;height:max-content;}
+.oxy-mq-scroller.dir-left{animation-name:oxy-mq-x;}
+.oxy-mq-scroller.dir-right{animation-name:oxy-mq-x-rev;}
+.oxy-mq-scroller.dir-up{animation-name:oxy-mq-y;}
+.oxy-mq-scroller.dir-down{animation-name:oxy-mq-y-rev;}
+.oxy-mq.pause-hover:hover .oxy-mq-scroller{animation-play-state:paused;}
+.oxy-mq-segment{display:flex;flex-shrink:0;}
+.oxy-mq-segment.vertical{flex-direction:column;width:100%;}
+@keyframes oxy-mq-x{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes oxy-mq-x-rev{from{transform:translateX(-50%);}to{transform:translateX(0);}}
+@keyframes oxy-mq-y{from{transform:translateY(0);}to{transform:translateY(-50%);}}
+@keyframes oxy-mq-y-rev{from{transform:translateY(-50%);}to{transform:translateY(0);}}
+.oxy-mq-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;margin:0 6px;border-radius:12px;background:#f4f4f5;border:1px solid #e4e4e7;font-size:13px;font-weight:600;white-space:nowrap;}
+</style>`,block.appendChild(demo),block.appendChild(footer),block.appendChild(src),wrap.appendChild(block)});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),src=block.querySelector(".reui-variant-source"),code=src.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de bandeau défilant (marquee) infini autonome (HTML/CSS/JS vanilla, sans dépendance) qui fait défiler son contenu en boucle parfaitement fluide grâce à un doublement du contenu et une animation CSS translate(-50%) en boucle infinie (aucun JS requis pour l'animation elle-même). Il doit supporter : 4 directions (left/right/up/down, les verticales changeant la disposition en colonne avec une hauteur fixe), une pause au survol de la souris (activable/désactivable), un effet de fondu sur les bords via mask-image en dégradé (intensité réglable), et une durée d'animation réglable en secondes. Fournis un explorateur interactif pour tester toutes les combinaisons, puis une démonstration séparée et copiable indépendamment pour chacune des 4 directions. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

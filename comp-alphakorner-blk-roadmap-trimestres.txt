@@ -1,0 +1,83 @@
+# AK DESIGN — COMPOSANT : Roadmap trimestrielle
+# id : AlphaKorner/blk-roadmap-trimestres
+# catégorie : timeline
+# description : Roadmap en 4 trimestres : marqueur Aujourd'hui, statuts colorés, barres d'avancement et filtres CSS.
+# dépendances CDN : https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap produit trimestrielle</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"><style>:root{--ak-rmq-bg:#09090b;--ak-rmq-col:#0f0f12;--ak-rmq-card:#16161b;--ak-rmq-line:rgba(255,255,255,.08);--ak-rmq-text:#f1f1f4;--ak-rmq-muted:#8b8b96;--ak-rmq-done:#34d399;--ak-rmq-prog:#818cf8;--ak-rmq-plan:#fbbf24;--ak-rmq-expl:#f472b6;--ak-rmq-ease:cubic-bezier(.22,1,.36,1)}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:28px 16px;background:radial-gradient(900px 460px at 30% 0%,rgba(129,140,248,.1),transparent 70%),var(--ak-rmq-bg);color:var(--ak-rmq-text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}.ak-rmq{width:min(1180px,100%)}.ak-rmq__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}.ak-rmq__head p{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ak-rmq-prog)}.ak-rmq__head h2{margin:0;font-size:clamp(24px,3.2vw,36px);font-weight:800;letter-spacing:-.03em}.ak-rmq__filters{display:flex;flex-wrap:wrap;gap:6px;padding:4px;border-radius:14px;border:1px solid var(--ak-rmq-line);background:#ffffff05}.ak-rmq__filters input{position:absolute;opacity:0;pointer-events:none}.ak-rmq__filters label{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--ak-rmq-muted);cursor:pointer;transition:background .25s,color .25s}.ak-rmq__filters label:hover{color:var(--ak-rmq-text)}.ak-rmq__filters input:checked+label{background:#fff;color:#0a0a0b}.ak-rmq__filters input:focus-visible+label{outline:2px solid var(--ak-rmq-prog);outline-offset:2px}.ak-rmq__sw{width:8px;height:8px;border-radius:50%;background:var(--c)}.ak-rmq__axis{position:relative;height:30px;margin-bottom:10px}.ak-rmq__axis:before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,var(--ak-rmq-done) 0 var(--now),var(--ak-rmq-line) var(--now))}.ak-rmq__now{position:absolute;left:var(--now);top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;background:var(--ak-rmq-done);color:#052016;white-space:nowrap;box-shadow:0 0 0 4px #34d3992e,0 0 24px #34d39973}.ak-rmq__now:before{content:"";width:6px;height:6px;border-radius:50%;background:#052016;animation:ak-rmq-blink 1.6s infinite}.ak-rmq__board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;--now:38%}.ak-rmq__axis{grid-column:1/-1}.ak-rmq__q{background:var(--ak-rmq-col);border:1px solid var(--ak-rmq-line);border-radius:18px;padding:14px;min-width:0}.ak-rmq__q--cur{border-color:#818cf866;box-shadow:inset 0 1px #ffffff0d,0 0 0 1px #818cf81f}.ak-rmq__qh{display:flex;align-items:baseline;justify-content:space-between;margin:2px 4px 12px}.ak-rmq__qh h3{margin:0;font-size:15px;font-weight:700}.ak-rmq__qh span{font-size:12px;color:var(--ak-rmq-muted)}.ak-rmq__list{list-style:none;margin:0;padding:0;display:grid;gap:8px}.ak-rmq__it{--c:var(--ak-rmq-plan);position:relative;padding:12px 12px 12px 15px;border-radius:12px;background:var(--ak-rmq-card);border:1px solid var(--ak-rmq-line);overflow:hidden;transition:opacity .4s var(--ak-rmq-ease),transform .4s var(--ak-rmq-ease),filter .4s,border-color .25s;animation:ak-rmq-in .6s var(--ak-rmq-ease) backwards;animation-delay:calc(var(--d,0) * 60ms)}.ak-rmq__it:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--c)}.ak-rmq__it:hover{border-color:color-mix(in srgb,var(--c) 50%,transparent);transform:translateY(-2px)}.ak-rmq__it[data-s=done]{--c:var(--ak-rmq-done)}.ak-rmq__it[data-s=prog]{--c:var(--ak-rmq-prog)}.ak-rmq__it[data-s=plan]{--c:var(--ak-rmq-plan)}.ak-rmq__it[data-s=expl]{--c:var(--ak-rmq-expl)}.ak-rmq__it h4{margin:0 0 4px;font-size:14px;font-weight:600;line-height:1.35}.ak-rmq__it p{margin:0;font-size:12.5px;color:var(--ak-rmq-muted);line-height:1.5}.ak-rmq__meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:11.5px;color:var(--ak-rmq-muted)}.ak-rmq__tag{padding:2px 8px;border-radius:99px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}.ak-rmq__bar{height:4px;margin-top:10px;border-radius:4px;background:#ffffff12;overflow:hidden}.ak-rmq__bar i{display:block;height:100%;width:var(--v);border-radius:inherit;background:linear-gradient(90deg,var(--ak-rmq-prog),#c4b5fd);animation:ak-rmq-grow 1.4s .3s var(--ak-rmq-ease) backwards}.ak-rmq:has(#ak-rmq-done:checked) .ak-rmq__it:not([data-s=done]),.ak-rmq:has(#ak-rmq-prog:checked) .ak-rmq__it:not([data-s=prog]),.ak-rmq:has(#ak-rmq-plan:checked) .ak-rmq__it:not([data-s=plan]),.ak-rmq:has(#ak-rmq-expl:checked) .ak-rmq__it:not([data-s=expl]){opacity:.18;filter:grayscale(1);transform:scale(.97)}@keyframes ak-rmq-in{0%{opacity:0;transform:translateY(12px)}}@keyframes ak-rmq-grow{0%{width:0}}@keyframes ak-rmq-blink{50%{opacity:.3}}@media(max-width:940px){.ak-rmq__board{grid-template-columns:repeat(2,minmax(0,1fr))}.ak-rmq__axis{display:none}}@media(max-width:560px){.ak-rmq__board{grid-template-columns:minmax(0,1fr)}.ak-rmq__filters{width:100%}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<section class="ak-rmq" aria-labelledby="ak-rmq-t">
+<div class="ak-rmq__head">
+<div><p>Feuille de route 2027</p><h2 id="ak-rmq-t">Ce qui arrive sur Orbital</h2></div>
+<div class="ak-rmq__filters" role="radiogroup" aria-label="Filtrer par statut">
+<input type="radio" name="ak-rmq-f" id="ak-rmq-all" checked><label for="ak-rmq-all">Tout</label>
+<input type="radio" name="ak-rmq-f" id="ak-rmq-done"><label for="ak-rmq-done"><i class="ak-rmq__sw" style="--c:var(--ak-rmq-done)"></i>Livré</label>
+<input type="radio" name="ak-rmq-f" id="ak-rmq-prog"><label for="ak-rmq-prog"><i class="ak-rmq__sw" style="--c:var(--ak-rmq-prog)"></i>En cours</label>
+<input type="radio" name="ak-rmq-f" id="ak-rmq-plan"><label for="ak-rmq-plan"><i class="ak-rmq__sw" style="--c:var(--ak-rmq-plan)"></i>Planifié</label>
+<input type="radio" name="ak-rmq-f" id="ak-rmq-expl"><label for="ak-rmq-expl"><i class="ak-rmq__sw" style="--c:var(--ak-rmq-expl)"></i>Exploration</label>
+</div>
+</div>
+<div class="ak-rmq__board">
+<div class="ak-rmq__axis" aria-hidden="true"><span class="ak-rmq__now">Aujourd'hui</span></div>
+<section class="ak-rmq__q" aria-label="T1 2027">
+<div class="ak-rmq__qh"><h3>T1</h3><span>Jan — Mar</span></div>
+<ul class="ak-rmq__list">
+<li class="ak-rmq__it" data-s="done" style="--d:0"><h4>Espaces multi-équipes</h4><p>Un compte, plusieurs espaces cloisonnés.</p>
+<div class="ak-rmq__meta"><span class="ak-rmq__tag">Livré</span><span>12 fév.</span></div></li>
+<li class="ak-rmq__it" data-s="done" style="--d:1"><h4>Export PDF brandé</h4><p>Vos couleurs et logo sur chaque rapport.</p>
+<div class="ak-rmq__meta"><span class="ak-rmq__tag">Livré</span><span>28 mars</span></div></li>
+</ul>
+</section>
+<section class="ak-rmq__q ak-rmq__q--cur" aria-label="T2 2027, trimestre en cours">
+<div class="ak-rmq__qh"><h3>T2</h3><span>Avr — Juin</span></div>
+<ul class="ak-rmq__list">
+<li class="ak-rmq__it" data-s="done" style="--d:2"><h4>Connecteur comptable</h4><p>Synchronisation automatique des factures.</p>
+<div class="ak-rmq__meta"><span class="ak-rmq__tag">Livré</span><span>9 avr.</span></div></li>
+<li class="ak-rmq__it" data-s="prog" style="--d:3"><h4>Assistant de rédaction IA</h4><p>Résumés et relances générés en un clic.</p>
+<div class="ak-rmq__bar" role="progressbar" aria-label="Avancement" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><i style="--v:68%"></i></div>
+<div class="ak-rmq__meta"><span class="ak-rmq__tag">En cours</span><span>68 %</span></div></li>
+<li class="ak-rmq__it" data-s="prog" style="--d:4"><h4>Application mobile</h4><p>iOS et Android, mode hors-ligne inclus.</p>
+<div class="ak-rmq__bar" role="progressbar" aria-label="Avancement" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"><i style="--v:35%"></i></div>
+<div class="ak-rmq__meta"><span class="ak-rmq__tag">En cours</span><span>35 %</span></div></li>
+</ul>
+</section>
+<section class="ak-rmq__q" aria-label="T3 2027">
+<div class="ak-rmq__qh"><h3>T3</h3><span>Juil — Sept</span></div>
+<ul class="ak-rmq__list">
+<li class="ak-rmq__it" data-s="plan" style="--d:5"><h4>Tableaux de bord partagés</h4><p>Liens publics protégés par mot de passe.</p>
+<div class="ak-rmq__meta"><span class="ak-rmq__tag">Planifié</span><span>Juillet</span></div></li>
+<li class="ak-rmq__it" data-s="plan" style="--d:6"><h4>Rôles personnalisés</h4><p>Permissions fines par projet.</p>
+<div class="ak-rmq__meta"><span class="ak-rmq__tag">Planifié</span><span>Septembre</span></div></li>
+</ul>
+</section>
+<section class="ak-rmq__q" aria-label="T4 2027">
+<div class="ak-rmq__qh"><h3>T4</h3><span>Oct — Déc</span></div>
+<ul class="ak-rmq__list">
+<li class="ak-rmq__it" data-s="plan" style="--d:7"><h4>Automatisations</h4><p>Déclencheurs et actions sans code.</p>
+<div class="ak-rmq__meta"><span class="ak-rmq__tag">Planifié</span><span>Octobre</span></div></li>
+<li class="ak-rmq__it" data-s="expl" style="--d:8"><h4>Prévisions prédictives</h4><p>Anticiper la trésorerie à 90 jours.</p>
+<div class="ak-rmq__meta"><span class="ak-rmq__tag">Exploration</span><span>À l'étude</span></div></li>
+<li class="ak-rmq__it" data-s="expl" style="--d:9"><h4>Place de marché</h4><p>Modules créés par la communauté.</p>
+<div class="ak-rmq__meta"><span class="ak-rmq__tag">Exploration</span><span>À l'étude</span></div></li>
+</ul>
+</section>
+</div>
+</section>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une roadmap produit sombre (#09090b) en 4 colonnes T1–T4 (fond #0f0f12, rayon 18px, trimestre en cours surligné indigo). Au-dessus, un axe de 2px vert #34d399 jusqu'à 38 % puis gris, avec une pastille « Aujourd'hui » verte lumineuse et point clignotant. Cartes (#16161b, rayon 12px) avec liseré gauche coloré par statut : Livré #34d399, En cours #818cf8, Planifié #fbbf24, Exploration #f472b6 ; titre, description, étiquette teintée (color-mix 14 %) et date ; les éléments en cours ont une barre de progression qui se remplit (1,4s). Entrée en cascade 60 ms, survol -2px. Filtres en pilule (radios + :has, sans JS) : les cartes hors statut s'estompent à 18 % en niveaux de gris et scale(.97). 2 colonnes sous 940px, 1 sous 560px, reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

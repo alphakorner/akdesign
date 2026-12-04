@@ -1,0 +1,62 @@
+# AK DESIGN — COMPOSANT : Bottom sheet glissable
+# id : AlphaKorner/ovl-bottom-sheet
+# catégorie : overlays
+# description : Feuille mobile glissable à trois crans avec inertie, poignée clavier et voile proportionnel sur une carte.
+# dépendances CDN : https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottom sheet glissable</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"><style>:root{--ak-bs-bg:#0a0a0b;--ak-bs-sheet:#141417;--ak-bs-line:rgba(255,255,255,.08);--ak-bs-text:#f4f4f5;--ak-bs-muted:#9b9ba6;--ak-bs-accent:#8b7cff;--ak-bs-accent2:#22d3ee;--ak-bs-ease:cubic-bezier(.32,.72,0,1)}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;overflow:hidden;font-family:Geist,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ak-bs-text);background:radial-gradient(700px 480px at 50% 30%,rgba(139,124,255,.14),transparent 62%),var(--ak-bs-bg)}.ak-bs-phone{position:relative;width:min(380px,100%);height:min(780px,calc(100dvh - 48px));border-radius:44px;overflow:hidden;background:#0f1218;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 9px #16161a,0 0 0 10px #ffffff14,0 60px 120px -40px #000;isolation:isolate}@media(max-width:520px){body{padding:0}.ak-bs-phone{width:100%;height:100vh;height:100dvh;border-radius:0;border:0;box-shadow:none}}.ak-bs-map{position:absolute;inset:0;background:#0f141c}.ak-bs-map svg{width:100%;height:100%;display:block}.ak-bs-pin{position:absolute;left:52%;top:30%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--ak-bs-accent);box-shadow:0 0 0 6px #8b7cff40}.ak-bs-pin:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--ak-bs-accent);animation:ak-bs-ping 2s var(--ak-bs-ease) infinite}@keyframes ak-bs-ping{to{transform:scale(2.6);opacity:0}}.ak-bs-search{position:absolute;z-index:1;left:14px;right:14px;top:18px;height:46px;border-radius:14px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#141418d1;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--ak-bs-line);color:var(--ak-bs-muted);font-size:14px}.ak-bs-search svg{width:18px;height:18px}.ak-bs-scrim{position:absolute;inset:0;z-index:2;background:#000;opacity:calc(var(--ak-bs-p,0) * .5);pointer-events:none}.ak-bs{position:absolute;z-index:3;left:0;right:0;bottom:0;height:94%;display:flex;flex-direction:column;border-radius:26px 26px 0 0;background:linear-gradient(180deg,#1a1a1f,var(--ak-bs-sheet) 120px);border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -20px 50px -20px #000c;transform:translateY(var(--ak-bs-y,60%));transition:transform .5s var(--ak-bs-ease);will-change:transform;touch-action:none}.ak-bs.drag{transition:none}.ak-bs-grab{flex:none;width:100%;padding:12px 0 6px;cursor:grab;display:grid;place-items:center;touch-action:none}.ak-bs-grab:active{cursor:grabbing}.ak-bs-grab span{width:42px;height:5px;border-radius:99px;background:#3f3f46;transition:background .2s,width .3s var(--ak-bs-ease)}.ak-bs-grab:hover span{background:#71717a;width:52px}.ak-bs-grab:focus-visible{outline:none}.ak-bs-grab:focus-visible span{background:var(--ak-bs-accent);box-shadow:0 0 0 4px #8b7cff4d}.ak-bs-head{flex:none;padding:4px 20px 14px}.ak-bs-head h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em}.ak-bs-head p{margin:4px 0 0;font-size:13px;color:var(--ak-bs-muted)}.ak-bs-chips{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none}.ak-bs-chip{flex:none;height:32px;padding:0 12px;border-radius:99px;border:1px solid rgba(255,255,255,.1);background:#1f1f25;color:#d4d4d8;font:inherit;font-size:12.5px;cursor:pointer;transition:background .2s,border-color .2s}.ak-bs-chip[aria-pressed=true]{background:#8b7cff2e;border-color:#8b7cff8c;color:#fff}.ak-bs-chip:focus-visible{outline:2px solid var(--ak-bs-accent);outline-offset:2px}.ak-bs-body{flex:1;overflow:auto;padding:0 20px 30px;overscroll-behavior:contain;touch-action:pan-y}.ak-bs-list{list-style:none;margin:0;padding:0}.ak-bs-list li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--ak-bs-line)}.ak-bs-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:12px;font-weight:600}.ak-bs-list b{display:block;font-size:14px;font-weight:500}.ak-bs-list small{color:var(--ak-bs-muted);font-size:12px}.ak-bs-list em{font-style:normal;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ak-bs-accent2)}.ak-bs-cta{width:100%;height:48px;margin-top:16px;border:0;border-radius:14px;background:var(--ak-bs-accent);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 12px 30px -12px #8b7cffe6;transition:transform .15s,filter .2s}.ak-bs-cta:hover{filter:brightness(1.1)}.ak-bs-cta:active{transform:scale(.98)}.ak-bs-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}@media(prefers-reduced-motion:reduce){.ak-bs{transition-duration:.01ms}.ak-bs-pin:after{animation:none}}
+</style></head>
+<body>
+<div class="ak-bs-phone" id="ak-bs-phone">
+<div class="ak-bs-map" aria-hidden="true">
+<svg viewBox="0 0 380 780" preserveAspectRatio="xMidYMid slice">
+<rect width="380" height="780" fill="#0f141c"/>
+<path d="M-20 250C80 230 140 300 260 260S400 200 420 210" stroke="#1d4b63" stroke-width="30" fill="none"/>
+<g stroke="#1c2430" stroke-width="10" fill="none"><path d="M0 120h380M0 400h380M0 560h380M60 0v780M200 0v780M320 0v780"/><path d="M-40 700 420 80"/></g>
+<g stroke="#232d3b" stroke-width="3" fill="none"><path d="M0 60h380M0 180h380M0 330h380M0 480h380M130 0v780M260 0v780"/></g>
+<g fill="#15201a"><rect x="215" y="135" width="95" height="40" rx="6"/><rect x="72" y="415" width="118" height="60" rx="8"/></g>
+<path d="M198 234 C170 300 110 330 132 420" stroke="#8b7cff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10" fill="none"/>
+</svg>
+<span class="ak-bs-pin"></span>
+</div>
+<div class="ak-bs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Où allez-vous&nbsp;?</div>
+<div class="ak-bs-scrim" id="ak-bs-scrim"></div>
+<section class="ak-bs" id="ak-bs" role="dialog" aria-labelledby="ak-bs-title" aria-describedby="ak-bs-desc">
+<div class="ak-bs-grab" id="ak-bs-grab" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Hauteur de la feuille (flèches haut/bas)" aria-controls="ak-bs" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="mi-hauteur"><span></span></div>
+<div class="ak-bs-head">
+<h2 id="ak-bs-title">Stations à proximité</h2>
+<p id="ak-bs-desc">4 stations · vélos et trottinettes disponibles</p>
+<div class="ak-bs-chips" role="group" aria-label="Filtres">
+<button class="ak-bs-chip" type="button" aria-pressed="true">Tout</button><button class="ak-bs-chip" type="button" aria-pressed="false">Vélos</button>
+<button class="ak-bs-chip" type="button" aria-pressed="false">Trottinettes</button><button class="ak-bs-chip" type="button" aria-pressed="false">Recharge</button>
+</div>
+</div>
+<div class="ak-bs-body">
+<ul class="ak-bs-list">
+<li><span class="ak-bs-ic" style="background:rgba(139,124,255,.16);color:#c4b8ff">KL</span><div><b>Place Kléber</b><small>12 vélos · 4 trottinettes</small></div><em>2 min</em></li>
+<li><span class="ak-bs-ic" style="background:rgba(34,211,238,.14);color:#67e8f9">PF</span><div><b>Petite France</b><small>6 vélos · 9 trottinettes</small></div><em>5 min</em></li>
+<li><span class="ak-bs-ic" style="background:rgba(52,211,153,.14);color:#6ee7b7">OR</span><div><b>Parc de l'Orangerie</b><small>3 vélos · borne de recharge</small></div><em>9 min</em></li>
+<li><span class="ak-bs-ic" style="background:rgba(245,158,11,.14);color:#fcd34d">GA</span><div><b>Gare centrale</b><small>21 vélos · 14 trottinettes</small></div><em>12 min</em></li>
+<li><span class="ak-bs-ic" style="background:rgba(244,114,182,.14);color:#f9a8d4">NE</span><div><b>Neudorf Marché</b><small>8 vélos</small></div><em>15 min</em></li>
+</ul>
+<button class="ak-bs-cta" type="button">Réserver à Place Kléber</button>
+</div>
+</section>
+</div><script>(function(){var sheet=document.getElementById("ak-bs"),grab=document.getElementById("ak-bs-grab"),phone=document.getElementById("ak-bs-phone"),SNAPS=[.78,.45,0],NAMES=["r\xE9duite","mi-hauteur","plein \xE9cran"],idx=1,startY=0,startT=0,base=0,lastY=0,lastT=0,dragging=!1,downT=null;function H(){return sheet.offsetHeight}function setY(f,anim){sheet.classList.toggle("drag",!anim),sheet.style.setProperty("--ak-bs-y",f*100+"%"),phone.style.setProperty("--ak-bs-p",Math.max(0,Math.min(1,(SNAPS[0]-f)/SNAPS[0])))}function snap(i){idx=Math.max(0,Math.min(SNAPS.length-1,i)),setY(SNAPS[idx],!0),grab.setAttribute("aria-valuetext",NAMES[idx]),grab.setAttribute("aria-valuenow",idx)}function cur(){var m=/(-?[\d.]+)%/.exec(sheet.style.getPropertyValue("--ak-bs-y"));return m?+m[1]/100:SNAPS[idx]}var body=sheet.querySelector(".ak-bs-body");function down(e){e.button>0||e.target.closest(".ak-bs-chip,.ak-bs-cta")||body.contains(e.target)&&(idx===2&&body.scrollTop>0)||(downT=e.target,dragging=!0,startY=lastY=e.clientY,startT=lastT=performance.now(),base=cur(),sheet.setPointerCapture(e.pointerId))}function move(e){if(dragging){var f=base+(e.clientY-startY)/H();f<0&&(f=f*.25),f>.92&&(f=.92+(f-.92)*.25),setY(f,!1),lastY=e.clientY,lastT=performance.now(),Math.abs(e.clientY-startY)>4&&e.preventDefault()}}function up(e){if(dragging){dragging=!1;var f=cur();if(Math.abs(e.clientY-startY)<5){downT&&downT.closest(".ak-bs-grab")?snap(idx===2?0:idx+1):snap(idx);return}var vel=(e.clientY-startY)/Math.max(1,performance.now()-startT);if(Math.abs(vel)>.6){snap(idx+(vel>0?-1:1));return}var best=0;SNAPS.forEach(function(s,i){Math.abs(s-f)<Math.abs(SNAPS[best]-f)&&(best=i)}),snap(best)}}sheet.addEventListener("pointerdown",down),sheet.addEventListener("pointermove",move),sheet.addEventListener("pointerup",up),sheet.addEventListener("pointercancel",up),grab.addEventListener("keydown",function(e){e.key==="ArrowUp"?(e.preventDefault(),snap(idx+1)):e.key==="ArrowDown"?(e.preventDefault(),snap(idx-1)):e.key==="Home"?(e.preventDefault(),snap(2)):e.key==="End"?(e.preventDefault(),snap(0)):(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),snap(idx===2?0:idx+1))}),document.addEventListener("keydown",function(e){e.key==="Escape"&&idx>0&&snap(0)}),sheet.querySelectorAll(".ak-bs-chip").forEach(function(c,i,all){c.addEventListener("click",function(){all.forEach(function(x){x.setAttribute("aria-pressed",x===c)})})}),setY(1,!1),requestAnimationFrame(function(){requestAnimationFrame(function(){snap(1)})})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un écran mobile (cadre téléphone 380×780 rayon 44px sur desktop, plein écran sous 520px) avec une carte SVG sombre et un repère violet pulsant. Une feuille basse (rayon 26px en haut, #1a1a1f→#141417) se place par translateY sur 3 crans : réduite 78 %, mi-hauteur 45 %, plein écran 0, transition 500 ms cubic-bezier(.32,.72,0,1). Glisser au pointeur : suivi 1:1, résistance élastique aux bornes, lancer rapide qui saute au cran suivant, sinon accroche au plus proche. Voile noir proportionnel à la hauteur (max 50 %). Poignée role=slider focusable (flèches, Début/Fin, Entrée, aria-valuetext), Échap réduit. Contenu : titre, filtres aria-pressed, stations à pastilles colorées, temps cyan #22d3ee, CTA violet #8b7cff. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

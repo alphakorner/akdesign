@@ -1,0 +1,73 @@
+# AK DESIGN — COMPOSANT : Navbar rétractable au scroll
+# id : AlphaKorner/nav-shrink-scroll
+# catégorie : navigation
+# description : En-tête fixe qui se compacte, se cache en descendant et réapparaît en remontant, avec barre de lecture.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navbar rétractable au scroll</title><style>:root{--ak-sh-bg:#0a0a0b;--ak-sh-surface:rgba(14,14,17,.72);--ak-sh-line:rgba(255,255,255,.08);--ak-sh-text:#9ca0ad;--ak-sh-accent:#f59e0b;--ak-sh-accent-2:#ef4444;--ak-sh-h:84px;--ak-sh-h-min:60px;--ak-sh-ease:cubic-bezier(.22,1,.36,1)}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}html{scroll-behavior:smooth}body{min-height:100vh;min-height:100dvh;overflow-x:hidden;background:var(--ak-sh-bg);color:#f4f4f5;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif}.ak-sh-header{position:fixed;inset:0 0 auto;z-index:50;height:var(--ak-sh-h);transition:height .45s var(--ak-sh-ease),transform .45s var(--ak-sh-ease),background-color .35s,border-color .35s,box-shadow .35s;border-bottom:1px solid transparent}.ak-sh-header.is-compact{height:var(--ak-sh-h-min);background:var(--ak-sh-surface);border-color:var(--ak-sh-line);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 12px 30px -18px #000c}.ak-sh-header.is-hidden{transform:translateY(-100%)}.ak-sh-inner{height:100%;max-width:1160px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:24px}.ak-sh-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:750;font-size:18px;letter-spacing:-.02em;border-radius:8px}.ak-sh-logo svg{width:30px;height:30px;transition:width .45s var(--ak-sh-ease),height .45s var(--ak-sh-ease)}.is-compact .ak-sh-logo svg{width:24px;height:24px}.ak-sh-nav{margin-left:auto}.ak-sh-links{display:flex;gap:4px;margin:0;padding:0;list-style:none}.ak-sh-links a{position:relative;display:block;padding:8px 12px;border-radius:8px;color:var(--ak-sh-text);text-decoration:none;font-size:14px;font-weight:500;transition:color .25s,background-color .25s}.ak-sh-links a:after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--ak-sh-accent),var(--ak-sh-accent-2));transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ak-sh-ease)}.ak-sh-links a:hover{color:#fff;background:#ffffff0a}.ak-sh-links a:hover:after,.ak-sh-links a[aria-current=true]:after{transform:scaleX(1)}.ak-sh-links a[aria-current=true]{color:#fff}.ak-sh-btn{padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;background:linear-gradient(135deg,#f59e0b40,#ef444433);transition:transform .25s var(--ak-sh-ease),border-color .25s}.ak-sh-btn:hover{border-color:#f59e0b99;transform:translateY(-1px)}.ak-sh-btn:active{transform:scale(.97)}a:focus-visible{outline:2px solid var(--ak-sh-accent);outline-offset:2px}.ak-sh-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--ak-sh-accent),var(--ak-sh-accent-2))}.ak-sh-hero{min-height:88vh;display:grid;place-items:center;text-align:center;padding:120px 20px 60px;background:radial-gradient(900px 500px at 50% 0%,rgba(245,158,11,.18),transparent 65%),radial-gradient(600px 400px at 85% 30%,rgba(239,68,68,.12),transparent 70%)}.ak-sh-hero h1{margin:0 0 16px;font-size:clamp(34px,7vw,76px);line-height:1;letter-spacing:-.04em}.ak-sh-hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--ak-sh-accent),var(--ak-sh-accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}.ak-sh-hero p{margin:0 auto;max-width:520px;color:var(--ak-sh-text);line-height:1.6}.ak-sh-hint{display:inline-flex;gap:8px;align-items:center;margin-top:28px;font-size:13px;color:#71717a}.ak-sh-hint i{width:18px;height:28px;border:1.5px solid #52525b;border-radius:10px;position:relative}.ak-sh-hint i:after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:#a1a1aa;animation:ak-sh-wheel 1.6s infinite}@keyframes ak-sh-wheel{to{transform:translateY(8px);opacity:0}}.ak-sh-section{max-width:1160px;margin:0 auto;padding:60px 20px}.ak-sh-section h2{margin:0 0 20px;font-size:clamp(22px,3vw,32px);letter-spacing:-.02em}.ak-sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.ak-sh-card{min-height:180px;padding:20px;border-radius:16px;border:1px solid var(--ak-sh-line);background:linear-gradient(160deg,#16161a,#0f0f12);color:var(--ak-sh-text);line-height:1.55;font-size:14px}.ak-sh-card b{display:block;color:#fff;font-size:16px;margin:14px 0 6px}.ak-sh-card span{display:block;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--ak-sh-accent),var(--ak-sh-accent-2));opacity:.85}.ak-sh-foot{padding:60px 20px 80px;text-align:center;color:#52525b;font-size:13px}@media(max-width:720px){.ak-sh-links{display:none}.ak-sh-btn{margin-left:auto}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<!-- ===== En-tête rétractable ===== -->
+<header class="ak-sh-header" id="ak-sh-header">
+<div class="ak-sh-inner">
+<a class="ak-sh-logo" href="#haut" aria-label="Orbe — retour en haut">
+<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="aksh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#aksh)"/><circle cx="16" cy="16" r="7" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="21" cy="11" r="2.4" fill="#fff"/></svg>
+Orbe
+</a>
+<nav class="ak-sh-nav" aria-label="Navigation principale">
+<ul class="ak-sh-links">
+<li><a href="#services" aria-current="true">Services</a></li>
+<li><a href="#methode">Méthode</a></li>
+<li><a href="#projets">Projets</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+<a class="ak-sh-btn" href="#contact">Démarrer</a>
+</div>
+<div class="ak-sh-progress" id="ak-sh-progress" aria-hidden="true"></div>
+</header>
+<main id="haut">
+<section class="ak-sh-hero">
+<div>
+<h1>Défilez, la barre <em>s'efface</em>.</h1>
+<p>Elle se compacte après quelques pixels, disparaît quand vous descendez et revient dès que vous remontez. Une barre de progression suit votre lecture.</p>
+<span class="ak-sh-hint"><i aria-hidden="true"></i>Faites défiler</span>
+</div>
+</section>
+<section class="ak-sh-section" id="services"><h2>Services</h2><div class="ak-sh-grid">
+<div class="ak-sh-card"><span></span><b>Stratégie</b>Positionnement, messages clés et parcours utilisateur pensés ensemble.</div>
+<div class="ak-sh-card"><span></span><b>Design produit</b>Interfaces sobres, systèmes de composants et prototypes animés.</div>
+<div class="ak-sh-card"><span></span><b>Développement</b>Front-end rapide, accessible et maintenable, du prototype à la prod.</div>
+</div></section>
+<section class="ak-sh-section" id="methode"><h2>Méthode</h2><div class="ak-sh-grid">
+<div class="ak-sh-card"><span></span><b>01 — Écouter</b>Ateliers courts pour cadrer les objectifs et les contraintes.</div>
+<div class="ak-sh-card"><span></span><b>02 — Esquisser</b>Maquettes rapides, validées sur de vrais utilisateurs.</div>
+<div class="ak-sh-card"><span></span><b>03 — Livrer</b>Itérations hebdomadaires, mesures et ajustements continus.</div>
+</div></section>
+<section class="ak-sh-section" id="projets"><h2>Projets</h2><div class="ak-sh-grid">
+<div class="ak-sh-card"><span></span><b>Atelier Brume</b>Refonte d'une boutique de céramique artisanale.</div>
+<div class="ak-sh-card"><span></span><b>Quai 9</b>Réservation en ligne pour un tiers-lieu culturel.</div>
+<div class="ak-sh-card"><span></span><b>Sillon</b>Tableau de bord pour une coopérative agricole.</div>
+<div class="ak-sh-card"><span></span><b>Pixel Nord</b>Identité et site vitrine d'un studio de jeux.</div>
+</div></section>
+<section class="ak-sh-section" id="contact"><h2>Contact</h2><div class="ak-sh-grid">
+<div class="ak-sh-card"><span></span><b>Écrivez-nous</b>Réponse sous 24 h ouvrées, sans engagement.</div>
+</div></section>
+<p class="ak-sh-foot">Orbe — marque fictive de démonstration</p>
+</main><script>(function(){var header=document.getElementById("ak-sh-header"),bar=document.getElementById("ak-sh-progress"),links=[].slice.call(document.querySelectorAll(".ak-sh-links a")),lastY=window.scrollY,ticking=!1;function update(){var y=window.scrollY,max=document.documentElement.scrollHeight-window.innerHeight;header.classList.toggle("is-compact",y>24),y>160&&y>lastY+4?header.classList.add("is-hidden"):(y<lastY-4||y<=160)&&header.classList.remove("is-hidden"),lastY=y,bar.style.transform="scaleX("+(max>0?Math.min(1,y/max):0)+")";var active=links[0];links.forEach(function(a){var s=document.querySelector(a.getAttribute("href"));s&&s.getBoundingClientRect().top<window.innerHeight*.4&&(active=a)}),links.forEach(function(a){a.setAttribute("aria-current",a===active?"true":"false")}),ticking=!1}window.addEventListener("scroll",function(){ticking||(ticking=!0,requestAnimationFrame(update))},{passive:!0}),header.addEventListener("focusin",function(){header.classList.remove("is-hidden")}),update()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un en-tête fixe pleine largeur : 84px au repos, transparent ; après 24px de scroll il passe à 60px avec fond rgba(14,14,17,.72), blur 16px, bordure basse rgba(255,255,255,.08). Au-delà de 160px, il glisse hors écran (translateY(-100%)) quand on descend et revient dès qu'on remonte ; transitions 0,45 s cubic-bezier(.22,1,.36,1). Logo fictif carré dégradé ambre #f59e0b → rouge #ef4444 qui rétrécit, liens avec soulignement dégradé animé (scaleX), lien actif synchronisé avec la section visible, bouton CTA, barre de progression de lecture 2px dégradée en bas. Scroll géré en requestAnimationFrame, écouteur passif, le focus clavier réaffiche la barre. Mobile : liens masqués. Page de démo défilable avec sections et cartes. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

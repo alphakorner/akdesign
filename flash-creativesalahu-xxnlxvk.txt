@@ -1,0 +1,325 @@
+# AK DESIGN — SITE FLASH : Dynamic Testimonial Showcase Slider
+# id : CreativeSalahu/xxNLXVK
+# catégorie : Effets & animations
+# description : Composant CodePen animé, prêt à réutiliser.
+# dépendances CDN : https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css, https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js, https://code.jquery.com/jquery-3.6.0.min.js, https://i.ibb.co/4gfKWGVq/logo-dropbox-dark-gray-02-creativesalahu.png, https://i.ibb.co/5XZw7VfM/demo-corporate-testimonials-03.webp, https://i.ibb.co/7N0S7Njw/demo-corporate-testimonials-02.png, https://i.ibb.co/FLx9nYVL/demo-corporate-testimonials-01.webp, https://i.ibb.co/mV1Smnkk/logo-loitech-dark-blue-creativesalahu.png, https://i.ibb.co/xqJ4WDH7/logo-slack-dark-gray-02-creativesalahu.png, https://i.ibb.co/zHx5sKF1/logo-monday-dark-gray-02-creativesalahu.png, https://www.patreon.com/CreativeSalahu/shop/buy-me-coffee-support-digital-creativity-1419706?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=productshare_fan&utm_content=join_link
+# USAGE IA : Site complet PRÊT À L'EMPLOI. Reprends-le À L'IDENTIQUE comme base du site (structure, effets, animations, style) et modifie uniquement les contenus du client : textes, images, logo, couleurs de marque, liens, sections à retirer ou dupliquer.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Testimonial Showcase Slider</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+body {
+    font-size: 17px;
+    line-height: 30px;
+    font-weight: 400;
+    -moz-osx-font-smoothing: grayscale;
+    word-break: break-word;
+    -webkit-font-smoothing: antialiased;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.creative-testimonial--slider{
+    background-image: linear-gradient(to bottom, #f7f7ff, #f4f4fb, #f8f7fc, #fbfbfe, #ffffff);
+    padding: 50px 0px;
+}
+.creative-testimonial--slider .testimonial-inner {
+    max-width: 1240px;
+    margin-left: auto;
+    margin-right: auto;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.testimonial-inner .testimonial-heading{
+    text-align: center;
+    max-width: 60%;
+    margin: auto;
+    font-size: 2.813rem;
+    line-height: 3.125rem;
+    letter-spacing: -1px;
+    margin-top: 0px;
+    margin-bottom: 50px;
+}
+.testimonial-wrap {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 6%;
+}
+.swiper-slide .swiper-slide--inner {
+    padding-left: 15%;
+    padding-right: 15%;
+    display: flex;
+    align-items: center;
+    column-gap: 50px;
+    position: relative;
+    overflow-x: hidden;
+}
+.swiper-slide--inner .testimonial-detail img{
+    height: 35px;
+}
+.swiper-slide--inner .testimonial-detail p{
+    margin: 0px;
+    color: #242e45;
+    font-size: 18px;
+    line-height: 30px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+.swiper-slide--inner .testimonial-detail span{
+    color: #3c2fc0;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 15px;
+    line-height: normal;
+}
+.company-details--row {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+
+}
+.company-details--row .company-box {
+    flex: 0 0 auto;
+    width: 33.33333333%;
+    padding: 0px 15px;
+}
+.company-details--row .company-box .company-box-inner {
+    -webkit-box-shadow: 0 20px 60px rgba(0, 0, 0, .08);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .08);
+    -webkit-transition: all 350ms cubic-bezier(.37,0,.63,1);
+    transition: all 350ms cubic-bezier(.37,0,.63,1);
+    background: #fff;
+    text-align: center;
+    border-radius: 6px;
+}
+.company-box-inner .company-box-top{
+    padding-top: 10%;
+    padding-bottom: 10%;
+    border-bottom: 1px solid #dee2e6;
+}
+.company-box-inner .company-box-top img{
+    height: 40px;
+}
+.company-box-inner .company-box-bottom{
+    padding: 15px;
+}
+.company-box-inner .company-box-bottom span{
+    font-size: 15px;
+    color: #878898;
+    line-height: 30px;
+}
+.company-box-inner .company-box-bottom span strong{
+    color: #242e45;
+}
+
+/* Responsive Ipad */
+@media only screen and (max-width: 981px) {
+  body {
+    background-color: lightblue;
+}
+.creative-testimonial--slider{
+    padding-left: 10px;
+    padding-right: 10px;
+}
+.testimonial-inner .testimonial-heading{
+    max-width: 100%;
+}
+.swiper-slide .swiper-slide--inner{
+    padding-left: 0%;
+    padding-right: 0%;
+}
+.swiper-button-next.slide-btns, .swiper-button-prev.slide-btns{
+    display: none;
+}
+.company-details--row .company-box{
+    padding: 0px 5px;
+}
+}
+/* Responsive Ipad */
+@media only screen and (max-width: 460px) {
+    .testimonial-inner .testimonial-heading{
+        font-size: 1.813rem;
+        line-height: 2.125rem;
+    }
+    .swiper-slide .swiper-slide--inner {
+        flex-direction: column;
+        text-align: center;
+    }
+    .company-details--row{
+        justify-content: center;
+        flex-direction: column;
+    }
+    .company-details--row .company-box{
+        padding: 0px 0px;
+        margin-bottom: 20px;
+                width: 100%;
+    }
+}
+/* ====================== Buy Me A Coffee =============================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+    .coffee-button {
+      position: fixed;
+      z-index:9;
+      top: 20px;
+      right: 20px;
+      background-color: #FFC107;
+      color: #333;
+      padding: 8px 16px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-family: "Dancing Script", cursive;
+      font-weight: 600;
+      font-size: 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.3s;
+    }
+
+    .coffee-button:hover {
+      background-color: #FFD54F;
+    }
+
+    .coffee-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+</style>
+</head>
+<body>
+<section class="creative-testimonial--slider">
+		<div class="testimonial-inner" style="background-image: url(https://i.ibb.co/99Kc53w7/demo-corporate-bg-02.png);">
+			<div class="testimonial-row">
+				<h2 class="testimonial-heading">Trusted by the world's fastest growing companies</h2>
+				<div class="testimonial-wrap">
+					<div class="swiper-container">
+						<div class="swiper-wrapper">
+							<!-- Slide 1 -->
+							<div class="swiper-slide">
+								<div class="swiper-slide--inner">
+									<div class="slide-avatar">
+										<img src="https://i.ibb.co/FLx9nYVL/demo-corporate-testimonials-01.webp" alt="">
+									</div>
+									<div class="testimonial-detail">
+										<img src="https://i.ibb.co/mV1Smnkk/logo-loitech-dark-blue-creativesalahu.png" alt="Company Logo">
+										<p>Their team are easy to work with and helped me make amazing websites in a short amount of time. Thanks guys for all your hard work. Trust us we looked for a very long time.</p>
+										<span>Herman miller, Monday</span>
+									</div>
+								</div>
+							</div>
+							<!-- Slide 2 -->
+							<div class="swiper-slide">
+								<div class="swiper-slide--inner">
+									<div class="slide-avatar">
+										<img src="https://i.ibb.co/5XZw7VfM/demo-corporate-testimonials-03.webp" alt="">
+									</div>
+									<div class="testimonial-detail">
+										<img src="https://i.ibb.co/mV1Smnkk/logo-loitech-dark-blue-creativesalahu.png" alt="Company Logo">
+										<p>Their team are easy to work with and helped me make amazing websites in a short amount of time. Thanks guys for all your hard work. Trust us we looked for a very long time.</p>
+										<span>Matthew taylor, invision</span>
+									</div>
+								</div>
+							</div>
+							<!-- Slide 3 -->
+							<div class="swiper-slide">
+								<div class="swiper-slide--inner">
+									<div class="slide-avatar">
+										<img src="https://i.ibb.co/7N0S7Njw/demo-corporate-testimonials-02.png" alt="">
+									</div>
+									<div class="testimonial-detail">
+										<img src="https://i.ibb.co/mV1Smnkk/logo-loitech-dark-blue-creativesalahu.png" alt="Company Logo">
+										<p>Their team are easy to work with and helped me make amazing websites in a short amount of time. Thanks guys for all your hard work. Trust us we looked for a very long time.</p>
+										<span>Leonel mooney, Logitech</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="swiper-button-next slide-btns"></div>
+						<div class="swiper-button-prev slide-btns"></div>
+					</div>
+				</div>
+				<!-- Company details -->
+				<div class="company-details--row">
+					 <div class="company-box">
+					 	<div class="company-box-inner">
+					 		<div class="company-box-top">
+					 		<img src="https://i.ibb.co/zHx5sKF1/logo-monday-dark-gray-02-creativesalahu.png" alt="Company Name">
+					 	</div>
+					 	<div class="company-box-bottom">
+					 		<span>Project management - <strong>275% Growth</strong></span>
+					 	</div>
+					 	</div>
+					 </div>
+					 <div class="company-box">
+					 	<div class="company-box-inner">
+					 		<div class="company-box-top">
+					 		<img src="https://i.ibb.co/4gfKWGVq/logo-dropbox-dark-gray-02-creativesalahu.png" alt="Company Name">
+					 	</div>
+					 	<div class="company-box-bottom">
+					 		<span>Team management - <strong>195% Growth</strong></span>
+					 	</div>
+					 	</div>
+					 </div>
+					 <div class="company-box">
+					 	<div class="company-box-inner">
+					 		<div class="company-box-top">
+					 		<img src="https://i.ibb.co/xqJ4WDH7/logo-slack-dark-gray-02-creativesalahu.png" alt="Company Name">
+					 	</div>
+					 	<div class="company-box-bottom">
+					 		<span>Secure storage - <strong>235% Growth</strong></span>
+					 	</div>
+					 	</div>
+					 </div>
+				</div>
+			</div>
+		</div>
+	</section>
+<!-- Buy Me A Coffee -->
+<a href="https://www.patreon.com/CreativeSalahu/shop/buy-me-coffee-support-digital-creativity-1419706?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=productshare_fan&utm_content=join_link" class="coffee-button" target="_blank">
+    <span class="coffee-icon">☕</span> Buy me a coffee
+  </a>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+$(document).ready(function () {
+  const swiper = new Swiper('.swiper-container', {
+    loop: true,
+    autoplay: {
+      delay: 4000,
+      disableOnInteraction: false },
+
+    keyboard: {
+      enabled: true,
+      onlyInViewport: true },
+
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev" },
+
+    effect: 'slide' });
+
+
+});
+//# sourceURL=pen.js
+</script>
+</body>
+</html>
+===== FIN DU CODE =====

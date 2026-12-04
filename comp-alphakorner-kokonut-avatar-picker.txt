@@ -1,0 +1,68 @@
+# AK DESIGN — COMPOSANT : Sélecteur d'avatar
+# id : AlphaKorner/kokonut-avatar-picker
+# catégorie : formulaires
+# description : Grille d'avatars générés en SVG (couleurs et motifs procéduraux), sélection mise en évidence, upload d'image personnalisée avec aperçu réel via FileReader, grand aperçu en direct.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sélecteur d'avatar — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kok-ap-card{max-width:420px;margin:0 auto;border:1px solid var(--border);border-radius:20px;background:var(--card);padding:32px}.kok-ap-head{text-align:center;margin-bottom:24px}.kok-ap-head h3{font-size:19px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}.kok-ap-head p{margin:0;font-size:13px;color:var(--muted-foreground)}.kok-ap-stage-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:26px}.kok-ap-stage{position:relative;width:150px;height:150px;border-radius:50%;transition:box-shadow .35s ease}.kok-ap-stage-inner{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--muted)}.kok-ap-stage-inner svg{position:absolute;inset:0;width:100%;height:100%}.kok-ap-stage-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.kok-ap-name{font-size:10.5px;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.12em}.kok-ap-grid{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.kok-ap-thumb{position:relative;width:52px;height:52px;border-radius:14px;overflow:hidden;border:1.5px solid var(--border);cursor:pointer;opacity:.55;background:var(--muted);transition:opacity .18s,transform .12s,box-shadow .18s;padding:0}.kok-ap-thumb:hover{opacity:1;transform:scale(1.06)}.kok-ap-thumb:active{transform:scale(.94)}.kok-ap-thumb svg,.kok-ap-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.kok-ap-thumb.is-selected{opacity:1;border-color:color-mix(in srgb,var(--foreground) 30%,transparent);box-shadow:0 0 0 2px var(--foreground),0 0 0 4px var(--background)}.kok-ap-thumb .kok-ap-check{position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:var(--foreground);color:var(--background);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}.kok-ap-thumb.is-selected .kok-ap-check{opacity:1;transform:scale(1)}.kok-ap-upload-row{display:flex;justify-content:center;margin-top:4px}.kok-ap-upload-btn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted-foreground);background:var(--muted);border:1px dashed var(--border);border-radius:10px;padding:8px 14px;cursor:pointer;transition:color .15s,border-color .15s}.kok-ap-upload-btn:hover{color:var(--foreground);border-color:var(--foreground)}.kok-ap-upload-btn input{display:none}.kok-ap-field{margin-top:24px}.kok-ap-field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}.kok-ap-input-wrap{position:relative}.kok-ap-input-wrap input{width:100%;height:38px;border-radius:9px;border:1px solid var(--input);background:var(--background);color:var(--foreground);padding:0 12px 0 32px;font-size:13.5px;font-family:var(--font)}.kok-ap-input-wrap input:focus{outline:none;border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 25%,transparent)}.kok-ap-input-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted-foreground);pointer-events:none}.kok-ap-submit{margin-top:16px;width:100%;height:40px;border-radius:9px;border:none;background:var(--foreground);color:var(--background);font-weight:600;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:opacity .15s}.kok-ap-submit:disabled{opacity:.4;cursor:not-allowed}.kok-ap-submit:not(:disabled):hover{opacity:.88}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Sélecteur d'avatar</h1>
+<p>Port HTML/CSS/JS autonome de <code>avatar-picker.tsx</code> — grille d'avatars générés en SVG, mise en évidence de la sélection, upload d'image personnalisée avec aperçu réel.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Cliquez sur un avatar prédéfini ou importez votre propre image. L'anneau de couleur et le grand aperçu suivent la sélection.</p>
+<div class="reui-panel">
+<div class="kok-ap-card">
+<div class="kok-ap-head">
+<h3>Choisissez votre avatar</h3>
+<p>Sélectionnez-en un pour commencer</p>
+</div>
+<div class="kok-ap-stage-wrap">
+<div class="kok-ap-stage" id="kok-ap-stage">
+<div class="kok-ap-stage-inner" id="kok-ap-stage-inner"></div>
+</div>
+<span class="kok-ap-name" id="kok-ap-name">Avatar 1</span>
+<div class="kok-ap-grid" id="kok-ap-grid"></div>
+<div class="kok-ap-upload-row">
+<label class="kok-ap-upload-btn">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12 4-4m-4 4-4-4M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/></svg>
+Importer une image
+<input type="file" accept="image/*" id="kok-ap-upload">
+</label>
+</div>
+</div>
+<div class="kok-ap-field">
+<label for="kok-ap-username">Nom d'utilisateur</label>
+<div class="kok-ap-input-wrap">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg>
+<input type="text" id="kok-ap-username" maxlength="20" placeholder="votre_pseudo…" autocomplete="off" spellcheck="false">
+</div>
+</div>
+<button class="kok-ap-submit" id="kok-ap-submit" disabled>
+Commencer
+<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var PALETTES=[{bg:"#ff005b",accent:"#ffb238",rgb:"255, 0, 91"},{bg:"#ff7d10",accent:"#0a0310",rgb:"255, 125, 16"},{bg:"#0a0310",accent:"#ff005b",rgb:"255, 0, 91"},{bg:"#d8fcb3",accent:"#89fcb3",rgb:"137, 252, 179"},{bg:"#2563eb",accent:"#93c5fd",rgb:"37, 99, 235"},{bg:"#7c3aed",accent:"#c4b5fd",rgb:"124, 58, 237"},{bg:"#0891b2",accent:"#67e8f9",rgb:"8, 145, 178"},{bg:"#db2777",accent:"#f9a8d4",rgb:"219, 39, 119"}];function seededAngle(seed){var x=Math.sin(seed*999.37)*1e4;return Math.round((x-Math.floor(x))*360)}function avatarSVG(idx){var p=PALETTES[idx%PALETTES.length],rot=seededAngle(idx+1),scale=(1+idx%3*.12).toFixed(2),mouthY=18+(idx%2===0?1:-1);return'<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Avatar '+(idx+1)+'"><rect width="36" height="36" fill="'+p.bg+'"/><rect width="36" height="36" rx="7" fill="'+p.accent+'" transform="rotate('+rot+" 18 18) scale("+scale+')"/><g><path d="M13 '+mouthY+' c2 2 8 2 10 0" fill="none" stroke="rgba(0,0,0,.65)" stroke-width="1.6" stroke-linecap="round"/><circle cx="13.5" cy="14.5" r="1.5" fill="rgba(0,0,0,.7)"/><circle cx="22.5" cy="14.5" r="1.5" fill="rgba(0,0,0,.7)"/></g></svg>'}for(var AVATARS=[],i=0;i<8;i++)AVATARS.push({id:i,svg:avatarSVG(i),alt:"Avatar "+(i+1)});var state={selected:AVATARS[0],customImg:null},stage=document.getElementById("kok-ap-stage"),stageInner=document.getElementById("kok-ap-stage-inner"),nameEl=document.getElementById("kok-ap-name"),grid=document.getElementById("kok-ap-grid"),uploadInput=document.getElementById("kok-ap-upload"),usernameInput=document.getElementById("kok-ap-username"),submitBtn=document.getElementById("kok-ap-submit");function render(){if(state.customImg)stageInner.innerHTML='<img src="'+state.customImg+'" alt="Avatar personnalis\xE9">',stage.style.boxShadow="0 0 0 2px rgba(10,10,10,0.35), 0 6px 24px rgba(10,10,10,0.12)",nameEl.textContent="Image personnalis\xE9e";else{stageInner.innerHTML=state.selected.svg;var p=PALETTES[state.selected.id%PALETTES.length];stage.style.boxShadow="0 0 0 2px rgba("+p.rgb+", 0.55), 0 6px 24px rgba("+p.rgb+", 0.18)",nameEl.textContent=state.selected.alt}Array.prototype.forEach.call(grid.children,function(btn){var isSel=!state.customImg&&Number(btn.getAttribute("data-id"))===state.selected.id;btn.classList.toggle("is-selected",isSel)}),updateSubmit()}function updateSubmit(){var ok=usernameInput.value.trim().length>=3;submitBtn.disabled=!ok}AVATARS.forEach(function(av){var btn=document.createElement("button");btn.type="button",btn.className="kok-ap-thumb",btn.setAttribute("data-id",av.id),btn.setAttribute("aria-label","S\xE9lectionner "+av.alt),btn.innerHTML=av.svg+'<span class="kok-ap-check"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>',btn.addEventListener("click",function(){state.customImg=null,state.selected=av,render()}),grid.appendChild(btn)}),uploadInput.addEventListener("change",function(e){var file=e.target.files&&e.target.files[0];if(file){var reader=new FileReader;reader.onload=function(ev){state.customImg=ev.target.result,render()},reader.readAsDataURL(file)}}),usernameInput.addEventListener("input",updateSubmit),submitBtn.addEventListener("click",function(){submitBtn.disabled||(submitBtn.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg> Compte cr\xE9\xE9',setTimeout(function(){submitBtn.innerHTML='Commencer <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg>'},1600))}),render()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un sélecteur/éditeur d'avatar façon onboarding : un grand aperçu circulaire en haut, une grille de miniatures d'avatars prédéfinis (générés en CSS/SVG, sans aucune image réseau) que l'on peut sélectionner en cliquant, avec un anneau de couleur et une coche qui mettent en évidence la sélection active, plus une option d'import d'image personnalisée (input file + FileReader) qui remplace immédiatement l'aperçu par la vraie image choisie. Prévois aussi un champ nom d'utilisateur avec validation de longueur minimale et un bouton d'action qui ne s'active que lorsque le formulaire est valide. Le tout dans une carte compacte, responsive, avec des transitions douces sur le changement de sélection et le respect de prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

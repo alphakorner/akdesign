@@ -1,0 +1,133 @@
+# AK DESIGN — COMPOSANT : Table reui — tableau de données complet
+# id : AlphaKorner/reui-table
+# catégorie : donnees
+# description : Port HTML/CSS/JS du composant Table de reui.io : tri par colonne cliquable, recherche live, menu d'actions, badges de statut et avatars groupés.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>reui — Table</title><style>:root{--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-full:9999px;--background:#ffffff;--foreground:#252525;--card:#ffffff;--card-foreground:#252525;--popover:#ffffff;--popover-foreground:#252525;--primary:#343434;--primary-foreground:#fafafa;--secondary:#f7f7f7;--secondary-foreground:#343434;--muted:#f7f7f7;--muted-foreground:#8a8a8a;--accent:#f2f2f2;--accent-foreground:#343434;--destructive:#e0393f;--destructive-foreground:#b3232a;--success:#16a34a;--success-foreground:#0f5c30;--warning:#d97706;--warning-foreground:#8a5209;--info:#2563eb;--info-foreground:#1e40af;--border:#e5e5e5;--input:#e0e0e0;--ring:#b5b5b5;--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#212121;--foreground:#f7f7f7;--card:#2a2a2a;--card-foreground:#f7f7f7;--popover:#333;--popover-foreground:#f7f7f7;--primary:#e5e5e5;--primary-foreground:#2a2a2a;--secondary:#3a3a3a;--secondary-foreground:#f7f7f7;--muted:#383838;--muted-foreground:#a8a8a8;--accent:#454545;--accent-foreground:#f7f7f7;--destructive:#f47b7b;--destructive-foreground:#f7a8a8;--success:#4ade80;--success-foreground:#86efac;--warning:#fbbf24;--warning-foreground:#fcd34d;--info:#60a5fa;--info-foreground:#93c5fd;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.16);--ring:#707070}}:root[data-theme=dark]{--background:#212121;--foreground:#f7f7f7;--card:#2a2a2a;--card-foreground:#f7f7f7;--popover:#333;--popover-foreground:#f7f7f7;--primary:#e5e5e5;--primary-foreground:#2a2a2a;--secondary:#3a3a3a;--secondary-foreground:#f7f7f7;--muted:#383838;--muted-foreground:#a8a8a8;--accent:#454545;--accent-foreground:#f7f7f7;--destructive:#f47b7b;--destructive-foreground:#f7a8a8;--success:#4ade80;--success-foreground:#86efac;--warning:#fbbf24;--warning-foreground:#fcd34d;--info:#60a5fa;--info-foreground:#93c5fd;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.16);--ring:#707070}*{box-sizing:border-box}html,body{margin:0}body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:14px;line-height:1.5;padding:24px 16px 64px;-webkit-font-smoothing:antialiased}.wrap{max-width:1080px;margin:0 auto}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}h1{font-size:22px;font-weight:600;margin:0 0 4px}.sub{color:var(--muted-foreground);margin:0;font-size:13.5px;max-width:560px}.theme-btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:var(--radius-md);padding:7px 12px;font-size:13px;cursor:pointer}.theme-btn:hover{background:var(--accent)}section{margin-bottom:36px}h2.h{font-size:16px;margin:0 0 14px}.panel{border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);padding:20px;overflow-x:auto}.panel .desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 16px}.reui-table-container{position:relative;width:100%;overflow-x:auto}.reui-table{width:100%;border-collapse:collapse;font-size:13.5px;caption-side:bottom}.reui-table thead tr{border-bottom:1px solid var(--border)}.reui-table th{text-align:left;font-weight:500;color:var(--foreground);padding:0 8px;height:38px;white-space:nowrap}.reui-table th.num,.reui-table td.num{text-align:right}.reui-table td{padding:10px 8px;white-space:nowrap;border-bottom:1px solid var(--border)}.reui-table tbody tr:last-child td{border-bottom:none}.reui-table tbody tr{transition:background-color .12s}.reui-table tbody tr:hover,.reui-table tbody tr[data-selected=true]{background:var(--muted)}.reui-table tfoot tr{border-top:1px solid var(--border);background:color-mix(in srgb,var(--muted) 60%,transparent);font-weight:500}.reui-table caption{color:var(--muted-foreground);font-size:12.5px;margin-top:10px;text-align:left}.sortbtn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:inherit;font:inherit;font-weight:500}.sortbtn:hover{color:var(--foreground)}.sortbtn .arrows{display:inline-flex;flex-direction:column;color:var(--muted-foreground);line-height:0}.sortbtn .arrows svg{width:9px;height:9px;display:block;margin:-1px 0}th[data-sort=asc] .arrows .up,th[data-sort=desc] .arrows .down,th[data-sort] .sortbtn{color:var(--foreground)}.badge{display:inline-flex;align-items:center;gap:4px;height:19px;padding:0 7px;border-radius:var(--radius-sm);font-size:11.5px;font-weight:500;border:1px solid transparent;white-space:nowrap}.badge.outline{background:transparent;border-color:var(--border);color:var(--foreground)}.badge.secondary{background:var(--secondary);color:var(--secondary-foreground)}.badge.success-light{background:color-mix(in srgb,var(--success) 12%,transparent);border-color:color-mix(in srgb,var(--success) 22%,transparent);color:var(--success-foreground)}.badge.warning-light{background:color-mix(in srgb,var(--warning) 12%,transparent);border-color:color-mix(in srgb,var(--warning) 22%,transparent);color:var(--warning-foreground)}.badge.info-light{background:color-mix(in srgb,var(--info) 12%,transparent);border-color:color-mix(in srgb,var(--info) 22%,transparent);color:var(--info-foreground)}.badge.destructive-light{background:color-mix(in srgb,var(--destructive) 12%,transparent);border-color:color-mix(in srgb,var(--destructive) 22%,transparent);color:var(--destructive-foreground)}.badge.success{background:var(--success);color:#fff}.badge.warning{background:var(--warning);color:#fff}.badge.info{background:var(--info);color:#fff}.badge.destructive{background:var(--destructive);color:#fff}.badge svg{width:10px;height:10px}.cell-flex{display:flex;align-items:center;gap:10px}.icon-box{width:32px;height:32px;border-radius:var(--radius-sm);background:var(--muted);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted-foreground)}.icon-box svg{width:15px;height:15px}.txt-col{display:flex;flex-direction:column;gap:1px;min-width:0}.txt-col .t{font-weight:500;font-size:13px}.txt-col .s{font-size:11.5px;color:var(--muted-foreground);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.muted{color:var(--muted-foreground)}.avatar{width:26px;height:26px;border-radius:var(--radius-full);flex-shrink:0;object-fit:cover;border:2px solid var(--card);background:var(--muted);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--muted-foreground)}.avatar-group{display:flex;align-items:center}.avatar-group .avatar{margin-left:-8px}.avatar-group .avatar:first-child{margin-left:0}.avatar-group-count{width:26px;height:26px;border-radius:var(--radius-full);background:var(--muted);display:flex;align-items:center;justify-content:center;margin-left:-8px;border:2px solid var(--card);font-size:10px;color:var(--muted-foreground);flex-shrink:0}.actions-btn{width:30px;height:30px;border-radius:var(--radius-md);border:1px solid transparent;background:transparent;color:var(--muted-foreground);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.actions-btn:hover{background:var(--accent);color:var(--foreground)}.dropdown{position:relative;display:inline-block}.dropdown-menu{position:absolute;right:0;top:calc(100% + 4px);min-width:150px;background:var(--popover);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:0 10px 24px -8px #00000040;padding:4px;z-index:30;display:none}.dropdown.open .dropdown-menu{display:block}.dropdown-menu button{all:unset;box-sizing:border-box;display:block;width:100%;text-align:left;padding:7px 9px;border-radius:var(--radius-sm);font-size:12.5px;cursor:pointer;color:var(--foreground)}.dropdown-menu button:hover{background:var(--accent)}.dropdown-menu button.danger{color:var(--destructive)}.dropdown-menu hr{border:none;border-top:1px solid var(--border);margin:4px 0}.search-input{position:relative;max-width:240px;margin-bottom:14px}.search-input svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted-foreground)}.search-input input{width:100%;height:34px;padding:0 10px 0 30px;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--background);color:inherit;font:inherit;outline:none}.search-input input:focus-visible{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 35%,transparent)}.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:28px}.toc a{border:1px solid var(--border);border-radius:var(--radius-md);padding:9px 11px;font-size:12.5px;color:var(--muted-foreground);text-decoration:none;background:var(--card)}.toc a:hover{color:var(--foreground);background:var(--accent)}footer{text-align:center;color:var(--muted-foreground);font-size:11.5px;margin-top:40px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<div class="wrap">
+<div class="top">
+<div>
+<h1>Table</h1>
+<p class="sub">Port HTML/CSS/JS autonome du composant Table de reui.io — tri par colonne, survol, et compositions notables des démos (badges, avatars, actions).</p>
+</div>
+<button class="theme-btn" id="themeBtn" type="button">Thème</button>
+</div>
+<div class="toc">
+<a href="#u1">Basique + légende</a>
+<a href="#u2">Pied de tableau (total)</a>
+<a href="#u3">Actions par ligne</a>
+<a href="#u4">Produits + stock</a>
+<a href="#u5">Projets + équipes</a>
+<a href="#u6">Suivi de tickets</a>
+<a href="#u7">Tri interactif</a>
+</div>
+<section id="u7">
+<h2 class="h">Playground — tri interactif</h2>
+<div class="panel">
+<p class="desc">Cliquez sur un en-tête pour trier (croissant / décroissant). Les lignes s'illuminent au survol.</p>
+<div class="search-input">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+<input type="text" id="tblSearch" placeholder="Filtrer les employés…">
+</div>
+<table class="reui-table" id="sortTable">
+<thead>
+<tr>
+<th data-key="name"><button class="sortbtn">Nom<span class="arrows"><svg class="up" viewBox="0 0 10 6" fill="currentColor"><path d="M5 0 10 6H0Z"/></svg><svg class="down" viewBox="0 0 10 6" fill="currentColor"><path d="M5 6 0 0h10Z"/></svg></span></button></th>
+<th data-key="role"><button class="sortbtn">Rôle<span class="arrows"><svg class="up" viewBox="0 0 10 6" fill="currentColor"><path d="M5 0 10 6H0Z"/></svg><svg class="down" viewBox="0 0 10 6" fill="currentColor"><path d="M5 6 0 0h10Z"/></svg></span></button></th>
+<th data-key="plan"><button class="sortbtn">Plan<span class="arrows"><svg class="up" viewBox="0 0 10 6" fill="currentColor"><path d="M5 0 10 6H0Z"/></svg><svg class="down" viewBox="0 0 10 6" fill="currentColor"><path d="M5 6 0 0h10Z"/></svg></span></button></th>
+<th class="num" data-key="mrr"><button class="sortbtn" style="justify-content:flex-end">MRR<span class="arrows"><svg class="up" viewBox="0 0 10 6" fill="currentColor"><path d="M5 0 10 6H0Z"/></svg><svg class="down" viewBox="0 0 10 6" fill="currentColor"><path d="M5 6 0 0h10Z"/></svg></span></button></th>
+</tr>
+</thead>
+<tbody id="sortBody"></tbody>
+</table>
+</div>
+</section>
+<section id="u1">
+<h2 class="h">Basique, avec légende</h2>
+<div class="panel">
+<table class="reui-table" style="max-width:560px">
+<thead><tr><th style="width:90px">Facture</th><th>Statut</th><th>Méthode</th><th class="num">Montant</th></tr></thead>
+<tbody>
+<tr><td style="font-weight:500">INV001</td><td>Payée</td><td>Carte bancaire</td><td class="num">250,00&nbsp;€</td></tr>
+<tr><td style="font-weight:500">INV002</td><td>En attente</td><td>PayPal</td><td class="num">150,00&nbsp;€</td></tr>
+<tr><td style="font-weight:500">INV003</td><td>Impayée</td><td>Virement</td><td class="num">350,00&nbsp;€</td></tr>
+</tbody>
+<caption>Liste de vos factures récentes.</caption>
+</table>
+</div>
+</section>
+<section id="u2">
+<h2 class="h">Pied de tableau avec total</h2>
+<div class="panel">
+<table class="reui-table" style="max-width:560px">
+<thead><tr><th>Facture</th><th>Statut</th><th class="num">Montant</th></tr></thead>
+<tbody>
+<tr><td style="font-weight:500">INV001</td><td>Payée</td><td class="num">250,00&nbsp;€</td></tr>
+<tr><td style="font-weight:500">INV002</td><td>En attente</td><td class="num">150,00&nbsp;€</td></tr>
+<tr><td style="font-weight:500">INV003</td><td>Impayée</td><td class="num">350,00&nbsp;€</td></tr>
+</tbody>
+<tfoot><tr><td colspan="2">Total</td><td class="num">750,00&nbsp;€</td></tr></tfoot>
+</table>
+</div>
+</section>
+<section id="u3">
+<h2 class="h">Menu d'actions par ligne</h2>
+<div class="panel">
+<table class="reui-table" style="max-width:560px">
+<thead><tr><th>Produit</th><th>Prix</th><th class="num" style="width:50px"></th></tr></thead>
+<tbody id="actionsBody">
+<tr><td style="font-weight:500">Souris sans fil</td><td>29,99&nbsp;€</td><td class="num"></td></tr>
+<tr><td style="font-weight:500">Clavier mécanique</td><td>129,99&nbsp;€</td><td class="num"></td></tr>
+<tr><td style="font-weight:500">Hub USB-C</td><td>49,99&nbsp;€</td><td class="num"></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="u4">
+<h2 class="h">Produits avec statut de stock</h2>
+<div class="panel">
+<table class="reui-table">
+<thead><tr><th>Produit</th><th>Catégorie</th><th>Stock</th><th class="num">Prix</th><th class="num" style="width:50px"></th></tr></thead>
+<tbody id="stockBody"></tbody>
+</table>
+</div>
+</section>
+<section id="u5">
+<h2 class="h">Projets avec équipe (avatars groupés)</h2>
+<div class="panel">
+<table class="reui-table">
+<thead><tr><th>Projet</th><th>Statut</th><th>Équipe</th><th class="num">Échéance</th></tr></thead>
+<tbody id="projBody"></tbody>
+</table>
+</div>
+</section>
+<section id="u6">
+<h2 class="h">Suivi de tickets (priorité + assigné + statut)</h2>
+<div class="panel">
+<table class="reui-table">
+<thead><tr><th style="width:70px">ID</th><th>Ticket</th><th>Assigné</th><th>Statut</th></tr></thead>
+<tbody id="issueBody"></tbody>
+</table>
+</div>
+</section>
+<footer>reui — port statique HTML/CSS/JS · composant Table</footer>
+</div><script>(function(){"use strict";var root=document.documentElement;document.getElementById("themeBtn").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current?current==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}function icon(name){var paths={dots:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',package:'<path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>',check:'<path d="M20 6 9 17l-5-5"/>',up:'<path d="M12 19V5M5 12l7-7 7 7"/>',right:'<path d="M5 12h14M12 5l7 7-7 7"/>',down:'<path d="M12 5v14M19 12l-7 7-7-7"/>'};return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(paths[name]||"")+"</svg>"}var people=[{name:"Sarah Chen",role:"Ing\xE9nieure",plan:"Entreprise",mrr:2400},{name:"Marcus Johnson",role:"Designer",plan:"Pro",mrr:890},{name:"Emily Park",role:"Produit",plan:"Essentiel",mrr:190},{name:"David Kim",role:"Ventes",plan:"Pro",mrr:640},{name:"Alice Martin",role:"Support",plan:"Essentiel",mrr:90},{name:"Nora Fabre",role:"Ing\xE9nieure",plan:"Entreprise",mrr:3100}],sortKey=null,sortDir=1,sortBody=document.getElementById("sortBody"),searchInput=document.getElementById("tblSearch");function renderSort(){var q=(searchInput.value||"").toLowerCase(),rows=people.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1||p.role.toLowerCase().indexOf(q)>-1});sortKey&&(rows=rows.slice().sort(function(a,b){var va=a[sortKey],vb=b[sortKey];return typeof va=="number"?(va-vb)*sortDir:String(va).localeCompare(String(vb))*sortDir})),sortBody.innerHTML=rows.map(function(p){return'<tr><td style="font-weight:500">'+p.name+'</td><td class="muted">'+p.role+"</td><td>"+p.plan+'</td><td class="num" style="font-variant-numeric:tabular-nums">'+p.mrr.toLocaleString("fr-FR")+"&nbsp;\u20AC</td></tr>"}).join("")||'<tr><td colspan="4" class="muted" style="text-align:center;padding:24px">Aucun r\xE9sultat.</td></tr>'}document.getElementById("sortTable").querySelectorAll("th[data-key]").forEach(function(th){th.addEventListener("click",function(){var key=th.dataset.key;sortKey===key?sortDir*=-1:(sortKey=key,sortDir=1),document.querySelectorAll("#sortTable th").forEach(function(h){h.removeAttribute("data-sort")}),th.setAttribute("data-sort",sortDir===1?"asc":"desc"),renderSort()})}),searchInput.addEventListener("input",renderSort),renderSort();var actionsBody=document.getElementById("actionsBody");Array.prototype.forEach.call(actionsBody.querySelectorAll("tr"),function(tr){var cell=tr.querySelector("td.num"),dd=document.createElement("div");dd.className="dropdown",dd.innerHTML='<button class="actions-btn" aria-label="Ouvrir le menu">'+icon("dots")+'</button><div class="dropdown-menu"><button type="button">Modifier</button><button type="button">Dupliquer</button><hr><button type="button" class="danger">Supprimer</button></div>',cell.appendChild(dd)}),document.addEventListener("click",function(e){var openDd=document.querySelector(".dropdown.open"),clickedToggle=e.target.closest(".actions-btn");if(document.querySelectorAll(".dropdown.open").forEach(function(d){d.contains(e.target)||d.classList.remove("open")}),clickedToggle){var dd=clickedToggle.closest(".dropdown"),wasOpen=dd===openDd&&dd.classList.contains("open");dd.classList.toggle("open")}});var products=[{name:"Chaise de bureau ergonomique",sku:"FRN-001",cat:"Mobilier",price:"549,00 \u20AC",stock:124,status:"En stock",v:"success-light"},{name:"Casque \xE0 r\xE9duction de bruit",sku:"AUD-042",cat:"Audio",price:"349,99 \u20AC",stock:8,status:"Stock faible",v:"warning-light"},{name:'\xC9cran 4K 32"',sku:"DSP-019",cat:"\xC9crans",price:"799,00 \u20AC",stock:0,status:"Rupture",v:"destructive-light"},{name:"Clavier m\xE9canique RGB",sku:"INP-087",cat:"Saisie",price:"179,99 \u20AC",stock:56,status:"En stock",v:"success-light"},{name:"Station d'accueil USB-C",sku:"ACC-033",cat:"Accessoires",price:"249,00 \u20AC",stock:3,status:"Stock faible",v:"warning-light"}];document.getElementById("stockBody").innerHTML=products.map(function(p){return'<tr><td><div class="cell-flex"><span class="icon-box">'+icon("package")+'</span><span class="txt-col"><span class="t">'+p.name+'</span><span class="s">'+p.sku+'</span></span></div></td><td class="muted">'+p.cat+'</td><td><span class="badge '+p.v+'">'+p.status+'</span> <span class="muted" style="font-size:11.5px">('+p.stock+')</span></td><td class="num" style="font-weight:500">'+p.price+'</td><td class="num"><div class="dropdown"><button class="actions-btn" aria-label="Actions">'+icon("dots")+'</button><div class="dropdown-menu"><button type="button">Modifier</button><button type="button">R\xE9approvisionner</button><hr><button type="button" class="danger">Archiver</button></div></div></td></tr>'}).join("");var team={SC:"#3b82f6",MJ:"#8b5cf6",EP:"#ec4899",DK:"#f97316",SD:"#22c55e"};function avatars(list,extra){var html='<div class="avatar-group">'+list.map(function(i){return'<span class="avatar" style="background:'+(team[i]||"#94a3b8")+';color:#fff">'+i+"</span>"}).join("");return extra&&(html+='<span class="avatar-group-count">+'+extra+"</span>"),html+"</div>"}var projects=[{name:"Refonte du site",desc:"Landing page et site marketing",status:"En cours",v:"info-light",team:["SC","MJ","EP"],extra:2,due:"15 mars"},{name:"App mobile v2",desc:"Sortie iOS et Android",status:"Revue",v:"warning-light",team:["DK","SD"],extra:0,due:"1 avr."},{name:"Int\xE9gration API",desc:"Passerelle de paiement tierce",status:"Termin\xE9",v:"success-light",team:["MJ"],extra:0,due:"28 f\xE9vr."},{name:"Dashboard analytics",desc:"M\xE9triques et rapports temps r\xE9el",status:"Planification",v:"outline",team:["SC","DK","EP"],extra:4,due:"10 mai"}];document.getElementById("projBody").innerHTML=projects.map(function(p){return'<tr><td><div class="cell-flex"><span class="icon-box">'+icon("folder")+'</span><span class="txt-col"><span class="t">'+p.name+'</span><span class="s" style="font-family:inherit;font-size:11.5px">'+p.desc+'</span></span></div></td><td><span class="badge '+p.v+'">'+p.status+"</span></td><td>"+avatars(p.team,p.extra)+'</td><td class="num muted">'+p.due+"</td></tr>"}).join("");var issues=[{id:"TCK-421",title:"La connexion renvoie 500 sur mobile",label:"Bug",assignee:"Sarah Chen",a:"SC",status:"Ouvert",v:"info-light"},{id:"TCK-420",title:"Ajouter le mode sombre",label:"Fonctionnalit\xE9",assignee:"Marcus Johnson",a:"MJ",status:"En cours",v:"warning-light"},{id:"TCK-419",title:"Revoir le flux d'onboarding",label:"Am\xE9lioration",assignee:"Emily Park",a:"EP",status:"En revue",v:"info-light"},{id:"TCK-418",title:"Refactorer le limiteur de d\xE9bit API",label:"Dette technique",assignee:"David Kim",a:"DK",status:"Ferm\xE9",v:"success-light"}];document.getElementById("issueBody").innerHTML=issues.map(function(i){return'<tr><td class="muted" style="font-family:ui-monospace,monospace;font-size:12px">'+i.id+'</td><td><div class="cell-flex"><span style="font-weight:500;font-size:13px">'+i.title+'</span><span class="badge outline">'+i.label+'</span></div></td><td><div class="cell-flex"><span class="avatar" style="background:'+(team[i.a]||"#94a3b8")+';color:#fff">'+i.a+"</span><span>"+i.assignee+'</span></div></td><td><span class="badge '+i.v+'">'+i.status+"</span></td></tr>"}).join("")})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un tableau de données façon reui.io/shadcn, en HTML/CSS/JS vanille autonome, classes préfixées « reui- ». Tableau HTML natif épuré : en-tête avec bordure basse fine, lignes séparées par un filet clair, survol de ligne qui teinte légèrement le fond, cellules alignées à droite pour les nombres. Construis d'abord un tableau « Playground » interactif : liste d'employés (nom, rôle, plan, revenu mensuel) avec un champ de recherche qui filtre en direct les lignes, et des en-têtes de colonnes cliquables affichant deux petites flèches (haut/bas) qui s'activent en fonction du sens de tri courant, un clic supplémentaire inverse le sens. Puis une série de compositions notables, chacune dans son propre panneau : (1) tableau simple facture/statut/méthode/montant avec une légende en dessous ; (2) même tableau avec un pied de tableau affichant le total en gras ; (3) tableau produit/prix avec un bouton « ⋯ » par ligne qui ouvre un menu déroulant (Modifier, Dupliquer, séparateur, Supprimer en rouge), fermeture au clic extérieur ; (4) tableau produits avec icône encadrée + nom + référence en police mono, badge coloré de statut de stock (en stock / stock faible / rupture) et menu d'actions ; (5) tableau projets avec icône dossier, description, badge de statut, groupe d'avatars superposés avec un badge « +N » pour les membres supplémentaires, et date d'échéance ; (6) tableau de suivi de tickets avec identifiant en police mono, titre + étiquette en badge contour, avatar + nom de l'assigné, et badge de statut coloré (ouvert/en cours/en revue/fermé). Ajoute une petite table des matières en haut qui saute aux sections par ancre, et un bouton de bascule thème clair/sombre persistant. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

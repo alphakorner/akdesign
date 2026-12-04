@@ -1,0 +1,67 @@
+# AK DESIGN — COMPOSANT : Barre de commande morphante
+# id : AlphaKorner/spaceui-morphing-command-bar
+# catégorie : formulaires
+# description : Barre de commande façon Cmd+K qui se déploie au focus, avec menu de commandes suggérées et bouton d'envoi qui se détache par effet gluant (filtre SVG gooey) — composant original (le composant source est réservé « PRO » et n'a pas été copié), sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morphing Command Bar — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-mcb-stage{position:relative;display:flex;justify-content:center;padding:36px 0 220px}.su-mcb{position:relative;width:22rem;height:3.25rem;font-family:var(--font)}.su-mcb-goo{position:absolute;inset:0;pointer-events:none}.su-mcb-silhouette{position:absolute;left:0;top:0;width:16rem;height:3.25rem;border-radius:999px;background:var(--muted)}.su-mcb-send-sil{position:absolute;top:0;width:2.75rem;height:3.25rem;border-radius:999px;background:var(--muted);left:16.5rem;transform:translate(-3.25rem);transition:transform .5s cubic-bezier(.22,1.3,.4,1)}.su-mcb[data-expanded=true] .su-mcb-send-sil{transform:translate(0)}.su-mcb-face{position:relative;width:100%;height:100%}.su-mcb-bar{position:absolute;left:0;top:0;width:16rem;height:3.25rem;display:flex;align-items:center;padding:0 1.1rem;gap:8px}.su-mcb-slash{flex-shrink:0;width:20px;height:20px;border-radius:5px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted-foreground)}.su-mcb-input{flex:1;min-width:0;background:transparent;border:0;outline:none;font:inherit;font-size:14px;color:var(--foreground)}.su-mcb-input::placeholder{color:var(--muted-foreground)}.su-mcb-send{position:absolute;top:0;left:16.5rem;width:2.75rem;height:3.25rem;border-radius:999px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;color:color-mix(in srgb,var(--muted-foreground) 55%,transparent);cursor:default;transform:translate(-3.25rem);transition:transform .5s cubic-bezier(.22,1.3,.4,1),color .15s;pointer-events:none}.su-mcb[data-expanded=true] .su-mcb-send{transform:translate(0)}.su-mcb[data-has-text=true] .su-mcb-send{color:var(--foreground);cursor:pointer;pointer-events:auto}.su-mcb-send svg{width:18px;height:18px}.su-mcb-menu{position:absolute;top:3.75rem;left:0;width:16rem;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 14px 30px -14px #00000047;padding:6px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .15s,transform .15s;z-index:20}.su-mcb[data-menu=true] .su-mcb-menu{opacity:1;transform:translateY(0);pointer-events:auto}.su-mcb-menu-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;font-size:12.5px;cursor:pointer}.su-mcb-menu-item:hover{background:var(--muted)}.su-mcb-menu-item kbd{font-size:10px;color:var(--muted-foreground);border:1px solid var(--border);border-radius:4px;padding:1px 5px;background:var(--muted)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Morphing Command Bar</h1>
+<p>Composant <strong>original</strong> — le composant source de la bibliothèque spaceui (<code>su__morphing-command-bar.tsx</code>) est étiqueté « PRO » sur le site ; ce port reprend uniquement l'intention (une barre de commande façon Cmd+K qui se transforme au focus) avec un code entièrement réécrit : indicateur "/", menu de commandes suggérées, et bouton d'envoi qui se détache par effet gluant.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<div class="reui-panel">
+<div class="su-mcb-stage">
+<div class="su-mcb" id="mcb-1">
+<svg class="su-mcb-goo" style="width:0;height:0;position:absolute;" aria-hidden="true">
+<filter id="mcbGoo">
+<feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+<feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -11" result="goo"/>
+<feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+</filter>
+</svg>
+<div class="su-mcb-goo" style="filter:url(#mcbGoo);">
+<div class="su-mcb-silhouette"></div>
+<div class="su-mcb-send-sil"></div>
+</div>
+<div class="su-mcb-face">
+<div class="su-mcb-bar">
+<span class="su-mcb-slash">/</span>
+<input type="text" class="su-mcb-input" id="mcb-input" placeholder="Tapez une commande…">
+</div>
+<button type="button" class="su-mcb-send" id="mcb-send" aria-label="Envoyer">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div class="su-mcb-menu" id="mcb-menu">
+<div class="su-mcb-menu-item" data-cmd="Nouveau projet"><span>Nouveau projet</span><kbd>N</kbd></div>
+<div class="su-mcb-menu-item" data-cmd="Rechercher un composant"><span>Rechercher un composant</span><kbd>K</kbd></div>
+<div class="su-mcb-menu-item" data-cmd="Basculer le thème"><span>Basculer le thème</span><kbd>T</kbd></div>
+<div class="su-mcb-menu-item" data-cmd="Exporter en HTML"><span>Exporter en HTML</span><kbd>E</kbd></div>
+</div>
+</div>
+</div>
+</div>
+<p style="text-align:center;color:var(--muted-foreground);font-size:12px;margin:4px 0 0;">Cliquez dans le champ : la barre se déploie, un menu de commandes apparaît, et le bouton d'envoi se détache par effet gluant.</p>
+</div>
+</div>
+</div><script>(function(){"use strict";var root=document.getElementById("mcb-1"),input=document.getElementById("mcb-input"),sendBtn=document.getElementById("mcb-send"),menu=document.getElementById("mcb-menu");function updateExpanded(){var expanded=document.activeElement===input||!!input.value.trim();root.setAttribute("data-expanded",expanded?"true":"false"),root.setAttribute("data-has-text",input.value.trim()?"true":"false")}function updateMenu(show){root.setAttribute("data-menu",show?"true":"false")}input.addEventListener("focus",function(){updateExpanded(),updateMenu(!0)}),input.addEventListener("blur",function(){setTimeout(function(){updateExpanded(),updateMenu(!1)},140)}),input.addEventListener("input",updateExpanded),input.addEventListener("keydown",function(e){e.key==="Enter"&&input.value.trim()&&(alert("Commande envoy\xE9e : "+input.value.trim()),input.value="",updateExpanded()),e.key==="Escape"&&(input.value="",updateExpanded(),input.blur())}),sendBtn.addEventListener("click",function(){input.value.trim()&&(alert("Commande envoy\xE9e : "+input.value.trim()),input.value="",updateExpanded(),input.focus())}),Array.prototype.forEach.call(menu.querySelectorAll(".su-mcb-menu-item"),function(item){item.addEventListener("mousedown",function(e){e.preventDefault(),input.value=item.getAttribute("data-cmd"),updateExpanded(),input.focus()})}),updateExpanded()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de barre de commande autonome (HTML/CSS/JS vanilla, sans dépendance) façon palette de commandes (Cmd+K) : un champ de saisie avec un indicateur « / », qui au focus fait apparaître un menu de commandes suggérées juste en dessous (liste cliquable avec raccourcis clavier affichés) et détache un bouton d'envoi rond depuis le bord droit de la barre via un effet visuel « gluant » classique (filtre SVG feGaussianBlur + feColorMatrix à fort contraste alpha, feComposite atop). Le bouton d'envoi ne doit devenir actif/cliquable que lorsque du texte est saisi, et Entrée doit déclencher l'envoi (simulé par une alerte ou un log). Gère aussi la touche Échap pour vider et refermer. Propose une implémentation entièrement originale : ne copie aucun code propriétaire, invente ta propre structure CSS, tes propres classes et ta propre mise en page.
+===== FIN DU PROMPT =====

@@ -1,0 +1,39 @@
+# AK DESIGN — COMPOSANT : FAQ accordéon numéroté
+# id : AlphaKorner/bag-faq1
+# catégorie : textes
+# description : Accordéon de questions fréquentes avec identifiants numériques, ouverture exclusive et icône plus qui pivote à 45°.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — Accordéon animé</title><style>:root{--bg:#0a0a0a;--card:#111;--border:rgba(255,255,255,.1);--fg:#f5f5f5;--muted:#8a8a8a;--accent:#fff}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;padding:5rem 1.5rem;min-height:100vh}.ak-faq-wrap{max-width:760px;margin:0 auto}.ak-faq-head{margin-bottom:3rem}.ak-faq-head h2{font-size:2.25rem;font-weight:600;letter-spacing:-.02em;margin-bottom:.5rem}.ak-faq-head p{color:var(--muted);font-size:1rem}.ak-faq-item{border-bottom:1px solid var(--border)}.ak-faq-btn{width:100%;display:flex;align-items:center;gap:1.25rem;padding:1.75rem 0;background:none;border:none;color:var(--fg);text-align:left;cursor:pointer;font-family:inherit}.ak-faq-id{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0;width:2rem}.ak-faq-q{flex:1;font-size:1.05rem;font-weight:500}.ak-faq-icon{width:20px;height:20px;flex-shrink:0;transition:transform .35s cubic-bezier(.22,1,.36,1)}.ak-faq-item.open .ak-faq-icon{transform:rotate(45deg)}.ak-faq-panel{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,1,.36,1)}.ak-faq-item.open .ak-faq-panel{max-height:200px}.ak-faq-answer{padding:0 0 1.75rem 3.25rem;color:var(--muted);font-size:.95rem;line-height:1.6}@media(prefers-reduced-motion:reduce){.ak-faq-icon,.ak-faq-panel{transition:none}}
+</style></head>
+<body>
+<div class="ak-faq-wrap">
+<div class="ak-faq-head">
+<h2>Questions fréquentes</h2>
+<p>Tout ce qu'il faut savoir avant de démarrer.</p>
+</div>
+<div id="akFaqList"></div>
+</div><script>const FAQ_ITEMS=[{id:"001",q:"Qu'est-ce qui est inclus ?",a:"Des composants pr\xEAts pour la production, enti\xE8rement personnalisables, responsives et pr\xEAts \xE0 int\xE9grer directement dans vos projets."},{id:"002",q:"Faut-il installer des d\xE9pendances ?",a:"Les composants sont fournis en HTML/CSS/JS pur. Copiez-collez directement, aucune d\xE9pendance externe n'est requise."},{id:"003",q:"Peut-on personnaliser les composants ?",a:"Absolument. Vous avez un acc\xE8s complet au code et pouvez modifier couleurs, typographie, espacements et comportements."},{id:"004",q:"Compatibilit\xE9 navigateurs ?",a:"Test\xE9 sur tous les navigateurs modernes : Chrome, Firefox, Safari, Edge. Technologies web standard, comportement coh\xE9rent partout."},{id:"005",q:"Y a-t-il une licence ?",a:"Chaque composant pr\xE9cise sa source et sa licence d'origine dans sa fiche."}],list=document.getElementById("akFaqList");FAQ_ITEMS.forEach((item,i)=>{const div=document.createElement("div");div.className="ak-faq-item",div.innerHTML=`
+    <button class="ak-faq-btn" aria-expanded="false">
+      <span class="ak-faq-id">${item.id}</span>
+      <span class="ak-faq-q">${item.q}</span>
+      <svg class="ak-faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <div class="ak-faq-panel"><div class="ak-faq-answer">${item.a}</div></div>
+  `;const btn=div.querySelector(".ak-faq-btn");btn.addEventListener("click",()=>{const isOpen=div.classList.contains("open");list.querySelectorAll(".ak-faq-item").forEach(it=>{it.classList.remove("open"),it.querySelector(".ak-faq-btn").setAttribute("aria-expanded","false")}),isOpen||(div.classList.add("open"),btn.setAttribute("aria-expanded","true"))}),list.appendChild(div)});
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une section FAQ en accordéon sur fond noir #0a0a0a : titre 'Questions fréquentes' + sous-titre, liste de questions séparées par une ligne fine (rgba blanc 10%). Chaque ligne : un identifiant numérique à 3 chiffres (001, 002...) en gris, la question en blanc semi-gras, une icône plus (SVG croix) à droite qui pivote à 45° (devient une croix en X) à l'ouverture. Au clic, un seul panneau peut être ouvert à la fois (les autres se referment), la réponse apparaît avec une transition de hauteur maximale fluide (cubic-bezier 0.22,1,0.36,1, 0.4s). Réponse alignée avec un retrait de 3.25rem pour suivre le texte de la question. aria-expanded mis à jour sur le bouton. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

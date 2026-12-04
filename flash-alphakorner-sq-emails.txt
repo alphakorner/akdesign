@@ -1,0 +1,1364 @@
+# AK DESIGN — SITE FLASH : Emails
+# id : AlphaKorner/sq-emails
+# catégorie : Landing & Hero
+# description : Client e-mail moderne : boîte de réception, dossiers, lecture détaillée avec pièces jointes.
+# dépendances CDN : https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap
+# USAGE IA : Site complet PRÊT À L'EMPLOI. Reprends-le À L'IDENTIQUE comme base du site (structure, effets, animations, style) et modifie uniquement les contenus du client : textes, images, logo, couleurs de marque, liens, sections à retirer ou dupliquer.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emails - Square UI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"><style>
+/* ==== Variables de thème shadcn (reprises de app/globals.css du template emails) ==== */
+:root{--radius:.625rem;--background:oklch(1 0 0);--foreground:oklch(.145 0 0);--card:oklch(1 0 0);--card-foreground:oklch(.145 0 0);--popover:oklch(1 0 0);--popover-foreground:oklch(.145 0 0);--primary:oklch(.205 0 0);--primary-foreground:oklch(.985 0 0);--secondary:oklch(.97 0 0);--secondary-foreground:oklch(.205 0 0);--muted:oklch(.97 0 0);--muted-foreground:oklch(.556 0 0);--accent:oklch(.97 0 0);--accent-foreground:oklch(.205 0 0);--destructive:oklch(.577 .245 27.325);--border:oklch(.922 0 0);--input:oklch(.922 0 0);--ring:oklch(.708 0 0);--sky:#38bdf8;--yellow5:oklch(.795 .184 86.047);--body:color-mix(in oklab,var(--foreground) 80%,transparent);
+/* dégradé « aurora » des boutons Compose / Upgrade */--aur:radial-gradient(ellipse at top right,rgba(205,175,250,1),transparent 50%),radial-gradient(ellipse at bottom right,rgba(129,169,248,1),transparent 50%),radial-gradient(ellipse at top left,rgba(247,203,191,1),transparent 50%),radial-gradient(ellipse at bottom left,rgba(164,252,245,1),transparent 50%)}
+.dark{--background:oklch(.145 0 0);--foreground:oklch(.985 0 0);--card:oklch(.205 0 0);--card-foreground:oklch(.985 0 0);--popover:oklch(.205 0 0);--popover-foreground:oklch(.985 0 0);--primary:oklch(.922 0 0);--primary-foreground:oklch(.205 0 0);--secondary:oklch(.269 0 0);--secondary-foreground:oklch(.985 0 0);--muted:oklch(.269 0 0);--muted-foreground:oklch(.708 0 0);--accent:oklch(.269 0 0);--accent-foreground:oklch(.985 0 0);--destructive:oklch(.704 .191 22.216);--border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0);--body:#cccccc}
+/* ==== Base ==== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border:0 solid var(--border)}
+html,body{height:100%}
+body{font-family:Geist,ui-sans-serif,system-ui,sans-serif;background:var(--background);color:var(--foreground);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.5;overflow:hidden}
+button{font:inherit;color:inherit;background:none;cursor:pointer;text-align:inherit}
+a{color:inherit;text-decoration:none}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;pointer-events:none}
+.s3{width:12px!important;height:12px!important}.s5{width:20px!important;height:20px!important}
+.mute{color:var(--muted-foreground)}
+.trunc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tt{letter-spacing:-.025em}
+/* ==== Boutons shadcn ==== */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;border-radius:calc(var(--radius) - 2px);font-size:14px;font-weight:500;transition:all .15s;flex-shrink:0;outline:none}
+.btn:focus-visible{box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent)}
+.btn:disabled{pointer-events:none;opacity:.5}
+.gh:hover{background:var(--accent);color:var(--accent-foreground)}
+.dark .gh:hover{background:color-mix(in oklab,var(--accent) 50%,transparent)}
+.ic8{width:32px;height:32px}
+.sm{height:30px;gap:6px;padding:0 10px}
+.sec{background:var(--secondary);color:var(--secondary-foreground)}.sec:hover{background:color-mix(in oklab,var(--secondary) 80%,transparent)}
+.on,.on:hover{background:var(--muted)!important;color:var(--foreground)}
+.aur{overflow:hidden;background:#fff;color:#000}.aur:hover{opacity:.9}
+.aur::before{content:"";position:absolute;inset:0;background:var(--aur)}
+.aur>*{position:relative}
+.vsep{width:1px;height:20px;background:var(--border);flex-shrink:0}
+/* ==== Layout ==== */
+.app{display:flex;height:100vh;overflow:hidden;background:var(--background)}
+.vs{display:none;height:100vh;width:56px;flex-direction:column;align-items:center;gap:16px;border-right:1px solid var(--border);background:var(--background);padding:16px 0}
+.col{display:flex;flex-direction:column;gap:8px}
+.logo{border-radius:10px;overflow:hidden;background:linear-gradient(to bottom right,#fff,oklch(.902 .063 306.703),oklch(.882 .059 254.128))}
+.logo::before{content:"";position:absolute;inset:0;background:var(--aur)}.logo svg{position:relative}
+.av{position:relative;display:flex;flex-shrink:0;overflow:hidden;border-radius:50%;align-items:center;justify-content:center;background:var(--muted);width:32px;height:32px}
+.rgt{display:flex;flex:1;flex-direction:column;overflow:hidden;min-width:0}
+.hd{display:flex;height:56px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:var(--background);padding:0 12px;flex-shrink:0}
+.hl{display:flex;flex:1;align-items:center;gap:8px}
+.hl p{font-size:14px;letter-spacing:-.025em}
+.cnt{display:none;align-items:center;gap:10px}
+.dot1{width:4px;height:4px;border-radius:50%;background:color-mix(in oklab,var(--muted-foreground) 20%,transparent)}
+.hr{display:none;align-items:center;gap:16px}
+.hm{display:flex;align-items:center;gap:8px}
+.stk{display:flex;align-items:center}.stk .av{width:20px;height:20px;border:2px solid var(--background);margin-left:-8px}.stk .av:first-child{margin-left:0}
+.nav{display:none;height:54px;align-items:center;border-bottom:1px solid var(--border);background:var(--background);padding:0 16px;flex-shrink:0}
+.navi{display:flex;align-items:center;gap:12px;width:100%}
+.nv{display:none;align-items:center;gap:10px;flex:1}
+.nv .btn span{font-size:13px;font-weight:500}.nv .btn span.c{font-size:12px}
+.hid-sm{display:none}
+.body{display:flex;flex:1;overflow:hidden}
+.lw{width:100%;border-right:1px solid var(--border)}
+.dw{display:none;flex:1;min-width:0}
+@media(min-width:640px){.cnt{display:flex}.hid-sm{display:inline}.vsep.hid-sm{display:block}}
+@media(min-width:768px){.vs{display:flex}.hd{padding:0 24px}.hl{gap:16px}.hl p{font-size:16px}.hr{display:flex}.md-hide{display:none!important}.nav{display:flex}.lw{width:320px}.dw{display:block}.nv-md{display:flex}}
+@media(min-width:1024px){.nv-md{display:none}.nv-lg{display:flex}}
+@media(min-width:1280px){.nv-lg{display:none}.nv-xl{display:flex}}
+@media(min-width:1536px){.nv-xl{display:none}.nv-2xl{display:flex}}
+/* ==== Liste des emails ==== */
+.list{display:flex;height:100%;flex-direction:column;overflow:hidden;background:var(--card)}
+.lh{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);padding:12px 20px}
+.cb{width:14px;height:14px;border-radius:4px;border:1px solid var(--border)}
+.scroll{flex:1;overflow-y:auto}
+.it{display:flex;width:100%;gap:10px;border-bottom:1px solid var(--border);padding:16px;text-align:left;transition:background .15s}
+.it:hover{background:color-mix(in oklab,var(--muted) 70%,transparent)}
+.it.sel{background:var(--muted)}
+.it.unr{background:color-mix(in oklab,var(--muted) 50%,transparent)}
+.it .av{margin-top:6px;width:28px;height:28px}
+.nm{font-size:14px;letter-spacing:-.025em}
+.em{font-size:12px;letter-spacing:-.025em;color:var(--sky)}
+.pv{margin-top:6px;font-size:12px;line-height:1.625;letter-spacing:-.025em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.b5{font-weight:500}
+/* ==== Détail ==== */
+.det{display:flex;height:100%;flex-direction:column;background:var(--card)}
+.dt{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding:12px}
+.tb{display:none;align-items:center;gap:12px}
+.tbm{display:flex;align-items:center;gap:4px}
+.nav2{display:flex;align-items:center;gap:8px}
+.nav2 p{display:none;font-size:11px;color:var(--muted-foreground);white-space:nowrap}
+.nav2 .x{display:none}
+.arr{display:flex;align-items:center;gap:2px}
+.dfrom{border-bottom:1px solid var(--border);padding:12px}
+.dfi{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.dfl{display:flex;align-items:flex-start;gap:8px;flex:1;min-width:0}
+.dfl .av{width:32px;height:32px}
+.fn{font-weight:500;font-size:14px}
+.fe{font-size:12px;color:var(--muted-foreground)}
+.fd{font-size:11px;color:var(--muted-foreground);margin-top:2px}
+.dr{display:none;align-items:center;gap:12px}
+.dr .dt2{display:none;font-size:14px;color:var(--muted-foreground);opacity:.7;white-space:nowrap}
+.lgf{display:none!important}
+.drm{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.st.st1 svg{fill:var(--yellow5);color:var(--yellow5)}
+.dbody{flex:1;overflow-y:auto;padding:12px}
+.subj{margin-bottom:12px;font-size:18px;font-weight:500;line-height:1.25;letter-spacing:-.025em}
+.txt{white-space:pre-wrap;font-size:13px;line-height:1.625;letter-spacing:-.025em;color:var(--body)}
+.att{margin-top:16px}
+.ah{margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ah b{font-size:12px;font-weight:600}.ah span{font-size:11px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;border-radius:calc(var(--radius) - 2px);border:1px solid var(--border);background:var(--muted);padding:6px 8px}
+.chip .ico{width:20px;height:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:4px;color:#fff}
+.chip .ico svg{width:12px;height:12px}
+.chip p{line-height:1.25}.chip .n1{font-size:12px;font-weight:500;max-width:150px}.chip .n2{font-size:11px;color:var(--muted-foreground)}
+.empty{display:flex;height:100%;align-items:center;justify-content:center;background:var(--card);color:var(--muted-foreground)}
+@media(min-width:640px){.nav2 p{display:block}.fe .hid-sm{display:inline}}
+@media(min-width:768px){.dt,.dfrom{padding:16px 24px}.dbody{padding:16px 24px}.nav2{gap:12px}.nav2 p{font-size:13px}.nav2 .x{display:flex}.arr{gap:4px}.dfi,.dfl{align-items:center}.dfi{gap:16px}.dfl{gap:10px}.dfl .av{width:40px;height:40px}.fn{font-size:16px}.fe{font-size:14px}.fd{display:none}.dr{display:flex}.drm{display:none}.subj{margin-bottom:16px;font-size:20px}.txt{font-size:14px}.att{margin-top:24px}.ah b{font-size:13px}.ah span{font-size:12px}.chip{padding:6px 12px}.chip .ico{width:24px;height:24px}.chip .ico svg{width:14px;height:14px}.chip .n1{font-size:13px;max-width:none}.chip .n2{font-size:12px}.tbm{gap:8px}.vf{width:16px!important;height:16px!important}}
+@media(min-width:1024px){.tb{display:flex}.tbm{display:none}.dr{gap:16px}.dr .dt2{display:block}.lgf{display:inline-flex!important}.lgh{display:none!important}}
+/* ==== Popovers : menu, sous-menu, tooltip, sheet, drawer ==== */
+.pop{position:fixed;z-index:70;min-width:8rem;overflow:hidden;border-radius:calc(var(--radius) - 2px);border:1px solid var(--border);background:var(--popover);color:var(--popover-foreground);padding:4px;box-shadow:0 4px 6px -1px rgb(0 0 0/.1),0 2px 4px -2px rgb(0 0 0/.1);animation:pin .12s ease-out}
+.pop.subp{box-shadow:0 10px 15px -3px rgb(0 0 0/.1),0 4px 6px -4px rgb(0 0 0/.1)}
+@keyframes pin{from{opacity:0;transform:scale(.95)}}
+.mi{position:relative;display:flex;width:100%;cursor:default;align-items:center;gap:8px;border-radius:6px;padding:6px 8px;font-size:14px;user-select:none;outline:none}
+.mi:hover,.mi.op{background:var(--accent);color:var(--accent-foreground)}
+.mi svg{color:var(--muted-foreground)}
+.mi.mr svg{margin-right:8px}
+.mi .chev{margin:0 0 0 auto!important;color:inherit}
+.mi.dg,.mi.dg svg{color:var(--destructive)}
+.mi.dg:hover{background:color-mix(in oklab,var(--destructive) 10%,transparent)}
+.mi.ac{background:var(--muted)}
+.mi .ct{margin-left:auto;font-size:12px;color:var(--muted-foreground)}
+.sep{height:1px;background:var(--border);margin:4px -4px}
+.pinfo{padding:6px 8px;font-size:12px;color:var(--muted-foreground)}
+.tip{position:fixed;z-index:80;background:var(--foreground);color:var(--background);border-radius:calc(var(--radius) - 2px);padding:6px 12px;font-size:12px;line-height:16px;pointer-events:none;animation:pin .1s ease-out;width:max-content}
+.tip i{position:absolute;width:10px;height:10px;background:var(--foreground);transform:rotate(45deg);border-radius:2px}
+.ov{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.d{background:rgb(0 0 0/.8)}
+.ov.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;inset:0 auto 0 0;z-index:51;width:240px;background:var(--background);box-shadow:0 10px 15px -3px rgb(0 0 0/.1);transform:translateX(-100%);transition:transform .3s ease-in-out}
+.sheet.show{transform:none}
+.ms{display:flex;height:100vh;width:100%;flex-direction:column;align-items:flex-start;gap:16px;border-right:1px solid var(--border);background:var(--background);padding:16px 12px}
+.ms .col{width:100%;gap:4px}
+.ms .it2{width:100%;justify-content:flex-start;height:32px;gap:8px;padding:0 12px;font-weight:500}
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:51;height:90vh;display:flex;flex-direction:column;border:1px solid var(--border);border-bottom:0;border-radius:10px 10px 0 0;background:var(--background);transform:translateY(100%);transition:transform .35s cubic-bezier(.32,.72,0,1)}
+.drawer.show{transform:none}
+.handle{margin:16px auto 0;height:8px;width:100px;border-radius:999px;background:var(--muted);flex-shrink:0;touch-action:none;cursor:grab}
+.dcont{flex:1;overflow:hidden}
+/* icône soleil/lune animée du ThemeToggle */
+.tg .sun{transition:all .15s}.tg .moon{position:absolute;transform:rotate(90deg) scale(0);transition:all .15s}
+.dark .tg .sun{transform:rotate(-90deg) scale(0)}.dark .tg .moon{transform:none}
+</style></head>
+<body>
+<div class="app">
+<div class="vs" id="vs"></div>
+<div class="rgt">
+<div class="hd" id="hd"></div>
+<div class="nav" id="nav"></div>
+<div class="body">
+<div class="lw" id="list"></div>
+<div class="dw" id="det"></div>
+</div>
+</div>
+</div>
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet"></div>
+<div class="drawer" id="drawer"><div class="handle" id="handle"></div><div class="dcont" id="ddet"></div></div><script>(function(){"use strict";var ICONS={sparkles:'<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>',archive:'<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',"settings-2":'<path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',"trash-2":'<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',"mail-plus":'<path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="M19 16v6"/><path d="M16 19h6"/>',"folder-open":'<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',"ellipsis-vertical":'<circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>',"chevron-left":'<path d="m15 18-6-6 6-6"/>',"chevron-right":'<path d="m9 18 6-6-6-6"/>',star:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',"circle-arrow-out-up-right":'<path d="M22 12A10 10 0 1 1 12 2"/><path d="M22 2 12 12"/><path d="M16 2h6v6"/>',"receipt-text":'<path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/>',shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',"file-text":'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',"file-spreadsheet":'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/>',file:'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/>',image:'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',"file-archive":'<path d="M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 12v-1"/><path d="M8 18v-2"/><path d="M8 7V6"/><circle cx="8" cy="20" r="2"/>',clock:'<path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/>',"check-check":'<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',calendar:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',tag:'<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',funnel:'<path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/>',"volume-2":'<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',mail:'<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',"link-2":'<path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/>',"wand-sparkles":'<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/>',menu:'<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>',github:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',inbox:'<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',send:'<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',"file-exclamation-point":'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',asterisk:'<path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/>',"gallery-vertical-end":'<path d="M7 2h10"/><path d="M5 6h14"/><rect width="18" height="12" x="3" y="10" rx="2"/>',"folder-closed":'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M2 10h20"/>',"audio-lines":'<path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>',"git-fork":'<circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/>',files:'<path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/>',unplug:'<path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/>',"life-buoy":'<circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',moon:'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>'};function I(n,c,st){return'<svg class="i '+(c||"")+'" viewBox="0 0 24 24"'+(st?' style="'+st+'"':"")+">"+ICONS[n]+"</svg>"}function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}var $=function(id){return document.getElementById(id)};function glass(seed){for(var h=0,k=0;k<seed.length;k++)h=(h*31+seed.charCodeAt(k))%360;return"background:radial-gradient(circle at 25% 25%,hsl("+h+" 90% 78%/.9),transparent 55%),radial-gradient(circle at 80% 85%,hsl("+(h+70)%360+" 85% 60%/.9),transparent 60%),linear-gradient(135deg,hsl("+(h+200)%360+" 70% 60%),hsl("+(h+140)%360+" 75% 50%))"}var VER='<svg class="vf VC" viewBox="0 0 16 16" fill="none"><path fill="#38BDF8" d="M14.0879 6.41437C13.8528 6.1686 13.6095 5.91535 13.5178 5.69267C13.433 5.4887 13.428 5.15061 13.423 4.82314C13.4136 4.21434 13.4037 3.52446 12.924 3.04478C12.4443 2.5651 11.7544 2.55512 11.1456 2.54577C10.8181 2.54078 10.4801 2.53579 10.2761 2.45095C10.054 2.35926 9.80015 2.11599 9.55439 1.88083C9.12399 1.46727 8.63496 .998825 7.98374 .998825C7.33253 .998825 6.84412 1.46727 6.4131 1.88083C6.16734 2.11599 5.91409 2.35926 5.6914 2.45095C5.48868 2.53579 5.14935 2.54078 4.82187 2.54577C4.21307 2.55512 3.52319 2.5651 3.04351 3.04478C2.56384 3.52446 2.55697 4.21434 2.5445 4.82314C2.53951 5.15061 2.53452 5.4887 2.44969 5.69267C2.35799 5.91473 2.11472 6.1686 1.87956 6.41437C1.46601 6.84476 .997559 7.3338 .997559 7.98501C.997559 8.63622 1.46601 9.12463 1.87956 9.55565C2.11472 9.80142 2.35799 10.0547 2.44969 10.2774C2.53452 10.4813 2.53951 10.8194 2.5445 11.1469C2.55386 11.7557 2.56384 12.4456 3.04351 12.9252C3.52319 13.4049 4.21307 13.4149 4.82187 13.4243C5.14935 13.4292 5.48743 13.4342 5.6914 13.5191C5.91346 13.6108 6.16734 13.854 6.4131 14.0892C6.8435 14.5027 7.33253 14.9712 7.98374 14.9712C8.63496 14.9712 9.12336 14.5027 9.55439 14.0892C9.80015 13.854 10.0534 13.6108 10.2761 13.5191C10.4801 13.4342 10.8181 13.4292 11.1456 13.4243C11.7544 13.4149 12.4443 13.4049 12.924 12.9252C13.4037 12.4456 13.4136 11.7557 13.423 11.1469C13.428 10.8194 13.433 10.4813 13.5178 10.2774C13.6095 10.0553 13.8528 9.80142 14.0879 9.55565C14.5015 9.12525 14.9699 8.63622 14.9699 7.98501C14.9699 7.3338 14.5015 6.84539 14.0879 6.41437ZM10.8319 6.84102L7.33877 10.3341C7.29242 10.3805 7.23739 10.4173 7.17681 10.4424C7.11623 10.4675 7.05129 10.4805 6.98572 10.4805C6.92014 10.4805 6.8552 10.4675 6.79462 10.4424C6.73405 10.4173 6.67901 10.3805 6.63266 10.3341L5.13563 8.83707C5.04199 8.74344 4.98939 8.61644 4.98939 8.48402C4.98939 8.3516 5.04199 8.22461 5.13563 8.13097C5.22926 8.03734 5.35626 7.98473 5.48868 7.98473C5.6211 7.98473 5.74809 8.03734 5.84173 8.13097L6.98572 9.27558L10.1258 6.13492C10.1721 6.08855 10.2272 6.05178 10.2877 6.02669C10.3483 6.00159 10.4132 5.98868 10.4788 5.98868C10.5444 5.98868 10.6093 6.00159 10.6699 6.02669C10.7305 6.05178 10.7855 6.08855 10.8319 6.13492C10.8782 6.18128 10.915 6.23632 10.9401 6.2969C10.9652 6.35748 10.9781 6.4224 10.9781 6.48797C10.9781 6.55354 10.9652 6.61846 10.9401 6.67904C10.915 6.73962 10.8782 6.79466 10.8319 6.84102Z"/></svg>';function ver(sz){return VER.replace("VC","").replace('class="vf','style="width:'+sz+"px;height:"+sz+'px;flex-shrink:0" class="vf')}var LOGO='<svg class="i" viewBox="0 0 16 16" style="stroke:#000"><path d="M8 2L2 8L8 14"/><path d="M8 2L14 8L8 14"/></svg>',users={1:["Rico Oktananda","rico.oktananda1@gmail.com","Rico Oktananda",1],2:["Alicia from Deel","alicia@deel.support","Alicia",1],3:["Substack Read","read@substack.com","Substack",0],4:["Jiho from Mobbin","jiho@mobbin.com","Jiho",1],5:["Medium Daily Digest","noreply@medium.com","Medium",1],6:["Netflix","info@account.netflix.com","Netflix",0]},emails=[["1","We Need Your UX Feedback!",`Hi Team,
+
+We're refining our product and need your insights on our user experience (UX) design. Please share any additional comments or suggestions. Your feedback is crucial in helping us exceed user expectations.
+
+Specifically, I would love to hear your thoughts on the following:
+
+1. Usability: How intuitive do you find our interface? Are there any features or processes that you feel could be simplified?
+2. Aesthetics: What are your impressions of our visual design? Is there anything you think could be improved in terms of color schemes, fonts, or overall layout?
+3. Functionality: Are there any functionalities you feel are missing or could be enhanced? How can we make the product more effective for our users?
+
+Please feel free to share any additional comments or suggestions that you think might help us improve our UX design.
+
+Thank you in advance for your time and input. Your feedback is invaluable in helping us create a product that not only meets but exceeds our users' expectations.
+
+Best regards,
+Rico`,"2024-06-30T05:16",0,1,[["designpr.pptx","2 MB","application/vnd.ms-powerpoint"],["designdocs.docx","1.5 MB","application/vnd.openxmlformats-officedocument.wordprocessingml.document"],["designdata.xlsx","234 KB","application/vnd.ms-excel"]]],["2","Q4 Marketing Campaign Strategy Review",`Hi Team,
+
+I hope this email finds you well. I wanted to take a moment to share our comprehensive Q4 marketing campaign strategy and gather your thoughts before we move forward with implementation.
+
+Our analysis of Q3 performance has revealed several key insights that we're leveraging for this upcoming quarter:
+
+Performance Highlights from Q3:
+- 45% increase in social media engagement
+- 28% boost in conversion rates
+- Successful A/B testing on email campaigns
+- Strong ROI on influencer partnerships
+
+Q4 Strategy Focus Areas:
+
+1. Multi-Channel Integration
+We're planning to create a seamless experience across all touchpoints. This includes coordinating messaging between email, social media, paid ads, and our website to ensure consistency and maximize impact.
+
+2. Content Marketing Enhancement
+We'll be doubling down on long-form content, including whitepapers, case studies, and video tutorials. Our research shows that our audience values in-depth, educational content.
+
+3. Personalization at Scale
+Implementing advanced segmentation strategies to deliver more personalized experiences. We'll be using behavioral data to trigger targeted campaigns based on user actions.
+
+4. Holiday Season Campaigns
+Special focus on Black Friday, Cyber Monday, and end-of-year promotions with exclusive offers and limited-time deals.
+
+Budget Allocation:
+- Paid Advertising: 35%
+- Content Production: 25%
+- Influencer Partnerships: 20%
+- Email Marketing: 15%
+- Events & Sponsorships: 5%
+
+I've attached detailed campaign plans, budget breakdowns, and preliminary creative concepts. Please review these materials and share your feedback by end of week.
+
+Looking forward to your thoughts and to a successful Q4!
+
+Best regards,
+Sarah`,"2024-06-29T14:20",1,0,[["Q4-strategy.pdf","3.2 MB","application/pdf"],["budget-breakdown.xlsx","856 KB","application/vnd.ms-excel"]]],["3","Technical Architecture Review - New Features",`Hello Development Team,
+
+I'm reaching out to discuss the technical architecture for our upcoming feature releases and to ensure we're all aligned on our approach moving forward.
+
+Background:
+As you know, we're planning to roll out several major features in the next quarter, including real-time collaboration, advanced search capabilities, and an AI-powered recommendation engine. These additions will significantly enhance our platform's capabilities but also introduce new technical challenges.
+
+Current System Analysis:
+Our current architecture has served us well, but we're approaching some scalability limits:
+- Database query performance is degrading with increased data volume
+- Real-time features require WebSocket implementation
+- Current caching strategy needs optimization
+- Microservices architecture needs refinement
+
+Proposed Technical Solutions:
+
+1. Database Optimization
+   - Implement read replicas for better load distribution
+   - Add database indexing on frequently queried fields
+   - Consider sharding strategy for user data
+   - Implement query result caching
+
+2. Real-time Infrastructure
+   - Deploy WebSocket servers with Redis pub/sub
+   - Implement connection pooling and automatic reconnection
+   - Add fallback mechanisms for unsupported browsers
+   - Design efficient event broadcasting system
+
+3. Search Enhancement
+   - Integrate Elasticsearch for full-text search
+   - Implement fuzzy matching and relevance scoring
+   - Add search suggestions and autocomplete
+   - Design efficient index update mechanisms
+
+4. AI/ML Integration
+   - Set up dedicated ML service infrastructure
+   - Implement model versioning and A/B testing
+   - Design data pipeline for model training
+   - Plan for model monitoring and performance tracking
+
+5. Infrastructure Improvements
+   - Containerize all services using Docker
+   - Implement Kubernetes for orchestration
+   - Set up comprehensive monitoring with Prometheus/Grafana
+   - Enhance CI/CD pipeline for faster deployments
+
+Security Considerations:
+- All new endpoints will require authentication
+- Implement rate limiting on API endpoints
+- Add encryption for sensitive data transmission
+- Regular security audits and penetration testing
+
+Performance Goals:
+- Page load time: < 2 seconds
+- API response time: < 200ms for 95th percentile
+- Support for 100,000 concurrent users
+- 99.9% uptime SLA
+
+Timeline:
+- Weeks 1-2: Detailed design and architecture finalization
+- Weeks 3-6: Core infrastructure implementation
+- Weeks 7-10: Feature development
+- Weeks 11-12: Testing and optimization
+- Week 13: Production deployment
+
+I've prepared detailed technical specifications and architecture diagrams. Let's schedule a meeting next week to dive deeper into these proposals and address any concerns.
+
+Please review the attached documents and come prepared with questions and suggestions.
+
+Best regards,
+Michael`,"2024-06-29T08:00",0,0,[["architecture-diagram.png","1.8 MB","image/png"],["tech-specs.pdf","2.4 MB","application/pdf"]]],["4","Customer Success Report - Outstanding Results!",`Dear Team,
+
+I'm thrilled to share our customer success metrics for the past quarter. The numbers speak for themselves, and I couldn't be prouder of what we've accomplished together!
+
+Key Metrics Overview:
+
+Customer Satisfaction:
+- Overall CSAT score: 94% (up from 87%)
+- Net Promoter Score: 72 (industry average is 45)
+- Customer retention rate: 96%
+- Average support rating: 4.8/5 stars
+
+Response and Resolution:
+- Average first response time: 45 minutes (target was 2 hours)
+- Average resolution time: 4.3 hours
+- First contact resolution: 78%
+- Support ticket volume: Down 23% due to proactive initiatives
+
+Customer Growth:
+- 34 new enterprise clients onboarded
+- Average contract value increased by 18%
+- Expansion revenue: $2.3M (35% growth)
+- Churn rate: Only 2.4% (best in company history)
+
+What's Working:
+
+1. Proactive Outreach Program
+Our initiative to contact customers before they experience issues has been incredibly successful. We're identifying and resolving potential problems before they impact the customer experience.
+
+2. Enhanced Onboarding Process
+The new structured onboarding program has reduced time-to-value by 40%. Customers are seeing results faster and are more engaged from day one.
+
+3. Customer Education
+Our webinar series and knowledge base expansion have empowered customers to self-serve. We've seen a 300% increase in knowledge base usage.
+
+4. Success Team Expansion
+Adding three new customer success managers has allowed us to provide more personalized attention. Each CSM now manages fewer accounts, resulting in better relationships.
+
+5. Customer Feedback Loop
+We've implemented a systematic approach to collecting and acting on customer feedback. This has led to several product improvements that customers specifically requested.
+
+Customer Testimonials Highlight:
+
+"The support team is incredible. They don't just solve problems; they anticipate them. This is the best vendor relationship we have." - CTO, Enterprise Client
+
+"The onboarding process was smooth and professional. We were up and running in record time, and the team was there every step of the way." - Director of Operations, Mid-Market Client
+
+Challenges and Improvements:
+
+While these results are outstanding, we've identified areas for continued improvement:
+
+1. International Support: We need better coverage for APAC time zones
+2. Technical Documentation: Some advanced features need better documentation
+3. Integration Support: More resources needed for complex integrations
+4. Self-Service Tools: Opportunity to develop more automated solutions
+
+Action Plan for Next Quarter:
+
+1. Hire two additional CSMs focused on APAC region
+2. Create comprehensive video tutorials for all features
+3. Develop integration partnership program
+4. Build customer self-service portal with AI-powered assistance
+5. Implement customer health scoring system
+6. Launch customer advisory board
+7. Expand quarterly business review program
+
+Budget Considerations:
+To maintain and improve these metrics, I'm proposing a 15% budget increase for the customer success department. This will primarily go toward:
+- Additional team members
+- Enhanced tools and technology
+- Customer events and engagement programs
+- Training and professional development
+
+ROI Justification:
+Our customer success initiatives have directly contributed to:
+- $3.5M in expansion revenue
+- $1.2M in saved churn
+- 40% reduction in support costs per customer
+- Significant increases in customer referrals
+
+The ROI on our customer success investments is approximately 8:1, making this one of our highest-performing departments from a business impact perspective.
+
+Recognition:
+I want to specifically recognize the following team members for going above and beyond:
+- Jessica for managing our largest enterprise client renewal
+- David for creating our customer education program
+- Maria for implementing the health scoring system
+- The entire support team for their dedication to customer happiness
+
+Next Steps:
+I'll be scheduling individual meetings with department heads to discuss how we can collaborate even more effectively to serve our customers. I'd also love to present these results at the next all-hands meeting.
+
+Thank you all for your support and commitment to customer success. These results are a team effort, and I'm excited about what we'll accomplish in the coming months!
+
+Please find the detailed metrics dashboard and analysis attached.
+
+Best regards,
+Jennifer`,"2024-06-28T16:45",1,0,[["customer-success-report.pdf","4.1 MB","application/pdf"]]],["5","Product Roadmap Update - Q4 2024",`Hi Everyone,
+
+I wanted to share an exciting update on our product roadmap for Q4 2024 and get your feedback on our proposed direction.
+
+Executive Summary:
+We're focusing on three key themes this quarter: Performance, Intelligence, and Integration. These themes emerged from extensive customer research, competitive analysis, and strategic business objectives.
+
+Detailed Roadmap:
+
+Phase 1: Performance Optimization (Weeks 1-4)
+Our users have told us that speed matters, and we're listening.
+
+Initiatives:
+- Reduce page load times by 50%
+- Optimize database queries for faster data retrieval
+- Implement advanced caching strategies
+- Improve mobile app performance
+- Reduce bundle sizes through code splitting
+
+Expected Impact:
+- Better user experience
+- Higher engagement rates
+- Reduced churn
+- Improved conversion rates
+
+Phase 2: AI-Powered Intelligence (Weeks 5-9)
+Artificial intelligence is transforming our industry, and we need to lead the way.
+
+Features:
+- Smart recommendations based on user behavior
+- Automated workflow suggestions
+- Predictive analytics dashboard
+- Natural language search
+- Intelligent data categorization
+
+Technical Approach:
+- Train models on historical usage data
+- Implement A/B testing for AI features
+- Gradual rollout with user feedback loops
+- Privacy-first approach to data usage
+
+Phase 3: Enterprise Integrations (Weeks 10-13)
+Our enterprise customers need seamless integration with their existing tools.
+
+Integrations:
+- Salesforce bidirectional sync
+- Slack notifications and commands
+- Microsoft Teams integration
+- Jira project management sync
+- Google Workspace integration
+- Custom API webhooks
+
+Integration Platform:
+- Developer-friendly API documentation
+- Integration marketplace
+- Pre-built connectors
+- Custom integration support
+
+Additional Enhancements:
+
+Mobile App 2.0:
+- Redesigned interface
+- Offline capabilities
+- Biometric authentication
+- Push notifications
+- Widget support
+
+Collaboration Features:
+- Real-time co-editing
+- Comments and annotations
+- @mentions and notifications
+- Activity feed
+- Team spaces
+
+Security & Compliance:
+- SOC 2 Type II certification
+- GDPR compliance tools
+- Advanced permissions system
+- Audit logging
+- Data encryption enhancements
+
+User Experience Improvements:
+- Onboarding flow redesign
+- Interactive tutorials
+- Contextual help
+- Keyboard shortcuts
+- Customizable dashboards
+
+Research & Validation:
+
+We conducted extensive research to validate these priorities:
+- 50 customer interviews
+- Survey with 2,000+ responses
+- Competitive feature analysis
+- Usage data analysis
+- Sales team feedback
+- Support ticket analysis
+
+The research clearly showed that performance, AI capabilities, and integrations are the top three priorities for our users.
+
+Resource Allocation:
+
+Engineering:
+- Performance: 25% of capacity
+- AI Features: 35% of capacity
+- Integrations: 30% of capacity
+- Maintenance & Bug Fixes: 10% of capacity
+
+Design:
+- User research and testing
+- Interface design for new features
+- Design system updates
+- Mobile app redesign
+
+Product Marketing:
+- Feature launch campaigns
+- User education content
+- Case studies
+- Competitive positioning
+
+Success Metrics:
+
+We'll measure success through:
+- User engagement (target: +25%)
+- Feature adoption rates (target: 60% within 3 months)
+- Customer satisfaction (target: 90%+)
+- Performance metrics (target: <2s load times)
+- Integration usage (target: 40% of enterprise users)
+- Revenue impact (target: +20% from new features)
+
+Risks & Mitigation:
+
+Technical Complexity:
+Risk: AI features and integrations are technically challenging
+Mitigation: Start with MVP, iterate based on feedback, hire specialized talent
+
+Resource Constraints:
+Risk: Ambitious roadmap with limited resources
+Mitigation: Prioritize ruthlessly, consider outsourcing non-core development
+
+Market Changes:
+Risk: Competitive landscape may shift
+Mitigation: Maintain flexibility, regular market monitoring, pivot capability
+
+Communication Plan:
+
+Internal:
+- Bi-weekly roadmap updates
+- Monthly demo days
+- Quarterly strategy reviews
+- Open office hours for questions
+
+External:
+- Public roadmap on website
+- Beta program for early access
+- Regular product updates blog
+- Webinar series on new features
+
+Beta Program:
+We're launching a beta program for customers who want early access to new features. This will help us:
+- Gather real-world feedback
+- Identify issues before general release
+- Build excitement and engagement
+- Create case studies and testimonials
+
+Your Input Needed:
+
+Please review this roadmap and share your thoughts on:
+1. Are we prioritizing the right features?
+2. Are the timelines realistic?
+3. Do you foresee any technical challenges?
+4. What resources or support do you need?
+5. Any concerns about market fit?
+
+Let's schedule a roadmap review meeting next week to discuss in detail. I've attached the full roadmap document with technical specifications, user stories, and design mockups.
+
+Excited about what we're building together!
+
+Best regards,
+Alex`,"2024-06-28T09:00",0,1,[["roadmap-Q4.pdf","5.6 MB","application/pdf"],["mockups.zip","12 MB","application/zip"]]],["6","Security Audit Findings and Action Plan",`Team,
+
+I'm writing to share the results of our recent comprehensive security audit and outline our action plan to address the findings.
+
+Executive Summary:
+Overall, our security posture is strong. The audit identified no critical vulnerabilities, but we have several areas where we can improve our security practices. This email outlines the findings and our remediation plan.
+
+Audit Scope:
+The security firm conducted a thorough review including:
+- Penetration testing of all public-facing systems
+- Code review of critical application components
+- Infrastructure security assessment
+- Access control and authentication review
+- Data encryption and storage analysis
+- Third-party integration security review
+- Incident response readiness evaluation
+- Employee security awareness assessment
+
+Positive Findings:
+
+1. Strong Foundation
+   - Modern security architecture
+   - Industry-standard encryption
+   - Regular security updates
+   - Comprehensive access logging
+
+2. Authentication & Authorization
+   - Multi-factor authentication implementation
+   - Strong password policies
+   - Proper session management
+   - Role-based access control
+
+3. Data Protection
+   - Encryption at rest and in transit
+   - Regular backups
+   - Data retention policies
+   - Privacy compliance (GDPR, CCPA)
+
+4. Monitoring & Response
+   - Real-time security monitoring
+   - Intrusion detection systems
+   - Incident response procedures
+   - Security incident logging
+
+Areas for Improvement:
+
+High Priority (Address within 30 days):
+
+1. API Rate Limiting
+   Finding: Some API endpoints lack proper rate limiting
+   Impact: Potential for DoS attacks and resource abuse
+   Solution: Implement rate limiting across all endpoints
+   Owner: Backend team
+   Status: Work started, 60% complete
+
+2. Dependency Updates
+   Finding: Several dependencies have known vulnerabilities
+   Impact: Potential security exploits
+   Solution: Update all dependencies, implement automated scanning
+   Owner: DevOps team
+   Status: In progress, updating critical packages first
+
+3. Access Review
+   Finding: Some former employees still have system access
+   Impact: Unauthorized access risk
+   Solution: Implement automated access deprovisioning
+   Owner: IT team
+   Status: Manual review completed, automation in development
+
+Medium Priority (Address within 60 days):
+
+1. Logging Enhancement
+   Finding: Some security events not adequately logged
+   Impact: Reduced visibility into security incidents
+   Solution: Expand logging coverage, implement centralized logging
+   Owner: Infrastructure team
+   Timeline: 4 weeks
+
+2. Security Headers
+   Finding: Missing some recommended HTTP security headers
+   Impact: Potential XSS and clickjacking vulnerabilities
+   Solution: Implement Content Security Policy and other headers
+   Owner: Frontend team
+   Timeline: 2 weeks
+
+3. Third-Party Integrations
+   Finding: Integration security practices vary
+   Impact: Potential data leakage through integrations
+   Solution: Standardize integration security requirements
+   Owner: Architecture team
+   Timeline: 6 weeks
+
+4. Mobile App Security
+   Finding: App stores sensitive data insecurely
+   Impact: Risk if device is compromised
+   Solution: Implement secure storage, add app-level encryption
+   Owner: Mobile team
+   Timeline: 5 weeks
+
+Low Priority (Address within 90 days):
+
+1. Security Documentation
+   Finding: Security procedures not fully documented
+   Impact: Inconsistent security practices
+   Solution: Create comprehensive security documentation
+   Owner: Security team
+   Timeline: 8 weeks
+
+2. Security Training
+   Finding: Team security awareness varies
+   Impact: Potential for social engineering attacks
+   Solution: Implement mandatory security training program
+   Owner: HR + Security teams
+   Timeline: 10 weeks
+
+3. Disaster Recovery Testing
+   Finding: DR procedures not regularly tested
+   Impact: Uncertain recovery capability
+   Solution: Quarterly DR testing schedule
+   Owner: Infrastructure team
+   Timeline: Ongoing
+
+Compliance Status:
+
+SOC 2 Type II:
+- Current Status: Compliant
+- Next Audit: January 2025
+- Ongoing requirements: All being met
+
+GDPR:
+- Current Status: Compliant
+- Recent DPA updates implemented
+- Data subject request process functioning well
+
+CCPA:
+- Current Status: Compliant
+- Privacy notice updated
+- Data deletion procedures operational
+
+HIPAA (for healthcare clients):
+- Current Status: Compliant with BAA requirements
+- Additional controls documented
+- Regular training completed
+
+Budget Implications:
+
+Required investments:
+- Security tools and services: $50K
+- External security testing: $25K
+- Security training program: $15K
+- Additional security team member: $120K/year
+- Infrastructure improvements: $30K
+
+Total one-time cost: $120K
+Annual recurring cost: $150K
+
+ROI Justification:
+- Prevents potential breach costs (average: $4.24M)
+- Maintains compliance (penalties can exceed $20M)
+- Protects brand reputation
+- Enables enterprise sales (security is a key requirement)
+- Reduces insurance premiums
+
+Implementation Timeline:
+
+Month 1:
+- Address all high-priority findings
+- Begin dependency update process
+- Start access review automation
+
+Month 2:
+- Complete medium-priority items
+- Implement enhanced logging
+- Deploy security headers
+
+Month 3:
+- Begin low-priority improvements
+- Launch security training program
+- Conduct first DR test
+
+Ongoing:
+- Quarterly security audits
+- Monthly security reviews
+- Continuous monitoring and improvement
+- Regular team training
+
+Communication Plan:
+
+Internal:
+- Monthly security updates to all-hands
+- Security tips in team newsletter
+- Incident reporting procedures
+- Security champion program
+
+External:
+- Security page on website
+- Responsible disclosure program
+- Transparency reports
+- Customer security updates
+
+Team Responsibilities:
+
+Everyone:
+- Follow security best practices
+- Report suspicious activity
+- Complete security training
+- Use strong passwords and MFA
+
+Developers:
+- Secure coding practices
+- Security testing before deployment
+- Dependency management
+- Code review focus on security
+
+DevOps:
+- Infrastructure security
+- Access management
+- Monitoring and alerting
+- Incident response
+
+Leadership:
+- Security prioritization
+- Resource allocation
+- Culture of security
+- Executive oversight
+
+Next Steps:
+
+1. Review this report and attached detailed findings
+2. Schedule team-specific security briefings
+3. Begin implementing high-priority fixes
+4. Set up recurring security review meetings
+5. Plan for next quarter's security initiatives
+
+I've attached:
+- Full audit report (confidential)
+- Detailed remediation plan
+- Security best practices guide
+- Incident response playbook
+
+Please treat the attached audit report as confidential and do not share outside the company.
+
+Let's schedule a meeting next week to discuss any questions and ensure everyone understands their security responsibilities.
+
+Thank you for your continued commitment to security.
+
+Best regards,
+James`,"2024-06-27T11:30",1,0,[["security-audit.pdf","3.8 MB","application/pdf"],["remediation-plan.xlsx","942 KB","application/vnd.ms-excel"]]],["1","Your feedback is needed: Design system review",`Hi Sarah,
+
+I hope you're doing well! I'm reaching out because we're conducting a comprehensive review of our design system, and your expertise in visual design would be incredibly valuable to this process.
+
+As you know, our design system has evolved organically over the past two years, and while it's served us well, we've identified some inconsistencies and opportunities for improvement. We want to make sure our design system is robust, scalable, and truly serves the needs of our team and our users.
+
+Areas We're Reviewing:
+
+1. Visual Foundations
+   - Color palette: Are our colors accessible? Do we have enough variety?
+   - Typography: Is our type scale working well? Font choices still appropriate?
+   - Spacing: Is our 8-point grid system being used consistently?
+   - Iconography: Do we need more icons? Better consistency in style?
+
+2. Component Library
+   - Completeness: Are we missing any essential components?
+   - Variants: Do components have enough flexibility?
+   - Documentation: Is it clear how to use each component?
+   - Code quality: Are components well-structured and performant?
+
+3. Patterns and Templates
+   - Common patterns: Have we documented frequent use cases?
+   - Page templates: Do we have enough starting points?
+   - Best practices: Are design patterns clearly explained?
+   - Examples: Do we show enough real-world applications?
+
+4. Design Tokens
+   - Organization: Are tokens logically structured?
+   - Naming: Are names intuitive and consistent?
+   - Theming: Does our theme system support customization?
+   - Documentation: Can developers easily use tokens?
+
+5. Accessibility
+   - WCAG compliance: Are we meeting AAA standards where possible?
+   - Color contrast: Do all color combinations pass?
+   - Keyboard navigation: Is everything keyboard accessible?
+   - Screen readers: Are all components properly labeled?
+
+Your Specific Expertise Needed:
+
+Given your background in visual design and brand identity, I'd particularly love your input on:
+
+1. Color System: Review our current palette and suggest improvements
+2. Typography: Evaluate our font choices and type scale
+3. Visual Hierarchy: Assess how well our system creates clear hierarchies
+4. Brand Alignment: Ensure design system aligns with brand guidelines
+5. Aesthetic Quality: Overall visual polish and professional appearance
+
+What We're Asking:
+
+1. Review the attached design system documentation
+2. Use our Figma library and note any pain points or missing elements
+3. Complete the feedback survey (15-20 minutes)
+4. Join us for a design system workshop next Thursday (optional but encouraged)
+
+Timeline:
+- Feedback survey: Due by Friday, July 5th
+- Design workshop: Thursday, July 11th, 2-4 PM
+- Updated design system: Launch planned for late July
+
+Why This Matters:
+
+A strong design system will:
+- Speed up design and development
+- Ensure consistency across our product
+- Improve user experience
+- Make onboarding easier for new team members
+- Enable us to scale more effectively
+- Strengthen our brand identity
+
+I know you're busy, but this review is really important and your insights will directly shape the future of our design system. Even if you can only complete the survey, that would be incredibly helpful.
+
+Please let me know if you have any questions or if you'd like to discuss this over a call. I'm happy to work around your schedule.
+
+Thank you so much for your time and expertise!
+
+Best regards,
+Rico`,"2024-06-27T09:15",0,0,[]],["2","Team Offsite Planning - October 2024",`Hi Rico,
+
+Hope you're having a great week! I'm excited to start planning our team offsite for October. Based on the team survey, there's strong enthusiasm for getting together in person.
+
+Proposed Dates:
+- October 15-17 (Monday-Wednesday)
+- October 22-24 (Monday-Wednesday)
+
+Please vote on your preference: [survey link]
+
+Location Options:
+
+Option 1: Mountain Retreat
+- Location: Tahoe, CA
+- Accommodation: Lodge with conference facilities
+- Activities: Hiking, team challenges, bonfire nights
+- Vibe: Relaxed, nature-focused, unplugged
+- Cost per person: $850 (all-inclusive)
+
+Option 2: City Innovation Hub
+- Location: San Francisco, CA
+- Accommodation: Modern downtown hotel
+- Activities: Tech tours, innovation workshops, networking
+- Vibe: Energetic, professional, connected
+- Cost per person: $950 (all-inclusive)
+
+Option 3: Coastal Retreat
+- Location: Monterey, CA
+- Accommodation: Beachfront resort
+- Activities: Beach activities, kayaking, wine tasting
+- Vibe: Relaxing, scenic, inspiring
+- Cost per person: $900 (all-inclusive)
+
+Proposed Agenda:
+
+Day 1 - Connection & Vision
+Morning:
+- Travel and check-in
+- Welcome breakfast
+- Icebreakers and team building
+
+Afternoon:
+- Company vision and strategy presentation
+- Department updates and wins
+- Q&A with leadership
+
+Evening:
+- Welcome dinner
+- Informal networking time
+- Optional: Group activity
+
+Day 2 - Collaboration & Innovation
+Morning:
+- Department breakout sessions
+- Cross-functional collaboration workshops
+- Innovation brainstorming
+
+Afternoon:
+- Location-specific activity (hiking, tech tour, or beach time)
+- Team challenges
+- Free time
+
+Evening:
+- Group dinner
+- Team awards and recognition
+- Entertainment/games
+
+Day 3 - Planning & Celebration
+Morning:
+- Q4 planning and goal setting
+- Skills workshops
+- Career development session
+
+Afternoon:
+- Wrap-up discussion
+- Feedback and reflections
+- Travel home
+
+Goals for the Offsite:
+
+1. Strengthen Relationships
+   - Build cross-functional connections
+   - Improve team cohesion
+   - Foster trust and collaboration
+
+2. Align on Strategy
+   - Communicate company vision
+   - Set shared goals
+   - Ensure everyone understands priorities
+
+3. Professional Development
+   - Skills workshops
+   - Leadership training
+   - Career discussions
+
+4. Recognize Achievements
+   - Celebrate wins
+   - Acknowledge contributions
+   - Team awards
+
+5. Have Fun!
+   - Relax and recharge
+   - Create positive memories
+   - Strengthen company culture
+
+Budget Breakdown:
+- Accommodations: $400/person
+- Meals: $250/person
+- Activities: $150/person
+- Transportation: $100/person
+- Miscellaneous: $50/person
+
+Total: $950/person \xD7 45 people = $42,750
+
+This is within our approved team offsite budget of $45,000.
+
+What We Need from You:
+
+1. Vote on preferred dates (by June 30)
+2. Vote on location preference (by June 30)
+3. Dietary restrictions and accessibility needs (by July 5)
+4. Topic suggestions for workshops (by July 10)
+5. Commitment to attend (required for planning)
+
+Additional Considerations:
+
+Remote Team Members:
+- Company will cover all travel costs for remote team members
+- Early travel arrangements will be made
+- Virtual participation option for those unable to travel
+
+Family-Friendly:
+- Partners welcome for personal time (not included in budget)
+- Nearby childcare recommendations available
+- Extended stay options if you want to make it a vacation
+
+Accessibility:
+- All venues are fully accessible
+- Special accommodations available upon request
+- Dietary restrictions will be fully accommodated
+
+Sustainability:
+- Carbon offset for all travel
+- Eco-friendly venue choices
+- Minimal waste approach
+
+Next Steps:
+
+1. Complete the preferences survey by June 30
+2. I'll share final location and dates by July 5
+3. Detailed agenda will be distributed by July 15
+4. Booking confirmation and travel info by August 1
+5. Pre-offsite team building activities in September
+
+I'm really excited about this opportunity to bring the team together! If you have any questions, concerns, or suggestions, please don't hesitate to reach out.
+
+Looking forward to an amazing team offsite!
+
+Best regards,
+Sarah`,"2024-06-26T14:30",1,0,[]],["3","API Rate Limit Increase Request",`Hi Rico,
+
+I'm reaching out regarding our current API rate limits and to request an increase based on our growing usage patterns.
+
+Current Situation:
+We're consistently hitting our rate limits, particularly during peak hours. This is affecting our ability to sync data in real-time and is causing delays in our core functionality.
+
+Usage Statistics:
+- Current limit: 1,000 requests/minute
+- Peak usage: 980 requests/minute (98% of limit)
+- Average usage: 750 requests/minute
+- Growth rate: 15% month-over-month
+
+Impact of Current Limits:
+- Sync delays during peak hours
+- Error messages for end users
+- Manual intervention required to restart failed jobs
+- Decreased user satisfaction
+- Potential data inconsistencies
+
+Requested Changes:
+- Increase to 2,500 requests/minute
+- Burst capacity of 3,000 requests/minute for short periods
+- More granular per-endpoint limits
+
+Business Justification:
+- Supporting 50% more users than when limits were set
+- New features require more API calls
+- Real-time sync is critical for user experience
+- Competitors offer higher limits
+- We're on the enterprise plan
+
+Technical Details:
+I've attached our detailed usage analysis and the specific endpoints that need higher limits. We've also implemented request batching and caching to minimize unnecessary calls.
+
+Please let me know if you need any additional information or if we should schedule a call to discuss.
+
+Thanks for your consideration!
+
+Best regards,
+Michael`,"2024-06-26T10:45",1,0,[["usage-analysis.xlsx","654 KB","application/vnd.ms-excel"]]],["4","Newsletter: This Week in Tech",`Hello Rico,
+
+Welcome to this week's tech newsletter! Here are the most interesting developments in technology, product design, and innovation.
+
+\u{1F680} Industry News
+
+1. AI Breakthroughs
+OpenAI announced GPT-5 capabilities, including improved reasoning and multimodal understanding. The tech community is buzzing about potential applications in product development.
+
+2. Design Trends
+Minimalist interfaces are making a comeback, but with more focus on accessibility and inclusive design. Major companies are rethinking their design systems.
+
+3. Developer Tools
+GitHub Copilot X released with enhanced features, including voice-to-code and real-time collaboration capabilities.
+
+\u{1F4A1} Product Insights
+
+This week's case study: How Notion achieved 100M users
+- Focus on community and templates
+- Bottom-up adoption strategy
+- Continuous iteration based on feedback
+- Strong design and UX principles
+
+\u{1F527} Tools & Resources
+
+1. Figma AI Plugin: Automate repetitive design tasks
+2. Framer Motion 11: New animation capabilities
+3. Tailwind CSS 4.0 Beta: Improved performance
+4. VS Code Update: Better TypeScript support
+
+\u{1F4DA} Recommended Reading
+
+- "The Lean Product Playbook" by Dan Olsen
+- "Inspired" by Marty Cagan (re-read this one!)
+- "Don't Make Me Think" by Steve Krug
+
+\u{1F3AF} This Week's Challenge
+
+Try implementing a feature using a completely new approach or technology. Step out of your comfort zone!
+
+Until next week,
+The Tech Team`,"2024-06-25T08:00",0,0,[]],["5","Urgent: Production Server Alert",`Hi Rico,
+
+We're experiencing elevated error rates on our production servers. The team is investigating, but I wanted to give you a heads up.
+
+Current Status:
+- Error rate: 5% (normal is <0.1%)
+- Affected region: US-East
+- User impact: Intermittent failures on checkout flow
+- Started: 2:30 PM EST
+- Team: Investigating root cause
+
+Actions Taken:
+1. Scaled up server capacity
+2. Enabled additional logging
+3. Rolled back recent deployment
+4. Monitoring system metrics
+
+We'll send updates every 15 minutes until resolved. So far, no data loss or security concerns.
+
+Let me know if you have questions.
+
+Alex`,"2024-06-25T06:30",1,1,[]],["6","Reminder: All-Hands Meeting Tomorrow",`Hi Team,
+
+This is a friendly reminder about our all-hands meeting tomorrow:
+
+\u{1F4C5} When: Tomorrow, June 27th at 10:00 AM EST
+\u23F0 Duration: 90 minutes
+\u{1F4CD} Where: Main Conference Room / Zoom link below
+\u{1F517} Zoom: [meeting link]
+
+Agenda:
+1. Q2 Recap and Achievements (15 min)
+2. Q3 Goals and Priorities (20 min)
+3. Product Roadmap Update (15 min)
+4. Department Updates (20 min)
+5. Employee Recognition (10 min)
+6. Open Q&A (10 min)
+
+Please come prepared with questions! We want this to be interactive and valuable for everyone.
+
+See you there!
+
+James`,"2024-06-24T16:00",0,0,[]],["1","Follow-up: Design Review Session",`Hi Sarah,
+
+Thank you for the productive design review session this morning! I wanted to recap our discussion and confirm next steps.
+
+Key Decisions:
+1. Moving forward with Option B for the navigation redesign
+2. Will implement the suggested color contrast improvements
+3. Postponing the mobile layout changes until next sprint
+4. Agreed on the new typography scale
+
+Action Items:
+- Rico: Update Figma files by EOD Friday
+- Sarah: Share detailed accessibility guidelines by Wednesday
+- Team: Review updated designs by next Monday
+
+I've attached the annotated mockups with all the feedback incorporated. Let me know if I missed anything!
+
+Looking forward to implementing these improvements.
+
+Best,
+Rico`,"2024-06-24T11:20",1,0,[["design-mockups.pdf","6.2 MB","application/pdf"]]],["2","Congratulations on Your Work Anniversary!",`Hi Rico,
+
+Happy 3-year work anniversary! \u{1F389}
+
+It's hard to believe it's been three years since you joined the team. Your contributions have been invaluable, and it's been amazing to see you grow in your role.
+
+Some highlights from your time here:
+- Led the redesign of our core product
+- Mentored 5 junior designers
+- Established our design system
+- Improved our design-to-development workflow
+- Won the "Innovation Award" last year
+
+Thank you for your dedication, creativity, and positive attitude. You're an essential part of our team, and we're lucky to have you.
+
+Here's to many more years of great work together!
+
+Cheers,
+Sarah`,"2024-06-23T09:00",0,1,[]],["3","Code Review: PR #2847",`Hi Rico,
+
+I've reviewed your PR #2847 for the new authentication flow. Overall looks great! Just a few minor comments:
+
+Feedback:
+1. Line 45: Consider adding error handling for edge case
+2. Lines 78-92: This could be refactored into a separate function
+3. Tests look comprehensive - nice work!
+4. Documentation is clear and helpful
+
+Changes Requested:
+- Add error handling (mentioned above)
+- Update the README with new auth flow
+
+Once those small changes are made, I'll approve. Should be quick fixes.
+
+Great job on this feature!
+
+Michael`,"2024-06-23T15:30",1,0,[]],["4","Welcome to the Beta Program!",`Hi Rico,
+
+Congratulations! You've been selected for our exclusive Beta Program.
+
+As a beta tester, you'll get:
+\u2705 Early access to new features
+\u2705 Direct line to our product team
+\u2705 Influence product direction
+\u2705 Beta badge on your profile
+\u2705 Special beta community access
+
+What's New in This Beta:
+1. AI-powered recommendations
+2. Advanced analytics dashboard
+3. Team collaboration features
+4. Custom integrations
+5. Enhanced mobile experience
+
+Your Feedback Matters:
+We're counting on beta testers like you to help us refine these features before the public launch. Please share your honest feedback!
+
+Getting Started:
+1. Enable beta features in settings
+2. Explore the new features
+3. Submit feedback through the beta portal
+4. Join our beta community Slack channel
+
+Beta Program Guidelines:
+- Features may have bugs - please report them!
+- Some features may change or be removed
+- Don't share beta features publicly yet
+- Provide feedback regularly
+
+Thank you for being an early adopter and helping us build better products!
+
+Welcome to the Beta Program!
+
+Jennifer`,"2024-06-22T10:00",1,0,[]],["5","Invoice #INV-2024-06-0789",`Dear Rico,
+
+Thank you for your business! Please find attached your invoice for June 2024.
+
+Invoice Details:
+- Invoice Number: INV-2024-06-0789
+- Date: June 22, 2024
+- Amount Due: $1,299.00
+- Due Date: July 6, 2024
+
+Payment Methods:
+- Credit Card: [payment link]
+- Bank Transfer: Details in attached invoice
+- PayPal: [payment link]
+
+Questions?
+Contact our billing team at billing@example.com
+
+Thank you for choosing our services!
+
+Best regards,
+Accounts Team`,"2024-06-22T08:15",0,0,[["invoice-june-2024.pdf","245 KB","application/pdf"]]],["6","Webinar Invitation: Advanced Product Design Techniques",`Hi Rico,
+
+You're invited to our exclusive webinar on Advanced Product Design Techniques!
+
+\u{1F4C5} Date: July 10, 2024
+\u{1F550} Time: 2:00 PM EST
+\u23F1 Duration: 60 minutes
+\u{1F4BB} Platform: Zoom (link will be sent upon registration)
+
+What You'll Learn:
+- Advanced prototyping techniques
+- Design system best practices
+- Collaborative design workflows
+- User research methodologies
+- Accessibility-first design
+- Performance optimization for designers
+
+Featured Speakers:
+- Jane Doe, Design Director at TechCorp
+- John Smith, Principal Designer at DesignCo
+- Maria Garcia, UX Research Lead at Innovation Inc.
+
+Why Attend:
+This webinar is perfect for designers looking to level up their skills and learn from industry leaders. We'll cover practical techniques you can apply immediately to your work.
+
+Bonus:
+All attendees will receive:
+- Presentation slides
+- Resource guide
+- Certificate of attendance
+- Access to recording
+- Design templates
+
+Register Now: [registration link]
+
+Space is limited! Register today to secure your spot.
+
+We look forward to seeing you there!
+
+Best regards,
+Events Team`,"2024-06-21T13:00",1,0,[]],["1","Quick Question: Component Library",`Hey Michael,
+
+Quick question about the component library - what's the best way to handle conditional styling based on props?
+
+I'm working on a Button component that needs different styles for primary, secondary, and text variants. Should I use:
+
+1. Inline conditionals
+2. CSS classes
+3. Styled-components variants
+4. Something else?
+
+Would love your thoughts when you have a minute!
+
+Thanks,
+Rico`,"2024-06-21T11:45",0,0,[]],["2","Team Lunch Next Friday?",`Hi Rico,
+
+Want to organize a team lunch next Friday? It's been a while since we all got together outside of meetings.
+
+I was thinking we could try that new Italian place downtown that everyone's been talking about. They have great reviews and the menu looks amazing!
+
+Let me know if you're interested and if Friday works for you. I'll coordinate with the rest of the team.
+
+Looking forward to it!
+
+Sarah`,"2024-06-20T16:20",1,0,[]]].map(function(a,i){var u=users[a[0]];return{id:String(i+1),from:{name:u[0],email:u[1],seed:u[2],verified:!!u[3]},subject:a[1],body:a[2],date:a[3],read:!!a[4],starred:!!a[5],attachments:a[6]}}),MS=["January","February","March","April","May","June","July","August","September","October","November","December"];function p2(n){return(n<10?"0":"")+n}function fmt(d,f){var y=+d.slice(0,4),mo=+d.slice(5,7)-1,da=+d.slice(8,10),h=+d.slice(11,13),mi=d.slice(14,16),h12=h%12||12;return f==="short"?MS[mo].slice(0,3)+" "+p2(da):f==="mid"?MS[mo].slice(0,3)+" "+p2(da)+", "+y:MS[mo]+" "+p2(da)+", "+y+" "+p2(h12)+":"+mi}var S={sel:null,folder:"inbox",drawer:!1,sheet:!1};function isMobile(){return innerWidth<768}function selectEmail(id){S.sel=id,emails.forEach(function(e){e.id===id&&(e.read=!0)})}var top1=[["sparkles","Sparkles","Sparkles"],["gallery-vertical-end","Gallery","Gallery"],["mail","Mail","Inbox",1],["folder-closed","Folders","Drafts"],["audio-lines","Audio","Sent"],["git-fork","Git","Junk"],["files","Files","Trash"]],bot1=[["shield","Shield","Security"],["unplug","Unplug","Disconnect"],["life-buoy","Help","Help"]];function vsHTML(){var h='<button class="btn logo ic8" style="margin-bottom:8px">'+LOGO+'</button><div class="col">';return top1.forEach(function(t){h+='<button class="btn gh ic8'+(t[3]?" on":"")+'" data-tip="'+t[1]+'" data-side="right">'+I(t[0])+"</button>"}),h+='</div><div style="flex:1"></div><div class="col">',bot1.forEach(function(t){h+='<button class="btn gh ic8 mute" data-tip="'+t[1]+'" data-side="right">'+I(t[0])+"</button>"}),h+'</div><span class="av" style="cursor:pointer;'+glass("User")+'"></span>'}function msHTML(){var h='<div style="display:flex;align-items:center;gap:8px"><button class="btn logo" style="width:36px;height:36px">'+LOGO+'</button><div style="display:flex;flex-direction:column"><span style="font-size:14px;font-weight:600">Square UI</span><span style="font-size:12px" class="mute">lndev.me</span></div></div><div class="col">';return top1.forEach(function(t){h+='<button class="btn gh it2'+(t[3]?" on":"")+'" data-close="1">'+I(t[0])+"<span>"+t[2]+"</span></button>"}),h+='</div><div style="flex:1"></div><div class="col">',bot1.forEach(function(t){h+='<button class="btn gh it2 mute" data-close="1">'+I(t[0])+"<span>"+t[2]+"</span></button>"}),h+'</div><button class="btn gh it2" style="height:auto;padding:8px 12px"><span class="av" style="border-radius:10px;'+glass("User")+'"></span><span style="display:flex;flex-direction:column;align-items:flex-start"><span style="font-size:12px;font-weight:500">John Doe</span><span style="font-size:10px;font-weight:400" class="mute">john@example.com</span></span></button></div>'}var GHURL="https://github.com/ln-dev7/square-ui/tree/master/templates/emails";function themeBtn(){return'<button class="btn gh ic8 tg" data-menu="theme">'+I("sun","sun")+I("moon","moon")+'<span class="sr">Toggle theme</span></button>'}function hdHTML(){var h='<div class="hl"><button class="btn gh ic8 md-hide" data-act="sheet">'+I("menu","s5")+'</button><div style="display:flex;align-items:center;gap:10px">'+I("mail")+'<p>Emails</p></div><div class="cnt"><div class="dot1"></div><p>'+emails.length+" emails</p></div></div>";h+='<div class="hr"><div class="hm"><p style="font-size:13px" class="mute">Last update 3 days ago</p><div class="stk">';for(var i=1;i<=4;i++)h+='<span class="av" style="'+glass("User"+i)+'"></span>';return h+='</div></div><div class="hm">'+themeBtn()+'<a class="btn sec sm" href="'+GHURL+'" target="_blank" rel="noopener noreferrer">'+I("github")+'GitHub</a><button class="btn aur sm">'+I("wand-sparkles")+"<span>Upgrade to Pro</span></button></div></div>",h+='<div class="hm md-hide"><a class="btn gh ic8" href="'+GHURL+'" target="_blank" rel="noopener noreferrer">'+I("github")+"</a>"+themeBtn()+'<button class="btn gh ic8" data-menu="hmore">'+I("ellipsis-vertical")+"</button></div>",h}var mainF=[["inbox","Inbox","inbox",1],["sent","Sent items","send"],["drafts","Drafts","file-spreadsheet"],["starred","Favorites","star"],["archive","Archive","archive"]],addF=[["deleted","Deleted","trash-2"],["spam","Spam","file-exclamation-point"],["junk","Junk","asterisk"]];function fbtn(f,noCount){var a=S.folder===f[0];return'<button class="btn gh sm'+(a?" on":"")+'" data-folder="'+f[0]+'">'+I(f[2])+"<span>"+f[1]+"</span>"+(!noCount&&f[3]&&a?'<span class="c">'+emails.length+"</span>":"")+"</button>"}function navHTML(){var h='<div class="navi"><button class="btn aur sm">'+I("mail-plus")+'<span class="hid-sm">Compose</span></button><div class="vsep hid-sm"></div>';return h+='<div class="nv nv-2xl">'+mainF.concat(addF).map(function(f){return fbtn(f)}).join("")+"</div>",h+='<div class="nv nv-xl">'+mainF.map(function(f){return fbtn(f)}).join("")+'<div class="vsep"></div><button class="btn gh sm" data-menu="more-xl">'+I("menu")+"<span>More</span></button></div>",h+='<div class="nv nv-lg">'+mainF.slice(0,3).map(function(f){return fbtn(f)}).join("")+'<div class="vsep"></div><button class="btn gh sm" data-menu="more-lg">'+I("menu")+"<span>More</span></button></div>",h+='<div class="nv nv-md">'+mainF.slice(0,2).map(function(f){return fbtn(f,1)}).join("")+'<div class="vsep"></div><button class="btn gh sm" data-menu="more-md">'+I("menu")+"</button></div>",h+"</div>"}function listHTML(){var h='<div class="list"><div class="lh"><div class="cb"></div><p class="b5">Inbox</p></div><div class="scroll" id="scr">';return emails.forEach(function(e){var sel=S.sel===e.id,un=!e.read;h+='<button class="it'+(sel?" sel":"")+(un?" unr":"")+'" data-email="'+e.id+'"><span class="av" style="'+glass(e.from.seed)+'"></span><div style="flex:1;overflow:hidden"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px"><div style="flex:1;overflow:hidden"><div style="display:flex;align-items:center;gap:4px"><p class="nm trunc'+(un||sel?" b5":"")+'">'+esc(e.from.name)+"</p>"+(e.from.verified?ver(16):"")+'</div><p class="em trunc">'+esc(e.from.email)+'</p></div><p class="tt'+(un?" b5":"")+'" style="flex-shrink:0;font-size:12px">'+fmt(e.date,"short")+'</p></div><p class="pv">'+esc(e.body)+"</p></div></button>"}),h+"</div></div>"}function attIcon(t){return/pdf|word|document|powerpoint|presentation/.test(t)?"file-text":/excel|spreadsheet/.test(t)?"file-spreadsheet":/image|png|jpg|jpeg/.test(t)?"image":/zip|archive/.test(t)?"file-archive":"file"}function attGrad(t){var g=/pdf/.test(t)?["#f75936","#a73a24"]:/word|document/.test(t)?["#2b5797","#1e3d6b"]:/excel|spreadsheet/.test(t)?["#217346","#165530"]:/powerpoint|presentation/.test(t)?["#d04423","#9b3319"]:/image|png|jpg|jpeg/.test(t)?["#8b5cf6","#6d28d9"]:/zip|archive/.test(t)?["#f59e0b","#d97706"]:["#6b7280","#4b5563"];return"linear-gradient(135deg,"+g[0]+","+g[1]+")"}var tbar=[["sparkles","AI Assistant",1],["archive","Archive"],["settings-2","Mark as spam"],["trash-2","Delete"],["mail-plus","Mark as unread"],["folder-open","Move to folder"]];function detHTML(){var e=null,idx=-1;if(emails.forEach(function(x,i){x.id===S.sel&&(e=x,idx=i)}),!e)return'<div class="empty"><p>Select an email to read</p></div>';var first=idx===0,last=idx===emails.length-1,h='<div class="det"><div class="dt"><div class="tb">';tbar.forEach(function(t){h+='<button class="btn gh ic8" data-tip="'+t[1]+'">'+I(t[0],t[2]?"":"mute")+"</button>"}),h+='<button class="btn gh ic8" data-menu="dmore">'+I("ellipsis-vertical","mute")+"</button></div>",h+='<div class="tbm"><button class="btn gh ic8">'+I("sparkles")+'</button><button class="btn gh ic8" data-menu="dmore-m">'+I("ellipsis-vertical","mute")+"</button></div>",h+='<div class="nav2"><button class="btn gh ic8 x" data-act="clear">'+I("x","mute")+"</button><p>"+(idx+1)+" from "+emails.length+'</p><div class="arr"><button class="btn gh ic8" data-act="prev"'+(first?" disabled":"")+">"+I("chevron-left","","color:"+(first?"color-mix(in oklab,var(--muted-foreground) 30%,transparent)":"var(--muted-foreground)"))+'</button><button class="btn gh ic8" data-act="next"'+(last?" disabled":"")+">"+I("chevron-right","","color:"+(last?"color-mix(in oklab,var(--muted-foreground) 30%,transparent)":"var(--muted-foreground)"))+"</button></div></div></div>";var star='<button class="btn gh ic8 st'+(e.starred?" st1":"")+'" data-act="star">'+I("star",e.starred?"":"mute")+"</button>";return h+='<div class="dfrom"><div class="dfi"><div class="dfl"><span class="av" style="'+glass(e.from.seed)+'"></span><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:4px"><p class="fn trunc">'+esc(e.from.name)+"</p>"+(e.from.verified?ver(12):"")+'</div><p class="fe trunc"><span class="hid-sm">From: </span><span style="color:var(--foreground)">'+esc(e.from.email)+'</span></p><p class="fd">'+fmt(e.date,"mid")+"</p></div></div>",h+='<div class="dr"><p class="dt2">'+fmt(e.date,"long")+"</p>"+star+'<button class="btn gh ic8 lgf">'+I("circle-arrow-out-up-right","mute")+'</button><button class="btn gh ic8 lgf">'+I("receipt-text","mute")+'</button><button class="btn gh ic8" data-menu="fmore">'+I("ellipsis-vertical","mute")+"</button></div>",h+='<div class="drm">'+star+'<button class="btn gh ic8" data-menu="fmore-m">'+I("ellipsis-vertical","mute")+"</button></div></div></div>",h+='<div class="dbody"><p class="subj">'+esc(e.subject)+'</p><div class="txt">'+esc(e.body)+"</div>",e.attachments.length&&(h+='<div class="att"><div class="ah"><b>Attachment</b><div style="display:flex;align-items:center;gap:2px"><span class="mute">Secure by</span><span>data.ai</span>'+I("shield","s3","color:#38bdf8")+'</div></div><div class="chips">',e.attachments.forEach(function(a){h+='<div class="chip"><div class="ico" style="background:'+attGrad(a[2])+'">'+I(attIcon(a[2]))+'</div><div><p class="n1 trunc">'+esc(a[0])+'</p><p class="n2">'+a[1]+"</p></div></div>"}),h+="</div></div>"),h+"</div></div>"}function renderList(){var sc=$("scr"),t=sc?sc.scrollTop:0;$("list").innerHTML=listHTML(),$("scr").scrollTop=t}function renderDetail(){S.drawer?($("ddet").innerHTML=detHTML(),$("det").innerHTML='<div class="empty"><p>Select an email to read</p></div>'):$("det").innerHTML=detHTML()}function renderNav(){$("nav").innerHTML=navHTML()}function renderAll(){renderNav(),renderList(),renderDetail()}function applyTheme(t){var d=t==="dark"||t==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}function setTheme(t){try{localStorage.setItem("theme",t)}catch{}applyTheme(t)}(function(){var t=null;try{t=localStorage.getItem("theme")}catch{}applyTheme(t||"light")})();function folderItems(list,counts){return list.map(function(f){return[f[2],f[1],0,function(){S.folder=f[0],renderNav()},S.folder===f[0],counts&&f[3]&&S.folder===f[0]?emails.length:null]})}var MENUS={theme:{align:"end",items:function(){return[[null,"Light",0,function(){setTheme("light")}],[null,"Dark",0,function(){setTheme("dark")}],[null,"System",0,function(){setTheme("system")}]]}},hmore:{align:"end",w:192,items:function(){return[["link-2","Share"],0,["wand-sparkles","Upgrade to Pro"],0,{html:'<div class="pinfo"><p>'+emails.length+" emails</p><p>Last update 3 days ago</p></div>"}]}},"more-xl":{align:"start",w:192,items:function(){return folderItems(addF)}},"more-lg":{align:"start",w:192,items:function(){return folderItems(mainF.slice(3)).concat([0],folderItems(addF))}},"more-md":{align:"start",w:192,items:function(){return folderItems(mainF.slice(2),1).concat([0],folderItems(addF))}},dmore:{align:"start",w:256,mr:1,items:[["clock","Snooze"],["check-check","Add to Tasks"],["calendar","Create event"],0,{sub:["tag","Label as"],items:[[null,"Work"],[null,"Personal"],[null,"Important"],[null,"Travel"]]},["funnel","Filter messages like these"],["volume-2","Mute"],0,["settings-2","Switch to advanced toolbar"]]},"dmore-m":{align:"start",w:192,items:[["archive","Archive"],["settings-2","Settings"],["trash-2","Delete",1],0,["mail-plus","Mark as unread"],["folder-open","Move to folder"]]},fmore:{align:"end",w:192,items:function(){var r=innerWidth<1024?[["circle-arrow-out-up-right","Reply"],["receipt-text","Forward"],0]:[];return r.concat([["archive","Archive"],["trash-2","Delete",1]])}},"fmore-m":{align:"end",w:192,items:[["circle-arrow-out-up-right","Reply"],["receipt-text","Forward"],0,["archive","Archive"],["trash-2","Delete",1]]}},pops=[],popTrig=null;function closeMenu(){pops.forEach(function(p){p.remove()}),pops=[],popTrig&&(popTrig.removeAttribute("data-state"),popTrig=null)}function place(pop,r,align,side){var pw=pop.offsetWidth,ph=pop.offsetHeight,vw=innerWidth,vh=innerHeight,x,y;side==="right"?(x=r.right+4,x+pw>vw-8&&(x=r.left-pw-4),y=r.top-5):(x=align==="end"?r.right-pw:r.left,y=r.bottom+4,y+ph>vh-8&&r.top-4-ph>8&&(y=r.top-4-ph)),x=Math.max(8,Math.min(x,vw-pw-8)),y=Math.max(8,Math.min(y,vh-ph-8)),pop.style.left=x+"px",pop.style.top=y+"px"}function buildMenu(items,M,level){var pop=document.createElement("div");return pop.className="pop"+(level?" subp":""),pop.setAttribute("role","menu"),M.w&&!level&&(pop.style.width=M.w+"px"),items.forEach(function(it){if(!it){var s=document.createElement("div");s.className="sep",pop.appendChild(s);return}if(it.html){var d=document.createElement("div");d.innerHTML=it.html,pop.appendChild(d.firstChild);return}var b=document.createElement("div");b.tabIndex=-1,b.setAttribute("role","menuitem"),it.sub?(b.className="mi"+(M.mr?" mr":""),b.innerHTML=I(it.sub[0])+esc(it.sub[1])+I("chevron-right","chev"),b.addEventListener("mouseenter",function(){pops.length>1&&pops.pop().remove(),b.classList.add("op");var sp=buildMenu(it.items,M,1);document.body.appendChild(sp),pops.push(sp),place(sp,b.getBoundingClientRect(),"start","right")}),b.addEventListener("click",function(e){e.stopPropagation(),b.dispatchEvent(new Event("mouseenter"))})):(b.className="mi"+(M.mr?" mr":"")+(it[2]?" dg":"")+(it[4]?" ac":""),b.innerHTML=(it[0]?I(it[0]):"")+"<span>"+esc(it[1])+"</span>"+(it[5]!=null?'<span class="ct">'+it[5]+"</span>":""),b.addEventListener("click",function(){closeMenu(),it[3]&&it[3]()}),level||b.addEventListener("mouseenter",function(){pops.length>1&&(pops.pop().remove(),[].forEach.call(pop.querySelectorAll(".op"),function(o){o.classList.remove("op")}))})),pop.appendChild(b)}),pop}function openMenu(trig,key){closeMenu(),hideTip();var M=MENUS[key],items=typeof M.items=="function"?M.items():M.items,pop=buildMenu(items,M,0);document.body.appendChild(pop),pops.push(pop),popTrig=trig,trig.setAttribute("data-state","open"),place(pop,trig.getBoundingClientRect(),M.align)}var tip=null;function hideTip(){tip&&(tip.remove(),tip=null)}function showTip(el){hideTip(),tip=document.createElement("div"),tip.className="tip",tip.innerHTML=esc(el.getAttribute("data-tip"))+"<i></i>",document.body.appendChild(tip);var side=el.getAttribute("data-side")||"top",r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,a=tip.lastChild,x,y;side==="right"?(x=r.right+6,y=r.top+r.height/2-h/2,a.style.left="-4px",a.style.top=h/2-5+"px"):(x=Math.max(6,Math.min(r.left+r.width/2-w/2,innerWidth-w-6)),y=r.top-h-6,a.style.bottom="-4px",a.style.left=r.left+r.width/2-x-5+"px"),tip.style.left=x+"px",tip.style.top=y+"px",tip._el=el}document.addEventListener("mouseover",function(e){var t=e.target.closest&&e.target.closest("[data-tip]");t?(!tip||tip._el!==t)&&showTip(t):hideTip()});function setSheet(o){S.sheet=o,$("sheet").classList.toggle("show",o),syncOv()}function setDrawer(o){S.drawer=o,$("drawer").classList.toggle("show",o),$("drawer").style.transform="",syncOv(),o||(S.sel=null,renderList(),setTimeout(function(){$("ddet").innerHTML=""},350)),renderDetail()}function syncOv(){var ov=$("ov");ov.classList.toggle("show",S.sheet||S.drawer),ov.classList.toggle("d",S.drawer)}(function(){var y0=null,dy=0,dr=$("drawer");$("handle").addEventListener("pointerdown",function(e){y0=e.clientY,dy=0,dr.style.transition="none",this.setPointerCapture(e.pointerId)}),$("handle").addEventListener("pointermove",function(e){y0!==null&&(dy=Math.max(0,e.clientY-y0),dr.style.transform="translateY("+dy+"px)")}),$("handle").addEventListener("pointerup",function(){y0!==null&&(y0=null,dr.style.transition="",dy>120?setDrawer(!1):dr.style.transform="")})})(),document.addEventListener("click",function(e){var t=e.target;pops.length&&!pops.some(function(p){return p.contains(t)})&&!(popTrig&&popTrig.contains(t))&&closeMenu();var m=t.closest("[data-menu]");if(m){e.preventDefault(),popTrig===m?closeMenu():openMenu(m,m.getAttribute("data-menu"));return}var em=t.closest("[data-email]");if(em){selectEmail(em.getAttribute("data-email")),renderList(),isMobile()?setDrawer(!0):renderDetail();return}var f=t.closest("[data-folder]");if(f){S.folder=f.getAttribute("data-folder"),renderNav();return}if(t.closest("[data-close]")){setSheet(!1);return}if(t.closest("#ov")){S.drawer&&setDrawer(!1),S.sheet&&setSheet(!1);return}var a=t.closest("[data-act]");if(a){var k=a.getAttribute("data-act"),idx=-1;emails.forEach(function(x,i){x.id===S.sel&&(idx=i)}),k==="sheet"?setSheet(!0):k==="clear"?(S.sel=null,renderList(),renderDetail()):k==="prev"&&idx>0?(selectEmail(emails[idx-1].id),renderList(),renderDetail()):k==="next"&&idx<emails.length-1?(selectEmail(emails[idx+1].id),renderList(),renderDetail()):k==="star"&&(emails[idx].starred=!emails[idx].starred,renderDetail())}}),document.addEventListener("keydown",function(e){e.key==="Escape"&&(pops.length?closeMenu():S.drawer?setDrawer(!1):S.sheet&&setSheet(!1))}),window.addEventListener("resize",function(){closeMenu(),hideTip(),isMobile()||(S.sheet&&setSheet(!1),S.drawer&&(S.drawer=!1,$("drawer").classList.remove("show"),syncOv(),renderDetail()))}),document.addEventListener("scroll",function(){closeMenu(),hideTip()},!0),$("vs").innerHTML=vsHTML(),$("sheet").innerHTML=msHTML(),$("hd").innerHTML=hdHTML(),isMobile()||selectEmail(emails[0].id),renderAll()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Client e-mail shadcn/ui, police Geist, thème clair (fond blanc, bordures #e5e5e5) par défaut et sombre (fond #0a0a0a, panneaux #171717). Rail vertical 56px d'icônes à tooltips (logo carré dégradé aurora pastel). Header 56px : « Emails · 20 emails », « Last update 3 days ago », menu thème Light/Dark/System, bouton GitHub gris et bouton « Upgrade to Pro » à fond aurora. Barre de dossiers 54px : bouton Compose aurora, onglets Inbox/Sent items/Drafts/Favorites/Archive (actif gris + compteur) + menu « More » adaptatif. Liste 320px : avatar, nom + badge vérifié bleu #38BDF8, e-mail en bleu ciel, date « Jun 30 », aperçu sur 2 lignes, non-lus sur fond gris. Détail : barre d'actions à tooltips + menu avec sous-menu « Label as », navigation « 1 from 20 » ‹ ›, expéditeur, date longue, étoile jaune, corps pré-formaté, pièces jointes. Mobile : sidebar en sheet et lecture en drawer bas. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

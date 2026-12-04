@@ -1,0 +1,95 @@
+# AK DESIGN — COMPOSANT : Theme Toggle
+# id : AlphaKorner/uselayouts-theme-toggle
+# catégorie : selecteurs
+# description : Interrupteur physique à prise crantée : clic et le bouton glisse sur une piste encastrée avec anticipation puis dépassement — sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme Toggle — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:180px;border-radius:16px;padding:24px;background:linear-gradient(160deg,color-mix(in srgb,var(--muted) 70%,transparent),var(--background))}.usl-caption{font-size:12.5px;color:var(--muted-foreground)}.usl-switch{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:2px;font-size:24px}.usl-switch.usl-sz-md{font-size:24px}.usl-switch.usl-sz-lg{font-size:34px}.usl-switch.usl-sz-sm{font-size:17px}.usl-switch[data-on="0"]{background:linear-gradient(to bottom,#d5d5d5,#e8e8e8);box-shadow:0 1px 1px #fff9}.usl-switch[data-on="1"]{background:linear-gradient(to bottom,#111827,#273244);box-shadow:inset 0 1px #ffffff14,0 1px 1px #00000080}.usl-track{position:relative;display:flex;align-items:center;height:1.5em;width:3em;border-radius:.375em;transition:background-color .4s linear;cursor:pointer}.usl-track[data-on="0"]{background:#e8e8e8;box-shadow:inset 0 0 .0625em .125em #fff3,inset 0 .0625em .125em #0006}.usl-track[data-on="1"]{background:#1d4ed8;box-shadow:inset 0 0 .0625em .125em #ffffff0d,inset 0 .0625em .125em #000000bf}.usl-knob{position:absolute;left:.0625em;display:flex;align-items:center;justify-content:center;height:1.375em;width:1.375em;border-radius:.3125em;transition:transform .22s cubic-bezier(.7,-.45,.3,1.42);will-change:transform}.usl-track[data-on="1"] .usl-knob{transform:translate(1.5em)}.usl-track[data-on="0"] .usl-knob{background:#e8e8e8;box-shadow:inset 0 -.0625em .0625em .125em #0000001a,inset 0 -.125em .0625em #0003,inset 0 .1875em .0625em #ffffff4d,0 .125em .125em #00000080}.usl-track[data-on="1"] .usl-knob{background:#c5cdd8;box-shadow:inset 0 -.0625em .0625em .125em #00000029,inset 0 -.125em .0625em #00000038,inset 0 .1875em .0625em #ffffff80,0 .125em .125em #00000073}.usl-dots{position:absolute;display:grid;grid-template-columns:repeat(3,min-content);gap:.125em;margin:auto}.usl-dot{height:.125em;width:.125em;border-radius:999px}.usl-track[data-on="0"] .usl-dot{background:radial-gradient(circle at 50% 0,#f5f5f5,#c4c4c4)}.usl-track[data-on="1"] .usl-dot{background:radial-gradient(circle at 50% 0,#eef2f7,#64748b)}.usl-input{position:absolute;inset:0;z-index:1;height:100%;width:100%;margin:0;cursor:pointer;appearance:none;border-radius:inherit;opacity:0}@media(prefers-reduced-motion:reduce){.usl-knob{transition-duration:.12s}}.usl-label-row{display:flex;align-items:center;gap:10px}.usl-label-row span{font-size:13px;font-weight:600}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Theme Toggle</h1>
+<p>Port HTML/CSS/JS autonome de <code>theme-toggle.tsx</code> (uselayouts) — interrupteur physique à prise crantée : le bouton glisse sur une piste encastrée avec une légère anticipation puis un dépassement avant de se stabiliser. Bascule réellement le thème clair/sombre de cette page (persistant via <code>localStorage</code>).</p>
+</div>
+<div class="reui-section">
+<h2>Interrupteur — pilote le thème de la page</h2>
+<p class="reui-section-desc">Cliquez sur l'interrupteur ou appuyez sur Espace/Entrée après lui avoir donné le focus. L'attribut <code>data-theme</code> est posé sur <code>&lt;html&gt;</code> et sauvegardé.</p>
+<div class="reui-panel">
+<div class="usl-stage">
+<div class="usl-switch usl-sz-lg" id="usl-switch-main" data-on="0">
+<div class="usl-track" data-on="0" id="usl-track-main">
+<input class="usl-input" type="checkbox" id="usl-input-main" aria-label="Basculer le thème">
+<div class="usl-knob" data-toggle-button>
+<div class="usl-dots">
+<div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div>
+<div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div>
+<div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div>
+<div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div>
+</div>
+</div>
+</div>
+</div>
+<p class="usl-caption" id="usl-caption-main">Thème clair actif</p>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Tailles</h2>
+<p class="reui-section-desc">Le composant est unité en <code>em</code> : changer la taille de police change toute l'échelle de l'interrupteur.</p>
+<div class="reui-grid-3">
+<div class="reui-panel">
+<div class="reui-mini-label">Petit</div>
+<div class="usl-label-row">
+<div class="usl-switch usl-sz-sm usl-switch-mini" data-on="0">
+<div class="usl-track usl-track-mini" data-on="0">
+<input class="usl-input" type="checkbox" aria-label="Interrupteur petit">
+<div class="usl-knob" data-toggle-button><div class="usl-dots"><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div></div></div>
+</div>
+</div>
+<span>Compact</span>
+</div>
+</div>
+<div class="reui-panel">
+<div class="reui-mini-label">Moyen</div>
+<div class="usl-label-row">
+<div class="usl-switch usl-sz-md usl-switch-mini" data-on="1">
+<div class="usl-track usl-track-mini" data-on="1">
+<input class="usl-input" type="checkbox" checked aria-label="Interrupteur moyen">
+<div class="usl-knob" data-toggle-button><div class="usl-dots"><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div></div></div>
+</div>
+</div>
+<span>Activé par défaut</span>
+</div>
+</div>
+<div class="reui-panel">
+<div class="reui-mini-label">Grand</div>
+<div class="usl-label-row">
+<div class="usl-switch usl-sz-lg usl-switch-mini" data-on="0">
+<div class="usl-track usl-track-mini" data-on="0">
+<input class="usl-input" type="checkbox" aria-label="Interrupteur grand">
+<div class="usl-knob" data-toggle-button><div class="usl-dots"><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div></div></div>
+</div>
+</div>
+<span>Démonstratif</span>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";function wire(switchEl,onToggleOn){var track=switchEl.querySelector(".usl-track"),input=switchEl.querySelector(".usl-input");function sync(on){switchEl.setAttribute("data-on",on?"1":"0"),track.setAttribute("data-on",on?"1":"0"),onToggleOn&&onToggleOn(on)}input.addEventListener("change",function(){sync(input.checked)}),sync(input.checked)}var STORAGE_KEY="usl-theme-toggle-demo",mainSwitch=document.getElementById("usl-switch-main"),mainInput=document.getElementById("usl-input-main"),caption=document.getElementById("usl-caption-main");function applyTheme(dark){document.documentElement.setAttribute("data-theme",dark?"dark":"light");try{localStorage.setItem(STORAGE_KEY,dark?"dark":"light")}catch{}caption.textContent=dark?"Th\xE8me sombre actif":"Th\xE8me clair actif"}var saved=null;try{saved=localStorage.getItem(STORAGE_KEY)}catch{}var prefersDark=saved?saved==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;mainInput.checked=prefersDark,applyTheme(prefersDark),wire(mainSwitch,applyTheme),document.querySelectorAll(".usl-switch-mini").forEach(function(el){wire(el)})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d'uselayouts : un interrupteur à bascule au rendu très physique (piste encastrée avec ombres internes, bouton avec dégradé radial et une grille de petits points façon prise crantée), dont le bouton glisse d'un côté à l'autre de la piste avec une transition qui simule une légère anticipation puis un dépassement avant de se stabiliser (cubic-bezier avec un overshoot). L'interrupteur doit réellement basculer le thème clair/sombre de la page en posant l'attribut data-theme sur <html> et en le persistant dans localStorage, en respectant aussi la préférence système prefers-color-scheme au premier chargement. Fournis également deux ou trois interrupteurs de démonstration à des tailles différentes (tout le composant est dimensionné en unités em). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

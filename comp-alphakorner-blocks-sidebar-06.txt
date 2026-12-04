@@ -1,0 +1,241 @@
+# AK DESIGN — COMPOSANT : Sidebar Replacement
+# id : AlphaKorner/blocks-sidebar-06
+# catégorie : navigation
+# description : La barre latérale bascule entièrement vers une autre vue (navigation ↔ paramètres) avec une transition en fondu.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidebar Replacement — Bibliothèque de composants</title><style>
+
+:root{
+  --background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;
+  --muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;
+  --primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f4f4f5;--secondary-foreground:#18181b;
+  --accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--destructive-foreground:#ffffff;
+  --success:#16a34a;--warning:#d97706;--danger:#dc2626;
+  --radius:0.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;
+    --muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;
+    --primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;
+    --accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171;--destructive-foreground:#450a0a;
+    --success:#4ade80;--warning:#fbbf24;--danger:#f87171;
+  }
+}
+:root[data-theme="dark"]{
+  --background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;
+  --muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;
+  --primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;
+  --accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171;--destructive-foreground:#450a0a;
+  --success:#4ade80;--warning:#fbbf24;--danger:#f87171;
+}
+*{box-sizing:border-box;} html,body{margin:0;padding:0;}
+body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px;}
+.reui-wrap{max-width:1040px;margin:0 auto;}
+.reui-page-header{margin-bottom:24px;} .reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px;} .reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px;max-width:720px;}
+.reui-section{margin-bottom:28px;} .reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px;} .reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px;}
+.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;}
+.reui-panel.blk-flush{padding:0;overflow:hidden;}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
+
+
+.blk-shell{display:flex;min-height:560px;background:var(--card);border:1px solid var(--border);border-radius:calc(var(--radius) + 4px);overflow:hidden;}
+.blk-side{width:240px;flex:none;background:var(--muted);border-right:1px solid var(--border);display:flex;flex-direction:column;transition:width .25s ease;overflow:hidden;}
+.blk-side.is-collapsed{width:56px;}
+.blk-side-header{display:flex;align-items:center;gap:10px;padding:14px 12px;border-bottom:1px solid var(--border);flex:none;}
+.blk-logo{width:28px;height:28px;border-radius:8px;background:var(--primary);flex:none;display:flex;align-items:center;justify-content:center;color:var(--primary-foreground);font-weight:700;font-size:12.5px;}
+.blk-brand{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.blk-toggle{margin-left:auto;flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--border);background:var(--background);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted-foreground);padding:0;}
+.blk-toggle svg{width:14px;height:14px;}
+.blk-toggle:hover{background:var(--accent);color:var(--accent-foreground);}
+.blk-side.is-collapsed .blk-brand,.blk-side.is-collapsed .blk-label,.blk-side.is-collapsed .blk-link span,.blk-side.is-collapsed .blk-user-info,.blk-side.is-collapsed .blk-section-trigger span{display:none;}
+.blk-side.is-collapsed .blk-side-header{justify-content:center;}
+.blk-side.is-collapsed .blk-toggle{margin-left:0;}
+.blk-nav{flex:1;overflow-y:auto;padding:10px 8px;display:flex;flex-direction:column;gap:2px;}
+.blk-label{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground);padding:12px 10px 4px;}
+.blk-link{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--foreground);text-decoration:none;font-size:13px;white-space:nowrap;}
+.blk-link svg{width:16px;height:16px;flex:none;color:var(--muted-foreground);}
+.blk-link:hover{background:var(--accent);}
+.blk-link.is-active{background:var(--primary);color:var(--primary-foreground);}
+.blk-link.is-active svg{color:var(--primary-foreground);}
+.blk-side.is-collapsed .blk-nav{align-items:center;}
+.blk-side.is-collapsed .blk-link{justify-content:center;padding:8px;width:36px;}
+.blk-side.is-collapsed .blk-label{display:none;}
+.blk-badge-count{margin-left:auto;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--primary);color:var(--primary-foreground);}
+.blk-side.is-collapsed .blk-badge-count{display:none;}
+
+.blk-section-trigger{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 10px;background:none;border:none;cursor:pointer;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground);border-radius:8px;}
+.blk-section-trigger:hover{background:var(--accent);}
+.blk-section-trigger .chv{width:13px;height:13px;transition:transform .18s;flex:none;}
+.blk-section[data-open="false"] .chv{transform:rotate(-90deg);}
+.blk-section-links{overflow:hidden;transition:height .2s ease;display:flex;flex-direction:column;gap:2px;padding-top:2px;}
+.blk-side.is-collapsed .blk-section-trigger{display:none;}
+.blk-side.is-collapsed .blk-section-links{height:auto!important;overflow:visible;}
+
+.blk-user{margin-top:auto;border-top:1px solid var(--border);padding:10px;display:flex;align-items:center;gap:8px;position:relative;flex:none;}
+.blk-avatar{width:30px;height:30px;border-radius:50%;background:var(--primary);color:var(--primary-foreground);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none;}
+.blk-user-info{flex:1;overflow:hidden;}
+.blk-user-info .name{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.blk-user-info .email{font-size:11px;color:var(--muted-foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.blk-user-menu-btn{flex:none;width:24px;height:24px;border:none;background:none;color:var(--muted-foreground);cursor:pointer;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:0;}
+.blk-user-menu-btn svg{width:15px;height:15px;}
+.blk-user-menu-btn:hover{background:var(--accent);}
+.blk-side.is-collapsed .blk-user-menu-btn{display:none;}
+.blk-user-dropdown{position:absolute;bottom:54px;right:8px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px -8px rgba(0,0,0,.28);min-width:170px;padding:4px;display:none;z-index:20;}
+.blk-user-dropdown.is-open{display:block;}
+.blk-user-dropdown button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 8px;border-radius:6px;border:none;background:none;font-size:12.5px;color:var(--foreground);cursor:pointer;}
+.blk-user-dropdown button svg{width:14px;height:14px;color:var(--muted-foreground);}
+.blk-user-dropdown button:hover{background:var(--accent);}
+.blk-user-dropdown button.danger{color:var(--destructive);}
+.blk-user-dropdown button.danger svg{color:var(--destructive);}
+.blk-user-dropdown hr{border:none;border-top:1px solid var(--border);margin:4px 0;}
+
+.blk-main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--background);}
+.blk-topbar{display:flex;align-items:center;gap:10px;padding:0 16px;height:52px;border-bottom:1px solid var(--border);flex:none;}
+.blk-topbar .blk-toggle{margin-left:0;}
+.blk-breadcrumb{font-size:13px;color:var(--muted-foreground);}
+.blk-breadcrumb b{color:var(--foreground);font-weight:600;}
+.blk-content{flex:1;overflow:auto;padding:20px;}
+.blk-content h3{margin:0 0 4px;font-size:16px;}
+.blk-content .sub{color:var(--muted-foreground);font-size:12.5px;margin:0 0 16px;}
+.blk-demo-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+@media (max-width:640px){.blk-demo-cards{grid-template-columns:1fr;}}
+.blk-demo-card{border:1px solid var(--border);border-radius:var(--radius);padding:14px;background:var(--card);}
+.blk-demo-card .lbl{font-size:12px;color:var(--muted-foreground);}
+.blk-demo-card .val{font-size:22px;font-weight:600;margin-top:4px;letter-spacing:-.02em;}
+
+/* inset variant */
+.blk-shell.variant-inset{background:var(--muted);}
+.blk-shell.variant-inset .blk-main{background:transparent;}
+.blk-shell.variant-inset .blk-content{background:var(--muted);}
+.blk-inset-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.04);}
+
+/* floating variant */
+.blk-shell.variant-floating{background:var(--muted);padding:14px;gap:14px;border:none;}
+.blk-shell.variant-floating .blk-side{border-radius:var(--radius);box-shadow:0 6px 20px -8px rgba(0,0,0,.22);border:1px solid var(--border);}
+.blk-shell.variant-floating .blk-main{border-radius:var(--radius);border:1px solid var(--border);background:var(--card);overflow:hidden;}
+
+/* double sidebar right panel */
+.blk-side-right{width:240px;flex:none;background:var(--muted);border-left:1px solid var(--border);transition:width .25s ease;overflow:hidden;display:flex;flex-direction:column;}
+.blk-side-right.is-collapsed{width:0;border-left:none;}
+.blk-side-right .hd{padding:14px 14px;border-bottom:1px solid var(--border);font-weight:600;font-size:13px;flex:none;}
+.blk-side-right .bd{padding:14px;overflow-y:auto;flex:1;}
+.blk-detail-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px;}
+.blk-detail-row:last-child{border-bottom:none;}
+.blk-detail-row .k{color:var(--muted-foreground);}
+.blk-detail-row .v{font-weight:500;text-align:right;}
+.blk-activity-item{display:flex;gap:10px;padding:8px 0;font-size:12px;}
+.blk-activity-dot{width:6px;height:6px;border-radius:50%;background:var(--primary);margin-top:5px;flex:none;}
+.blk-activity-item .txt{color:var(--foreground);}
+.blk-activity-item .t{color:var(--muted-foreground);font-size:11px;}
+
+/* mail (double-sided mail) */
+.blk-mail-list{width:280px;flex:none;border-right:1px solid var(--border);overflow-y:auto;background:var(--card);}
+.blk-mail-list-head{padding:12px 14px;border-bottom:1px solid var(--border);font-weight:600;font-size:13px;position:sticky;top:0;background:var(--card);}
+.blk-mail-item{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border);cursor:pointer;}
+.blk-mail-item:hover{background:var(--accent);}
+.blk-mail-item.is-active{background:var(--accent);box-shadow:inset 2px 0 0 var(--primary);}
+.blk-mail-item .av{width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--primary-foreground);flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+.blk-mail-item .meta{flex:1;min-width:0;}
+.blk-mail-item .row1{display:flex;justify-content:space-between;gap:6px;}
+.blk-mail-item .from{font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.blk-mail-item .time{font-size:10.5px;color:var(--muted-foreground);flex:none;}
+.blk-mail-item .subject{font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.blk-mail-item .teaser{font-size:11.5px;color:var(--muted-foreground);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.blk-mail-item.unread .from{color:var(--foreground);}
+.blk-mail-item .dot-unread{width:7px;height:7px;border-radius:50%;background:var(--primary);flex:none;margin-top:4px;}
+.blk-mail-view{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--background);}
+.blk-mail-view-head{padding:16px 20px;border-bottom:1px solid var(--border);flex:none;}
+.blk-mail-view-head h4{margin:0 0 6px;font-size:16px;}
+.blk-mail-view-head .from-line{font-size:12.5px;color:var(--muted-foreground);}
+.blk-mail-view-head .from-line b{color:var(--foreground);}
+.blk-mail-view-body{padding:20px;overflow-y:auto;font-size:13px;color:var(--foreground);white-space:pre-wrap;flex:1;}
+.blk-mail-view-actions{display:flex;gap:8px;padding:12px 20px;border-top:1px solid var(--border);}
+.blk-mail-view-actions button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--card);border-radius:8px;padding:7px 12px;font-size:12.5px;color:var(--foreground);cursor:pointer;}
+.blk-mail-view-actions button:hover{background:var(--accent);}
+.blk-mail-view-actions button svg{width:14px;height:14px;}
+.blk-mail-empty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted-foreground);font-size:13px;}
+
+/* replacement (swap) variant */
+.blk-nav-stack{position:relative;flex:1;overflow:hidden;}
+.blk-view{position:absolute;inset:0;padding:10px 8px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .22s ease;display:flex;flex-direction:column;gap:2px;}
+.blk-view.is-active{opacity:1;pointer-events:auto;}
+.blk-swap-trigger{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:8px;border:none;background:none;color:var(--foreground);font-size:13px;cursor:pointer;text-align:left;}
+.blk-swap-trigger:hover{background:var(--accent);}
+.blk-swap-trigger svg{width:16px;height:16px;flex:none;color:var(--muted-foreground);}
+.blk-view-title{display:flex;align-items:center;gap:8px;padding:6px 10px 10px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground);}
+.blk-view-title svg{width:13px;height:13px;}
+.blk-back-btn{display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--muted-foreground);font-size:11.5px;font-weight:600;cursor:pointer;padding:6px 10px;border-radius:8px;}
+.blk-back-btn:hover{background:var(--accent);}
+.blk-back-btn svg{width:13px;height:13px;}
+.blk-toggle-row{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:8px;font-size:13px;}
+.blk-toggle-row:hover{background:var(--accent);}
+.blk-switch{position:relative;width:32px;height:18px;border-radius:999px;background:var(--border);flex:none;cursor:pointer;border:none;padding:0;}
+.blk-switch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .18s;}
+.blk-switch.is-on{background:var(--primary);}
+.blk-switch.is-on::after{transform:translateX(14px);}
+
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header"><h1>Sidebar Replacement</h1><p>La barre latérale bascule entièrement d'une vue à une autre (navigation ↔ paramètres) avec une transition en fondu, plutôt que d'empiler les écrans — utile pour un panneau de réglages rapide.</p></div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<p class="reui-section-desc">Cliquer sur « Paramètres » remplace entièrement le contenu de la barre latérale par une autre vue (fondu), avec un bouton retour pour revenir à la navigation.</p>
+<div class="reui-panel blk-flush">
+<div class="blk-shell" id="sb6-shell">
+<aside class="blk-side" id="sb6-side">
+<div class="blk-side-header"><div class="blk-logo">AK</div><span class="blk-brand">Alpha Korner</span><button class="blk-toggle" data-blk-toggle="#sb6-side" aria-label="Réduire la barre latérale" title="Réduire / agrandir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button></div>
+<div class="blk-nav-stack">
+<div class="blk-view is-active" data-view="nav"><div class="blk-view-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg> Navigation</div><a class="blk-link is-active" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Tableau de bord</span></a><a class="blk-link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span>Analytique</span></a><a class="blk-link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Projets</span><span class="blk-badge-count">5</span></a><a class="blk-link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Équipe</span></a><button class="blk-swap-trigger" data-blk-swap="#sb6-side" style="margin-top:8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Paramètres</span></button></div>
+<div class="blk-view" data-view="settings"><button class="blk-back-btn" data-blk-swap="#sb6-side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> Retour à la navigation</button><div class="blk-view-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg> Paramètres</div><div class="blk-toggle-row"><span>Notifications e-mail</span><button class="blk-switch is-on" data-blk-switch aria-pressed="true"></button></div><div class="blk-toggle-row"><span>Mode compact</span><button class="blk-switch" data-blk-switch aria-pressed="false"></button></div><div class="blk-toggle-row"><span>Thème sombre auto</span><button class="blk-switch is-on" data-blk-switch aria-pressed="true"></button></div><a class="blk-link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg><span>Déconnexion</span></a></div>
+</div>
+<div class="blk-user">
+<div class="blk-avatar">BJ</div>
+<div class="blk-user-info"><div class="name">Brice Jacotet</div><div class="email">brice@alpha-korner.com</div></div>
+<button class="blk-user-menu-btn" data-blk-user-menu-btn aria-label="Menu utilisateur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+<div class="blk-user-dropdown">
+<button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profil</button>
+<button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg> Paramètres</button>
+<hr>
+<button class="danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> Déconnexion</button>
+</div>
+</div>
+</aside>
+<div class="blk-main">
+<div class="blk-topbar">
+<button class="blk-toggle" data-blk-toggle="#sb6-side" aria-label="Basculer la barre latérale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg></button>
+<div class="blk-breadcrumb">Accueil / <b>Tableau de bord</b></div>
+<div style="flex:1"></div>
+</div>
+<div class="blk-content">
+<h3>Tableau de bord</h3>
+<p class="sub">Basculez la barre latérale vers la vue « Paramètres » puis revenez.</p>
+<div class="blk-demo-cards">
+<div class="blk-demo-card"><div class="lbl">Visiteurs</div><div class="val">4 218</div></div>
+<div class="blk-demo-card"><div class="lbl">Commandes</div><div class="val">312</div></div>
+<div class="blk-demo-card"><div class="lbl">Revenu</div><div class="val">18 940 €</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";document.querySelectorAll("[data-blk-toggle]").forEach(function(btn){btn.addEventListener("click",function(){var sel=btn.getAttribute("data-blk-toggle"),target=document.querySelector(sel);target&&target.classList.toggle("is-collapsed")})}),document.querySelectorAll("[data-blk-user-menu-btn]").forEach(function(btn){btn.addEventListener("click",function(e){e.stopPropagation();var dd=btn.closest(".blk-user").querySelector(".blk-user-dropdown");document.querySelectorAll(".blk-user-dropdown.is-open").forEach(function(o){o!==dd&&o.classList.remove("is-open")}),dd&&dd.classList.toggle("is-open")})}),document.addEventListener("click",function(){document.querySelectorAll(".blk-user-dropdown.is-open").forEach(function(o){o.classList.remove("is-open")})});function setSection(section,open){section.setAttribute("data-open",open?"true":"false");var links=section.querySelector(".blk-section-links");links&&(links.style.height=open?links.scrollHeight+"px":"0px")}document.querySelectorAll(".blk-section-trigger").forEach(function(btn){btn.addEventListener("click",function(){var section=btn.closest(".blk-section"),open=section.getAttribute("data-open")==="true";setSection(section,!open)})}),document.querySelectorAll(".blk-section").forEach(function(section){setSection(section,section.getAttribute("data-open")==="true")}),window.addEventListener("resize",function(){document.querySelectorAll('.blk-section[data-open="true"] .blk-section-links').forEach(function(l){l.style.height=l.scrollHeight+"px"})})})(),(function(){"use strict";document.querySelectorAll("[data-blk-swap]").forEach(function(btn){btn.addEventListener("click",function(){var side=document.querySelector(btn.getAttribute("data-blk-swap"));if(side){var showingSettings=side.querySelector('.blk-view[data-view="settings"]').classList.contains("is-active");side.querySelector('.blk-view[data-view="nav"]').classList.toggle("is-active",showingSettings),side.querySelector('.blk-view[data-view="settings"]').classList.toggle("is-active",!showingSettings)}})}),document.querySelectorAll("[data-blk-switch]").forEach(function(sw){sw.addEventListener("click",function(){var on=sw.classList.toggle("is-on");sw.setAttribute("aria-pressed",on?"true":"false")})})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/reui, à intégrer dans ma bibliothèque de composants en tant que page de démonstration indépendante. Il doit s'agir d'une barre latérale dont le contenu entier se remplace par une autre vue au clic, plutôt que d'empiler un sous-menu : un lien « Paramètres » dans la navigation principale bascule (transition en fondu, opacité animée) vers une vue distincte contenant des interrupteurs de réglages (notifications, mode compact, thème sombre automatique, chacun avec un composant switch cliquable) et un lien de déconnexion, avec un bouton « Retour à la navigation » pour revenir à la vue initiale. La barre reste également réductible en mode icônes via un bouton de bascule classique, et conserve la section utilisateur en bas (avatar initiales + nom + menu ⋮). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

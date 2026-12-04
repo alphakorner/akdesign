@@ -1,0 +1,68 @@
+# AK DESIGN — COMPOSANT : Contact deux colonnes avec confirmation animée
+# id : AlphaKorner/bag-contact2
+# catégorie : formulaires
+# description : Colonne gauche titre + infos de contact, colonne droite formulaire sur fond gris avec état de succès animé après envoi.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Deux colonnes avec formulaire et confirmation animée</title><style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#111827;font-family:Inter,DM Sans,sans-serif}.bag-section{width:100%;min-height:100vh;background:#fff;display:flex;align-items:center;justify-content:center;padding:96px 24px}.bag-grid{width:100%;max-width:1024px;display:grid;grid-template-columns:1fr;gap:48px;align-items:stretch}@media(min-width:1024px){.bag-grid{grid-template-columns:1fr 1fr;gap:80px}}.bag-left{display:flex;flex-direction:column;justify-content:space-between;min-height:420px}.bag-fadeleft{opacity:0;transform:translate(-20px)}.bag-fadeleft.bag-in{animation:bagFadeInX .52s cubic-bezier(.4,0,.2,1) forwards}.bag-h1{font-size:2.6rem;font-weight:900;line-height:1.05;letter-spacing:-.03em;color:#030712;margin:0 0 24px}@media(min-width:640px){.bag-h1{font-size:3.6rem}}.bag-lead{font-size:.9375rem;color:#9ca3af;line-height:1.6;max-width:20rem;margin:0}.bag-contact-info{display:flex;flex-direction:column;gap:20px;margin-bottom:8px}.bag-contact-item{display:flex;align-items:center;gap:16px}.bag-contact-icon{width:40px;height:40px;border-radius:12px;border:1px solid #e5e7eb;background:#f9fafb;display:flex;align-items:center;justify-content:center;color:#4b5563;flex-shrink:0}.bag-contact-icon svg{width:18px;height:18px}.bag-contact-item span{font-size:.90625rem;font-weight:500;color:#374151}.bag-right{background:#f5f5f5;border-radius:24px;padding:32px;opacity:0;transform:translate(20px)}.bag-right.bag-in{animation:bagFadeInX2 .52s .08s cubic-bezier(.4,0,.2,1) forwards}@media(min-width:640px){.bag-right{padding:40px}}.bag-field{margin-bottom:20px;opacity:0;transform:translateY(22px)}.bag-field.bag-in{animation:bagFadeUpY .52s cubic-bezier(.4,0,.2,1) forwards}.bag-field label{display:block;font-size:.84375rem;font-weight:600;color:#1f2937;margin-bottom:8px}.bag-field input,.bag-field textarea{width:100%;background:#fff;font-size:.875rem;color:#1f2937;border:1px solid #e5e7eb;border-radius:12px;padding:0 16px;outline:none;transition:all .2s;font-family:inherit}.bag-field input{height:50px}.bag-field textarea{padding-top:14px;height:140px;resize:none}.bag-field input::placeholder,.bag-field textarea::placeholder{color:#9ca3af}.bag-field input:hover,.bag-field textarea:hover{border-color:#d1d5db}.bag-field input:focus,.bag-field textarea:focus{border-color:#1f2937;box-shadow:0 0 0 3px #f3f4f6}.bag-submit-wrap{opacity:0;transform:translateY(22px)}.bag-submit-wrap.bag-in{animation:bagFadeUpY .52s .38s cubic-bezier(.4,0,.2,1) forwards}.bag-submit{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;font-weight:600;font-size:.90625rem;padding:14px 24px;border-radius:16px;border:none;cursor:pointer;transition:background .2s,transform .1s}.bag-submit:hover{background:#1f2937}.bag-submit:active{transform:scale(.98)}.bag-submit:disabled{opacity:.7;cursor:default}.bag-submit svg{width:17px;height:17px;transition:transform .2s}.bag-submit:hover svg{transform:translate(4px)}.bag-spinner{width:16px;height:16px;animation:bagSpin 1s linear infinite}.bag-success{display:none;flex-direction:column;align-items:center;justify-content:center;padding:64px 0;text-align:center}.bag-success.show{display:flex;opacity:0;transform:scale(.94);animation:bagPopIn .42s cubic-bezier(.4,0,.2,1) forwards}.bag-success-icon{width:56px;height:56px;border-radius:50%;background:#111827;display:flex;align-items:center;justify-content:center;margin-bottom:20px}.bag-success-icon svg{width:24px;height:24px;color:#fff}.bag-success h3{font-size:1.25rem;font-weight:700;color:#111827;margin:0 0 8px}.bag-success p{font-size:.875rem;color:#9ca3af;margin:0}.bag-success button{margin-top:32px;font-size:.8125rem;font-weight:500;color:#6b7280;background:none;border:none;text-decoration:underline;text-underline-offset:2px;cursor:pointer}.bag-success button:hover{color:#1f2937}@keyframes bagFadeInX{to{opacity:1;transform:translate(0)}}@keyframes bagFadeInX2{to{opacity:1;transform:translate(0)}}@keyframes bagFadeUpY{to{opacity:1;transform:translateY(0)}}@keyframes bagPopIn{to{opacity:1;transform:scale(1)}}@keyframes bagSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.bag-fadeleft,.bag-right,.bag-field,.bag-submit-wrap,.bag-success{animation:none!important;opacity:1!important;transform:none!important}.bag-spinner{animation:none!important}}
+</style></head>
+<body>
+<section class="bag-section">
+<div class="bag-grid">
+<div class="bag-left">
+<div>
+<h1 class="bag-h1 bag-fadeleft" style="animation-delay:0s;">Talk to our<br>support team</h1>
+<p class="bag-lead bag-fadeleft" style="animation-delay:.1s;">Feel free to reach out for help with your order or any questions you may have regarding your purchase.</p>
+</div>
+<div class="bag-contact-info" id="bag-contact-info"></div>
+</div>
+<div class="bag-right" id="bag-right">
+<form id="bag-form">
+<div class="bag-field" style="animation-delay:.1s;">
+<label>Full Name</label>
+<input type="text" placeholder="Enter Your Full Name">
+</div>
+<div class="bag-field" style="animation-delay:.17s;">
+<label>Email Address</label>
+<input type="email" placeholder="Enter Your Email Address">
+</div>
+<div class="bag-field" style="animation-delay:.24s;">
+<label>Phone Number</label>
+<input type="tel" placeholder="Enter Your Phone Number">
+</div>
+<div class="bag-field" style="animation-delay:.31s;">
+<label>Message</label><textarea placeholder="Write Your Message Here"></textarea></div>
+<div class="bag-submit-wrap">
+<button type="submit" class="bag-submit" id="bag-submit-btn">
+<span id="bag-submit-label">Send Message</span>
+<svg id="bag-submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+</button>
+</div>
+</form>
+<div class="bag-success" id="bag-success">
+<div class="bag-success-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</div>
+<h3>Message sent!</h3>
+<p>We'll get back to you as soon as possible.</p>
+<button type="button" id="bag-send-another">Send another message</button>
+</div>
+</div>
+</div>
+</section><script>(function(){var mailSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>',mapPinSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>',phoneSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>',contactInfo=[{icon:mailSvg,label:"support@bagui.dev"},{icon:mapPinSvg,label:"123 Tech Avenue, San Francisco, USA"},{icon:phoneSvg,label:"+1 (000) 555-6666"}],infoEl=document.getElementById("bag-contact-info");contactInfo.forEach(function(item,i){var div=document.createElement("div");div.className="bag-contact-item bag-fadeleft",div.style.animationDelay=.18+i*.08+"s",div.innerHTML='<div class="bag-contact-icon">'+item.icon+"</div><span>"+item.label+"</span>",infoEl.appendChild(div)});var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){entry.isIntersecting&&(entry.target.classList.add("bag-in"),entry.target.querySelectorAll(".bag-fadeleft, .bag-field").forEach(function(el){el.classList.add("bag-in")}),io.unobserve(entry.target))})},{threshold:.1,rootMargin:"-60px"});document.querySelectorAll(".bag-left, .bag-right").forEach(function(el){io.observe(el)}),document.querySelectorAll(".bag-fadeleft").forEach(function(el){io.observe(el.closest(".bag-left")||el)});var form=document.getElementById("bag-form"),successEl=document.getElementById("bag-success"),submitBtn=document.getElementById("bag-submit-btn"),submitLabel=document.getElementById("bag-submit-label"),submitArrow=document.getElementById("bag-submit-arrow");form.addEventListener("submit",function(e){e.preventDefault(),submitBtn.disabled=!0,submitArrow.outerHTML='<svg id="bag-submit-arrow" class="bag-spinner" viewBox="0 0 24 24" fill="none"><circle style="opacity:.25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path style="opacity:.75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg>',submitLabel.textContent="Sending\u2026",setTimeout(function(){form.style.display="none",successEl.classList.add("show")},1400)}),document.getElementById("bag-send-another").addEventListener("click",function(){successEl.classList.remove("show"),form.reset(),form.style.display="",submitBtn.disabled=!1,submitLabel.textContent="Send Message";var arrowNow=document.getElementById("bag-submit-arrow");arrowNow.outerHTML='<svg id="bag-submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>'})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une section de contact en deux colonnes (empilées en mobile). Colonne gauche : très grand titre noir sur deux lignes, paragraphe d'intro gris, puis en bas une liste d'informations de contact (email, adresse, téléphone) chacune avec une icône dans un cadre arrondi — tout apparaissant en fondu+translation latérale au scroll. Colonne droite : une carte grise arrondie contenant un formulaire (nom, email, téléphone, message en textarea) avec champs qui s'animent en cascade au scroll et un focus visible (bordure foncée + halo), puis un bouton "Send Message" noir avec flèche qui se décale au survol ; au clic, le bouton passe en état de chargement avec spinner et texte "Sending…", puis après un délai le formulaire est remplacé par un écran de confirmation animé (icône coche dans un cercle, titre "Message sent!", texte, lien "Send another message" qui réinitialise tout). Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

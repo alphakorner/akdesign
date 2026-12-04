@@ -1,0 +1,122 @@
+# AK DESIGN — COMPOSANT : Curseur liquide clapotant
+# id : AlphaKorner/spaceui-slosh-slider
+# catégorie : selecteurs
+# description : Curseur dont le remplissage se comporte comme un liquide dans un tube : surface ondulante SVG et clapotis physique avec dépassement amorti.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slosh Slider — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select,.reui-control input[type=range]{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:12px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-slosh{width:100%;max-width:420px;user-select:none}.su-slosh-track{position:relative;height:44px;border-radius:999px;overflow:hidden;background:var(--muted);border:2px solid var(--border);cursor:pointer;outline:none;touch-action:none}.su-slosh-track:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 35%,transparent)}.su-slosh-liquid{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(180deg,var(--primary),color-mix(in srgb,var(--primary) 75%,#000 15%))}.su-slosh-wave{position:absolute;top:-1px;left:0;width:200%;height:14px}.su-slosh-knob{position:absolute;top:50%;width:4px;height:24px;margin-top:-12px;border-radius:999px;background:var(--primary-foreground);box-shadow:0 0 0 1px color-mix(in srgb,#000 20%,transparent);pointer-events:none}.su-slosh-value{margin-top:10px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted-foreground)}.su-slosh-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted-foreground);margin-bottom:6px}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Slosh Slider</h1>
+<p>Composant HTML/CSS/JS autonome et <strong>original</strong> : un curseur dont le remplissage se comporte comme un liquide dans un tube — surface ondulante (SVG) et clapotis physique (ressort suramorti avec dépassement) plutôt qu'un suivi linéaire du doigt.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Viscosité</label>
+<input type="range" id="slosh-visc" min="0" max="100" value="45">
+</div>
+<div class="reui-control"><label>Amplitude de vague</label>
+<input type="range" id="slosh-wave" min="0" max="10" value="4">
+</div>
+<label class="reui-control chk"><input type="checkbox" id="slosh-disabled"> Désactivé</label>
+</div>
+<div class="reui-panel">
+<div class="su-slosh" id="slosh1">
+<div class="su-slosh-label"><span>Volume</span><span id="slosh1-readout">62%</span></div>
+<div class="su-slosh-track" id="slosh1-track" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
+<div class="su-slosh-liquid" id="slosh1-liquid">
+<svg class="su-slosh-wave" id="slosh1-wave" viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M0 7 Q 12.5 0 25 7 T 50 7 T 75 7 T 100 7 T 125 7 T 150 7 T 175 7 T 200 7 V14 H0 Z" fill="currentColor"/></svg>
+</div>
+<div class="su-slosh-knob" id="slosh1-knob"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Niveau sonore">
+<div class="reui-mini-label">Niveau sonore</div>
+<div class="reui-variant-demo">
+<div class="su-slosh" id="slosh2">
+<div class="su-slosh-track" id="slosh2-track" role="slider" tabindex="0" aria-label="Niveau" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30">
+<div class="su-slosh-liquid" id="slosh2-liquid"><svg class="su-slosh-wave" id="slosh2-wave" viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M0 7 Q 12.5 0 25 7 T 50 7 T 75 7 T 100 7 T 125 7 T 150 7 T 175 7 T 200 7 V14 H0 Z" fill="currentColor"/></svg></div>
+<div class="su-slosh-knob" id="slosh2-knob"></div>
+</div>
+</div>
+</div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Niveau sonore</span>
+<button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Remplissage réservoir">
+<div class="reui-mini-label">Remplissage réservoir</div>
+<div class="reui-variant-demo">
+<div class="su-slosh" id="slosh3">
+<div class="su-slosh-track" id="slosh3-track" role="slider" tabindex="0" aria-label="Réservoir" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88">
+<div class="su-slosh-liquid" id="slosh3-liquid"><svg class="su-slosh-wave" id="slosh3-wave" viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M0 7 Q 12.5 0 25 7 T 50 7 T 75 7 T 100 7 T 125 7 T 150 7 T 175 7 T 200 7 V14 H0 Z" fill="currentColor"/></svg></div>
+<div class="su-slosh-knob" id="slosh3-knob"></div>
+</div>
+</div>
+</div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Remplissage réservoir</span>
+<button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Désactivé">
+<div class="reui-mini-label">Désactivé</div>
+<div class="reui-variant-demo">
+<div class="su-slosh" id="slosh4">
+<div class="su-slosh-track" id="slosh4-track" role="slider" tabindex="-1" aria-label="Désactivé" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="opacity:.5;pointer-events:none;">
+<div class="su-slosh-liquid" id="slosh4-liquid"><svg class="su-slosh-wave" viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M0 7 Q 12.5 0 25 7 T 50 7 T 75 7 T 100 7 T 125 7 T 150 7 T 175 7 T 200 7 V14 H0 Z" fill="currentColor"/></svg></div>
+<div class="su-slosh-knob"></div>
+</div>
+</div>
+</div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Désactivé</span>
+<button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,viscCtl=document.getElementById("slosh-visc"),waveCtl=document.getElementById("slosh-wave"),disabledCtl=document.getElementById("slosh-disabled");function makeSlosh(prefix,initial,readoutId,fixedVisc,fixedWaveAmp){var track=document.getElementById(prefix+"-track"),liquid=document.getElementById(prefix+"-liquid"),knob=document.getElementById(prefix+"-knob"),waveEl=document.getElementById(prefix+"-wave"),readout=readoutId?document.getElementById(readoutId):null,target=initial,display=initial,velocity=0,dragging=!1,phase=Math.random()*10;function widthFromClientX(clientX){var rect=track.getBoundingClientRect(),pct=(clientX-rect.left)/rect.width*100;return Math.min(100,Math.max(0,pct))}function setTarget(v,commit){target=Math.min(100,Math.max(0,v)),track.setAttribute("aria-valuenow",String(Math.round(target))),readout&&(readout.textContent=Math.round(target)+"%")}track.addEventListener("pointerdown",function(e){track.style.pointerEvents!=="none"&&(dragging=!0,track.setPointerCapture(e.pointerId),setTarget(widthFromClientX(e.clientX)))}),track.addEventListener("pointermove",function(e){dragging&&setTarget(widthFromClientX(e.clientX))});function release(){dragging=!1}track.addEventListener("pointerup",release),track.addEventListener("pointercancel",release),track.addEventListener("keydown",function(e){e.key==="ArrowRight"||e.key==="ArrowUp"?(e.preventDefault(),setTarget(target+2)):e.key==="ArrowLeft"||e.key==="ArrowDown"?(e.preventDefault(),setTarget(target-2)):e.key==="Home"?(e.preventDefault(),setTarget(0)):e.key==="End"&&(e.preventDefault(),setTarget(100))});function tick(){var viscosity=typeof fixedVisc=="number"?fixedVisc:parseFloat(viscCtl.value)/100,waveAmp=typeof fixedWaveAmp=="number"?fixedWaveAmp:parseFloat(waveCtl.value);if(reduced)display=target,velocity=0;else{var stiffness=.22-viscosity*.14,damping=.72+viscosity*.24;velocity+=(target-display)*stiffness,velocity*=damping,display+=velocity,display<0&&(display=0,velocity*=-.3),display>100&&(display=100,velocity*=-.3)}liquid.style.width=display+"%",knob.style.left=display+"%",phase+=reduced?0:.05+Math.abs(velocity)*.15;for(var amp=reduced?0:Math.max(.6,waveAmp*Math.min(1,.3+Math.abs(velocity)*2)),d="M0 7 ",x=0;x<=200;x+=25){var y=7+Math.sin(phase+x*.05)*amp*.4;d+=(x===0?"L":"Q ")+(x+12.5)+" "+(y-amp)+" "+(x+25)+" "+y+" "}d+="V14 H0 Z",waveEl.querySelector("path").setAttribute("d",d),requestAnimationFrame(tick)}requestAnimationFrame(tick),setTarget(initial)}makeSlosh("slosh1",62,"slosh1-readout"),makeSlosh("slosh2",30,null,.45,4),makeSlosh("slosh3",88,null,.45,4);var SLOSH_ENGINE_JS=makeSlosh.toString(),SLOSH_VARIANT_OPTS={"Niveau sonore":{prefix:"slosh2",initial:30,readoutId:null,fixedVisc:.45,fixedWaveAmp:4},"Remplissage r\xE9servoir":{prefix:"slosh3",initial:88,readoutId:null,fixedVisc:.45,fixedWaveAmp:4}};function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent,opts=SLOSH_VARIANT_OPTS[name],mountScript="";return opts&&(mountScript=`<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+`+SLOSH_ENGINE_JS+`
+makeSlosh(`+JSON.stringify(opts.prefix)+","+opts.initial+","+JSON.stringify(opts.readoutId)+","+opts.fixedVisc+","+opts.fixedWaveAmp+`);
+})();
+<\/script>
+`),`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+`+mountScript+`</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source"),innerHtml;if(SLOSH_VARIANT_OPTS[name]){var clone=demo.cloneNode(!0),liquid=clone.querySelector(".su-slosh-liquid");liquid&&(liquid.style.width="");var knob=clone.querySelector(".su-slosh-knob");knob&&(knob.style.left=""),innerHtml=clone.innerHTML.trim()}else innerHtml=demo.innerHTML.trim();srcTag.textContent=standaloneVariantDoc(name,innerHtml)});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de curseur (slider) autonome et ORIGINAL en HTML/CSS/JS vanilla, sans dépendance, qui simule un liquide dans un tube : le remplissage ne suit pas instantanément le doigt/la souris, mais réagit comme un ressort sous-amorti (dépassement puis stabilisation, clapotis), avec une intensité réglable via un paramètre de « viscosité ». La surface du liquide doit être dessinée avec un chemin SVG ondulant (sinusoïde dont l'amplitude augmente avec la vélocité du mouvement) plutôt qu'une ligne droite. Prévoit le pilotage au pointeur (glisser sur la piste) et au clavier (flèches, Home, End), un rendu accessible (role=slider, aria-valuenow), un réglage de viscosité et d'amplitude de vague, et respecte prefers-reduced-motion (le clapotis est alors désactivé, la valeur suit directement la cible). N'utilise pas un design déjà existant : imagine ta propre mise en forme (tube arrondi, poignée fine) pour cet effet de liquide qui clapote.
+===== FIN DU PROMPT =====

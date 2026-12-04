@@ -1,0 +1,92 @@
+# AK DESIGN — COMPOSANT : Glisser pour confirmer
+# id : AlphaKorner/spaceui-slide-to-confirm
+# catégorie : selecteurs
+# description : Bouton « glisser pour confirmer » avec poignée déplaçable, retour élastique et confirmation animée — sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide to Confirm — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-slide{position:relative;display:inline-block;user-select:none;touch-action:none;height:56px}.su-slide[data-disabled=true]{opacity:.5;pointer-events:none}.su-slide-track{position:relative;width:100%;height:100%;border-radius:28px;background:var(--muted);overflow:hidden;cursor:pointer;transition:transform .1s}.su-slide-wash{position:absolute;top:4px;left:4px;bottom:4px;border-radius:24px;background:var(--foreground);pointer-events:none;transition:background-color .15s}.su-slide-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:32px;font-size:13.5px;font-weight:500;color:color-mix(in srgb,var(--foreground) 80%,transparent);pointer-events:none;letter-spacing:.01em}.su-slide-grip{position:absolute;top:4px;left:4px;bottom:4px;width:48px;border:0;border-radius:24px;background:var(--foreground);color:var(--background);display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}.su-slide-grip:active{cursor:grabbing}.su-slide-grip svg{width:20px;height:20px}.su-slide-confirmed{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;color:var(--background);opacity:0;transform:translateY(4px) scale(.9);transition:opacity .2s,transform .2s;pointer-events:none}.su-slide[data-done=true] .su-slide-confirmed{opacity:1;transform:translateY(0) scale(1)}.su-slide[data-done=true] .su-slide-grip{opacity:0}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Slide to Confirm</h1>
+<p>Port HTML/CSS/JS autonome du bouton « glisser pour confirmer » <code>su/slide-to-confirm.tsx</code> — poignée déplaçable au pointeur avec retour élastique, confirmation animée (coche + texte), réinitialisation automatique après délai, sans dépendance.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Largeur</label>
+<select id="slide-width"><option value="240">240px</option><option value="280" selected>280px</option><option value="340">340px</option></select>
+</div>
+<div class="reui-control"><label>Texte</label>
+<select id="slide-label"><option value="Slide to confirm" selected>Slide to confirm</option><option value="Glissez pour valider">Glissez pour valider</option><option value="Glissez pour payer">Glissez pour payer</option></select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="slide-disabled"> Désactivé</label>
+</div>
+<div class="reui-panel" style="display:flex;align-items:center;gap:20px;">
+<div class="su-slide" id="slide-live" style="width:280px;">
+<div class="su-slide-track">
+<i class="su-slide-wash" id="slide-wash" style="width:52px;"></i>
+<span class="su-slide-label" id="slide-label-text">Slide to confirm</span>
+<button type="button" class="su-slide-grip" id="slide-grip" style="transform:translateX(0px);">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</button>
+<div class="su-slide-confirmed">
+<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+Confirmé
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-panel reui-variant-block" data-variant-name="Paiement"><div class="reui-mini-label">Paiement</div>
+<div class="reui-variant-demo" style="width:100%;">
+<div class="su-slide su-slide-demo" data-label="Glissez pour payer 49 €" style="width:100%;height:52px;"><div class="su-slide-track"><i class="su-slide-wash" style="width:48px;"></i><span class="su-slide-label">Glissez pour payer 49 €</span><button type="button" class="su-slide-grip" style="transform:translateX(0px);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="su-slide-confirmed"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></svg>Payé</div></div></div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Paiement</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Désactivé"><div class="reui-mini-label">Désactivé</div>
+<div class="reui-variant-demo" style="width:100%;">
+<div class="su-slide" data-disabled="true" style="width:100%;height:52px;"><div class="su-slide-track"><i class="su-slide-wash" style="width:48px;"></i><span class="su-slide-label">Indisponible</span><button type="button" class="su-slide-grip" style="transform:translateX(0px);" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Désactivé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Action destructive"><div class="reui-mini-label">Action destructive</div>
+<div class="reui-variant-demo" style="width:100%;">
+<div class="su-slide su-slide-demo" data-label="Glissez pour supprimer" style="width:100%;height:52px;"><div class="su-slide-track"><i class="su-slide-wash" style="width:48px;background:var(--destructive);"></i><span class="su-slide-label">Glissez pour supprimer</span><button type="button" class="su-slide-grip" style="transform:translateX(0px);background:var(--destructive);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="su-slide-confirmed"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></svg>Supprimé</div></div></div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Destructif</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var GRIP_W=48,PAD=4,clamp=function(v,lo,hi){return Math.min(hi,Math.max(lo,v))};function initSlide(root,onConfirm){var track=root.querySelector(".su-slide-track"),wash=root.querySelector(".su-slide-wash"),grip=root.querySelector(".su-slide-grip"),confirmedEl=root.querySelector(".su-slide-confirmed"),f=0,done=!1,resetTimer=null;function travel(){return track.clientWidth-PAD*2-GRIP_W}function apply(){var t=clamp(f,0,travel());grip.style.transform="translateX("+t+"px)",wash.style.width=t+GRIP_W+"px";var label=root.querySelector(".su-slide-label");label&&(label.style.opacity=String(clamp(1-t/Math.max(1,travel()*.55),0,1)))}function animateTo(target,ms,done_cb){var startVal=f,startTime=performance.now();function step(now){var p=clamp((now-startTime)/ms,0,1),eased=1-Math.pow(1-p,3);f=startVal+(target-startVal)*eased,apply(),p<1?requestAnimationFrame(step):done_cb&&done_cb()}requestAnimationFrame(step)}function triggerConfirm(){done=!0,root.setAttribute("data-done","true"),animateTo(0,260),onConfirm&&onConfirm(),resetTimer&&clearTimeout(resetTimer),resetTimer=setTimeout(function(){done=!1,root.removeAttribute("data-done")},1500)}var dragId=null,grabOffset=0;grip.addEventListener("pointerdown",function(e){done||root.getAttribute("data-disabled")==="true"||(dragId=e.pointerId,grabOffset=e.clientX-track.getBoundingClientRect().left-f,grip.setPointerCapture(e.pointerId))}),grip.addEventListener("pointermove",function(e){if(dragId===e.pointerId){var rel=e.clientX-track.getBoundingClientRect().left-grabOffset;f=clamp(rel,0,travel()),apply()}});function endDrag(e){dragId===e.pointerId&&(dragId=null,f>=travel()-2?triggerConfirm():animateTo(0,320))}return grip.addEventListener("pointerup",endDrag),grip.addEventListener("pointercancel",endDrag),window.addEventListener("resize",apply),apply(),{setTravel:apply}}var live=document.getElementById("slide-live"),widthSel=document.getElementById("slide-width"),labelSel=document.getElementById("slide-label"),disabledChk=document.getElementById("slide-disabled"),labelText=document.getElementById("slide-label-text"),confirmedText=live.querySelector(".su-slide-confirmed");initSlide(live,function(){}),widthSel.addEventListener("change",function(){live.style.width=widthSel.value+"px"}),labelSel.addEventListener("change",function(){labelText.textContent=labelSel.value}),disabledChk.addEventListener("change",function(){disabledChk.checked?live.setAttribute("data-disabled","true"):live.removeAttribute("data-disabled")}),Array.prototype.forEach.call(document.querySelectorAll(".su-slide-demo"),function(el){initSlide(el,function(){})});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant « glisser pour confirmer » autonome (HTML/CSS/JS vanilla, sans dépendance, sans motion/react) inspiré d'un design system shadcn/spaceui. Il doit afficher une piste avec un texte d'invite qui s'estompe pendant le glissement, une poignée circulaire déplaçable au pointeur (Pointer Events) qui remplit la piste derrière elle (effet de lavage), un retour élastique en douceur si l'utilisateur relâche avant la fin de la course, une confirmation animée (coche + texte « Confirmé ») avec léger effet de rebond quand la poignée atteint le bout, une réinitialisation automatique après un délai configurable, un état désactivé, et des variantes de largeur et de couleur (validation, paiement, suppression destructive). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

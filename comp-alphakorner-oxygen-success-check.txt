@@ -1,0 +1,87 @@
+# AK DESIGN — COMPOSANT : Coche de succès animée
+# id : AlphaKorner/oxygen-success-check
+# catégorie : loaders
+# description : Icône de coche animée (fondu, rotation, flou, rebond et tracé progressif du trait SVG) rejouable au clic, avec variantes toast de confirmation, grande taille et bouton d'état — sans dépendance, inspiré d'Oxygen UI (Solana).
+# dépendances CDN : https://github.com/Subhan-code/oxygen-ui-solana
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oxygen Success Check — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.oxy-check-demo{display:flex;height:240px;width:100%;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:16px}.oxy-check-btn{border-radius:10px;background:#2563eb;padding:8px 16px;font-size:12px;font-weight:600;color:#fff;border:none;cursor:pointer;box-shadow:0 2px 6px #2563eb59;transition:background-color .15s,transform .1s}.oxy-check-btn:hover{background:#1d4ed8}.oxy-check-btn:active{transform:scale(.95)}.oxy-check-circle{display:flex;height:64px;width:64px;align-items:center;justify-content:center;border-radius:999px;background:color-mix(in srgb,#2563eb 10%,transparent)}:root[data-theme=dark] .oxy-check-circle{background:color-mix(in srgb,#3b82f6 20%,transparent)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .oxy-check-circle{background:color-mix(in srgb,#3b82f6 20%,transparent)}}.oxy-check-mark{display:inline-block;transform-origin:center;opacity:0;will-change:transform,opacity,filter}.oxy-check-mark svg{display:block;overflow:visible;width:40px;height:40px;color:#2563eb}:root[data-theme=dark] .oxy-check-mark svg{color:#60a5fa}.oxy-check-mark svg path{stroke-dasharray:40;stroke-dashoffset:40}.oxy-check-mark[data-state=in]{animation:oxy-check-fade .5s cubic-bezier(.22,1,.36,1) forwards,oxy-check-rotate .5s cubic-bezier(.22,1,.36,1) forwards,oxy-check-blur .5s cubic-bezier(.22,1,.36,1) forwards,oxy-check-bob .5s cubic-bezier(.34,1.35,.64,1) forwards}.oxy-check-mark[data-state=in] svg path{animation:oxy-check-draw .5s cubic-bezier(.22,1,.36,1) 80ms forwards}@keyframes oxy-check-fade{0%{opacity:0}to{opacity:1}}@keyframes oxy-check-rotate{0%{transform:rotate(80deg)}to{transform:rotate(0)}}@keyframes oxy-check-blur{0%{filter:blur(10px)}to{filter:blur(0)}}@keyframes oxy-check-bob{0%{translate:0 40px}to{translate:0 0}}@keyframes oxy-check-draw{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.oxy-check-mark{animation:none!important;opacity:1}.oxy-check-mark svg path{animation:none!important;stroke-dashoffset:0!important}}.oxy-check-toast{display:flex;align-items:center;gap:10px;border-radius:12px;border:1px solid var(--border);background:var(--card);padding:12px 16px}.oxy-check-toast .oxy-check-circle{height:32px;width:32px;flex-shrink:0}.oxy-check-toast .oxy-check-circle svg{width:18px;height:18px}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Success Check</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/success-check.tsx</code> — coche de succès animée (fondu, rotation, flou, rebond et tracé du trait) rejouable au clic.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<div class="reui-panel">
+<div class="oxy-check-demo">
+<button type="button" class="oxy-check-btn" id="replay-btn">Rejouer l'animation de succès</button>
+<div class="oxy-check-circle">
+<span class="oxy-check-mark" id="check-mark" data-state="in" aria-hidden="true">
+<svg viewBox="0 0 48 48" fill="none">
+<path d="M14 24L21 31L34 17" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Toast de confirmation"><div class="reui-mini-label">Toast de confirmation</div>
+<div class="reui-variant-demo"><div class="oxy-check-toast">
+<div class="oxy-check-circle">
+<span class="oxy-check-mark" data-state="in" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M14 24L21 31L34 17" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</div>
+<div style="font-size:13px;font-weight:600;">Transaction confirmée</div>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Toast de confirmation</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Grande taille"><div class="reui-mini-label">Grande taille</div>
+<div class="reui-variant-demo"><div style="display:flex;justify-content:center;">
+<div class="oxy-check-circle" style="height:96px;width:96px;">
+<span class="oxy-check-mark" data-state="in" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" style="width:56px;height:56px;"><path d="M14 24L21 31L34 17" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</div>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Grande taille</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Dans un bouton désactivé"><div class="reui-mini-label">Dans un bouton désactivé</div>
+<div class="reui-variant-demo"><button class="oxy-check-btn" style="background:#16a34a;display:flex;align-items:center;gap:8px;" disabled>
+<span class="oxy-check-mark" data-state="in" aria-hidden="true" style="opacity:1;"><svg viewBox="0 0 48 48" fill="none" style="width:16px;height:16px;color:#fff;"><path d="M14 24L21 31L34 17" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="stroke-dashoffset:0;"/></svg></span>
+Envoyé
+</button></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Bouton désactivé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var mark=document.getElementById("check-mark"),btn=document.getElementById("replay-btn");function trigger(){mark.setAttribute("data-state","out"),setTimeout(function(){mark.setAttribute("data-state","in")},50)}btn.addEventListener("click",trigger);function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn2){var block=btn2.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn2.textContent;btn2.textContent="\u2713 Copi\xE9 !",btn2.classList.add("copied"),setTimeout(function(){btn2.textContent=old,btn2.classList.remove("copied")},1600)})}})();
+</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux une icône de coche de succès animée autonome (HTML/CSS/JS vanilla, sans dépendance) qui, à chaque déclenchement, rejoue une séquence d'animation combinée : fondu d'opacité, légère rotation de départ qui revient à zéro, flou qui se dissipe, léger rebond vertical, et le trait du SVG de la coche qui se dessine progressivement (technique stroke-dasharray/stroke-dashoffset animée). Fournis un bouton "Rejouer" qui relance l'animation depuis zéro à chaque clic (en retirant puis reappliquant l'état d'animation avec un court délai). Respecte scrupuleusement prefers-reduced-motion en désactivant toutes les animations et affichant directement l'état final. Propose des variantes d'usage : un toast de confirmation compact avec la coche à gauche et un message à droite, une version grande taille centrée, et un exemple dans un bouton désactivé de type "Envoyé".
+===== FIN DU PROMPT =====

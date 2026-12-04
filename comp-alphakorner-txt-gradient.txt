@@ -1,0 +1,32 @@
+# AK DESIGN — COMPOSANT : Texte dégradé animé
+# id : AlphaKorner/txt-gradient
+# catégorie : textes
+# description : Mot mis en avant avec un dégradé multicolore qui circule en continu et un halo flouté assorti.
+# dépendances CDN : https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&display=swap
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texte dégradé animé — Alpha Korner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&display=swap"><style>:root{--ak-grad-c1:#ff6ec4;--ak-grad-c2:#7873f5;--ak-grad-c3:#4ade80;--ak-grad-c4:#facc15;--ak-grad-speed:6s;--ak-grad-bg:#0a0a0b}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow-x:hidden;background:radial-gradient(900px 500px at 50% 45%,#16141d 0%,var(--ak-grad-bg) 65%);font-family:Inter,system-ui,sans-serif;color:#e5e5ea}.ak-grad-stage{padding:24px;text-align:center;max-width:1100px}.ak-grad-kicker{margin:0 0 18px;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:#8b8b96}.ak-grad-title{margin:0;font-weight:800;letter-spacing:-.04em;line-height:1.02;font-size:clamp(2.3rem,7.5vw,6rem)}.ak-grad-sub{margin:22px auto 0;max-width:560px;color:#9a9aa5;font-size:clamp(.95rem,1.6vw,1.1rem);line-height:1.6}.ak-grad{display:inline-block;position:relative;background:linear-gradient(90deg,var(--ak-grad-c1),var(--ak-grad-c2),var(--ak-grad-c3),var(--ak-grad-c4),var(--ak-grad-c1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ak-grad-flow var(--ak-grad-speed) linear infinite;padding-bottom:.08em}.ak-grad:after{content:attr(data-text);position:absolute;inset:0;z-index:-1;background:inherit;background-size:inherit;-webkit-background-clip:text;background-clip:text;filter:blur(22px);opacity:.55;animation:inherit}@keyframes ak-grad-flow{to{background-position:300% 0}}.ak-grad-link{display:inline-block;margin-top:34px;color:#fff;text-decoration:none;font-weight:500;padding:4px 2px;background:linear-gradient(90deg,var(--ak-grad-c1),var(--ak-grad-c2),var(--ak-grad-c3)) left bottom/0% 2px no-repeat;transition:background-size .5s cubic-bezier(.22,1,.36,1),color .3s}.ak-grad-link:hover,.ak-grad-link:focus-visible{background-size:100% 2px}.ak-grad-link:focus-visible{outline:2px solid var(--ak-grad-c2);outline-offset:4px;border-radius:4px}.ak-grad-link:active{opacity:.75}@media(prefers-reduced-motion:reduce){.ak-grad,.ak-grad:after{animation:none}.ak-grad-link{transition:none}}
+</style></head>
+<body>
+<main class="ak-grad-stage">
+<p class="ak-grad-kicker">Studio Alpha Korner</p>
+<h1 class="ak-grad-title">Des interfaces<br><span class="ak-grad" data-text="qui respirent.">qui respirent.</span></h1>
+<p class="ak-grad-sub">Un dégradé fluide qui circule en boucle dans la typographie, sans image ni JavaScript.</p>
+<a class="ak-grad-link" href="#" aria-label="Voir nos réalisations">Voir nos réalisations →</a>
+</main>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un titre (Inter 800, clamp 2.3rem→6rem, interligne 1.02) dont la 2e ligne porte un dégradé animé : linear-gradient 90° #ff6ec4 → #7873f5 → #4ade80 → #facc15 → #ff6ec4, background-size 300%, clippé au texte, background-position animée jusqu'à 300% en 6s linéaire infini. Un pseudo-élément ::after reprend le même texte (attr data-text) derrière, flouté à 22px, opacité 0.55, pour un halo coloré qui suit le dégradé. Ajoute un petit kicker en capitales espacées (#8b8b96), un sous-titre gris #9a9aa5 et un lien dont le soulignement dégradé de 2px se déploie de 0 à 100% au survol/focus en 0.5s cubic-bezier(.22,1,.36,1). Fond radial #16141d→#0a0a0b. prefers-reduced-motion : animation coupée. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

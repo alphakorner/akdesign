@@ -1,0 +1,31 @@
+# AK DESIGN — COMPOSANT : Bouton Ripple
+# id : AlphaKorner/btn-ripple
+# catégorie : boutons
+# description : Bouton bleu Material : une onde circulaire part exactement du point de clic (ou du centre au clavier).
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bouton Ripple — Alpha Korner</title><style>:root{--ak-rip-bg:#0a0a0b;--ak-rip-btn:#2563eb;--ak-rip-btn-2:#1d4ed8;--ak-rip-text:#ffffff;--ak-rip-wave:rgba(255,255,255,.45);--ak-rip-radius:12px;--ak-rip-duration:.7s;--ak-rip-ease:cubic-bezier(.25,.8,.25,1)}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow-x:hidden;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(40% 35% at 50% 50%,rgba(37,99,235,.18),transparent 70%),linear-gradient(180deg,#0f1015,var(--ak-rip-bg));background-color:var(--ak-rip-bg)}.ak-btn-rip-wrap{position:relative;display:grid;place-items:center}.ak-btn-rip-wrap:before{content:"";position:absolute;width:340px;max-width:90vw;aspect-ratio:1;border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle,rgba(96,165,250,.1) 0 1px,transparent 1px 26px);-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%)}.ak-btn-rip{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:.6em;padding:1em 2em;border:0;border-radius:var(--ak-rip-radius);font:600 clamp(16px,1vw + 12px,22px)/1 sans-serif;font-family:inherit;letter-spacing:.02em;color:var(--ak-rip-text);cursor:pointer;user-select:none;background:linear-gradient(180deg,var(--ak-rip-btn),var(--ak-rip-btn-2));box-shadow:inset 0 1px #ffffff40,0 1px 2px #0006,0 12px 28px -12px #2563ebcc;transition:transform .25s var(--ak-rip-ease),box-shadow .25s ease,filter .25s ease;-webkit-tap-highlight-color:transparent}.ak-btn-rip svg{width:1.1em;height:1.1em}.ak-btn-rip__wave{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--ak-rip-wave) 0 40%,rgba(255,255,255,.15) 70%,transparent 72%);transform:translate(-50%,-50%) scale(0);animation:ak-rip-grow var(--ak-rip-duration) var(--ak-rip-ease) forwards}.ak-btn-rip:hover{filter:brightness(1.08);transform:translateY(-1px)}.ak-btn-rip:active{transform:translateY(0) scale(.98)}.ak-btn-rip:focus-visible{outline:2px solid #93c5fd;outline-offset:4px}@keyframes ak-rip-grow{70%{opacity:1}to{transform:translate(-50%,-50%) scale(1);opacity:0}}@media(prefers-reduced-motion:reduce){.ak-btn-rip{transition:none}.ak-btn-rip__wave{animation-duration:.01ms}}
+</style></head>
+<body>
+<div class="ak-btn-rip-wrap">
+<button class="ak-btn-rip" type="button" aria-label="Télécharger le guide">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+Télécharger le guide
+</button>
+</div><script>(function(){var btn=document.querySelector(".ak-btn-rip");if(!btn)return;function ripple(x,y){var r=btn.getBoundingClientRect(),w=document.createElement("span"),d=Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y))*2;w.className="ak-btn-rip__wave",w.style.width=w.style.height=d+"px",w.style.left=x+"px",w.style.top=y+"px",btn.appendChild(w),w.addEventListener("animationend",function(){w.remove()})}btn.addEventListener("pointerdown",function(e){var r=btn.getBoundingClientRect();ripple(e.clientX-r.left,e.clientY-r.top)}),btn.addEventListener("keydown",function(e){(e.key==="Enter"||e.key===" ")&&ripple(btn.offsetWidth/2,btn.offsetHeight/2)})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un bouton bleu (dégradé #2563eb → #1d4ed8, radius 12px, padding 1em 2em, texte blanc 600 fluide 16→22px, ombre bleue portée et reflet interne haut) sur une scène sombre avec anneaux concentriques décoratifs. À chaque pointerdown, un span circulaire est injecté à la position exacte du clic, dimensionné pour couvrir le coin le plus éloigné, rempli d'un radial-gradient blanc .45 → .15, qui passe de scale 0 à 1 en .7 s cubic-bezier(.25,.8,.25,1) en s'estompant, puis est retiré à animationend. Au clavier (Entrée/Espace) l'onde part du centre. Plusieurs ondes peuvent se superposer. Survol : brightness 1.08 et -1px ; active : scale .98 ; focus-visible : outline #93c5fd 4px. Animation quasi instantanée sous prefers-reduced-motion. Préfixe .ak-btn-rip. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

@@ -1,0 +1,114 @@
+# AK DESIGN — COMPOSANT : Connexion split-screen visuel
+# id : AlphaKorner/bag-login1
+# catégorie : formulaires
+# description : Carte de connexion en deux colonnes : formulaire à gauche (email, mot de passe avec toggle afficher/masquer, boutons OAuth Google/Apple/Meta) et image pleine hauteur avec texte overlay à droite.
+# dépendances CDN : https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion split-screen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>:root{--ak-bg:#f7f7f8;--ak-card:#ffffff;--ak-fg:#0a0a0a;--ak-muted:#6b7280;--ak-border:#e5e7eb;--ak-input:#e5e7eb;--ak-ring:#0a0a0a;--ak-accent:#f4f4f5;--ak-radius:12px}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ak-bg:#0a0a0a;--ak-card:#141414;--ak-fg:#fafafa;--ak-muted:#a1a1aa;--ak-border:#27272a;--ak-input:#27272a;--ak-ring:#fafafa;--ak-accent:#1f1f22}}:root[data-theme=dark]{--ak-bg:#0a0a0a;--ak-card:#141414;--ak-fg:#fafafa;--ak-muted:#a1a1aa;--ak-border:#27272a;--ak-input:#27272a;--ak-ring:#fafafa;--ak-accent:#1f1f22}*,*:before,*:after{box-sizing:border-box}html,body{margin:0;padding:0}body{min-height:100vh;min-height:100dvh;background:var(--ak-bg);color:var(--ak-fg);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;padding:16px}.ak-login1-wrap{width:100%;max-width:896px;display:flex;flex-direction:column;gap:24px}.ak-login1-card{overflow:hidden;border-radius:var(--ak-radius);border:1px solid var(--ak-border);box-shadow:0 1px 2px #0000000d;background:var(--ak-card);display:grid;grid-template-columns:1fr}@media(min-width:768px){.ak-login1-card{grid-template-columns:1fr 1fr}}.ak-login1-form{padding:24px;display:flex;flex-direction:column;gap:24px}@media(min-width:768px){.ak-login1-form{padding:32px}}.ak-login1-header{display:flex;flex-direction:column;align-items:center;text-align:center}.ak-login1-header h1{margin:0;font-size:24px;font-weight:700;color:var(--ak-fg)}.ak-login1-header p{margin:4px 0 0;font-size:14px;color:var(--ak-muted)}.ak-login1-field{display:flex;flex-direction:column;gap:6px}.ak-login1-field-row{display:flex;align-items:center;justify-content:space-between}.ak-login1-label{font-size:14px;font-weight:500;color:var(--ak-fg)}.ak-login1-link{font-size:14px;color:var(--ak-muted);text-decoration:none;text-underline-offset:2px}.ak-login1-link:hover{text-decoration:underline}.ak-login1-input{height:36px;width:100%;border-radius:8px;border:1px solid var(--ak-input);background:transparent;padding:0 12px;font-size:14px;color:var(--ak-fg);outline:none;transition:box-shadow .15s ease,border-color .15s ease;font-family:inherit}.ak-login1-input::placeholder{color:var(--ak-muted)}.ak-login1-input:focus{box-shadow:0 0 0 2px var(--ak-ring);border-color:transparent}.ak-login1-input[aria-invalid=true]{border-color:#e11d48;box-shadow:0 0 0 2px #e11d4840}.ak-login1-pw-wrap{position:relative}.ak-login1-pw-wrap .ak-login1-input{padding-right:40px}.ak-login1-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;padding:0;color:var(--ak-muted);cursor:pointer;display:flex;align-items:center;transition:color .15s ease}.ak-login1-eye:hover{color:var(--ak-fg)}.ak-login1-eye svg{width:16px;height:16px}.ak-login1-error{font-size:12.5px;color:#e11d48;margin:0}.ak-login1-submit{height:36px;width:100%;border-radius:8px;border:0;cursor:pointer;background:var(--ak-fg);color:var(--ak-bg);font-size:14px;font-weight:500;font-family:inherit;transition:opacity .15s ease,transform .1s ease;display:flex;align-items:center;justify-content:center;gap:8px}.ak-login1-submit:hover{opacity:.9}.ak-login1-submit:active{transform:scale(.98)}.ak-login1-submit:disabled{opacity:.7;cursor:not-allowed}.ak-login1-spinner{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:currentColor;animation:ak-login1-spin .7s linear infinite;flex:none}@keyframes ak-login1-spin{to{transform:rotate(360deg)}}.ak-login1-divider{position:relative;text-align:center;font-size:12px;color:var(--ak-muted)}.ak-login1-divider:before{content:"";position:absolute;inset:50% 0 0;border-top:1px solid var(--ak-border)}.ak-login1-divider span{position:relative;background:var(--ak-card);padding:0 12px}.ak-login1-social{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.ak-login1-social button{height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--ak-border);background:transparent;color:var(--ak-fg);cursor:pointer;transition:background .15s ease}.ak-login1-social button:hover:not(:disabled){background:var(--ak-accent)}.ak-login1-social button:disabled{opacity:.4;cursor:not-allowed}.ak-login1-social svg{width:16px;height:16px}.ak-login1-register{text-align:center;font-size:14px;color:var(--ak-muted);margin:0}.ak-login1-register a{color:var(--ak-fg);text-decoration:underline;text-underline-offset:4px}.ak-login1-back-row{display:flex;justify-content:center}.ak-login1-back{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--ak-border);background:transparent;color:var(--ak-fg);font-size:14px;text-decoration:none;transition:background .15s ease}.ak-login1-back:hover{background:var(--ak-accent)}.ak-login1-back svg{width:14px;height:14px}.ak-login1-image{position:relative;display:none;background:#000;background-image:linear-gradient(160deg,#111,#000 60%)}@media(min-width:768px){.ak-login1-image{display:block}}.ak-login1-image:before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65),transparent 60%)}.ak-login1-image-text{position:absolute;left:24px;right:24px;bottom:24px;color:#fff}.ak-login1-image-text h2{margin:0 0 8px;font-size:24px;font-weight:700}.ak-login1-image-text p{margin:0;font-size:14px;color:#fffc;line-height:1.5}.ak-login1-terms{text-align:center;font-size:12px;color:var(--ak-muted);margin:0}.ak-login1-terms a{color:inherit;text-decoration:underline;text-underline-offset:4px}.ak-login1-terms a:hover{color:var(--ak-fg)}@media(prefers-reduced-motion:reduce){.ak-login1-submit,.ak-login1-eye,.ak-login1-social button,.ak-login1-back{transition:none}.ak-login1-spinner{animation-duration:1.4s}}
+</style></head>
+<body>
+<div class="ak-login1-wrap">
+<div class="ak-login1-card">
+<!-- Form side -->
+<form class="ak-login1-form" id="ak-login1-form" novalidate>
+<div class="ak-login1-header">
+<h1>Bon retour</h1>
+<p>Connectez-vous à votre compte</p>
+</div>
+<!-- Email -->
+<div class="ak-login1-field">
+<label class="ak-login1-label" for="ak-login1-email">Email</label>
+<input
+id="ak-login1-email"
+name="email"
+type="email"
+placeholder="vous@exemple.com"
+class="ak-login1-input"
+autocomplete="email"
+>
+<p class="ak-login1-error" id="ak-login1-email-error" hidden>Adresse email invalide.</p>
+</div>
+<!-- Password -->
+<div class="ak-login1-field">
+<div class="ak-login1-field-row">
+<label class="ak-login1-label" for="ak-login1-password">Mot de passe</label>
+<a href="#" class="ak-login1-link">Mot de passe oublié ?</a>
+</div>
+<div class="ak-login1-pw-wrap">
+<input
+id="ak-login1-password"
+name="password"
+type="password"
+class="ak-login1-input"
+autocomplete="current-password"
+>
+<button type="button" class="ak-login1-eye" id="ak-login1-toggle-pw" aria-label="Afficher le mot de passe">
+<svg id="ak-login1-eye-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+<svg id="ak-login1-eye-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+</button>
+</div>
+<p class="ak-login1-error" id="ak-login1-password-error" hidden>Le mot de passe est requis.</p>
+</div>
+<!-- Submit -->
+<button type="submit" class="ak-login1-submit" id="ak-login1-submit">
+<span id="ak-login1-submit-label">Se connecter</span>
+</button>
+<!-- Divider -->
+<div class="ak-login1-divider"><span>Ou continuer avec</span></div>
+<!-- Social buttons -->
+<div class="ak-login1-social">
+<button type="button" disabled aria-label="Se connecter avec Apple">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+</button>
+<button type="button" aria-label="Se connecter avec Google" id="ak-login1-google">
+<svg viewBox="0 0 48 48" aria-hidden="true">
+<path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12s5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
+<path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
+<path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
+<path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571l0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
+</svg>
+</button>
+<button type="button" disabled aria-label="Se connecter avec Meta">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg>
+</button>
+</div>
+<!-- Register link -->
+<p class="ak-login1-register">Pas encore de compte ? <a href="#">Créer un compte</a></p>
+<!-- Back to home -->
+<div class="ak-login1-back-row">
+<a href="#" class="ak-login1-back">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+Retour à l'accueil
+</a>
+</div>
+</form>
+<!-- Image side -->
+<div class="ak-login1-image" aria-hidden="true">
+<div class="ak-login1-image-text">
+<h2>Construisez de belles interfaces plus vite</h2>
+<p>Découvrez des composants modernes, des sections animées et des blocs prêts pour la production pour votre prochain projet.</p>
+</div>
+</div>
+</div>
+<!-- Terms -->
+<p class="ak-login1-terms">
+En continuant, vous acceptez nos <a href="#">Conditions d'utilisation</a> et notre <a href="#">Politique de confidentialité</a>.
+</p>
+</div><script>(function(){"use strict";var form=document.getElementById("ak-login1-form"),emailInput=document.getElementById("ak-login1-email"),passwordInput=document.getElementById("ak-login1-password"),emailError=document.getElementById("ak-login1-email-error"),passwordError=document.getElementById("ak-login1-password-error"),toggleBtn=document.getElementById("ak-login1-toggle-pw"),eyeOpen=document.getElementById("ak-login1-eye-open"),eyeOff=document.getElementById("ak-login1-eye-off"),submitBtn=document.getElementById("ak-login1-submit"),submitLabel=document.getElementById("ak-login1-submit-label"),googleBtn=document.getElementById("ak-login1-google"),EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,showPassword=!1;function setShowPassword(next){showPassword=next,passwordInput.type=showPassword?"text":"password",eyeOpen.style.display=showPassword?"none":"",eyeOff.style.display=showPassword?"":"none",toggleBtn.setAttribute("aria-label",showPassword?"Masquer le mot de passe":"Afficher le mot de passe")}toggleBtn.addEventListener("click",function(){setShowPassword(!showPassword)}),emailInput.addEventListener("input",function(){emailInput.removeAttribute("aria-invalid"),emailError.hidden=!0}),passwordInput.addEventListener("input",function(){passwordInput.removeAttribute("aria-invalid"),passwordError.hidden=!0}),form.addEventListener("submit",function(e){e.preventDefault();var valid=!0;if(EMAIL_RE.test(emailInput.value.trim())||(emailInput.setAttribute("aria-invalid","true"),emailError.hidden=!1,valid=!1),passwordInput.value.length===0&&(passwordInput.setAttribute("aria-invalid","true"),passwordError.hidden=!1,valid=!1),!valid){emailInput.hasAttribute("aria-invalid")?emailInput.focus():passwordInput.focus();return}submitBtn.disabled=!0;var spinner=document.createElement("span");spinner.className="ak-login1-spinner",submitBtn.insertBefore(spinner,submitLabel),submitLabel.textContent="Connexion...",setTimeout(function(){submitBtn.disabled=!1,spinner.remove(),submitLabel.textContent="Se connecter"},1100)}),googleBtn.addEventListener("click",function(){googleBtn.disabled||(googleBtn.disabled=!0,setTimeout(function(){googleBtn.disabled=!1},900))})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un composant de connexion en carte, disposé en deux colonnes sur desktop (une seule colonne sur mobile) : à gauche un formulaire de connexion, à droite un visuel plein cadre avec un dégradé sombre et un texte d'accroche superposé en bas. Le formulaire contient : un en-tête centré (titre 'Bon retour' + sous-titre), un champ email avec placeholder, un champ mot de passe avec un lien 'Mot de passe oublié ?' aligné à droite du label et un bouton œil pour afficher/masquer le mot de passe, un bouton de soumission pleine largeur qui passe en état de chargement (spinner + texte 'Connexion...') pendant la démo puis revient à l'état normal, un séparateur 'Ou continuer avec', une rangée de 3 boutons carrés pour Apple (désactivé), Google (actif, icône couleur officielle) et Meta (désactivé), un lien 'Créer un compte' et un bouton 'Retour à l'accueil' avec icône flèche. Sous la carte, une ligne de mentions légales centrée avec liens vers CGU et politique de confidentialité. Valide l'email par regex au submit (message d'erreur si invalide) et empêche la soumission si le mot de passe est vide, avec focus automatique sur le premier champ en erreur. Respecte prefers-reduced-motion. Palette neutre claire/sombre selon le thème système, coins arrondis, ombre légère sur la carte. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

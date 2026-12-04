@@ -23,6 +23,8 @@ et demande-moi de coller le contenu de llms-full.txt. N'invente jamais le conten
 - applique CONTEXTE-PROFIL, CONTEXTE-STACK, CONTEXTE-PRATIQUES, CONTEXTE-PROJETS,
   CONTEXTE-SECURITE, CONTEXTE-PERSO, PROTOCOLE et AGENTS à 100 % ;
 - composants, effets, sites et icônes : UNIQUEMENT depuis la bibliothèque AK Design ;
+- code : https://alphakorner.github.io/akdesign/catalogue.txt → sites flash (flash-….txt, base à
+  reprendre à l'identique) ou composants (comp-….txt, à ajouter), jamais index.html ;
 - livrables complets, validés, à plat ; changelog exhaustif en fin de session ;
 - point légal : justifie précisément et propose l'alternative, ne bloque pas le reste.
 ```

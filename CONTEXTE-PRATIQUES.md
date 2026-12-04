@@ -59,9 +59,9 @@ Cette règle s'étend à tous les projets : **zéro contenu inventé présenté 
 
 1. Lire `CONTEXTE-*.md` (6 fichiers) + `PROTOCOLE.md` + `AGENTS.md`.
 2. Fiche projet (type, cible, profil de style, ambiance, sections, contraintes).
-3. Charger la bibliothèque AK Design via `akdesign.py` (build → fams → list → search).
+3. Charger la bibliothèque AK Design : sans terminal → `catalogue.txt`, puis `catalogue-flash.txt` (chercher d'abord un site flash qui sert de base) et les `catalogue-composants-<famille>.txt` utiles, lus EN ENTIER ; avec terminal → `akdesign.py` (build → fams → list → search).
 4. Short-list 20–30 candidats par section, notation /100, n°1 + réserves n°2/n°3 (voir `PROTOCOLE.md`).
-5. Extraire le vrai code (`get`), intégrer (une section = un composant, CSS préfixé, JS isolé).
+5. Extraire le vrai code : ouvrir le `flash-<id>.txt` ou `comp-<id>.txt` (ou `get` avec le script), intégrer (une section = un composant, CSS préfixé, JS isolé).
 6. Contenu réel du client, SEO complet (title, meta, OG, canonical, sitemap, robots, llms.txt).
 7. Validation (section 2), livraison à plat, changelog.
 

@@ -1,0 +1,49 @@
+# AK DESIGN — COMPOSANT : Pilule de recherche morphante
+# id : AlphaKorner/spaceui-morphing-search-pill
+# catégorie : formulaires
+# description : Icône de recherche compacte qui se déploie en barre de recherche avec suggestions déroulantes et bouton d'effacement animé — composant original (le composant source est réservé « PRO » et n'a pas été copié), sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morphing Search Pill — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-msp{position:relative;display:inline-flex;align-items:center;height:44px;width:44px;border-radius:999px;background:var(--muted);overflow:hidden;transition:width .38s cubic-bezier(.22,1,.36,1),background-color .2s;isolation:isolate}.su-msp[data-open=true]{width:min(360px,84vw);background:var(--card);box-shadow:0 0 0 1px var(--border),0 8px 24px -8px #0000002e}.su-msp-icon-btn{position:absolute;left:0;top:0;width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;color:var(--muted-foreground);cursor:pointer;flex-shrink:0}.su-msp[data-open=true] .su-msp-icon-btn{cursor:default;color:var(--foreground)}.su-msp-icon-btn svg{width:18px;height:18px}.su-msp-input{position:absolute;left:44px;right:38px;top:0;height:44px;border:0;background:transparent;outline:none;font:inherit;font-size:14px;color:var(--foreground);opacity:0;transition:opacity .25s ease .05s;pointer-events:none}.su-msp[data-open=true] .su-msp-input{opacity:1;pointer-events:auto}.su-msp-input::placeholder{color:var(--muted-foreground)}.su-msp-clear{position:absolute;right:4px;top:6px;width:32px;height:32px;border-radius:999px;border:0;background:transparent;color:var(--muted-foreground);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transform:scale(.6);transition:opacity .18s,transform .18s,background-color .15s}.su-msp-clear:hover{background:var(--border)}.su-msp[data-has-text=true] .su-msp-clear{opacity:1;transform:scale(1)}.su-msp-clear svg{width:14px;height:14px}.su-msp-suggestions{position:absolute;top:52px;left:0;right:0;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 28px -12px #00000040;padding:6px;z-index:30;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .15s,transform .15s;max-height:220px;overflow:auto}.su-msp[data-open=true][data-has-text=true] .su-msp-suggestions{opacity:1;transform:translateY(0);pointer-events:auto}.su-msp-suggestion{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font-size:12.5px;cursor:pointer;color:var(--foreground)}.su-msp-suggestion:hover{background:var(--muted)}.su-msp-suggestion svg{width:13px;height:13px;color:var(--muted-foreground);flex-shrink:0}.su-msp-stage{position:relative;display:flex;justify-content:center;padding:60px 0}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Morphing Search Pill</h1>
+<p>Composant <strong>original</strong> — le composant source de la bibliothèque spaceui (<code>su__morphing-search-pill.tsx</code>) est étiqueté « PRO » sur le site ; ce port reprend uniquement l'intention (une pilule de recherche compacte qui se transforme en barre de recherche) avec un code entièrement réécrit : icône fixe, champ qui glisse, bouton d'effacement et suggestions déroulantes.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<div class="reui-panel">
+<div class="su-msp-stage">
+<div class="su-msp" id="msp-1">
+<button type="button" class="su-msp-icon-btn" aria-label="Ouvrir la recherche">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+</button>
+<input type="text" class="su-msp-input" placeholder="Rechercher un composant…" aria-label="Rechercher">
+<button type="button" class="su-msp-clear" aria-label="Effacer">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+</button>
+<div class="su-msp-suggestions" id="msp-suggestions"></div>
+</div>
+</div>
+<p style="text-align:center;color:var(--muted-foreground);font-size:12px;margin:4px 0 0;">Cliquez sur la pilule pour l'ouvrir ; tapez pour voir des suggestions ; Échap pour la refermer.</p>
+</div>
+</div>
+</div><script>(function(){"use strict";var SUGGESTIONS=["Button","Rating","Sortable","Scrollspy","Event Calendar","Gooey Blobs","Tournament Bracket"],SEARCH_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',root=document.getElementById("msp-1"),iconBtn=root.querySelector(".su-msp-icon-btn"),input=root.querySelector(".su-msp-input"),clearBtn=root.querySelector(".su-msp-clear"),suggestBox=document.getElementById("msp-suggestions");function open(){root.setAttribute("data-open","true"),setTimeout(function(){input.focus()},60)}function close(){input.value.trim()||root.setAttribute("data-open","false")}function renderSuggestions(){var q=input.value.trim().toLowerCase();if(root.setAttribute("data-has-text",q?"true":"false"),!q){suggestBox.innerHTML="";return}var matches=SUGGESTIONS.filter(function(s){return s.toLowerCase().indexOf(q)>-1});suggestBox.innerHTML=matches.length?matches.map(function(s){return'<div class="su-msp-suggestion" tabindex="0">'+SEARCH_SVG+"<span>"+s+"</span></div>"}).join(""):'<div class="su-msp-suggestion" style="cursor:default;color:var(--muted-foreground);">Aucun r\xE9sultat</div>',Array.prototype.forEach.call(suggestBox.querySelectorAll(".su-msp-suggestion"),function(el){el.addEventListener("click",function(){input.value=el.textContent.trim(),renderSuggestions(),input.focus()})})}iconBtn.addEventListener("click",function(){root.getAttribute("data-open")!=="true"&&open()}),input.addEventListener("focus",open),input.addEventListener("blur",function(){setTimeout(close,120)}),input.addEventListener("input",renderSuggestions),input.addEventListener("keydown",function(e){e.key==="Escape"&&(input.value="",renderSuggestions(),input.blur(),close())}),clearBtn.addEventListener("click",function(){input.value="",renderSuggestions(),input.focus()})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de recherche autonome (HTML/CSS/JS vanilla, sans dépendance) qui se présente d'abord comme une simple pastille ronde avec une icône de loupe, et qui se transforme en une large barre de recherche animée (transition de largeur fluide) au clic ou au focus, avec un champ de saisie qui glisse en fondu, un bouton d'effacement qui apparaît uniquement quand du texte est saisi, une liste de suggestions qui se filtre en direct et se déroule sous la barre, et une fermeture au clavier avec Échap (qui vide le champ) ou en perdant le focus si le champ est vide. Propose une implémentation entièrement originale : ne copie aucun code propriétaire, invente ta propre structure CSS et ton propre nom de classes.
+===== FIN DU PROMPT =====

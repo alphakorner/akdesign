@@ -1,0 +1,224 @@
+# AK DESIGN — COMPOSANT : Popover
+# id : AlphaKorner/reui-popover
+# catégorie : overlays
+# description : Bulle contextuelle avec positionnement intelligent anti-débordement (flip automatique), fermeture au clic extérieur/Échap, et cas d'usage riches — sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReUI Popover — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--popover:#ffffff;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#0a0a0a;--primary:#18181b;--primary-foreground:#fafafa;--accent:#f4f4f5;--primary-5:rgba(24,24,27,.05);--primary-10:rgba(24,24,27,.1);--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--popover:#18181b;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--accent:#232327;--primary-5:rgba(250,250,250,.06);--primary-10:rgba(250,250,250,.12)}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--popover:#18181b;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--accent:#232327;--primary-5:rgba(250,250,250,.06);--primary-10:rgba(250,250,250,.12)}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:960px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:36px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:26px 22px;display:flex;justify-content:center;position:relative;overflow:visible;min-height:130px;align-items:center}.reui-scroller{border:1px solid var(--border);border-radius:14px;background:var(--card);height:280px;overflow:auto;position:relative;padding:40px}.reui-scroller-inner{width:1400px;height:900px;position:relative}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.reui-grid-2{grid-template-columns:1fr}}.reui-demo-label{font-size:12px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px}.reui-note{font-size:12px;color:var(--muted-foreground);background:var(--muted);border-radius:8px;padding:8px 12px;margin-top:14px}.reui-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;font-size:13px;font-weight:500;padding:7px 14px;cursor:pointer;border:1px solid transparent;background:var(--primary);color:var(--primary-foreground);white-space:nowrap}.reui-btn.outline{background:transparent;border-color:var(--border);color:var(--foreground)}.reui-btn.ghost{background:transparent;color:var(--foreground);border-color:transparent}.reui-btn.sm{padding:5px 10px;font-size:12.5px}.reui-btn.icon{padding:7px;width:36px;height:36px}.reui-btn.icon.xs{padding:4px;width:24px;height:24px}.reui-btn:disabled{opacity:.4;cursor:not-allowed}.reui-avatar{border-radius:999px;overflow:hidden;flex-shrink:0;background:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--muted-foreground)}.reui-avatar img{width:100%;height:100%;object-fit:cover}.reui-switch{position:relative;display:inline-flex;width:34px;height:20px;border-radius:999px;background:var(--border);cursor:pointer;flex-shrink:0;border:none;padding:0}.reui-switch[data-checked=true]{background:var(--primary)}.reui-switch .thumb{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:999px;background:#fff;transition:transform .15s}.reui-switch[data-checked=true] .thumb{transform:translate(14px)}.reui-slider{position:relative;height:16px;display:flex;align-items:center}.reui-slider .track{position:relative;height:4px;width:100%;background:var(--border);border-radius:999px}.reui-slider .fill{position:absolute;left:0;top:0;height:100%;background:var(--primary);border-radius:999px}.reui-slider input[type=range]{position:absolute;inset:0;width:100%;margin:0;opacity:0;cursor:pointer}.reui-slider .thumb{position:absolute;top:50%;width:14px;height:14px;border-radius:999px;background:var(--primary);transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 3px var(--card)}.cn-popover-trigger-wrap{position:relative;display:inline-flex}.cn-popover-content{position:fixed;z-index:1000;width:288px;border:1px solid var(--border);border-radius:12px;background:var(--popover);box-shadow:0 16px 40px -8px #0000004d;padding:12px;display:none;color:var(--foreground)}.cn-popover-content[data-open=true]{display:block}.cn-popover-content.w-auto{width:auto}.cn-popover-header{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}.cn-popover-title{font-size:13.5px;font-weight:600;margin:0}.cn-popover-description{font-size:12.5px;color:var(--muted-foreground);margin:0}.cn-popover-content p{margin:0;font-size:13px}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:visible;min-height:130px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;flex:1}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Popover</h1>
+<p>Bulle contextuelle avec positionnement intelligent (évite les bords de l'écran, se ferme au clic extérieur ou à Échap) — port HTML/CSS/JS autonome de <code>registry/bases/base/ui/popover.tsx</code>.</p>
+</div>
+<div class="reui-section">
+<h2>Positionnement intelligent en direct</h2>
+<p class="reui-section-desc">Choisis un côté et un alignement, puis fais défiler le cadre : le popover se replace automatiquement (flip) pour rester visible.</p>
+<div class="reui-controls">
+<div class="reui-control">
+<label>Côté (side)</label>
+<select id="ctl-side">
+<option value="top">top</option>
+<option value="bottom" selected>bottom</option>
+<option value="left">left</option>
+<option value="right">right</option>
+</select>
+</div>
+<div class="reui-control">
+<label>Alignement (align)</label>
+<select id="ctl-align">
+<option value="start">start</option>
+<option value="center" selected>center</option>
+<option value="end">end</option>
+</select>
+</div>
+</div>
+<div class="reui-scroller" id="scroller">
+<div class="reui-scroller-inner">
+<div style="position:absolute;top:400px;left:650px;">
+<span class="cn-popover-trigger-wrap">
+<button class="reui-btn outline" id="smart-trigger">Ouvrir le popover</button>
+</span>
+</div>
+</div>
+</div>
+<p class="reui-note">Fais défiler ce cadre horizontalement/verticalement puis clique sur le bouton près d'un bord : le popover choisit automatiquement le côté opposé s'il n'y a pas assez de place.</p>
+</div>
+<div class="reui-section">
+<h2>Tous les côtés et alignements</h2>
+<div class="reui-panel" style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px 16px;padding:50px 20px;">
+<span class="cn-popover-trigger-wrap"><button class="reui-btn outline sm side-demo" data-side="top" data-align="center">top</button></span>
+<span class="cn-popover-trigger-wrap"><button class="reui-btn outline sm side-demo" data-side="bottom" data-align="center">bottom</button></span>
+<span class="cn-popover-trigger-wrap"><button class="reui-btn outline sm side-demo" data-side="left" data-align="center">left</button></span>
+<span class="cn-popover-trigger-wrap"><button class="reui-btn outline sm side-demo" data-side="right" data-align="center">right</button></span>
+<span class="cn-popover-trigger-wrap"><button class="reui-btn outline sm side-demo" data-side="bottom" data-align="start">align start</button></span>
+<span class="cn-popover-trigger-wrap"><button class="reui-btn outline sm side-demo" data-side="bottom" data-align="end">align end</button></span>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables (composés depuis les demos)</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-2" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Dimensions"><div class="reui-mini-label" style="position:absolute;top:12px;left:16px;">Dimensions</div>
+<div class="reui-variant-demo"><span class="cn-popover-trigger-wrap"><button class="reui-btn outline" data-content-id="pc-dims">Dimensions</button></span>
+<template id="tpl-pc-dims">
+<div class="cn-popover-header"><p class="cn-popover-title">Dimensions</p><p class="cn-popover-description">Définissez les dimensions du calque.</p></div>
+</template></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Dimensions</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Réglages rapides"><div class="reui-mini-label" style="position:absolute;top:12px;left:16px;">Réglages rapides</div>
+<div class="reui-variant-demo"><span class="cn-popover-trigger-wrap"><button class="reui-btn outline icon" aria-label="Réglages" data-content-id="pc-settings">${'{'}svgGear()}</button></span>
+<template id="tpl-pc-settings">
+<div style="margin:-12px;width:288px;">
+<div style="border-bottom:1px solid var(--border);padding:10px 12px;">
+<h4 style="margin:0;font-weight:600;font-size:13.5px;">Réglages rapides</h4>
+<p style="margin:2px 0 0;color:var(--muted-foreground);font-size:12px;">Ajustez vos préférences.</p>
+</div>
+<div style="padding:12px;display:flex;flex-direction:column;gap:12px;">
+<div style="display:flex;align-items:center;justify-content:space-between;"><label style="font-size:13px;">Mode sombre</label><button class="reui-switch" data-switch></button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;"><label style="font-size:13px;">Notifications</label><button class="reui-switch" data-switch data-checked="true"></button></div>
+<div style="display:flex;flex-direction:column;gap:6px;">
+<div style="display:flex;align-items:center;justify-content:space-between;"><label style="font-size:13px;">Volume</label><span data-volume-out style="color:var(--muted-foreground);font-size:12px;">75%</span></div>
+<div class="reui-slider"><div class="track"><div class="fill" data-fill style="width:75%;"></div><div class="thumb" data-thumb style="left:75%;"></div></div><input type="range" min="0" max="100" value="75" data-volume-range></div>
+</div>
+</div>
+</div>
+</template></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Réglages rapides</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Visite guidée"><div class="reui-mini-label" style="position:absolute;top:12px;left:16px;">Visite guidée</div>
+<div class="reui-variant-demo"><span class="cn-popover-trigger-wrap"><button class="reui-btn outline" data-content-id="pc-tour">${'{'}svgCompass()} Visite guidée</button></span>
+<template id="tpl-pc-tour">
+<div data-tour style="display:flex;flex-direction:column;gap:8px;width:288px;">
+<div><p data-tour-title style="margin:0;font-weight:600;font-size:13.5px;line-height:1.25;"></p><p data-tour-desc style="margin:4px 0 0;color:var(--muted-foreground);font-size:12.5px;"></p></div>
+<div style="display:flex;align-items:center;justify-content:space-between;">
+<span data-tour-count style="color:var(--muted-foreground);font-size:12px;"></span>
+<div style="display:flex;gap:2px;">
+<button class="reui-btn ghost icon xs" data-tour-prev aria-label="Étape précédente">${'{'}svgArrowLeft()}</button>
+<button class="reui-btn ghost icon xs" data-tour-next aria-label="Étape suivante">${'{'}svgArrowRight()}</button>
+</div>
+</div>
+</div>
+</template></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Visite guidée</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Profil utilisateur"><div class="reui-mini-label" style="position:absolute;top:12px;left:16px;">Profil utilisateur</div>
+<div class="reui-variant-demo"><span class="cn-popover-trigger-wrap">
+<button class="reui-btn outline" style="height:auto;justify-content:flex-start;padding:6px 10px;gap:8px;" data-content-id="pc-profile">
+<span class="reui-avatar" style="width:32px;height:32px;font-size:11px;">MC</span>
+<span style="text-align:left;"><span style="display:block;font-weight:500;">Marcus Chen</span><span style="display:block;color:var(--muted-foreground);font-size:11.5px;">@mchen_design</span></span>
+</button>
+</span>
+<template id="tpl-pc-profile">
+<div style="display:flex;flex-direction:column;gap:10px;width:256px;">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;">
+<span class="reui-avatar" style="width:48px;height:48px;font-size:14px;">MC</span>
+<button class="reui-btn outline sm">Suivre</button>
+</div>
+<div><h4 style="margin:0;font-weight:600;font-size:14px;">Marcus Chen</h4><p style="margin:1px 0 0;color:var(--muted-foreground);font-size:12.5px;">@mchen_design</p></div>
+<p style="font-size:12.5px;line-height:1.5;">Product Designer spécialisé dans les design systems.</p>
+<div style="display:flex;gap:16px;">
+<div style="display:flex;gap:4px;align-items:baseline;"><span style="font-weight:600;">1,2k</span><span style="color:var(--muted-foreground);font-size:12px;">Abonnés</span></div>
+<div style="display:flex;gap:4px;align-items:baseline;"><span style="font-weight:600;">482</span><span style="color:var(--muted-foreground);font-size:12px;">Abonnements</span></div>
+</div>
+</div>
+</template></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Profil utilisateur</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Assistant IA"><div class="reui-mini-label" style="position:absolute;top:12px;left:16px;">Assistant IA</div>
+<div class="reui-variant-demo"><span class="cn-popover-trigger-wrap"><button class="reui-btn outline" data-content-id="pc-ai">${'{'}svgSparkles()} Assistant IA</button></span>
+<template id="tpl-pc-ai">
+<div style="margin:-12px;width:320px;overflow:hidden;border-radius:12px;">
+<div style="background:var(--primary-5);border-bottom:1px solid var(--primary-10);padding:8px 10px;">
+<div style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;">${'{'}svgSparkles()}<span>Suggestions intelligentes</span></div>
+</div>
+<div style="padding:10px;display:flex;flex-direction:column;gap:10px;">
+<p style="color:var(--muted-foreground);font-size:12.5px;line-height:1.5;">Notre IA analyse votre flux de travail pour fournir des recommandations personnalisées, automatiser les tâches répétitives et optimiser votre processus en temps réel.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+<button class="reui-btn sm">Activer l'IA</button>
+<button class="reui-btn outline sm">En savoir plus</button>
+</div>
+</div>
+</div>
+</template></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Assistant IA</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Aperçu média"><div class="reui-mini-label" style="position:absolute;top:12px;left:16px;">Aperçu média</div>
+<div class="reui-variant-demo"><span class="cn-popover-trigger-wrap"><button class="reui-btn outline sm" data-content-id="pc-media">Aperçu média</button></span>
+<template id="tpl-pc-media">
+<div style="margin:-12px;width:320px;overflow:hidden;border-radius:12px;">
+<div style="background:var(--muted);aspect-ratio:16/9;width:100%;display:flex;align-items:center;justify-content:center;color:var(--muted-foreground);">${'{'}svgImage()}</div>
+<div style="padding:10px;display:flex;flex-direction:column;gap:10px;">
+<div><h4 style="margin:0;font-weight:600;font-size:13px;">Portfolio Pro</h4><p style="margin:2px 0 0;color:var(--muted-foreground);font-size:11.5px;">Thème photographie premium avec mode sombre.</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+<button class="reui-btn sm">Installer</button>
+<button class="reui-btn outline sm">Voir la démo${'{'}svgExternal()}</button>
+</div>
+</div>
+</div>
+</template></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Aperçu média</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Horodatage relatif"><div class="reui-mini-label" style="position:absolute;top:12px;left:16px;">Horodatage relatif</div>
+<div class="reui-variant-demo"><span style="font-size:13px;color:var(--muted-foreground);">Déployé <span class="cn-popover-trigger-wrap"><button style="border:none;background:none;color:var(--foreground);text-decoration:underline;text-decoration-style:dashed;cursor:default;font-size:13px;" data-content-id="pc-time">il y a 2 heures</button></span> par le pipeline CI/CD.</span>
+<template id="tpl-pc-time">
+<div style="margin:-12px;width:auto;min-width:220px;">
+<p style="margin:0;border-bottom:1px solid var(--border);padding:6px 10px;font-weight:500;font-size:12.5px;">il y a 2 heures</p>
+<div style="padding:8px 10px;font-size:12px;">
+<div style="display:flex;gap:14px;padding:3px 0;"><span style="border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:11px;">UTC</span><span>29 sept. 2025</span><span style="color:var(--muted-foreground);">14:32:10</span></div>
+<div style="display:flex;gap:14px;padding:3px 0;"><span style="background:var(--muted);border-radius:5px;padding:1px 6px;font-weight:500;">Local</span><span>29 sept. 2025</span><span style="color:var(--muted-foreground);">16:32:10</span></div>
+</div>
+</div>
+</template></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Horodatage relatif</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Formulaire"><div class="reui-mini-label" style="position:absolute;top:12px;left:16px;">Formulaire</div>
+<div class="reui-variant-demo"><span class="cn-popover-trigger-wrap"><button class="reui-btn outline" data-content-id="pc-form">Formulaire</button></span>
+<template id="tpl-pc-form">
+<div style="width:256px;">
+<div class="cn-popover-header"><p class="cn-popover-title">Dimensions</p><p class="cn-popover-description">Définissez les dimensions du calque.</p></div>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+<div style="display:flex;align-items:center;gap:8px;"><label style="width:50%;font-size:12.5px;">Largeur</label><input value="100%" style="flex:1;border:1px solid var(--input);border-radius:7px;padding:5px 8px;font-size:12.5px;background:var(--background);color:var(--foreground);"></div>
+<div style="display:flex;align-items:center;gap:8px;"><label style="width:50%;font-size:12.5px;">Hauteur</label><input value="25px" style="flex:1;border:1px solid var(--input);border-radius:7px;padding:5px 8px;font-size:12.5px;background:var(--background);color:var(--foreground);"></div>
+</div>
+</div>
+</template></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Formulaire</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+</div><script>(function(){"use strict";function svg(path){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+"</svg>"}window.svgGear=function(){return svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>')},window.svgCompass=function(){return svg('<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>')},window.svgSparkles=function(){return svg('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/>')},window.svgArrowLeft=function(){return svg('<path d="M19 12H5M12 19l-7-7 7-7"/>')},window.svgArrowRight=function(){return svg('<path d="M5 12h14M12 5l7 7-7 7"/>')},window.svgImage=function(){return svg('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>')},window.svgExternal=function(){return svg('<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/>')},document.body.innerHTML=document.body.innerHTML.replace(/\$\{'\{'\}svg([A-Za-z]+)\(\)\}/g,function(_,name){var fn=window["svg"+name];return fn?fn():""});var activePopover=null;function closeActive(){activePopover&&(activePopover.el.remove(),activePopover=null)}function computePosition(anchorRect,popEl,side,align,container){var margin=8,pw=popEl.offsetWidth,ph=popEl.offsetHeight,vw=window.innerWidth,vh=window.innerHeight;function coordsFor(s){var top,left;return s==="top"?(top=anchorRect.top-ph-margin,left=anchorRect.left):s==="bottom"?(top=anchorRect.bottom+margin,left=anchorRect.left):s==="left"?(left=anchorRect.left-pw-margin,top=anchorRect.top):(left=anchorRect.right+margin,top=anchorRect.top),s==="top"||s==="bottom"?align==="start"?left=anchorRect.left:align==="end"?left=anchorRect.right-pw:left=anchorRect.left+anchorRect.width/2-pw/2:align==="start"?top=anchorRect.top:align==="end"?top=anchorRect.bottom-ph:top=anchorRect.top+anchorRect.height/2-ph/2,{top,left}}function fits(c2,s){return s==="top"?c2.top>=0:s==="bottom"?c2.top+ph<=vh:s==="left"?c2.left>=0:c2.left+pw<=vw}var order=[side],opposite={top:"bottom",bottom:"top",left:"right",right:"left"};order.push(opposite[side]),["bottom","top","right","left"].forEach(function(s){order.indexOf(s)===-1&&order.push(s)});for(var chosen=side,coords=coordsFor(side),i=0;i<order.length;i++){var c=coordsFor(order[i]);if(fits(c,order[i])){chosen=order[i],coords=c;break}}return coords.left=Math.max(6,Math.min(coords.left,vw-pw-6)),coords.top=Math.max(6,Math.min(coords.top,vh-ph-6)),coords}function openPopover(triggerEl,contentBuilder,opts){closeActive();var el=document.createElement("div");el.className="cn-popover-content",opts.wAuto&&el.classList.add("w-auto"),el.setAttribute("data-open","true"),el.appendChild(contentBuilder()),document.body.appendChild(el);var rect=triggerEl.getBoundingClientRect(),coords=computePosition(rect,el,opts.side||"bottom",opts.align||"center");return el.style.top=coords.top+"px",el.style.left=coords.left+"px",activePopover={el,trigger:triggerEl,side:opts.side||"bottom",align:opts.align||"center",reposition:function(){var r=triggerEl.getBoundingClientRect(),c=computePosition(r,el,opts.side||"bottom",opts.align||"center");el.style.top=c.top+"px",el.style.left=c.left+"px"}},el}document.addEventListener("click",function(e){activePopover&&!activePopover.el.contains(e.target)&&!activePopover.trigger.contains(e.target)&&closeActive()}),document.addEventListener("keydown",function(e){e.key==="Escape"&&closeActive()}),window.addEventListener("scroll",function(){activePopover&&activePopover.reposition()},!0),window.addEventListener("resize",function(){activePopover&&activePopover.reposition()});var smartTrigger=document.getElementById("smart-trigger");smartTrigger.addEventListener("click",function(e){if(e.stopPropagation(),activePopover&&activePopover.trigger===smartTrigger){closeActive();return}var side=document.getElementById("ctl-side").value,align=document.getElementById("ctl-align").value;openPopover(smartTrigger,function(){var d=document.createElement("div");return d.innerHTML='<p style="font-weight:500;margin:0 0 4px;">Popover positionn\xE9</p><p style="color:var(--muted-foreground);">side="'+side+'" align="'+align+'" \u2014 repositionn\xE9 automatiquement si n\xE9cessaire.</p>',d},{side,align})}),document.querySelectorAll(".side-demo").forEach(function(btn){btn.addEventListener("click",function(e){if(e.stopPropagation(),activePopover&&activePopover.trigger===btn){closeActive();return}var side=btn.getAttribute("data-side"),align=btn.getAttribute("data-align");openPopover(btn,function(){var d=document.createElement("div");return d.innerHTML="<p>Popover en "+side+(align!=="center"?" / "+align:"")+"</p>",d},{side,align,wAuto:!0})})}),document.querySelectorAll("[data-content-id]").forEach(function(btn){var tplId="tpl-"+btn.getAttribute("data-content-id"),side=btn.getAttribute("data-content-id")==="pc-tour"?"top":"bottom",align=btn.getAttribute("data-content-id")==="pc-settings"||btn.getAttribute("data-content-id")==="pc-media"?"end":"start";btn.addEventListener("click",function(e){if(e.stopPropagation(),activePopover&&activePopover.trigger===btn){closeActive();return}openPopover(btn,function(){var tpl=document.getElementById(tplId),frag=tpl.content.cloneNode(!0),wrap=document.createElement("div");return wrap.appendChild(frag),wireInteractive(wrap),wrap},{side,align,wAuto:!0})})});function wireInteractive(root){root.querySelectorAll("[data-switch]").forEach(function(sw){if(!sw.querySelector(".thumb")){var t=document.createElement("span");t.className="thumb",sw.appendChild(t)}sw.setAttribute("data-checked",sw.getAttribute("data-checked")==="true"?"true":"false"),sw.addEventListener("click",function(){var c=sw.getAttribute("data-checked")==="true";sw.setAttribute("data-checked",c?"false":"true")})});var range=root.querySelector("[data-volume-range]");if(range){var fill=root.querySelector("[data-fill]"),thumb=root.querySelector("[data-thumb]"),out=root.querySelector("[data-volume-out]");range.addEventListener("input",function(){fill.style.width=range.value+"%",thumb.style.left=range.value+"%",out.textContent=range.value+"%"})}var tour=root.querySelector("[data-tour]");if(tour){let renderStep=function(){titleEl.textContent=steps[idx].title,descEl.textContent=steps[idx].desc,countEl.textContent=idx+1+" sur "+steps.length,prevBtn.disabled=idx===0,nextBtn.disabled=idx===steps.length-1};var steps=[{title:"Invitez votre \xE9quipe",desc:"Ajoutez des membres par email pour collaborer en temps r\xE9el sur vos projets."},{title:"Cr\xE9ez un projet",desc:"Configurez votre premier projet avec un nom, une description et un calendrier."},{title:"Connectez des int\xE9grations",desc:"Reliez GitHub, Slack et Figma pour fluidifier votre flux de travail."},{title:"Configurez les notifications",desc:"Personnalisez les \xE9v\xE9nements qui d\xE9clenchent une alerte."}],idx=0,titleEl=root.querySelector("[data-tour-title]"),descEl=root.querySelector("[data-tour-desc]"),countEl=root.querySelector("[data-tour-count]"),prevBtn=root.querySelector("[data-tour-prev]"),nextBtn=root.querySelector("[data-tour-next]");prevBtn.addEventListener("click",function(){idx>0&&(idx--,renderStep())}),nextBtn.addEventListener("click",function(){idx<steps.length-1&&(idx++,renderStep())}),renderStep()}}var POPOVER_ENGINE=`var activePopover=null;
+var closeActive=`+closeActive.toString()+`;
+var computePosition=`+computePosition.toString()+`;
+var openPopover=`+openPopover.toString()+`;
+var wireInteractive=`+wireInteractive.toString()+`;
+document.addEventListener('click', function(e){ if(activePopover && !activePopover.el.contains(e.target) && !activePopover.trigger.contains(e.target)){ closeActive(); } });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeActive(); });
+window.addEventListener('scroll', function(){ if(activePopover) activePopover.reposition(); }, true);
+window.addEventListener('resize', function(){ if(activePopover) activePopover.reposition(); });
+document.querySelectorAll('[data-content-id]').forEach(function(btn){ var tplId='tpl-'+btn.getAttribute('data-content-id'); var side = btn.getAttribute('data-content-id')==='pc-tour' ? 'top' : 'bottom'; var align = (btn.getAttribute('data-content-id')==='pc-settings' || btn.getAttribute('data-content-id')==='pc-media') ? 'end' : 'start'; btn.addEventListener('click', function(e){ e.stopPropagation(); if(activePopover && activePopover.trigger===btn){ closeActive(); return; } openPopover(btn, function(){ var tpl=document.getElementById(tplId); var frag=tpl.content.cloneNode(true); var wrap=document.createElement('div'); wrap.appendChild(frag); wireInteractive(wrap); return wrap; }, {side:side, align:align, wAuto:true}); }); });`;function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+<script>
+`+POPOVER_ENGINE+`
+<\/script>
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant "Popover" autonome (HTML/CSS/JS vanilla, sans dépendance, implémentation native remplaçant Radix/Base UI) inspiré du design system shadcn/reui : un moteur de positionnement générique qui calcule la position d'un panneau flottant par rapport à son déclencheur selon un côté (top/bottom/left/right) et un alignement (start/center/end), et qui bascule automatiquement du côté opposé (flip) si le panneau ne rentre pas dans la fenêtre, avec un clamp pour rester toujours visible et un recalcul au scroll/resize. Le popover se ferme au clic extérieur, à Échap, et un seul peut être ouvert à la fois. Fournis un démonstrateur avec un cadre scrollable pour tester le flip en conditions réelles, une grille montrant les 4 côtés et les 3 alignements, puis les cas d'usage notables suivants : un formulaire de dimensions (largeur/hauteur) avec en-tête titre+description, un panneau de réglages rapides avec interrupteurs (switch) et un slider de volume fonctionnels, une visite guidée (feature tour) avec navigation précédent/suivant entre étapes et compteur "X sur Y", une carte de profil utilisateur avec avatar, bio et statistiques, un panneau "assistant IA" avec en-tête coloré et boutons d'action, un aperçu média avec image et boutons d'installation, une info-bulle de date/heure avec petit tableau UTC/local, et une reproduction du formulaire de dimensions dans un style compact. Respecte l'accessibilité et prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

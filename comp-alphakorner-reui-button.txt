@@ -1,0 +1,122 @@
+# AK DESIGN — COMPOSANT : Bouton multi-variantes
+# id : AlphaKorner/reui-button
+# catégorie : boutons
+# description : Bouton couvrant 6 variantes × 8 tailles (48 combinaisons) avec icône, spinner de chargement, kbd et état invalide.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReUI Button — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.cn-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;white-space:nowrap;border:1px solid transparent;font-weight:500;cursor:pointer;user-select:none;outline:none;transition:background-color .12s,border-color .12s,opacity .12s;border-radius:8px}.cn-btn:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 45%,transparent);border-color:var(--ring)}.cn-btn:disabled,.cn-btn[disabled]{opacity:.5;pointer-events:none}.cn-btn svg{width:1em;height:1em;flex-shrink:0;pointer-events:none}.cn-btn[aria-invalid=true]{border-color:var(--destructive);box-shadow:0 0 0 3px color-mix(in srgb,var(--destructive) 20%,transparent)}.btn-v-default{background:var(--primary);color:var(--primary-foreground)}.btn-v-default:hover{background:color-mix(in srgb,var(--primary) 82%,transparent)}.btn-v-outline{background:var(--background);border-color:var(--border);color:var(--foreground)}.btn-v-outline:hover{background:var(--muted)}.btn-v-secondary{background:var(--secondary);color:var(--secondary-foreground)}.btn-v-secondary:hover{background:color-mix(in srgb,var(--secondary) 90%,var(--foreground) 5%)}.btn-v-ghost{background:transparent;color:var(--foreground)}.btn-v-ghost:hover{background:var(--muted)}.btn-v-destructive{background:color-mix(in srgb,var(--destructive) 10%,transparent);color:var(--destructive)}.btn-v-destructive:hover{background:color-mix(in srgb,var(--destructive) 20%,transparent)}.btn-v-link{background:transparent;color:var(--primary);text-underline-offset:4px;padding:0!important;height:auto!important}.btn-v-link:hover{text-decoration:underline}.btn-sz-xs{height:24px;padding:0 8px;font-size:12px;border-radius:7px;gap:4px}.btn-sz-sm{height:28px;padding:0 10px;font-size:12.8px;border-radius:8px;gap:4px}.btn-sz-default{height:32px;padding:0 14px;font-size:13.5px}.btn-sz-lg{height:36px;padding:0 16px;font-size:14.5px}.btn-sz-icon{width:32px;height:32px;padding:0}.btn-sz-icon-xs{width:24px;height:24px;padding:0;border-radius:7px}.btn-sz-icon-sm{width:28px;height:28px;padding:0;border-radius:8px}.btn-sz-icon-lg{width:36px;height:36px;padding:0}.cn-btn-spinner{width:1em;height:1em;border-radius:999px;border:2px solid currentColor;border-top-color:transparent;animation:reui-spin .6s linear infinite}@keyframes reui-spin{to{transform:rotate(360deg)}}.cn-kbd{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:5px;background:var(--muted);color:var(--muted-foreground);padding:1px 5px;font-size:10.5px;font-family:ui-monospace,monospace;margin-left:2px}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;min-height:40px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Button</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/button.tsx</code> — 6 variantes (default, outline, secondary, ghost, destructive, link) × 8 tailles (default, xs, sm, lg, icon, icon-xs, icon-sm, icon-lg) = 48 combinaisons.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur de variantes</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Variant</label>
+<select id="ctl-variant">
+<option value="default" selected>default</option><option value="outline">outline</option>
+<option value="secondary">secondary</option><option value="ghost">ghost</option>
+<option value="destructive">destructive</option><option value="link">link</option>
+</select>
+</div>
+<div class="reui-control"><label>Size</label>
+<select id="ctl-size">
+<option value="default" selected>default</option><option value="xs">xs</option><option value="sm">sm</option><option value="lg">lg</option>
+<option value="icon">icon</option><option value="icon-xs">icon-xs</option><option value="icon-sm">icon-sm</option><option value="icon-lg">icon-lg</option>
+</select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-icon" checked> Icône</label>
+<label class="reui-control chk"><input type="checkbox" id="ctl-loading"> Chargement</label>
+<label class="reui-control chk"><input type="checkbox" id="ctl-disabled"> Désactivé</label>
+</div>
+<div class="reui-panel" style="display:flex;align-items:center;gap:16px;">
+<button class="cn-btn" id="live-btn"></button>
+<code id="live-code" style="font-size:11.5px;color:var(--muted-foreground);"></code>
+</div>
+</div>
+<div class="reui-section">
+<h2>Les 6 variantes (taille default)</h2>
+<div class="reui-panel" style="display:flex;gap:10px;flex-wrap:wrap;" id="matrix-variants"></div>
+</div>
+<div class="reui-section">
+<h2>Les 8 tailles (variant default, + variantes icon)</h2>
+<div class="reui-panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;" id="matrix-sizes"></div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Avec icône"><div class="reui-mini-label">Avec icône</div>
+<div class="reui-variant-demo"><button class="cn-btn btn-v-default btn-sz-default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12 4-4m-4 4-4-4M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/></svg>Télécharger</button></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Avec icône</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Chargement (spinner)"><div class="reui-mini-label">Chargement (spinner)</div>
+<div class="reui-variant-demo"><button class="cn-btn btn-v-default btn-sz-default" disabled><span class="cn-btn-spinner"></span>Enregistrement…</button></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Chargement</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Avec raccourci clavier"><div class="reui-mini-label">Avec raccourci clavier</div>
+<div class="reui-variant-demo"><button class="cn-btn btn-v-outline btn-sz-default">Rechercher<span class="cn-kbd">⌘K</span></button></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Raccourci clavier</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Invalide (aria-invalid)"><div class="reui-mini-label">Invalide (aria-invalid)</div>
+<div class="reui-variant-demo"><button class="cn-btn btn-v-ghost btn-sz-default" aria-invalid="true">Ghost invalide</button></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Invalide</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Pleine largeur"><div class="reui-mini-label">Pleine largeur</div>
+<div class="reui-variant-demo"><button class="cn-btn btn-v-default btn-sz-lg" style="width:100%;">Continuer</button></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Pleine largeur</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Copier (feedback)"><div class="reui-mini-label">Copier (feedback)</div>
+<div class="reui-variant-demo"><button class="cn-btn btn-v-outline btn-sz-sm" id="copy-btn" onclick="this.querySelector('span').textContent='Copié !';setTimeout(()=&gt;{this.querySelector('span').textContent='Copier le lien';},1500);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copier le lien</span></button></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Copier (feedback)</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Icônes seules (3 tailles)"><div class="reui-mini-label">Icônes seules (3 tailles)</div>
+<div class="reui-variant-demo"><div style="display:flex;gap:8px;align-items:center;">
+<button class="cn-btn btn-v-outline btn-sz-icon-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+<button class="cn-btn btn-v-outline btn-sz-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+<button class="cn-btn btn-v-outline btn-sz-icon-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Icônes seules</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Lien"><div class="reui-mini-label">Lien</div>
+<div class="reui-variant-demo"><button class="cn-btn btn-v-link">En savoir plus →</button></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Lien</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Destructif avec icône"><div class="reui-mini-label">Destructif avec icône</div>
+<div class="reui-variant-demo"><button class="cn-btn btn-v-destructive btn-sz-default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Supprimer</button></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Destructif</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Groupe d'actions"><div class="reui-mini-label">Groupe d'actions</div>
+<div class="reui-variant-demo"><div style="display:flex;gap:8px;">
+<button class="cn-btn btn-v-outline btn-sz-sm">Annuler</button>
+<button class="cn-btn btn-v-default btn-sz-sm">Confirmer</button>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Groupe d'actions</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var VARIANTS=["default","outline","secondary","ghost","destructive","link"],SIZES=["default","xs","sm","lg","icon","icon-xs","icon-sm","icon-lg"],ICON_SIZES=["icon","icon-xs","icon-sm","icon-lg"],PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>';function cls(v,s){return"cn-btn btn-v-"+v+" btn-sz-"+s}var live=document.getElementById("live-btn"),liveCode=document.getElementById("live-code");function render(){var v=document.getElementById("ctl-variant").value,s=document.getElementById("ctl-size").value,icon=document.getElementById("ctl-icon").checked,loading=document.getElementById("ctl-loading").checked,disabled=document.getElementById("ctl-disabled").checked,isIcon=s.indexOf("icon")===0;live.className=cls(v,s),live.disabled=disabled||loading;var content="";loading?(content+='<span class="cn-btn-spinner"></span>',isIcon||(content+=" Chargement\u2026")):(icon&&(content+=PLUS),isIcon||(content+=(icon?" ":"")+"Button")),live.innerHTML=content,liveCode.textContent='<button class="btn-v-'+v+" btn-sz-"+s+'">'}["ctl-variant","ctl-size","ctl-icon","ctl-loading","ctl-disabled"].forEach(function(id){document.getElementById(id).addEventListener("change",render)}),render();var mv=document.getElementById("matrix-variants");VARIANTS.forEach(function(v){var b=document.createElement("button");b.className=cls(v,"default"),b.textContent=v,mv.appendChild(b)});var ms=document.getElementById("matrix-sizes");SIZES.forEach(function(s){var b=document.createElement("button");b.className=cls("outline",s),b.innerHTML=ICON_SIZES.indexOf(s)>-1?PLUS:s,ICON_SIZES.indexOf(s)>-1&&(b.title=s),ms.appendChild(b)});var BTN_CSS=document.querySelector("style").textContent.split("/* ===== Copie par variante")[0].split("/* ===== Button base")[1];BTN_CSS="/* ===== Button base"+BTN_CSS;function standaloneBtnDoc(name,innerHtml){return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Button \u2014 `+name+`</title>
+<style>
+:root{--background:#fff;--foreground:#0a0a0a;--card:#fff;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#fff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--destructive:#dc2626;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+body{margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font);}
+`+BTN_CSS+`
+</style>
+</head>
+<body>
+`+innerHtml+`
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneBtnDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant bouton autonome en HTML/CSS/JS vanilla, sans dépendance, exposant les 6 variantes CVA d'un design system shadcn/reui (default plein, outline, secondary, ghost, destructive teinté, link souligné) croisées avec les 8 tailles (default, xs, sm, lg, icon, icon-xs, icon-sm, icon-lg) — soit 48 combinaisons pilotables via 2 sélecteurs sur un bouton témoin en direct, plus des cases à cocher pour basculer icône / chargement / désactivé. Ajoute les compositions notables vues dans les demos : bouton avec icône SVG inline en tête, état de chargement avec spinner tournant (animation CSS, respecte prefers-reduced-motion), bouton avec raccourci clavier affiché en <kbd>, état aria-invalid avec anneau rouge, bouton pleine largeur, bouton « copier le lien » avec feedback texte temporaire au clic, groupe de boutons icônes seules dans les 3 tailles icon, bouton lien texte simple, et bouton destructif avec icône de suppression. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

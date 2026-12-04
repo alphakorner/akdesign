@@ -1,0 +1,60 @@
+# AK DESIGN — COMPOSANT : Origami Fold Card
+# id : AlphaKorner/d3-origami
+# catégorie : d3
+# description : Carte en trois volets qui se déplie en accordéon 3D comme un origami, puis se replie au clic.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte origami dépliable 3D</title><style>:root{--ak-ori-bg:#0a0a0c;--ak-ori-w:clamp(96px,26vw,210px);--ak-ori-h:calc(var(--ak-ori-w) * 1.45);--ak-ori-paper:#f4efe6;--ak-ori-back:#7c5cff;--ak-ori-ink:#1b1830;--ak-ori-accent:#7c5cff;--ak-ori-ease:cubic-bezier(.7,0,.25,1);--ak-ori-dur:.9s}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(900px 560px at 50% 45%,#1c1834 0%,var(--ak-ori-bg) 68%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#eee}.ak-ori{display:grid;justify-items:center;gap:clamp(28px,6vh,56px);width:100%;overflow:clip;padding:40px 0}.ak-ori__stage{width:calc(var(--ak-ori-w) * 3);height:var(--ak-ori-h);perspective:1300px}.ak-ori__paper{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(24deg) rotateY(-22deg) translate(var(--ak-ori-w));transition:transform var(--ak-ori-dur) var(--ak-ori-ease)}.ak-ori.is-open .ak-ori__paper{transform:rotateX(14deg) rotateY(-8deg) translate(0);transition-delay:.15s}.ak-ori__panel{position:absolute;top:0;width:var(--ak-ori-w);height:var(--ak-ori-h);transform-style:preserve-3d;transition:transform var(--ak-ori-dur) var(--ak-ori-ease)}.ak-ori__panel--1{left:0}.ak-ori__panel--2,.ak-ori__panel--3{left:100%;transform-origin:left center}.ak-ori__panel--2{transform:rotateY(-176deg);transition-delay:.35s}.ak-ori__panel--3{transform:rotateY(-176deg);transition-delay:0s}.ak-ori.is-open .ak-ori__panel--2{transform:rotateY(0);transition-delay:0s}.ak-ori.is-open .ak-ori__panel--3{transform:rotateY(0);transition-delay:.4s}.ak-ori__face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:clamp(10px,2vw,20px);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(90deg,#0000000d,transparent 12%,transparent 88%,#0000000d),var(--ak-ori-paper);color:var(--ak-ori-ink)}.ak-ori__face--back{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#ffffff14 0 8px,transparent 8px 16px),linear-gradient(160deg,var(--ak-ori-back),#3b2a99)}.ak-ori__panel--1>.ak-ori__face--front{border-radius:12px 0 0 12px}.ak-ori__panel--3>.ak-ori__face{border-radius:0 12px 12px 0}.ak-ori__face--front:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(90deg,#1b18305c,#1b183000 70%);opacity:1;transition:opacity var(--ak-ori-dur) var(--ak-ori-ease)}.ak-ori.is-open .ak-ori__face--front:after{opacity:.25}.ak-ori__panel--1>.ak-ori__face--front:after{opacity:0}.ak-ori__k{font-size:clamp(8px,1.1vw,11px);letter-spacing:.25em;text-transform:uppercase;color:var(--ak-ori-accent);font-weight:700}.ak-ori__t{font-size:clamp(16px,3.2vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}.ak-ori__p{font-size:clamp(10px,1.35vw,13px);line-height:1.45;margin:0;color:#4a4663}.ak-ori__crane{width:62%;height:auto;align-self:center}.ak-ori__list{margin:0;padding:0;list-style:none;font-size:clamp(10px,1.35vw,13px);line-height:1.9;color:#3b3754}.ak-ori__list b{color:var(--ak-ori-ink)}.ak-ori__btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:99px;cursor:pointer;font:600 14px/1 inherit;color:#fff;background:#ffffff10;border:1px solid #ffffff2a;transition:background .25s,border-color .25s,transform .25s cubic-bezier(.22,1,.36,1)}.ak-ori__btn:hover{background:#ffffff1c;border-color:var(--ak-ori-accent);transform:translateY(-2px)}.ak-ori__btn:active{transform:scale(.96)}.ak-ori__btn:focus-visible{outline:2px solid var(--ak-ori-accent);outline-offset:3px}.ak-ori__btn svg{width:16px;height:16px;transition:transform .5s var(--ak-ori-ease)}.ak-ori.is-open .ak-ori__btn svg{transform:rotate(180deg)}@media(prefers-reduced-motion:reduce){.ak-ori__paper,.ak-ori__panel,.ak-ori__face--front:after{transition-duration:.01s!important;transition-delay:0s!important}}
+</style></head>
+<body>
+<!-- ===== Composant : carte origami ===== -->
+<div class="ak-ori">
+<div class="ak-ori__stage" id="akOriCard" aria-label="Carte pliée en trois volets">
+<div class="ak-ori__paper">
+<div class="ak-ori__panel ak-ori__panel--1">
+<div class="ak-ori__face ak-ori__face--front">
+<span class="ak-ori__k">Invitation</span>
+<svg class="ak-ori__crane" viewBox="0 0 64 48" aria-hidden="true"><path d="M2 30 26 22 32 4l6 18 24 8-22 4-8 12-8-12z" fill="#7c5cff"/><path d="M32 4l6 18-6 12-6-12z" fill="#22d3ee"/></svg>
+<h2 class="ak-ori__t">Le Pli</h2>
+</div>
+<div class="ak-ori__face ak-ori__face--back"></div>
+<div class="ak-ori__panel ak-ori__panel--2">
+<div class="ak-ori__face ak-ori__face--front">
+<span class="ak-ori__k">Programme</span>
+<ul class="ak-ori__list"><li><b>19h</b> Accueil</li><li><b>20h</b> Atelier</li><li><b>21h</b> Expo</li></ul>
+<p class="ak-ori__p">Papier, lumière et profondeur.</p>
+</div>
+<div class="ak-ori__face ak-ori__face--back"></div>
+<div class="ak-ori__panel ak-ori__panel--3">
+<div class="ak-ori__face ak-ori__face--front">
+<span class="ak-ori__k">Lieu</span>
+<h2 class="ak-ori__t" style="font-size:clamp(14px,2.4vw,22px)">Atelier<br>Nord</h2>
+<p class="ak-ori__p">Places limitées — réservez.</p>
+</div>
+<div class="ak-ori__face ak-ori__face--back"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="ak-ori__btn" type="button" aria-controls="akOriCard" aria-expanded="false">
+<span>Déplier</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+</div><script>(function(){var root=document.querySelector(".ak-ori");if(!root)return;var btn=root.querySelector(".ak-ori__btn"),txt=btn.querySelector("span");function set(open){root.classList.toggle("is-open",open),btn.setAttribute("aria-expanded",open?"true":"false"),txt.textContent=open?"Replier":"D\xE9plier"}btn.addEventListener("click",function(){set(!root.classList.contains("is-open"))}),setTimeout(function(){set(!0)},450)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une carte origami en 3 volets (largeur clamp(96px,26vw,210px), ratio 1,45) imbriqués (chaque volet enfant du précédent, charnière à gauche). Replié : volet 2 en rotateY(-176deg), volet 3 en rotateY(-176deg) (rouleau), papier recentré et incliné ; on voit le verso violet #7c5cff à rayures. Déplié : tout revient à 0 et le papier se pose en rotateX(14deg) rotateY(-8deg). Chaque volet a un recto papier #f4efe6 (texte #1b1830, accent violet) et un verso, backface-visibility hidden ; un ombrage de pli s'estompe à l'ouverture. Transitions .9s cubic-bezier(.7,0,.25,1), décalées (volet 2 puis 3 à l'ouverture, inverse à la fermeture). Ouverture auto 450ms après chargement ; bouton pilule « Déplier/Replier » avec aria-expanded et flèche qui pivote. Reduced-motion : instantané. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

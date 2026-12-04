@@ -1,0 +1,44 @@
+# AK DESIGN — COMPOSANT : Barre à rayures animées
+# id : AlphaKorner/prog-striped-gradient
+# catégorie : progression
+# description : Grosse barre dégradée rose-ambre à rayures diagonales mobiles, bulle de pourcentage qui suit la tête.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barre dégradée à rayures</title><style>:root{--ak-str-bg:#0a0a0b;--ak-str-card:rgba(255,255,255,.03);--ak-str-line:rgba(255,255,255,.08);--ak-str-text:#f5f3ff;--ak-str-muted:#8f8aa3;--ak-str-a:#f43f5e;--ak-str-b:#f59e0b;--ak-str-c:#facc15;--ak-str-h:22px;--ak-str-v:0;--ak-str-ease:cubic-bezier(.65,0,.35,1)}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px 16px;box-sizing:border-box;background:radial-gradient(700px 420px at 50% 20%,#2a1216 0%,transparent 62%),radial-gradient(600px 360px at 50% 110%,#231a06 0%,transparent 60%),var(--ak-str-bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ak-str-text);overflow-x:hidden}.ak-str,.ak-str *,.ak-str *:before,.ak-str *:after{box-sizing:border-box}.ak-str{width:min(600px,100%);padding:clamp(22px,4vw,34px);padding-top:clamp(26px,4vw,36px);border-radius:24px;background:var(--ak-str-card);border:1px solid var(--ak-str-line);box-shadow:0 40px 100px -40px #000000e6,inset 0 1px #ffffff0d}.ak-str__head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:44px}.ak-str__title{margin:0;font-size:clamp(18px,3vw,22px);font-weight:700}.ak-str__sub{margin:4px 0 0;font-size:13px;color:var(--ak-str-muted)}.ak-str__tag{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:#f59e0b1f;color:#fbbf24}.ak-str__bar{position:relative;height:var(--ak-str-h);border-radius:99px;background:#ffffff0f;box-shadow:inset 0 2px 4px #0000008c}.ak-str__fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--ak-str-v)*1%);min-width:var(--ak-str-h);border-radius:inherit;overflow:hidden;background:linear-gradient(90deg,var(--ak-str-a),var(--ak-str-b) 60%,var(--ak-str-c));box-shadow:0 0 24px -4px #f43f5eb3,inset 0 1px #ffffff59;transition:width 1.2s var(--ak-str-ease)}.ak-str__fill:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 10px,transparent 10px 20px);background-size:28.28px 100%;animation:ak-str-move .8s linear infinite}@keyframes ak-str-move{to{background-position:28.28px 0}}.ak-str__fill:after{content:"";position:absolute;left:6px;right:6px;top:3px;height:35%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.45),transparent)}.ak-str__bubble{position:absolute;bottom:calc(100% + 12px);left:calc(var(--ak-str-v)*1%);transform:translate(-50%);padding:5px 10px;border-radius:9px;background:#fff;color:#1a1016;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 8px 20px -6px #000000b3;transition:left 1.2s var(--ak-str-ease)}.ak-str__bubble:after{content:"";position:absolute;left:50%;top:100%;border:6px solid transparent;border-top-color:#fff;transform:translate(-50%)}.ak-str__scale{display:flex;justify-content:space-between;margin-top:10px;font-size:11px;color:var(--ak-str-muted);font-variant-numeric:tabular-nums}.ak-str__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}.ak-str__info{font-size:13px;color:var(--ak-str-muted)}.ak-str__info b{color:var(--ak-str-text)}.ak-str__btns{display:flex;gap:8px}.ak-str__btn{font:inherit;font-size:13.5px;font-weight:700;min-width:48px;padding:9px 14px;border-radius:11px;border:1px solid var(--ak-str-line);background:#ffffff0a;color:var(--ak-str-text);cursor:pointer;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,border-color .2s}.ak-str__btn:hover{background:#ffffff14;border-color:#ffffff2e}.ak-str__btn:active{transform:scale(.94)}.ak-str__btn:focus-visible{outline:2px solid var(--ak-str-b);outline-offset:3px}.ak-str__btn--main{border:0;background:linear-gradient(90deg,var(--ak-str-a),var(--ak-str-b));color:#fff;box-shadow:0 8px 22px -8px #f43f5ecc}.ak-str__btn--main:hover{filter:brightness(1.1);background:linear-gradient(90deg,var(--ak-str-a),var(--ak-str-b))}.ak-str.is-full .ak-str__fill{background:linear-gradient(90deg,#10b981,#34d399);box-shadow:0 0 24px -4px #10b981cc,inset 0 1px #ffffff59}.ak-str.is-full .ak-str__tag{background:#10b98124;color:#34d399}@media(prefers-reduced-motion:reduce){.ak-str__fill:before{animation:none}.ak-str__fill,.ak-str__bubble{transition:none}}
+</style></head>
+<body>
+<section class="ak-str" aria-labelledby="akStrT">
+<div class="ak-str__head">
+<div><h2 class="ak-str__title" id="akStrT">Migration des données</h2><p class="ak-str__sub">Serveur Orsay-02 → Cloud Brisa</p></div>
+<span class="ak-str__tag">En cours</span>
+</div>
+<div class="ak-str__bar" role="progressbar" aria-labelledby="akStrT" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<div class="ak-str__fill"></div>
+<span class="ak-str__bubble"><span class="ak-str__n">0</span> %</span>
+</div>
+<div class="ak-str__scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+<div class="ak-str__foot">
+<span class="ak-str__info"><b class="ak-str__files">0</b> / 1 240 fichiers transférés</span>
+<div class="ak-str__btns">
+<button class="ak-str__btn ak-str__minus" type="button" aria-label="Diminuer de 10 %">−10</button>
+<button class="ak-str__btn ak-str__plus" type="button" aria-label="Augmenter de 10 %">+10</button>
+<button class="ak-str__btn ak-str__btn--main ak-str__replay" type="button" aria-label="Rejouer la progression">Rejouer</button>
+</div>
+</div>
+</section><script>(function(){var root=document.querySelector(".ak-str"),bar=root.querySelector(".ak-str__bar"),n=root.querySelector(".ak-str__n"),files=root.querySelector(".ak-str__files"),tag=root.querySelector(".ak-str__tag"),val=0,shown=0,raf=null,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;function set(v){val=Math.max(0,Math.min(100,v)),root.style.setProperty("--ak-str-v",val),bar.setAttribute("aria-valuenow",val),root.classList.toggle("is-full",val===100),tag.textContent=val===100?"Termin\xE9":"En cours";var from=shown,t0=performance.now();cancelAnimationFrame(raf),(function step(t){var p=reduce?1:Math.min(1,(t-t0)/1200),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;shown=from+(val-from)*e,n.textContent=Math.round(shown),files.textContent=Math.round(shown*12.4).toLocaleString("fr-FR"),p<1&&(raf=requestAnimationFrame(step))})(t0)}root.querySelector(".ak-str__minus").addEventListener("click",function(){set(val-10)}),root.querySelector(".ak-str__plus").addEventListener("click",function(){set(val+10)}),root.querySelector(".ak-str__replay").addEventListener("click",function(){set(0),setTimeout(function(){set(68)},450)}),setTimeout(function(){set(68)},150)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une carte « Migration des données » (verre sombre) sur fond #0a0a0b. Barre de 22px arrondie ; remplissage dégradé #f43f5e→#f59e0b→#facc15 avec lueur rose, reflet blanc supérieur et rayures diagonales −45° blanches à 22 % (10px/10px) qui défilent en .8s linéaire. Largeur pilotée par la variable CSS --ak-str-v (0–100) en 1,2 s cubic-bezier(.65,0,.35,1). Bulle blanche avec flèche au-dessus de la tête affichant le % en chiffres tabulaires, qui suit la même transition ; compteur de fichiers synchronisé. Boutons −10, +10 et « Rejouer » (dégradé rose-ambre), hover éclairci, active scale .94, focus-visible ambre. À 100 % : barre verte #10b981→#34d399 et badge « Terminé ». role=progressbar. prefers-reduced-motion : rayures figées, sans transitions. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

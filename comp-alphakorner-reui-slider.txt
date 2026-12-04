@@ -1,0 +1,140 @@
+# AK DESIGN — COMPOSANT : Slider
+# id : AlphaKorner/reui-slider
+# catégorie : selecteurs
+# description : Curseur de plage à un ou plusieurs curseurs, horizontal/vertical, avec pas, graduations, bulle de valeur et dégradé de couleur.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReUI · Slider</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#18181b;--primary:#18181b;--primary-foreground:#fafafa;--secondary:#f4f4f5;--secondary-foreground:#18181b;--card:#ffffff;--radius:14px}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--muted:#27272a;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--secondary:#27272a;--secondary-foreground:#fafafa;--card:#141414}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--muted:#27272a;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--secondary:#27272a;--secondary-foreground:#fafafa;--card:#141414}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--foreground);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px;flex-wrap:wrap}h1{font-size:22px;font-weight:600;margin:0}.sub{color:var(--muted-foreground);font-size:14px;margin:4px 0 28px}button.theme-btn{border:1px solid var(--border);background:var(--secondary);color:var(--secondary-foreground);border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer}section{margin-bottom:40px}h2.section-title{font-size:15px;font-weight:600;margin:0 0 4px}p.section-desc{color:var(--muted-foreground);font-size:13px;margin:0 0 16px}.panel{border:1px solid var(--border);border-radius:var(--radius);background:var(--card);padding:28px}.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;border-top:1px solid var(--border);padding-top:18px;margin-top:20px}.control{display:flex;flex-direction:column;gap:6px}.control label{font-size:12px;font-weight:500;color:var(--muted-foreground)}select,input[type=number]{border:1px solid var(--input);border-radius:8px;background:var(--background);color:var(--foreground);padding:7px 10px;font-size:13px}.checkbox-row{display:flex;align-items:center;gap:6px;font-size:13px}label.field-label{font-size:13px;font-weight:500;display:block;margin-bottom:10px}.reui-slider{position:relative;width:100%;display:flex;align-items:center;height:20px;touch-action:none}.reui-slider[data-orientation=vertical]{width:20px;height:160px;flex-direction:column}.reui-slider[data-disabled=true]{opacity:.5;pointer-events:none}.reui-slider-track{position:relative;flex:1;height:4px;border-radius:99px;background:var(--muted);overflow:visible}.reui-slider[data-orientation=vertical] .reui-slider-track{width:4px;height:100%}.reui-slider-range{position:absolute;height:100%;border-radius:99px;background:var(--primary)}.reui-slider[data-orientation=vertical] .reui-slider-range{width:100%}.reui-slider-thumb{position:absolute;top:50%;width:16px;height:16px;border-radius:99px;background:var(--background);border:2px solid var(--primary);transform:translate(-50%,-50%);cursor:grab;box-shadow:0 1px 3px #00000026}.reui-slider[data-orientation=vertical] .reui-slider-thumb{left:50%;top:auto;transform:translate(-50%,50%)}.reui-slider-thumb:active{cursor:grabbing}.reui-slider-thumb:focus-visible{box-shadow:0 0 0 4px color-mix(in srgb,var(--ring) 25%,transparent)}.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}.demo-card{border:1px solid var(--border);border-radius:var(--radius);background:var(--card);padding:22px}.demo-card h3{font-size:12px;font-weight:600;margin:0 0 14px;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em}.value-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px}.value-badge{font-size:12px;font-weight:600;color:var(--secondary-foreground)}.ticks{display:flex;justify-content:space-between;padding:0 4px;margin-top:6px;color:var(--muted-foreground);font-size:11px;font-weight:500}.tooltip-slider{position:relative;padding-top:26px}.tooltip-bubble{position:absolute;top:0;transform:translate(-50%);background:var(--foreground);color:var(--background);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600;white-space:nowrap}.tooltip-bubble:after{content:"";position:absolute;bottom:-4px;left:50%;transform:translate(-50%) rotate(45deg);width:8px;height:8px;background:var(--foreground)}input.field-number{width:64px;border:1px solid var(--input);border-radius:8px;background:var(--background);color:var(--foreground);padding:6px 8px;font-size:13px;text-align:center}@media(prefers-reduced-motion:reduce){.reui-slider-thumb,.reui-slider-range{transition:none!important}}footer.note{margin-top:60px;font-size:12px;color:var(--muted-foreground);text-align:center}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+<div><h1>Slider</h1></div>
+<button class="theme-btn" id="themeToggle" type="button">Basculer le thème</button>
+</header>
+<p class="sub">Curseur de plage avec un ou plusieurs curseurs, orientations horizontale/verticale, pas configurable et état désactivé. Glisser-déposer natif souris + tactile, navigation clavier (flèches, Home/End).</p>
+<section>
+<h2 class="section-title">Playground</h2>
+<div class="panel">
+<div id="liveSlider"></div>
+<div class="controls">
+<div class="control">
+<label for="ctrlOrientation">orientation</label>
+<select id="ctrlOrientation"><option value="horizontal" selected>horizontal</option><option value="vertical">vertical</option></select>
+</div>
+<div class="control">
+<label for="ctrlThumbs">curseurs</label>
+<select id="ctrlThumbs"><option value="1" selected>1</option><option value="2">2 (plage)</option><option value="3">3</option></select>
+</div>
+<div class="control">
+<label for="ctrlStep">step</label>
+<input type="number" id="ctrlStep" value="1" min="1" max="25">
+</div>
+<div class="control">
+<label class="checkbox-row"><input type="checkbox" id="ctrlDisabled"> disabled</label>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2 class="section-title">Cas d'usage notables</h2>
+<p class="section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="demo-grid" id="cas-usage-grid">
+<div class="demo-card reui-variant-block" data-variant-name="Simple"><h3>Simple</h3>
+<div class="reui-variant-demo" style="width:100%;"><div id="d1"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Simple</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Désactivé"><h3>Désactivé</h3>
+<div class="reui-variant-demo" style="width:100%;"><div id="d2"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Désactivé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Multi-curseurs (3)"><h3>Multi-curseurs (3)</h3>
+<div class="reui-variant-demo" style="width:100%;"><div id="d3"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Multi-curseurs</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Vertical (simple + plage)">
+<h3>Vertical (simple + plage)</h3>
+<div class="reui-variant-demo" style="width:100%;"><div style="display:flex;gap:32px;justify-content:center;"><div id="d4a"></div><div id="d4b"></div></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Vertical</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Plage contrôlée">
+<h3>Plage contrôlée</h3>
+<div class="reui-variant-demo" style="width:100%;flex-direction:column;align-items:stretch;">
+<div class="value-row"><span class="field-label" style="margin:0;">Plage contrôlée</span><span class="value-badge" id="d5val">0.3 – 0.7</span></div>
+<div id="d5"></div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Plage contrôlée</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Plage simple"><h3>Plage simple</h3>
+<div class="reui-variant-demo" style="width:100%;"><div id="d6"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Plage simple</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Bulle de valeur">
+<h3>Bulle de valeur (input numérique)</h3>
+<div class="reui-variant-demo" style="width:100%;flex-direction:column;align-items:stretch;">
+<div class="value-row"><label class="field-label" style="margin:0;">Opacité</label><div style="display:flex;align-items:center;gap:6px;"><input type="number" class="field-number" id="d7input" value="50" min="0" max="100"><span style="font-size:12px;color:var(--muted-foreground);">%</span></div></div>
+<div id="d7"></div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Bulle de valeur</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Bulle flottante">
+<h3>Bulle flottante</h3>
+<div class="reui-variant-demo" style="width:100%;"><div class="tooltip-slider" id="d11wrap"><div id="d11"></div></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Bulle flottante</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Notation émoji">
+<h3>Notation émoji</h3>
+<div class="reui-variant-demo" style="width:100%;flex-direction:column;align-items:stretch;">
+<div style="display:flex;align-items:center;gap:12px;"><div id="d12" style="flex:1;"></div><span id="d12emoji" style="font-size:22px;">😐</span></div>
+<div style="text-align:center;font-size:12px;color:var(--muted-foreground);margin-top:6px;" id="d12label">Correct</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Notation émoji</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Graduations avec saut">
+<h3>Graduations avec saut</h3>
+<div class="reui-variant-demo" style="width:100%;flex-direction:column;align-items:stretch;">
+<label class="field-label">Durée (mois)</label>
+<div id="d10"></div>
+<div class="ticks" id="d10ticks"></div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Graduations</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Étiquettes min/mid/max">
+<h3>Étiquettes min/mid/max</h3>
+<div class="reui-variant-demo" style="width:100%;flex-direction:column;align-items:stretch;">
+<label class="field-label">Stockage</label>
+<div id="d9"></div>
+<div class="ticks"><span>5 Go</span><span>20 Go</span><span>35 Go</span></div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Étiquettes</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Dégradé (température)">
+<h3>Dégradé (température couleur)</h3>
+<div class="reui-variant-demo" style="width:100%;flex-direction:column;align-items:stretch;">
+<div class="value-row"><label class="field-label" style="margin:0;">Température</label><span class="value-badge" id="d8val">4500K · Neutre</span></div>
+<div style="height:8px;border-radius:99px;margin-bottom:8px;background:linear-gradient(to right,#ff8a2b,#ffd4a3,#fff5e6,#e8f0ff,#a3c9ff);"></div>
+<div id="d8"></div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Dégradé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</section>
+<footer class="note">@ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</footer>
+</div><script>(function(){"use strict";function clamp(v,min,max){return Math.max(min,Math.min(max,v))}function buildSlider(container,opts){opts=opts||{};var min=opts.min!=null?opts.min:0,max=opts.max!=null?opts.max:100,step=opts.step||1,orientation=opts.orientation||"horizontal",disabled=!!opts.disabled,values=(opts.values||[min]).slice(),onChange=opts.onChange;container.innerHTML="";var root2=document.createElement("div");root2.className="reui-slider",root2.setAttribute("data-orientation",orientation),root2.setAttribute("data-disabled",disabled?"true":"false"),opts.width&&(root2.style.width=opts.width),opts.height&&(root2.style.height=opts.height),container.appendChild(root2);var track=document.createElement("div");track.className="reui-slider-track",root2.appendChild(track);var range=document.createElement("div");range.className="reui-slider-range",track.appendChild(range);var thumbs=values.map(function(){var t=document.createElement("div");return t.className="reui-slider-thumb",t.tabIndex=disabled?-1:0,root2.appendChild(t),t});function pct(v){return(v-min)/(max-min)*100}function render(){var sorted=values.slice().sort(function(a,b){return a-b}),lo=values.length>1?Math.min.apply(null,values):min,hi=values.length>1?Math.max.apply(null,values):values[0];orientation==="horizontal"?(range.style.left=pct(values.length>1?lo:min)+"%",range.style.width=pct(values.length>1?hi:values[0])-pct(values.length>1?lo:min)+"%",thumbs.forEach(function(t,i2){t.style.left=pct(values[i2])+"%",t.style.top="50%"})):(range.style.bottom=pct(values.length>1?lo:min)+"%",range.style.height=pct(values.length>1?hi:values[0])-pct(values.length>1?lo:min)+"%",thumbs.forEach(function(t,i2){t.style.bottom=pct(values[i2])+"%",t.style.left="50%"}))}render();function setValue(idx,raw){var v=Math.round(raw/step)*step;v=clamp(v,min,max),values[idx]=v,render(),onChange&&onChange(values.slice())}return thumbs.forEach(function(thumb,idx){function posToValue(clientX,clientY){var rect=track.getBoundingClientRect(),ratio;return orientation==="horizontal"?ratio=(clientX-rect.left)/rect.width:ratio=1-(clientY-rect.top)/rect.height,ratio=clamp(ratio,0,1),min+ratio*(max-min)}function onDown(e){if(disabled)return;e.preventDefault(),thumb.focus();function move(ev){var clientX=ev.touches?ev.touches[0].clientX:ev.clientX,clientY=ev.touches?ev.touches[0].clientY:ev.clientY;setValue(idx,posToValue(clientX,clientY))}function up(){window.removeEventListener("mousemove",move),window.removeEventListener("mouseup",up),window.removeEventListener("touchmove",move),window.removeEventListener("touchend",up)}window.addEventListener("mousemove",move),window.addEventListener("mouseup",up),window.addEventListener("touchmove",move,{passive:!1}),window.addEventListener("touchend",up)}thumb.addEventListener("mousedown",onDown),thumb.addEventListener("touchstart",onDown,{passive:!1}),thumb.addEventListener("keydown",function(e){if(!disabled){var delta=0;if(e.key==="ArrowRight"||e.key==="ArrowUp")delta=step;else if(e.key==="ArrowLeft"||e.key==="ArrowDown")delta=-step;else if(e.key==="Home"){setValue(idx,min),e.preventDefault();return}else if(e.key==="End"){setValue(idx,max),e.preventDefault();return}delta&&(setValue(idx,values[idx]+delta),e.preventDefault())}})}),track.addEventListener("mousedown",function(e){if(!(disabled||e.target!==track)){var rect=track.getBoundingClientRect(),ratio=orientation==="horizontal"?(e.clientX-rect.left)/rect.width:1-(e.clientY-rect.top)/rect.height,val=min+clamp(ratio,0,1)*(max-min),nearest=0,best=1/0;values.forEach(function(v,i2){var d=Math.abs(v-val);d<best&&(best=d,nearest=i2)}),setValue(nearest,val),thumbs[nearest].dispatchEvent(new MouseEvent("mousedown",e))}}),{getValues:function(){return values.slice()},setValues:function(v){values=v.slice(),render()}}}var liveEl=document.getElementById("liveSlider"),ctrlOrientation=document.getElementById("ctrlOrientation"),ctrlThumbs=document.getElementById("ctrlThumbs"),ctrlStep=document.getElementById("ctrlStep"),ctrlDisabled=document.getElementById("ctrlDisabled");function rebuildLive(){var n=parseInt(ctrlThumbs.value,10),vals=n===1?[50]:n===2?[25,75]:[10,45,80];buildSlider(liveEl,{orientation:ctrlOrientation.value,values:vals,step:parseInt(ctrlStep.value,10)||1,disabled:ctrlDisabled.checked,width:ctrlOrientation.value==="horizontal"?"100%":"20px",height:ctrlOrientation.value==="vertical"?"180px":"20px"})}[ctrlOrientation,ctrlThumbs,ctrlStep,ctrlDisabled].forEach(function(el){el.addEventListener("change",rebuildLive),el.addEventListener("input",rebuildLive)}),rebuildLive(),buildSlider(document.getElementById("d1"),{values:[50]}),buildSlider(document.getElementById("d2"),{values:[50],disabled:!0}),buildSlider(document.getElementById("d3"),{values:[10,40,80],step:10}),buildSlider(document.getElementById("d4a"),{values:[50],orientation:"vertical",height:"140px",width:"20px"}),buildSlider(document.getElementById("d4b"),{values:[25,75],orientation:"vertical",height:"140px",width:"20px",step:5});var d5val=document.getElementById("d5val");buildSlider(document.getElementById("d5"),{values:[.3,.7],min:0,max:1,step:.1,onChange:function(v){d5val.textContent=v[0].toFixed(1)+" \u2013 "+v[1].toFixed(1)}}),buildSlider(document.getElementById("d6"),{values:[25,75],step:5});var d7input=document.getElementById("d7input"),d7=buildSlider(document.getElementById("d7"),{values:[50],onChange:function(v){d7input.value=v[0]}});d7input.addEventListener("input",function(){var v=Number(d7input.value);v>=0&&v<=100&&d7.setValues([v])});var tooltipEl=null;function ensureTooltip(){tooltipEl||(tooltipEl=document.createElement("div"),tooltipEl.className="tooltip-bubble",document.getElementById("d11wrap").appendChild(tooltipEl))}ensureTooltip();var d11=buildSlider(document.getElementById("d11"),{values:[50],onChange:function(v){tooltipEl.style.left=v[0]+"%",tooltipEl.textContent=v[0]+"%"}});tooltipEl.style.left="50%",tooltipEl.textContent="50%";var emojis=["\u{1F621}","\u{1F641}","\u{1F610}","\u{1F642}","\u{1F60D}"],labels=["Terrible","Mauvais","Correct","Bien","Excellent"],d12emoji=document.getElementById("d12emoji"),d12label=document.getElementById("d12label");buildSlider(document.getElementById("d12"),{values:[3],min:1,max:5,step:1,onChange:function(v){d12emoji.textContent=emojis[v[0]-1],d12label.textContent=labels[v[0]-1]}});for(var d10=buildSlider(document.getElementById("d10"),{values:[5],max:12}),d10ticks=document.getElementById("d10ticks"),i=0;i<=12;i+=2){var s=document.createElement("span");s.textContent=i,d10ticks.appendChild(s)}buildSlider(document.getElementById("d9"),{values:[15],min:5,max:35});var d8val=document.getElementById("d8val");function tempLabel(t){return t<=3e3?"Chaud":t<=4500?"Neutre":t<=5500?"Lumi\xE8re du jour":"Froid"}buildSlider(document.getElementById("d8"),{values:[4500],min:2700,max:6500,step:100,onChange:function(v){d8val.textContent=v[0]+"K \xB7 "+tempLabel(v[0])}});var root=document.documentElement,btn=document.getElementById("themeToggle");try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}btn.addEventListener("click",function(){var next=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn2){var block=btn2.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn2.textContent;btn2.textContent="\u2713 Copi\xE9 !",btn2.classList.add("copied"),setTimeout(function(){btn2.textContent=old,btn2.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

@@ -1,0 +1,124 @@
+# AK DESIGN — COMPOSANT : Bannière d'alerte
+# id : AlphaKorner/reui-alert
+# catégorie : notifications
+# description : Alerte à 6 variantes (default, destructive, info, success, warning, invert) avec icône, action et fermeture — sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReUI Alert — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#0a0a0a;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--success:#16a34a;--success-foreground:#ffffff;--warning:#ea580c;--warning-foreground:#ffffff;--info:#0891b2;--info-foreground:#ffffff;--destructive:#dc2626;--destructive-foreground:#ffffff;--focus:#7c3aed;--focus-foreground:#ffffff;--invert:#18181b;--invert-foreground:#fafafa;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--invert:#fafafa;--invert-foreground:#18181b}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--invert:#fafafa;--invert-foreground:#18181b}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:900px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;font-size:12.5px;font-weight:500;padding:6px 12px;cursor:pointer;border:1px solid var(--border);background:var(--background);color:var(--foreground)}.reui-btn.solid{background:var(--foreground);color:var(--background);border-color:var(--foreground)}.reui-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.reui-grid-2{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.cn-alert{position:relative;width:100%;font-size:13.5px;border:1px solid var(--border);border-radius:12px;padding:11px 14px;display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:start;background:var(--card);color:var(--card-foreground)}.cn-alert-icon{grid-row:1/3;display:flex;align-items:center;padding-top:2px}.cn-alert-icon svg{width:17px;height:17px;flex-shrink:0}.cn-alert-body{grid-column:2;display:flex;flex-direction:column;gap:2px;min-width:0}.cn-alert-title{font-weight:600;line-height:1.3}.cn-alert-description{color:var(--muted-foreground);font-size:12.5px}.cn-alert-variant-default .cn-alert-description{color:var(--muted-foreground)}.cn-alert-action{grid-column:3;grid-row:1/3;display:flex;align-items:center;gap:6px}.cn-alert-close{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted-foreground)}.cn-alert-close:hover{background:var(--muted);color:var(--foreground)}.cn-alert-variant-default{background:var(--card);border-color:var(--border)}.cn-alert-variant-default .cn-alert-icon{color:var(--foreground)}.cn-alert-variant-destructive{background:color-mix(in srgb,var(--destructive) 5%,var(--card));border-color:color-mix(in srgb,var(--destructive) 30%,transparent)}.cn-alert-variant-destructive .cn-alert-icon,.cn-alert-variant-destructive .cn-alert-title{color:var(--destructive)}.cn-alert-variant-info{background:color-mix(in srgb,var(--info) 5%,var(--card));border-color:color-mix(in srgb,var(--info) 30%,transparent)}.cn-alert-variant-info .cn-alert-icon,.cn-alert-variant-info .cn-alert-title{color:var(--info)}.cn-alert-variant-success{background:color-mix(in srgb,var(--success) 5%,var(--card));border-color:color-mix(in srgb,var(--success) 30%,transparent)}.cn-alert-variant-success .cn-alert-icon,.cn-alert-variant-success .cn-alert-title{color:var(--success)}.cn-alert-variant-warning{background:color-mix(in srgb,var(--warning) 6%,var(--card));border-color:color-mix(in srgb,var(--warning) 30%,transparent)}.cn-alert-variant-warning .cn-alert-icon,.cn-alert-variant-warning .cn-alert-title{color:var(--warning)}.cn-alert-variant-invert{background:var(--invert);color:var(--invert-foreground);border-color:var(--invert)}.cn-alert-variant-invert .cn-alert-icon{color:var(--invert-foreground)}.cn-alert-variant-invert .cn-alert-description{color:color-mix(in srgb,var(--invert-foreground) 70%,transparent)}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Alert</h1>
+<p>Port HTML/CSS/JS autonome de <code>reui/alert.tsx</code> — 6 variantes (default, destructive, info, success, warning, invert) combinables avec icône, action et fermeture.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur de variantes</h2>
+<div class="reui-controls">
+<div class="reui-control">
+<label>Variant</label>
+<select id="ctl-variant">
+<option value="default" selected>default</option>
+<option value="destructive">destructive</option>
+<option value="info">info</option>
+<option value="success">success</option>
+<option value="warning">warning</option>
+<option value="invert">invert</option>
+</select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-icon" checked> Icône</label>
+<label class="reui-control chk"><input type="checkbox" id="ctl-desc" checked> Description</label>
+<label class="reui-control chk"><input type="checkbox" id="ctl-action"> Action</label>
+<label class="reui-control chk"><input type="checkbox" id="ctl-close"> Fermeture</label>
+</div>
+<div class="reui-panel">
+<div class="cn-alert cn-alert-variant-default" id="live-alert">
+<div class="cn-alert-icon" id="live-icon"></div>
+<div class="cn-alert-body">
+<div class="cn-alert-title" id="live-title">Titre de l'alerte</div>
+<div class="cn-alert-description" id="live-desc">Description contextuelle expliquant la situation à l'utilisateur.</div>
+</div>
+<div class="cn-alert-action" id="live-action" style="display:none;"><button class="reui-btn">Action</button></div>
+<span class="cn-alert-close" id="live-close" style="display:none;">✕</span>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Les 6 variantes</h2>
+<div class="reui-panel" style="display:flex;flex-direction:column;gap:10px;" id="matrix-variants"></div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-2" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Avec action">
+<div class="reui-mini-label">Avec action</div>
+<div class="reui-variant-demo">
+<div class="cn-alert cn-alert-variant-info">
+<div class="cn-alert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
+<div class="cn-alert-body"><div class="cn-alert-title">Mise à jour disponible</div><div class="cn-alert-description">La version 2.4 corrige plusieurs bugs.</div></div>
+<div class="cn-alert-action"><button class="reui-btn solid">Mettre à jour</button></div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Avec action</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Dismissible (fermable)">
+<div class="reui-mini-label">Dismissible (fermable)</div>
+<div class="reui-variant-demo">
+<div class="cn-alert cn-alert-variant-warning" id="dismiss-alert">
+<div class="cn-alert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+<div class="cn-alert-body"><div class="cn-alert-title">Quota presque atteint</div><div class="cn-alert-description">Vous avez utilisé 92% de votre forfait.</div></div>
+<span class="cn-alert-close" onclick="this.closest('.cn-alert').style.display='none'">✕</span>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Dismissible</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Destructive sans icône, titre seul">
+<div class="reui-mini-label">Destructive sans icône, titre seul</div>
+<div class="reui-variant-demo">
+<div class="cn-alert cn-alert-variant-destructive">
+<div class="cn-alert-icon" style="display:none;"></div>
+<div class="cn-alert-body" style="grid-column:1/3;"><div class="cn-alert-title">Impossible de sauvegarder les modifications.</div></div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Destructive</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Invert (bannière sombre)">
+<div class="reui-mini-label">Invert (bannière sombre)</div>
+<div class="reui-variant-demo">
+<div class="cn-alert cn-alert-variant-invert">
+<div class="cn-alert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+<div class="cn-alert-body"><div class="cn-alert-title">Nouvelle fonctionnalité</div><div class="cn-alert-description">Découvrez les tableaux de bord personnalisés.</div></div>
+<div class="cn-alert-action"><button class="reui-btn" style="background:var(--invert-foreground);color:var(--invert);border-color:transparent;">Découvrir</button></div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Invert</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var VARIANTS=["default","destructive","info","success","warning","invert"],ICONS={default:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',destructive:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',success:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/>',warning:'<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/>',invert:'<path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>'},LABELS={default:"Information g\xE9n\xE9rale",destructive:"Une erreur est survenue",info:"Le saviez-vous ?",success:"Op\xE9ration r\xE9ussie",warning:"Attention requise",invert:"Message mis en avant"};function iconSvg(v){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+ICONS[v]+"</svg>"}var live=document.getElementById("live-alert");function render(){var v=document.getElementById("ctl-variant").value;live.className="cn-alert cn-alert-variant-"+v,document.getElementById("live-icon").style.display=document.getElementById("ctl-icon").checked?"flex":"none",document.getElementById("live-icon").innerHTML=iconSvg(v),document.getElementById("live-title").textContent=LABELS[v],document.getElementById("live-desc").style.display=document.getElementById("ctl-desc").checked?"block":"none",document.getElementById("live-action").style.display=document.getElementById("ctl-action").checked?"flex":"none",document.getElementById("live-close").style.display=document.getElementById("ctl-close").checked?"flex":"none"}["ctl-variant","ctl-icon","ctl-desc","ctl-action","ctl-close"].forEach(function(id){document.getElementById(id).addEventListener("change",render)}),render();var m=document.getElementById("matrix-variants");VARIANTS.forEach(function(v){var el=document.createElement("div");el.className="cn-alert cn-alert-variant-"+v,el.innerHTML='<div class="cn-alert-icon">'+iconSvg(v)+'</div><div class="cn-alert-body"><div class="cn-alert-title">variant="'+v+'"</div><div class="cn-alert-description">'+LABELS[v]+".</div></div>",m.appendChild(el)});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant d'alerte/bannière autonome (HTML/CSS/JS vanilla, sans dépendance) reprenant les 6 variantes sémantiques d'un design system shadcn/reui : default (neutre), destructive (rouge), info (cyan), success (vert), warning (orange) et invert (fond sombre plein). Chaque variante doit teinter la bordure, le fond léger et la couleur de l'icône/titre de façon cohérente. Le composant doit accepter : une icône SVG inline à gauche, un titre, une description optionnelle, une zone d'action (bouton) alignée à droite, et une croix de fermeture qui masque l'alerte au clic. Prévoit des exemples composés : alerte avec bouton d'action, alerte fermable (dismissible), alerte sans icône avec titre seul, et bannière invert avec bouton clair sur fond sombre. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

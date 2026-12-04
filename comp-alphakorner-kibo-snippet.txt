@@ -1,0 +1,139 @@
+# AK DESIGN — COMPOSANT : Extrait de code
+# id : AlphaKorner/kibo-snippet
+# catégorie : textes
+# description : Bloc de code à onglets multi-langage avec numéros de ligne, coloration syntaxique via tokenizer regex léger, et bouton copier avec confirmation "Copié !".
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snippet — Bibliothèque de composants</title><style>
+:root{
+  --background:#ffffff; --foreground:#0a0a0a;
+  --card:#ffffff; --card-foreground:#0a0a0a;
+  --muted:#f4f4f5; --muted-foreground:#71717a;
+  --border:#e4e4e7; --input:#e4e4e7; --ring:#2563eb;
+  --primary:#2563eb; --primary-foreground:#ffffff;
+  --secondary:#f1f5f9; --secondary-foreground:#0f172a;
+  --accent:#f4f4f5; --accent-foreground:#18181b;
+  --destructive:#dc2626;
+  --radius:0.65rem;
+  --font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --background:#0a0a0a; --foreground:#fafafa;
+    --card:#111113; --card-foreground:#fafafa;
+    --muted:#18181b; --muted-foreground:#a1a1aa;
+    --border:#27272a; --input:#27272a; --ring:#3b82f6;
+    --primary:#3b82f6; --primary-foreground:#0a0a0a;
+    --secondary:#27272a; --secondary-foreground:#fafafa;
+    --accent:#1f1f23; --accent-foreground:#fafafa;
+    --destructive:#f87171;
+  }
+}
+:root[data-theme="dark"]{
+  --background:#0a0a0a; --foreground:#fafafa;
+  --card:#111113; --card-foreground:#fafafa;
+  --muted:#18181b; --muted-foreground:#a1a1aa;
+  --border:#27272a; --input:#27272a; --ring:#3b82f6;
+  --primary:#3b82f6; --primary-foreground:#0a0a0a;
+  --secondary:#27272a; --secondary-foreground:#fafafa;
+  --accent:#1f1f23; --accent-foreground:#fafafa;
+  --destructive:#f87171;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px;}
+.reui-wrap{max-width:1040px;margin:0 auto;}
+.reui-page-header{margin-bottom:28px;}
+.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px;}
+.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px;}
+.reui-section{margin-bottom:40px;}
+.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px;}
+.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px;}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
+
+/* ===== Snippet (port de kibo-ui snippet) ===== */
+.kib-snip{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--card);}
+.kib-snip-header{display:flex;align-items:center;justify-content:space-between;background:var(--secondary);border-bottom:1px solid var(--border);padding:6px 6px 6px 4px;}
+.kib-snip-tabs{display:flex;gap:2px;}
+.kib-snip-tab{border:none;background:transparent;color:var(--muted-foreground);font-family:ui-monospace,monospace;font-size:12px;padding:6px 12px;border-radius:7px;cursor:pointer;font-family:var(--font);}
+.kib-snip-tab.is-active{background:var(--background);color:var(--foreground);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06);}
+.kib-snip-copy{display:inline-flex;align-items:center;gap:6px;border:none;background:transparent;color:var(--muted-foreground);cursor:pointer;padding:6px 10px;border-radius:7px;font-size:12px;font-family:var(--font);}
+.kib-snip-copy:hover{background:var(--background);color:var(--foreground);}
+.kib-snip-copy svg{width:14px;height:14px;}
+.kib-snip-body{position:relative;background:#0d1117;color:#c9d1d9;overflow-x:auto;}
+.kib-snip-code{display:grid;grid-template-columns:auto 1fr;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;padding:14px 0;}
+.kib-snip-lines{color:#525a64;text-align:right;padding:0 14px 0 16px;user-select:none;white-space:pre;}
+.kib-snip-tokens{padding:0 16px 0 8px;white-space:pre;}
+.kib-tok-kw{color:#ff7b72;}
+.kib-tok-str{color:#a5d6ff;}
+.kib-tok-com{color:#8b949e;font-style:italic;}
+.kib-tok-num{color:#79c0ff;}
+.kib-tok-fn{color:#d2a8ff;}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Snippet</h1>
+<p>Port HTML/CSS/JS autonome de <code>kibo-ui/snippet</code> — bloc de code à onglets (JS / CSS / Bash), numéros de ligne, coloration syntaxique via tokenizer regex léger, bouton copier avec confirmation.</p>
+</div>
+<div class="reui-section">
+<h2>Extrait multi-langage</h2>
+<p class="reui-section-desc">Changez d'onglet pour voir un autre langage ; le bouton copie le contenu de l'onglet actif.</p>
+<div class="kib-snip">
+<div class="kib-snip-header">
+<div class="kib-snip-tabs" id="kib-snip-tabs">
+<button class="kib-snip-tab is-active" data-lang="js">install.js</button>
+<button class="kib-snip-tab" data-lang="css">theme.css</button>
+<button class="kib-snip-tab" data-lang="bash">deploy.sh</button>
+</div>
+<button class="kib-snip-copy" id="kib-snip-copy">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="kib-snip-copy-icon"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+<span id="kib-snip-copy-label">Copier</span>
+</button>
+</div>
+<div class="kib-snip-body"><div class="kib-snip-code" id="kib-snip-code"></div></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var SNIPPETS={js:`function greet(name) {
+  // Salutation simple
+  const message = \`Bonjour, \${name} !\`;
+  console.log(message);
+  return message.length;
+}
+
+const total = greet("Brice") + 42;
+export default total;`,css:`:root {
+  --primary: #2563eb; /* bleu Alpha OS */
+  --radius: 0.65rem;
+}
+
+.btn {
+  background: var(--primary);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+}`,bash:`#!/usr/bin/env bash
+# D\xE9ploiement GitHub Pages
+set -e
+npm run build
+git add -A
+git commit -m "deploy: v1.0.3"
+git push origin main`},KEYWORDS=["function","const","let","var","return","export","default","import","from","if","else","for","while","class","new","this","typeof","null","true","false","set","echo"];function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function tokenize(code,lang){var lines=code.split(`
+`);return lines.map(function(line){var html=escapeHtml(line);return lang==="bash"?html=html.replace(/(#.*)$/,'<span class="kib-tok-com">$1</span>'):(html=html.replace(/(\/\/.*)$/,'<span class="kib-tok-com">$1</span>'),html=html.replace(/(\/\*[^]*?\*\/)/,'<span class="kib-tok-com">$1</span>')),html=html.replace(/(&quot;|&#39;|`)([^`&]*?)\1|('([^']*)')|(&quot;([^&]*?)&quot;)/g,function(m){return'<span class="kib-tok-str">'+m+"</span>"}),html=html.replace(/(&quot;[^&]*&quot;|'[^']*'|`[^`]*`)/g,function(m){return m.indexOf("<span")>-1?m:'<span class="kib-tok-str">'+m+"</span>"}),html=html.replace(/\b(\d+(\.\d+)?)\b/g,'<span class="kib-tok-num">$1</span>'),KEYWORDS.forEach(function(kw){var re=new RegExp("\\b("+kw+")\\b","g");html=html.replace(re,function(m,g1,offset,str){return'<span class="kib-tok-kw">'+g1+"</span>"})}),html=html.replace(/\b([a-zA-Z_][\w]*)(?=\()/g,function(m){return m.indexOf("<span")>-1?m:'<span class="kib-tok-fn">'+m+"</span>"}),html||"&nbsp;"})}var codeEl=document.getElementById("kib-snip-code"),currentLang="js";function render(lang){currentLang=lang;var raw=SNIPPETS[lang],lines=tokenize(raw,lang),lineNumbers=lines.map(function(_,i){return i+1}).join(`
+`);codeEl.innerHTML='<div class="kib-snip-lines">'+lineNumbers+'</div><div class="kib-snip-tokens">'+lines.join(`
+`)+"</div>"}document.querySelectorAll(".kib-snip-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".kib-snip-tab").forEach(function(t){t.classList.remove("is-active")}),tab.classList.add("is-active"),render(tab.getAttribute("data-lang"))})});var copyBtn=document.getElementById("kib-snip-copy"),copyLabel=document.getElementById("kib-snip-copy-label"),copyIcon=document.getElementById("kib-snip-copy-icon"),CHECK='<path d="M20 6 9 17l-5-5"/>',CLIP='<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>';copyBtn.addEventListener("click",function(){var text=SNIPPETS[currentLang];function done(){copyLabel.textContent="Copi\xE9 !",copyIcon.innerHTML=CHECK,setTimeout(function(){copyLabel.textContent="Copier",copyIcon.innerHTML=CLIP},1600)}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(done,done):done()}),render("js")})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant d'extrait de code autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/kibo-ui. Il doit présenter un en-tête avec des onglets permettant de basculer entre plusieurs langages/fichiers (par exemple JavaScript, CSS, Bash), et un bouton "Copier" à droite qui copie le contenu de l'onglet actif via navigator.clipboard.writeText et affiche une confirmation visuelle "Copié !" pendant quelques secondes avant de revenir à son état initial. Le corps affiche le code avec des numéros de ligne alignés dans une colonne dédiée, et une coloration syntaxique basique obtenue par un tokenizer regex simple qui distingue mots-clés, chaînes de caractères, commentaires et nombres, sur fond sombre façon terminal. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

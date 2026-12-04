@@ -1,0 +1,54 @@
+# AK DESIGN — COMPOSANT : Animated Collection
+# id : AlphaKorner/uselayouts-animated-collection
+# catégorie : galeries
+# description : Collection d'œuvres qui se transforme entre vue liste, vue cartes en grille, et vue pile compacte façon éventail de cartes.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Collection — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;display:flex;justify-content:center}@media(prefers-reduced-motion:reduce){*{transition-duration:.001ms!important;animation-duration:.001ms!important}}.usl-ac{width:100%;max-width:460px}.usl-ac-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}.usl-ac-top h3{margin:0;font-size:19px;font-weight:600}.usl-ac-count{font-size:12px;color:var(--muted-foreground);font-weight:500}.usl-ac-tabs{display:inline-flex;border-radius:999px;background:var(--muted);padding:4px;gap:2px;margin-bottom:16px}.usl-ac-tab{position:relative;display:flex;align-items:center;gap:6px;border:none;background:none;cursor:pointer;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:500;color:var(--muted-foreground);font-family:var(--font);transition:color .15s ease}.usl-ac-tab.active{color:var(--primary-foreground)}.usl-ac-tab .usl-ac-tab-bg{position:absolute;inset:0;border-radius:999px;background:var(--primary);z-index:-1;opacity:0;transition:opacity .2s ease}.usl-ac-tab.active .usl-ac-tab-bg{opacity:1}.usl-ac-tab svg{width:15px;height:15px;position:relative;z-index:1}.usl-ac-tab span.usl-ac-tab-label{position:relative;z-index:1}.usl-ac-hr{height:1px;background:var(--border);margin-bottom:16px}.usl-ac-items{position:relative;min-height:340px}.usl-ac-item{display:flex;align-items:center;gap:14px;transition:all .4s cubic-bezier(.34,1.3,.64,1)}.usl-ac-item.mode-list{width:100%;margin-bottom:10px}.usl-ac-item.mode-card{width:calc(50% - 8px);flex-direction:column;align-items:flex-start;display:inline-flex;margin:0 8px 16px 0;vertical-align:top}.usl-ac-grid{display:none}.usl-ac-items[data-view=card] .usl-ac-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.usl-ac-items[data-view=list] .usl-ac-list{display:flex;flex-direction:column;gap:12px}.usl-ac-items[data-view=pack] .usl-ac-pack{position:relative;height:300px;display:flex;align-items:center;justify-content:center}.usl-ac-thumb{position:relative;flex-shrink:0;overflow:hidden;background:var(--muted);border:1px solid rgba(0,0,0,.08);transition:all .4s cubic-bezier(.34,1.3,.64,1)}.usl-ac-item.mode-list .usl-ac-thumb{width:64px;height:64px;border-radius:16px}.usl-ac-item.mode-card .usl-ac-thumb{width:100%;aspect-ratio:1;border-radius:24px;box-shadow:0 8px 24px #00000014}.usl-ac-info h4{margin:0 0 2px;font-size:15px;font-weight:600}.usl-ac-info p{margin:0;font-size:12px;color:var(--muted-foreground)}.usl-ac-pack-card{position:absolute;width:208px;height:208px;border-radius:28px;overflow:hidden;border:1px solid rgba(0,0,0,.08);box-shadow:0 18px 40px #0000002e;transition:transform .4s cubic-bezier(.34,1.3,.64,1)}.usl-ac-pack-caption{position:absolute;left:0;right:0;bottom:4px;text-align:center}.usl-ac-pack-caption p{margin:0;font-size:13px;font-weight:500}.usl-ac-pack-caption span{font-size:11px;color:var(--muted-foreground)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Animated Collection</h1>
+<p>Collection d'œuvres qui se transforme entre vue liste, carte, et pile compacte.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Basculez entre les trois vues : les vignettes changent de taille et de forme en douceur (transitions CSS avec easing type ressort), et le texte s'estompe entre chaque disposition.</p>
+<div class="reui-panel">
+<div class="usl-ac">
+<div class="usl-ac-top">
+<h3>Ma collection</h3>
+<span class="usl-ac-count">2 œuvres</span>
+</div>
+<div class="usl-ac-tabs" role="tablist">
+<button class="usl-ac-tab active" data-view="list" type="button"><span class="usl-ac-tab-bg"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="usl-ac-tab-label">Liste</span></button>
+<button class="usl-ac-tab" data-view="card" type="button"><span class="usl-ac-tab-bg"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="usl-ac-tab-label">Cartes</span></button>
+<button class="usl-ac-tab" data-view="pack" type="button"><span class="usl-ac-tab-bg"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span class="usl-ac-tab-label">Pile</span></button>
+</div>
+<div class="usl-ac-hr"></div>
+<div class="usl-ac-items" id="usl-ac-items" data-view="list">
+<div class="usl-ac-list" id="usl-ac-list"></div>
+<div class="usl-ac-grid" id="usl-ac-grid"></div>
+<div class="usl-ac-pack" id="usl-ac-pack"></div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var ITEMS=[{title:"Horizons cin\xE9matiques",sub:"Photographie",num:"209",color:"linear-gradient(140deg,#7a8fa6,#2f3b47)"},{title:"R\xEAves abstraits",sub:"Art num\xE9rique",num:"808",color:"linear-gradient(140deg,#c98fae,#5e3350)"}],listWrap=document.getElementById("usl-ac-list"),gridWrap=document.getElementById("usl-ac-grid"),packWrap=document.getElementById("usl-ac-pack"),itemsRoot=document.getElementById("usl-ac-items");ITEMS.forEach(function(item){var listRow=document.createElement("div");listRow.className="usl-ac-item mode-list",listRow.innerHTML='<div class="usl-ac-thumb" style="background:'+item.color+'"></div><div class="usl-ac-info"><h4>'+item.title+"</h4><p>"+item.sub+" \xB7 "+item.num+"</p></div>",listWrap.appendChild(listRow);var cardCell=document.createElement("div");cardCell.className="usl-ac-item mode-card",cardCell.innerHTML='<div class="usl-ac-thumb" style="background:'+item.color+'"></div><div class="usl-ac-info"><h4>'+item.title+"</h4><p>"+item.sub+" \xB7 "+item.num+"</p></div>",gridWrap.appendChild(cardCell)});var packPoses=[{rotate:-11,x:-22,y:6},{rotate:9,x:24,y:-8}];ITEMS.forEach(function(item,i){var card=document.createElement("div");card.className="usl-ac-pack-card",card.style.zIndex=String(ITEMS.length-i),card.style.background=item.color;var pose=packPoses[i]||{rotate:0,x:0,y:0};card.style.transform="translate("+pose.x+"px,"+pose.y+"px) rotate("+pose.rotate+"deg)",packWrap.appendChild(card)});var packCaption=document.createElement("div");packCaption.className="usl-ac-pack-caption",packCaption.style.top="230px",packCaption.innerHTML="<p>"+ITEMS.map(function(i){return i.title}).join(" \xB7 ")+"</p><span>"+ITEMS.length+" pi\xE8ces</span>",packWrap.appendChild(packCaption),document.querySelectorAll(".usl-ac-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".usl-ac-tab").forEach(function(t){t.classList.remove("active")}),tab.classList.add("active"),itemsRoot.setAttribute("data-view",tab.getAttribute("data-view"))})})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un sélecteur à onglets pilule (Liste / Cartes / Pile) au-dessus d'une collection de deux éléments illustrés. En vue Liste, chaque élément est une ligne horizontale avec une vignette carrée à coins arrondis et un titre/sous-titre à côté. En vue Cartes, les mêmes éléments passent en grille 2 colonnes avec de grandes vignettes carrées et le texte en dessous. En vue Pile, les vignettes deviennent de grandes cartes carrées empilées avec une légère rotation et un décalage chacune (façon éventail), le texte disparaît et une légende commune apparaît en bas (titres concaténés + nombre de pièces). Chaque changement de vue anime la taille, la forme et la position des vignettes avec une transition CSS de type ressort (cubic-bezier avec léger dépassement), et le texte associé s'estompe en fondu + flou lors de l'apparition/disparition selon la vue. L'onglet actif est mis en évidence par une pastille de fond qui se déplace. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

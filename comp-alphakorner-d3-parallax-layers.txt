@@ -1,0 +1,52 @@
+# AK DESIGN — COMPOSANT : Parallax Depth Layers
+# id : AlphaKorner/d3-parallax-layers
+# catégorie : d3
+# description : Paysage en 6 calques SVG qui glissent à des vitesses différentes selon la souris, avec dérive au repos.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Couches en parallaxe de profondeur</title><style>:root{--ak-plx-bg:#0a0a0c;--ak-plx-c1:#7c5cff;--ak-plx-c2:#22d3ee;--ak-plx-c3:#f472b6;--ak-plx-ink:#f4f4f6;--ak-plx-w:min(88vw,760px);--ak-plx-ease:cubic-bezier(.22,1,.36,1)}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(1200px 700px at 50% 20%,#17151f 0%,var(--ak-plx-bg) 60%) fixed;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ak-plx-ink)}.ak-plx{--ak-plx-x:0;--ak-plx-y:0;position:relative;width:var(--ak-plx-w);aspect-ratio:16/10;perspective:900px;border-radius:28px;outline:none}.ak-plx:focus-visible{box-shadow:0 0 0 3px var(--ak-plx-c2)}.ak-plx__frame{position:absolute;inset:0;border-radius:inherit;overflow:hidden;transform-style:preserve-3d;transform:rotateX(calc(var(--ak-plx-y) * -6deg)) rotateY(calc(var(--ak-plx-x) * 8deg));background:linear-gradient(180deg,#141226,#1b1537 45%,#2a1640);box-shadow:0 40px 90px -30px #000,0 0 0 1px #ffffff14 inset}.ak-plx__layer{position:absolute;inset:-8%;pointer-events:none;transform:translate3d(calc(var(--ak-plx-x) * var(--d) * -1px),calc(var(--ak-plx-y) * var(--d) * -1px),0);will-change:transform}.ak-plx__layer svg{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block}.ak-plx__stars{background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff9,transparent 60%),radial-gradient(1px 1px at 28% 42%,#fff8,transparent 60%),radial-gradient(1.5px 1.5px at 47% 12%,#fffa,transparent 60%),radial-gradient(1px 1px at 66% 30%,#fff7,transparent 60%),radial-gradient(1.5px 1.5px at 83% 16%,#fff9,transparent 60%),radial-gradient(1px 1px at 91% 44%,#fff6,transparent 60%),radial-gradient(1px 1px at 8% 50%,#fff6,transparent 60%),radial-gradient(1px 1px at 58% 52%,#fff5,transparent 60%)}.ak-plx__sun{position:absolute;left:70%;top:30%;width:17%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe6f3 0%,var(--ak-plx-c3) 35%,var(--ak-plx-c1) 75%);box-shadow:0 0 80px 20px #f472b655,0 0 180px 60px #7c5cff33}.ak-plx__title{position:absolute;left:0;right:0;top:14%;text-align:center;pointer-events:none;transform:translate3d(calc(var(--ak-plx-x) * 34px),calc(var(--ak-plx-y) * 22px),60px)}.ak-plx__title small{display:block;font-size:clamp(10px,1.4vw,13px);letter-spacing:.35em;text-transform:uppercase;color:var(--ak-plx-c2);opacity:.9}.ak-plx__title strong{display:block;margin-top:.25em;font-size:clamp(28px,6.4vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;background:linear-gradient(180deg,#fff 20%,#c9c2ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 24px #0009)}.ak-plx__haze{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#0a0a0ccc 0%,transparent 35%),radial-gradient(120% 90% at 50% 40%,transparent 55%,#0008 100%)}.ak-plx__hint{position:absolute;left:50%;bottom:14px;transform:translate(-50%);font-size:12px;letter-spacing:.08em;color:#fff9;padding:6px 12px;border-radius:99px;background:#ffffff10;border:1px solid #ffffff1c;backdrop-filter:blur(6px);white-space:nowrap}@media(prefers-reduced-motion:reduce){.ak-plx__frame,.ak-plx__layer,.ak-plx__title{transform:none!important}}
+</style></head>
+<body>
+<!-- ===== Composant : couches en parallaxe ===== -->
+<div class="ak-plx" tabindex="0" role="img" aria-label="Paysage en couches qui réagissent en profondeur au mouvement de la souris">
+<div class="ak-plx__frame">
+<div class="ak-plx__layer ak-plx__stars" style="--d:6"></div>
+<div class="ak-plx__layer" style="--d:12"><div class="ak-plx__sun"></div></div>
+<!-- Montagnes lointaines -->
+<div class="ak-plx__layer" style="--d:20">
+<svg viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#3b2a6b" d="M0 300V170l90-60 80 50 110-95 120 90 90-55 100 70 110-80 100 60v140z"/></svg>
+</div>
+<div class="ak-plx__layer" style="--d:34">
+<svg viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#2a1d52" d="M0 300V210l70-30 90 45 120-80 100 70 80-40 120 60 90-50 130 55v120z"/></svg>
+</div>
+<div class="ak-plx__title"><small>Profondeur · Calques</small><strong>Dimension</strong></div>
+<!-- Collines proches -->
+<div class="ak-plx__layer" style="--d:52">
+<svg viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="akPlxG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1438"/><stop offset="1" stop-color="#0e0b1c"/></linearGradient></defs>
+<path fill="url(#akPlxG)" d="M0 300V240c80-40 160-40 240-10s170 40 260 0 200-45 300-5v75z"/>
+</svg>
+</div>
+<div class="ak-plx__layer" style="--d:78">
+<svg viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#07060d" d="M0 300V268c120-26 230-20 330 4s250 22 470-12v40z"/></svg>
+</div>
+<div class="ak-plx__haze"></div>
+<span class="ak-plx__hint">Bougez la souris · 6 couches</span>
+</div>
+</div><script>(function(){var el=document.querySelector(".ak-plx");if(!el)return;var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce)return;var tx=0,ty=0,x=0,y=0,last=-1e9;function onMove(e){var r=el.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)),ty=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1)),last=performance.now()}window.addEventListener("pointermove",onMove,{passive:!0});function tick(t){t-last>2500&&(tx=Math.sin(t/2200)*.7,ty=Math.cos(t/2900)*.45),x+=(tx-x)*.07,y+=(ty-y)*.07,el.style.setProperty("--ak-plx-x",x.toFixed(4)),el.style.setProperty("--ak-plx-y",y.toFixed(4)),requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une scène 16/10 (largeur min(88vw,760px), rayon 28px) en perspective 900px composée de 6 calques superposés : étoiles, astre dégradé rose #f472b6 → violet #7c5cff avec halo, deux chaînes de montagnes SVG (#3b2a6b, #2a1d52), collines proches et premier plan quasi noir. Chaque calque a une profondeur --d (6 à 78 px) et se translate à l'opposé du pointeur ; le cadre pivote légèrement (±6° X, ±8° Y) et le titre « Dimension » en dégradé blanc → lavande flotte en translateZ(60px). Mouvement lissé par lerp 0,07 en requestAnimationFrame ; après 2,5 s sans souris, orbite automatique sinusoïdale. Fond #0a0a0c, vignette, pastille d'aide en verre dépoli. Focus-visible cyan #22d3ee, role=img + aria-label, prefers-reduced-motion : tout figé. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

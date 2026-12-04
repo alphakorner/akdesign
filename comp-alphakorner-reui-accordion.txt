@@ -1,0 +1,110 @@
+# AK DESIGN — COMPOSANT : Accordéon FAQ
+# id : AlphaKorner/reui-accordion
+# catégorie : onglets
+# description : Accordéon interactif (mode single/multiple, icône chevron ou plus/minus, item désactivé, imbrication avatar+badge) — sans dépendance.
+# dépendances CDN : https://i.pravatar.cc/64?img=12, https://i.pravatar.cc/64?img=45
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReUI Accordion — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--accent:#f4f4f5;--success:#16a34a;--success-light:#dcfce7;--success-light-fg:#166534;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--accent:#1f1f23;--success-light:#052e16;--success-light-fg:#4ade80}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--accent:#1f1f23;--success-light:#052e16;--success-light-fg:#4ade80}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:760px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.cn-accordion{display:flex;width:100%;flex-direction:column}.cn-accordion.bordered{border:1px solid var(--border);border-radius:12px;overflow:hidden}.cn-accordion-item{border-bottom:1px solid var(--border)}.cn-accordion-item:last-child{border-bottom:none}.cn-accordion-item[data-disabled=true]{opacity:.5}.cn-accordion-trigger{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:none;border:none;text-align:left;padding:14px 4px;font-size:13.5px;font-weight:500;color:var(--foreground);cursor:pointer}.cn-accordion.bordered .cn-accordion-trigger{padding:14px 16px}.cn-accordion-item[data-disabled=true] .cn-accordion-trigger{cursor:not-allowed}.cn-accordion-trigger:hover{text-decoration:underline}.cn-accordion-trigger-icon{flex-shrink:0;color:var(--muted-foreground);transition:transform .18s;width:15px;height:15px}.cn-accordion-item[data-open=true] .icon-chevron{transform:rotate(180deg)}.icon-plus,.icon-minus,.cn-accordion.icon-plusminus .icon-chevron{display:none}.cn-accordion.icon-plusminus .icon-plus{display:inline-flex}.cn-accordion.icon-plusminus .cn-accordion-item[data-open=true] .icon-plus{display:none}.cn-accordion.icon-plusminus .cn-accordion-item[data-open=true] .icon-minus{display:inline-flex}.cn-accordion-content{overflow:hidden;height:0;transition:height .2s ease}.cn-accordion-content-inner{padding:0 4px 14px;font-size:13px;color:var(--muted-foreground)}.cn-accordion.bordered .cn-accordion-content-inner{padding:0 16px 14px}.acc-avatar{width:32px;height:32px;border-radius:999px;object-fit:cover;flex-shrink:0}.acc-badge{display:inline-flex;align-items:center;border-radius:999px;font-size:10.5px;font-weight:600;padding:2px 8px;background:var(--muted);color:var(--muted-foreground)}.acc-badge.success{background:var(--success-light);color:var(--success-light-fg)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Accordion</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/accordion.tsx</code> — ouverture/fermeture animée, mode simple/multiple, icône chevron ou plus/minus, item désactivé, navigation clavier (↑/↓/Home/End).</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur (FAQ interactive)</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Mode</label>
+<select id="ctl-mode"><option value="single" selected>single (un seul ouvert)</option><option value="multiple">multiple</option></select>
+</div>
+<div class="reui-control"><label>Icône</label>
+<select id="ctl-icon"><option value="chevron" selected>chevron</option><option value="plusminus">plus / minus</option></select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-border" checked> Bordure / carte</label>
+</div>
+<div class="reui-panel">
+<div class="cn-accordion bordered" id="live-accordion" role="region">
+<div class="cn-accordion-item" data-open="true">
+<button class="cn-accordion-trigger" aria-expanded="true">
+<span>Sécurité des données</span>
+<span class="cn-accordion-trigger-icon icon-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+<span class="cn-accordion-trigger-icon icon-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+<span class="cn-accordion-trigger-icon icon-minus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></span>
+</button>
+<div class="cn-accordion-content"><div class="cn-accordion-content-inner">Chiffrement AES-256 au repos et en transit pour protéger vos données sensibles.</div></div>
+</div>
+<div class="cn-accordion-item" data-open="false">
+<button class="cn-accordion-trigger" aria-expanded="false">
+<span>Intégration API</span>
+<span class="cn-accordion-trigger-icon icon-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+<span class="cn-accordion-trigger-icon icon-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+<span class="cn-accordion-trigger-icon icon-minus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></span>
+</button>
+<div class="cn-accordion-content"><div class="cn-accordion-content-inner">Connectez vos outils via notre API REST et nos connecteurs prêts à l'emploi.</div></div>
+</div>
+<div class="cn-accordion-item" data-open="false" data-disabled="true">
+<button class="cn-accordion-trigger" aria-expanded="false" disabled>
+<span>Fonctionnalité premium (verrouillée)</span>
+<span class="cn-accordion-trigger-icon icon-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+</button>
+<div class="cn-accordion-content"><div class="cn-accordion-content-inner">Passez à un forfait supérieur pour débloquer ce contenu.</div></div>
+</div>
+<div class="cn-accordion-item" data-open="false">
+<button class="cn-accordion-trigger" aria-expanded="false">
+<span>Collaboration d'équipe</span>
+<span class="cn-accordion-trigger-icon icon-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+<span class="cn-accordion-trigger-icon icon-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+<span class="cn-accordion-trigger-icon icon-minus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></span>
+</button>
+<div class="cn-accordion-content"><div class="cn-accordion-content-inner">Invitez des membres, attribuez des rôles, travaillez en temps réel.</div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notable — liste de membres (avatar + badge dans l'en-tête)</h2>
+<div class="reui-panel">
+<div class="cn-accordion" id="team-accordion">
+<div class="cn-accordion-item" style="border:none;" data-open="true">
+<button class="cn-accordion-trigger" aria-expanded="true" style="align-items:center;">
+<span style="display:flex;align-items:center;gap:10px;">
+<img class="acc-avatar" src="https://i.pravatar.cc/64?img=12" alt="">
+<span style="font-weight:600;">Alex Johnson</span>
+<span class="acc-badge success">Admin</span>
+</span>
+<span class="cn-accordion-trigger-icon icon-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+</button>
+<div class="cn-accordion-content"><div class="cn-accordion-content-inner" style="padding-left:42px;">Accès administratif complet : facturation, utilisateurs, sécurité.</div></div>
+</div>
+<div class="cn-accordion-item" style="border:none;" data-open="false">
+<button class="cn-accordion-trigger" aria-expanded="false" style="align-items:center;">
+<span style="display:flex;align-items:center;gap:10px;">
+<img class="acc-avatar" src="https://i.pravatar.cc/64?img=45" alt="">
+<span style="font-weight:600;">Sarah Chen</span>
+<span class="acc-badge">Lecture seule</span>
+</span>
+<span class="cn-accordion-trigger-icon icon-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+</button>
+<div class="cn-accordion-content"><div class="cn-accordion-content-inner" style="padding-left:42px;">Accès en lecture seule aux projets et rapports.</div></div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";function initAccordion(root){var items=Array.prototype.slice.call(root.querySelectorAll(".cn-accordion-item"));function setOpen(item,open){item.setAttribute("data-open",open?"true":"false");var btn=item.querySelector(".cn-accordion-trigger");btn.setAttribute("aria-expanded",open?"true":"false");var content=item.querySelector(".cn-accordion-content"),inner=content.querySelector(".cn-accordion-content-inner");content.style.height=open?inner.scrollHeight+"px":"0px"}items.forEach(function(item){var btn=item.querySelector(".cn-accordion-trigger");btn.disabled||(btn.addEventListener("click",function(){var isOpen=item.getAttribute("data-open")==="true",mode=root.getAttribute("data-mode")||"single";mode==="single"&&!isOpen&&items.forEach(function(other){other!==item&&setOpen(other,!1)}),setOpen(item,!isOpen)}),btn.addEventListener("keydown",function(e){var idx=items.indexOf(item);if(e.key==="ArrowDown"){e.preventDefault();var n=items[(idx+1)%items.length];n.querySelector(".cn-accordion-trigger").focus()}if(e.key==="ArrowUp"){e.preventDefault();var p=items[(idx-1+items.length)%items.length];p.querySelector(".cn-accordion-trigger").focus()}e.key==="Home"&&(e.preventDefault(),items[0].querySelector(".cn-accordion-trigger").focus()),e.key==="End"&&(e.preventDefault(),items[items.length-1].querySelector(".cn-accordion-trigger").focus())}),setOpen(item,item.getAttribute("data-open")==="true"))})}var live=document.getElementById("live-accordion");live.setAttribute("data-mode","single"),initAccordion(live),initAccordion(document.getElementById("team-accordion")),document.getElementById("ctl-mode").addEventListener("change",function(){live.setAttribute("data-mode",this.value)}),document.getElementById("ctl-icon").addEventListener("change",function(){live.classList.toggle("icon-plusminus",this.value==="plusminus")}),document.getElementById("ctl-border").addEventListener("change",function(){live.classList.toggle("bordered",this.checked),live.querySelectorAll(".cn-accordion-content").forEach(function(c){var inner=c.querySelector(".cn-accordion-content-inner"),item=c.closest(".cn-accordion-item");item.getAttribute("data-open")==="true"&&(c.style.height=inner.scrollHeight+"px")})}),window.addEventListener("resize",function(){document.querySelectorAll(".cn-accordion-item[data-open='true']").forEach(function(item){var content=item.querySelector(".cn-accordion-content");content.style.height=content.querySelector(".cn-accordion-content-inner").scrollHeight+"px"})})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant accordéon autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/reui. Il doit gérer : un mode d'ouverture single (un seul panneau ouvert) ou multiple, une icône de bascule au choix (chevron qui tourne de 180° ou icône plus/minus qui s'échange), l'ouverture/fermeture animée en hauteur (transition sur max-height calculée depuis scrollHeight, pas de saut), la navigation clavier (flèches haut/bas, Home, End) entre les en-têtes, un état désactivé par item (aria-disabled, pointer-events none, opacité réduite), et une variante bordée en carte avec séparateurs internes. Prévoit aussi une composition avec avatar + badge de rôle dans l'en-tête d'un item (cas d'usage liste de membres). Respecte l'accessibilité (aria-expanded, role region, focus visible) et prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

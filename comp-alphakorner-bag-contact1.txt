@@ -1,0 +1,70 @@
+# AK DESIGN — COMPOSANT : Carte de réservation double panneau
+# id : AlphaKorner/bag-contact1
+# catégorie : formulaires
+# description : Carte de prise de rendez-vous en deux panneaux : résumé de session sombre à gauche, formulaire clair à droite avec choix radio animés.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Carte de réservation double panneau</title><style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#18181b;font-family:Inter,system-ui,sans-serif}.bag-section{display:flex;min-height:100vh;width:100%;align-items:center;justify-content:center;padding:32px 16px}.bag-card{display:grid;grid-template-columns:1fr;width:100%;max-width:900px;overflow:hidden;border-radius:16px;border:1px solid #e4e4e7;background:#000;box-shadow:0 25px 50px -12px #0000001a;opacity:0;transform:translateY(24px) scale(.98);animation:bagCardIn .5s ease-out forwards}@media(min-width:768px){.bag-card{grid-template-columns:.85fr 1.15fr}}.bag-left{display:flex;height:100%;flex-direction:column;gap:20px;background:#09090b;padding:20px}@media(min-width:640px){.bag-left{gap:24px;padding:28px}}.bag-item{opacity:0;transform:translateY(10px);animation:bagItemIn .35s ease-out forwards}.bag-logo-circle{display:flex;height:36px;width:36px;align-items:center;justify-content:center;border-radius:50%;background:#18181b;box-shadow:inset 0 0 0 1px #27272a}.bag-logo-circle svg{width:18px;height:18px;color:#fff}.bag-brand p{font-size:.75rem;color:#a1a1aa;margin:0 0 4px}.bag-brand h2{font-size:1rem;font-weight:600;letter-spacing:-.02em;color:#fff;margin:0}@media(min-width:640px){.bag-brand h2{font-size:1.125rem}}.bag-details{display:flex;flex-direction:column;gap:14px}.bag-detail{display:flex;align-items:center;gap:12px;font-size:.75rem;color:#a1a1aa}.bag-detail svg{width:16px;height:16px;flex-shrink:0;color:#71717a}.bag-set-btn{margin-top:auto;width:100%;border-radius:8px;border:1px solid #27272a;background:#18181b;padding:10px;font-size:.75rem;font-weight:500;color:#fff;cursor:pointer;transition:background .2s,transform .15s}.bag-set-btn:hover{background:#27272a;transform:translateY(-1px)}.bag-right{display:flex;flex-direction:column;gap:16px;background:#fff;padding:20px;margin:6px;border-radius:8px;opacity:0;animation:bagFadeIn .4s .2s ease-out forwards}@media(min-width:640px){.bag-right{padding:28px;margin:8px}}.bag-form-head{display:flex;align-items:center;justify-content:space-between}.bag-form-head h3{font-size:.875rem;font-weight:600;color:#18181b;margin:0}.bag-close-btn{border-radius:999px;padding:4px;color:#a1a1aa;background:none;border:none;cursor:pointer;transition:background .2s,color .2s;display:flex}.bag-close-btn:hover{background:#f4f4f5;color:#18181b}.bag-close-btn svg{width:16px;height:16px}.bag-field{display:flex;flex-direction:column;gap:6px}.bag-field span{font-size:.75rem;font-weight:500;color:#3f3f46}.bag-field input,.bag-field textarea{width:100%;border-radius:8px;border:1px solid #e4e4e7;background:#fafafa;padding:10px 12px;font-size:.75rem;color:#18181b;outline:none;transition:border-color .2s,box-shadow .2s;font-family:inherit}.bag-field input::placeholder,.bag-field textarea::placeholder{color:#a1a1aa}.bag-field input:focus,.bag-field textarea:focus{border-color:#a1a1aa;box-shadow:0 0 0 3px #f4f4f5}.bag-textarea-wrap{position:relative}.bag-textarea-wrap textarea{resize:none;height:70px;padding-bottom:20px}.bag-char-count{position:absolute;bottom:6px;right:10px;font-size:.625rem;color:#a1a1aa;pointer-events:none}.bag-fieldset{display:flex;flex-direction:column;gap:8px;border:none;padding:0;margin:0}.bag-fieldset legend{font-size:.75rem;font-weight:500;color:#3f3f46;margin-bottom:4px;padding:0}.bag-radio-label{display:flex;align-items:center;gap:10px;cursor:pointer}.bag-radio-dot{display:flex;height:14px;width:14px;flex-shrink:0;align-items:center;justify-content:center;border-radius:50%;border:1px solid #d4d4d8;transition:border-color .2s}.bag-radio-dot.checked{border-color:#18181b}.bag-radio-dot .bag-inner-dot{height:6px;width:6px;border-radius:50%;background:#18181b;display:none}.bag-radio-dot.checked .bag-inner-dot{display:block}.bag-radio-label span.bag-radio-text{font-size:.75rem;color:#3f3f46}.bag-legal{font-size:.6875rem;line-height:1.6;color:#71717a;margin:0}.bag-legal a{color:#3f3f46;text-decoration:underline;text-underline-offset:2px}.bag-legal a:hover{color:#18181b}.bag-footer{display:flex;flex-direction:column;gap:12px;border-top:1px solid #e4e4e7;padding-top:16px}@media(min-width:640px){.bag-footer{flex-direction:row;align-items:center;justify-content:space-between;gap:16px}}.bag-footer-note{font-size:.6875rem;color:#71717a}.bag-footer-actions{display:flex;align-items:center;gap:10px}.bag-btn{border-radius:8px;padding:8px 16px;font-size:.75rem;font-weight:500;cursor:pointer;transition:background .2s,transform .15s;border:1px solid transparent}.bag-btn-reset{width:100%;border-color:#e4e4e7;color:#3f3f46;background:#fff}.bag-btn-reset:hover{background:#f4f4f5}.bag-btn-submit{width:100%;background:#18181b;color:#fff}.bag-btn-submit:hover{background:#27272a;transform:translateY(-1px)}@media(min-width:640px){.bag-btn-reset,.bag-btn-submit{width:auto}}@keyframes bagCardIn{to{opacity:1;transform:translateY(0) scale(1)}}@keyframes bagFadeIn{to{opacity:1}}@keyframes bagItemIn{to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.bag-card,.bag-item,.bag-right{animation:none!important;opacity:1!important;transform:none!important}}
+</style></head>
+<body>
+<section class="bag-section">
+<div class="bag-card">
+<div class="bag-left" id="bag-left"></div>
+<form class="bag-right" onsubmit="return false;">
+<div class="bag-form-head">
+<h3>Input Details</h3>
+<button type="button" class="bag-close-btn" aria-label="Close">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+</button>
+</div>
+<label class="bag-field">
+<span>Full name</span>
+<input type="text" placeholder="Your name...">
+</label>
+<label class="bag-field">
+<span>Email Address</span>
+<input type="email" placeholder="your@example.com">
+</label>
+<label class="bag-field">
+<span>What would you like to discuss?</span>
+<div class="bag-textarea-wrap"><textarea id="bag-message" maxlength="200" placeholder="Share your goals and questions for the session..."></textarea><span class="bag-char-count" id="bag-char-count">0/200</span>
+</div>
+</label>
+<fieldset class="bag-fieldset">
+<legend>Will you be sharing your portfolio during the session?</legend>
+<label class="bag-radio-label" data-value="share">
+<span class="bag-radio-dot checked"><span class="bag-inner-dot"></span></span>
+<span class="bag-radio-text">Yes, I'll share my portfolio</span>
+</label>
+<label class="bag-radio-label" data-value="none">
+<span class="bag-radio-dot"><span class="bag-inner-dot"></span></span>
+<span class="bag-radio-text">No portfolio review needed</span>
+</label>
+</fieldset>
+<p class="bag-legal">By proceeding, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></p>
+<div class="bag-footer">
+<span class="bag-footer-note">24 hours free cancellation</span>
+<div class="bag-footer-actions">
+<button type="button" class="bag-btn bag-btn-reset" id="bag-reset">Reset</button>
+<button type="submit" class="bag-btn bag-btn-submit">Schedule Now</button>
+</div>
+</div>
+</form>
+</div>
+</section><script>(function(){var calendarSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',videoSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg>',clockSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',globeSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>',details=[{icon:clockSvg,label:"60 minutes one-on-one session"},{icon:videoSvg,label:"Video Call (Google Meet)"},{icon:calendarSvg,label:"2:00 PM - 3:00 PM Tuesday, Feb 20, 2025"},{icon:globeSvg,label:"GMT +7"}],left=document.getElementById("bag-left"),logoSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>',itemsHtml='<div class="bag-item" style="animation-delay:0s;"><div class="bag-logo-circle">'+logoSvg+'</div></div><div class="bag-item bag-brand" style="animation-delay:.06s;"><p>Bag\\Ui - by Anelka</p><h2>Interview - Product Designer</h2></div><div class="bag-details">'+details.map(function(d,i){return'<div class="bag-item bag-detail" style="animation-delay:'+(.15+i*.06)+'s;">'+d.icon+"<span>"+d.label+"</span></div>"}).join("")+'</div><button type="button" class="bag-set-btn bag-item" style="animation-delay:.4s;">Set Call Setting</button>';left.innerHTML=itemsHtml;var textarea=document.getElementById("bag-message"),charCount=document.getElementById("bag-char-count");textarea.addEventListener("input",function(){charCount.textContent=textarea.value.length+"/200"});var radios=document.querySelectorAll(".bag-radio-label");radios.forEach(function(label){label.addEventListener("click",function(){radios.forEach(function(l){l.querySelector(".bag-radio-dot").classList.remove("checked")}),label.querySelector(".bag-radio-dot").classList.add("checked")})}),document.getElementById("bag-reset").addEventListener("click",function(){document.querySelectorAll(".bag-right input, .bag-right textarea").forEach(function(el){el.value=""}),charCount.textContent="0/200",radios.forEach(function(l,i){l.querySelector(".bag-radio-dot").classList.toggle("checked",i===0)})})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une carte de réservation centrée sur la page, divisée en deux panneaux (empilés en mobile, côte à côte dès 768px) dans un cadre noir aux coins arrondis. Le panneau gauche (fond très sombre) contient un logo dans un cercle, le nom de la marque et le titre du rendez-vous, une liste de détails avec icônes (durée, type d'appel, horaire, fuseau) qui apparaissent en cascade au chargement, et un bouton "Set Call Setting" en bas. Le panneau droit (fond blanc, léger retrait avec marge) est un formulaire avec un en-tête (titre + bouton fermer), des champs nom/email, un textarea avec compteur de caractères live, un groupe de deux choix façon radio custom (cercle avec point intérieur animé qui bascule au clic), un texte légal avec liens soulignés, puis un pied de formulaire avec mention d'annulation gratuite et deux boutons (Reset, Schedule Now). Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

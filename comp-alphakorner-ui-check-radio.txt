@@ -1,0 +1,40 @@
+# AK DESIGN — COMPOSANT : Checkbox & radios animés
+# id : AlphaKorner/ui-check-radio
+# catégorie : selecteurs
+# description : Cases à cocher à coche tracée et radios à point élastique, avec onde au clic, en CSS pur.
+# dépendances CDN : https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox et radios animés</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"><style>:root{--ak-cr-bg:#0a0a0b;--ak-cr-card:#111113;--ak-cr-line:#27272a;--ak-cr-line-hi:#52525b;--ak-cr-text:#fafafa;--ak-cr-muted:#a1a1aa;--ak-cr-accent:#8b7cff;--ak-cr-size:20px;--ak-cr-spring:cubic-bezier(.34,1.56,.64,1);--ak-cr-ease:cubic-bezier(.22,1,.36,1)}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;font-family:Geist,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ak-cr-text);background:radial-gradient(900px 500px at 50% -10%,rgba(139,124,255,.15),transparent 60%),var(--ak-cr-bg)}.ak-cr-card{width:min(460px,100%);display:grid;gap:22px;background:linear-gradient(180deg,#141417,var(--ak-cr-card));border:1px solid var(--ak-cr-line);border-radius:18px;padding:24px;box-shadow:0 30px 80px -30px #000c}.ak-cr-card fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}.ak-cr-card legend{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ak-cr-muted);margin-bottom:10px;padding:0}.ak-cr-opt{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--ak-cr-line);cursor:pointer;transition:border-color .25s,background .25s;-webkit-tap-highlight-color:transparent;font-size:15px}.ak-cr-opt:hover{border-color:#3f3f46;background:#16161a}.ak-cr-opt small{margin-left:auto;color:var(--ak-cr-muted);font-size:13px}.ak-cr-opt:has(input:checked){border-color:#8b7cff80;background:#8b7cff12}.ak-cr-opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.ak-cr-box,.ak-cr-dot{position:relative;flex:none;width:var(--ak-cr-size);height:var(--ak-cr-size);display:grid;place-items:center;border:1.5px solid var(--ak-cr-line-hi);transition:border-color .25s,background .25s var(--ak-cr-ease),transform .2s}.ak-cr-opt:active .ak-cr-box,.ak-cr-opt:active .ak-cr-dot{transform:scale(.88)}.ak-cr-opt input:focus-visible~.ak-cr-box,.ak-cr-opt input:focus-visible~.ak-cr-dot{outline:2px solid var(--ak-cr-accent);outline-offset:3px}.ak-cr-box{border-radius:6px}.ak-cr-box svg{width:14px;height:14px}.ak-cr-box path{fill:none;stroke:#0a0a0b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .35s var(--ak-cr-ease)}.ak-cr-opt input:checked~.ak-cr-box{background:var(--ak-cr-accent);border-color:var(--ak-cr-accent);animation:ak-cr-pop .45s var(--ak-cr-spring)}.ak-cr-opt input:checked~.ak-cr-box path{stroke-dashoffset:0;transition-delay:.08s}.ak-cr-box:after,.ak-cr-dot:after{content:"";position:absolute;inset:-2px;border-radius:inherit;box-shadow:0 0 #8b7cff8c;opacity:0}.ak-cr-opt input:checked~.ak-cr-box:after,.ak-cr-opt input:checked~.ak-cr-dot:after{animation:ak-cr-ring .6s var(--ak-cr-ease)}.ak-cr-dot{border-radius:50%}.ak-cr-dot:before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .4s var(--ak-cr-spring)}.ak-cr-opt input:checked~.ak-cr-dot{border-color:var(--ak-cr-accent);background:var(--ak-cr-accent)}.ak-cr-opt input:checked~.ak-cr-dot:before{transform:scale(1)}@keyframes ak-cr-pop{0%{transform:scale(.8)}60%{transform:scale(1.12)}to{transform:scale(1)}}@keyframes ak-cr-ring{0%{opacity:1;box-shadow:0 0 #8b7cff8c}to{opacity:0;box-shadow:0 0 0 10px #8b7cff00}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation:none!important}}
+</style></head>
+<body>
+<form class="ak-cr-card" aria-label="Préférences">
+<fieldset>
+<legend>Recevoir</legend>
+<label class="ak-cr-opt"><input type="checkbox" name="news" checked><span class="ak-cr-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span>Newsletter mensuelle</label>
+<label class="ak-cr-opt"><input type="checkbox" name="produit" checked><span class="ak-cr-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span>Nouveautés produit</label>
+<label class="ak-cr-opt"><input type="checkbox" name="promo"><span class="ak-cr-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span>Offres partenaires</label>
+</fieldset>
+<fieldset>
+<legend>Formule</legend>
+<label class="ak-cr-opt"><input type="radio" name="plan" value="solo"><span class="ak-cr-dot" aria-hidden="true"></span>Solo<small>9 €/mois</small></label>
+<label class="ak-cr-opt"><input type="radio" name="plan" value="pro" checked><span class="ak-cr-dot" aria-hidden="true"></span>Pro<small>19 €/mois</small></label>
+<label class="ak-cr-opt"><input type="radio" name="plan" value="equipe"><span class="ak-cr-dot" aria-hidden="true"></span>Équipe<small>49 €/mois</small></label>
+</fieldset>
+</form>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée des checkbox et radios animés en CSS pur dans une carte sombre (#111113, rayon 18px). Chaque option est une ligne cliquable (label, rayon 12px, bordure #27272a) qui se teinte en violet (bordure rgba(139,124,255,.5), fond 7 %) quand cochée via :has(). Checkbox 20px rayon 6px : fond #8b7cff avec pop élastique (scale .8→1.12→1, cubic-bezier(.34,1.56,.64,1)) et coche SVG tracée par stroke-dashoffset en 350ms. Radio : cercle violet avec point blanc 8px qui grossit en ressort. Onde (box-shadow 0→10px) qui s'estompe en 600ms au changement. Contour focus-visible violet, réduction à .88 au clic, inputs natifs masqués (clavier et lecteurs d'écran OK), prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet : 
+===== FIN DU PROMPT =====

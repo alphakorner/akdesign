@@ -1,0 +1,52 @@
+# AK DESIGN — COMPOSANT : Extruded 3D Text
+# id : AlphaKorner/d3-extruded-text
+# catégorie : d3
+# description : Mot géant extrudé par 18 couches empilées en profondeur, qui oscille lentement en 3D.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texte 3D extrudé en couches</title><style>:root{--ak-ext-bg:#0a0a0c;--ak-ext-front-a:#ffffff;--ak-ext-front-b:#c4b5fd;--ak-ext-side:124,92,255;--ak-ext-size:clamp(56px,17vw,210px);--ak-ext-step:calc(var(--ak-ext-size) * .012);--ak-ext-ease:cubic-bezier(.45,0,.55,1)}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(700px 400px at 50% 55%,#231a45 0%,transparent 70%),linear-gradient(#0d0c14,var(--ak-ext-bg));font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.ak-ext{perspective:1000px;padding:4vmin;outline:none;border-radius:20px}.ak-ext:focus-visible{box-shadow:0 0 0 2px #8b7bff}.ak-ext__word{position:relative;display:grid;transform-style:preserve-3d;user-select:none;-webkit-user-select:none;font-size:var(--ak-ext-size);font-weight:900;letter-spacing:-.04em;line-height:1;animation:ak-ext-sway 7s var(--ak-ext-ease) infinite alternate}.ak-ext:hover .ak-ext__word,.ak-ext:focus-visible .ak-ext__word{animation-play-state:paused}.ak-ext__l{grid-area:1/1;white-space:nowrap;user-select:none;transform:translateZ(calc(var(--i) * var(--ak-ext-step) * -1));color:rgba(var(--ak-ext-side),1);filter:brightness(calc(1 - var(--i) * .045))}.ak-ext__l:last-child{color:#000;filter:blur(10px);opacity:.7;transform:translateZ(calc(var(--ak-ext-step) * -26)) translateY(6%)}.ak-ext__front{grid-area:1/1;white-space:nowrap;transform:translateZ(1px);background:linear-gradient(180deg,var(--ak-ext-front-a) 15%,var(--ak-ext-front-b) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.ak-ext__sub{display:block;text-align:center;margin-top:3vmin;font-size:clamp(11px,1.5vw,14px);letter-spacing:.4em;text-transform:uppercase;color:#a9a4c9}@keyframes ak-ext-sway{0%{transform:rotateX(18deg) rotateY(-28deg)}to{transform:rotateX(8deg) rotateY(28deg)}}@media(prefers-reduced-motion:reduce){.ak-ext__word{animation:none;transform:rotateX(14deg) rotateY(-18deg)}}
+</style></head>
+<body>
+<!-- ===== Composant : texte 3D extrudé ===== -->
+<div class="ak-ext" tabindex="0">
+<h1 class="ak-ext__word" style="margin:0" aria-label="DEPTH">
+<!-- couches d'extrusion (décoratives) -->
+<span class="ak-ext__l" style="--i:18" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:17" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:16" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:15" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:14" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:13" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:12" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:11" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:10" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:9" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:8" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:7" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:6" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:5" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:4" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:3" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:2" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:1" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__front" aria-hidden="true">DEPTH</span>
+<span class="ak-ext__l" style="--i:0" aria-hidden="true">DEPTH</span>
+</h1>
+<span class="ak-ext__sub">Extrusion · 18 couches</span>
+</div>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un texte 3D extrudé : le mot « DEPTH » (900, clamp(56px,17vw,210px), -0.04em) empilé 18 fois dans la même cellule de grille, chaque copie reculée de translateZ(-i × 1,2 % de la taille) et assombrie progressivement (brightness 1 - i×0,045) sur une teinte violette rgb(124,92,255). Face avant en dégradé texte blanc → lavande #c4b5fd, ombre floue noire tout au fond. L'ensemble (preserve-3d, perspective 1000px) oscille en alternance de rotateX(18deg) rotateY(-28deg) à rotateX(8deg) rotateY(28deg) sur 7 s ease-in-out ; survol ou focus met en pause. Sous-titre espacé #a9a4c9. Couches décoratives aria-hidden, h1 avec aria-label, user-select none. Fond #0a0a0c avec halo #231a45 ; reduced-motion : pose fixe. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

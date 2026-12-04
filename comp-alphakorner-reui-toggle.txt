@@ -1,0 +1,135 @@
+# AK DESIGN — COMPOSANT : Toggle reui — bouton bascule complet
+# id : AlphaKorner/reui-toggle
+# catégorie : boutons
+# description : Port HTML/CSS/JS du composant Toggle de reui.io : variantes default/outline, tailles sm/default/lg, et compositions notables à état dynamique (icône, compteur, badge).
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>reui — Toggle</title><style>:root{--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--background:#ffffff;--foreground:#252525;--card:#ffffff;--secondary:#f7f7f7;--muted:#f7f7f7;--muted-foreground:#8a8a8a;--accent:#f2f2f2;--primary:#343434;--primary-foreground:#fafafa;--destructive:#e0393f;--border:#e5e5e5;--input:#e0e0e0;--ring:#b5b5b5;--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#212121;--foreground:#f7f7f7;--card:#2a2a2a;--secondary:#3a3a3a;--muted:#383838;--muted-foreground:#a8a8a8;--accent:#454545;--primary:#e5e5e5;--primary-foreground:#2a2a2a;--destructive:#f47b7b;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.16);--ring:#707070}}:root[data-theme=dark]{--background:#212121;--foreground:#f7f7f7;--card:#2a2a2a;--secondary:#3a3a3a;--muted:#383838;--muted-foreground:#a8a8a8;--accent:#454545;--primary:#e5e5e5;--primary-foreground:#2a2a2a;--destructive:#f47b7b;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.16);--ring:#707070}*{box-sizing:border-box}html,body{margin:0}body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:14px;line-height:1.5;padding:24px 16px 64px;-webkit-font-smoothing:antialiased}.wrap{max-width:1040px;margin:0 auto}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}h1{font-size:22px;font-weight:600;margin:0 0 4px}.sub{color:var(--muted-foreground);margin:0;font-size:13.5px;max-width:600px}.theme-btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:var(--radius-md);padding:7px 12px;font-size:13px;cursor:pointer}.theme-btn:hover{background:var(--accent)}section{margin-bottom:36px}h2.h{font-size:16px;margin:0 0 14px}.panel{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:22px}.panel .desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 18px}.controls{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:18px;border-bottom:1px dashed var(--border)}.ctrl-group{display:flex;flex-direction:column;gap:6px}.ctrl-group label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground)}.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-md);padding:2px;background:var(--secondary)}.seg button{border:none;background:transparent;color:var(--muted-foreground);font-size:12.5px;font-weight:500;padding:5px 11px;border-radius:calc(var(--radius-md) - 2px);cursor:pointer}.seg button[aria-pressed=true]{background:var(--card);color:var(--foreground);box-shadow:0 1px 2px #00000014}.preview{display:flex;align-items:center;justify-content:center;padding:26px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:18px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}.card-title{font-size:12px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em;margin:0}.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.reui-toggle{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;min-width:32px;padding:0 10px;border-radius:var(--radius-lg);font-size:13px;font-weight:500;color:var(--muted-foreground);background:transparent;border:1px solid transparent;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}.reui-toggle:hover{color:var(--foreground);background:var(--muted)}.reui-toggle[aria-pressed=true]{background:var(--muted);color:var(--foreground)}.reui-toggle:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 40%,transparent)}.reui-toggle:disabled{opacity:.5;cursor:not-allowed;pointer-events:none}.reui-toggle svg{width:16px;height:16px;flex-shrink:0}.reui-toggle[data-variant=outline]{border-color:var(--input)}.reui-toggle[data-variant=outline]:hover,.reui-toggle[data-variant=outline][aria-pressed=true]{background:var(--muted)}.reui-toggle[data-size=sm]{height:28px;min-width:28px;padding:0 9px;font-size:12.5px;border-radius:var(--radius-md)}.reui-toggle[data-size=sm] svg{width:14px;height:14px}.reui-toggle[data-size=lg]{height:36px;min-width:36px;padding:0 11px}.badge-dot{position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:99px;background:var(--destructive)}.badge-count{position:absolute;top:-7px;right:-7px;min-width:15px;height:15px;padding:0 3px;border-radius:99px;background:var(--destructive);color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center}.rel{position:relative;display:inline-flex}footer{text-align:center;color:var(--muted-foreground);font-size:11.5px;margin-top:40px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<div class="wrap">
+<div class="top">
+<div>
+<h1>Toggle</h1>
+<p class="sub">Port HTML/CSS/JS autonome du composant Toggle de reui.io — variantes, tailles, et compositions notables (bascules d'état, badges, tooltip).</p>
+</div>
+<button class="theme-btn" id="themeBtn" type="button">Thème</button>
+</div>
+<section>
+<h2 class="h">Playground</h2>
+<div class="panel">
+<p class="desc">Combinez variante et taille sur un toggle en gras (bouton bascule pressé/relâché).</p>
+<div class="controls">
+<div class="ctrl-group">
+<label>Variante</label>
+<div class="seg" id="variantSeg">
+<button type="button" aria-pressed="true" data-v="default">Default</button>
+<button type="button" aria-pressed="false" data-v="outline">Outline</button>
+</div>
+</div>
+<div class="ctrl-group">
+<label>Taille</label>
+<div class="seg" id="sizeSeg">
+<button type="button" aria-pressed="false" data-s="sm">Small</button>
+<button type="button" aria-pressed="true" data-s="default">Default</button>
+<button type="button" aria-pressed="false" data-s="lg">Large</button>
+</div>
+</div>
+</div>
+<div class="preview">
+<button type="button" class="reui-toggle" id="playToggle" data-variant="default" data-size="default" aria-pressed="true" aria-label="Gras">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 12V4h6a4 4 0 0 1 0 8H6Zm0 0h7a4 4 0 0 1 0 8H6v-8Z"/></svg>
+</button>
+</div>
+</div>
+</section>
+<section>
+<h2 class="h">Compositions notables</h2>
+<div class="grid">
+<div class="card">
+<p class="card-title">Barre de formatage</p>
+<div class="row">
+<button type="button" class="reui-toggle" data-variant="default" data-size="default" aria-pressed="true" aria-label="Gras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 12V4h6a4 4 0 0 1 0 8H6Zm0 0h7a4 4 0 0 1 0 8H6v-8Z"/></svg></button>
+<button type="button" class="reui-toggle" data-variant="default" data-size="default" aria-pressed="false" aria-label="Italique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 4h-9M14 20H5M14.7 4.5 9.3 19.5"/></svg></button>
+<button type="button" class="reui-toggle" data-variant="default" data-size="default" aria-pressed="false" aria-label="Souligné"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16"/></svg></button>
+</div>
+</div>
+<div class="card">
+<p class="card-title">Avec texte (outline)</p>
+<div class="row">
+<button type="button" class="reui-toggle" data-variant="outline" data-size="default" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 4h-9M14 20H5M14.7 4.5 9.3 19.5"/></svg>Italique</button>
+<button type="button" class="reui-toggle" data-variant="outline" data-size="default" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 12V4h6a4 4 0 0 1 0 8H6Zm0 0h7a4 4 0 0 1 0 8H6v-8Z"/></svg>Gras</button>
+</div>
+</div>
+<div class="card">
+<p class="card-title">Tailles</p>
+<div class="row" style="align-items:center">
+<button type="button" class="reui-toggle" data-variant="outline" data-size="sm" aria-pressed="false">Small</button>
+<button type="button" class="reui-toggle" data-variant="outline" data-size="default" aria-pressed="false">Default</button>
+<button type="button" class="reui-toggle" data-variant="outline" data-size="lg" aria-pressed="false">Large</button>
+</div>
+</div>
+<div class="card">
+<p class="card-title">Désactivé</p>
+<div class="row">
+<button type="button" class="reui-toggle" data-variant="default" data-size="default" aria-pressed="false" disabled>Désactivé</button>
+<button type="button" class="reui-toggle" data-variant="outline" data-size="default" aria-pressed="false" disabled>Désactivé</button>
+</div>
+</div>
+<div class="card">
+<p class="card-title">Signet (texte dynamique)</p>
+<button type="button" class="reui-toggle t-bookmark" data-variant="outline" data-size="default" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg><span>Enregistrer</span>
+</button>
+</div>
+<div class="card">
+<p class="card-title">Réactions sociales (compteurs)</p>
+<div class="row">
+<button type="button" class="reui-toggle t-like" data-variant="outline" data-size="default" data-count="12" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-4.35-9.5-9C.6 8.4 2.7 5 6 5c2 0 3.3 1 4 2 .7-1 2-2 4-2 3.3 0 5.4 3.4 3.5 7-2.5 4.65-9.5 9-9.5 9Z"/></svg><span class="c">12</span></button>
+<button type="button" class="reui-toggle" data-variant="outline" data-size="default" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 2 21 6l-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22 3 18l4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>4</span></button>
+</div>
+</div>
+<div class="card">
+<p class="card-title">Son (icône dynamique)</p>
+<button type="button" class="reui-toggle t-mute" data-variant="outline" data-size="lg" aria-pressed="false">
+<svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+<svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" hidden><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M23 9 17 15M17 9l6 6"/></svg>
+<span class="lbl">Son</span>
+</button>
+</div>
+<div class="card">
+<p class="card-title">Avec badge de notification</p>
+<button type="button" class="reui-toggle t-notif" data-variant="default" data-size="default" aria-pressed="false" aria-label="Notifications">
+<span class="rel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8a6 6 0 1 1 12 0c0 3 1 4 1 6H5c0-2 1-3 1-6Z"/><path d="M9.5 18a2.5 2.5 0 0 0 5 0"/></svg><span class="badge-count">3</span></span>
+</button>
+</div>
+<div class="card">
+<p class="card-title">Avec info-bulle (épingler à la sidebar)</p>
+<span class="tip-wrap" style="position:relative;display:inline-flex">
+<button type="button" class="reui-toggle" data-variant="outline" data-size="default" aria-pressed="false" aria-label="Épingler" id="pinToggle">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 17v5M8 3h8l-1 6 3 3v2H6v-2l3-3-1-6Z"/></svg>
+</button>
+<span class="tip-bubble" style="position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--foreground);color:var(--background);
+font-size:11.5px;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;box-shadow:0 4px 10px rgba(0,0,0,.15)">Épingler à la sidebar</span>
+</span>
+</div>
+</div>
+</section>
+<footer>reui — port statique HTML/CSS/JS · composant Toggle</footer>
+</div><script>(function(){"use strict";var root=document.documentElement;document.getElementById("themeBtn").addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current?current==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}document.querySelectorAll(".reui-toggle").forEach(function(btn){btn.addEventListener("click",function(){if(!btn.disabled){var pressed=btn.getAttribute("aria-pressed")==="true";btn.setAttribute("aria-pressed",String(!pressed))}})});var playToggle=document.getElementById("playToggle");document.getElementById("variantSeg").addEventListener("click",function(e){var b=e.target.closest("button");b&&(this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))}),playToggle.setAttribute("data-variant",b.dataset.v))}),document.getElementById("sizeSeg").addEventListener("click",function(e){var b=e.target.closest("button");b&&(this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))}),playToggle.setAttribute("data-size",b.dataset.s))});var bm=document.querySelector(".t-bookmark");bm&&bm.addEventListener("click",function(){var on=bm.getAttribute("aria-pressed")==="true";bm.querySelector("span").textContent=on?"Enregistr\xE9":"Enregistrer"});var like=document.querySelector(".t-like");like&&like.addEventListener("click",function(){var on=like.getAttribute("aria-pressed")==="true",base=parseInt(like.dataset.count,10);like.querySelector(".c").textContent=on?base+1:base});var mute=document.querySelector(".t-mute");mute&&mute.addEventListener("click",function(){var on=mute.getAttribute("aria-pressed")==="true";mute.querySelector(".on").hidden=on,mute.querySelector(".off").hidden=!on,mute.querySelector(".lbl").textContent=on?"Muet":"Son"});var notif=document.querySelector(".t-notif");notif&&notif.addEventListener("click",function(){var on=notif.getAttribute("aria-pressed")==="true",badge=notif.querySelector(".badge-count");badge&&(badge.style.display=on?"none":"flex")});var pinToggle=document.getElementById("pinToggle");if(pinToggle){var bubble=pinToggle.parentElement.querySelector(".tip-bubble");pinToggle.addEventListener("mouseenter",function(){bubble.style.opacity="1"}),pinToggle.addEventListener("mouseleave",function(){bubble.style.opacity="0"}),pinToggle.addEventListener("focus",function(){bubble.style.opacity="1"}),pinToggle.addEventListener("blur",function(){bubble.style.opacity="0"})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un bouton bascule (toggle) façon reui.io/shadcn, en HTML/CSS/JS vanille autonome, classes préfixées « reui- », basé sur un <button aria-pressed="true|false"> natif (pas de case cachée). Fond transparent qui devient gris clair une fois pressé (variante « default »), ou bordure fine visible en permanence (variante « outline »), anneau de focus visible, état désactivé semi-transparent. Trois tailles (sm/default/lg). Ajoute un panneau « Playground » avec deux groupes de boutons segmentés (variante, taille) qui pilotent un toggle « Gras » de démonstration en direct (icône SVG qui reste identique mais dont le fond change selon l'état pressé). Puis une grille de compositions notables toutes fonctionnelles au clic : (1) barre de mise en forme (gras/italique/souligné) en icônes seules ; (2) toggles avec texte et icône en variante outline (Italique, Gras) ; (3) trois tailles côte à côte ; (4) paire de toggles désactivés ; (5) toggle « Enregistrer/Enregistré » dont le texte change selon l'état ; (6) deux toggles de réaction sociale (cœur « J'aime » avec compteur qui s'incrémente au clic, icône de partage) ; (7) toggle « Son/Muet » en taille large dont l'icône et le libellé changent totalement selon l'état (haut-parleur actif ↔ barré) ; (8) toggle cloche de notification avec un badge numéroté rouge qui disparaît une fois le toggle activé (marquer comme lu) ; (9) toggle épingle avec une info-bulle « Épingler à la sidebar » qui apparaît au survol/focus. Ajoute un bouton de bascule thème clair/sombre persistant, et respecte prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

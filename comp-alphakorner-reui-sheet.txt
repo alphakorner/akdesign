@@ -1,0 +1,109 @@
+# AK DESIGN — COMPOSANT : Sheet
+# id : AlphaKorner/reui-sheet
+# catégorie : overlays
+# description : Panneau latéral modal (drawer) ouvrant depuis les 4 côtés, avec en-tête, pied de page, bouton de fermeture optionnel et contenu défilant.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReUI · Sheet</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#18181b;--primary:#18181b;--primary-foreground:#fafafa;--secondary:#f4f4f5;--secondary-foreground:#18181b;--popover:#ffffff;--card:#ffffff;--radius:14px}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--muted:#27272a;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--secondary:#27272a;--secondary-foreground:#fafafa;--popover:#18181b;--card:#141414}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--muted:#27272a;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--secondary:#27272a;--secondary-foreground:#fafafa;--popover:#18181b;--card:#141414}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--foreground);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px;flex-wrap:wrap}h1{font-size:22px;font-weight:600;margin:0}.sub{color:var(--muted-foreground);font-size:14px;margin:4px 0 28px}button.theme-btn{border:1px solid var(--border);background:var(--secondary);color:var(--secondary-foreground);border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer}section{margin-bottom:40px}h2.section-title{font-size:15px;font-weight:600;margin:0 0 4px}p.section-desc{color:var(--muted-foreground);font-size:13px;margin:0 0 16px}.row{display:flex;flex-wrap:wrap;gap:10px}.btn{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:8px;padding:9px 16px;font-size:13px;font-weight:500;cursor:pointer}.btn.primary{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}.btn:hover{opacity:.85}label.field-label{display:block;font-size:12px;font-weight:500;margin-bottom:4px}input.field-input{width:100%;border:1px solid var(--input);border-radius:8px;background:var(--background);color:var(--foreground);padding:8px 10px;font-size:13px;outline:none;margin-bottom:14px}.reui-sheet-overlay{position:fixed;inset:0;background:#00000080;z-index:60;opacity:0;transition:opacity .18s ease;pointer-events:none}.reui-sheet-overlay.open{opacity:1;pointer-events:auto}.reui-sheet-content{position:fixed;background:var(--popover);color:var(--foreground);z-index:61;box-shadow:0 0 32px #0000002e;display:flex;flex-direction:column;transition:transform .22s cubic-bezier(.32,.72,0,1)}.reui-sheet-content[data-side=right]{top:0;right:0;bottom:0;width:min(380px,90vw);transform:translate(100%);border-left:1px solid var(--border)}.reui-sheet-content[data-side=left]{top:0;left:0;bottom:0;width:min(380px,90vw);transform:translate(-100%);border-right:1px solid var(--border)}.reui-sheet-content[data-side=top]{top:0;left:0;right:0;max-height:60vh;transform:translateY(-100%);border-bottom:1px solid var(--border)}.reui-sheet-content[data-side=bottom]{bottom:0;left:0;right:0;max-height:60vh;transform:translateY(100%);border-top:1px solid var(--border)}.reui-sheet-content.open{transform:translate(0)}.reui-sheet-header{padding:20px 20px 4px;display:flex;flex-direction:column;gap:4px}.reui-sheet-title{font-size:16px;font-weight:600;margin:0}.reui-sheet-desc{font-size:13px;color:var(--muted-foreground);margin:0}.reui-sheet-body{padding:16px 20px;overflow-y:auto;flex:1}.reui-sheet-footer{padding:16px 20px;margin-top:auto;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border)}.reui-sheet-close{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:8px;border:none;background:transparent;color:var(--muted-foreground);display:flex;align-items:center;justify-content:center;cursor:pointer}.reui-sheet-close:hover{background:var(--muted)}.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}.demo-card{border:1px solid var(--border);border-radius:var(--radius);background:var(--card);padding:20px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}.demo-card h3{font-size:12px;font-weight:600;margin:0;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em}.lorem{font-size:13px;color:var(--muted-foreground);margin:0 0 10px}footer.note{margin-top:60px;font-size:12px;color:var(--muted-foreground);text-align:center}@media(prefers-reduced-motion:reduce){.reui-sheet-content,.reui-sheet-overlay{transition:none}}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+<div><h1>Sheet</h1></div>
+<button class="theme-btn" id="themeToggle" type="button">Basculer le thème</button>
+</header>
+<p class="sub">Panneau latéral modal (drawer) — 4 côtés d'ouverture, bouton de fermeture optionnel, en-tête / pied de page, et contenu défilant. Implémentation vanilla avec superposition (overlay), gestion du focus/échap, sans dépendance.</p>
+<section>
+<h2 class="section-title">Cas d'usage notables</h2>
+<p class="section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="demo-grid" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Standard" data-sheet-id="sheetStandard">
+<div class="reui-variant-demo demo-card" style="flex-direction:column;">
+<h3>Standard</h3>
+<p style="font-size:13px;color:var(--muted-foreground);margin:0;">Formulaire avec en-tête, corps et pied de page.</p>
+<button class="btn" data-open-sheet="sheetStandard">Afficher le panneau</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Standard</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Sans bouton de fermeture" data-sheet-id="sheetNoClose">
+<div class="reui-variant-demo demo-card" style="flex-direction:column;">
+<h3>Sans bouton de fermeture</h3>
+<p style="font-size:13px;color:var(--muted-foreground);margin:0;">showCloseButton = false</p>
+<button class="btn" data-open-sheet="sheetNoClose">Ouvrir</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Sans fermeture</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Côté : top" data-sheet-id="sheetTop">
+<div class="reui-variant-demo demo-card" style="flex-direction:column;">
+<h3>Côté : top</h3>
+<button class="btn" data-open-sheet="sheetTop">top</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Top</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Côté : right" data-sheet-id="sheetRight">
+<div class="reui-variant-demo demo-card" style="flex-direction:column;">
+<h3>Côté : right</h3>
+<button class="btn" data-open-sheet="sheetRight">right</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Right</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Côté : bottom" data-sheet-id="sheetBottom">
+<div class="reui-variant-demo demo-card" style="flex-direction:column;">
+<h3>Côté : bottom</h3>
+<button class="btn" data-open-sheet="sheetBottom">bottom</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Bottom</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Côté : left" data-sheet-id="sheetLeft">
+<div class="reui-variant-demo demo-card" style="flex-direction:column;">
+<h3>Côté : left</h3>
+<button class="btn" data-open-sheet="sheetLeft">left</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Left</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Contenu défilant" data-sheet-id="sheetScroll">
+<div class="reui-variant-demo demo-card" style="flex-direction:column;">
+<h3>Contenu défilant</h3>
+<p style="font-size:13px;color:var(--muted-foreground);margin:0;">Corps avec ScrollArea intégré.</p>
+<button class="btn" data-open-sheet="sheetScroll">Panneau défilant</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Contenu défilant</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</section>
+<footer class="note">@ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</footer>
+</div>
+<div class="reui-sheet-overlay" id="sheetOverlay"></div>
+<div id="sheetsRoot"></div><script id="sheet-engine">(function(){"use strict";var XICON='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',overlay=document.getElementById("sheetOverlay"),root=document.getElementById("sheetsRoot"),currentSheet=null;function buildSheet(id,opts){opts=opts||{};var el=document.createElement("div");el.className="reui-sheet-content",el.id=id,el.setAttribute("data-side",opts.side||"right"),el.style.position="fixed";var closeBtnHtml=opts.showCloseButton===!1?"":'<button type="button" class="reui-sheet-close" data-close-sheet>'+XICON+"</button>";return el.innerHTML='<div style="position:relative;">'+closeBtnHtml+'</div><div class="reui-sheet-header"><h3 class="reui-sheet-title">'+opts.title+'</h3><p class="reui-sheet-desc">'+opts.description+'</p></div><div class="reui-sheet-body">'+opts.body+"</div>"+(opts.footer?'<div class="reui-sheet-footer">'+opts.footer+"</div>":""),root.appendChild(el),el.querySelectorAll("[data-close-sheet]").forEach(function(b){b.addEventListener("click",closeSheet)}),el.querySelectorAll("[data-close-sheet-action]").forEach(function(b){b.addEventListener("click",closeSheet)}),el}function openSheet(id){var el=document.getElementById(id);el&&(currentSheet=el,overlay.classList.add("open"),requestAnimationFrame(function(){el.classList.add("open")}),document.body.style.overflow="hidden")}function closeSheet(){currentSheet&&(currentSheet.classList.remove("open"),overlay.classList.remove("open"),document.body.style.overflow="",currentSheet=null)}overlay.addEventListener("click",closeSheet),document.addEventListener("keydown",function(e){e.key==="Escape"&&closeSheet()}),document.querySelectorAll("[data-open-sheet]").forEach(function(btn){btn.addEventListener("click",function(){openSheet(btn.getAttribute("data-open-sheet"))})}),window.buildSheet=buildSheet,window.openSheet=openSheet})();
+</script><script>(function(){"use strict";var buildSheet=window.buildSheet,formBody='<label class="field-label">Nom</label><input class="field-input" value="Jean Dupont"><label class="field-label">Identifiant</label><input class="field-input" value="@jean-dupont">',formFooter='<button type="button" class="btn primary">Enregistrer</button><button type="button" class="btn" data-close-sheet-action>Annuler</button>',loremBody='<p class="lorem">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>'.repeat(4),scrollBody='<div style="display:flex;flex-direction:column;gap:14px;">'+Array.from({length:20}).map(function(_,i){return'<p class="lorem" style="margin:0;">Ligne '+(i+1)+" \u2014 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>"}).join("")+"</div>",VARIANT_ARGS={Standard:{id:"sheetStandard",opts:{side:"right",title:"Modifier le profil",description:"Apportez des modifications \xE0 votre profil. Cliquez sur enregistrer une fois termin\xE9.",body:formBody,footer:formFooter}},"Sans bouton de fermeture":{id:"sheetNoClose",opts:{side:"right",title:"Modifier le profil",description:"Ce panneau n'a pas de bouton de fermeture visible \u2014 utilisez Annuler ou \xC9chap.",body:formBody,footer:formFooter,showCloseButton:!1}},"C\xF4t\xE9 : top":{id:"sheetTop",opts:{side:"top",title:"Panneau c\xF4t\xE9 : top",description:"Ce panneau s'ouvre depuis le c\xF4t\xE9 top de l'\xE9cran.",body:loremBody,footer:'<button type="button" class="btn" data-close-sheet-action>Fermer</button>'}},"C\xF4t\xE9 : right":{id:"sheetRight",opts:{side:"right",title:"Panneau c\xF4t\xE9 : right",description:"Ce panneau s'ouvre depuis le c\xF4t\xE9 right de l'\xE9cran.",body:loremBody,footer:'<button type="button" class="btn" data-close-sheet-action>Fermer</button>'}},"C\xF4t\xE9 : bottom":{id:"sheetBottom",opts:{side:"bottom",title:"Panneau c\xF4t\xE9 : bottom",description:"Ce panneau s'ouvre depuis le c\xF4t\xE9 bottom de l'\xE9cran.",body:loremBody,footer:'<button type="button" class="btn" data-close-sheet-action>Fermer</button>'}},"C\xF4t\xE9 : left":{id:"sheetLeft",opts:{side:"left",title:"Panneau c\xF4t\xE9 : left",description:"Ce panneau s'ouvre depuis le c\xF4t\xE9 left de l'\xE9cran.",body:loremBody,footer:'<button type="button" class="btn" data-close-sheet-action>Fermer</button>'}},"Contenu d\xE9filant":{id:"sheetScroll",opts:{side:"right",title:"Contenu d\xE9filant",description:"Description du contenu d\xE9filant.",body:scrollBody,footer:formFooter}}};Object.keys(VARIANT_ARGS).forEach(function(name){var v=VARIANT_ARGS[name];buildSheet(v.id,v.opts)});var engineSrc=document.getElementById("sheet-engine").textContent;function standaloneVariantDoc(name){var fullCss=document.querySelector("style").textContent,v=VARIANT_ARGS[name],triggerLabel=document.querySelector('#cas-usage-grid [data-variant-name="'+name+'"] [data-open-sheet]').textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif);">
+<button class="btn primary" type="button" data-open-sheet="`+v.id+'">'+triggerLabel+`</button>
+<div class="reui-sheet-overlay" id="sheetOverlay"></div>
+<div id="sheetsRoot"></div>
+<script>
+`+engineSrc+`
+<\/script>
+<script>
+window.buildSheet(`+JSON.stringify(v.id)+", "+JSON.stringify(v.opts)+`);
+document.querySelectorAll("[data-open-sheet]").forEach(function(btn){btn.addEventListener("click",function(){window.openSheet(btn.getAttribute("data-open-sheet"));});});
+<\/script>
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name)});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})};var rootHtml=document.documentElement,themeBtn=document.getElementById("themeToggle");try{var saved=localStorage.getItem("reui-theme");saved&&rootHtml.setAttribute("data-theme",saved)}catch{}themeBtn.addEventListener("click",function(){var next=rootHtml.getAttribute("data-theme")==="dark"?"light":"dark";rootHtml.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

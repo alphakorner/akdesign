@@ -1,0 +1,1461 @@
+# AK DESIGN — SITE FLASH : Modern landing page / hero section: GSAP
+# id : dermalhealth/bNBBXgE
+# catégorie : Effets & animations
+# description : Guiding you to Healthy Skin through Medical Science.
+# dépendances CDN : https://cdn.shopify.com/s/files/1/0185/5999/1872/files/serums-group-clear-bg.png?v=1764614841, https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js, https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js, https://fonts.googleapis.com, https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap, https://fonts.gstatic.com
+# USAGE IA : Site complet PRÊT À L'EMPLOI. Reprends-le À L'IDENTIQUE comme base du site (structure, effets, animations, style) et modifie uniquement les contenus du client : textes, images, logo, couleurs de marque, liens, sections à retirer ou dupliquer.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern landing page / hero section: GSAP</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap">
+<style>
+:root {
+  --bg: #dcdcdb;
+  --hero-bg-1: #edecea;
+  --hero-bg-2: #c8c7c5;
+  --ink: #0c0c0e;
+  --ink-soft: #2a2a2d;
+  --mute: #8a8780;
+  --line: #dad6ce;
+  --orange: #d2691a;
+  --orange-2: #bb570f;
+  --card: #f2f1ee;
+  --pill-dark: #0c0c0e;
+  --pill-light: #e8e7e4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.hero-card {
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--hero-bg-1) 0%,
+    var(--hero-bg-2) 100%
+  );
+  position: relative;
+  min-height: 95vh;
+  padding: 24px 28px;
+  box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.18),
+    0 12px 24px -8px rgba(0, 0, 0, 0.08);
+}
+.hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* NAV */
+.nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  background: var(--card);
+  border-radius: 999px;
+  padding: 10px 14px 10px 22px;
+  z-index: 30;
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 2px rgba(0, 0, 0, 0.04);
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.logo-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  flex: 1;
+  justify-content: center;
+}
+.nav-links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  position: relative;
+  padding: 4px 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.3s;
+}
+.nav-links a.active {
+  color: var(--ink);
+  font-weight: 600;
+}
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.nav-links a:not(.active):hover {
+  color: var(--ink);
+}
+.nav-links a svg {
+  transition: transform 0.3s;
+}
+.nav-links a:hover svg {
+  transform: rotate(180deg);
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.timezone {
+  text-align: right;
+  font-size: 11px;
+  line-height: 1.3;
+}
+.timezone .tz-lbl {
+  color: var(--mute);
+  font-weight: 500;
+}
+.timezone .tz-time {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.menu-btn {
+  background: #ffffff;
+  border: none;
+  padding: 10px 16px 10px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.4s;
+}
+.menu-btn:hover {
+  transform: translateY(-2px);
+}
+.menu-btn .lines {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2.5px;
+}
+.menu-btn .lines span {
+  display: block;
+  width: 12px;
+  height: 1.5px;
+  background: var(--ink);
+  border-radius: 1px;
+}
+
+/* HERO */
+.hero-inner {
+  position: relative;
+  min-height: calc(95vh - 24px - 24px - 60px);
+  padding: 60px 24px 0;
+  z-index: 5;
+}
+
+.dermexcel-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: clamp(120px, 22vw, 280px);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-align: center;
+  color: rgba(160, 158, 152, 0.35);
+  user-select: none;
+  z-index: 1;
+  text-shadow: 0 2px 8px rgba(120, 118, 108, 0.08);
+  white-space: nowrap;
+}
+.zenrixa-bg .letter {
+  display: inline-block;
+}
+
+/* PRODUCT IMAGE — centerpiece */
+.figure {
+  position: absolute;
+  left: 50%;
+  bottom: -4%;
+  transform: translateX(-50%);
+  width: clamp(380px, 56vw, 780px);
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 30px 40px rgba(20, 15, 5, 0.25))
+    drop-shadow(0 12px 20px rgba(20, 15, 5, 0.12));
+}
+.figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Soft glow under product */
+.product-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  width: clamp(360px, 50vw, 700px);
+  height: 60px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(210, 105, 26, 0.25),
+    transparent 70%
+  );
+  z-index: 2;
+  pointer-events: none;
+  filter: blur(20px);
+}
+
+/* Tag */
+.tag {
+  position: absolute;
+  top: 12%;
+  left: 4%;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  z-index: 4;
+}
+.tag::before {
+  content: "|";
+  margin-right: 8px;
+  color: var(--mute);
+}
+
+/* Headline */
+.headline {
+  position: absolute;
+  top: 18%;
+  left: 4%;
+  z-index: 4;
+  max-width: 600px;
+}
+.headline h1 {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.headline h1 .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.headline h1 .line > span {
+  display: inline-block;
+  transform: translateY(105%);
+}
+
+.stars-row {
+  position: absolute;
+  top: 58%;
+  left: 4%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 4;
+}
+.stars {
+  color: var(--orange);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.customers {
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.cta-row {
+  position: absolute;
+  top: 68%;
+  left: 4%;
+  display: flex;
+  gap: 8px;
+  z-index: 4;
+}
+.pill-dark {
+  background: var(--pill-dark);
+  color: #fafaf7;
+  border: none;
+  padding: 12px 12px 12px 22px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.4),
+    0 4px 8px -2px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+  transition: transform 0.4s;
+}
+.pill-dark:hover {
+  transform: translateY(-2px);
+}
+.pill-dark .arrow-c {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s;
+}
+.pill-dark:hover .arrow-c {
+  transform: rotate(45deg);
+}
+.pill-ghost {
+  background: rgba(120, 118, 112, 0.18);
+  color: var(--ink);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.3s, transform 0.4s;
+}
+.pill-ghost:hover {
+  background: rgba(120, 118, 112, 0.3);
+  transform: translateY(-2px);
+}
+
+.explore-card {
+  position: absolute;
+  top: 8%;
+  right: 4%;
+  background: rgba(232, 230, 226, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 5;
+  width: 280px;
+  box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.explore-card .ex-tile {
+  width: 70px;
+  height: 70px;
+  border-radius: 16px;
+  background: var(--pill-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fafaf7;
+  flex-shrink: 0;
+  box-shadow: 0 10px 18px -6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+}
+.explore-card .ex-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.explore-card .ex-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.explore-card .ex-controls {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+.explore-card .ex-controls .ctrl {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.explore-card .ex-controls .ctrl:hover {
+  background: #fff;
+}
+.explore-card .ex-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  color: var(--mute);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.partners {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  z-index: 4;
+  max-width: 340px;
+}
+.partners .p-lbl {
+  text-align: right;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 18px;
+  justify-items: end;
+}
+.partner-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  opacity: 0.85;
+  transition: opacity 0.3s;
+}
+.partner-logo:hover {
+  opacity: 1;
+}
+.partner-logo .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  display: inline-block;
+}
+.partner-logo .ring {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  display: inline-block;
+}
+.partner-logo .square {
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
+  display: inline-block;
+  transform: rotate(45deg);
+}
+
+.meta-bar {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32px;
+  z-index: 6;
+}
+.meta-bar .m-item {
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.meta-bar .m-item::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.meta-bar .scroll-down {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* About */
+.about-section {
+  background: #ffffff;
+  border-radius: 28px;
+  margin-top: 20px;
+  padding: 100px 60px 60px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.12),
+    0 12px 24px -8px rgba(0, 0, 0, 0.06);
+}
+.globe-art {
+  position: absolute;
+  left: 40px;
+  top: 60px;
+  width: 360px;
+  height: 360px;
+  pointer-events: none;
+  z-index: 1;
+  margin-block-start: -2rem;
+}
+.globe-art svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+}
+.globe-art ellipse,
+.globe-art path,
+.globe-art line,
+.globe-art circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.6;
+  opacity: 0.7;
+}
+.about-top {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 70px;
+}
+.about-left {
+  padding-left: 320px;
+}
+.about-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 12px;
+  padding-right: 10px;
+}
+.about-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.about-globe-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  margin-top: 40px;
+}
+.about-globe-line .g-circ {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.about-text {
+  text-align: center;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: clamp(20px, 2.2vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  max-width: 700px;
+}
+.about-text .mute {
+  color: var(--mute);
+  font-weight: 500;
+}
+.about-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+  position: relative;
+  z-index: 2;
+}
+.social-explore {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.social-explore .se-lbl {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.social-icons {
+  display: flex;
+  gap: 6px;
+}
+.social-icons .si {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.4s;
+  box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.social-icons .si:hover {
+  transform: translateY(-3px);
+}
+.social-icons .si.x {
+  background: var(--orange);
+  color: #fafaf7;
+}
+.social-icons .si.dim {
+  background: var(--bg);
+  color: var(--mute);
+}
+.about-link {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.3s, color 0.3s, transform 0.4s;
+}
+.about-link:hover {
+  background: var(--ink);
+  color: #fafaf7;
+  transform: translateY(-2px);
+}
+.about-link .ar {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.4s;
+}
+.about-link:hover .ar {
+  transform: rotate(45deg);
+}
+
+/* Pill row */
+.pill-row {
+  margin-top: 20px;
+  padding: 90px 60px;
+  position: relative;
+  z-index: 5;
+}
+.pills-strip {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.bigpill {
+  border-radius: 999px;
+  padding: 0;
+  height: clamp(110px, 13vw, 170px);
+  min-width: clamp(180px, 22vw, 280px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 3.2vw, 48px);
+  letter-spacing: -0.025em;
+  cursor: pointer;
+  box-shadow: 0 22px 40px -16px rgba(0, 0, 0, 0.25),
+    0 8px 16px -4px rgba(0, 0, 0, 0.12), inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.5s cubic-bezier(0.6, 0, 0.2, 1);
+  will-change: transform;
+}
+.bigpill:hover {
+  transform: translateY(-6px);
+}
+.bp-we {
+  background: linear-gradient(180deg, #f2f1ee 0%, #dedcd7 100%);
+  color: var(--ink);
+}
+.bp-create {
+  background: linear-gradient(180deg, #d9701f 0%, #a4480b 100%);
+  color: #fafaf7;
+  box-shadow: 0 22px 40px -16px rgba(165, 70, 10, 0.4),
+    0 8px 16px -4px rgba(165, 70, 10, 0.2),
+    inset 0 2px 0 rgba(255, 220, 180, 0.4),
+    inset 0 -3px 6px rgba(80, 30, 0, 0.4);
+}
+.bp-arrow {
+  background: linear-gradient(180deg, #16161a 0%, #050507 100%);
+  color: #fafaf7;
+  min-width: clamp(140px, 16vw, 200px);
+  box-shadow: 0 22px 40px -16px rgba(0, 0, 0, 0.45),
+    0 8px 16px -4px rgba(0, 0, 0, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.6);
+}
+.bp-arrow svg {
+  width: 48px;
+  height: 48px;
+}
+.bp-future {
+  background: linear-gradient(180deg, #e2e1de 0%, #c5c4c0 100%);
+  color: #989790;
+}
+
+@media (max-width: 1100px) {
+  .partners {
+    max-width: 280px;
+  }
+  .partners-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-top {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .about-left {
+    padding-left: 0;
+  }
+  .globe-art {
+    width: 240px;
+    height: 240px;
+    opacity: 0.4;
+  }
+}
+@media (max-width: 800px) {
+  body {
+    padding: 10px;
+  }
+  .hero-card {
+    padding: 14px;
+    min-height: 90vh;
+  }
+  .nav {
+    padding: 8px 10px 8px 14px;
+    gap: 10px;
+  }
+  .nav-links,
+  .timezone {
+    display: none;
+  }
+  .hero-inner {
+    padding: 30px 8px 0;
+  }
+  .headline h1 {
+    font-size: 9vw;
+  }
+  .tag,
+  .stars-row,
+  .cta-row {
+    left: 6px;
+  }
+  .stars-row {
+    top: 56%;
+  }
+  .cta-row {
+    top: 64%;
+  }
+  .explore-card {
+    width: 220px;
+    right: 6px;
+    padding: 8px;
+  }
+  .explore-card .ex-tile {
+    width: 50px;
+    height: 50px;
+  }
+  .partners {
+    display: none;
+  }
+  .figure {
+    width: 86vw;
+    bottom: 6%;
+  }
+  .meta-bar {
+    padding: 0 14px;
+  }
+  .meta-bar .m-item {
+    font-size: 10px;
+  }
+  .about-section {
+    padding: 60px 24px 30px;
+    border-radius: 20px;
+  }
+  .globe-art {
+    display: none;
+  }
+  .about-bottom {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .pill-row {
+    padding: 40px 16px;
+  }
+  .pills-strip {
+    gap: 10px;
+  }
+  .bigpill {
+    min-width: 130px;
+    height: 80px;
+    font-size: 22px;
+  }
+  .bp-arrow svg {
+    width: 32px;
+    height: 32px;
+  }
+  .mobile-center {
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<section class="hero-card">
+
+  <nav class="nav">
+    <div class="logo">
+      <span class="logo-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="3" fill="currentColor" />
+        </svg>
+      </span>
+      DermExcel
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">Product
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Brands</a></li>
+      <li><a href="#">Careers</a></li>
+      <li><a href="#">Partners</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="timezone">
+        <div class="tz-lbl">Timezone</div>
+        <div class="tz-time">6:30pm · 23 June 2026</div>
+      </div>
+      <button class="menu-btn">
+        <span class="lines"><span></span><span></span></span>
+        Menu
+      </button>
+    </div>
+  </nav>
+
+  <div class="hero-inner">
+
+    <div class="dermexcel-bg" id="dermexcelBg">
+      <span class="letter">D</span><span class="letter">E</span><span class="letter">R</span><span class="letter">M</span><span class="letter">E</span><span class="letter">X</span><span class="letter">C</span><span class="letter">E</span><span class="letter">L</span>
+    </div>
+
+    <!-- Soft glow under product -->
+    <div class="product-glow" id="productGlow"></div>
+
+    <!-- Product image as centerpiece -->
+    <div class="figure" id="figure">
+      <img src="https://cdn.shopify.com/s/files/1/0185/5999/1872/files/serums-group-clear-bg.png?v=1764614841" alt="Serum products" />
+    </div>
+
+    <div class="explore-card" id="exploreCard">
+      <span class="ex-close">×</span>
+      <div class="ex-tile">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M 5 4 L 5 20 L 9 16 L 12 19 L 15 16 L 19 20 L 19 4 Z M 8 8 L 16 8 L 16 12 L 8 12 Z" />
+        </svg>
+      </div>
+      <div class="ex-content">
+        <div class="ex-title">Explore our<br />Science.</div>
+        <div class="ex-controls">
+          <span class="ctrl">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="18 4 8 12 18 20" />
+            </svg>
+          </span>
+          <span class="ctrl">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 16 12 6 20" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tag" id="tag">Confident Skin Is Our Science</div>
+
+    <div class="headline">
+      <h1 id="headline">
+        <span class="line"><span>Guiding you to</span></span>
+        <span class="line"><span>Healthy Skin through</span></span>
+        <span class="line"><span>Medical Science.</span></span>
+      </h1>
+    </div>
+
+    <div class="stars-row" id="starsRow">
+      <span class="stars">★ ★ ★ ★ ★</span>
+      <span class="customers" id="customerCount">3000+ Customers</span>
+    </div>
+
+    <div class="cta-row" id="ctaRow">
+      <button class="pill-dark">
+        Chat With Us
+        <span class="arrow-c">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="7 7 17 7 17 17" />
+          </svg>
+        </span>
+      </button>
+      <button class="pill-ghost">Our Works</button>
+    </div>
+
+    <div class="partners" id="partners">
+      <div class="p-lbl">Targeting Skin Conditions</div>
+      <div class="partners-grid">
+        <span class="partner-logo"><span class="dot"></span>Aging</span>
+        <span class="partner-logo"><span class="dot"></span>Acne</span>
+        <span class="partner-logo"><span class="dot"></span>Pigmentation</span>
+        <span class="partner-logo"><span class="dot"></span>Rosacea</span>
+        <span class="partner-logo"><span class="dot"></span>Eczema</span>
+        <span class="partner-logo"><span class="dot"></span>Folliculitis</span>
+        <span class="partner-logo"><span class="dot"></span>Sensitivity</span>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="meta-bar">
+    <div class="m-item">Medical Grade Skincare</div>
+    <div class="m-item">Pharmaceutical Formulations</div>
+    <div class="m-item scroll-down" id="scrollDown">Scroll Down
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="about-section">
+
+  <div class="globe-art" id="globeArt">
+    <svg viewBox="0 0 360 360">
+      <circle cx="180" cy="180" r="170" />
+      <ellipse cx="180" cy="180" rx="170" ry="60" />
+      <ellipse cx="180" cy="180" rx="170" ry="120" />
+      <ellipse cx="180" cy="180" rx="60" ry="170" />
+      <ellipse cx="180" cy="180" rx="120" ry="170" />
+      <line x1="10" y1="180" x2="350" y2="180" />
+      <line x1="180" y1="10" x2="180" y2="350" />
+      <ellipse cx="180" cy="180" rx="20" ry="170" />
+      <ellipse cx="180" cy="180" rx="40" ry="170" />
+      <ellipse cx="180" cy="180" rx="80" ry="170" />
+      <ellipse cx="180" cy="180" rx="100" ry="170" />
+      <ellipse cx="180" cy="180" rx="140" ry="170" />
+      <ellipse cx="180" cy="180" rx="160" ry="170" />
+    </svg>
+  </div>
+
+  <div class="about-top">
+    <div class="about-left mobile-center">
+      <div class="about-tag">About Us</div>
+      <div class="about-globe-line">
+        <span class="g-circ">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <path d="M 12 3 Q 17 12, 12 21 Q 7 12, 12 3" />
+          </svg>
+        </span>
+        <span>Available<br />in USA and Australia</span>
+      </div>
+    </div>
+
+    <p class="about-text">
+      <span>Our Commitement to your skin health is</span>
+      <br>
+      <span class="mute">Results Beyond Your Expectations</span>
+    </p>
+  </div>
+
+  <div class="about-bottom">
+    <div class="social-explore">
+      <span class="se-lbl">Explore our social</span>
+      <div class="social-icons">
+        <span class="si x">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M 4 4 L 11 12 L 4 20 L 7 20 L 12.5 13.7 L 17 20 L 20 20 L 13 11.3 L 19.5 4 L 16.5 4 L 12 9.5 L 8 4 Z" />
+          </svg>
+        </span>
+        <span class="si dim">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M 4 12 Q 12 4, 20 12 Q 12 20, 4 12 Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <span class="si dim">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="2.5" />
+          </svg>
+        </span>
+      </div>
+    </div>
+    <button class="about-link">
+      About Us
+      <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="7" y1="17" x2="17" y2="7" />
+        <polyline points="7 7 17 7 17 17" />
+      </svg>
+    </button>
+  </div>
+</section>
+
+<section class="pill-row">
+  <div class="pills-strip" id="pillsStrip">
+    <div class="bigpill bp-we">Start</div>
+    <div class="bigpill bp-create">Your</div>
+    <div class="bigpill bp-arrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <polyline points="14 6 20 12 14 18" />
+      </svg>
+    </div>
+    <div class="bigpill bp-future">Journey</div>
+  </div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.set(".nav", { opacity: 0, y: -20 });
+gsap.set("#tag", { opacity: 0, x: -20 });
+gsap.set("#headline .line > span", { y: "105%" });
+gsap.set("#dermexcelBg .letter", { y: 60, opacity: 0 });
+gsap.set("#figure", { y: 100, opacity: 0, scale: 0.92 });
+gsap.set("#productGlow", { opacity: 0, scale: 0.6 });
+gsap.set("#exploreCard", { opacity: 0, x: 40, scale: 0.9 });
+gsap.set("#starsRow, #ctaRow", { opacity: 0, y: 20 });
+gsap.set("#partners", { opacity: 0, x: 40 });
+gsap.set(".meta-bar .m-item", { opacity: 0, y: 10 });
+gsap.set(".bigpill", { opacity: 0, y: 60, scale: 0.9 });
+
+const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+intro.
+to(".nav", { opacity: 1, y: 0, duration: 0.8 }, 0.1).
+to(
+"#productGlow",
+{ opacity: 1, scale: 1, duration: 1.2, ease: "power3.out" },
+0.4).
+
+to(
+"#figure",
+{ opacity: 1, y: 0, scale: 1, duration: 1.3, ease: "back.out(1.3)" },
+0.4).
+
+to(
+"#dermexcelBg .letter",
+{
+  y: 0,
+  opacity: 0.6,
+  duration: 0.9,
+  stagger: 0.06,
+  ease: "back.out(1.4)" },
+
+0.5).
+
+to("#tag", { opacity: 1, x: 0, duration: 0.7 }, 0.8).
+to(
+"#headline .line > span",
+{
+  y: "0%",
+  duration: 0.9,
+  stagger: 0.1 },
+
+0.9).
+
+to("#starsRow", { opacity: 1, y: 0, duration: 0.7 }, 1.3).
+to("#ctaRow", { opacity: 1, y: 0, duration: 0.7 }, 1.45).
+to(
+"#exploreCard",
+{ opacity: 1, x: 0, scale: 1, duration: 0.9, ease: "back.out(1.4)" },
+1.1).
+
+to("#partners", { opacity: 1, x: 0, duration: 0.8 }, 1.6).
+to(
+".meta-bar .m-item",
+{ opacity: 1, y: 0, duration: 0.6, stagger: 0.1 },
+1.7);
+
+
+const cc = document.getElementById("customerCount");
+gsap.to(
+{ v: 0 },
+{
+  v: 3000,
+  duration: 2.4,
+  delay: 1.4,
+  ease: "power2.out",
+  onUpdate: function () {
+    cc.textContent =
+    Math.floor(this.targets()[0].v).toLocaleString() + "+ Customers";
+  } });
+
+
+
+// Continuous: figure floats subtly, glow pulses, zenrixa shimmer
+gsap.to("#figure", {
+  y: "+=8",
+  duration: 4,
+  delay: 2,
+  ease: "sine.inOut",
+  yoyo: true,
+  repeat: -1 });
+
+gsap.to("#productGlow", {
+  opacity: 0.7,
+  scale: 1.1,
+  duration: 3,
+  delay: 2,
+  ease: "sine.inOut",
+  yoyo: true,
+  repeat: -1 });
+
+gsap.to("#dermexcelBg .letter", {
+  y: "+=4",
+  duration: 3,
+  stagger: { each: 0.15, repeat: -1, yoyo: true },
+  delay: 2.2,
+  ease: "sine.inOut" });
+
+
+// Mouse parallax
+const hero = document.querySelector(".hero-card");
+let mx = 0,
+my = 0,
+tx = 0,
+ty = 0;
+hero.addEventListener("mousemove", e => {
+  const r = hero.getBoundingClientRect();
+  mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+  my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+});
+hero.addEventListener("mouseleave", () => {
+  mx = 0;
+  my = 0;
+});
+
+function parallax() {
+  tx += (mx - tx) * 0.06;
+  ty += (my - ty) * 0.06;
+  const fig = document.getElementById("figure");
+  const bg = document.getElementById("dermexcelBg");
+  const card = document.getElementById("exploreCard");
+  if (fig) fig.style.translate = `${tx * 12}px ${ty * 8}px`;
+  if (bg) bg.style.translate = `${tx * 22}px ${ty * 10}px`;
+  if (card) card.style.translate = `${tx * 8}px ${ty * 6}px`;
+  requestAnimationFrame(parallax);
+}
+parallax();
+
+// Explore card hover
+document.getElementById("exploreCard").addEventListener("mouseenter", () => {
+  gsap.to("#exploreCard", {
+    y: -4,
+    scale: 1.02,
+    duration: 0.5,
+    ease: "back.out(1.4)" });
+
+});
+document.getElementById("exploreCard").addEventListener("mouseleave", () => {
+  gsap.to("#exploreCard", {
+    y: 0,
+    scale: 1,
+    duration: 0.7,
+    ease: "elastic.out(1, 0.6)" });
+
+});
+
+// Figure hover lift
+document.getElementById("figure").style.pointerEvents = "auto";
+document.getElementById("figure").addEventListener("mouseenter", () => {
+  gsap.to("#figure", { scale: 1.04, duration: 0.6, ease: "back.out(1.4)" });
+  gsap.to("#productGlow", {
+    opacity: 0.9,
+    scale: 1.2,
+    duration: 0.6,
+    ease: "power2.out" });
+
+});
+document.getElementById("figure").addEventListener("mouseleave", () => {
+  gsap.to("#figure", { scale: 1, duration: 0.8, ease: "elastic.out(1, 0.6)" });
+  gsap.to("#productGlow", {
+    opacity: 0.7,
+    scale: 1.1,
+    duration: 0.8,
+    ease: "power2.out" });
+
+});
+
+// Scroll
+ScrollTrigger.create({
+  trigger: ".hero-card",
+  start: "top top",
+  end: "bottom top",
+  scrub: 0.8,
+  onUpdate: self => {
+    const p = self.progress;
+    gsap.set("#figure", { y: -60 * p, scale: 1 + 0.06 * p });
+    gsap.set("#productGlow", { y: -40 * p, opacity: 1 - p * 0.5 });
+    gsap.set("#dermexcelBg", { y: -100 * p, opacity: 0.6 - p * 0.5 });
+    gsap.set(".headline", { y: -40 * p, opacity: 1 - p * 1.3 });
+    gsap.set("#exploreCard", { y: -40 * p, opacity: 1 - p * 1.3 });
+    gsap.set("#partners", { y: -40 * p, opacity: 1 - p * 1.3 });
+  } });
+
+
+// About reveals
+gsap.from(".about-tag, .about-globe-line", {
+  opacity: 0,
+  y: 20,
+  duration: 0.8,
+  stagger: 0.12,
+  ease: "power3.out",
+  scrollTrigger: { trigger: ".about-section", start: "top 75%" } });
+
+
+const aboutText = document.querySelector(".about-text");
+const words = aboutText.innerHTML.
+split(/(<span[^>]*>|<\/span>|\s+)/).
+filter(Boolean);
+let html = "";
+words.forEach(w => {
+  if (w.startsWith("<span") || w.startsWith("</span")) {
+    html += w;
+  } else if (/^\s+$/.test(w)) {
+    html += w;
+  } else {
+    html += `<span class="aw" style="display:inline-block;">${w}</span>`;
+  }
+});
+aboutText.innerHTML = html;
+
+gsap.from(".about-text .aw", {
+  opacity: 0,
+  y: 20,
+  duration: 0.8,
+  stagger: 0.04,
+  ease: "power3.out",
+  scrollTrigger: { trigger: ".about-text", start: "top 80%" } });
+
+
+gsap.from(".about-bottom", {
+  opacity: 0,
+  y: 30,
+  duration: 0.9,
+  ease: "power3.out",
+  scrollTrigger: { trigger: ".about-bottom", start: "top 85%" } });
+
+
+gsap.from(".globe-art ellipse, .globe-art line, .globe-art circle", {
+  opacity: 0,
+  scale: 0.8,
+  transformOrigin: "50% 50%",
+  duration: 1.4,
+  stagger: 0.05,
+  ease: "power3.out",
+  scrollTrigger: { trigger: ".about-section", start: "top 75%" } });
+
+
+gsap.to(".globe-art", {
+  rotation: 360,
+  duration: 80,
+  ease: "none",
+  repeat: -1,
+  transformOrigin: "50% 50%" });
+
+
+// Pill row
+gsap.to(".bigpill", {
+  opacity: 1,
+  y: 0,
+  scale: 1,
+  duration: 1.1,
+  stagger: 0.12,
+  ease: "back.out(1.4)",
+  scrollTrigger: { trigger: ".pill-row", start: "top 80%" } });
+
+
+document.querySelectorAll(".bigpill").forEach(p => {
+  p.addEventListener("mousemove", e => {
+    const r = p.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    gsap.to(p, {
+      rotateX: -py * 12,
+      rotateY: px * 12,
+      y: -6,
+      scale: 1.04,
+      duration: 0.4,
+      ease: "power2.out",
+      transformPerspective: 700,
+      overwrite: "auto" });
+
+  });
+  p.addEventListener("mouseleave", () => {
+    gsap.to(p, {
+      rotateX: 0,
+      rotateY: 0,
+      y: 0,
+      scale: 1,
+      duration: 0.8,
+      ease: "elastic.out(1, 0.6)",
+      overwrite: "auto" });
+
+  });
+});
+
+gsap.to(".bp-arrow svg", {
+  x: "+=4",
+  duration: 1.4,
+  ease: "sine.inOut",
+  yoyo: true,
+  repeat: -1 });
+
+
+document.
+querySelectorAll(
+".menu-btn, .pill-dark, .pill-ghost, .about-link, .bigpill, .si").
+
+forEach(btn => {
+  btn.addEventListener("click", () => {
+    gsap.fromTo(
+    btn,
+    { scale: 1 },
+    {
+      scale: 0.94,
+      duration: 0.12,
+      yoyo: true,
+      repeat: 1,
+      ease: "power2.inOut" });
+
+
+  });
+});
+
+document.getElementById("scrollDown").addEventListener("click", () => {
+  document.
+  querySelector(".about-section").
+  scrollIntoView({ behavior: "smooth" });
+});
+
+document.querySelectorAll(".nav-links a").forEach(a => {
+  a.addEventListener("click", e => {
+    e.preventDefault();
+    document.
+    querySelectorAll(".nav-links a").
+    forEach(x => x.classList.remove("active"));
+    a.classList.add("active");
+  });
+});
+//# sourceURL=pen.js
+</script>
+</body>
+</html>
+===== FIN DU CODE =====

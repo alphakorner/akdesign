@@ -1,0 +1,77 @@
+# AK DESIGN — COMPOSANT : Curseur règle graduée
+# id : AlphaKorner/spaceui-tick-slider
+# catégorie : selecteurs
+# description : Curseur dessiné comme une règle graduée : graduations majeures/mineures dérivées du nombre de pas, avec un vrai input range invisible superposé pour l'accessibilité.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tick Slider — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:12px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-tick{position:relative;display:flex;height:36px;align-items:center;gap:4px;border-radius:8px;background:var(--muted);padding:0 10px;transition:opacity .15s}.su-tick:focus-within{box-shadow:0 0 0 2px var(--ring)}.su-tick.disabled{opacity:.5;pointer-events:none}.su-tick-rail{position:relative;flex:1;height:100%}.su-tick-marks{display:flex;height:100%;align-items:center;justify-content:space-between;padding:0 14px}.su-tick-mark{width:2px;border-radius:999px;background:color-mix(in srgb,var(--muted-foreground) 30%,transparent)}.su-tick-mark.minor{height:8px}.su-tick-mark.major{height:14px}.su-tick-mark.active{background:var(--foreground)}.su-tick-thumb{position:absolute;top:50%;width:28px;height:16px;margin-left:-14px;margin-top:-8px;border-radius:999px;border:1px solid rgba(0,0,0,.08);background:#fff;box-shadow:0 1px 3px #0003;pointer-events:none;transition:left .12s ease-out}.su-tick-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}.su-tick-value{width:44px;text-align:right;font-size:13px;color:var(--muted-foreground);font-variant-numeric:tabular-nums}.su-tick-unit{margin-left:2px;font-size:11px;color:color-mix(in srgb,var(--muted-foreground) 70%,transparent)}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Tick Slider</h1>
+<p>Port HTML/CSS/JS autonome d'un curseur dessiné comme une règle graduée : chaque pas a un trait, les graduations majeures sont plus hautes, et un vrai <code>&lt;input type="range"&gt;</code> invisible reste par-dessus pour le clavier et l'accessibilité.</p>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div style="display:flex;flex-direction:column;gap:16px;max-width:420px;" id="cas-usage-grid">
+<div class="reui-panel reui-variant-block" data-variant-name="Nombre d'invités">
+<div class="reui-mini-label" style="margin-bottom:8px;">Nombre d'invités (0–20, majeure ×4)</div>
+<div class="reui-variant-demo" style="width:100%;">
+<div id="tick1"></div>
+</div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Nombre d'invités</span>
+<button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Volume">
+<div class="reui-mini-label" style="margin-bottom:8px;">Volume (0–100 %, majeure ×10)</div>
+<div class="reui-variant-demo" style="width:100%;">
+<div id="tick2"></div>
+</div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Volume</span>
+<button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Rayon de livraison — désactivé">
+<div class="reui-mini-label" style="margin-bottom:8px;">Rayon de livraison — désactivé</div>
+<div class="reui-variant-demo" style="width:100%;">
+<div id="tick3"></div>
+</div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Désactivé</span>
+<button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+</div><script>(function(){"use strict";function buildTickSlider(container,opts){var min=opts.min||0,max=opts.max,step=opts.step||1,majorEvery=opts.majorEvery||4,value=opts.value!==void 0?opts.value:min,unit=opts.unit||"",disabled=!!opts.disabled,wrap=document.createElement("div");wrap.className="su-tick"+(disabled?" disabled":"");var rail=document.createElement("div");rail.className="su-tick-rail";var marksWrap=document.createElement("div");marksWrap.className="su-tick-marks",marksWrap.setAttribute("aria-hidden","true");for(var count=Math.round((max-min)/step)+1,markEls=[],i=0;i<count;i++){var mark=document.createElement("span"),isMajor=i%majorEvery===0;mark.className="su-tick-mark "+(isMajor?"major":"minor"),marksWrap.appendChild(mark),markEls.push(mark)}var thumb=document.createElement("span");thumb.className="su-tick-thumb";var input=document.createElement("input");input.type="range",input.className="su-tick-input",input.min=String(min),input.max=String(max),input.step=String(step),input.value=String(value),input.disabled=disabled,input.setAttribute("aria-label",opts.label||"Curseur"),rail.appendChild(marksWrap),rail.appendChild(thumb),rail.appendChild(input),wrap.appendChild(rail);var valueEl=null;opts.showValue!==!1&&(valueEl=document.createElement("span"),valueEl.className="su-tick-value",wrap.appendChild(valueEl));function update(){var v=parseFloat(input.value),fraction=(v-min)/(max-min);markEls.forEach(function(mark2,i2){var markValue=min+i2*step;mark2.classList.toggle("active",markValue<=v)}),thumb.style.left="calc(14px + "+fraction+" * (100% - 28px))",valueEl&&(valueEl.innerHTML=Math.round(v)+(unit?'<span class="su-tick-unit">'+unit+"</span>":"")),opts.onChange&&opts.onChange(v)}input.addEventListener("input",update),update(),container.appendChild(wrap)}buildTickSlider(document.getElementById("tick1"),{min:0,max:20,step:1,majorEvery:4,value:6,label:"Nombre d'invit\xE9s"}),buildTickSlider(document.getElementById("tick2"),{min:0,max:100,step:5,majorEvery:2,value:65,unit:"%",label:"Volume"}),buildTickSlider(document.getElementById("tick3"),{min:0,max:12,step:1,majorEvery:3,value:4,unit:"km",disabled:!0,label:"Rayon de livraison"});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de curseur autonome en HTML/CSS/JS vanilla, sans dépendance, dessiné comme une règle graduée plutôt qu'une piste pleine : un trait vertical par valeur possible (pas), les graduations correspondant à un multiple d'un intervalle « majeur » étant plus hautes que les autres, et les graduations à gauche ou égales à la valeur courante colorées différemment de celles à droite. Une pastille (poignée) flotte au-dessus, positionnée en pourcentage. Superpose un vrai `<input type=range>` totalement transparent (opacity:0) exactement à la même taille, pour conserver nativement le focus clavier, les flèches, et le support lecteur d'écran — la graduation dessinée n'est que visuelle (aria-hidden). Génère la fonction en JavaScript pour créer plusieurs instances avec des bornes, pas, intervalle majeur, unité et état désactivé différents, plus un affichage optionnel de la valeur numérique à droite. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

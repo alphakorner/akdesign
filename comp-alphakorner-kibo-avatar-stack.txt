@@ -1,0 +1,95 @@
+# AK DESIGN — COMPOSANT : Pile d'avatars
+# id : AlphaKorner/kibo-avatar-stack
+# catégorie : cartes
+# description : Avatars superposés en chevauchement négatif avec repli en initiales colorées, badge « +N » et infobulle au survol du nom.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pile d'avatars — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}.kib-stack{display:flex;align-items:center}.kib-avatar{position:relative;flex-shrink:0;border-radius:999px;overflow:hidden;box-shadow:0 0 0 2px var(--card);display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;font-size:.85em;user-select:none;cursor:default}.kib-stack.kib-anim .kib-avatar{transition:margin .2s ease}.kib-avatar img{width:100%;height:100%;object-fit:cover;display:block}.kib-avatar .kib-tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%) translateY(4px);background:var(--foreground);color:var(--background);font-size:11px;font-weight:500;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s,transform .12s;z-index:20}.kib-avatar .kib-tip:after{content:"";position:absolute;top:100%;left:50%;transform:translate(-50%);border:5px solid transparent;border-top-color:var(--foreground)}.kib-avatar:hover .kib-tip{opacity:1;transform:translate(-50%) translateY(0)}.kib-avatar:hover{z-index:10}.kib-avatar.kib-more{background:var(--muted);color:var(--muted-foreground);font-size:.72em}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Pile d'avatars</h1>
+<p>Port HTML/CSS/JS autonome de <code>avatar-stack/index.tsx</code> — avatars superposés (chevauchement négatif), initiales colorées en repli, badge « +N » pour le surplus, infobulle au survol.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Taille</label>
+<select id="ctl-size">
+<option value="28">28 px</option>
+<option value="36" selected>36 px</option>
+<option value="44">44 px</option>
+<option value="56">56 px</option>
+</select>
+</div>
+<div class="reui-control"><label>Membres visibles</label>
+<select id="ctl-visible">
+<option value="2">2</option>
+<option value="3" selected>3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="8">8 (aucun surplus)</option>
+</select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-anim" checked> Écarter au survol</label>
+</div>
+<div class="reui-panel" style="display:flex;align-items:center;gap:16px;">
+<div class="kib-stack kib-anim" id="live-stack"></div>
+<code id="live-code" style="font-size:11.5px;color:var(--muted-foreground);"></code>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-panel reui-variant-block" data-variant-name="Équipe projet"><div class="reui-mini-label">Équipe projet (5 membres, +2)</div>
+<div class="reui-variant-demo" style="width:100%;"><div class="kib-stack" id="ex-team"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Équipe projet</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Petit groupe"><div class="reui-mini-label">Petit groupe (aucun surplus)</div>
+<div class="reui-variant-demo" style="width:100%;"><div class="kib-stack" id="ex-small"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Petit groupe</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Grand format"><div class="reui-mini-label">Grand format (avatars 56 px)</div>
+<div class="reui-variant-demo" style="width:100%;"><div class="kib-stack" id="ex-large"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Grand format</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Écartement au survol"><div class="reui-mini-label">Écartement au survol</div>
+<div class="reui-variant-demo" style="width:100%;"><div class="kib-stack kib-anim" id="ex-anim"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Écartement au survol</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Un seul participant"><div class="reui-mini-label">Un seul participant</div>
+<div class="reui-variant-demo" style="width:100%;"><div class="kib-stack" id="ex-single"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Un seul participant</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Grand groupe"><div class="reui-mini-label">Grand groupe (+12)</div>
+<div class="reui-variant-demo" style="width:100%;"><div class="kib-stack" id="ex-huge"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Grand groupe</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var NAMES=["Brice Jacotet","Yanis BGH","Sarah Muller","L\xE9o Fischer","Amina Traor\xE9","Paul Kessler","Julie Bernard","Karim Haddad","Nora Weber","Th\xE9o Klein","Camille Roth","Hugo Meyer"],COLORS=["#2563eb","#dc2626","#16a34a","#d97706","#7c3aed","#0891b2","#db2777","#4338ca","#65a30d","#ea580c"];function initials(name){var parts=name.trim().split(/\s+/),s=parts[0][0]||"";return parts.length>1&&(s+=parts[parts.length-1][0]),s.toUpperCase()}function colorFor(name){for(var h=0,i=0;i<name.length;i++)h=h*31+name.charCodeAt(i)>>>0;return COLORS[h%COLORS.length]}function buildStack(container,names,size,maxVisible){container.innerHTML="";var overlap=Math.round(size*.32),visible=names.slice(0,maxVisible),extra=names.length-visible.length;if(visible.forEach(function(name,i){var av=document.createElement("div");av.className="kib-avatar",av.style.width=size+"px",av.style.height=size+"px",av.style.background=colorFor(name),av.style.marginLeft=i===0?"0":-overlap+"px",av.style.zIndex=String(visible.length-i),av.textContent=initials(name);var tip=document.createElement("span");tip.className="kib-tip",tip.textContent=name,av.appendChild(tip),container.appendChild(av)}),extra>0){var more=document.createElement("div");more.className="kib-avatar kib-more",more.style.width=size+"px",more.style.height=size+"px",more.style.marginLeft=-overlap+"px",more.style.zIndex="0",more.textContent="+"+extra;var tip2=document.createElement("span");tip2.className="kib-tip",tip2.textContent=extra+" de plus",more.appendChild(tip2),container.appendChild(more)}}var liveStack=document.getElementById("live-stack"),liveCode=document.getElementById("live-code");function renderLive(){var size=parseInt(document.getElementById("ctl-size").value,10),visible=parseInt(document.getElementById("ctl-visible").value,10),anim=document.getElementById("ctl-anim").checked;liveStack.className="kib-stack"+(anim?" kib-anim":""),buildStack(liveStack,NAMES.slice(0,7),size,visible),liveCode.textContent="<avatar-stack size="+size+" visible="+visible+">"}["ctl-size","ctl-visible","ctl-anim"].forEach(function(id){document.getElementById(id).addEventListener("change",renderLive)}),renderLive(),buildStack(document.getElementById("ex-team"),NAMES.slice(0,7),36,5),buildStack(document.getElementById("ex-small"),NAMES.slice(0,3),36,5),buildStack(document.getElementById("ex-large"),NAMES.slice(0,4),56,4),buildStack(document.getElementById("ex-anim"),NAMES.slice(0,5),36,4),buildStack(document.getElementById("ex-single"),NAMES.slice(0,1),44,4),buildStack(document.getElementById("ex-huge"),NAMES,32,4);function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant « pile d'avatars » (avatar stack) autonome en HTML/CSS/JS vanilla, sans dépendance, inspiré de kibo-ui. Plusieurs avatars ronds se chevauchent avec une marge négative, chacun cerclé d'un liseré de la couleur de fond pour bien les détacher visuellement les uns des autres ; en l'absence d'image, chaque avatar affiche des initiales sur un fond de couleur générée à partir du nom. Au-delà d'un nombre configurable de membres visibles, affiche un dernier disque « +N » indiquant le nombre de membres supplémentaires. Le survol de n'importe quel avatar affiche une infobulle avec le nom complet, et fait légèrement remonter cet avatar au premier plan. Ajoute un configurateur live (taille des avatars, nombre de membres visibles, écartement animé au survol) et plusieurs exemples de composition : petite équipe sans surplus, grand groupe avec beaucoup de « +N », avatars en grand format, participant unique. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

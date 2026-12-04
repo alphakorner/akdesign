@@ -1,0 +1,440 @@
+# AK DESIGN — SITE FLASH : Work Smarter — AI Landing
+# id : Mindset-Changer/YPGvwgr
+# catégorie : Landing & Hero
+# description : Landing IA : accroche animée, sections rythmées et appels à l'action nets.
+# dépendances CDN : https://cdn.tailwindcss.com, https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260319_165750_358b1e72-c921-48b7-aaac-f200994f32fb.mp4, https://fonts.googleapis.com, https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, https://fonts.gstatic.com, https://unpkg.com/@babel/standalone/babel.min.js, https://unpkg.com/react-dom@18/umd/react-dom.production.min.js, https://unpkg.com/react@18/umd/react.production.min.js
+# USAGE IA : Site complet PRÊT À L'EMPLOI. Reprends-le À L'IDENTIQUE comme base du site (structure, effets, animations, style) et modifie uniquement les contenus du client : textes, images, logo, couleurs de marque, liens, sections à retirer ou dupliquer.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Smarter — AI Landing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in-overlay {
+            animation: fadeInOverlay 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeInDialog {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-slide-up-overlay {
+            animation: fadeInDialog 0.5s ease-out forwards;
+            transform: translate(-50%, -50%);
+        }
+</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar.ai - Work Smarter. Move Faster.</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in-overlay {
+            animation: fadeInOverlay 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeInDialog {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-slide-up-overlay {
+            animation: fadeInDialog 0.5s ease-out forwards;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+
+    
+    
+    
+</head>
+<body class="bg-white">
+    <div id="root"></div>
+
+    
+</body>
+</html>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect } = React;
+
+        // --- Lucide React SVG Icons Equivalents ---
+        const Star = ({ className, fill = "none" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+        );
+        const ChevronDown = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        );
+        const BarChart3 = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+        );
+        const BookOpen = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+        );
+        const Users = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+        );
+        const Rocket = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+            </svg>
+        );
+        const CheckCircle = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+        );
+        const Check = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        );
+        const Circle = ({ className, fill="none" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+        );
+        const GridDots = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none" className={className}>
+                <rect x="3" y="3" width="6" height="6" rx="1"></rect>
+                <rect x="15" y="3" width="6" height="6" rx="1"></rect>
+                <rect x="15" y="15" width="6" height="6" rx="1"></rect>
+                <rect x="3" y="15" width="6" height="6" rx="1"></rect>
+            </svg>
+        );
+        const MoreHorizontal = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none" className={className}>
+                <circle cx="12" cy="12" r="2"></circle>
+                <circle cx="19" cy="12" r="2"></circle>
+                <circle cx="5" cy="12" r="2"></circle>
+            </svg>
+        );
+
+        const App = () => {
+            const tabs = [
+                { id: 'analyse', label: 'Analyse', icon: BarChart3 },
+                { id: 'train', label: 'Train', icon: BookOpen },
+                { id: 'testing', label: 'Testing', icon: Users },
+                { id: 'deploy', label: 'Deploy', icon: Rocket }
+            ];
+
+            const [activeTab, setActiveTab] = useState('analyse');
+
+            useEffect(() => {
+                const interval = setInterval(() => {
+                    setActiveTab(current => {
+                        const idx = tabs.findIndex(t => t.id === current);
+                        return tabs[(idx + 1) % tabs.length].id;
+                    });
+                }, 4000);
+                return () => clearInterval(interval);
+            }, []);
+
+            return (
+                <div className="bg-white min-h-screen">
+                    {/* NAVIGATION */}
+                    <nav className="px-6 py-4 flex items-center justify-between max-w-7xl mx-auto animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.1s' }}>
+                        <div className="flex items-center gap-2">
+                            <Star className="w-5 h-5 fill-black" fill="currentColor" />
+                            <span className="text-lg font-semibold text-black">Stellar.ai</span>
+                        </div>
+                        
+                        <div className="hidden md:flex items-center gap-8">
+                            <button className="flex items-center gap-1 text-sm text-gray-700 hover:text-black transition-colors">
+                                Solutions <ChevronDown className="w-4 h-4" />
+                            </button>
+                            <button className="flex items-center gap-1 text-sm text-gray-700 hover:text-black transition-colors">
+                                For Teams <ChevronDown className="w-4 h-4" />
+                            </button>
+                            <a href="#" className="text-sm text-gray-700 hover:text-black transition-colors">About Us</a>
+                            <a href="#" className="text-sm text-gray-700 hover:text-black transition-colors">Learn Hub</a>
+                        </div>
+                        
+                        <div className="flex items-center gap-6">
+                            <a href="#" className="hidden sm:block text-sm text-gray-700 hover:text-black transition-colors">Login</a>
+                            <button className="bg-black text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors">
+                                Get started free
+                            </button>
+                        </div>
+                    </nav>
+
+                    {/* HERO SECTION */}
+                    <main className="px-6 pt-24 pb-32 max-w-7xl mx-auto text-center">
+                        
+                        {/* Reviews Badge */}
+                        <div className="inline-flex items-center gap-2 mb-8 animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.2s' }}>
+                            <div className="w-6 h-6 border border-gray-300 rounded flex items-center justify-center bg-gray-50">
+                                <Star className="w-3.5 h-3.5 text-black" fill="currentColor" />
+                            </div>
+                            <span className="text-sm font-medium text-black">4.9 rating from 18.3K+ users</span>
+                        </div>
+
+                        {/* Main Heading */}
+                        <h1 className="text-6xl md:text-7xl lg:text-[80px] font-normal leading-[1.1] tracking-tight mb-5 animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.3s' }}>
+                            <span className="block text-black">Work Smarter. Move Faster.</span>
+                            <span className="bg-gradient-to-r from-black via-gray-500 to-gray-400 bg-clip-text text-transparent">
+                                AI Powers You Up.
+                            </span>
+                        </h1>
+
+                        {/* Subheading */}
+                        <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.4s' }}>
+                            Intelligent automation syncs with the tools you love to streamline tasks, boost output, and save time.
+                        </p>
+
+                        {/* CTA Button */}
+                        <div className="animate-fade-in-up mb-12" style={{ opacity: 0, animationDelay: '0.5s' }}>
+                            <button className="bg-black text-white px-8 py-3 rounded-full text-base font-medium hover:bg-gray-800 transition-colors">
+                                Begin Free Trial
+                            </button>
+                        </div>
+
+                        {/* Tab Bar */}
+                        <div className="bg-gray-100 rounded-lg p-1 max-w-fit mx-auto animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.6s' }}>
+                            <div className="grid grid-cols-2 md:flex md:flex-row items-center gap-1 md:gap-0">
+                                {tabs.map((tab, idx) => (
+                                    <React.Fragment key={tab.id}>
+                                        <button 
+                                            onClick={() => setActiveTab(tab.id)}
+                                            className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium transition-all duration-200 ${activeTab === tab.id ? 'bg-white text-black shadow-sm' : 'text-gray-600 hover:text-black'}`}
+                                        >
+                                            <tab.icon className="w-4 h-4" />
+                                            {tab.label}
+                                        </button>
+                                        {idx < tabs.length - 1 && <div className="hidden md:block w-px h-5 bg-gray-300 mx-1"></div>}
+                                    </React.Fragment>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Video + Overlay Section */}
+                        <div className="relative rounded-3xl overflow-hidden h-[400px] md:h-[500px] mt-12 shadow-2xl animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.7s' }}>
+                            <video 
+                                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260319_165750_358b1e72-c921-48b7-aaac-f200994f32fb.mp4" 
+                                autoPlay 
+                                loop 
+                                muted 
+                                playsInline 
+                                className="w-full h-full object-cover"
+                            ></video>
+                            
+                            {/* Overlay Wrapper that re-renders on activeTab change to trigger animations */}
+                            <div className="absolute inset-0 z-0 bg-black/40 animate-fade-in-overlay" key={`bg-${activeTab}`}></div>
+                            
+                            <div className="absolute top-1/2 left-1/2 w-11/12 max-w-sm bg-white rounded-xl shadow-2xl p-6 z-10 animate-slide-up-overlay text-left" key={`dialog-${activeTab}`}>
+                                
+                                {activeTab === 'analyse' && (
+                                    <>
+                                        <h3 className="font-semibold text-lg text-black mb-4">Set Up Your AI Workspace</h3>
+                                        <div className="w-full bg-gray-100 rounded-full h-2 mb-2">
+                                            <div className="bg-purple-600 h-2 rounded-full" style={{ width: '25%' }}></div>
+                                        </div>
+                                        <div className="text-sm text-gray-500 mb-6">Step 1 of 4: Connecting Data Sources</div>
+                                        <ul className="space-y-3">
+                                            <li className="flex items-center gap-3 text-sm font-medium text-black">
+                                                <CheckCircle className="w-5 h-5 text-purple-600"/> Connect CRM
+                                            </li>
+                                            <li className="flex items-center gap-3 text-sm text-gray-400">
+                                                <Circle className="w-5 h-5"/> Define Objectives
+                                            </li>
+                                            <li className="flex items-center gap-3 text-sm text-gray-400">
+                                                <Circle className="w-5 h-5"/> Invite Team
+                                            </li>
+                                            <li className="flex items-center gap-3 text-sm text-gray-400">
+                                                <Circle className="w-5 h-5"/> Start Analysis
+                                            </li>
+                                        </ul>
+                                    </>
+                                )}
+
+                                {activeTab === 'train' && (
+                                    <>
+                                        <h3 className="font-semibold text-lg text-black mb-4">AI Model Training</h3>
+                                        <div className="w-full bg-gray-100 rounded-full h-2 mb-2">
+                                            <div className="bg-orange-500 h-2 rounded-full" style={{ width: '67%' }}></div>
+                                        </div>
+                                        <div className="text-sm text-gray-500 mb-6">Training in progress... (67%)</div>
+                                        <div className="grid grid-cols-2 gap-4 text-sm">
+                                            <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                                                <div className="text-gray-500 text-xs mb-1">Epochs</div>
+                                                <div className="font-semibold text-black">42 / 100</div>
+                                            </div>
+                                            <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                                                <div className="text-gray-500 text-xs mb-1">Loss</div>
+                                                <div className="font-semibold text-black">0.014</div>
+                                            </div>
+                                            <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                                                <div className="text-gray-500 text-xs mb-1">Accuracy</div>
+                                                <div className="font-semibold text-green-600">98.4%</div>
+                                            </div>
+                                            <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                                                <div className="text-gray-500 text-xs mb-1">Time Left</div>
+                                                <div className="font-semibold text-black">12m</div>
+                                            </div>
+                                        </div>
+                                    </>
+                                )}
+
+                                {activeTab === 'testing' && (
+                                    <>
+                                        <h3 className="font-semibold text-lg text-black mb-4">Test Suite Results</h3>
+                                        <div className="bg-green-50 text-green-700 p-3 rounded-lg mb-6 flex items-center gap-3 border border-green-100">
+                                            <CheckCircle className="w-6 h-6 text-green-600"/> 
+                                            <span className="font-medium text-sm">127 / 127 Tests Passed</span>
+                                        </div>
+                                        <ul className="space-y-4">
+                                            <li className="flex items-center justify-between text-sm">
+                                                <span className="text-gray-700 font-medium">Data ingestion</span>
+                                                <Check className="w-4 h-4 text-green-600"/>
+                                            </li>
+                                            <li className="flex items-center justify-between text-sm">
+                                                <span className="text-gray-700 font-medium">NLP Processing</span>
+                                                <Check className="w-4 h-4 text-green-600"/>
+                                            </li>
+                                            <li className="flex items-center justify-between text-sm">
+                                                <span className="text-gray-700 font-medium">Output generation</span>
+                                                <Check className="w-4 h-4 text-green-600"/>
+                                            </li>
+                                        </ul>
+                                    </>
+                                )}
+
+                                {activeTab === 'deploy' && (
+                                    <>
+                                        <h3 className="font-semibold text-lg text-black mb-4">Deploy to Production</h3>
+                                        <ul className="space-y-3 mb-6">
+                                            <li className="flex items-center gap-3 text-sm font-medium text-gray-700">
+                                                <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center"><Check className="w-3 h-3 text-green-600"/></div> Environment ready
+                                            </li>
+                                            <li className="flex items-center gap-3 text-sm font-medium text-gray-700">
+                                                <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center"><Check className="w-3 h-3 text-green-600"/></div> Code merged
+                                            </li>
+                                            <li className="flex items-center gap-3 text-sm font-medium text-gray-700">
+                                                <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center"><Check className="w-3 h-3 text-green-600"/></div> Tests passed
+                                            </li>
+                                            <li className="flex items-center gap-3 text-sm font-medium text-gray-700">
+                                                <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center"><Check className="w-3 h-3 text-green-600"/></div> Approval received
+                                            </li>
+                                        </ul>
+                                        <button className="bg-black text-white w-full py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 transition-colors">
+                                            Deploy Now
+                                        </button>
+                                    </>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Company Logos */}
+                        <div className="mt-24 flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-60 grayscale animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.8s' }}>
+                            <div className="font-bold text-xl tracking-tighter">INTERSCOPE</div>
+                            <div className="flex items-center gap-1 font-bold text-xl tracking-tight">
+                                <Circle className="fill-current w-5 h-5" fill="currentColor"/> SPOTIFY
+                            </div>
+                            <div className="flex items-center gap-2 font-semibold text-lg">
+                                <GridDots className="w-6 h-6"/> Nexera
+                            </div>
+                            <div className="font-serif italic font-bold text-2xl">M3</div>
+                            <div className="flex items-center gap-2">
+                                <div className="w-8 h-8 rounded-full border-[3px] border-black flex items-center justify-center font-bold text-[10px]">LC</div>
+                                <span className="font-semibold text-sm">LAURA COLE</span>
+                            </div>
+                            <div className="flex items-center gap-1 font-medium text-lg tracking-tight">
+                                <MoreHorizontal className="w-6 h-6"/> vertex
+                            </div>
+                        </div>
+
+                    </main>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+</script>
+</body>
+</html>
+===== FIN DU CODE =====

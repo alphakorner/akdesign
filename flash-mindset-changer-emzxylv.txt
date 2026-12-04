@@ -1,0 +1,1854 @@
+# AK DESIGN — SITE FLASH : Thumbnails That Convert
+# id : Mindset-Changer/emzXYLV
+# catégorie : Effets & animations
+# description : Page de service créatif : preuves sociales et galerie de miniatures.
+# dépendances CDN : https://cdn.tailwindcss.com, https://fonts.googleapis.com, https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900;1,6..96,400..900&family=Poppins:wght@400;600;700;800&display=swap, https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap, https://fonts.gstatic.com, https://i.pinimg.com/736x/2b/85/27/2b85278f384a0c06819c51a7fd693d5e.jpg, https://i.pinimg.com/736x/a4/ce/60/a4ce6029b65f0b269516d9f9e2ec3365.jpg, https://iili.io/fybzagp.md.jpg, https://randomuser.me/api/portraits/men/1.jpg, https://randomuser.me/api/portraits/men/22.jpg, https://randomuser.me/api/portraits/men/32.jpg, https://randomuser.me/api/portraits/men/44.jpg, https://randomuser.me/api/portraits/men/85.jpg, https://unpkg.com/@babel/standalone/babel.min.js, https://unpkg.com/react-dom@18/umd/react-dom.development.js, https://unpkg.com/react@18/umd/react.development.js, https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo.png, https://yt3.googleusercontent.com/ODv9KAc6AK-1c75FI98WV8ifgoOAikYdZ4tyUhLYY0VGe-t4lHUTz-5S4tl1BuBJZcuJKIPhSNc=s160-c-k-c0x00ffffff-no-rj
+# USAGE IA : Site complet PRÊT À L'EMPLOI. Reprends-le À L'IDENTIQUE comme base du site (structure, effets, animations, style) et modifie uniquement les contenus du client : textes, images, logo, couleurs de marque, liens, sections à retirer ou dupliquer.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thumbnails That Convert</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900;1,6..96,400..900&family=Poppins:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+<style>
+body {
+        background-color: #050505;
+        color: white;
+      }
+      .scrollbar-hide::-webkit-scrollbar { display: none; }
+      .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+      /* Social Dock Magnification */
+      .nav-item { transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); width: 68px; height: 68px; display: flex; align-items: center; justify-content: center; position: relative; opacity: 0; transform-origin: bottom center; will-change: transform, opacity, margin; }
+      @media (max-width: 640px) { .nav-item { width: 52px; height: 52px; } }
+      .nav-item.hover { transform: scale(1.65) translateY(-14px) !important; margin: 0 16px; z-index: 50; }
+      .nav-item.hover .image-container { box-shadow: 0 25px 50px -5px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.12); }
+      .nav-item.sibling-close { transform: scale(1.4) translateY(-8px) !important; margin: 0 10px; z-index: 30; }
+      .nav-item.sibling-far { transform: scale(1.2) translateY(-4px) !important; margin: 0 5px; z-index: 20; }
+      .image-container { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-radius: 1.25rem; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); padding: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.05); }
+      .nav-item__tooltip { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(10px) scale(0.8); background: rgba(10, 10, 10, 0.9); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); color: white; padding: 8px 16px; border-radius: 12px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; white-space: nowrap; opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 15px 40px rgba(0,0,0,0.9); }
+      .nav-item:hover .nav-item__tooltip { opacity: 1; transform: translateX(-50%) translateY(-28px) scale(1); }
+
+      /* Button Design */
+      .btn-call { --call-size: 380px; --call-padding: 16px; --call-fs: 32px; --call-h: 100px; --call-icon-w: 120px; box-sizing: border-box; overflow: hidden; display: flex; width: min(var(--call-size), 100%); height: var(--call-h); padding: var(--call-padding); border-radius: 100px; font-family: "Poppins", sans-serif; color: #ffffff; text-decoration: none; box-shadow: inset 0 0 0 2px rgba(0,0,0,1), inset 0 4px 0 0 rgba(165,165,165,1); outline: 1px solid #0d0d0d; background: #0d0d0d; cursor: pointer; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); position: relative; align-items: center; flex-shrink: 0; border: none; }
+      .btn-call::before { content: ''; width: var(--call-icon-w); height: 100%; border-radius: inherit; background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/PjxzdmcgZGF0YS1uYW1lPSJMYXllciAxIiBpZD0iTGF5ZXJfMSIgdmlld0JveD0iMCAwIDUxMiA1MTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTIxNC43OCw0NzhsLTIwLjY3LTIxLjU3TDQwMy4yNywyNTYsMTk0LjExLDU1LjU3LDIxNC43OCwzNCw0NDYuNDYsMjU2Wk0zMTcuODksMjU2LDg2LjIyLDM0LDY1LjU0LDU1LjU3LDI3NC43LDI1Niw2NS41NCw0NTYuNDMsODYuMjIsNDc4WiIvPjwvc3ZnPg=="), linear-gradient(90deg, rgba(114,255,78,1) 0%, rgba(166,255,27,1) 100%); background-position: 50% 50%, 0 0; background-repeat: no-repeat; background-size: auto 40%, 100% 100%; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); flex-shrink: 0; z-index: 2; }
+      .btn-call::after { content: attr(data-text); display: flex; align-items: center; flex-grow: 1; flex-shrink: 0; flex-basis: 0%; justify-content: center; padding: 0 30px; font-size: var(--call-fs); font-weight: 600; white-space: pre; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1; opacity: 1; }
+      .btn-call:hover::before { flex-shrink: 0; flex-basis: calc(100% - calc(var(--call-padding) * 2)); width: calc(100% - calc(var(--call-padding) * 2)); background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pjxzdmcgdmlld0JveD0iMCAwIDUxMiA1MTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlLz48ZyBkYXRhLW5hbWU9IjEiIGlkPSJfMSI+PHBhdGggZD0iTTM0OC43Myw0NTAuMDZhMTk4LjYzLDE5OC42MywwLDAsMS00Ni40LTUuODVjLTUyLjQzLTEyLjY1LTEwNi40Mi00NC43NC0xNTItOTAuMzZzLTc3LjcxLTk5LjYyLTkwLjM2LTE1MkM0Ni42NSwxNDYuNzUsNTYuMTUsOTkuNjEsODYuNjksNjkuMDdsOC43Mi04LjcyYTQyLjIsNDIuMiwwLDAsMSw1OS42MiwwbDUwLjExLDUwLjFhNDIuMTgsNDIuMTgsMCwwLDEsMCw1OS42MmwtMjkuNiwyOS41OWMxNC4xOSwyNC45LDMzLjQ5LDQ5LjgyLDU2LjMsNzIuNjNzNDcuNzUsNDIuMTIsNzIuNjQsNTYuMzFMMzM0LjA3LDI5OWE0Mi4xNSw0Mi4xNSwwLDAsMSw1OS42MiwwbDUwLjEsNTAuMWE0Mi4xNiw0Mi4xNiwwLDAsMSwwLDU5LjYxbC04LjczLDguNzJDNDEzLjUzLDQzOSwzODMuNzMsNDUwLjA2LDM0OC43Myw0NTAuMDZaTTEyNS4yMiw3OGExMiwxMiwwLDAsMC04LjU5LDMuNTZsLTguNzMsOC43MmMtMjIuODcsMjIuODctMjkuNTUsNjAtMTguODEsMTA0LjQ5LDExLjM3LDQ3LjEzLDQwLjY0LDk2LjEsODIuNDEsMTM3Ljg2czkwLjczLDcxLDEzNy44Nyw4Mi40MWM0NC41LDEwLjc0LDgxLjYxLDQuMDYsMTA0LjQ4LTE4LjgxbDguNzItOC43MmExMi4xNiwxMi4xNiwwLDAsMCwwLTE3LjE5bC01MC4wOS01MC4xYTEyLjE2LDEyLjE2LDAsMCwwLTE3LjE5LDBsLTM3LjUxLDM3LjUxYTE1LDE1LDAsMCwxLTE3LjUsMi43MmMtMzAuNzUtMTUuOS02MS43NS0zOS4wNS04OS42NS02Ni45NXMtNTEtNTguODgtNjYuOTQtODkuNjNhMTUsMTUsMCwwLDEsMi43MS0xNy41bDM3LjUyLTM3LjUxYTEyLjE2LDEyLjE2LDAsMCwwLDAtMTcuMTlsLTUwLjEtNTAuMTFBMTIuMDcsMTIuMDcsMCwwLDAsMTI1LjIyLDc4WiIvPjxwYXRoIGQ9Ik0zNjQuNzUsMjY5LjczYTE1LDE1LDAsMCwxLTE1LTE1LDk5LjM3LDk5LjM3LDAsMCwwLTk5LjI1LTk5LjI2LDE1LDE1LDAsMCwxLDAtMzBjNzEuMjcsMCwxMjkuMjUsNTgsMTI5LjI1LDEyOS4yNkExNSwxNSwwLDAsMSwzNjQuNzUsMjY5LjczWiIvPjxwYXRoIGQ9Ik00MjguMTUsMjY5LjczYTE1LDE1LDAsMCwxLTE1LTE1YzAtODkuNjktNzMtMTYyLjY2LTE2Mi42NS0xNjIuNjZhMTUsMTUsMCwwLDEsMC0zMGMxMDYuMjMsMCwxOTIuNjUsODYuNDMsMTkyLjY1LDE5Mi42NkExNSwxNSwwLDAsMSw0MjguMTUsMjY5LjczWiIvPjwvZz48L3N2Zz4="), linear-gradient(90deg, rgba(114,255,78,1) 0%, rgba(166,255,27,1) 100%); background-size: auto 50%, 100% 100%; }
+      .btn-call:hover::after { transform: translateX(100%); opacity: 0; }
+      @media (max-width: 640px) { .btn-call { --call-size: 100%; --call-h: 76px; --call-fs: 20px; --call-icon-w: 80px; --call-padding: 10px; } }
+      .noise-texture { position: absolute; inset: 0; opacity: 0.12; pointer-events: none; mix-blend-mode: soft-light; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/baseFilter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); }
+</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blessing Boy Visual - Professional Thumbnail Design</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900;1,6..96,400..900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    
+    
+    
+
+    
+    
+    <style>
+      body {
+        background-color: #050505;
+        color: white;
+      }
+      .scrollbar-hide::-webkit-scrollbar { display: none; }
+      .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+      /* Social Dock Magnification */
+      .nav-item { transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); width: 68px; height: 68px; display: flex; align-items: center; justify-content: center; position: relative; opacity: 0; transform-origin: bottom center; will-change: transform, opacity, margin; }
+      @media (max-width: 640px) { .nav-item { width: 52px; height: 52px; } }
+      .nav-item.hover { transform: scale(1.65) translateY(-14px) !important; margin: 0 16px; z-index: 50; }
+      .nav-item.hover .image-container { box-shadow: 0 25px 50px -5px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.12); }
+      .nav-item.sibling-close { transform: scale(1.4) translateY(-8px) !important; margin: 0 10px; z-index: 30; }
+      .nav-item.sibling-far { transform: scale(1.2) translateY(-4px) !important; margin: 0 5px; z-index: 20; }
+      .image-container { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border-radius: 1.25rem; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); padding: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.05); }
+      .nav-item__tooltip { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(10px) scale(0.8); background: rgba(10, 10, 10, 0.9); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); color: white; padding: 8px 16px; border-radius: 12px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; white-space: nowrap; opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 15px 40px rgba(0,0,0,0.9); }
+      .nav-item:hover .nav-item__tooltip { opacity: 1; transform: translateX(-50%) translateY(-28px) scale(1); }
+
+      /* Button Design */
+      .btn-call { --call-size: 380px; --call-padding: 16px; --call-fs: 32px; --call-h: 100px; --call-icon-w: 120px; box-sizing: border-box; overflow: hidden; display: flex; width: min(var(--call-size), 100%); height: var(--call-h); padding: var(--call-padding); border-radius: 100px; font-family: "Poppins", sans-serif; color: #ffffff; text-decoration: none; box-shadow: inset 0 0 0 2px rgba(0,0,0,1), inset 0 4px 0 0 rgba(165,165,165,1); outline: 1px solid #0d0d0d; background: #0d0d0d; cursor: pointer; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); position: relative; align-items: center; flex-shrink: 0; border: none; }
+      .btn-call::before { content: ''; width: var(--call-icon-w); height: 100%; border-radius: inherit; background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/PjxzdmcgZGF0YS1uYW1lPSJMYXllciAxIiBpZD0iTGF5ZXJfMSIgdmlld0JveD0iMCAwIDUxMiA1MTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTIxNC43OCw0NzhsLTIwLjY3LTIxLjU3TDQwMy4yNywyNTYsMTk0LjExLDU1LjU3LDIxNC43OCwzNCw0NDYuNDYsMjU2Wk0zMTcuODksMjU2LDg2LjIyLDM0LDY1LjU0LDU1LjU3LDI3NC43LDI1Niw2NS41NCw0NTYuNDMsODYuMjIsNDc4WiIvPjwvc3ZnPg=="), linear-gradient(90deg, rgba(114,255,78,1) 0%, rgba(166,255,27,1) 100%); background-position: 50% 50%, 0 0; background-repeat: no-repeat; background-size: auto 40%, 100% 100%; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); flex-shrink: 0; z-index: 2; }
+      .btn-call::after { content: attr(data-text); display: flex; align-items: center; flex-grow: 1; flex-shrink: 0; flex-basis: 0%; justify-content: center; padding: 0 30px; font-size: var(--call-fs); font-weight: 600; white-space: pre; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1; opacity: 1; }
+      .btn-call:hover::before { flex-shrink: 0; flex-basis: calc(100% - calc(var(--call-padding) * 2)); width: calc(100% - calc(var(--call-padding) * 2)); background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pjxzdmcgdmlld0JveD0iMCAwIDUxMiA1MTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlLz48ZyBkYXRhLW5hbWU9IjEiIGlkPSJfMSI+PHBhdGggZD0iTTM0OC43Myw0NTAuMDZhMTk4LjYzLDE5OC42MywwLDAsMS00Ni40LTUuODVjLTUyLjQzLTEyLjY1LTEwNi40Mi00NC43NC0xNTItOTAuMzZzLTc3LjcxLTk5LjYyLTkwLjM2LTE1MkM0Ni42NSwxNDYuNzUsNTYuMTUsOTkuNjEsODYuNjksNjkuMDdsOC43Mi04LjcyYTQyLjIsNDIuMiwwLDAsMSw1OS42MiwwbDUwLjExLDUwLjFhNDIuMTgsNDIuMTgsMCwwLDEsMCw1OS42MmwtMjkuNiwyOS41OWMxNC4xOSwyNC45LDMzLjQ5LDQ5LjgyLDU2LjMsNzIuNjNzNDcuNzUsNDIuMTIsNzIuNjQsNTYuMzFMMzM0LjA3LDI5OWE0Mi4xNSw0Mi4xNSwwLDAsMSw1OS42MiwwbDUwLjEsNTAuMWE0Mi4xNiw0Mi4xNiwwLDAsMSwwLDU5LjYxbC04LjczLDguNzJDNDEzLjUzLDQzOSwzODMuNzMsNDUwLjA2LDM0OC43Myw0NTAuMDZaTTEyNS4yMiw3OGExMiwxMiwwLDAsMC04LjU5LDMuNTZsLTguNzMsOC43MmMtMjIuODcsMjIuODctMjkuNTUsNjAtMTguODEsMTA0LjQ5LDExLjM3LDQ3LjEzLDQwLjY0LDk2LjEsODIuNDEsMTM3Ljg2czkwLjczLDcxLDEzNy44Nyw4Mi40MWM0NC41LDEwLjc0LDgxLjYxLDQuMDYsMTA0LjQ4LTE4LjgxbDguNzItOC43MmExMi4xNiwxMi4xNiwwLDAsMCwwLTE3LjE5bC01MC4wOS01MC4xYTEyLjE2LDEyLjE2LDAsMCwwLTE3LjE5LDBsLTM3LjUxLDM3LjUxYTE1LDE1LDAsMCwxLTE3LjUsMi43MmMtMzAuNzUtMTUuOS02MS43NS0zOS4wNS04OS42NS02Ni45NXMtNTEtNTguODgtNjYuOTQtODkuNjNhMTUsMTUsMCwwLDEsMi43MS0xNy41bDM3LjUyLTM3LjUxYTEyLjE2LDEyLjE2LDAsMCwwLDAtMTcuMTlsLTUwLjEtNTAuMTFBMTIuMDcsMTIuMDcsMCwwLDAsMTI1LjIyLDc4WiIvPjxwYXRoIGQ9Ik0zNjQuNzUsMjY5LjczYTE1LDE1LDAsMCwxLTE1LTE1LDk5LjM3LDk5LjM3LDAsMCwwLTk5LjI1LTk5LjI2LDE1LDE1LDAsMCwxLDAtMzBjNzEuMjcsMCwxMjkuMjUsNTgsMTI5LjI1LDEyOS4yNkExNSwxNSwwLDAsMSwzNjQuNzUsMjY5LjczWiIvPjxwYXRoIGQ9Ik00MjguMTUsMjY5LjczYTE1LDE1LDAsMCwxLTE1LTE1YzAtODkuNjktNzMtMTYyLjY2LTE2Mi42NS0xNjIuNjZhMTUsMTUsMCwwLDEsMC0zMGMxMDYuMjMsMCwxOTIuNjUsODYuNDMsMTkyLjY1LDE5Mi42NkExNSwxNSwwLDAsMSw0MjguMTUsMjY5LjczWiIvPjwvZz48L3N2Zz4="), linear-gradient(90deg, rgba(114,255,78,1) 0%, rgba(166,255,27,1) 100%); background-size: auto 50%, 100% 100%; }
+      .btn-call:hover::after { transform: translateX(100%); opacity: 0; }
+      @media (max-width: 640px) { .btn-call { --call-size: 100%; --call-h: 76px; --call-fs: 20px; --call-icon-w: 80px; --call-padding: 10px; } }
+      .noise-texture { position: absolute; inset: 0; opacity: 0.12; pointer-events: none; mix-blend-mode: soft-light; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/baseFilter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-green selection:text-black">
+    <div id="root"></div>
+
+
+</body>
+</html>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script type="text/babel" data-presets="react">
+tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+              display: ["Bodoni Moda", "serif"],
+              poppins: ["Poppins", "sans-serif"],
+            },
+            colors: {
+              green: '#2cfbcd', 
+              dark: '#050505',
+              light: '#ffffff', 
+              brand: {
+                green: '#00dc82',
+                black: '#050505',
+                dark: '#0a0a0a',
+                surface: '#0f0f11',
+                'surface-highlight': '#18181b',
+                'surface-dark': '#080808',
+              }
+            },
+            animation: {
+              'infinite-scroll': 'infinite-scroll 40s linear infinite',
+              'infinite-scroll-slow': 'infinite-scroll 80s linear infinite',
+              'reverse-infinite-scroll': 'reverse-infinite-scroll 40s linear infinite',
+              'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'gradient-x': 'gradient-x 3s ease infinite',
+              'float': 'float 3s ease-in-out infinite',
+              'stagger-slide': 'staggerSlide 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards',
+            },
+            keyframes: {
+              'infinite-scroll': {
+                from: { transform: 'translateX(0)' },
+                to: { transform: 'translateX(-100%)' },
+              },
+              'reverse-infinite-scroll': {
+                from: { transform: 'translateX(-100%)' },
+                to: { transform: 'translateX(0)' },
+              },
+              fadeInUp: {
+                from: { opacity: '0', transform: 'translateY(20px)' },
+                to: { opacity: '1', transform: 'translateY(0)' },
+              },
+              staggerSlide: {
+                from: { opacity: '0', transform: 'translateY(20px) scale(0.95)' },
+                to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+              },
+              'gradient-x': {
+                '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-5px)' },
+              }
+            }
+          }
+        }
+      }
+
+// ----------------------------------------------------------------------
+// DATA & CONSTANTS (from constants.tsx)
+// ----------------------------------------------------------------------
+const NAV_LINKS = [
+  { label: 'Home', href: '#' },
+  { label: 'Project', href: '#thumbnail-row' },
+  { label: 'About', href: '#profile-card' },
+  { label: 'Testimonial', href: '#testimonials' },
+  { label: 'Users Say', href: '#social-proof' },
+  { label: 'Strategy', href: '#process' },
+  { label: 'FAQ', href: '#faq' },
+];
+
+const THUMBNAILS = [
+  "https://i.pinimg.com/736x/2b/85/27/2b85278f384a0c06819c51a7fd693d5e.jpg",
+  "https://i.pinimg.com/736x/a4/ce/60/a4ce6029b65f0b269516d9f9e2ec3365.jpg",
+  "https://i.pinimg.com/736x/c4/38/2d/c4382d4be5a9deb03cc56fef6d05b4fc.jpg",
+  "https://i.pinimg.com/736x/64/d6/10/64d6105aeb0944fc416eafaa0fec5315.jpg",
+  "https://i.pinimg.com/474x/97/1d/e4/971de4641909c141ef896bc30f69b1ab.jpg",
+  "https://i.pinimg.com/736x/4a/e0/c5/4ae0c57f9eb3cc9662806f26a4bf8202.jpg",
+  "https://i.pinimg.com/736x/ab/c3/ac/abc3ac0001bb2425a96c01919c6a42c3.jpg",
+  "https://i.pinimg.com/736x/c5/43/ee/c543ee33e318faebeb1b8e0812d9f9c0.jpg",
+  "https://i.pinimg.com/736x/b6/fc/50/b6fc50ee32bc39c4881e3d2450b5a401.jpg",
+  "https://i.pinimg.com/736x/d6/88/26/d68826fb7a93747dd8d5432019e85306.jpg",
+  "https://i.pinimg.com/736x/99/d3/4f/99d34fc76703d81c867bb18a404846e4.jpg",
+  "https://i.pinimg.com/736x/ab/03/a9/ab03a93193bc200a78624c5ef44f2d33.jpg",
+  "https://i.pinimg.com/736x/a2/2e/a5/a22ea56a662f94c3e5ea8e48dca2203a.jpg",
+  "https://i.pinimg.com/736x/a5/5d/5a/a55d5af061f601fa42314959413dd2aa.jpg",
+  "https://i.pinimg.com/736x/38/7c/b3/387cb3e765143db75eae932ead311223.jpg",
+  "https://i.pinimg.com/1200x/95/3e/4b/953e4b77e9191cf4c72f3a3ef20fee22.jpg",
+  "https://i.pinimg.com/736x/a0/b3/6a/a0b36a2e0c7b715b96e64644fc16f4ea.jpg",
+  "https://i.pinimg.com/736x/e5/e4/11/e5e411da52e9746c7a288e0b17e9883f.jpg",
+  "https://i.pinimg.com/736x/43/ac/5d/43ac5d15b557178848c1ef74340937df.jpg",
+  "https://i.pinimg.com/736x/0b/28/5a/0b285ac26896c462c15d595faa86879d.jpg"
+].map((src, idx) => ({ id: `thumb-${idx}`, src, alt: `Thumbnail ${idx + 1}` }));
+
+const FAQS = [
+  { question: "What software do you use?", answer: "I design everything manually in Adobe Photoshop. I may use AI for generating specific assets or backgrounds, but the composition and retouching are 100% human-crafted for maximum quality." },
+  { question: "What is your turnaround time?", answer: "For single orders, the standard turnaround is 24-48 hours. I prioritize quality to ensure your CTR actually sees a real boost." },
+  { question: "Do you offer A/B testing variations?", answer: "Yes! High-tier packages and custom bundles include alternate versions for A/B testing, focusing on different psychological hooks or color palettes." },
+  { question: "Do you provide the source files (PSD)?", answer: "Yes, source files are available upon request. While high-tier retainers include them by default, they can be added to any project for a small fee to ensure you have full control over your creative assets." },
+  { question: "What niches do you specialize in?", answer: "I work across all major YouTube sectors including Gaming, Finance, Tech, Storytelling, and Lifestyle. My strategy-first approach allows me to adapt to any audience's specific psychological triggers." }
+];
+
+const TESTIMONIALS_DATA = [
+  { id: 1, name: "JackOnTheBox", username: "@JackOnTheBox", avatar: "https://yt3.googleusercontent.com/ytc/AIdro_k6-e6J5b5t5F6x3F5x5x5x5x5x5x5x5x5x5=s160-c-k-c0x00ffffff-no-rj", text: "Top work!\nReally nice work bro:)*" },
+  { id: 2, name: "Alenka Trogrlić", username: "@alenkatrogrlic", avatar: "https://randomuser.me/api/portraits/women/44.jpg", text: "This is nice !!! I like it a lot.\nWhat is your Paypal?" },
+  { id: 3, name: "Andrej Bohinc", username: "@andrejbohinc", avatar: "https://randomuser.me/api/portraits/men/32.jpg", text: "BROOOOOOOOO that looks good\nThank you so much dude" },
+  { id: 4, name: "Obafemi Awodesu", username: "@obafemi", avatar: "https://randomuser.me/api/portraits/men/85.jpg", text: "I like it. What is your Paypal?" },
+  { id: 5, name: "Sarah Jenkins", username: "@sarahj_creatives", avatar: "https://randomuser.me/api/portraits/women/65.jpg", text: "The CTR on my videos went up by 5% instantly. Crazy stuff." },
+  { id: 6, name: "Mike Chen", username: "@mikechentv", avatar: "https://randomuser.me/api/portraits/men/22.jpg", text: "Best investment for my channel this year. Highly recommended." }
+];
+
+const PRICING_TIERS = [
+  {
+    name: "Standard Pilot", price: "$75", period: "/design", description: "Perfect for testing high-fidelity quality.",
+    features: ["Custom Strategy Audit", "High-End Retouching", "2 Revision Cycles", "24-48h Delivery"], cta: "Book Pilot",
+  },
+  {
+    name: "Dominance Bundle", price: "$600", period: "/10 units", description: "Our most requested high-volume package.",
+    features: ["Everything in Pilot", "Unlimited Revisions", "A/B Testing Variations", "Priority Rendering Queue", "20% Cost Efficiency"], highlight: true, badge: "MOST POPULAR", cta: "Secure Bundle",
+  },
+  {
+    name: "Empire Retainer", price: "$2,500", period: "/mo", description: "The ultimate weapon for daily channels.",
+    features: ["Unlimited Designs", "Guaranteed 24h Turnaround", "Direct VIP WhatsApp Access", "Monthly Growth Consulting", "Asset Library Storage"], cta: "Join Waitlist",
+  }
+];
+
+// ----------------------------------------------------------------------
+// COMPONENTS
+// ----------------------------------------------------------------------
+
+const { useState, useEffect, useRef } = React;
+
+// --- SecurityLayer.tsx ---
+const SecurityLayer = () => {
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+  const [isAdBlockerDetected, setIsAdBlockerDetected] = useState(false);
+
+  useEffect(() => {
+    // 1. Disable Right-Click
+    const handleContextMenu = (e) => {
+      e.preventDefault();
+      triggerToast('Security: Right-click is restricted.');
+    };
+
+    // 2. Disable Text Selection
+    const handleCopy = (e) => {
+      e.preventDefault();
+      triggerToast('Security: Content copying is restricted.');
+    };
+
+    const handleSelectStart = (e) => {
+      e.preventDefault();
+    };
+
+    document.body.style.userSelect = 'none';
+    document.body.style.webkitUserSelect = 'none';
+
+    // 3. Disable DevTools keys
+    const handleKeyDown = (e) => {
+      const isF12 = e.key === 'F12';
+      const isInspect = (e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j');
+      const isViewSource = (e.ctrlKey || e.metaKey) && (e.key === 'U' || e.key === 'u');
+      const isSelectElement = (e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'C' || e.key === 'c');
+      const isCopy = (e.ctrlKey || e.metaKey) && (e.key === 'C' || e.key === 'c');
+      const isCut = (e.ctrlKey || e.metaKey) && (e.key === 'X' || e.key === 'x');
+      const isPrint = (e.ctrlKey || e.metaKey) && (e.key === 'P' || e.key === 'p');
+
+      if (isF12 || isInspect || isViewSource || isSelectElement || isCopy || isCut || isPrint) {
+        e.preventDefault();
+        const msg = (isCopy || isCut) ? 'Security: Copying is restricted.' : 'Security: Interface protection active.';
+        triggerToast(msg);
+        return false;
+      }
+    };
+
+    const checkAdBlocker = async () => {
+      try {
+        const url = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+        await fetch(new Request(url), { method: 'HEAD', mode: 'no-cors' });
+        setIsAdBlockerDetected(false);
+      } catch (error) {
+        setIsAdBlockerDetected(true);
+      }
+    };
+
+    const clearConsole = () => {
+      console.log('%cSecurity: Blessing Boy Visual Protection Active', 'color: #00dc82; font-size: 20px; font-weight: bold;');
+      console.log('%cContent is protected. Unauthorized copying is restricted.', 'color: white; font-size: 14px;');
+    };
+
+    window.addEventListener('contextmenu', handleContextMenu);
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('copy', handleCopy);
+    window.addEventListener('selectstart', handleSelectStart);
+    
+    checkAdBlocker();
+    clearConsole();
+
+    return () => {
+      window.removeEventListener('contextmenu', handleContextMenu);
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('copy', handleCopy);
+      window.removeEventListener('selectstart', handleSelectStart);
+      document.body.style.userSelect = 'auto';
+      document.body.style.webkitUserSelect = 'auto';
+    };
+  }, []);
+
+  const triggerToast = (msg) => {
+    setToastMessage(msg);
+    setShowToast(true);
+    setTimeout(() => setShowToast(false), 3000);
+  };
+
+  return (
+    <>
+      <div 
+        className={`fixed bottom-10 left-1/2 -translate-x-1/2 z-[200] px-6 py-3 bg-brand-dark/95 border border-brand-green/30 backdrop-blur-xl rounded-full shadow-[0_20px_40px_rgba(0,0,0,0.5)] flex items-center gap-3 transition-all duration-500 ${
+          showToast ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-10 opacity-0 scale-95 pointer-events-none'
+        }`}
+      >
+        <span className="material-symbols-outlined text-brand-green text-[18px]">verified_user</span>
+        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white">{toastMessage}</span>
+      </div>
+
+      {isAdBlockerDetected && (
+        <div className="fixed inset-x-0 top-0 z-[150] bg-brand-green py-2 px-4 flex items-center justify-center gap-4 animate-fade-in-up">
+          <span className="material-symbols-outlined text-black text-[18px]">warning</span>
+          <p className="text-[9px] md:text-[11px] font-black uppercase tracking-widest text-black">
+            AdBlocker detected! Please consider disabling it to support the site.
+          </p>
+          <button 
+            onClick={() => setIsAdBlockerDetected(false)}
+            className="text-[10px] font-bold text-black border border-black/20 px-2 py-0.5 rounded hover:bg-black/10"
+          >
+            DISMISS
+          </button>
+        </div>
+      )}
+    </>
+  );
+};
+
+// --- SocialDock.tsx ---
+const DOCK_ITEMS = [
+  { label: 'YouTube', href: 'http://www.youtube.com/@BlessingBoyVisual', icon: 'https://cdn-icons-png.flaticon.com/512/174/174883.png' },
+  { label: 'Instagram', href: 'https://www.instagram.com/blessingboyvisual', icon: 'https://cdn-icons-png.flaticon.com/512/15713/15713420.png' },
+  { label: 'Telegram', href: 'https://t.me/blessingboyvisual', icon: 'https://cdn-icons-png.flaticon.com/512/2504/2504941.png' },
+  { label: 'Pinterest', href: 'https://in.pinterest.com/blessingboyvisual/', icon: 'https://cdn-icons-png.flaticon.com/512/2504/2504932.png' },
+  { label: 'Twitter', href: 'https://twitter.com/BlessingBoyPSD', icon: 'https://cdn-icons-png.flaticon.com/512/733/733579.png' }, // Placeholder icon for Twitter
+  { label: 'Behance', href: 'https://www.behance.net/blessingboyvisual', icon: 'https://cdn-icons-png.flaticon.com/512/2504/2504888.png' },
+];
+
+const SocialDock = ({ className = "" }) => {
+  const [hoveredIndex, setHoveredIndex] = useState(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const dockRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect(); 
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (dockRef.current) {
+      observer.observe(dockRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  const getMagnificationClass = (index) => {
+    if (hoveredIndex === null) return '';
+    if (index === hoveredIndex) return 'hover';
+    if (Math.abs(index - hoveredIndex) === 1) return 'sibling-close';
+    if (Math.abs(index - hoveredIndex) === 2) return 'sibling-far';
+    return '';
+  };
+
+  return (
+    <div ref={dockRef} className={`flex justify-center w-full overflow-visible ${className}`}>
+      <nav className="bg-white/[0.03] backdrop-blur-2xl border border-white/[0.08] rounded-[2.5rem] sm:rounded-[4rem] px-4 sm:px-10 py-3 sm:py-4 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.8)]">
+        <ul className="flex items-end justify-center list-none p-0 m-0 gap-1 sm:gap-2">
+          {DOCK_ITEMS.map((item, index) => (
+            <li
+              key={item.label}
+              className={`nav-item ${getMagnificationClass(index)} cursor-pointer ${isVisible ? 'animate-stagger-slide' : 'opacity-0'}`}
+              style={{ 
+                animationDelay: `${index * 80}ms`,
+              }}
+              onMouseEnter={() => setHoveredIndex(index)}
+              onMouseLeave={() => setHoveredIndex(null)}
+            >
+              <a 
+                href={item.href} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="nav-item__link z-10 w-full h-full p-2 flex items-center justify-center transition-all"
+              >
+                <div className="image-container bg-white/[0.05] border border-white/5 rounded-2xl group transition-all duration-500">
+                  <img 
+                    src={item.icon} 
+                    alt={`${item.label} icon`} 
+                    className="w-full h-full object-contain pointer-events-none drop-shadow-md group-hover:scale-110 transition-transform duration-500" 
+                    loading="eager" 
+                  />
+                </div>
+              </a>
+              <div className="nav-item__tooltip">
+                {item.label}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  );
+};
+
+// --- BookingModal.tsx ---
+const BookingModal = ({ isOpen, onClose }) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [onClose]);
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+  }, [isOpen]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setIsSuccess(true);
+      setTimeout(() => {
+        setIsSuccess(false);
+        onClose();
+      }, 3000);
+    }, 1500);
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center px-4 sm:px-6">
+      <div 
+        className="absolute inset-0 bg-black/95 backdrop-blur-xl transition-opacity duration-300"
+        onClick={onClose}
+      />
+      <div className="relative w-full max-w-4xl bg-brand-dark border border-white/10 rounded-[2.5rem] shadow-[0_30px_90px_-15px_rgba(0,0,0,1)] overflow-hidden animate-fade-in-up">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-brand-green to-transparent opacity-50"></div>
+        <div className="absolute -top-24 -right-24 w-64 h-64 bg-brand-green/10 blur-[100px] rounded-full"></div>
+        <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-teal-500/10 blur-[100px] rounded-full"></div>
+
+        <div className="relative p-8 md:p-12 overflow-y-auto max-h-[90vh] scrollbar-hide">
+          <button 
+            onClick={onClose}
+            className="absolute top-8 right-8 p-2 rounded-full bg-white/5 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/10 transition-all z-20"
+            aria-label="Close modal"
+          >
+            <span className="material-symbols-outlined text-[20px]">close</span>
+          </button>
+
+          {!isSuccess ? (
+            <div className="flex flex-col lg:flex-row gap-12">
+              <div className="lg:w-1/3 space-y-8">
+                <div>
+                  <h2 className="text-4xl font-display font-light text-white leading-[1.1] tracking-tight mb-4">
+                    Booking <br />
+                    <span className="italic font-sans font-black text-brand-green">Inquiry.</span>
+                  </h2>
+                  <p className="text-zinc-500 text-sm font-medium leading-relaxed">
+                    Provide your project details below. I personally review every inquiry to ensure we are a perfect fit for engineering your channel's growth.
+                  </p>
+                </div>
+                <div className="pt-8 border-t border-white/5 space-y-6">
+                  <div className="flex items-center gap-4 group">
+                    <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-brand-green/10 transition-all">
+                      <span className="material-symbols-outlined text-brand-green text-[20px]">verified</span>
+                    </div>
+                    <div>
+                      <div className="text-[10px] text-zinc-500 font-black uppercase tracking-widest">Quality Guarantee</div>
+                      <div className="text-xs text-white font-bold">100% Manual Craft</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4 group">
+                    <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-brand-green/10 transition-all">
+                      <span className="material-symbols-outlined text-brand-green text-[20px]">schedule</span>
+                    </div>
+                    <div>
+                      <div className="text-[10px] text-zinc-500 font-black uppercase tracking-widest">Typical Turnaround</div>
+                      <div className="text-xs text-white font-bold">24-48 Hours</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex-1">
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold ml-1">Full Name</label>
+                      <input 
+                        required 
+                        type="text" 
+                        placeholder="Jack Peterson"
+                        className="w-full bg-brand-surface border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green/40 focus:bg-white/[0.05] transition-all placeholder:text-zinc-700"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold ml-1">Email Address</label>
+                      <input 
+                        required 
+                        type="email" 
+                        placeholder="jack@box.com"
+                        className="w-full bg-brand-surface border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green/40 focus:bg-white/[0.05] transition-all placeholder:text-zinc-700"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold ml-1">Mobile Number</label>
+                      <input 
+                        required 
+                        type="tel" 
+                        placeholder="+1 (555) 000-0000"
+                        className="w-full bg-brand-surface border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green/40 focus:bg-white/[0.05] transition-all placeholder:text-zinc-700"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold ml-1 flex justify-between">
+                        <span>Channel Link</span>
+                        <span className="text-zinc-700 font-medium lowercase italic">Optional</span>
+                      </label>
+                      <input 
+                        type="url" 
+                        placeholder="youtube.com/@channel"
+                        className="w-full bg-brand-surface border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green/40 focus:bg-white/[0.05] transition-all placeholder:text-zinc-700"
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold ml-1">Project Details & Vision</label>
+                    <textarea 
+                      required 
+                      rows={5}
+                      placeholder="Tell me more about your upcoming videos and what you hope to achieve with new designs..."
+                      className="w-full bg-brand-surface border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green/40 focus:bg-white/[0.05] transition-all placeholder:text-zinc-700 resize-none"
+                    />
+                  </div>
+                  <button 
+                    disabled={isSubmitting}
+                    type="submit"
+                    className="w-full group relative flex items-center justify-center gap-3 py-5 bg-brand-green text-black font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_20px_40px_-10px_rgba(0,220,130,0.3)] mt-4"
+                  >
+                    {isSubmitting ? (
+                      <span className="flex items-center gap-2">
+                        <svg className="animate-spin h-4 w-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Submitting...
+                      </span>
+                    ) : (
+                      <>
+                        Send My Inquiry
+                        <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">north_east</span>
+                      </>
+                    )}
+                  </button>
+                </form>
+              </div>
+            </div>
+          ) : (
+            <div className="py-24 text-center">
+              <div className="w-24 h-24 bg-brand-green/10 border border-brand-green/20 rounded-full flex items-center justify-center mx-auto mb-8 shadow-[0_0_50px_rgba(0,220,130,0.2)]">
+                <span className="material-symbols-outlined text-brand-green text-5xl">check_circle</span>
+              </div>
+              <h2 className="text-3xl font-display text-white mb-4">Inquiry Received</h2>
+              <p className="text-zinc-500 text-base max-w-[400px] mx-auto leading-relaxed">
+                Thank you. Your project data has been received. I personally review every inquiry and will respond within <span className="text-white font-bold">24 hours</span> to discuss the next steps.
+              </p>
+              <div className="mt-12 animate-pulse text-[10px] uppercase tracking-widest text-brand-green font-black">
+                Closing interface...
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- Navbar.tsx ---
+const Navbar = ({ onBookClick }) => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      setIsScrolled(currentScrollY > 20);
+      if (currentScrollY > lastScrollY && currentScrollY > 150) {
+        setIsVisible(false);
+      } else {
+        setIsVisible(true);
+      }
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
+
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+  }, [isMobileMenuOpen]);
+
+  const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
+
+  const handleLinkClick = (e, href) => {
+    e.preventDefault();
+    setIsMobileMenuOpen(false);
+
+    if (href === '#') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const targetId = href.replace('#', '');
+    const element = document.getElementById(targetId);
+    if (element) {
+      const offset = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - offset;
+      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <>
+      <nav 
+        className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+          isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
+        } ${
+          isScrolled ? 'bg-brand-black/90 backdrop-blur-2xl py-3 border-b border-white/5 shadow-2xl' : 'bg-transparent py-6 lg:py-8'
+        }`}
+      >
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 flex items-center justify-between">
+          <div className="flex-1 flex justify-start min-w-[140px]">
+            <a href="#" onClick={(e) => handleLinkClick(e, '#')} className="flex relative items-center gap-3 group/logo">
+              <div className="relative">
+                <div className="absolute inset-0 bg-brand-green/20 rounded-full blur-md opacity-0 group-hover/logo:opacity-100 transition-opacity"></div>
+                <img src="https://yt3.googleusercontent.com/ODv9KAc6AK-1c75FI98WV8ifgoOAikYdZ4tyUhLYY0VGe-t4lHUTz-5S4tl1BuBJZcuJKIPhSNc=s160-c-k-c0x00ffffff-no-rj" alt="Blessing Boy Visual Logo" className="h-10 w-10 rounded-full border border-white/10 shadow-[0_0_15px_rgba(0,220,130,0.2)] relative z-10 transition-transform group-hover/logo:scale-110" />
+              </div>
+              <span className="font-bold text-white text-lg tracking-tight hidden sm:block font-serif italic">
+                Blessing Boy <span className="text-brand-green not-italic font-sans">Visual</span>
+              </span>
+            </a>
+          </div>
+
+          <div className="hidden md:flex items-center justify-center">
+            <div className="flex items-center space-x-1 bg-white/[0.03] border border-white/10 rounded-full p-1.5 backdrop-blur-md shadow-inner">
+              {NAV_LINKS.map((item) => (
+                <a 
+                  key={item.label}
+                  href={item.href} 
+                  onClick={(e) => handleLinkClick(e, item.href)}
+                  className="text-[12px] lg:text-[13px] uppercase tracking-wider opacity-80 hover:opacity-100 hover:text-white py-2 px-3 lg:px-5 rounded-full hover:bg-white/10 text-gray-300 transition-all font-bold whitespace-nowrap"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex-1 flex items-center justify-end gap-2 sm:gap-4">
+            <button 
+              onClick={toggleMobileMenu}
+              className="relative flex flex-col gap-1.5 items-center justify-center w-10 h-10 md:hidden z-[110] focus:outline-none bg-white/5 rounded-full border border-white/10 hover:bg-white/10 transition-colors"
+              aria-label="Toggle Menu"
+            >
+              <div className={`w-5 h-0.5 bg-white rounded-full transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></div>
+              <div className={`w-5 h-0.5 bg-white rounded-full transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'opacity-0' : ''}`}></div>
+              <div className={`w-5 h-0.5 bg-white rounded-full transition-all duration-300 ease-in-out ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></div>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div className={`fixed inset-0 z-[150] md:hidden transition-opacity duration-500 ${isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
+        <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setIsMobileMenuOpen(false)} />
+        <div 
+          className={`absolute top-0 right-0 h-full w-[80%] max-w-sm bg-brand-black border-l border-white/10 shadow-[-20px_0_60px_rgba(0,0,0,0.8)] transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] flex flex-col ${
+            isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
+        >
+          <div className="p-8 border-b border-white/5 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <img src="https://yt3.googleusercontent.com/ODv9KAc6AK-1c75FI98WV8ifgoOAikYdZ4tyUhLYY0VGe-t4lHUTz-5S4tl1BuBJZcuJKIPhSNc=s160-c-k-c0x00ffffff-no-rj" alt="Logo" className="h-8 w-8 rounded-full border border-white/10" />
+              <span className="font-bold text-white text-sm tracking-tight font-serif italic">
+                Blessing Boy <span className="text-brand-green not-italic font-sans">Visual</span>
+              </span>
+            </div>
+            <button onClick={() => setIsMobileMenuOpen(false)} className="text-zinc-500 hover:text-white transition-colors">
+               <span className="material-symbols-outlined">close</span>
+            </button>
+          </div>
+
+          <div className="flex-1 overflow-y-auto py-8 px-6 space-y-2">
+            {NAV_LINKS.map((item, idx) => (
+              <a 
+                key={item.label}
+                href={item.href}
+                onClick={(e) => handleLinkClick(e, item.href)}
+                style={{ transitionDelay: `${idx * 50}ms` }}
+                className={`flex items-center justify-between px-6 py-5 rounded-2xl text-sm font-bold uppercase tracking-[0.2em] transition-all duration-300 ${
+                  isMobileMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-12 opacity-0'
+                } hover:bg-white/5 text-zinc-400 hover:text-brand-green`}
+              >
+                {item.label}
+                <span className="material-symbols-outlined text-[16px] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all">north_east</span>
+              </a>
+            ))}
+          </div>
+
+          <div className="p-8 border-t border-white/5 mt-auto">
+            <button 
+              onClick={() => { setIsMobileMenuOpen(false); onBookClick(); }}
+              className="w-full flex items-center justify-center gap-3 py-5 bg-brand-green text-black font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white transition-all duration-300"
+            >
+              Start Project
+              <span className="material-symbols-outlined text-[18px]">north_east</span>
+            </button>
+            <div className="mt-8 flex justify-center gap-6">
+               <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+                  <span className="material-symbols-outlined text-zinc-400 text-lg">share</span>
+               </div>
+               <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+                  <span className="material-symbols-outlined text-zinc-400 text-lg">mail</span>
+               </div>
+            </div>
+            <p className="mt-8 text-center text-[9px] text-zinc-700 uppercase tracking-widest font-black">
+               © 2024 Blessing Boy Visual
+            </p>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+// --- Hero.tsx ---
+const useCountUp = (end, duration = 2000, suffix = '') => {
+  const [count, setCount] = useState(0);
+  const nodeRef = useRef(null);
+  
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+          if (!startTimestamp) startTimestamp = timestamp;
+          const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+          const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+          setCount(Math.floor(easeProgress * end));
+          if (progress < 1) window.requestAnimationFrame(step);
+        };
+        window.requestAnimationFrame(step);
+        observer.disconnect();
+      }
+    }, { threshold: 0.1 });
+    
+    if (nodeRef.current) observer.observe(nodeRef.current);
+    return () => observer.disconnect();
+  }, [end, duration]);
+  
+  return { count, nodeRef, display: `${count.toLocaleString()}${suffix}` };
+};
+
+const StatCounter = ({ end, suffix, label }) => {
+  const { nodeRef, display } = useCountUp(end, 2000, suffix);
+  return (
+    <div className="text-center group">
+      <div className="text-4xl md:text-5xl font-bold text-white mb-2 group-hover:text-brand-green transition-colors duration-300">
+        <span ref={nodeRef}>{display}</span>
+        <span className="text-brand-green group-hover:text-white transition-colors duration-300">+</span>
+      </div>
+      <div className="text-gray-500 text-sm uppercase tracking-wider font-semibold">{label}</div>
+    </div>
+  );
+};
+
+const TrustedUserCounter = () => {
+  const { count, nodeRef } = useCountUp(640839, 2500);
+  return (
+    <span ref={nodeRef} className="font-semibold opacity-100 text-brand-green tabular-nums inline-block min-w-[60px] text-center">
+      {count.toLocaleString()}
+    </span>
+  );
+};
+
+const Marquee = ({ items, direction = 'normal' }) => {
+  const animationClass = direction === 'reverse' ? 'animate-reverse-infinite-scroll' : 'animate-infinite-scroll';
+  
+  const renderCard = (item, idx, suffix) => (
+    <li key={`${item.id}-${suffix}-${idx}`} className="h-full shrink-0 list-none">
+      <div className="relative h-full rounded-2xl border border-white/10 p-1.5 bg-brand-surface/90 hover:border-brand-green/50 hover:shadow-[0_0_30px_rgba(0,220,130,0.15)] transition-all duration-500 w-[240px] sm:w-[300px] md:w-[380px] group overflow-hidden">
+        <div className="overflow-hidden rounded-xl shadow-[0_0px_0px_1px_rgba(255,255,255,.05)] aspect-video relative">
+          <img 
+            src={item.src} 
+            alt={item.alt} 
+            className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" 
+            loading="lazy" 
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        </div>
+      </div>
+    </li>
+  );
+
+  return (
+    <div className="mask-l-t-r relative w-full overflow-hidden flex flex-nowrap py-2">
+      <ul className={`flex items-center gap-4 ${animationClass}`}>
+        {items.map((item, idx) => renderCard(item, idx, '1'))}
+      </ul>
+      <ul className={`flex items-center gap-4 ${animationClass}`} aria-hidden="true">
+        {items.map((item, idx) => renderCard(item, idx, '2'))}
+      </ul>
+    </div>
+  );
+};
+
+const Hero = ({ onBookClick }) => {
+  const mid = Math.ceil(THUMBNAILS.length / 2);
+  const row1 = THUMBNAILS.slice(0, mid);
+  const row2 = THUMBNAILS.slice(mid);
+
+  return (
+    <section className="relative pt-32 pb-20 overflow-hidden bg-brand-black" id="project">
+      <div className="absolute inset-0 z-[5] pointer-events-none overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-48 bg-gradient-to-b from-black via-black/40 to-transparent"></div>
+        <div className="absolute bottom-0 left-0 w-full h-80 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
+        <div className="absolute inset-0 shadow-[inset_0_0_250px_rgba(0,0,0,1)]"></div>
+        <div className="absolute bottom-0 left-0 w-full h-32 backdrop-blur-[2px] opacity-30"></div>
+      </div>
+
+      <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden">
+        <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[90vw] h-[600px] bg-brand-green/5 blur-[140px] rounded-full"></div>
+        <div className="absolute top-[30%] left-1/2 -translate-x-1/2 w-[60%] h-[400px] bg-brand-green/10 blur-[120px] rounded-full z-0 pointer-events-none animate-pulse-slow"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center mb-16">
+        <div className="flex flex-col items-center justify-center gap-4 mb-10 animate-fade-in-up">
+          <div className="duration-300 flex gap-1 justify-center sm:text-base text-sm items-center sm:w-[240px] w-[210px] rounded-full hover:bg-white/10 bg-white/5 shadow-[inset_0px_0px_16px_rgba(255,255,255,.1),inset_0px_0px_0px_1px_rgba(255,255,255,.05)] py-2 text-white border border-white/5 backdrop-blur-md">
+            Trusted by <TrustedUserCounter /> Users
+          </div>
+        </div>
+
+        <div className="relative inline-block mb-6">
+          <p className="text-brand-green text-sm font-black uppercase tracking-[0.4em] opacity-90">Professional Thumbnail Design Service</p>
+        </div>
+        
+        <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-[1.05] tracking-tight relative">
+          I Design Thumbnails That <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-green via-teal-300 to-brand-green animate-gradient-x italic">
+            Drive Millions of Views
+          </span>
+        </h1>
+        
+        <p className="text-zinc-400 text-lg md:text-2xl mb-12 max-w-3xl mx-auto font-medium leading-relaxed">
+          Stop getting ignored. I help top creators go viral with <br className="hidden md:block" />
+          <span className="text-white">psychology-driven</span>, high-fidelity thumbnail design.
+        </p>
+
+        <div className="flex flex-col items-center justify-center gap-6 mb-12">
+          <button 
+            onClick={onBookClick} 
+            className="btn-call shadow-[0_40px_100px_rgba(0,0,0,0.4)]" 
+            data-text="Book a call"
+            style={{ 
+              '--call-size': '380px',
+              '--call-h': '100px',
+              '--call-fs': '32px',
+              '--call-padding': '16px',
+              '--call-icon-w': '120px'
+            }}
+          >
+          </button>
+        </div>
+      </div>
+
+      <div className="relative w-full flex flex-col gap-6 overflow-hidden py-12 lg:p-0 opacity-100" id="thumbnail-row">
+        <div className="absolute inset-y-0 z-20 h-full w-24 md:w-80 bg-gradient-to-r from-brand-black via-brand-black/40 to-transparent left-0"></div>
+        <div className="absolute inset-y-0 z-20 h-full w-24 md:w-80 bg-gradient-to-l from-brand-black via-brand-black/40 to-transparent right-0"></div>
+        <Marquee items={row1} direction="normal" />
+        <Marquee items={row2} direction="reverse" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 mt-16">
+        <div className="flex flex-col md:flex-row justify-center items-center gap-12 md:gap-24 relative p-10 rounded-[3rem] bg-brand-surface/40 border border-white/5 backdrop-blur-xl shadow-[0_50px_100px_-20px_rgba(0,0,0,0.8)] overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-brand-green/5 to-transparent pointer-events-none"></div>
+          <StatCounter end={100} suffix="M" label="Client Views Generated" />
+          <div className="hidden md:block w-px h-16 bg-white/10"></div>
+          <StatCounter end={15} suffix="%" label="Avg. CTR Increase" />
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// --- About.tsx ---
+const About = ({ onBookClick }) => {
+  return (
+    <section className="relative pt-32 pb-24 bg-brand-black overflow-hidden" id="about">
+      <div className="absolute inset-0 pointer-events-none z-[5]">
+        <div className="absolute top-0 left-0 w-full h-48 bg-gradient-to-b from-black via-black/40 to-transparent"></div>
+        <div className="absolute bottom-0 left-0 w-full h-48 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+        <div className="absolute inset-0 shadow-[inset_0_0_200px_rgba(0,0,0,1)]"></div>
+        <div className="absolute top-0 left-0 w-full h-24 backdrop-blur-[4px] opacity-40"></div>
+      </div>
+
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-green/10 blur-[120px] rounded-full opacity-60 pointer-events-none"></div>
+      
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center">
+        <div className="text-center mb-10 relative z-20 animate-fade-in-up">
+          <h2 className="text-6xl md:text-8xl lg:text-9xl tracking-tighter leading-[0.85] text-white">
+            <span className="font-black uppercase block">Blessing</span>
+            <span className="font-display font-light italic text-brand-green block -mt-2 md:-mt-4">Boy</span>
+          </h2>
+          <p className="text-zinc-500 text-[10px] md:text-xs font-black uppercase tracking-[0.8em] mt-6">Mastering Visual Narrative</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-0 items-center w-full max-w-7xl mx-auto mt-4">
+          <div className="md:col-span-3 md:col-start-1 lg:col-span-3 lg:col-start-2 order-2 md:order-1 flex justify-center md:justify-end relative z-30">
+            <div className="backdrop-blur-xl bg-white/5 border border-white/10 p-6 rounded-2xl w-[280px] shadow-[0_30px_60px_-10px_rgba(0,0,0,0.9)] hover:scale-105 transition-transform duration-300 md:mr-[-40px] lg:mr-[-60px] md:mt-20 transform md:scale-90 lg:scale-100 origin-right">
+              <div className="flex items-center gap-3 mb-4">
+                 <div className="flex -space-x-3">
+                    {[1, 2, 3].map((i) => (
+                        <img key={i} src={`https://picsum.photos/seed/client_${i}/100/100`} className="w-10 h-10 rounded-full border-2 border-brand-surface object-cover grayscale" alt="Client"/>
+                    ))}
+                 </div>
+                 <div>
+                    <div className="text-2xl font-bold text-white leading-none">1200+</div>
+                    <div className="text-[10px] font-bold text-brand-green uppercase tracking-wide mt-1">Happy Clients</div>
+                 </div>
+              </div>
+              <p className="text-xs text-gray-300 leading-relaxed font-medium">
+                Trusted by over 1200+ happy clients across residential and commercial projects.
+              </p>
+            </div>
+          </div>
+
+          <div className="md:col-span-6 md:col-start-4 lg:col-span-4 lg:col-start-5 order-1 md:order-2 flex justify-center relative z-10" id="profile-card">
+            <div className="relative w-full max-w-sm md:max-w-md mx-auto transform transition-transform duration-500 hover:scale-[1.01]">
+               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-brand-green/20 blur-[80px] rounded-full -z-10 opacity-60 animate-pulse-slow"></div>
+               <div className="aspect-[4/5] relative rounded-[3rem] overflow-hidden border border-white/5 bg-brand-surface/20 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.9)]">
+                    <img 
+                    src="https://iili.io/fybzagp.md.jpg" 
+                    alt="Blessing Boy" 
+                    className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-500"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-brand-black via-brand-black/50 to-transparent opacity-80"></div>
+               </div>
+            </div>
+          </div>
+
+          <div className="md:col-span-3 md:col-start-10 lg:col-span-3 lg:col-start-9 order-3 md:order-3 flex flex-col items-center md:items-start text-center md:text-left relative z-30 md:pl-4 lg:pl-8">
+            <div className="max-w-[280px] md:ml-[-40px] lg:ml-[-60px] md:mt-20 transform md:scale-90 lg:scale-100 origin-left">
+              <p className="text-gray-300 text-base mb-8 leading-relaxed font-medium">
+                Passionate designer crafting intuitive, <span className="text-white font-bold">high-converting thumbnails</span> that deliver real value.
+              </p>
+              <button 
+                onClick={onBookClick} 
+                className="btn-call origin-left shadow-[0_20px_50px_rgba(0,0,0,0.5)]" 
+                data-text="Book a call"
+                style={{ 
+                  '--call-size': '280px', 
+                  '--call-h': '72px', 
+                  '--call-fs': '20px',
+                  '--call-padding': '12px',
+                  '--call-icon-w': '80px'
+                }}
+              ></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// --- Testimonials.tsx ---
+const TestimonialCard = ({ t }) => (
+  <div className="w-[280px] md:w-[360px] shrink-0 bg-white text-black rounded-[2rem] p-6 flex flex-col gap-5 relative group/card hover:-translate-y-2 transition-all duration-500 shadow-[0_25px_50px_-15px_rgba(0,0,0,0.5)] h-full justify-between">
+     <div className="absolute top-4 right-6 text-gray-100 text-7xl font-serif font-black opacity-50 group-hover/card:opacity-100 group-hover/card:text-[#FFD700]/20 transition-all duration-500 select-none pointer-events-none">”</div>
+     
+     <div className="flex flex-col gap-5 relative z-10">
+         <div className="flex items-center gap-4">
+             <div className="relative">
+                 <img src={t.avatar} alt={t.name} className="w-12 h-12 rounded-full object-cover border-2 border-gray-100 shadow-md group-hover/card:scale-110 transition-transform duration-300" />
+                 <div className="absolute -bottom-1 -right-1 bg-[#FFD700] rounded-full p-1 border-2 border-white">
+                     <svg className="w-2.5 h-2.5 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                 </div>
+             </div>
+             <div>
+                 <div className="font-bold text-base text-black leading-tight">{t.name}</div>
+                 <div className="text-xs text-gray-500 font-medium">{t.username || `@client${t.id}`}</div>
+             </div>
+         </div>
+         <div>
+             <p className="text-[#1a1a1a] font-medium text-[15px] leading-relaxed whitespace-pre-line">
+                 {t.text}
+             </p>
+         </div>
+     </div>
+
+     <div className="pt-5 border-t border-gray-100 flex items-center justify-between relative z-10 mt-auto">
+         <div className="flex text-[#FFD700]">
+             {[1,2,3,4,5].map(star => (
+                 <svg key={star} className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+             ))}
+         </div>
+         <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Verified</span>
+     </div>
+ </div>
+);
+
+const Testimonials = () => {
+  const [scrollY, setScrollY] = useState(0);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+      const handleScroll = () => {
+      if (sectionRef.current) {
+          const rect = sectionRef.current.getBoundingClientRect();
+          const isInView = rect.top < window.innerHeight && rect.bottom > 0;
+          if (isInView) {
+              requestAnimationFrame(() => setScrollY(window.scrollY));
+          }
+      }
+      };
+      window.addEventListener('scroll', handleScroll);
+      handleScroll();
+      return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+      <section 
+      ref={sectionRef} 
+      className="py-32 bg-black text-white overflow-hidden relative" 
+      id="testimonials"
+      >
+           <div className="absolute inset-0 z-[5] pointer-events-none">
+              <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-black to-transparent opacity-100"></div>
+              <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-black to-transparent opacity-100"></div>
+              <div className="absolute inset-0 shadow-[inset_0_0_200px_rgba(0,0,0,1)]"></div>
+           </div>
+
+           <div 
+             className="absolute top-0 left-1/2 w-[800px] h-[500px] bg-[#FFD700]/5 blur-[150px] rounded-full pointer-events-none transition-transform duration-100 ease-linear will-change-transform"
+             style={{ transform: `translate(-50%, ${scrollY * 0.08}px)` }}
+           ></div>
+           <div 
+             className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-brand-green/5 blur-[150px] rounded-full pointer-events-none transition-transform duration-100 ease-linear will-change-transform"
+             style={{ transform: `translateY(${scrollY * -0.08}px)` }}
+           ></div>
+
+          <div className="max-w-7xl mx-auto px-4 relative z-10 flex flex-col items-center">
+              <div className="text-center mb-16 animate-fade-in-up">
+                  <h2 className="text-5xl md:text-7xl font-black text-[#FFD700] mb-8 tracking-tighter drop-shadow-[0_0_25px_rgba(255,215,0,0.2)]">
+                      Testimonials
+                  </h2>
+
+                  <div className="inline-flex items-center gap-4 bg-white/5 border border-white/10 rounded-full px-8 py-3 backdrop-blur-md shadow-2xl">
+                       <div className="flex -space-x-4">
+                          {TESTIMONIALS_DATA.slice(0, 4).map((t, i) => (
+                              <div key={i} className="relative w-10 h-10 rounded-full border-2 border-black overflow-hidden hover:-translate-y-2 transition-transform duration-300 z-0 hover:z-10">
+                                  <img src={t.avatar} alt={t.name} className="w-full h-full object-cover" />
+                              </div>
+                          ))}
+                          <div className="w-10 h-10 rounded-full border-2 border-black bg-[#FFD700] flex items-center justify-center text-black text-xs font-bold z-10">
+                              +1k
+                          </div>
+                      </div>
+                      <div className="flex flex-col items-start">
+                          <div className="flex text-[#FFD700]">
+                              {[1,2,3,4,5].map(i => (
+                                  <svg key={i} className="w-4 h-4 fill-current drop-shadow-sm" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                              ))}
+                          </div>
+                          <span className="text-xs text-gray-400 font-medium tracking-wide">Rated 4.9/5 by Creators</span>
+                      </div>
+                  </div>
+              </div>
+
+              <div className="relative w-full overflow-hidden mask-image-gradient-sides">
+                   <div className="flex w-max flex-nowrap hover-pause group">
+                       <div className="flex shrink-0 animate-infinite-scroll-slow group-hover:paused gap-8 pr-8 items-stretch">
+                           {TESTIMONIALS_DATA.map((t, i) => <TestimonialCard key={i} t={t} />)}
+                       </div>
+                       <div className="flex shrink-0 animate-infinite-scroll-slow group-hover:paused gap-8 pr-8 items-stretch" aria-hidden="true">
+                           {TESTIMONIALS_DATA.map((t, i) => <TestimonialCard key={`clone-${i}`} t={t} />)}
+                       </div>
+                   </div>
+              </div>
+          </div>
+      </section>
+  );
+};
+
+// --- Problem.tsx ---
+const Problem = () => {
+  return (
+    <section className="py-24 md:py-32 bg-[#f4f4f4] relative overflow-hidden" id="problem">
+      <div className="absolute top-0 left-0 w-full h-48 bg-gradient-to-b from-black via-black/80 to-transparent z-[5]"></div>
+      <div className="absolute top-0 left-0 w-full h-24 backdrop-blur-[6px] opacity-20 z-[6]"></div>
+      
+      <div className="flex justify-center mb-10 relative z-10">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ff4b6b]/10 border border-[#ff4b6b]/20 text-[#ff4b6b] font-bold text-xs animate-bounce">
+          Another 10 of 10.. ⬇
+        </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-6 text-center mb-20 relative z-10">
+        <h2 className="text-[40px] md:text-[64px] font-bold text-black leading-[1.1] tracking-tight mb-8">
+          Your <span className="text-[#ff4b6b]">YouTube Videos</span> <br />
+          Don't Get the Views You Deserve.
+        </h2>
+        <p className="text-zinc-500 text-lg md:text-xl font-medium leading-relaxed">
+          It's not the algorithm. It's not your content. It's the packaging.<br />
+          If people don't click, they don't watch.
+        </p>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+        <div className="bg-white rounded-[2.5rem] p-8 md:p-10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] border border-black/5 flex flex-col h-full hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.2)] transition-shadow duration-500">
+          <div className="mb-8">
+            <h3 className="text-2xl font-bold text-black mb-4">Nobody Notices Your Thumbnail.</h3>
+            <p className="text-zinc-500 text-sm leading-relaxed">
+              You're invisible. Your thumbnail disappears in the feed. You get ignored before your video even gets a chance.
+            </p>
+          </div>
+          
+          <div className="mt-auto relative bg-[#f9f9f9] rounded-3xl p-4 overflow-hidden border border-black/[0.03]">
+            <div className="grid grid-cols-2 gap-2">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className={`aspect-video rounded-lg relative overflow-hidden ${i === 2 ? 'ring-2 ring-black ring-offset-2 shadow-2xl' : ''}`}>
+                  <div className={`w-full h-full bg-gradient-to-br ${
+                    i === 2 
+                      ? 'from-blue-400 via-teal-400 to-yellow-400 opacity-80' 
+                      : 'from-orange-500 via-red-500 to-yellow-300'
+                    }`}
+                  ></div>
+                  {i === 2 && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                      <div className="bg-white/90 backdrop-blur px-2 py-1 rounded text-[10px] font-black text-black rotate-[-5deg] shadow-lg">
+                        Your Thumbnail
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-[2.5rem] p-8 md:p-10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] border border-black/5 flex flex-col h-full hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.2)] transition-shadow duration-500">
+          <div className="mb-8">
+            <h3 className="text-2xl font-bold text-black mb-4">Accepting 10 of 10s.</h3>
+            <p className="text-zinc-500 text-sm leading-relaxed">
+              You put days into a video, then accept the flop as "normal". No testing, no data.. just another loss you learn nothing from.
+            </p>
+          </div>
+          <div className="mt-auto space-y-3">
+             {[
+               { title: "He Bought Louis Vuitton...", rank: "10 of 10", ctr: "2.2%", avd: "6:14" },
+               { title: "Got Lost in Ohio's Big...", rank: "10 of 10", ctr: "2.8%", avd: "3:34" }
+             ].map((item, idx) => (
+               <div key={idx} className="bg-white border border-black/[0.05] rounded-2xl p-4 shadow-sm hover:shadow-lg transition-shadow">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-6 bg-zinc-100 rounded"></div>
+                    <div className="text-[10px] font-bold text-zinc-400 truncate">{item.title}</div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 text-center">
+                    <div>
+                      <div className="text-[8px] uppercase tracking-wider text-zinc-400 font-bold">Ranking</div>
+                      <div className="text-xs font-black text-red-500">{item.rank}</div>
+                    </div>
+                    <div>
+                      <div className="text-[8px] uppercase tracking-wider text-zinc-400 font-bold">CTR</div>
+                      <div className="text-xs font-black text-black">{item.ctr}</div>
+                    </div>
+                    <div>
+                      <div className="text-[8px] uppercase tracking-wider text-zinc-400 font-bold">AVD</div>
+                      <div className="text-xs font-black text-black">{item.avd}</div>
+                    </div>
+                  </div>
+               </div>
+             ))}
+          </div>
+        </div>
+
+        <div className="bg-white rounded-[2.5rem] p-8 md:p-10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] border border-black/5 flex flex-col h-full hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.2)] transition-shadow duration-500">
+          <div className="mb-8">
+            <h3 className="text-2xl font-bold text-black mb-4">Slow Workflows.</h3>
+            <p className="text-zinc-500 text-sm leading-relaxed">
+              Canva's generic. Photoshop takes hours. Freelancers ghost. You waste time & money on thumbnails that miss your vision.
+            </p>
+          </div>
+          <div className="mt-auto relative bg-[#f9f9f9] rounded-3xl p-6 min-h-[220px] border border-black/[0.03] overflow-hidden">
+            <div className="space-y-3 relative z-10">
+              <div className="flex justify-end"><div className="bg-[#e9e9eb] text-black px-4 py-2 rounded-2xl rounded-tr-none text-[10px] font-medium shadow-sm">Any update on the design?</div></div>
+              <div className="flex justify-start"><div className="bg-white border border-black/5 text-zinc-400 px-4 py-2 rounded-2xl rounded-tl-none text-[10px] font-medium italic">Seen 3 days ago</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute bottom-0 left-0 w-full h-48 bg-gradient-to-t from-brand-black via-brand-black/90 to-transparent z-[5]"></div>
+      <div className="absolute bottom-0 left-0 w-full h-24 backdrop-blur-[4px] opacity-30 z-[6]"></div>
+    </section>
+  );
+};
+
+// --- Results.tsx ---
+const Results = ({ onBookClick }) => {
+  return (
+    <section className="py-24 md:py-32 bg-[#f4f4f4] relative overflow-hidden" id="results">
+      <div className="flex justify-center mb-10">
+        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-brand-green/10 border border-brand-green/20 text-brand-green font-black text-xs shadow-sm">
+          <span className="bg-brand-green text-black px-2 py-0.5 rounded-md mr-1">1 of 10</span>
+          <span className="material-symbols-outlined text-sm font-black">arrow_upward</span>
+        </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-6 text-center mb-20">
+        <h2 className="text-[40px] md:text-[64px] font-bold text-black leading-[1.1] tracking-tight mb-8">
+          Turn <span className="text-brand-green italic font-serif font-light">Better Packaging</span> <br />
+          Into Real Results.
+        </h2>
+        <p className="text-zinc-500 text-lg md:text-xl font-medium leading-relaxed">
+          More impressions, more clicks, more views & more revenue.
+        </p>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+        <div className="bg-[#131313] rounded-[2.5rem] p-8 md:p-10 shadow-[0_40px_80px_-15px_rgba(0,0,0,0.3)] flex flex-col h-full group relative overflow-hidden">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-48 bg-brand-green/5 blur-[60px] rounded-full group-hover:bg-brand-green/10 transition-colors duration-700"></div>
+          
+          <div className="relative z-10 flex-1">
+            <div className="mb-12 relative flex flex-col items-center">
+              <div className="w-[80%] bg-white rounded-2xl p-4 shadow-2xl relative z-20 -mb-6 transform -rotate-2">
+                <div className="absolute -top-3 right-4 bg-pink-500 text-white text-[8px] font-black px-2 py-1 rounded-full uppercase tracking-widest shadow-lg flex items-center gap-1">
+                  Before <span className="material-symbols-outlined text-[10px]">do_not_disturb_on</span>
+                </div>
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-8 h-5 bg-zinc-100 rounded"></div>
+                  <div className="h-2 w-20 bg-zinc-100 rounded"></div>
+                </div>
+                <div className="space-y-1.5">
+                  <div className="flex justify-between items-center"><span className="text-[7px] text-zinc-400 font-bold">Ranking</span> <span className="text-[7px] text-black font-black">10 of 10</span></div>
+                  <div className="flex justify-between items-center"><span className="text-[7px] text-zinc-400 font-bold">Views</span> <span className="text-[7px] text-black font-black">2.2K</span></div>
+                  <div className="flex justify-between items-center"><span className="text-[7px] text-zinc-400 font-bold">CTR</span> <span className="text-[7px] text-black font-black">2.7%</span></div>
+                </div>
+              </div>
+
+              <div className="w-full bg-[#1c1c1c] border border-white/10 rounded-2xl p-6 shadow-2xl relative z-30 group-hover:scale-105 transition-transform duration-500">
+                <div className="absolute -top-3 right-6 bg-brand-green text-black text-[8px] font-black px-2 py-1 rounded-full uppercase tracking-widest shadow-lg flex items-center gap-1">
+                  After <span className="material-symbols-outlined text-[10px]">trending_up</span>
+                </div>
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="flex flex-col">
+                    <span className="text-[8px] text-zinc-500 uppercase tracking-widest font-bold">Views</span>
+                    <span className="text-xl font-black text-white">1.3M <span className="text-brand-green text-[10px] font-bold">●</span></span>
+                    <span className="text-[7px] text-brand-green font-bold">585.7K more than usual</span>
+                  </div>
+                </div>
+                <div className="relative h-16 w-full mt-4">
+                  <svg className="w-full h-full" viewBox="0 0 100 40" preserveAspectRatio="none">
+                    <path d="M0 38 Q 20 38 40 30 T 70 15 T 100 2" fill="none" stroke="#00dc82" strokeWidth="2" strokeLinecap="round" className="drop-shadow-[0_0_8px_rgba(0,220,130,0.5)]" />
+                    <path d="M0 38 Q 20 38 40 30 T 70 15 T 100 2 V 40 H 0 Z" fill="url(#grad)" opacity="0.1" />
+                    <defs>
+                      <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style={{ stopColor: '#00dc82' }} />
+                        <stop offset="100%" style={{ stopColor: 'transparent' }} />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <h3 className="text-2xl font-bold text-white mb-4">Turn Underperformers Into Winners.</h3>
+            <p className="text-zinc-500 text-sm leading-relaxed">
+              Never let another one of your videos flatline. Create, test, iterate & <span className="text-white">unlock more views</span>.
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-[#131313] rounded-[2.5rem] p-8 md:p-10 shadow-[0_40px_80px_-15px_rgba(0,0,0,0.3)] flex flex-col h-full group relative overflow-hidden">
+          <div className="absolute bottom-0 right-0 w-48 h-48 bg-teal-500/5 blur-[60px] rounded-full group-hover:bg-teal-500/10 transition-colors duration-700"></div>
+          
+          <div className="relative z-10 flex-1">
+            <div className="mb-12">
+              <h3 className="text-2xl font-bold text-white mb-4">Clicks Compound Into Revenue.</h3>
+              <p className="text-zinc-500 text-sm leading-relaxed mb-8">
+                Your packaging improves & your results follow. More clicks turn into <span className="text-white">consistent views & revenue</span>.
+              </p>
+
+              <div className="bg-[#1a1a1a] border border-white/5 rounded-[2rem] p-6 space-y-5">
+                <div className="flex flex-col">
+                  <span className="text-[10px] text-zinc-500 uppercase tracking-[0.2em] font-bold">How much you're earning</span>
+                </div>
+                <div className="space-y-4">
+                  {[
+                    { month: 'January', val: '$29,717.23', perc: 'w-[100%]' },
+                    { month: 'December', val: '$24,562.32', perc: 'w-[85%]' },
+                    { month: 'November', val: '$19,407.41', perc: 'w-[70%]' }
+                  ].map((row, i) => (
+                    <div key={i} className="space-y-1.5">
+                      <div className="flex justify-between text-[10px] font-bold text-zinc-500">
+                        <span>{row.month}</span>
+                        <span className="text-white">{row.val}</span>
+                      </div>
+                      <div className="h-1 bg-white/5 rounded-full overflow-hidden">
+                        <div className={`h-full ${row.perc} bg-brand-green/80 transition-all duration-1000`}></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-[#131313] rounded-[2.5rem] p-8 md:p-10 shadow-[0_40px_80px_-15px_rgba(0,0,0,0.3)] flex flex-col h-full group relative overflow-hidden">
+          <div className="relative z-10 flex-1">
+            <div className="mb-12 grid grid-cols-1 gap-3">
+              {[
+                { title: 'Ranking by views', val: '1 of 10' },
+                { title: 'Impressions CTR', val: '12.4%' }
+              ].map((m, i) => (
+                <div key={i} className="bg-[#1a1a1a] border border-white/5 rounded-2xl p-4">
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-[9px] text-zinc-500 font-bold uppercase tracking-widest">{m.title}</span>
+                    <span className="text-xs font-black text-white">{m.val}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <h3 className="text-2xl font-bold text-white mb-4">Winning Becomes The Norm.</h3>
+            <p className="text-zinc-500 text-sm leading-relaxed">
+              Top performers stop being outliers. 1 of 10s turn into <span className="text-white">real momentum</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex justify-center pb-12">
+        <button 
+          onClick={onBookClick}
+          className="btn-call shadow-[0_30px_60px_rgba(0,0,0,0.3)]"
+          data-text="Book a call"
+          style={{ 
+            '--call-size': '340px',
+            '--call-h': '84px',
+            '--call-fs': '24px',
+            '--call-padding': '12px',
+            '--call-icon-w': '100px'
+          }}
+        ></button>
+      </div>
+
+      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/5 to-transparent"></div>
+    </section>
+  );
+};
+
+// --- SocialProof.tsx ---
+const SocialProof = () => {
+  return (
+    <section className="py-24 md:py-32 bg-[#f4f4f4] relative overflow-hidden" id="social-proof">
+      <div className="absolute top-[20%] left-1/2 -translate-x-1/2 w-[80%] h-[400px] bg-brand-green/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+      <div className="absolute inset-0 pointer-events-none z-[5]">
+        <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-black to-transparent opacity-100"></div>
+        <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-black to-transparent opacity-100"></div>
+        <div className="absolute inset-0 shadow-[inset_0_0_150px_rgba(0,0,0,0.1)]"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="text-center mb-16">
+          <h2 className="text-[40px] md:text-[60px] font-bold text-black leading-tight tracking-tight">
+            Don't <span className="text-brand-green">Just</span> Take <br />
+            Our Word for It
+          </h2>
+          <p className="text-zinc-500 text-lg mt-4 font-medium">Here's what our users say:</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="bg-[#eff7f6] rounded-[2rem] p-8 border border-black/5 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex gap-0.5 mb-4">
+              {[1, 2, 3, 4, 5].map((s) => (
+                <span key={s} className="material-symbols-outlined text-brand-green text-sm fill-current">star</span>
+              ))}
+            </div>
+            <h3 className="text-lg font-bold text-black mb-2">Truly shocked of the quality</h3>
+            <p className="text-zinc-500 text-sm leading-relaxed mb-8">
+              The first ever design service to be able to make images that are worthy for a YouTube thumbnail in this day and age, truly incredible.
+            </p>
+            <div className="flex items-center gap-3">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" className="w-10 h-10 rounded-full grayscale" />
+              <div>
+                <div className="text-sm font-bold text-black">Youssef Ayman</div>
+                <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">● U.A.E.</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-[#eff7f6] rounded-[2rem] p-8 border border-black/5 shadow-sm">
+            <div className="flex gap-0.5 mb-4">
+              {[1, 2, 3, 4, 5].map((s) => (
+                <span key={s} className="material-symbols-outlined text-brand-green text-sm fill-current">star</span>
+              ))}
+            </div>
+            <h3 className="text-lg font-bold text-black mb-2">One of the Most Effective Thumbnail Designers Online</h3>
+            <p className="text-zinc-500 text-sm leading-relaxed mb-8">
+              I've tested several high-end agencies from Midjourney-led studios to traditional agencies and Blessing Boy is one of the most accurate creators on the web.
+            </p>
+            <div className="flex items-center gap-3">
+              <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="User" className="w-10 h-10 rounded-full grayscale" />
+              <div>
+                <div className="text-sm font-bold text-black">Rex Freiberger</div>
+                <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">● US</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-[2rem] p-2 border border-black/5 shadow-lg group cursor-pointer overflow-hidden">
+             <div className="relative aspect-video rounded-[1.5rem] overflow-hidden">
+               <img src="https://i.pinimg.com/736x/2b/85/27/2b85278f384a0c06819c51a7fd693d5e.jpg" alt="Video" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+               <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
+                  <div className="w-12 h-12 bg-black/60 backdrop-blur rounded-full flex items-center justify-center border border-white/20">
+                    <span className="material-symbols-outlined text-white fill-current">play_arrow</span>
+                  </div>
+               </div>
+               <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur px-3 py-1 rounded-lg text-[10px] font-black text-black">
+                 3 MINUTES
+               </div>
+             </div>
+             <div className="p-4 flex items-center gap-3">
+                <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="User" className="w-8 h-8 rounded-full grayscale" />
+                <div>
+                   <div className="text-xs font-bold text-black truncate">How To Make A YouTube Thumbnail in 3 Minutes</div>
+                   <div className="text-[9px] text-zinc-400 font-bold uppercase tracking-widest">Marcus Jones • 20K+ views</div>
+                </div>
+             </div>
+          </div>
+
+          <div className="bg-white rounded-[2rem] p-2 border border-black/5 shadow-lg group cursor-pointer overflow-hidden lg:row-span-1">
+             <div className="relative aspect-video rounded-[1.5rem] overflow-hidden">
+               <img src="https://i.pinimg.com/736x/a4/ce/60/a4ce6029b65f0b269516d9f9e2ec3365.jpg" alt="Video" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+               <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                  <div className="w-12 h-12 bg-black/60 backdrop-blur rounded-full flex items-center justify-center border border-white/20">
+                    <span className="material-symbols-outlined text-white fill-current">play_arrow</span>
+                  </div>
+               </div>
+               <div className="absolute top-6 right-6">
+                  <div className="text-brand-green font-black italic text-sm drop-shadow-lg">Visual Pro</div>
+                  <svg className="w-8 h-8 text-brand-green -rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                     <path d="M3 3c2 2 4 8 10 10m0 0l-3 1m3-1l1-3" strokeLinecap="round"/>
+                  </svg>
+               </div>
+             </div>
+             <div className="p-4 flex items-center gap-3">
+                <div className="w-8 h-8 bg-brand-green rounded-full flex items-center justify-center text-[10px] font-black text-black">DK</div>
+                <div>
+                   <div className="text-xs font-bold text-black truncate">The Best Quality Thumbnails I've Ever Ordered</div>
+                   <div className="text-[9px] text-zinc-400 font-bold uppercase tracking-widest">Dan Kieft • 50K+ views</div>
+                </div>
+             </div>
+          </div>
+
+          <div className="bg-[#eff7f6] rounded-[2rem] p-8 border border-black/5 shadow-sm">
+            <div className="flex gap-0.5 mb-4">
+              {[1, 2, 3, 4, 5].map((s) => (
+                <span key={s} className="material-symbols-outlined text-brand-green text-sm fill-current">star</span>
+              ))}
+            </div>
+            <h3 className="text-lg font-bold text-black mb-2">Pikzels made us $60K in 1 month</h3>
+            <p className="text-zinc-500 text-sm leading-relaxed mb-8">
+              High-end design used to be a bottleneck for our production. Now we hit 1 of 10s consistently with the new visual strategy.
+            </p>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center text-xs font-bold text-white">RG</div>
+              <div>
+                <div className="text-sm font-bold text-black">Rico Griek</div>
+                <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">● Netherlands</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-[#eff7f6] rounded-[2rem] p-8 border border-black/5 shadow-sm">
+            <div className="flex gap-0.5 mb-4">
+              {[1, 2, 3, 4, 5].map((s) => (
+                <span key={s} className="material-symbols-outlined text-brand-green text-sm fill-current">star</span>
+              ))}
+            </div>
+            <h3 className="text-lg font-bold text-black mb-2">A time and money saver</h3>
+            <p className="text-zinc-500 text-sm leading-relaxed mb-8">
+              Blessing Boy is a god send. I have been using the retainer for a month now and honestly the results are super impressive. It saves me the headache..
+            </p>
+            <div className="flex items-center gap-3">
+              <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="User" className="w-10 h-10 rounded-full grayscale" />
+              <div>
+                <div className="text-sm font-bold text-black">Sidharth Das</div>
+                <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">● United States</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-[#eff7f6] rounded-[2rem] p-8 border border-black/5 shadow-sm">
+            <div className="flex gap-0.5 mb-4">
+              {[1, 2, 3, 4, 5].map((s) => (
+                <span key={s} className="material-symbols-outlined text-brand-green text-sm fill-current">star</span>
+              ))}
+            </div>
+            <h3 className="text-lg font-bold text-black mb-2">Great tool for thumbnail ideation</h3>
+            <p className="text-zinc-500 text-sm leading-relaxed mb-8">
+              Even as a thumbnail designer myself, I found myself using your strategy deep-dives to sketch ideas, visualize concepts, and create assets.
+            </p>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                 <span className="material-symbols-outlined text-white text-lg">bolt</span>
+              </div>
+              <div>
+                <div className="text-sm font-bold text-black">neoxvisions</div>
+                <div className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">● Germany</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-[2rem] p-2 border border-black/5 shadow-lg group cursor-pointer overflow-hidden">
+             <div className="relative aspect-square rounded-[1.5rem] overflow-hidden bg-white border border-black/5 p-4 flex flex-col justify-center items-center text-center">
+                <div className="mb-4">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo.png" alt="YT" className="h-6 w-auto mx-auto" />
+                  <div className="text-[10px] font-black text-black">TeamYouTube <span className="material-symbols-outlined text-[12px] text-blue-500 align-middle">verified</span></div>
+                </div>
+                <h3 className="text-xl font-black text-black leading-tight mb-2">This Design Style is INSANE...</h3>
+                <div className="w-10 h-10 bg-black/5 rounded-full flex items-center justify-center">
+                  <span className="material-symbols-outlined text-black fill-current">play_circle</span>
+                </div>
+             </div>
+             <div className="p-4 flex items-center gap-3">
+                <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="User" className="w-8 h-8 rounded-full grayscale" />
+                <div>
+                   <div className="text-xs font-bold text-black truncate">Changed My Channel Forever</div>
+                   <div className="text-[9px] text-zinc-400 font-bold uppercase tracking-widest">Youri van Hofwegen • NEW</div>
+                </div>
+             </div>
+          </div>
+
+          <div className="bg-white rounded-[2rem] p-8 border border-black/5 shadow-sm flex flex-col items-center justify-center text-center">
+             <h3 className="text-2xl font-bold text-black mb-8 leading-tight">Want to Hear More from Our Users?</h3>
+             <a href="#" className="w-full bg-[#1c1c1c] text-white py-4 px-6 rounded-2xl flex items-center justify-center gap-2 group/btn hover:bg-black transition-colors">
+                <span className="text-xs font-bold">See our <span className="text-brand-green">1,500+</span> reviews on</span>
+                <div className="flex items-center gap-1">
+                   <span className="material-symbols-outlined text-brand-green text-sm fill-current">star</span>
+                   <span className="text-xs font-black tracking-tighter">Trustpilot</span>
+                </div>
+             </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// --- Process.tsx ---
+const Process = ({ onBookClick }) => {
+  return (
+    <section className="py-24 md:py-32 bg-[#020202] relative overflow-hidden" id="process">
+      <div className="absolute inset-0 pointer-events-none z-[5]">
+        <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-black to-transparent"></div>
+        <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-black to-transparent"></div>
+        <div className="absolute inset-0 shadow-[inset_0_0_200px_rgba(0,0,0,0.95)]"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+        <div className="text-center mb-20 md:mb-28">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-green/5 border border-brand-green/10 mb-8 backdrop-blur-md">
+            <span className="text-[10px] uppercase tracking-[0.4em] font-black text-brand-green">The Methodology</span>
+          </div>
+          
+          <h2 className="text-[42px] md:text-[70px] lg:text-[90px] font-display font-light leading-[1] tracking-tighter text-white mb-8">
+            <span className="italic opacity-90">Strategy</span> 
+            <span className="font-sans font-thin text-white/20 mx-4 md:mx-6 inline-block transform -translate-y-2">+</span> 
+            <span className="font-medium">Art</span> <br />
+            <span className="font-sans font-black text-brand-green italic tracking-tighter uppercase block mt-2 drop-shadow-[0_0_20px_rgba(0,220,130,0.2)]">
+              = High CTR.
+            </span>
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
+          <div className="group relative">
+            <div className="relative h-full bg-white/[0.02] border border-white/[0.05] rounded-[2.5rem] p-8 md:p-12 backdrop-blur-sm overflow-hidden flex flex-col">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-brand-green/5 blur-3xl rounded-full -mr-10 -mt-10"></div>
+              <h3 className="text-3xl md:text-4xl font-bold text-white mb-4 relative z-10">Strategic Audit</h3>
+              <p className="text-zinc-500 text-base mb-10 font-light leading-relaxed relative z-10">
+                Before opening Photoshop, I dismantle your niche. We analyze competitors and audience heatmaps to break the scroll.
+              </p>
+            </div>
+          </div>
+
+          <div className="group relative">
+            <div className="relative h-full bg-white/[0.02] border border-white/[0.05] rounded-[2.5rem] p-8 md:p-12 backdrop-blur-sm overflow-hidden flex flex-col">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 blur-3xl rounded-full -mr-10 -mt-10"></div>
+              <h3 className="text-3xl md:text-4xl font-bold text-white mb-4 relative z-10">High-End Compositing</h3>
+              <p className="text-zinc-500 text-base mb-10 font-light leading-relaxed relative z-10">
+                Cinematic lighting and advanced retouching. I transform raw assets into high-fidelity posters that establish authority.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-20 md:mt-24 flex flex-col items-center">
+           <p className="text-[10px] md:text-xs uppercase tracking-[0.6em] text-zinc-600 font-black mb-8">Execution is everything</p>
+           <button 
+            onClick={onBookClick} 
+            className="btn-call shadow-[0_20px_50px_rgba(0,220,130,0.15)]" 
+            data-text="Book a call"
+            style={{ '--call-size': '340px', '--call-h': '90px', '--call-fs': '28px' }}
+           ></button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// --- FAQ.tsx ---
+const FAQ = () => {
+  const FAQItem = ({ question, answer }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    return (
+      <div className={`border rounded-xl bg-brand-surface overflow-hidden transition-colors ${isOpen ? 'border-brand-green/30' : 'border-white/5'}`}>
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="w-full flex items-center justify-between p-5 text-left focus:outline-none hover:bg-white/5 transition-colors"
+        >
+          <span className={`font-medium text-sm transition-colors ${isOpen ? 'text-brand-green' : 'text-gray-200'}`}>
+            {question}
+          </span>
+          <span className={`transform transition-transform duration-300 ${isOpen ? 'rotate-180 text-brand-green' : 'text-gray-500'}`}>
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
+          </span>
+        </button>
+        <div
+          className={`px-5 text-gray-400 text-sm leading-relaxed border-t border-white/5 transition-all duration-300 ease-in-out ${
+            isOpen ? 'max-h-40 py-5 opacity-100' : 'max-h-0 py-0 opacity-0 overflow-hidden'
+          }`}
+        >
+          <div>{answer}</div>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <section className="py-24 bg-brand-black relative overflow-hidden" id="faq">
+      <div className="absolute inset-0 pointer-events-none z-[5]">
+        <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-black to-transparent opacity-100"></div>
+        <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-black to-transparent opacity-100"></div>
+        <div className="absolute inset-0 shadow-[inset_0_0_200px_rgba(0,0,0,1)]"></div>
+      </div>
+
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+          <p className="text-gray-400">Everything you need to know about working with me.</p>
+        </div>
+        <div className="space-y-4">
+          {FAQS.map((faq, index) => <FAQItem key={index} {...faq} />)}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// --- Footer.tsx ---
+const Footer = ({ onBookClick }) => {
+  return (
+    <footer className="relative bg-[#020202] border-t border-white/[0.03] overflow-hidden" id="contact">
+      <div className="relative z-10 pt-16 md:pt-28 pb-10 px-6 md:px-12 lg:px-24">
+        <div className="max-w-[1440px] mx-auto">
+          
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-start border-t border-white/[0.03] pt-16 md:pt-24">
+            <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+              <h2 className="font-display text-[clamp(48px,12vw,110px)] leading-[0.75] tracking-tighter text-white/90">
+                <span className="font-black uppercase">Blessing</span> <br className="lg:hidden" />
+                <span className="font-light italic text-brand-green">Boy</span>
+              </h2>
+              <div className="mt-10 max-w-xl">
+                <p className="text-zinc-400 text-lg md:text-2xl font-light">
+                  An alchemy of <span className="text-white font-medium">high-fidelity design</span> and viewer psychology.
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col justify-end">
+              <div className="p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br from-brand-green/[0.06] to-transparent border border-brand-green/10">
+                <h4 className="text-white font-bold text-xl mb-3">Ready to scale?</h4>
+                <p className="text-zinc-500 text-sm leading-relaxed mb-8">Crafting digital legacies for the next generation of creators.</p>
+                
+                <button 
+                  onClick={onBookClick} 
+                  className="btn-call w-full"
+                  data-text="Start Project"
+                  style={{ 
+                    '--call-size': '100%', 
+                    '--call-h': '80px', 
+                    '--call-fs': '22px',
+                    '--call-icon-w': '80px'
+                  }}
+                ></button>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-20 md:mt-32 pt-12 border-t border-white/[0.03] flex flex-col md:flex-row items-center justify-between gap-10">
+            <p className="text-[9px] text-zinc-700 uppercase tracking-[0.6em] font-black">
+              © 2024 Blessing Boy Visual Intelligence • Engineered for Performance
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+// ----------------------------------------------------------------------
+// MAIN APP COMPONENT
+// ----------------------------------------------------------------------
+
+const App = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
+
+  return (
+    <div className="min-h-screen bg-brand-black text-white font-sans overflow-x-hidden relative">
+      {/* Global Noise Texture */}
+      <div className="noise-texture z-[9999]"></div>
+      
+      {/* Global Security Features */}
+      <SecurityLayer />
+
+      <Navbar onBookClick={openModal} />
+      <main className="relative">
+        <Hero onBookClick={openModal} />
+        
+        {/* About Section with pronounced depth */}
+        <div className="relative z-10 shadow-[0_-50px_100px_rgba(0,0,0,0.8)]">
+          <About onBookClick={openModal} />
+        </div>
+        
+        {/* Network Section with blur transitions */}
+        <section className="py-24 flex flex-col items-center justify-center bg-[#030303] relative overflow-hidden shadow-[inset_0_0_100px_rgba(0,0,0,1)]">
+          <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-black to-transparent z-10"></div>
+          <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-black to-transparent z-10"></div>
+          
+          <div className="text-center mb-16 relative z-20">
+            <h2 className="text-3xl md:text-5xl font-display font-light text-white mb-4 tracking-tighter">
+              The <span className="italic text-brand-green">Network.</span>
+            </h2>
+            <p className="text-zinc-600 text-[10px] uppercase tracking-[0.4em] font-black">Find us across all visual platforms</p>
+          </div>
+
+          <div className="w-full max-w-5xl px-6 relative z-20 flex justify-center">
+            <SocialDock />
+          </div>
+        </section>
+
+        <div className="relative shadow-[0_-30px_60px_rgba(0,0,0,0.6)]">
+          <Testimonials />
+        </div>
+        
+        <div className="relative z-10">
+          <Problem />
+        </div>
+        
+        <div className="relative shadow-[0_-50px_100px_rgba(0,0,0,0.8)]">
+          <Results onBookClick={openModal} />
+        </div>
+        
+        <SocialProof />
+        
+        <div className="relative shadow-[0_-50px_100px_rgba(0,0,0,0.8)]">
+          <Process onBookClick={openModal} />
+        </div>
+        
+        <FAQ />
+      </main>
+      <Footer onBookClick={openModal} />
+      
+      <BookingModal isOpen={isModalOpen} onClose={closeModal} />
+    </div>
+  );
+};
+
+// ----------------------------------------------------------------------
+// RENDER
+// ----------------------------------------------------------------------
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+</script>
+</body>
+</html>
+===== FIN DU CODE =====

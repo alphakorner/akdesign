@@ -1,0 +1,57 @@
+# AK DESIGN — COMPOSANT : Carte de Marché de Prédiction
+# id : AlphaKorner/oxygen-crypto-prediction-candidate-card
+# catégorie : cartes
+# description : Carte de marché de prédiction avec cotes OUI/NON cliquables et volume de pool — sans dépendance.
+# dépendances CDN : https://github.com/Subhan-code/oxygen-ui-solana
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oxygen Prediction Candidate Card — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select,.reui-control input[type=text],.reui-control input[type=range]{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.oxy-pred-card{position:relative;margin:0 auto;width:100%;max-width:384px;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#09090b;padding:20px;color:#fff;box-shadow:0 20px 40px -10px #0006;border:1px solid rgba(39,39,42,.8);font-family:var(--font);opacity:0;transform:translateY(8px);animation:oxy-pred-in .35s cubic-bezier(.16,1,.3,1) forwards}@keyframes oxy-pred-in{to{opacity:1;transform:translateY(0)}}.oxy-pred-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #18181b}.oxy-pred-head-l{display:flex;align-items:center;gap:8px}.oxy-pred-head-l svg{width:16px;height:16px;color:#60a5fa}.oxy-pred-head-l span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#a1a1aa}.oxy-pred-pool-badge{border-radius:999px;background:#1e3a8a66;border:1px solid rgba(30,64,175,.5);padding:2px 8px;font-size:10px;font-weight:600;color:#93c5fd}.oxy-pred-title{font-size:14px;font-weight:700;color:#fff;margin:0 0 16px;line-height:1.4}.oxy-pred-odds{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.oxy-pred-odds-box{border-radius:16px;padding:14px;text-align:center;cursor:pointer;transition:transform .12s}.oxy-pred-odds-box:active{transform:scale(.98)}.oxy-pred-odds-box.yes{background:#1e3a8a66;border:1px solid rgba(30,64,175,.5)}.oxy-pred-odds-box.no{background:#3b076466;border:1px solid rgba(107,33,168,.5)}.oxy-pred-odds-label{display:block;font-size:10px;font-weight:700;text-transform:uppercase}.oxy-pred-odds-box.yes .oxy-pred-odds-label{color:#60a5fa}.oxy-pred-odds-box.no .oxy-pred-odds-label{color:#d8b4fe}.oxy-pred-odds-value{display:block;margin-top:4px;font-size:20px;font-weight:800;color:#fff}.oxy-pred-footer{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#a1a1aa;padding-top:8px;border-top:1px solid #18181b}.oxy-pred-footer strong{color:#e4e4e7;font-weight:600}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Prediction Candidate Card</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/crypto-prediction-candidate-card.tsx</code> — carte de marché de prédiction avec cotes OUI/NON cliquables et volume de pool.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-controls">
+<div class="reui-control" style="flex:2;min-width:220px;"><label>Titre de l'événement</label>
+<input type="text" id="ctl-title" value="Solana Spot ETF Approval in 2026?">
+</div>
+<div class="reui-control"><label>Cote OUI (%)</label>
+<input type="range" id="ctl-yes" min="0" max="100" value="72">
+</div>
+<div class="reui-control"><label>Volume</label>
+<input type="text" id="ctl-volume" value="$4,250,000">
+</div>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div id="live-card"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Autres exemples</h2>
+<div class="reui-grid-3">
+<div class="reui-panel" id="uc-1"></div>
+<div class="reui-panel" id="uc-2"></div>
+<div class="reui-panel" id="uc-3"></div>
+</div>
+</div>
+<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</div><script>(function(){"use strict";var VOTE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/></svg>';function buildCard(opts){opts=opts||{};var title=opts.eventTitle||"Solana Spot ETF Approval in 2026?",yesPercent=opts.yesPercent!==void 0?opts.yesPercent:72,noPercent=100-yesPercent,volumeUsd=opts.volumeUsd||"$4,250,000",el=document.createElement("div");return el.className="oxy-pred-card",el.innerHTML='<div class="oxy-pred-head"><div class="oxy-pred-head-l">'+VOTE_SVG+'<span>Prediction Market</span></div><span class="oxy-pred-pool-badge">Active Pool</span></div><h3 class="oxy-pred-title">'+title+'</h3><div class="oxy-pred-odds"><div class="oxy-pred-odds-box yes" data-yes-box><span class="oxy-pred-odds-label">YES Odds</span><span class="oxy-pred-odds-value">'+yesPercent+'%</span></div><div class="oxy-pred-odds-box no" data-no-box><span class="oxy-pred-odds-label">NO Odds</span><span class="oxy-pred-odds-value">'+noPercent+'%</span></div></div><div class="oxy-pred-footer"><span>Pool Volume</span><strong>'+volumeUsd+"</strong></div>",el.querySelector("[data-yes-box]").addEventListener("click",function(){this.style.transform="scale(.96)";var self=this;setTimeout(function(){self.style.transform=""},120)}),el.querySelector("[data-no-box]").addEventListener("click",function(){this.style.transform="scale(.96)";var self=this;setTimeout(function(){self.style.transform=""},120)}),el}var liveHost=document.getElementById("live-card");function renderLive(){liveHost.innerHTML="",liveHost.appendChild(buildCard({eventTitle:document.getElementById("ctl-title").value,yesPercent:parseInt(document.getElementById("ctl-yes").value,10),volumeUsd:document.getElementById("ctl-volume").value}))}["ctl-title","ctl-yes","ctl-volume"].forEach(function(id){document.getElementById(id).addEventListener("input",renderLive)}),renderLive(),document.getElementById("uc-1").appendChild(buildCard({eventTitle:"BONK flips DOGE by market cap in 2026?",yesPercent:18,volumeUsd:"$980,500"})),document.getElementById("uc-2").appendChild(buildCard({eventTitle:"Jupiter DEX surpasses $5B daily volume?",yesPercent:54,volumeUsd:"$2,140,000"})),document.getElementById("uc-3").appendChild(buildCard({eventTitle:"Firedancer validator client mainnet launch?",yesPercent:91,volumeUsd:"$610,200"}))})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de carte de marché de prédiction autonome (HTML/CSS/JS vanilla, sans dépendance) : un en-tête avec icône de vote, libellé "Prediction Market" et badge "Active Pool", un titre d'événement en gras, puis deux blocs cliquables côte à côte affichant les cotes OUI (teinte bleue) et NON (teinte violette) en gros pourcentage, chacun avec un léger effet de compression au clic (scale), et un pied de carte affichant le volume total du pool. Fournis un explorateur interactif pour changer le titre de l'événement, la cote OUI (curseur, NON se calcule automatiquement en complément à 100) et le volume, plus 3 exemples supplémentaires avec des événements et cotes différents. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

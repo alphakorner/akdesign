@@ -1,0 +1,49 @@
+# AK DESIGN — COMPOSANT : Carte Border Beam
+# id : AlphaKorner/card-border-beam
+# catégorie : cartes
+# description : Carte formulaire dont la bordure est parcourue en boucle par deux faisceaux lumineux dégradés.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte Border Beam — Alpha Korner</title><style>:root{--ak-cbeam-bg:#0a0a0b;--ak-cbeam-card:#0f0f12;--ak-cbeam-from:#f59e0b;--ak-cbeam-to:#a855f7;--ak-cbeam-2:#22d3ee;--ak-cbeam-text:#fafafa;--ak-cbeam-muted:#a1a1aa;--ak-cbeam-radius:22px;--ak-cbeam-width:2px;--ak-cbeam-dur:6s}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 16px;overflow-x:hidden;background:radial-gradient(700px 420px at 50% 45%,#16122a 0%,transparent 70%),var(--ak-cbeam-bg);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ak-cbeam-text)}@property --ak-cbeam-a{syntax:"<angle>";inherits:false;initial-value:0deg}.ak-cbeam{position:relative;width:min(420px,100%);padding:28px;border-radius:var(--ak-cbeam-radius);background:var(--ak-cbeam-card);box-shadow:0 0 0 1px #ffffff12 inset,0 40px 80px -30px #000000e6;isolation:isolate;transition:transform .5s cubic-bezier(.22,1,.36,1)}.ak-cbeam:hover{transform:translateY(-4px)}.ak-cbeam:before,.ak-cbeam:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--ak-cbeam-width);pointer-events:none;z-index:-1;background:conic-gradient(from var(--ak-cbeam-a),transparent 0deg,transparent 250deg,var(--ak-cbeam-from) 310deg,var(--ak-cbeam-to) 352deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:ak-cbeam-turn var(--ak-cbeam-dur) linear infinite}.ak-cbeam:after{background:conic-gradient(from var(--ak-cbeam-a),transparent 0deg,transparent 290deg,var(--ak-cbeam-2) 355deg,transparent 360deg);animation-delay:calc(var(--ak-cbeam-dur) / -2)}@keyframes ak-cbeam-turn{to{--ak-cbeam-a:360deg}}.ak-cbeam__glow{position:absolute;inset:-16px;padding:16px;border-radius:calc(var(--ak-cbeam-radius) + 16px);z-index:-2;pointer-events:none;filter:blur(14px);opacity:.7;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);background:conic-gradient(from var(--ak-cbeam-a),transparent 0deg,transparent 300deg,var(--ak-cbeam-to) 350deg,transparent 360deg);animation:ak-cbeam-turn var(--ak-cbeam-dur) linear infinite}.ak-cbeam__head{display:flex;align-items:center;gap:12px;margin-bottom:18px}.ak-cbeam__logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ak-cbeam-from),var(--ak-cbeam-to));box-shadow:0 8px 24px -8px var(--ak-cbeam-to)}.ak-cbeam__logo svg{width:22px;height:22px;color:#0a0a0b}.ak-cbeam__head h2{margin:0;font-size:18px;font-weight:650;letter-spacing:-.01em}.ak-cbeam__head p{margin:2px 0 0;font-size:13px;color:var(--ak-cbeam-muted)}.ak-cbeam__live{margin-left:auto;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#34d399;padding:5px 10px;border-radius:999px;background:#34d3991a;border:1px solid rgba(52,211,153,.25)}.ak-cbeam__live:before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}.ak-cbeam__text{margin:0 0 20px;font-size:14.5px;line-height:1.6;color:var(--ak-cbeam-muted)}.ak-cbeam__form{display:grid;gap:12px}.ak-cbeam__field{display:grid;gap:6px}.ak-cbeam__field label{font-size:13px;color:var(--ak-cbeam-text)}.ak-cbeam__field input{font:inherit;font-size:14px;padding:12px 14px;border-radius:12px;color:var(--ak-cbeam-text);background:#16161a;border:1px solid rgba(255,255,255,.1);transition:border-color .2s,box-shadow .2s;width:100%}.ak-cbeam__field input::placeholder{color:#52525b}.ak-cbeam__field input:hover{border-color:#fff3}.ak-cbeam__field input:focus-visible{outline:none;border-color:var(--ak-cbeam-to);box-shadow:0 0 0 3px color-mix(in srgb,var(--ak-cbeam-to) 30%,transparent)}.ak-cbeam__row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.ak-cbeam__btn{font:inherit;font-size:14px;font-weight:650;padding:12px;border-radius:12px;cursor:pointer;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--ak-cbeam-text);transition:background .2s,transform .2s cubic-bezier(.22,1,.36,1)}.ak-cbeam__btn:hover{background:#ffffff0f}.ak-cbeam__btn:active{transform:scale(.97)}.ak-cbeam__btn:focus-visible{outline:2px solid var(--ak-cbeam-to);outline-offset:2px}.ak-cbeam__btn--primary{background:#fafafa;color:#0a0a0b;border-color:transparent}.ak-cbeam__btn--primary:hover{background:#e4e4e7}@media(max-width:440px){.ak-cbeam{padding:22px}.ak-cbeam__live{display:none}}@media(prefers-reduced-motion:reduce){.ak-cbeam:before,.ak-cbeam:after,.ak-cbeam__glow{animation:none;--ak-cbeam-a:200deg}.ak-cbeam:after{--ak-cbeam-a:20deg}.ak-cbeam{transition:none}.ak-cbeam:hover{transform:none}}
+</style></head>
+<body>
+<!-- ===== Composant : carte avec faisceau lumineux parcourant la bordure ===== -->
+<section class="ak-cbeam" aria-labelledby="ak-cbeam-title">
+<span class="ak-cbeam__glow" aria-hidden="true"></span>
+<div class="ak-cbeam__head">
+<div class="ak-cbeam__logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 10 5l4 8 2-3 4 7z"/></svg></div>
+<div><h2 id="ak-cbeam-title">Nouveau projet</h2><p>Déployez en un clic</p></div>
+<span class="ak-cbeam__live">En ligne</span>
+</div>
+<p class="ak-cbeam__text">Créez un espace, connectez votre dépôt et publiez votre site sur le réseau edge.</p>
+<div class="ak-cbeam__form" role="group" aria-label="Création de projet">
+<div class="ak-cbeam__field">
+<label for="ak-cbeam-name">Nom du projet</label>
+<input id="ak-cbeam-name" type="text" placeholder="mon-site-strasbourg" autocomplete="off">
+</div>
+<div class="ak-cbeam__field">
+<label for="ak-cbeam-repo">Dépôt Git</label>
+<input id="ak-cbeam-repo" type="text" placeholder="github.com/equipe/projet" autocomplete="off">
+</div>
+<div class="ak-cbeam__row">
+<button class="ak-cbeam__btn" type="button">Annuler</button>
+<button class="ak-cbeam__btn ak-cbeam__btn--primary" type="button">Déployer</button>
+</div>
+</div>
+</section>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une carte sombre (#0f0f12, largeur 420px, rayon 22px, padding 28px) dont la bordure de 2px est parcourue par un faisceau lumineux : pseudo-élément en conic-gradient transparent jusqu'à 250°, puis ambre #f59e0b → violet #a855f7, masqué par mask-composite exclude pour ne garder que le liseré, angle animé via @property --ak-cbeam-a de 0 à 360° en 6s linéaire. Un second faisceau cyan #22d3ee décalé d'un demi-tour, et une lueur floue (blur 14px) masquée à l'extérieur de la carte qui suit le faisceau. Contenu : logo en dégradé, titre, pastille « En ligne » verte, texte, deux champs avec focus violet, boutons Annuler (contour) et Déployer (blanc). Hover carte -4px, boutons scale(.97). prefers-reduced-motion : faisceaux figés. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

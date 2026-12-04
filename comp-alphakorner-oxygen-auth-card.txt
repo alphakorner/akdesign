@@ -1,0 +1,89 @@
+# AK DESIGN — COMPOSANT : Carte d'authentification wallet
+# id : AlphaKorner/oxygen-auth-card
+# catégorie : formulaires
+# description : Carte de connexion vitrée (backdrop-blur) avec 3 boutons sociaux (Google, X, Apple), séparateur et formulaire email avec validation et état pending.
+# dépendances CDN : https://github.com/Subhan-code/oxygen-ui-solana
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oxygen Auth Card — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.oxy-auth{position:relative;display:flex;flex-direction:column;gap:20px;border-radius:24px;border:1px solid var(--border);background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:24px;box-shadow:0 20px 40px -12px #0000002e;width:100%;max-width:24rem;user-select:none;font-family:var(--font)}.oxy-auth-head{display:flex;flex-direction:column;gap:4px;text-align:center}.oxy-auth-title{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0;color:var(--foreground)}.oxy-auth-desc{font-size:12px;font-weight:500;color:var(--muted-foreground);margin:0}.oxy-auth-social{display:flex;gap:8px;width:100%}.oxy-auth-social-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:12px;border:1px solid var(--border);background:color-mix(in srgb,var(--foreground) 5%,transparent);font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--foreground);cursor:pointer;transition:background-color .14s ease,transform .14s ease;outline:none}.oxy-auth-social-btn:hover{background:color-mix(in srgb,var(--foreground) 10%,transparent)}.oxy-auth-social-btn:active{transform:scale(.97)}.oxy-auth-social-btn:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 40%,transparent)}.oxy-auth-social-btn:disabled{opacity:.5;pointer-events:none}.oxy-auth-social-btn svg{width:16px;height:16px;flex-shrink:0}.oxy-auth-divider{display:flex;align-items:center;gap:8px}.oxy-auth-divider .line{height:1px;flex:1;background:var(--border)}.oxy-auth-divider span{font-size:11px;font-weight:500;color:var(--muted-foreground);text-transform:uppercase}.oxy-auth-form{display:flex;flex-direction:column;gap:12px}.oxy-auth-field{display:flex;flex-direction:column;gap:6px}.oxy-auth-input{height:40px;border-radius:12px;border:1px solid var(--input);background:color-mix(in srgb,var(--foreground) 2%,transparent);padding:0 14px;font-size:14px;font-weight:500;letter-spacing:-.01em;color:var(--foreground);outline:none;transition:box-shadow .14s ease;font-family:var(--font)}.oxy-auth-input::placeholder{color:var(--muted-foreground)}.oxy-auth-input:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 40%,transparent)}.oxy-auth-input:disabled{opacity:.5}.oxy-auth-input.error{border-color:color-mix(in srgb,var(--destructive) 70%,transparent)}.oxy-auth-input.error:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--destructive) 40%,transparent)}.oxy-auth-error-msg{font-size:11px;font-weight:500;color:var(--destructive);margin:0}.oxy-auth-submit{width:100%;height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-size:14px;font-weight:600;letter-spacing:-.01em;background:var(--primary);color:var(--primary-foreground);border:none;cursor:pointer;transition:opacity .14s ease,transform .14s ease;outline:none}.oxy-auth-submit:hover{opacity:.9}.oxy-auth-submit:active{transform:scale(.97)}.oxy-auth-submit:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 40%,transparent)}.oxy-auth-submit:disabled{opacity:.5;pointer-events:none}.oxy-demo-card{background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 15%,var(--muted)),var(--muted));border-radius:20px;padding:40px 20px;display:flex;align-items:center;justify-content:center}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Auth Card</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/auth-card.tsx</code> — carte d'authentification vitrée (backdrop-blur) avec 3 boutons sociaux (Google, X, Apple), séparateur « ou », formulaire email avec validation et état de soumission « pending ».</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Titre</label>
+<select id="ctl-title">
+<option value="Sign in" selected>Sign in</option>
+<option value="Create account">Create account</option>
+<option value="Connexion">Connexion</option>
+</select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-error"> Simuler une erreur email</label>
+<label class="reui-control chk"><input type="checkbox" id="ctl-pending"> État "pending" (soumission en cours)</label>
+</div>
+<div class="reui-panel oxy-demo-card">
+<div class="oxy-auth" id="live-auth" data-slot="auth-card" aria-labelledby="live-auth-title">
+<div class="oxy-auth-head">
+<h2 class="oxy-auth-title" id="live-auth-title">Sign in</h2>
+<p class="oxy-auth-desc">Continue with a provider or email</p>
+</div>
+<div class="oxy-auth-social">
+<button type="button" class="oxy-auth-social-btn" data-provider="google" aria-label="Sign in with Google">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
+<span>Google</span>
+</button>
+<button type="button" class="oxy-auth-social-btn" data-provider="x" aria-label="Sign in with X">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+<span>X</span>
+</button>
+<button type="button" class="oxy-auth-social-btn" data-provider="apple" aria-label="Sign in with Apple">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+<span>Apple</span>
+</button>
+</div>
+<div class="oxy-auth-divider"><div class="line"></div><span>or</span><div class="line"></div></div>
+<form class="oxy-auth-form" id="live-auth-form">
+<div class="oxy-auth-field">
+<label for="live-auth-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Email</label>
+<input id="live-auth-email" name="email" type="email" autocomplete="email" required placeholder="name@domain.com" class="oxy-auth-input">
+<p class="oxy-auth-error-msg" id="live-auth-error" style="display:none;">Adresse email invalide ou déjà utilisée.</p>
+</div>
+<button type="submit" class="oxy-auth-submit" id="live-auth-submit">Continue with Email</button>
+</form>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-grid-3">
+<div class="reui-panel" style="display:flex;justify-content:center;"><div class="reui-mini-label" style="width:100%;">Création de compte</div></div>
+<div class="reui-panel"><div class="reui-mini-label">Après soumission réussie (état pending)</div>
+<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Le bouton affiche "Continuing..." et tous les champs/boutons sont désactivés le temps de la requête — testez la case "pending" ci-dessus.</p>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Accessibilité</div>
+<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Titre relié via <code>aria-labelledby</code>, label email masqué visuellement mais lu au lecteur d'écran, anneau de focus visible au clavier sur chaque contrôle.</p>
+</div>
+</div>
+</div>
+<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</div><script>(function(){"use strict";var ctlTitle=document.getElementById("ctl-title"),ctlError=document.getElementById("ctl-error"),ctlPending=document.getElementById("ctl-pending"),titleEl=document.getElementById("live-auth-title"),emailInput=document.getElementById("live-auth-email"),errorMsg=document.getElementById("live-auth-error"),submitBtn=document.getElementById("live-auth-submit"),form=document.getElementById("live-auth-form"),socialBtns=document.querySelectorAll("#live-auth .oxy-auth-social-btn");function syncState(){titleEl.textContent=ctlTitle.value;var hasError=ctlError.checked,pending=ctlPending.checked;emailInput.classList.toggle("error",hasError),errorMsg.style.display=hasError?"block":"none",emailInput.disabled=pending,submitBtn.disabled=pending,submitBtn.textContent=pending?"Continuing...":"Continue with Email",socialBtns.forEach(function(b){b.disabled=pending})}[ctlTitle,ctlError,ctlPending].forEach(function(el){el.addEventListener("change",syncState)}),syncState(),form.addEventListener("submit",function(e){e.preventDefault();var trimmed=emailInput.value.trim();trimmed&&(ctlPending.checked=!0,syncState(),setTimeout(function(){ctlPending.checked=!1,syncState()},1400))}),socialBtns.forEach(function(btn){btn.addEventListener("click",function(){var old=btn.querySelector("span").textContent;btn.querySelector("span").textContent="...",setTimeout(function(){btn.querySelector("span").textContent=old},900)})})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant carte d'authentification autonome en HTML/CSS/JS vanilla, sans dépendance, avec un effet de verre dépoli (fond semi-transparent + backdrop-filter blur) et des coins très arrondis. Elle doit contenir : un titre et une description centrés, une rangée de 3 boutons de connexion sociale (Google, X/Twitter, Apple) avec icônes SVG inline fidèles à chaque marque, un séparateur « OR » entre deux filets horizontaux, puis un formulaire email avec label accessible masqué visuellement, validation HTML native (type=email, required), affichage d'un message d'erreur rouge sous le champ si l'email est invalide, et un bouton de soumission pleine largeur dont le texte passe à « Continuing... » et se désactive avec tous les autres contrôles pendant l'état de soumission (pending). Toutes les interactions (survol, focus clavier visible, pression) doivent avoir un retour visuel discret. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

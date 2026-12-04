@@ -1,0 +1,56 @@
+# AK DESIGN — COMPOSANT : Bordure métal liquide
+# id : AlphaKorner/spaceui-liquid-metal-border
+# catégorie : premium
+# description : Surface métallique animée en Canvas 2D (distorsion sinusoïdale) avec 6 préréglages de couleur (chrome, or, océan…) — sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liquid Metal Border — Bibliothèque de composants</title><style><style> :root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-liquid-box{position:relative;height:160px;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;isolation:isolate}.su-liquid-box canvas{position:absolute;inset:0;width:100%;height:100%}.su-liquid-label{position:relative;z-index:2;color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 4px rgba(0,0,0,.5);text-transform:uppercase}.su-liquid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:760px){.su-liquid-grid{grid-template-columns:1fr}}.su-liquid-mini{height:100px;border-radius:14px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Liquid Metal Border</h1>
+<p>Port HTML/CSS/JS autonome de la bordure liquide <code>su/liquid-metal-border.tsx</code> — surface métallique animée en Canvas 2D (bandes déformées par distorsion sinusoïdale, 6 préréglages de couleur), remplace le shader <code>@paper-design/shaders-react</code> d'origine, sans dépendance.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Préréglage</label>
+<select id="lq-preset">
+<option value="chrome" selected>chrome</option>
+<option value="gold">or</option>
+<option value="ocean">océan</option>
+<option value="sunset">coucher de soleil</option>
+<option value="emerald">émeraude</option>
+<option value="violet">violet</option>
+</select>
+</div>
+</div>
+<div class="reui-panel">
+<div class="su-liquid-box">
+<canvas id="lq-canvas"></canvas>
+<span class="su-liquid-label">Alpha OS</span>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Les 6 préréglages</h2>
+<div class="su-liquid-grid" id="lq-grid"></div>
+</div>
+</div><script>(function(){"use strict";var PRESETS={chrome:{back:"#AAAAAC",tint:"#ffffff"},gold:{back:"#8a6a1f",tint:"#ffe9a8"},ocean:{back:"#0f3f5c",tint:"#7fdcff"},sunset:{back:"#7a2a3a",tint:"#ffb37a"},emerald:{back:"#134e3a",tint:"#6ee7b7"},violet:{back:"#3b1c6b",tint:"#c9a6ff"}},reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function hexToRgb(hex){var h=hex.replace("#","");return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}function mix(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}function makeLiquid(canvas,getPreset){var ctx=canvas.getContext("2d"),RES=64;function resize(){var r=canvas.getBoundingClientRect(),ratio=r.height>0?r.width/r.height:1.6;canvas.width=RES,canvas.height=Math.max(24,Math.round(RES/ratio))}resize(),window.addEventListener("resize",resize);var start=performance.now(),frameSkip=0;function frame(now){if(requestAnimationFrame(frame),!(reduced&&(frameSkip++,frameSkip%6!==0&&canvas._painted))){var w=canvas.width,h=canvas.height;if(!(!w||!h)){for(var t=reduced?0:(now-start)/1e3*.6,preset=PRESETS[getPreset()],back=hexToRgb(preset.back),tint=hexToRgb(preset.tint),img=ctx.createImageData(w,h),y=0;y<h;y++)for(var x=0;x<w;x++){var u=x/w,v=y/h,wave=Math.sin(u*8+Math.sin(v*5+t)*2+t*1.6)+Math.sin(v*6-Math.cos(u*4-t)*2-t*1.1)*.7+Math.sin((u+v)*10+t*2)*.35,n=(wave+2.05)/4.1;n=Math.max(0,Math.min(1,n));var c=mix(back,tint,Math.pow(n,1.4)),idx=(y*w+x)*4;img.data[idx]=c[0],img.data[idx+1]=c[1],img.data[idx+2]=c[2],img.data[idx+3]=255}ctx.putImageData(img,0,0),canvas._painted=!0}}}requestAnimationFrame(frame)}var mainCanvas=document.getElementById("lq-canvas"),presetSel=document.getElementById("lq-preset");makeLiquid(mainCanvas,function(){return presetSel.value});var grid=document.getElementById("lq-grid"),LABELS={chrome:"Chrome",gold:"Or",ocean:"Oc\xE9an",sunset:"Coucher de soleil",emerald:"\xC9meraude",violet:"Violet"};Object.keys(PRESETS).forEach(function(key){var box=document.createElement("div");box.className="su-liquid-box su-liquid-mini";var c=document.createElement("canvas"),label=document.createElement("span");label.className="su-liquid-label",label.style.fontSize="12px",label.textContent=LABELS[key],box.appendChild(c),box.appendChild(label),grid.appendChild(box),makeLiquid(c,function(){return key})})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de surface « métal liquide » autonome (HTML/CSS/JS vanilla, sans dépendance, sans shader WebGL) inspiré d'un design system shadcn/spaceui. Il doit générer en Canvas 2D (basse résolution interne agrandie pour un rendu doux) une texture animée mélangeant deux couleurs par distorsion de domaine (plusieurs sinusoïdes combinées) donnant un effet de métal liquide en mouvement continu, avec au moins 6 préréglages de couleurs (chrome, or, océan, coucher de soleil, émeraude, violet) sélectionnables, et une grille de démonstration affichant les 6 préréglages simultanément. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

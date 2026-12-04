@@ -1,0 +1,1348 @@
+# AK DESIGN — SITE FLASH : Pure Sound — Headphones
+# id : Mindset-Changer/YPWejrM
+# catégorie : Landing & Hero
+# description : Landing produit audio : mise en scène 3D du casque et sections produit.
+# dépendances CDN : https://cdn.tailwindcss.com, https://fonts.googleapis.com, https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap, https://fonts.gstatic.com, https://quickcart.greatstack.in/_next/static/media/jbl_soundbox_image.c02bcfd7.png, https://quickcart.greatstack.in/_next/static/media/logo.83ad3901.svg, https://quickcart.greatstack.in/_next/static/media/md_controller_image.036005e4.png, https://unpkg.com/@babel/standalone/babel.min.js
+# USAGE IA : Site complet PRÊT À L'EMPLOI. Reprends-le À L'IDENTIQUE comme base du site (structure, effets, animations, style) et modifie uniquement les contenus du client : textes, images, logo, couleurs de marque, liens, sections à retirer ou dupliquer.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pure Sound — Headphones</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
+<style>
+body { font-family: 'Outfit', sans-serif; }
+        /* Animation utilities */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .animate-fadeIn { animation: fadeIn 0.5s ease-out; }
+
+        /* --- Slide Button Styles --- */
+        .slide-btn-container { --accent: #ea580c; --success: #15B46B; --delay: .1s; --swiped: 0; --swiped-blur: 0; --padding: 5px; width: 100%; }
+        .slide-btn { position: relative; height: 64px; width: 100%; font-family: 'Outfit', sans-serif; border: none; background: transparent; padding: 0; cursor: default; }
+        .slide-btn .inner { position: absolute; inset: 0; background-color: #1f2937; color: #fff; display: flex; border-radius: 50px; align-items: center; transform: translateY(calc(var(--swiped) * -100%)); clip-path: inset(0 calc(100% * var(--swiped)) round 50px); padding: var(--padding); transition: transform .3s, clip-path .3s cubic-bezier(0.39, 0.575, 0.565, 1) var(--delay); }
+        .slide-btn .knob { position: absolute; height: calc(100% - var(--padding)*2); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle 20px, rgba(255 255 255 / .5), transparent), linear-gradient(var(--accent), var(--accent)); display: grid; grid-auto-flow: row; grid-template-columns: .2fr .2fr; grid-template-rows: 1fr; justify-items: center; align-items: center; justify-content: center; z-index: 10; box-shadow: 0 0 5px var(--accent); cursor: grab; }
+        .slide-btn .knob:active { cursor: grabbing; }
+        .slide-btn .knob svg { height: 50%; width: auto; color: white; }
+        .slide-btn .inner::before { content: attr(data-label); display: block; margin: 0 auto; font-size: 1.1rem; font-weight: 600; opacity: calc(1 - var(--swiped-blur)); filter: blur(calc(var(--swiped-blur) * 10px)); }
+        .slide-btn .inner::after { content: '✓'; position: absolute; width: calc(64px - var(--padding) * 1.5); height: calc(64px - var(--padding) * 1.5); left: 50%; transform: translateX(-50%) scale(var(--swiped)); border-radius: 50%; background-color: var(--success); display: flex; align-items: center; justify-content: center; font-size: 1.4em; transition: transform .3s var(--delay); z-index: 10; color: white; }
+        .slide-btn::after { content: attr(data-success); position: absolute; width: 100%; left: 50%; translate: -50% 0; white-space: nowrap; color: var(--success); top: 0; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 600; opacity: var(--swiped); transition: opacity .3s; transition-delay: var(--delay); pointer-events: none; }
+
+        /* --- Order Button Styles --- */
+        :root { --primary: #275EFE; --primary-light: #7699FF; --dark: #1C212E; --grey-dark: #3F4656; --grey: #6C7486; --grey-light: #CDD9ED; --white: #FFF; --green: #16BF78; --sand: #DCB773; --sand-light: #EDD9A9; }
+        .order-btn { -webkit-appearance: none; appearance: none; border: 0; background: #1C212E; position: relative; height: 63px; width: 240px; padding: 0; outline: none; cursor: pointer; border-radius: 32px; -webkit-mask-image: -webkit-radial-gradient(white, black); -webkit-tap-highlight-color: transparent; overflow: hidden; transition: transform 0.3s ease; }
+        .order-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .order-btn span { --o: 1; position: absolute; left: 0; right: 0; text-align: center; top: 19px; line-height: 24px; color: #FFF; font-size: 16px; font-weight: 500; opacity: var(--o); transition: opacity 0.3s ease; }
+        .order-btn span.default { transition-delay: 0.3s; }
+        .order-btn span.success { --offset: 16px; --o: 0; }
+        .order-btn span.success svg { width: 12px; height: 10px; display: inline-block; vertical-align: top; fill: none; margin: 7px 0 0 4px; stroke: #16BF78; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16px; stroke-dashoffset: var(--offset); transition: stroke-dashoffset 0.3s ease; }
+        .order-btn:active:not(:disabled) { transform: scale(0.96); }
+        .order-btn .lines { opacity: 0; position: absolute; height: 3px; background: #FFF; border-radius: 2px; width: 6px; top: 30px; left: 100%; box-shadow: 15px 0 0 #FFF, 30px 0 0 #FFF, 45px 0 0 #FFF, 60px 0 0 #FFF, 75px 0 0 #FFF, 90px 0 0 #FFF, 105px 0 0 #FFF, 120px 0 0 #FFF, 135px 0 0 #FFF, 150px 0 0 #FFF, 165px 0 0 #FFF, 180px 0 0 #FFF, 195px 0 0 #FFF, 210px 0 0 #FFF, 225px 0 0 #FFF, 240px 0 0 #FFF, 255px 0 0 #FFF, 270px 0 0 #FFF, 285px 0 0 #FFF, 300px 0 0 #FFF, 315px 0 0 #FFF, 330px 0 0 #FFF; }
+        .order-btn .back, .order-btn .box { --start: #FFF; --stop: #CDD9ED; border-radius: 2px; background: linear-gradient(var(--start), var(--stop)); position: absolute; }
+        .order-btn .truck { width: 60px; height: 41px; left: 100%; z-index: 1; top: 11px; position: absolute; transform: translateX(24px); }
+        .order-btn .truck:before, .order-btn .truck:after { --r: -90deg; content: ""; height: 2px; width: 20px; right: 58px; position: absolute; display: block; background: #FFF; border-radius: 1px; transform-origin: 100% 50%; transform: rotate(var(--r)); }
+        .order-btn .truck:before { top: 4px; }
+        .order-btn .truck:after { --r: 90deg; bottom: 4px; }
+        .order-btn .truck .back { left: 0; top: 0; width: 60px; height: 41px; z-index: 1; }
+        .order-btn .truck .front { overflow: hidden; position: absolute; border-radius: 2px 9px 9px 2px; width: 26px; height: 41px; left: 60px; }
+        .order-btn .truck .front:before, .order-btn .truck .front:after { content: ""; position: absolute; display: block; }
+        .order-btn .truck .front:before { height: 13px; width: 2px; left: 0; top: 14px; background: linear-gradient(#6C7486, #3F4656); }
+        .order-btn .truck .front:after { border-radius: 2px 9px 9px 2px; background: #275EFE; width: 24px; height: 41px; right: 0; }
+        .order-btn .truck .front .window { overflow: hidden; border-radius: 2px 8px 8px 2px; background: #7699FF; transform: perspective(4px) rotateY(3deg); width: 22px; height: 41px; position: absolute; left: 2px; top: 0; z-index: 1; transform-origin: 0 50%; }
+        .order-btn .truck .front .window:before, .order-btn .truck .front .window:after { content: ""; position: absolute; right: 0; }
+        .order-btn .truck .front .window:before { top: 0; bottom: 0; width: 14px; background: #1C212E; }
+        .order-btn .truck .front .window:after { width: 14px; top: 7px; height: 4px; position: absolute; background: rgba(255, 255, 255, 0.14); transform: skewY(14deg); box-shadow: 0 7px 0 rgba(255, 255, 255, 0.14); }
+        .order-btn .truck .light { width: 3px; height: 8px; left: 83px; transform-origin: 100% 50%; position: absolute; border-radius: 2px; transform: scaleX(0.8); background: #f0dc5f; }
+        .order-btn .truck .light:before { content: ""; height: 4px; width: 7px; opacity: 0; transform: perspective(2px) rotateY(-15deg) scaleX(0.94); position: absolute; transform-origin: 0 50%; left: 3px; top: 50%; margin-top: -2px; background: linear-gradient(90deg, #f0dc5f, rgba(240, 220, 95, 0.7), rgba(240, 220, 95, 0)); }
+        .order-btn .truck .light.top { top: 4px; }
+        .order-btn .truck .light.bottom { bottom: 4px; }
+        .order-btn .box { --start: #EDD9A9; --stop: #DCB773; width: 21px; height: 21px; right: 100%; top: 21px; }
+        .order-btn .box:before, .order-btn .box:after { content: ""; top: 10px; position: absolute; left: 0; right: 0; }
+        .order-btn .box:before { height: 3px; margin-top: -1px; background: rgba(0, 0, 0, 0.1); }
+        .order-btn .box:after { height: 1px; background: rgba(0, 0, 0, 0.15); }
+        .order-btn.animate .default { --o: 0; transition-delay: 0s; }
+        .order-btn.animate .success { --offset: 0; --o: 1; transition-delay: 7s; }
+        .order-btn.animate .success svg { transition-delay: 7.3s; }
+        .order-btn.animate .truck { animation: truck 10s ease forwards; }
+        .order-btn.animate .truck:before { animation: door1 2.4s ease forwards 0.3s; }
+        .order-btn.animate .truck:after { animation: door2 2.4s ease forwards 0.6s; }
+        .order-btn.animate .truck .light:before, .order-btn.animate .truck .light:after { animation: light 10s ease forwards; }
+        .order-btn.animate .box { animation: box 10s ease forwards; }
+        .order-btn.animate .lines { animation: lines 10s ease forwards; }
+        @keyframes truck { 10%, 30% { transform: translateX(-164px); } 40% { transform: translateX(-104px); } 60% { transform: translateX(-224px); } 75%, 100% { transform: translateX(24px); } }
+        @keyframes lines { 0%, 30% { opacity: 0; transform: scaleY(0.7) translateX(0); } 35%, 65% { opacity: 1; } 70% { opacity: 0; } 100% { transform: scaleY(0.7) translateX(-400px); } }
+        @keyframes light { 0%, 30% { opacity: 0; transform: perspective(2px) rotateY(-15deg) scaleX(0.88); } 40%, 100% { opacity: 1; transform: perspective(2px) rotateY(-15deg) scaleX(0.94); } }
+        @keyframes door1 { 30%, 50% { transform: rotate(32deg); } }
+        @keyframes door2 { 30%, 50% { transform: rotate(-32deg); } }
+        @keyframes box { 8%, 10% { transform: translateX(40px); opacity: 1; } 25% { transform: translateX(112px); opacity: 1; } 26% { transform: translateX(112px); opacity: 0; } 27%, 100% { transform: translateX(0px); opacity: 0; } }
+</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickCart E-commerce</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Babel for in-browser JSX/TS transpilation -->
+    
+    
+    
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+        /* Animation utilities */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .animate-fadeIn { animation: fadeIn 0.5s ease-out; }
+
+        /* --- Slide Button Styles --- */
+        .slide-btn-container { --accent: #ea580c; --success: #15B46B; --delay: .1s; --swiped: 0; --swiped-blur: 0; --padding: 5px; width: 100%; }
+        .slide-btn { position: relative; height: 64px; width: 100%; font-family: 'Outfit', sans-serif; border: none; background: transparent; padding: 0; cursor: default; }
+        .slide-btn .inner { position: absolute; inset: 0; background-color: #1f2937; color: #fff; display: flex; border-radius: 50px; align-items: center; transform: translateY(calc(var(--swiped) * -100%)); clip-path: inset(0 calc(100% * var(--swiped)) round 50px); padding: var(--padding); transition: transform .3s, clip-path .3s cubic-bezier(0.39, 0.575, 0.565, 1) var(--delay); }
+        .slide-btn .knob { position: absolute; height: calc(100% - var(--padding)*2); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle 20px, rgba(255 255 255 / .5), transparent), linear-gradient(var(--accent), var(--accent)); display: grid; grid-auto-flow: row; grid-template-columns: .2fr .2fr; grid-template-rows: 1fr; justify-items: center; align-items: center; justify-content: center; z-index: 10; box-shadow: 0 0 5px var(--accent); cursor: grab; }
+        .slide-btn .knob:active { cursor: grabbing; }
+        .slide-btn .knob svg { height: 50%; width: auto; color: white; }
+        .slide-btn .inner::before { content: attr(data-label); display: block; margin: 0 auto; font-size: 1.1rem; font-weight: 600; opacity: calc(1 - var(--swiped-blur)); filter: blur(calc(var(--swiped-blur) * 10px)); }
+        .slide-btn .inner::after { content: '✓'; position: absolute; width: calc(64px - var(--padding) * 1.5); height: calc(64px - var(--padding) * 1.5); left: 50%; transform: translateX(-50%) scale(var(--swiped)); border-radius: 50%; background-color: var(--success); display: flex; align-items: center; justify-content: center; font-size: 1.4em; transition: transform .3s var(--delay); z-index: 10; color: white; }
+        .slide-btn::after { content: attr(data-success); position: absolute; width: 100%; left: 50%; translate: -50% 0; white-space: nowrap; color: var(--success); top: 0; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 600; opacity: var(--swiped); transition: opacity .3s; transition-delay: var(--delay); pointer-events: none; }
+
+        /* --- Order Button Styles --- */
+        :root { --primary: #275EFE; --primary-light: #7699FF; --dark: #1C212E; --grey-dark: #3F4656; --grey: #6C7486; --grey-light: #CDD9ED; --white: #FFF; --green: #16BF78; --sand: #DCB773; --sand-light: #EDD9A9; }
+        .order-btn { -webkit-appearance: none; appearance: none; border: 0; background: #1C212E; position: relative; height: 63px; width: 240px; padding: 0; outline: none; cursor: pointer; border-radius: 32px; -webkit-mask-image: -webkit-radial-gradient(white, black); -webkit-tap-highlight-color: transparent; overflow: hidden; transition: transform 0.3s ease; }
+        .order-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .order-btn span { --o: 1; position: absolute; left: 0; right: 0; text-align: center; top: 19px; line-height: 24px; color: #FFF; font-size: 16px; font-weight: 500; opacity: var(--o); transition: opacity 0.3s ease; }
+        .order-btn span.default { transition-delay: 0.3s; }
+        .order-btn span.success { --offset: 16px; --o: 0; }
+        .order-btn span.success svg { width: 12px; height: 10px; display: inline-block; vertical-align: top; fill: none; margin: 7px 0 0 4px; stroke: #16BF78; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16px; stroke-dashoffset: var(--offset); transition: stroke-dashoffset 0.3s ease; }
+        .order-btn:active:not(:disabled) { transform: scale(0.96); }
+        .order-btn .lines { opacity: 0; position: absolute; height: 3px; background: #FFF; border-radius: 2px; width: 6px; top: 30px; left: 100%; box-shadow: 15px 0 0 #FFF, 30px 0 0 #FFF, 45px 0 0 #FFF, 60px 0 0 #FFF, 75px 0 0 #FFF, 90px 0 0 #FFF, 105px 0 0 #FFF, 120px 0 0 #FFF, 135px 0 0 #FFF, 150px 0 0 #FFF, 165px 0 0 #FFF, 180px 0 0 #FFF, 195px 0 0 #FFF, 210px 0 0 #FFF, 225px 0 0 #FFF, 240px 0 0 #FFF, 255px 0 0 #FFF, 270px 0 0 #FFF, 285px 0 0 #FFF, 300px 0 0 #FFF, 315px 0 0 #FFF, 330px 0 0 #FFF; }
+        .order-btn .back, .order-btn .box { --start: #FFF; --stop: #CDD9ED; border-radius: 2px; background: linear-gradient(var(--start), var(--stop)); position: absolute; }
+        .order-btn .truck { width: 60px; height: 41px; left: 100%; z-index: 1; top: 11px; position: absolute; transform: translateX(24px); }
+        .order-btn .truck:before, .order-btn .truck:after { --r: -90deg; content: ""; height: 2px; width: 20px; right: 58px; position: absolute; display: block; background: #FFF; border-radius: 1px; transform-origin: 100% 50%; transform: rotate(var(--r)); }
+        .order-btn .truck:before { top: 4px; }
+        .order-btn .truck:after { --r: 90deg; bottom: 4px; }
+        .order-btn .truck .back { left: 0; top: 0; width: 60px; height: 41px; z-index: 1; }
+        .order-btn .truck .front { overflow: hidden; position: absolute; border-radius: 2px 9px 9px 2px; width: 26px; height: 41px; left: 60px; }
+        .order-btn .truck .front:before, .order-btn .truck .front:after { content: ""; position: absolute; display: block; }
+        .order-btn .truck .front:before { height: 13px; width: 2px; left: 0; top: 14px; background: linear-gradient(#6C7486, #3F4656); }
+        .order-btn .truck .front:after { border-radius: 2px 9px 9px 2px; background: #275EFE; width: 24px; height: 41px; right: 0; }
+        .order-btn .truck .front .window { overflow: hidden; border-radius: 2px 8px 8px 2px; background: #7699FF; transform: perspective(4px) rotateY(3deg); width: 22px; height: 41px; position: absolute; left: 2px; top: 0; z-index: 1; transform-origin: 0 50%; }
+        .order-btn .truck .front .window:before, .order-btn .truck .front .window:after { content: ""; position: absolute; right: 0; }
+        .order-btn .truck .front .window:before { top: 0; bottom: 0; width: 14px; background: #1C212E; }
+        .order-btn .truck .front .window:after { width: 14px; top: 7px; height: 4px; position: absolute; background: rgba(255, 255, 255, 0.14); transform: skewY(14deg); box-shadow: 0 7px 0 rgba(255, 255, 255, 0.14); }
+        .order-btn .truck .light { width: 3px; height: 8px; left: 83px; transform-origin: 100% 50%; position: absolute; border-radius: 2px; transform: scaleX(0.8); background: #f0dc5f; }
+        .order-btn .truck .light:before { content: ""; height: 4px; width: 7px; opacity: 0; transform: perspective(2px) rotateY(-15deg) scaleX(0.94); position: absolute; transform-origin: 0 50%; left: 3px; top: 50%; margin-top: -2px; background: linear-gradient(90deg, #f0dc5f, rgba(240, 220, 95, 0.7), rgba(240, 220, 95, 0)); }
+        .order-btn .truck .light.top { top: 4px; }
+        .order-btn .truck .light.bottom { bottom: 4px; }
+        .order-btn .box { --start: #EDD9A9; --stop: #DCB773; width: 21px; height: 21px; right: 100%; top: 21px; }
+        .order-btn .box:before, .order-btn .box:after { content: ""; top: 10px; position: absolute; left: 0; right: 0; }
+        .order-btn .box:before { height: 3px; margin-top: -1px; background: rgba(0, 0, 0, 0.1); }
+        .order-btn .box:after { height: 1px; background: rgba(0, 0, 0, 0.15); }
+        .order-btn.animate .default { --o: 0; transition-delay: 0s; }
+        .order-btn.animate .success { --offset: 0; --o: 1; transition-delay: 7s; }
+        .order-btn.animate .success svg { transition-delay: 7.3s; }
+        .order-btn.animate .truck { animation: truck 10s ease forwards; }
+        .order-btn.animate .truck:before { animation: door1 2.4s ease forwards 0.3s; }
+        .order-btn.animate .truck:after { animation: door2 2.4s ease forwards 0.6s; }
+        .order-btn.animate .truck .light:before, .order-btn.animate .truck .light:after { animation: light 10s ease forwards; }
+        .order-btn.animate .box { animation: box 10s ease forwards; }
+        .order-btn.animate .lines { animation: lines 10s ease forwards; }
+        @keyframes truck { 10%, 30% { transform: translateX(-164px); } 40% { transform: translateX(-104px); } 60% { transform: translateX(-224px); } 75%, 100% { transform: translateX(24px); } }
+        @keyframes lines { 0%, 30% { opacity: 0; transform: scaleY(0.7) translateX(0); } 35%, 65% { opacity: 1; } 70% { opacity: 0; } 100% { transform: scaleY(0.7) translateX(-400px); } }
+        @keyframes light { 0%, 30% { opacity: 0; transform: perspective(2px) rotateY(-15deg) scaleX(0.88); } 40%, 100% { opacity: 1; transform: perspective(2px) rotateY(-15deg) scaleX(0.94); } }
+        @keyframes door1 { 30%, 50% { transform: rotate(32deg); } }
+        @keyframes door2 { 30%, 50% { transform: rotate(-32deg); } }
+        @keyframes box { 8%, 10% { transform: translateX(40px); opacity: 1; } 25% { transform: translateX(112px); opacity: 1; } 26% { transform: translateX(112px); opacity: 0; } 27%, 100% { transform: translateX(0px); opacity: 0; } }
+    </style>
+    
+    <!-- FIREBASE IMPORTMAP -->
+    
+</head>
+<body>
+    <div id="root"></div>
+
+    
+</body>
+</html>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+tailwind.config = {
+          darkMode: 'class',
+          theme: {
+            extend: {
+              fontFamily: {
+                 sans: ['Outfit', 'sans-serif'],
+              }
+            }
+          }
+        }
+
+{
+          "imports": {
+            "react": "https://esm.sh/react@18.2.0",
+            "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+            "firebase/app": "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js",
+            "firebase/auth": "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js",
+            "firebase/firestore": "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js",
+            "firebase/storage": "https://www.gstatic.com/firebasejs/9.23.0/firebase-storage.js"
+          }
+        }
+
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+        import ReactDOM from 'react-dom/client';
+        
+        // --- FIREBASE CONFIGURATION & INITIALIZATION ---
+        import { initializeApp } from "firebase/app";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, updatePassword as updateFirebasePassword, deleteUser } from "firebase/auth";
+        import { getFirestore, collection, getDocs, doc, setDoc, addDoc, updateDoc, getDoc, serverTimestamp } from "firebase/firestore";
+
+        // IMPORTANT: Replace this with your own Firebase Config from the console
+        const firebaseConfig = {
+  apiKey: "AIzaSyCThUyIhJRvFavNeuoiAi0mELb2-fKohSE",
+  authDomain: "quicke-commerce.firebaseapp.com",
+  databaseURL: "https://quicke-commerce-default-rtdb.firebaseio.com",
+  projectId: "quicke-commerce",
+  storageBucket: "quicke-commerce.firebasestorage.app",
+  messagingSenderId: "458373799389",
+  appId: "1:458373799389:web:eccdaa1c9f130a8b24aa34"
+};
+
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // --- UTILS ---
+        const getDeviceDetails = () => {
+            const ua = navigator.userAgent;
+            let os = "Unknown OS";
+            if (ua.indexOf("Win") !== -1) os = "Windows";
+            if (ua.indexOf("Mac") !== -1) os = "macOS";
+            if (ua.indexOf("Linux") !== -1) os = "Linux";
+            if (ua.indexOf("Android") !== -1) os = "Android";
+            if (ua.indexOf("like Mac") !== -1) os = "iOS";
+            
+            let browser = "Unknown Browser";
+            if (ua.indexOf("Chrome") > -1 && ua.indexOf("Safari") > -1 && ua.indexOf("Edg") === -1) browser = "Chrome";
+            else if (ua.indexOf("Firefox") > -1) browser = "Firefox";
+            else if (ua.indexOf("Safari") > -1 && ua.indexOf("Chrome") === -1) browser = "Safari";
+            else if (ua.indexOf("Edg") > -1) browser = "Edge";
+
+            const now = new Date();
+            const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+            const date = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+
+            return { os, browser, lastSeen: `${date} at ${time}` };
+        };
+
+        // --- CONSTANTS ---
+        // We will use this to Seed your database if it's empty
+        const MOCK_PRODUCTS_SEED = [
+          { id: '1', name: 'Apple AirPods Pro 2nd gen', description: 'Apple AirPods Pro (2nd gen) with M...', longDescription: 'Apple AirPods Pro (2nd Gen) with MagSafe Case (USB-C) provide excellent sound, active noise cancellation, and a comfortable fit. The USB-C case ensures quick charging, and they pair seamlessly with Apple devices for an effortless audio experience.', price: 24900, originalPrice: 29900, rating: 4.5, imageUrl: 'https://m.media-amazon.com/images/I/61sRKTAfrhL._SX569_.jpg',
+           gallery: ['https://m.media-amazon.com/images/I/51emillNpWL._SX569_.jpg', 'https://m.media-amazon.com/images/I/5121OBX4JIL._SX569_.jpg', 'https://m.media-amazon.com/images/I/51aHwMRyg7L._SX569_.jpg'], specs: { brand: 'Generic', color: 'Multi', category: 'Earphone' },
+           reviews: [
+             { id: 1, userName: "John Doe", rating: 5, comment: "Amazing sound quality and noise cancellation!", date: "2023-10-15" }
+           ]
+          },
+          { id: '2', name: 'Canon EOS R5', description: 'The Canon EOS R5 is a game-chan...', longDescription: 'The Canon EOS R5 is a game-changing full-frame mirrorless camera, boasting a 45MP CMOS sensor, 8K video recording, and advanced Dual Pixel CMOS AF II.', price: 335990, rating: 4.8, imageUrl: 'https://m.media-amazon.com/images/I/51VJY3OFEBL._SX300_SY300_QL70_FMwebp_.jpg', 
+           gallery: ['https://m.media-amazon.com/images/I/51VJY3OFEBL._SX300_SY300_QL70_FMwebp_.jpg', 'https://m.media-amazon.com/images/I/71fESxcNJLL._SX450_.jpg' , 'https://m.media-amazon.com/images/I/61d3xeLiwxL._SX679_.jpg' , 'https://m.media-amazon.com/images/I/71WyvqHG27L._SX679_.jpg'], specs: { brand: 'Canon', color: 'Black', category: 'Camera' },
+           reviews: []
+          },
+          { id: '3', name: 'PlayStation 5', description: 'The PlayStation 5 takes gaming to t...', longDescription: 'Experience lightning-fast loading with an ultra-high-speed SSD, deeper immersion with support for haptic feedback, adaptive triggers, and 3D Audio.', price: 54990, rating: 4.9, imageUrl: 'https://quickcart.greatstack.in/_next/static/media/header_playstation_image.f40d654c.png', 
+           gallery: ['https://m.media-amazon.com/images/I/719sr21VHxL._SX679_.jpg','https://m.media-amazon.com/images/I/71-UWlkOzxL._SX679_.jpg','https://m.media-amazon.com/images/I/71YxOBqn+ZL._SX679_.jpg'], specs: { brand: 'Sony', color: 'White', category: 'Gaming' },
+           reviews: []
+          },
+          { id: '4', name: 'Samsung Galaxy S23', description: 'The Samsung Galaxy S23 offers an...', longDescription: 'The Samsung Galaxy S23 features a stunning Dynamic AMOLED 2X display and a pro-grade camera system to capture life\'s moments in breathtaking detail.', price: 74999, rating: 4.6, imageUrl: 'https://m.media-amazon.com/images/I/71RnJXDexML._SX569_.jpg', 
+           gallery: ['https://m.media-amazon.com/images/I/71RnJXDexML._SX569_.jpg','https://m.media-amazon.com/images/I/61JW7tAxBML._SX569_.jpg','https://m.media-amazon.com/images/I/71Tas55dVKL._SX569_.jpg','https://m.media-amazon.com/images/I/6168dvBwOdL._SX569_.jpg'], specs: { brand: 'Samsung', color: 'Phantom Black', category: 'Smartphone' },
+           reviews: []
+          },
+          { id: '5', name: 'ASUS ROG Zephyrus G16', description: 'The ASUS ROG Zephyrus G16 gamin...', longDescription: 'The ASUS ROG Zephyrus G16 is a powerhouse gaming laptop that blends performance and portability, featuring the latest Intel Core processor and NVIDIA GeForce RTX graphics.', price: 189990, rating: 4.7, imageUrl: 'https://m.media-amazon.com/images/I/41m4ehdXGAL._SY300_SX300_QL70_FMwebp_.jpg', 
+           gallery: ['https://m.media-amazon.com/images/I/81Kh0zzEQtL._SX569_.jpg','https://m.media-amazon.com/images/I/81n7juJr-rL._SX569_.jpg','https://m.media-amazon.com/images/I/81jsPeTd+rL._SX569_.jpg','https://m.media-amazon.com/images/I/81tOcArigOL._SL1500_.jpg','https://m.media-amazon.com/images/I/81sxOXZAF6L._SL1500_.jpg','https://m.media-amazon.com/images/I/81cBLzpF8jL._SL1500_.jpg'], specs: { brand: 'ASUS', color: 'Eclipse Gray', category: 'Laptop' },
+           reviews: []
+          },
+          { id: '6', name: 'Garmin Venu 2', description: 'Garmin Venu 2 smartwatch ble...', longDescription: 'The Garmin Venu 2 is a GPS smartwatch designed to help you live healthier. It features advanced health monitoring and fitness features on a bright AMOLED display.', price: 34990, rating: 4.5, imageUrl: 'https://m.media-amazon.com/images/I/61r9rN086yS._SX679_.jpg', 
+           gallery: ['https://m.media-amazon.com/images/I/61r9rN086yS._SX679_.jpg','https://m.media-amazon.com/images/I/61pnIeZEoSS._SY879_.jpg','https://m.media-amazon.com/images/I/61EmkCJ05dS._SX679_.jpg','https://m.media-amazon.com/images/I/71seDeiM9bS._SX679_.jpg'], specs: { brand: 'Garmin', color: 'Black', category: 'Smartwatch' },
+           reviews: []
+          },
+          { id: '7', name: 'Sony WF-1000XM5', description: 'Sony WF-1000XM5 true wireless ea...', longDescription: 'The Sony WF-1000XM5 earbuds offer industry-leading noise cancellation and breathtaking sound quality in a compact, comfortable design.', price: 24990, rating: 4.8, imageUrl: 'https://m.media-amazon.com/images/I/61GJAFdM9pL._SX450_.jpg', 
+           gallery: ['https://m.media-amazon.com/images/I/61BbQ-2SsmL._SL1500_.jpg','https://m.media-amazon.com/images/I/61GJAFdM9pL._SX450_.jpg','https://m.media-amazon.com/images/I/51lgV-3qMLL._SY450_.jpg'], specs: { brand: 'Sony', color: 'Black', category: 'Earphone' },
+           reviews: []
+          }
+        ];
+
+        const oldFeaturedProductsData = [ { title: "Unparalleled Sound", description: "Experience crystal-clear audio with premium headphones.", imageUrl: "https://quickcart.greatstack.in/_next/static/media/girl_with_headphone_image.8cdb8255.png" }, { title: "Stay Connected", description: "Compact and stylish earphones for every occasion.", imageUrl: "https://quickcart.greatstack.in/_next/static/media/girl_with_earphone_image.604badd7.png" }, { title: "Power in Every Pixel", description: "Shop the latest laptops for work, gaming, and more.", imageUrl: "https://quickcart.greatstack.in/_next/static/media/boy_with_laptop_image.19edbd3e.png" } ];
+        const oldHeroSlidesData = [ { id: '1', offer: 'Limited Time Offer 30% Off', title: 'Experience Pure Sound - Your Perfect Headphones Awaits!', imageUrl: 'https://quickcart.greatstack.in/_next/static/media/header_headphone_image.cb07f9d4.png', cta1: 'Buy now', cta2: 'Find more' }, { id: '3', offer: 'Hurry up only few lefts!', title: 'Next-Level Gaming Starts Here – Discover PlayStation 5 Today!', imageUrl: 'https://quickcart.greatstack.in/_next/static/media/header_playstation_image.f40d654c.png', cta1: 'Shop Now', cta2: 'Explore Deals' }, { id: '5', offer: 'Exclusive Deal 40% Off', title: 'Power Meets Elegance - Apple MacBook Pro is Here for you!', imageUrl: 'https://quickcart.greatstack.in/_next/static/media/header_macbook_image.2135a26c.png', cta1: 'Order Now', cta2: 'Learn More' } ];
+
+        // --- HOOKS ---
+        const useProductFilterSort = (initialProducts) => {
+            const [activeCategory, setActiveCategory] = useState('All');
+            const [sortOption, setSortOption] = useState('default');
+            const [priceRange, setPriceRange] = useState({min: '', max: ''});
+            const [searchQuery, setSearchQuery] = useState('');
+            
+            // Only calc categories if products exist
+            const uniqueCategories = useMemo(() => initialProducts ? ['All', ...new Set(initialProducts.map(p => p.specs?.category || 'General'))] : ['All'], [initialProducts]);
+            
+            const displayedProducts = useMemo(() => {
+                if(!initialProducts) return [];
+                let filtered = activeCategory !== 'All' ? initialProducts.filter(p => p.specs?.category === activeCategory) : [...initialProducts];
+                
+                const min = parseFloat(priceRange.min) || 0;
+                const max = parseFloat(priceRange.max) || Infinity;
+                filtered = filtered.filter(p => p.price >= min && p.price <= max);
+
+                if (searchQuery.trim()) {
+                    filtered = filtered.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+                }
+
+                switch (sortOption) {
+                    case 'price-asc': filtered.sort((a, b) => a.price - b.price); break;
+                    case 'price-desc': filtered.sort((a, b) => b.price - a.price); break;
+                    case 'name-asc': filtered.sort((a, b) => a.name.localeCompare(b.name)); break;
+                    case 'name-desc': filtered.sort((a, b) => b.name.localeCompare(a.name)); break;
+                    case 'rating-desc': filtered.sort((a, b) => b.rating - a.rating); break;
+                } 
+                return filtered;
+            }, [initialProducts, activeCategory, sortOption, priceRange, searchQuery]);
+            
+            return { displayedProducts, uniqueCategories, activeCategory, setActiveCategory, sortOption, setSortOption, priceRange, setPriceRange, searchQuery, setSearchQuery };
+        };
+
+        // --- COMPONENTS ---
+        const SearchIcon = ({ c = "w-5 h-5" }) => <svg aria-hidden="true" className={c} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>;
+        const AccountIcon = ({ c = "w-5 h-5" }) => <svg aria-hidden="true" className={c} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>;
+        const ProfileIcon = ({ c = "w-8 h-8", src = null }) => src ? <img src={src} className={`${c} rounded-full object-cover`} alt="Profile" /> : <svg aria-hidden="true" className={c} viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#8b5cf6" /><path d="M16 17.3c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="white" /></svg>;
+        const CartIcon = ({ c = "w-6 h-6" }) => <svg aria-hidden="true" className={c} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>;
+        const HeartIcon = ({ c = "w-6 h-6", f = false }) => f ? <svg aria-hidden="true" className={`${c} text-red-500`} fill="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" /></svg> : <svg aria-hidden="true" className={c} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z" /></svg>;
+        const StarIcon = ({ c = "w-5 h-5", f = true }) => <svg aria-hidden="true" className={`${c} ${f?"text-orange-500":"text-gray-300"}`} fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>;
+        const ExternalLinkIcon = ({ c = "w-4 h-4" }) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-4.5 0V6.375c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125-1.125h-4.5A1.125 1.125 0 0 1 13.5 10.5Z" /></svg>;
+        const PlusIcon = ({ c = "w-5 h-5" }) => <svg aria-hidden="true" className={c} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>;
+        const MinusIcon = ({ c = "w-5 h-5" }) => <svg aria-hidden="true" className={c} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M18 12H6" /></svg>;
+        const TrashIcon = ({ c = "w-5 h-5" }) => <svg aria-hidden="true" className={c} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>;
+        const GearIcon = ({ c = "w-5 h-5" }) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.242 1.411l-1.086.955a.996.996 0 000 1.616l1.086.955a1.125 1.125 0 01.242 1.411l-1.296-2.247a1.125 1.125 0 01-1.37.49l-1.217.456a1.125 1.125 0 00-1.075.124c-.073.044-.146.087-.22.127a1.125 1.125 0 00-.645.87l-.213 1.281c-.09.543-.56.94-1.11.94h-2.593c-.55 0-1.02-.398-1.11-.94l-.213-1.281a1.125 1.125 0 00-.645-.87c-.074-.04-.147-.083-.22-.127a1.125 1.125 0 00-1.075-.124l-1.217.456a1.125 1.125 0 01-1.37-.49l-1.296-2.247a1.125 1.125 0 01.242-1.411l1.086-.955a.996.996 0 000-1.616l-1.086-.955a1.125 1.125 0 01-.242-1.411l1.296-2.247a1.125 1.125 0 011.37-.49l1.217.456a1.125 1.125 0 001.075-.124c.073-.044.146.087.22-.127.332-.183.582-.495.645-.87l.213-1.281z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>;
+        const ShoppingBagIcon = ({ c = "w-5 h-5" }) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.658-.463 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>;
+        const ShoppingBagXIcon = ({ c = "w-6 h-6" }) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.658-.463 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" /><path strokeLinecap="round" strokeLinejoin="round" d="M9.75 21v-8m0 0l4.5 4.5m-4.5-4.5l4.5-4.5" /></svg>;
+        const SignOutIcon = ({ c = "w-5 h-5" }) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" /></svg>;
+        const SpinnerIcon = ({ c = "w-6 h-6" }) => <svg aria-hidden="true" className={`${c} animate-spin text-orange-500`} fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" /></svg>;
+        const ErrorIcon = ({ c = "w-12 h-12" }) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>;
+        const ChevronUpIcon = ({ c = "w-6 h-6" }) => <svg aria-hidden="true" className={c} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 15l7-7 7 7" /></svg>;
+        const ChevronRightIcon = ({ c = 'w-5 h-5' }) => <svg aria-hidden="true" className={c} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>;
+        const UserCircleIcon = ({c="w-5 h-5"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>;
+        const ShieldCheckIcon = ({c="w-5 h-5"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.286Zm0 13.036h.008v.008h-.008v-.008Z" /></svg>;
+        const CloseIcon = ({c="w-6 h-6"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>;
+        const DesktopComputerIcon = ({c="w-6 h-6"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-1.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" /></svg>;
+        const ArrowLeftIcon = ({c="w-5 h-5"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" /></svg>;
+        const MenuIcon = ({c="w-6 h-6"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>;
+        const ChatBubbleIcon = ({c="w-5 h-5"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" /></svg>;
+        const SunIcon = ({c="w-5 h-5"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg>;
+        const MoonIcon = ({c="w-5 h-5"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg>;
+
+        const Toast = ({ message, type, onClose }) => {
+            useEffect(() => { const timer = setTimeout(onClose, 3000); return () => clearTimeout(timer); }, [onClose]);
+            return (
+                <div role="alert" className={`fixed bottom-5 right-5 ${type === 'success' ? 'bg-green-500' : 'bg-red-500'} text-white py-2 px-4 rounded-md shadow-lg z-50`}>
+                    {message}
+                </div>
+            );
+        };
+
+        const Modal = ({ title, children, onClose }) => (
+            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={onClose}>
+                <div className="bg-white rounded-lg shadow-xl w-full max-w-md" onClick={(e) => e.stopPropagation()}>
+                    <div className="flex justify-between items-center p-4 border-b">
+                        <h3 id="modal-title" className="text-lg font-semibold">{title}</h3>
+                        <button onClick={onClose} aria-label="Close modal"><CloseIcon c="w-5 h-5" /></button>
+                    </div>
+                    {children}
+                </div>
+            </div>
+        );
+
+        // Updated for Firebase compatibility
+        const UpdateProfileModal = ({ user, onClose, onSave, showToast }) => {
+            const [name, setName] = useState(user.name);
+            const [profilePicture, setProfilePicture] = useState(user.profilePicture);
+
+            const handleSave = () => { onSave({ name, profilePicture }); onClose(); }; // onSave is now updateUserProfile
+            
+            // Note: Uploading files properly requires Firebase Storage references. 
+            // For this snippet we use a base64 string or keep it as URL text input to be safe for a single file demo.
+            const handleFileChange = (e) => { 
+                const file = e.target.files?.[0]; 
+                if (file) { 
+                    const reader = new FileReader(); 
+                    reader.onloadend = () => setProfilePicture(reader.result); 
+                    reader.readAsDataURL(file); 
+                } 
+            };
+
+            return (
+                <Modal title="Update profile" onClose={onClose}>
+                    <div className="p-6 space-y-4">
+                        <div className="flex flex-col items-center gap-4">
+                            <ProfileIcon c="w-24 h-24" src={profilePicture} />
+                            <input type="file" aria-label="Upload profile picture" accept="image/*" onChange={handleFileChange} className="text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100" />
+                        </div>
+                        <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Full Name" aria-label="Full Name" className="w-full p-2 border rounded" />
+                        <button onClick={handleSave} className="w-full py-2 bg-orange-600 text-white rounded">Save Changes</button>
+                    </div>
+                </Modal>
+            );
+        };
+
+        const UpdatePasswordModal = ({ onClose, showToast }) => {
+            const [showPasswords, setShowPasswords] = useState(false);
+            const handleSave = () => { showToast('Password updated successfully! (Function not connected for demo)'); onClose(); };
+            return (
+                <Modal title="Update password" onClose={onClose}>
+                    <div className="p-6 space-y-4">
+                        <input type={showPasswords ? 'text' : 'password'} placeholder="New password" aria-label="New password" className="w-full p-2 border rounded" />
+                        <input type={showPasswords ? 'text' : 'password'} placeholder="Confirm new password" aria-label="Confirm new password" className="w-full p-2 border rounded" />
+                        <div className="flex items-center">
+                            <input type="checkbox" id="showpass" checked={showPasswords} onChange={(e) => setShowPasswords(e.target.checked)} className="h-4 w-4 rounded" />
+                            <label htmlFor="showpass" className="ml-2 text-sm text-gray-600">Show passwords</label>
+                        </div>
+                        <button onClick={handleSave} className="w-full py-2 bg-orange-600 text-white rounded">Update Password</button>
+                    </div>
+                </Modal>
+            );
+        };
+
+        const DeleteAccountModal = ({ onClose, onDelete }) => {
+            const [confirmation, setConfirmation] = useState('');
+            const requiredText = 'delete my account';
+            const isConfirmed = confirmation === requiredText;
+
+            return (
+                <Modal title="Delete Account" onClose={onClose}>
+                    <div className="p-6">
+                        <div className="bg-red-50 text-red-700 p-4 rounded-md text-sm mb-6">
+                            Warning: This action is permanent.
+                        </div>
+                        
+                        <div className="mb-6">
+                            <label className="block text-sm text-gray-700 mb-2">
+                                Type <span className="font-bold select-all">{requiredText}</span> to confirm:
+                            </label>
+                            <input type="text" value={confirmation} onChange={(e) => setConfirmation(e.target.value)} placeholder={requiredText} className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-red-500 outline-none" />
+                        </div>
+
+                        <div className="flex justify-end gap-4">
+                            <button onClick={onClose} className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-md font-medium transition-colors">Cancel</button>
+                            <button onClick={onDelete} disabled={!isConfirmed} className={`px-4 py-2 text-white rounded-md font-medium transition-colors ${isConfirmed ? 'bg-red-600 hover:bg-red-700' : 'bg-red-300 cursor-not-allowed'}`}>Delete Account</button>
+                        </div>
+                    </div>
+                </Modal>
+            );
+        };
+
+        // ... [SlideButton and OrderButton CSS/Code components remain unchanged]
+        const SlideButton = ({ onClick, initialLabel = 'Slide to Buy', successLabel = 'Order Successful' }) => {
+            const buttonRef = useRef(null);
+            const swipeBtnRef = useRef(null);
+            const [isDragging, setIsDragging] = useState(false);
+            const dragStartX = useRef(0);
+            const [swiped, setSwiped] = useState(false);
+
+            useEffect(() => {
+                if (!isDragging) return;
+                const handleMouseMove = (e) => processMove(e.clientX);
+                const handleTouchMove = (e) => processMove(e.touches[0].clientX);
+                const processMove = (clientX) => {
+                    if (!buttonRef.current || !swipeBtnRef.current) return;
+                    const button = buttonRef.current;
+                    const swipeBtn = swipeBtnRef.current;
+                    const paddingInline = 5; 
+                    const minX = 0;
+                    const maxX = button.offsetWidth - swipeBtn.offsetWidth - (paddingInline * 2);
+                    const dx = Math.min(Math.max(clientX - dragStartX.current, minX), maxX);
+                    button.style.setProperty("--swiped-blur", (dx / maxX).toString());
+                    swipeBtn.style.transform = `translateX(${dx}px)`;
+                };
+                const handleUp = (e) => {
+                    setIsDragging(false);
+                    if (!buttonRef.current || !swipeBtnRef.current) return;
+                    const button = buttonRef.current;
+                    const swipeBtn = swipeBtnRef.current;
+                    const paddingInline = 5;
+                    const maxX = button.offsetWidth - swipeBtn.offsetWidth - (paddingInline * 2);
+                    const transform = window.getComputedStyle(swipeBtn).transform;
+                    const matrix = new DOMMatrix(transform);
+                    const currentX = matrix.m41;
+
+                    if (currentX >= maxX - 5) {
+                        swipeBtn.style.transition = 'transform 0.3s ease';
+                        swipeBtn.style.transform = `translateX(${maxX}px)`;
+                        button.style.setProperty("--swiped", "1");
+                        setSwiped(true);
+                        onClick();
+                        setTimeout(() => {
+                            setSwiped(false);
+                            button.style.setProperty("--swiped", "0");
+                            button.style.setProperty("--swiped-blur", "0");
+                            swipeBtn.style.transform = `translateX(0)`;
+                            swipeBtn.style.transition = ''; 
+                        }, 3000);
+                    } else {
+                        swipeBtn.style.transition = 'transform 0.3s ease';
+                        swipeBtn.style.transform = `translateX(0)`;
+                        button.style.setProperty("--swiped-blur", "0");
+                        setTimeout(() => { if (swipeBtnRef.current) swipeBtnRef.current.style.transition = ''; }, 300);
+                    }
+                };
+                window.addEventListener('mousemove', handleMouseMove);
+                window.addEventListener('mouseup', handleUp);
+                window.addEventListener('touchmove', handleTouchMove);
+                window.addEventListener('touchend', handleUp);
+                return () => {
+                    window.removeEventListener('mousemove', handleMouseMove);
+                    window.removeEventListener('mouseup', handleUp);
+                    window.removeEventListener('touchmove', handleTouchMove);
+                    window.removeEventListener('touchend', handleUp);
+                };
+            }, [isDragging, onClick]);
+
+            const handleDown = (clientX) => {
+                if (swiped) return;
+                setIsDragging(true);
+                dragStartX.current = clientX;
+                if (swipeBtnRef.current) swipeBtnRef.current.style.transition = 'none';
+            };
+
+            return (
+                <div className="w-full">
+                    <div className="slide-btn-container">
+                        <button ref={buttonRef} className="slide-btn" data-label={initialLabel} data-success={successLabel}>
+                            <div className="inner">
+                                <span ref={swipeBtnRef} className="knob" onMouseDown={(e) => handleDown(e.clientX)} onTouchStart={(e) => handleDown(e.touches[0].clientX)}>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6L15 12L9 18"></path></svg>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: '-8px' }}><path d="M9 6L15 12L9 18"></path></svg>
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            );
+        };
+
+        const OrderButton = ({ onClick, disabled }) => {
+            const [animate, setAnimate] = useState(false);
+            const handleClick = () => { if (!animate && !disabled) { setAnimate(true); onClick(); setTimeout(() => { setAnimate(false); }, 10000); } };
+            return (
+                <div className="flex justify-center w-full">
+                    <button className={`order-btn ${animate ? 'animate' : ''}`} onClick={handleClick} disabled={disabled}>
+                        <span className="default">Complete Order</span>
+                        <span className="success">Order Placed <svg viewBox="0 0 12 10"><polyline points="1.5 6 4.5 9 10.5 1"></polyline></svg></span>
+                        <div className="box"></div>
+                        <div className="truck"><div className="back"></div><div className="front"><div className="window"></div></div><div className="light top"></div><div className="light bottom"></div></div>
+                        <div className="lines"></div>
+                    </button>
+                </div>
+            );
+        };
+        // ... [End of button components]
+
+        const HighlightedText = ({ text, highlight }) => {
+            if (!highlight || highlight.trim().length < 2) return <>{text}</>;
+            const parts = text.split(new RegExp(`(${highlight})`, 'gi'));
+            return <span>{parts.map((part, i) => part.toLowerCase() === highlight.toLowerCase() ? <span key={i} className="bg-yellow-200 dark:bg-yellow-600 dark:text-white text-gray-900 rounded px-0.5">{part}</span> : part)}</span>;
+        };
+
+        const ProductCard = ({ product, onProductSelect, onToggleWishlist, wishlist, onQuickView, highlight }) => {
+            const isInWishlist = wishlist.some(item => item.id === product.id);
+            // Defaulting imageUrl to placeholder if missing
+            const imgUrl = product.imageUrl || 'https://via.placeholder.com/300?text=No+Image';
+            
+            return (
+                <div className="bg-white dark:bg-gray-800 group text-left relative flex flex-col h-full rounded-lg transition-colors duration-200">
+                    <div className="relative bg-gray-100 dark:bg-gray-700 p-4 rounded-lg flex items-center justify-center aspect-square overflow-hidden mb-4 group transition-colors duration-200">
+                        <button onClick={() => onProductSelect(product)} className="w-full h-full flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-orange-500 rounded-lg transition-transform duration-300 group-hover:scale-105" aria-label={`View details for ${product.name}`}><img src={imgUrl} alt="" className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal" /></button>
+                        <button onClick={(e) => { e.stopPropagation(); onToggleWishlist(product); }} aria-label={isInWishlist ? "Remove from wishlist" : "Add to wishlist"} className="absolute top-3 right-3 bg-white dark:bg-gray-800 w-8 h-8 rounded-full flex items-center justify-center z-10 shadow-sm hover:shadow-md transition-shadow focus:outline-none focus:ring-2 focus:ring-orange-500"><HeartIcon c="w-4 h-4" f={isInWishlist} /></button>
+                        {onQuickView && (<div className="absolute inset-0 bg-black/5 dark:bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><button onClick={(e) => { e.stopPropagation(); onQuickView(product); }} className="pointer-events-auto bg-white dark:bg-gray-800 text-gray-900 dark:text-white px-4 py-2 rounded-full shadow-lg font-medium text-sm flex items-center gap-2 hover:bg-orange-600 hover:text-white dark:hover:bg-orange-600 transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300 border border-transparent dark:border-gray-700"><SearchIcon c="w-4 h-4" /> Quick View</button></div>)}
+                    </div>
+                    <div>
+                        <button onClick={() => onProductSelect(product)} className="text-left w-full focus:outline-none focus:underline hover:text-orange-600 dark:hover:text-orange-500 transition-colors"><h3 className="text-gray-800 dark:text-white font-medium text-base truncate"><HighlightedText text={product.name} highlight={highlight} /></h3></button>
+                        <div className="flex items-center mt-2" aria-label={`Rating: ${product.rating} out of 5 stars`}>{[...Array(5)].map((_, i) => <React.Fragment key={i}><StarIcon c="w-4 h-4" f={i < Math.round(product.rating)} /></React.Fragment>)}<span className="text-gray-500 dark:text-gray-400 text-sm ml-2">({product.rating})</span></div>
+                        <p className="text-lg font-bold text-gray-900 dark:text-white mt-2">₹{product.price.toLocaleString('en-IN')}</p>
+                        {highlight && <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 line-clamp-2"><HighlightedText text={product.description} highlight={highlight} /></p>}
+                    </div>
+                </div>
+            );
+        };
+
+        const NavLink = ({ page, children, onNavigate, setDrawerOpen }) => (
+            <button onClick={() => { onNavigate(page); setDrawerOpen(false); }} className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white py-2">{children}</button>
+        );
+
+        const Header = ({ onNavigate, cartItemsCount, user, onSignOut, toggleTheme, isDarkMode }) => {
+            const [isProfileOpen, setIsProfileOpen] = useState(false);
+            const [isDrawerOpen, setDrawerOpen] = useState(false);
+            const profileRef = useRef(null);
+
+            useEffect(() => {
+                const handleClickOutside = (event) => { if (profileRef.current && !profileRef.current.contains(event.target)) setIsProfileOpen(false); };
+                document.addEventListener('mousedown', handleClickOutside);
+                return () => document.removeEventListener('mousedown', handleClickOutside);
+            }, []);
+
+            const handleDropdownClick = (page) => { onNavigate(page); setIsProfileOpen(false); };
+
+            return (
+                <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-40 transition-colors duration-200">
+                    <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex items-center justify-between h-20">
+                            <button onClick={() => onNavigate('home')} className="flex-shrink-0" aria-label="Go to Home"><img src="https://quickcart.greatstack.in/_next/static/media/logo.83ad3901.svg" alt="QuickCart Logo" className="w-32" /></button>
+                            <nav className="hidden md:flex items-center space-x-8" aria-label="Main Navigation">
+                                <NavLink page="home" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Home</NavLink>
+                                <NavLink page="shop" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Shop</NavLink>
+                                <NavLink page="about" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>About Us</NavLink>
+                                <NavLink page="contact" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Contact</NavLink>
+                            </nav>
+                            <div className="flex items-center space-x-4">
+                                <button onClick={toggleTheme} className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white" aria-label="Toggle Dark Mode">{isDarkMode ? <SunIcon /> : <MoonIcon />}</button>
+                                <button onClick={() => onNavigate('search')} className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white" aria-label="Search"><SearchIcon /></button>
+                                {user ? (
+                                    <div className="relative" ref={profileRef}>
+                                        <button onClick={() => setIsProfileOpen(p => !p)} aria-expanded={isProfileOpen} aria-haspopup="true" className="flex items-center gap-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"><AccountIcon /><span className="hidden sm:block">Account</span></button>
+                                        {isProfileOpen && (
+                                            <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-gray-800 rounded-lg shadow-xl z-50 border border-gray-100 dark:border-gray-700" role="menu">
+                                                <div className="flex items-center gap-3 px-4 py-3 border-b dark:border-gray-700"><ProfileIcon c="w-10 h-10" src={user.profilePicture} /><p className="text-sm font-medium text-gray-800 dark:text-white truncate">{user.email}</p></div>
+                                                <div className="py-1">
+                                                    <button onClick={() => handleDropdownClick('account')} className="w-full text-left flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700" role="menuitem"><GearIcon c="w-5 h-5 mr-3 text-gray-500" />Manage account</button>
+                                                    <button onClick={() => handleDropdownClick('orders')} className="w-full text-left flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700" role="menuitem"><ShoppingBagIcon c="w-5 h-5 mr-3 text-gray-500" />My Orders</button>
+                                                </div>
+                                                <div className="border-t dark:border-gray-700"></div>
+                                                <div className="py-1"><button onClick={() => { onSignOut(); setIsProfileOpen(false); }} className="w-full text-left flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700" role="menuitem"><SignOutIcon c="w-5 h-5 mr-3 text-gray-500" />Sign out</button></div>
+                                            </div>
+                                        )}
+                                    </div>
+                                ) : (
+                                    <button onClick={() => onNavigate('login')} className="px-6 py-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full font-medium hover:bg-black dark:hover:bg-gray-200 transition-colors text-sm shadow-sm">Sign In</button>
+                                )}
+                            </div>
+                            <button onClick={() => onNavigate('cart')} className="relative text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white" aria-label="Cart"><CartIcon c="w-6 h-6" />{cartItemsCount > 0 && <span className="absolute -top-2 -right-2 bg-orange-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">{cartItemsCount}</span>}</button>
+                            <button onClick={() => setDrawerOpen(true)} className="md:hidden text-gray-600 dark:text-gray-300" aria-label="Open menu"><MenuIcon /></button>
+                        </div>
+                    </div>
+                    {isDrawerOpen && (
+                        <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+                            <div className="fixed inset-0 bg-black bg-opacity-50" onClick={() => setDrawerOpen(false)} aria-hidden="true"></div>
+                            <div className="fixed top-0 left-0 h-full w-64 bg-white dark:bg-gray-900 shadow-lg p-6">
+                                <div className="flex flex-col space-y-4">
+                                    <NavLink page="home" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Home</NavLink>
+                                    <NavLink page="shop" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Shop</NavLink>
+                                    <NavLink page="about" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>About Us</NavLink>
+                                    <NavLink page="contact" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Contact</NavLink>
+                                    <div className="border-t dark:border-gray-700 my-2"></div>
+                                    {user ? (
+                                        <>
+                                            <NavLink page="account" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>My Account</NavLink>
+                                            <NavLink page="orders" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>My Orders</NavLink>
+                                            <NavLink page="wishlist" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>My Wishlist</NavLink>
+                                            <button onClick={() => { onSignOut(); setDrawerOpen(false); }} className="text-left text-red-600 py-2">Sign Out</button>
+                                        </>
+                                    ) : (
+                                        <NavLink page="login" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Sign In</NavLink>
+                                    )}
+                                    <NavLink page="cart" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>My Cart</NavLink>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </header>
+            );
+        };
+
+        // --- PAGES ---
+        const AboutPage = ({ seedDatabase }) => (
+            <main className="max-w-screen-xl mx-auto px-4 my-12">
+                <div className="text-center"><h1 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white">About QuickCart</h1></div>
+                <div className="max-w-3xl mx-auto mt-8 md:mt-12 space-y-6 text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                    <p>Welcome to QuickCart, your number one source for all things electronics. We're dedicated to giving you the very best of gadgets, with a focus on quality, customer service, and uniqueness.</p>
+                    <p>Founded in 2025 by the passionate team at GreatStack.dev, QuickCart has come a long way from its beginnings. When we first started out, our passion for providing the best equipment for fellow tech enthusiasts drove us to do intense research, and gave us the impetus to turn hard work and inspiration into a booming online store. We now serve customers all over the world, and are thrilled to be a part of the fair-trade wing of the electronics industry.</p>
+                    
+                    <div className="mt-12 p-6 bg-orange-100 rounded-xl text-center">
+                        <h3 className="font-bold text-gray-900 mb-2">Development Mode</h3>
+                        <p className="mb-4 text-sm text-gray-700">If your Admin Panel is connected to the same Firebase but is empty, use this to fill products:</p>
+                        <button onClick={seedDatabase} className="bg-orange-600 text-white px-4 py-2 rounded-lg font-bold">Seed Database (Upload Mock Data)</button>
+                    </div>
+                </div>
+            </main>
+        );
+
+        const ContactPage = () => (
+            <main className="max-w-screen-xl mx-auto px-4 my-12">
+                <div className="text-center">
+                    <h1 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white">Contact Us</h1>
+                    <p className="mt-4 text-base md:text-lg text-gray-600 dark:text-gray-400">We'd love to hear from you! Please fill out the form below to get in touch.</p>
+                </div>
+                <form className="max-w-xl mx-auto mt-10 space-y-5">
+                    <div><label htmlFor="name" className="sr-only">Your Name</label><input id="name" type="text" placeholder="Your Name" className="w-full px-5 py-4 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-lg focus:ring-2 focus:ring-orange-500 outline-none transition-shadow" /></div>
+                    <div><label htmlFor="email" className="sr-only">Your Email</label><input id="email" type="email" placeholder="Your Email" className="w-full px-5 py-4 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-lg focus:ring-2 focus:ring-orange-500 outline-none transition-shadow" /></div>
+                    <div><label htmlFor="message" className="sr-only">Your Message</label><textarea id="message" placeholder="Your Message" rows={5} className="w-full px-5 py-4 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-lg focus:ring-2 focus:ring-orange-500 outline-none transition-shadow" /></div>
+                    <button type="submit" className="w-full py-4 bg-orange-600 text-white font-bold rounded-lg hover:bg-orange-700 transition-colors shadow-md">Send Message</button>
+                </form>
+            </main>
+        );
+
+        // ... [Rest of components WishlistPage, SearchPage, Hero, etc. logic is fine]
+        // Keeping components the same but passing down firebase connected props in App.
+
+        const WishlistPage = ({ wishlist, onToggleWishlist, onProductSelect }) => (
+            <main className="max-w-screen-xl mx-auto px-4 my-12">
+                <h1 className="text-3xl md:text-4xl font-bold mb-8 text-center text-gray-900 dark:text-white">My Wishlist</h1>
+                {wishlist.length === 0 ? <div className="text-center py-16 bg-gray-50 dark:bg-gray-800 rounded-xl"><p className="text-gray-500 dark:text-gray-400 text-lg">Your wishlist is currently empty.</p></div> : <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">{wishlist.map(p => <ProductCard key={p.id} product={p} onProductSelect={onProductSelect} onToggleWishlist={onToggleWishlist} wishlist={wishlist} />)}</div>}
+            </main>
+        );
+        
+        const SearchPage = ({ products, onProductSelect, onToggleWishlist, wishlist }) => {
+            const [query, setQuery] = useState('');
+            const searchInputRef = useRef(null);
+            useEffect(() => { searchInputRef.current?.focus(); }, []);
+            
+            const filteredProducts = useMemo(() => {
+                if (query.trim().length < 2) return [];
+                const lowerQuery = query.toLowerCase();
+                // Safe checks for potentially missing fields
+                return products.filter(p => p.name.toLowerCase().includes(lowerQuery) || p.description?.toLowerCase().includes(lowerQuery) || p.longDescription?.toLowerCase().includes(lowerQuery) || Object.values(p.specs || {}).some(s => s.toLowerCase().includes(lowerQuery)));
+            }, [query, products]);
+
+            return (
+                <main className="max-w-screen-xl mx-auto px-4 my-12 min-h-[60vh]">
+                    <div className="relative max-w-2xl mx-auto"><label htmlFor="search-input" className="sr-only">Search</label><input id="search-input" ref={searchInputRef} type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search for products, brands, or categories..." className="w-full p-4 pl-12 text-lg border-2 border-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-white rounded-full focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none shadow-sm transition-all" /><div className="absolute left-4 top-1/2 -translate-y-1/2"><SearchIcon c="w-6 h-6 text-gray-400" /></div></div>
+                    {query.trim().length < 2 ? (
+                        <div className="text-center mt-12">
+                            <h3 className="text-lg font-semibold mb-6 text-gray-900 dark:text-white">Trending Searches</h3>
+                            <div className="flex flex-wrap justify-center gap-3">{['AirPods', 'PlayStation', 'MacBook', 'Camera'].map(term => <button key={term} onClick={() => setQuery(term)} className="px-5 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">{term}</button>)}</div>
+                            <h3 className="text-lg font-semibold mt-16 mb-6 text-gray-900 dark:text-white">Popular Right Now</h3>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">{products.slice(0, 4).map(p => <ProductCard key={p.id} product={p} onProductSelect={onProductSelect} onToggleWishlist={onToggleWishlist} wishlist={wishlist} />)}</div>
+                        </div>
+                    ) : (
+                        <div className="mt-12">{filteredProducts.length > 0 ? <div><p className="text-gray-500 dark:text-gray-400 mb-6">Found {filteredProducts.length} results for "{query}"</p><div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">{filteredProducts.map(p => <ProductCard key={p.id} product={p} onProductSelect={onProductSelect} onToggleWishlist={onToggleWishlist} wishlist={wishlist} highlight={query} />)}</div></div> : <div className="text-center py-16"><p className="text-gray-500 dark:text-gray-400 text-lg">No products found for "{query}".</p></div>}</div>
+                    )}
+                </main>
+            );
+        };
+        
+        const Hero = ({ products, onProductSelect }) => {
+            const [currentSlide, setCurrentSlide] = useState(0);
+            const slideInterval = useRef(null);
+            const nextSlide = useCallback(() => setCurrentSlide(p => (p + 1) % oldHeroSlidesData.length), []);
+
+            useEffect(() => { slideInterval.current = setInterval(nextSlide, 5000); return () => clearInterval(slideInterval.current); }, [nextSlide]);
+            const handleDotClick = (index) => { setCurrentSlide(index); clearInterval(slideInterval.current); slideInterval.current = setInterval(nextSlide, 5000); };
+
+            // Link carousel to actual products from DB if possible, or fallback to mock behavior
+            const getProductForSlide = (slideId) => {
+                 // Trying to match based on the old ID logic
+                 return products.find(p => p.id === slideId) || null;
+            }
+
+            return (
+                <section className="relative mt-4 md:mt-6 overflow-hidden" aria-label="Hero Carousel">
+                    <div className="flex transition-transform duration-700 ease-in-out" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
+                        {oldHeroSlidesData.map((slide) => {
+                            const product = getProductForSlide(slide.id);
+                            return (
+                                <div key={slide.id} className="min-w-full box-border cursor-pointer" onClick={() => product && onProductSelect(product)}>
+                                    <div className="flex flex-col-reverse md:flex-row items-center justify-between bg-[#E6E9F2] dark:bg-gray-800 py-8 md:py-12 md:px-14 px-5 rounded-xl min-h-[400px] md:min-h-[450px] transition-colors duration-200">
+                                        <div className="md:pl-8 mt-8 md:mt-0 text-center md:text-left flex-1">
+                                            <p className="text-orange-600 font-medium pb-2 text-sm md:text-base">{slide.offer}</p>
+                                            <h1 className="max-w-lg text-3xl md:text-5xl font-bold leading-tight text-gray-900 dark:text-white">{slide.title}</h1>
+                                            <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start mt-8 space-y-3 sm:space-y-0 sm:space-x-4">
+                                                <button className="w-full sm:w-auto px-8 py-3 bg-orange-600 rounded-full text-white font-medium hover:bg-orange-700 transition-colors shadow-sm">{slide.cta1}</button>
+                                                <button className="w-full sm:w-auto group flex items-center justify-center gap-2 font-medium text-gray-700 dark:text-gray-200 hover:text-orange-600 dark:hover:text-orange-500 transition-colors py-3">{slide.cta2} <span className="group-hover:translate-x-1 transition-transform">→</span></button>
+                                            </div>
+                                        </div>
+                                        <div className="flex-1 flex justify-center items-center h-48 md:h-auto"><img src={slide.imageUrl} alt={slide.title} className="max-h-full md:max-h-[350px] object-contain drop-shadow-xl" /></div>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                    <div className="flex items-center justify-center gap-2 mt-6">
+                        {oldHeroSlidesData.map((_, index) => <button key={index} aria-label={`Go to slide ${index + 1}`} aria-current={currentSlide === index} onClick={() => handleDotClick(index)} className={`h-2.5 w-2.5 rounded-full transition-colors ${currentSlide === index ? 'bg-orange-600' : 'bg-gray-300 dark:bg-gray-600 hover:bg-gray-400'}`} />)}
+                    </div>
+                </section>
+            );
+        };
+        
+        // PopularProducts, FeaturedProducts, GamingExperience, Subscribe (UI-only) can reuse props or stay static
+        const PopularProducts = ({ products, onProductSelect, onNavigate, onToggleWishlist, wishlist }) => (
+            <section className="pt-12 md:pt-20">
+                <h2 className="text-2xl md:text-3xl font-bold text-left text-gray-900 dark:text-white">Popular products</h2>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6 mt-6 md:mt-8 pb-10">
+                    {products.slice(0, 5).map((p) => <ProductCard key={p.id} product={p} onProductSelect={onProductSelect} onToggleWishlist={onToggleWishlist} wishlist={wishlist} />)}
+                </div>
+                <div className="text-center"><button onClick={() => onNavigate('shop')} className="px-10 py-3 border border-gray-300 dark:border-gray-600 rounded-full text-gray-600 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-gray-400 transition-all">See more products</button></div>
+            </section>
+        );
+
+        const FeaturedProducts = () => (
+             <section className="mt-16 md:mt-24">
+                <div className="flex flex-col items-center mb-10"><p className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Featured Products</p><div className="w-20 h-1 bg-orange-600 mt-3 rounded-full" /></div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    {oldFeaturedProductsData.map((p, i) => (
+                        <div key={i} className="relative group overflow-hidden rounded-2xl shadow-sm">
+                            <img src={p.imageUrl} alt={p.title} className="w-full h-64 sm:h-80 object-cover transform group-hover:scale-105 transition duration-500" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-6 md:p-8 text-white">
+                                <p className="font-bold text-xl md:text-2xl mb-2">{p.title}</p>
+                                <p className="text-sm md:text-base text-gray-200 mb-4 line-clamp-2">{p.description}</p>
+                                <button className="self-start flex items-center gap-2 bg-white/20 hover:bg-white/30 backdrop-blur-sm px-4 py-2 rounded-lg text-sm font-medium transition-colors">Buy now <ExternalLinkIcon c="w-4 h-4" /></button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
+        );
+
+        const GamingExperience = () => (
+             <section className="flex flex-col md:flex-row items-center justify-between md:pl-16 py-10 md:py-0 bg-[#E6E9F2] dark:bg-gray-800 my-16 md:my-24 rounded-2xl overflow-hidden transition-colors duration-200">
+                <img src="https://quickcart.greatstack.in/_next/static/media/jbl_soundbox_image.c02bcfd7.png" alt="jbl soundbox" className="w-48 md:w-64 drop-shadow-lg mb-6 md:mb-0" />
+                <div className="flex flex-col items-center text-center space-y-4 px-6 md:px-0 z-10">
+                    <h2 className="text-2xl md:text-4xl font-bold max-w-sm text-gray-900 dark:text-white leading-tight">Level Up Your Gaming Experience</h2>
+                    <p className="max-w-xs md:max-w-md text-gray-600 dark:text-gray-300">From immersive sound to precise controls—everything you need to win</p>
+                    <button className="group flex items-center gap-2 px-8 py-3 bg-orange-600 rounded-full text-white font-medium hover:bg-orange-700 transition-all shadow-md mt-2">Buy now <span className="group-hover:translate-x-1 transition-transform">→</span></button>
+                </div>
+                <img src="https://quickcart.greatstack.in/_next/static/media/md_controller_image.036005e4.png" alt="controller" className="hidden md:block w-72 lg:w-96 drop-shadow-xl" />
+            </section>
+        );
+
+        const Subscribe = () => {
+             const [email, setEmail] = useState('');
+            const [subscribed, setSubscribed] = useState(false);
+            const handleSubmit = (e) => { e.preventDefault(); if (email.trim()) { setSubscribed(true); setEmail(''); setTimeout(() => setSubscribed(false), 5000); } };
+            return (
+                <section className="my-16 md:my-24 py-8 md:py-12 text-center bg-gray-50 dark:bg-gray-800 rounded-xl transition-colors duration-200">
+                    <h2 className="text-2xl md:text-4xl font-bold text-gray-900 dark:text-white">Subscribe now & get 20% off</h2>
+                    <p className="text-gray-600 dark:text-gray-300 mt-3 mb-8 px-4">Stay updated with our latest offers, new arrivals, and exclusive deals.</p>
+                    {!subscribed ? (
+                        <form onSubmit={handleSubmit} className="max-w-md mx-auto flex flex-col sm:flex-row gap-3 sm:gap-0 px-4">
+                            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter your email id" aria-label="Email address" required className="w-full px-5 py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg sm:rounded-r-none sm:rounded-l-lg focus:ring-2 focus:ring-orange-500 outline-none" />
+                            <button type="submit" className="px-8 py-3 text-white bg-orange-600 rounded-lg sm:rounded-l-none sm:rounded-r-lg hover:bg-orange-700 font-medium transition-colors">Subscribe</button>
+                        </form>
+                    ) : ( <div className="text-green-600 dark:text-green-400 font-medium text-lg animate-fadeIn">Thank you for subscribing! Check your email for the code.</div> )}
+                </section>
+            );
+        };
+        
+        const HomePage = (props) => (
+            <main className="max-w-screen-xl mx-auto px-4 pb-8">
+                <Hero products={props.products} onProductSelect={props.onProductSelect} />
+                <PopularProducts {...props} />
+                <FeaturedProducts />
+                <GamingExperience />
+                <Subscribe />
+            </main>
+        );
+
+        const BuyNowModal = ({ product, onClose, onPlaceOrder }) => {
+            const total = (product.price * 1.02);
+            return (
+                <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
+                    <div className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl relative p-6" onClick={e => e.stopPropagation()}>
+                        <button onClick={onClose} className="absolute top-4 right-4 text-gray-500 hover:text-black"><CloseIcon /></button>
+                        <h2 className="text-xl font-bold text-gray-900 mb-6">Express Checkout</h2>
+                        <div className="flex gap-4 mb-6 border-b pb-6"><div className="w-20 h-20 bg-gray-100 rounded-lg p-2 border border-gray-200"><img src={product.imageUrl} className="w-full h-full object-contain mix-blend-multiply" alt={product.name} /></div><div><h3 className="font-semibold text-gray-900 line-clamp-2">{product.name}</h3><p className="text-orange-600 font-bold mt-1">₹{product.price.toLocaleString('en-IN')}</p></div></div>
+                        <div className="space-y-3 mb-8"><div className="flex justify-between text-gray-600 text-sm"><span>Subtotal</span><span>₹{product.price.toLocaleString('en-IN')}</span></div><div className="flex justify-between text-gray-600 text-sm"><span>Tax (2%)</span><span>₹{(product.price * 0.02).toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div><div className="flex justify-between text-lg font-bold text-gray-900 pt-2 border-t"><span>Total</span><span>₹{total.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div></div>
+                        <div className="flex justify-center"><OrderButton onClick={() => onPlaceOrder(product)} /></div>
+                    </div>
+                </div>
+            );
+        };
+
+        const ProductDetail = ({ product, onAddToCart, onToggleWishlist, wishlist, onProductSelect, onPlaceOrder }) => {
+            const isInWishlist = wishlist.some(item => item.id === product.id);
+            const gallery = product.gallery && product.gallery.length > 0 ? product.gallery : [product.imageUrl];
+            const [selectedImage, setSelectedImage] = useState(gallery[0]);
+            const [showBuyNowModal, setShowBuyNowModal] = useState(false);
+            
+            const handleOrderClick = () => setShowBuyNowModal(true);
+            const confirmOrder = (item) => { onPlaceOrder([ {product: item, quantity: 1} ]); setShowBuyNowModal(false); }
+
+             const ZoomableImage = ({ src, alt }) => {
+                const [zoomParams, setZoomParams] = useState({ x: 0, y: 0, show: false });
+                const handleMouseMove = (e) => {
+                    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
+                    const x = ((e.clientX - left) / width) * 100;
+                    const y = ((e.clientY - top) / height) * 100;
+                    setZoomParams({ x, y, show: true });
+                };
+                return (
+                    <div className="w-full h-full relative overflow-hidden cursor-crosshair rounded-2xl flex items-center justify-center bg-white" onMouseMove={handleMouseMove} onMouseLeave={() => setZoomParams(p => ({ ...p, show: false }))}>
+                        <img src={src} alt={alt} className="max-w-full max-h-full object-contain mix-blend-multiply transition-transform duration-100 ease-linear origin-center block pointer-events-none" style={{ transformOrigin: `${zoomParams.x}% ${zoomParams.y}%`, transform: zoomParams.show ? 'scale(2.5)' : 'scale(1)' }} />
+                        {!zoomParams.show && <div className="absolute bottom-4 right-4 bg-gray-900/10 text-gray-500 px-3 py-1 rounded-full text-xs font-medium pointer-events-none backdrop-blur-sm">Hover to zoom</div>}
+                    </div>
+                );
+            };
+
+            return (
+                <main className="max-w-screen-xl mx-auto px-4 my-8 md:my-12">
+                    <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
+                        <div className="space-y-4">
+                            <div className="border rounded-2xl p-6 md:p-10 flex items-center justify-center aspect-square bg-white relative overflow-hidden"><ZoomableImage src={selectedImage} alt={product.name} /></div>
+                            <div className="grid grid-cols-4 gap-4">{gallery.map((img, i) => <button key={i} onClick={() => setSelectedImage(img)} className={`border rounded-xl p-2 aspect-square flex items-center justify-center transition-all ${selectedImage === img ? 'border-orange-600 ring-2 ring-orange-100' : 'border-gray-200 hover:border-orange-300'}`}><img src={img} alt="" className="w-full h-full object-contain mix-blend-multiply" /></button>)}</div>
+                        </div>
+                        <div>
+                            <div className="mb-6"><span className="text-sm text-orange-600 font-medium tracking-wider uppercase">{product.specs?.category || 'General'}</span><h1 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">{product.name}</h1><div className="flex items-center gap-4 mb-6"><div className="flex text-orange-500" aria-label={`Rating: ${product.rating} stars`}>{[...Array(5)].map((_, i) => <React.Fragment key={i}><StarIcon c="w-5 h-5" f={i < Math.round(product.rating)} /></React.Fragment>)}</div><span className="text-gray-500">({product.reviews?.length || 0} reviews)</span></div><div className="flex items-baseline gap-4 mb-8"><span className="text-4xl font-bold text-gray-900">₹{product.price.toLocaleString('en-IN')}</span>{product.originalPrice && <span className="text-xl text-gray-400 line-through">₹{product.originalPrice.toLocaleString('en-IN')}</span>}</div></div>
+                            <p className="text-gray-600 text-lg leading-relaxed mb-8">{product.longDescription || product.description}</p>
+                            <div className="grid grid-cols-2 gap-4 mb-8 p-4 bg-gray-50 rounded-xl border border-gray-100"><div><span className="block text-sm text-gray-500 mb-1">Brand</span><span className="font-medium text-gray-900">{product.specs?.brand || 'Generic'}</span></div><div><span className="block text-sm text-gray-500 mb-1">Color</span><span className="font-medium text-gray-900">{product.specs?.color || 'Standard'}</span></div></div>
+                            <div className="flex flex-col gap-4">
+                                 <div className="w-full"><SlideButton onClick={() => onAddToCart(product, 1)} initialLabel="Slide to Add to Cart" successLabel="Added to Cart!" /></div>
+                                 <div className="flex gap-4"><button onClick={handleOrderClick} className="flex-1 bg-black text-white font-bold h-[64px] rounded-xl hover:bg-gray-800 transition-colors shadow-lg shadow-gray-200">Buy Now</button><button onClick={() => onToggleWishlist(product)} className={`px-4 py-3 h-[64px] w-[64px] border-2 rounded-xl flex items-center justify-center gap-2 font-medium transition-all ${isInWishlist ? 'border-red-200 bg-red-50 text-red-600' : 'border-gray-200 hover:border-gray-300 text-gray-700'}`}><HeartIcon c="w-6 h-6" f={isInWishlist} /></button></div>
+                            </div>
+                        </div>
+                    </div>
+                    <ReviewsSection reviews={product.reviews} />
+                    {/* Assuming FeaturedProductsSection relies on static 'popular' array - would need passing all products */}
+                     <div className="mt-16 md:mt-24">
+                        <div className="flex flex-col items-start mb-8"><p className="text-2xl md:text-3xl font-bold text-gray-900">Related Products</p><div className="w-20 h-1 bg-orange-600 mt-3 rounded-full" /></div>
+                    </div>
+                    {showBuyNowModal && <BuyNowModal product={product} onClose={() => setShowBuyNowModal(false)} onPlaceOrder={confirmOrder} />}
+                </main>
+            );
+        };
+
+        const CartPage = ({ cartItems, onUpdateQuantity, onRemoveItem, onNavigate, onPlaceOrder }) => {
+            const subtotal = cartItems.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
+            const tax = subtotal * 0.02;
+            const total = subtotal + tax;
+            const totalItems = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+            
+            const handleCheckout = () => { onPlaceOrder(cartItems); };
+
+            return (
+                <main className="max-w-screen-xl mx-auto px-4 my-8 md:my-12">
+                    <div className="grid lg:grid-cols-3 gap-8 md:gap-12">
+                        <div className="lg:col-span-2">
+                            <div className="flex justify-between items-baseline border-b pb-4 mb-6"><h1 className="text-2xl md:text-3xl font-bold text-gray-900">Your <span className="text-orange-600">Cart</span></h1><span className="text-gray-500 font-medium">{totalItems} Items</span></div>
+                            <div className="hidden md:grid grid-cols-6 text-gray-500 font-medium text-sm mb-4 px-2"><h2 className="col-span-3">Product Details</h2><h2 className="text-center">Price</h2><h2 className="text-center">Quantity</h2><h2 className="text-right">Subtotal</h2></div>
+                            {cartItems.length === 0 ? (
+                                <div className="text-center py-20 bg-white rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center justify-center"><div className="bg-orange-50 p-6 rounded-full mb-6"><ShoppingBagXIcon c="w-16 h-16 text-orange-400" /></div><h2 className="text-2xl font-bold text-gray-900 mb-2">Your cart is empty</h2><p className="text-gray-500 text-base mb-8 max-w-sm">Looks like you haven't added anything to your cart yet. Browse our products to find something you love.</p><button onClick={() => onNavigate('shop')} className="px-10 py-4 bg-orange-600 text-white rounded-full font-bold text-lg hover:bg-orange-700 shadow-lg shadow-orange-100 transition-all transform hover:-translate-y-1">Start Shopping</button></div>
+                            ) : (
+                                <div className="space-y-4 md:space-y-0 md:divide-y">
+                                    {cartItems.map(({ product, quantity }) => (
+                                        <div key={product.id} className="p-4 md:px-2 md:py-6 bg-white md:bg-transparent rounded-xl md:rounded-none shadow-sm md:shadow-none border md:border-none md:grid md:grid-cols-6 md:items-center gap-4 relative">
+                                            <div className="md:col-span-3 flex items-start md:items-center gap-4"><div className="w-20 h-20 md:w-24 md:h-24 flex-shrink-0 bg-gray-100 rounded-lg p-2 border border-gray-200"><img src={product.imageUrl} className="w-full h-full object-contain mix-blend-multiply" alt={product.name} /></div><div className="flex-1 min-w-0"><h3 className="font-semibold text-gray-900 text-base md:text-lg truncate pr-6 md:pr-0">{product.name}</h3><p className="text-gray-500 text-sm md:hidden mt-1">{product.specs?.category || ''}</p><p className="text-orange-600 font-bold md:hidden mt-2">₹{product.price.toLocaleString('en-IN')}</p></div><button onClick={() => onRemoveItem(product.id)} className="absolute top-4 right-4 md:hidden text-gray-400 hover:text-red-500 p-1" aria-label="Remove item"><TrashIcon c="w-5 h-5" /></button></div>
+                                            <div className="hidden md:block text-center text-gray-600 font-medium">₹{product.price.toLocaleString('en-IN')}</div>
+                                            <div className="flex items-center justify-between md:justify-center mt-4 md:mt-0 pt-4 md:pt-0 border-t md:border-none border-gray-100"><span className="md:hidden text-sm text-gray-500 font-medium">Quantity</span><div className="flex items-center border border-gray-300 rounded-lg bg-white"><button onClick={() => onUpdateQuantity(product.id, quantity - 1)} className="px-3 py-1.5 hover:bg-gray-50 text-gray-600 rounded-l-lg disabled:opacity-50" aria-label="Decrease quantity"><MinusIcon c="w-4 h-4" /></button><span className="w-10 text-center font-medium text-gray-900" aria-label={`Quantity: ${quantity}`}>{quantity}</span><button onClick={() => onUpdateQuantity(product.id, quantity + 1)} className="px-3 py-1.5 hover:bg-gray-50 text-gray-600 rounded-r-lg" aria-label="Increase quantity"><PlusIcon c="w-4 h-4" /></button></div></div>
+                                            <div className="flex items-center justify-between md:justify-end md:gap-4 mt-2 md:mt-0"><span className="md:hidden text-sm text-gray-500 font-medium">Subtotal</span><div className="text-right"><span className="font-bold text-gray-900 md:text-base">₹{(product.price * quantity).toLocaleString('en-IN')}</span><button onClick={() => onRemoveItem(product.id)} className="hidden md:flex items-center gap-1 text-red-500 text-sm mt-1 hover:text-red-700 ml-auto transition-colors" aria-label={`Remove ${product.name} from cart`}><TrashIcon c="w-4 h-4" /> Remove</button></div></div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                            {cartItems.length > 0 && <button onClick={() => onNavigate('shop')} className="text-orange-600 font-medium mt-8 flex items-center hover:text-orange-700 transition-colors"><span className="mr-2">←</span> Continue Shopping</button>}
+                        </div>
+                        <div className="bg-gray-50 rounded-2xl p-6 h-fit border border-gray-100">
+                            <h2 className="text-xl font-bold text-gray-900 mb-6 border-b pb-4">Order Summary</h2>
+                            <div className="space-y-3 border-t border-gray-200 pt-4"><div className="flex justify-between text-gray-600"><span>Subtotal</span><span>₹{subtotal.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div><div className="flex justify-between text-gray-600"><span>Shipping</span><span className="text-green-600 font-medium">Free</span></div><div className="flex justify-between text-gray-600"><span>Tax (2%)</span><span>₹{tax.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div><div className="flex justify-between text-xl font-bold text-gray-900 border-t border-gray-200 pt-4 mt-2"><span>Total</span><span>₹{total.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div></div>
+                            <div className="mt-8 flex justify-center"><OrderButton onClick={handleCheckout} disabled={cartItems.length === 0} /></div>
+                        </div>
+                    </div>
+                </main>
+            );
+        };
+
+        const LoginPage = ({ onLogin, onNavigate, errorMsg }) => {
+            const [isLogin, setIsLogin] = useState(true);
+            const [email, setEmail] = useState('');
+            const [password, setPassword] = useState('');
+            const [name, setName] = useState('');
+            const handleSubmit = (e) => { 
+                e.preventDefault(); 
+                const userData = { email, password, name }; 
+                onLogin(userData, isLogin); // Trigger Firebase auth flow in parent
+            };
+
+            return (
+                <main className="max-w-screen-xl mx-auto px-4 my-12 flex items-center justify-center min-h-[60vh]">
+                    <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div className="text-center mb-8"><h1 className="text-3xl font-bold text-gray-900 mb-2">{isLogin ? 'Welcome Back' : 'Create Account'}</h1><p className="text-gray-500">{isLogin ? 'Enter your credentials to access your account' : 'Sign up to start shopping'}</p></div>
+                         {errorMsg && <div className="mb-4 text-center text-red-500 text-sm bg-red-50 p-2 rounded">{errorMsg}</div>}
+                        <form onSubmit={handleSubmit} className="space-y-4">
+                            {!isLogin && (<div><label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label><input type="text" value={name} onChange={(e) => setName(e.target.value)} className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none transition-all" placeholder="John Doe" required={!isLogin} /></div>)}
+                            <div><label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none transition-all" placeholder="name@example.com" required /></div>
+                            <div><label className="block text-sm font-medium text-gray-700 mb-1">Password</label><input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none transition-all" placeholder="••••••••" required /></div>
+                            <button type="submit" className="w-full py-3 bg-orange-600 text-white font-bold rounded-lg hover:bg-orange-700 transition-colors shadow-md mt-4">{isLogin ? 'Sign In' : 'Create Account'}</button>
+                        </form>
+                        <div className="mt-6 text-center text-sm text-gray-600">{isLogin ? "Don't have an account? " : "Already have an account? "}<button onClick={() => { setIsLogin(!isLogin); }} className="text-orange-600 font-semibold hover:underline">{isLogin ? 'Sign Up' : 'Log In'}</button></div>
+                    </div>
+                </main>
+            );
+        };
+
+        // --- UPDATED ACCOUNT PAGE ---
+        // Includes delete user handling logic linked to firebase
+        const AccountPage = ({ onNavigate, user, onUpdateUser, showToast, deviceInfo, onDeleteAccount, initialTab = 'profile' }) => {
+            const [activeTab, setActiveTab] = useState(initialTab);
+            const [showProfileModal, setShowProfileModal] = useState(false);
+            const [showPasswordModal, setShowPasswordModal] = useState(false);
+            const [showDeleteModal, setShowDeleteModal] = useState(false);
+
+            useEffect(() => setActiveTab(initialTab), [initialTab]);
+
+            return (
+                <main className="max-w-screen-xl mx-auto px-4 my-8">
+                    <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">My Account</h1>
+                    <div className="flex flex-col md:flex-row gap-8">
+                        {/* Sidebar */}
+                        <div className="w-full md:w-64 flex-shrink-0">
+                            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                                <nav className="flex flex-col">
+                                    <button onClick={() => setActiveTab('profile')} className={`px-6 py-4 text-left font-medium flex items-center gap-3 transition-colors ${activeTab === 'profile' ? 'bg-orange-50 dark:bg-gray-700 text-orange-600' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}>
+                                        <UserCircleIcon /> Profile
+                                    </button>
+                                    <button onClick={() => setActiveTab('orders')} className={`px-6 py-4 text-left font-medium flex items-center gap-3 transition-colors ${activeTab === 'orders' ? 'bg-orange-50 dark:bg-gray-700 text-orange-600' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}>
+                                        <ShoppingBagIcon /> Orders
+                                    </button>
+                                    <button onClick={() => setActiveTab('settings')} className={`px-6 py-4 text-left font-medium flex items-center gap-3 transition-colors ${activeTab === 'settings' ? 'bg-orange-50 dark:bg-gray-700 text-orange-600' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}>
+                                        <GearIcon /> Settings
+                                    </button>
+                                </nav>
+                            </div>
+                        </div>
+
+                        {/* Content Area */}
+                        <div className="flex-1">
+                            {activeTab === 'profile' && (
+                                <div className="space-y-6">
+                                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+                                        <div className="flex items-center gap-6 mb-6">
+                                            <ProfileIcon c="w-20 h-20" src={user.profilePicture} />
+                                            <div>
+                                                <h2 className="text-xl font-bold text-gray-900 dark:text-white">{user.name}</h2>
+                                                <p className="text-gray-500 dark:text-gray-400">{user.email}</p>
+                                            </div>
+                                        </div>
+                                        <button onClick={() => setShowProfileModal(true)} className="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors">Edit Profile</button>
+                                    </div>
+                                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+                                        <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Device Information</h3>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg flex items-center gap-3">
+                                                <DesktopComputerIcon c="w-6 h-6 text-gray-500" />
+                                                <div><p className="text-sm text-gray-500 dark:text-gray-400">Operating System</p><p className="font-medium text-gray-900 dark:text-white">{deviceInfo.os}</p></div>
+                                            </div>
+                                            <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg flex items-center gap-3">
+                                                <ShieldCheckIcon c="w-6 h-6 text-gray-500" />
+                                                <div><p className="text-sm text-gray-500 dark:text-gray-400">Browser</p><p className="font-medium text-gray-900 dark:text-white">{deviceInfo.browser}</p></div>
+                                            </div>
+                                        </div>
+                                        <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">Last seen: {deviceInfo.lastSeen}</p>
+                                    </div>
+                                </div>
+                            )}
+
+                            {activeTab === 'orders' && (
+                                <div className="space-y-4">
+                                    <p className="text-gray-500">Order history is viewed from the Admin panel in this demo configuration, but recent order submissions are logged in backend.</p>
+                                </div>
+                            )}
+
+                            {activeTab === 'settings' && (
+                                <div className="space-y-6">
+                                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+                                        <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Security</h3>
+                                        <button onClick={() => setShowPasswordModal(true)} className="w-full sm:w-auto px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Change Password</button>
+                                    </div>
+                                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-red-100 dark:border-red-900/30">
+                                        <h3 className="text-lg font-semibold mb-2 text-red-600">Danger Zone</h3>
+                                        <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Permanently delete your account and all associated data.</p>
+                                        <button onClick={() => setShowDeleteModal(true)} className="px-4 py-2 bg-red-50 text-red-600 border border-red-200 rounded-lg hover:bg-red-100 transition-colors">Delete Account</button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
+                    {showProfileModal && <UpdateProfileModal user={user} onClose={() => setShowProfileModal(false)} onSave={onUpdateUser} showToast={showToast} />}
+                    {showPasswordModal && <UpdatePasswordModal onClose={() => setShowPasswordModal(false)} showToast={showToast} />}
+                    {showDeleteModal && <DeleteAccountModal onClose={() => setShowDeleteModal(false)} onDelete={onDeleteAccount} />}
+                </main>
+            );
+        };
+
+        const App = () => {
+            const [currentPage, setCurrentPage] = useState('home');
+            const [user, setUser] = useState(null);
+            const [authError, setAuthError] = useState('');
+            const [selectedProduct, setSelectedProduct] = useState(null);
+            
+            // Core Data
+            const [products, setProducts] = useState([]);
+            const [cart, setCart] = useState([]);
+            const [wishlist, setWishlist] = useState([]);
+            
+            const [loading, setLoading] = useState(true);
+            const [toast, setToast] = useState(null);
+            const [showGoToTop, setShowGoToTop] = useState(false);
+            const [deviceInfo, setDeviceInfo] = useState(null);
+            const [navigationHistory, setNavigationHistory] = useState([]);
+            const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+
+            // 1. Initial Load: Fetch Products & Device Info
+            useEffect(() => { 
+                setLoading(true); 
+                setDeviceInfo(getDeviceDetails()); 
+                fetchProducts();
+            }, []);
+
+            // Fetch Products from Firestore
+            const fetchProducts = async () => {
+                try {
+                    const productsCol = collection(db, 'products');
+                    const productSnapshot = await getDocs(productsCol);
+                    if (!productSnapshot.empty) {
+                        const productList = productSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                        setProducts(productList);
+                    } else {
+                        // Keep state empty so the user sees empty screen (and instructions to seed)
+                         setProducts([]);
+                    }
+                } catch (error) {
+                    console.error("Error loading products:", error);
+                } finally {
+                    setLoading(false);
+                }
+            };
+            
+            // Helper: Seed Database if empty
+            const seedDatabase = async () => {
+                 setLoading(true);
+                 try {
+                     const productsCol = collection(db, 'products');
+                     for (const product of MOCK_PRODUCTS_SEED) {
+                         // Use custom IDs based on MOCK IDs if desired, or let auto-id happen. 
+                         // Here we map using doc() with specific ID so duplicates aren't created easily on multi-click
+                         await setDoc(doc(db, "products", product.id), product);
+                     }
+                     showToast("Database seeded! Refreshing...", "success");
+                     fetchProducts();
+                 } catch (e) {
+                     showToast("Error seeding database: " + e.message, "error");
+                     setLoading(false);
+                 }
+            };
+
+            // 2. Authentication Listener
+            useEffect(() => {
+                const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+                    if (firebaseUser) {
+                        setUser({
+                            uid: firebaseUser.uid,
+                            email: firebaseUser.email,
+                            name: firebaseUser.displayName || 'User',
+                            profilePicture: firebaseUser.photoURL
+                        });
+                        // Could also fetch user-specific Cart/Wishlist from 'users' collection here
+                    } else {
+                        setUser(null);
+                    }
+                });
+                return () => unsubscribe();
+            }, []);
+
+            // 3. UI Helpers
+            useEffect(() => { 
+                const handleScroll = () => setShowGoToTop(window.scrollY > 400); 
+                window.addEventListener('scroll', handleScroll); 
+                return () => window.removeEventListener('scroll', handleScroll); 
+            }, []);
+
+            useEffect(() => {
+                if (theme === 'dark') { document.documentElement.classList.add('dark'); } 
+                else { document.documentElement.classList.remove('dark'); }
+                localStorage.setItem('theme', theme);
+            }, [theme]);
+
+            const toggleTheme = () => setTheme(prev => prev === 'light' ? 'dark' : 'light');
+            const goToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+            const showToast = (message, type = 'success') => setToast({ message, type });
+
+            const handleNavigate = (page) => { 
+                if (currentPage !== page) setNavigationHistory(prev => [...prev, currentPage]);
+                setSelectedProduct(null); 
+                setCurrentPage(page); 
+                window.scrollTo(0, 0); 
+            };
+
+            const handleBack = () => {
+                if (navigationHistory.length === 0) return;
+                const newHistory = [...navigationHistory];
+                const lastPage = newHistory.pop();
+                setNavigationHistory(newHistory);
+                if (lastPage) setCurrentPage(lastPage);
+            };
+
+            // Auth Functions
+            const handleAuthAction = async (data, isLogin) => {
+                setAuthError('');
+                setLoading(true);
+                try {
+                    if (isLogin) {
+                        await signInWithEmailAndPassword(auth, data.email, data.password);
+                    } else {
+                        const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
+                        await updateProfile(userCredential.user, { displayName: data.name });
+                        
+                        // Create User Doc in Firestore for persistent profile data
+                        await setDoc(doc(db, "users", userCredential.user.uid), {
+                            email: data.email,
+                            name: data.name,
+                            joined: serverTimestamp(),
+                            role: 'customer'
+                        });
+                    }
+                    handleNavigate('home');
+                    showToast(`Welcome ${data.name || ''}!`);
+                } catch (error) {
+                    console.error("Auth error", error);
+                    let msg = "Authentication failed";
+                    if(error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found' || error.code === "auth/invalid-credential") msg = "Invalid email or password.";
+                    else if(error.code === 'auth/email-already-in-use') msg = "Email already in use.";
+                    setAuthError(msg);
+                } finally {
+                    setLoading(false);
+                }
+            };
+            
+            const handleSignOut = async () => { 
+                await signOut(auth);
+                setUser(null); setCart([]); setWishlist([]); 
+                showToast('You have been signed out.'); 
+                handleNavigate('home'); 
+            };
+            
+            const updateUserProfile = async (data) => {
+                try {
+                    if (auth.currentUser) {
+                        await updateProfile(auth.currentUser, { 
+                            displayName: data.name,
+                            photoURL: data.profilePicture 
+                        });
+                        // Update state to reflect changes immediately
+                        setUser(prev => ({ ...prev, name: data.name, profilePicture: data.profilePicture }));
+                    }
+                } catch(e) {
+                    showToast("Failed to update profile", "error");
+                }
+            };
+            
+            const handleDeleteAccount = async () => { 
+                try {
+                    await deleteUser(auth.currentUser);
+                    showToast('Account deleted successfully.', 'error'); 
+                    setUser(null);
+                    handleNavigate('home');
+                } catch (e) {
+                    showToast("Error deleting account. Re-login required.", "error");
+                }
+            };
+
+            const handleProductSelect = (product) => { 
+                setNavigationHistory(prev => [...prev, currentPage]); 
+                setSelectedProduct(product); 
+                setCurrentPage('product'); 
+                window.scrollTo(0, 0); 
+            };
+
+            const handleAddToCart = (product, quantity = 1) => { 
+                setCart(prev => { 
+                    const exist = prev.find(i => i.product.id === product.id); 
+                    if (exist) return prev.map(i => i.product.id === product.id ? { ...i, quantity: i.quantity + quantity } : i); 
+                    return [...prev, { product, quantity }]; 
+                }); 
+                showToast(`${product.name} added to cart!`); 
+            };
+
+            const handlePlaceOrder = async (items) => {
+                 if (!user) {
+                     showToast("Please login to place an order", "error");
+                     handleNavigate('login');
+                     return;
+                 }
+                 setLoading(true);
+                 try {
+                     const total = items.reduce((acc, item) => acc + (item.product.price * item.quantity), 0);
+                     // Add to Firestore 'orders' collection
+                     await addDoc(collection(db, "orders"), {
+                         userId: user.uid,
+                         userEmail: user.email,
+                         userName: user.name,
+                         items: items.map(i => ({ 
+                             id: i.product.id, 
+                             name: i.product.name, 
+                             price: i.product.price, 
+                             quantity: i.quantity 
+                         })),
+                         amount: total,
+                         status: 'Pending',
+                         createdAt: serverTimestamp()
+                     });
+                     
+                     setCart([]); // Clear cart
+                     showToast("Order placed successfully!");
+                     handleNavigate('orders');
+                 } catch(e) {
+                     showToast("Failed to place order: " + e.message, "error");
+                 } finally {
+                     setLoading(false);
+                 }
+            };
+
+            const handleUpdateQuantity = (productId, quantity) => setCart(prev => quantity <= 0 ? prev.filter(i => i.product.id !== productId) : prev.map(i => i.product.id === productId ? { ...i, quantity } : i));
+            const handleRemoveItem = (productId) => setCart(prev => prev.filter(i => i.product.id !== productId));
+            const handleToggleWishlist = (product) => setWishlist(prev => { const exist = prev.some(i => i.id === product.id); if (exist) { showToast(`${product.name} removed from wishlist!`); return prev.filter(i => i.id !== product.id); } else { showToast(`${product.name} added to wishlist!`); return [...prev, product]; } });
+
+
+            const renderPage = () => {
+                const BackButton = () => (navigationHistory.length > 0 && <button onClick={handleBack} className="mb-8 flex items-center text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white" aria-label="Go back"><ArrowLeftIcon c="w-4 h-4 mr-2" />Back</button>);
+                let content;
+                switch (currentPage) {
+                    case 'product': content = selectedProduct && <ProductDetail product={selectedProduct} onAddToCart={handleAddToCart} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} onProductSelect={handleProductSelect} onPlaceOrder={handlePlaceOrder} />; break;
+                    case 'shop': content = <ShopPage products={products} onProductSelect={handleProductSelect} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} />; break;
+                    case 'about': content = <AboutPage seedDatabase={seedDatabase} />; break;
+                    case 'contact': content = <ContactPage />; break;
+                    case 'cart': content = <CartPage cartItems={cart} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onNavigate={handleNavigate} onPlaceOrder={handlePlaceOrder} />; break;
+                    case 'wishlist': content = <WishlistPage wishlist={wishlist} onToggleWishlist={handleToggleWishlist} onProductSelect={handleProductSelect} />; break;
+                    case 'account': content = (deviceInfo && user) ? <AccountPage onNavigate={handleNavigate} user={user} onUpdateUser={updateUserProfile} showToast={showToast} deviceInfo={deviceInfo} onDeleteAccount={handleDeleteAccount} /> : <LoginPage onLogin={handleAuthAction} onNavigate={handleNavigate} errorMsg={authError} />; break;
+                    case 'orders': content = (deviceInfo && user) ? <AccountPage onNavigate={handleNavigate} user={user} onUpdateUser={updateUserProfile} showToast={showToast} deviceInfo={deviceInfo} onDeleteAccount={handleDeleteAccount} initialTab="orders" /> : <LoginPage onLogin={handleAuthAction} onNavigate={handleNavigate} errorMsg={authError} />; break;
+                    case 'search': content = <SearchPage products={products} onProductSelect={handleProductSelect} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} />; break;
+                    case 'login': content = <LoginPage onLogin={handleAuthAction} onNavigate={handleNavigate} errorMsg={authError} />; break;
+                    case 'home': default: content = <HomePage products={products} onProductSelect={handleProductSelect} onNavigate={handleNavigate} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} />; break;
+                }
+                const showContainer = currentPage !== 'account' && currentPage !== 'login' && currentPage !== 'orders' && currentPage !== 'home';
+                return (
+                    <>
+                        <Header onNavigate={handleNavigate} cartItemsCount={cart.reduce((sum, item) => sum + item.quantity, 0)} user={user} onSignOut={handleSignOut} toggleTheme={toggleTheme} isDarkMode={theme === 'dark'} />
+                        {currentPage !== 'home' && showContainer && <div className="max-w-screen-xl mx-auto px-4 pt-8"><BackButton /></div>}
+                        {content}
+                    </>
+                );
+            };
+
+            if (loading) return <div className="flex justify-center items-center h-screen bg-gray-50 dark:bg-gray-900"><SpinnerIcon c="w-12 h-12" /></div>;
+
+            return (
+                <div className="bg-gray-50 dark:bg-gray-950 min-h-screen transition-colors duration-200">
+                    {renderPage()}
+                    {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
+                    {showGoToTop && <button onClick={goToTop} className="fixed bottom-8 right-8 bg-orange-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg" aria-label="Scroll to top"><ChevronUpIcon /></button>}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<React.StrictMode><App /></React.StrictMode>);
+</script>
+</body>
+</html>
+===== FIN DU CODE =====

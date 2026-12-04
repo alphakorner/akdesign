@@ -1,0 +1,49 @@
+# AK DESIGN — COMPOSANT : Carte Spotlight
+# id : AlphaKorner/card-spotlight
+# catégorie : cartes
+# description : Grille de 3 cartes sombres dont un halo violet et une bordure lumineuse suivent la souris.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte Spotlight — Alpha Korner</title><style>:root{--ak-cspot-bg:#0a0a0b;--ak-cspot-card:#121215;--ak-cspot-border:rgba(255,255,255,.08);--ak-cspot-glow:#8b5cf6;--ak-cspot-glow2:#22d3ee;--ak-cspot-text:#f4f4f5;--ak-cspot-muted:#a1a1aa;--ak-cspot-radius:20px;--ak-cspot-size:360px}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 16px;background:radial-gradient(1200px 600px at 50% -10%,#1a1530 0%,transparent 60%),var(--ak-cspot-bg);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;color:var(--ak-cspot-text);overflow-x:hidden}.ak-cspot{display:grid;gap:16px;width:min(1080px,100%);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.ak-cspot__card{--x:50%;--y:0%;--o:0;position:relative;border-radius:var(--ak-cspot-radius);padding:28px;min-height:260px;background:var(--ak-cspot-card);border:1px solid var(--ak-cspot-border);isolation:isolate;overflow:hidden;outline:none;transition:transform .5s cubic-bezier(.22,1,.36,1),border-color .4s}.ak-cspot__card:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(var(--ak-cspot-size) circle at var(--x) var(--y),color-mix(in srgb,var(--ak-cspot-glow) 22%,transparent),transparent 65%);opacity:var(--o);transition:opacity .4s cubic-bezier(.22,1,.36,1)}.ak-cspot__card:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(calc(var(--ak-cspot-size) * .8) circle at var(--x) var(--y),var(--ak-cspot-glow2),var(--ak-cspot-glow) 35%,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:calc(var(--o) * 1);transition:opacity .4s cubic-bezier(.22,1,.36,1)}.ak-cspot__card:hover{transform:translateY(-3px)}.ak-cspot__card:focus-visible{border-color:var(--ak-cspot-glow2);box-shadow:0 0 0 3px color-mix(in srgb,var(--ak-cspot-glow2) 35%,transparent)}.ak-cspot__card:active{transform:translateY(0) scale(.99)}.ak-cspot__icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:22px;background:linear-gradient(145deg,#ffffff1a,#ffffff05);border:1px solid rgba(255,255,255,.1);color:#e9d5ff}.ak-cspot__icon svg{width:22px;height:22px}.ak-cspot__tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ak-cspot-glow2);margin:0 0 8px}.ak-cspot__title{font-size:20px;line-height:1.25;margin:0 0 10px;font-weight:650;letter-spacing:-.01em}.ak-cspot__text{font-size:14.5px;line-height:1.6;color:var(--ak-cspot-muted);margin:0}.ak-cspot__link{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-size:14px;color:var(--ak-cspot-text);opacity:.85}.ak-cspot__card:hover .ak-cspot__link span{transform:translate(4px)}.ak-cspot__link span{transition:transform .35s cubic-bezier(.22,1,.36,1)}@media(prefers-reduced-motion:reduce){.ak-cspot__card,.ak-cspot__card:before,.ak-cspot__card:after,.ak-cspot__link span{transition:none}.ak-cspot__card:hover{transform:none}}
+</style></head>
+<body>
+<!-- ===== Composant : grille de cartes spotlight ===== -->
+<section class="ak-cspot" aria-label="Fonctionnalités">
+<article class="ak-cspot__card" tabindex="0" aria-label="Déploiement instantané">
+<div class="ak-cspot__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+<p class="ak-cspot__tag">Performance</p>
+<h3 class="ak-cspot__title">Déploiement instantané</h3>
+<p class="ak-cspot__text">Chaque commit part en production en moins de 30 secondes, sur un réseau edge mondial.</p>
+<span class="ak-cspot__link">En savoir plus <span aria-hidden="true">→</span></span>
+</article>
+<article class="ak-cspot__card" tabindex="0" aria-label="Sécurité native">
+<div class="ak-cspot__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+<p class="ak-cspot__tag">Sécurité</p>
+<h3 class="ak-cspot__title">Sécurité native</h3>
+<p class="ak-cspot__text">Chiffrement de bout en bout, RLS et audit continu intégrés dès la première ligne.</p>
+<span class="ak-cspot__link">En savoir plus <span aria-hidden="true">→</span></span>
+</article>
+<article class="ak-cspot__card" tabindex="0" aria-label="IA intégrée">
+<div class="ak-cspot__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+<p class="ak-cspot__tag">Intelligence</p>
+<h3 class="ak-cspot__title">IA intégrée</h3>
+<p class="ak-cspot__text">Des assistants contextuels qui comprennent vos données et automatisent le quotidien.</p>
+<span class="ak-cspot__link">En savoir plus <span aria-hidden="true">→</span></span>
+</article>
+</section><script>(function(){var grid=document.querySelector(".ak-cspot");if(!grid)return;var cards=[].slice.call(grid.querySelectorAll(".ak-cspot__card")),raf=0,px=0,py=0;function paint(){raf=0,cards.forEach(function(c){var r=c.getBoundingClientRect();c.style.setProperty("--x",px-r.left+"px"),c.style.setProperty("--y",py-r.top+"px")})}grid.addEventListener("pointermove",function(e){px=e.clientX,py=e.clientY,cards.forEach(function(c){c.style.setProperty("--o","1")}),raf||(raf=requestAnimationFrame(paint))}),grid.addEventListener("pointerleave",function(){cards.forEach(function(c){c.style.setProperty("--o","0")})}),cards.forEach(function(c){c.addEventListener("focus",function(){c.style.setProperty("--x","50%"),c.style.setProperty("--y","0%"),c.style.setProperty("--o","1")}),c.addEventListener("blur",function(){c.style.setProperty("--o","0")})});var mid=cards[1]||cards[0];mid.style.setProperty("--x","30%"),mid.style.setProperty("--y","10%"),mid.style.setProperty("--o","1")})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une grille responsive de 3 cartes de fonctionnalités sombres (#121215, bordure rgba(255,255,255,.08), rayon 20px, padding 28px) sur fond #0a0a0b. Au survol de la grille, un halo radial de 360px (violet #8b5cf6 à 22 %) suit le pointeur à l'intérieur de chaque carte, et un liseré de 1px masqué (mask-composite exclude) s'illumine en dégradé cyan #22d3ee → violet autour du curseur, partagé entre cartes voisines. Position via variables CSS --x/--y mises à jour en requestAnimationFrame, opacité en fondu 0,4s cubic-bezier(.22,1,.36,1), soulèvement -3px au hover. Focus clavier : halo centré en haut + anneau cyan. Icône SVG, tag, titre, texte, lien avec flèche animée. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

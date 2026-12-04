@@ -1,0 +1,53 @@
+# AK DESIGN — COMPOSANT : Dégradé de maillage animé
+# id : AlphaKorner/spaceui-mesh-gradient
+# catégorie : fonds
+# description : Fond de dégradé de maillage animé en Canvas 2D (points de couleur mélangés par distance, tourbillon) — sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesh Gradient — Bibliothèque de composants</title><style><style> :root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-mesh-box{position:relative;height:280px;border-radius:16px;overflow:hidden}.su-mesh-box canvas{position:absolute;inset:0;width:100%;height:100%}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Mesh Gradient</h1>
+<p>Port HTML/CSS/JS autonome du fond animé <code>shader/mesh-gradient.tsx</code> — dégradé de maillage animé en Canvas 2D (points de couleur mélangés par distance, distorsion tourbillonnante), remplace le shader <code>@paper-design/shaders-react</code> d'origine, sans dépendance.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Palette</label>
+<select id="mg-palette">
+<option value="0" selected>bleu profond</option>
+<option value="1">coucher de soleil</option>
+<option value="2">émeraude</option>
+<option value="3">monochrome</option>
+</select>
+</div>
+<div class="reui-control"><label>Vitesse</label>
+<select id="mg-speed"><option value="0.5">lente</option><option value="1" selected>normale</option><option value="2">rapide</option></select>
+</div>
+<div class="reui-control"><label>Tourbillon</label>
+<select id="mg-swirl"><option value="0.2">faible</option><option value="0.57" selected>moyen</option><option value="1.1">fort</option></select>
+</div>
+</div>
+<div class="reui-panel" style="padding:0;">
+<div class="su-mesh-box"><canvas id="mg-canvas"></canvas></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var PALETTES=[["#4c9bff","#1f4fd8","#0a1a4a"],["#ff9d5c","#ff5c7a","#3a1030"],["#5cffb0","#12a884","#083a2e"],["#e5e5e5","#8a8a8a","#151515"]],reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function hexToRgb(hex){var h=hex.replace("#","");return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}var canvas=document.getElementById("mg-canvas"),ctx=canvas.getContext("2d"),paletteSel=document.getElementById("mg-palette"),speedSel=document.getElementById("mg-speed"),swirlSel=document.getElementById("mg-swirl"),RES_W=96,RES_H=64;canvas.width=RES_W,canvas.height=RES_H;var start=performance.now();function frame(now){requestAnimationFrame(frame);for(var t=reduced?0:(now-start)/1e3*parseFloat(speedSel.value),swirl=parseFloat(swirlSel.value),colors=PALETTES[parseInt(paletteSel.value,10)].map(hexToRgb),pts=[{x:.3+.25*Math.sin(t*.6),y:.3+.2*Math.cos(t*.5),c:colors[0]},{x:.7+.22*Math.cos(t*.45),y:.65+.22*Math.sin(t*.7),c:colors[1]},{x:.5+.3*Math.sin(t*.35+2),y:.4+.3*Math.cos(t*.4+1),c:colors[2]}],img=ctx.createImageData(RES_W,RES_H),y=0;y<RES_H;y++)for(var x=0;x<RES_W;x++){for(var u=x/RES_W,v=y/RES_H,su=u+Math.sin(v*6.28*swirl+t)*.06*swirl,sv=v+Math.cos(u*6.28*swirl-t)*.06*swirl,wsum=0,r=0,g=0,b=0,i=0;i<pts.length;i++){var dx=su-pts[i].x,dy=sv-pts[i].y,d=Math.sqrt(dx*dx+dy*dy)+.001,w=1/(d*d*10+.15);wsum+=w,r+=pts[i].c[0]*w,g+=pts[i].c[1]*w,b+=pts[i].c[2]*w}r/=wsum,g/=wsum,b/=wsum;var idx=(y*RES_W+x)*4;img.data[idx]=r,img.data[idx+1]=g,img.data[idx+2]=b,img.data[idx+3]=255}ctx.putImageData(img,0,0)}requestAnimationFrame(frame)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de fond « dégradé de maillage » autonome (HTML/CSS/JS vanilla, sans dépendance, sans shader WebGL) inspiré d'un design system shadcn/spaceui. Il doit générer en Canvas 2D (basse résolution interne agrandie) un dégradé animé à partir de plusieurs points de couleur mobiles mélangés par pondération inverse à la distance, avec une distorsion tourbillonnante (domain warping) appliquée aux coordonnées avant le mélange, plusieurs palettes de couleurs sélectionnables, une vitesse et une intensité de tourbillon réglables. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

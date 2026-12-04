@@ -1,0 +1,86 @@
+# AK DESIGN — COMPOSANT : Notation par étoiles
+# id : AlphaKorner/spaceui-rating
+# catégorie : selecteurs
+# description : Composant de notation par étoiles avec remplissage partiel pour les valeurs décimales, 3 tailles, valeur numérique optionnelle et mode éditable au clic/survol.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rating — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-rating{display:inline-flex;align-items:center;gap:10px}.su-rating-stars{display:flex;align-items:center;gap:2px}.su-rating-sm .su-rating-stars{gap:8px}.su-rating-lg .su-rating-stars{gap:12px}.su-rating-star{position:relative;width:20px;height:20px;flex-shrink:0}.su-rating-sm .su-rating-star{width:16px;height:16px}.su-rating-lg .su-rating-star{width:24px;height:24px}.su-rating[data-editable=true] .su-rating-star{cursor:pointer}.su-rating-star svg{position:absolute;inset:0;width:100%;height:100%}.su-rating-star .su-star-empty{stroke:color-mix(in srgb,var(--muted-foreground) 55%,transparent);fill:none;stroke-width:1.6}.su-rating-star .su-star-fill-wrap{position:absolute;inset:0;overflow:hidden}.su-rating-star .su-star-fill{stroke:#facc15;fill:#facc15}.su-rating-value{color:var(--muted-foreground);font-size:13px;width:26px}.su-rating-sm .su-rating-value{font-size:11.5px}.su-rating-lg .su-rating-value{font-size:15px}.su-rating[data-editable=true] .su-rating-star:hover~.su-rating-star .su-star-fill-wrap{width:0!important}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px;flex-direction:column;gap:8px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);width:100%}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Rating</h1>
+<p>Port HTML/CSS/JS autonome de <code>su__rating.tsx</code> — étoiles avec remplissage partiel (décimales), 3 tailles, valeur numérique optionnelle et mode éditable au clic/survol.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Note</label>
+<select id="ctl-rating">
+<option value="0.5">0.5</option><option value="1.5">1.5</option><option value="2">2</option>
+<option value="3.2">3.2</option><option value="4" selected>4</option><option value="4.5">4.5</option><option value="5">5</option>
+</select>
+</div>
+<div class="reui-control"><label>Taille</label>
+<select id="ctl-size"><option value="sm">sm</option><option value="default" selected>default</option><option value="lg">lg</option></select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-value" checked> Afficher la valeur</label>
+<label class="reui-control chk"><input type="checkbox" id="ctl-editable"> Éditable (clic/survol)</label>
+</div>
+<div class="reui-panel">
+<div id="live-rating"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Avis produit (4.5/5)"><div class="reui-mini-label">Avis produit (4.5/5)</div>
+<div class="reui-variant-demo"><div id="case-1"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Avis produit</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Note faible (1.5/5)"><div class="reui-mini-label">Note faible (1.5/5)</div>
+<div class="reui-variant-demo"><div id="case-2"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Note faible</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Taille lg + valeur"><div class="reui-mini-label">Taille lg + valeur</div>
+<div class="reui-variant-demo"><div id="case-3"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Taille lg</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Taille sm, sans valeur"><div class="reui-mini-label">Taille sm, sans valeur</div>
+<div class="reui-variant-demo"><div id="case-4"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Taille sm</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Échelle /10"><div class="reui-mini-label">Échelle /10 (10 étoiles)</div>
+<div class="reui-variant-demo"><div id="case-5"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Échelle /10</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Formulaire éditable"><div class="reui-mini-label">Formulaire éditable</div>
+<div class="reui-variant-demo"><div id="case-6"></div><div id="case-6-out" style="margin-top:8px;font-size:12px;color:var(--muted-foreground);"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Formulaire</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var STAR_EMPTY='<svg class="su-star-empty" viewBox="0 0 24 24"><path d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385c.117.489-.417.877-.849.618l-4.725-2.885a.562.562 0 0 0-.588 0l-4.725 2.885c-.432.259-.966-.13-.849-.618l1.285-5.385a.562.562 0 0 0-.182-.557l-4.204-3.602c-.38-.325-.178-.948.321-.988l5.518-.442a.563.563 0 0 0 .475-.345z"/></svg>',STAR_FILL='<svg class="su-star-fill" viewBox="0 0 24 24"><path d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385c.117.489-.417.877-.849.618l-4.725-2.885a.562.562 0 0 0-.588 0l-4.725 2.885c-.432.259-.966-.13-.849-.618l1.285-5.385a.562.562 0 0 0-.182-.557l-4.204-3.602c-.38-.325-.178-.948.321-.988l5.518-.442a.563.563 0 0 0 .475-.345z"/></svg>';function createRating(opts){opts=opts||{};var maxRating=opts.maxRating||5,size=opts.size||"default",showValue=!!opts.showValue,editable=!!opts.editable,rating=opts.rating||0,onChange=opts.onChange,root=document.createElement("div");root.className="su-rating su-rating-"+size,root.setAttribute("data-slot","rating"),root.setAttribute("data-editable",editable?"true":"false");var starsWrap=document.createElement("div");starsWrap.className="su-rating-stars",root.appendChild(starsWrap);var valueSpan=document.createElement("span");valueSpan.className="su-rating-value",valueSpan.setAttribute("data-slot","rating-value"),showValue&&root.appendChild(valueSpan);var hovered=null,stars=[];function render(){var display=editable&&hovered!==null?hovered:rating;starsWrap.innerHTML="",stars=[];for(var i=1;i<=maxRating;i++)(function(i2){var filled=display>=i2,partial=display>i2-1&&display<i2,pct=partial?(display-(i2-1))*100:0,star=document.createElement("div");star.className="su-rating-star",star.innerHTML=STAR_EMPTY+'<div class="su-star-fill-wrap" style="width:'+(filled?100:pct)+'%">'+STAR_FILL+"</div>",editable&&(star.addEventListener("click",function(){rating=i2,onChange&&onChange(rating),render()}),star.addEventListener("mouseenter",function(){hovered=i2,render()})),starsWrap.appendChild(star),stars.push(star)})(i);editable&&starsWrap.addEventListener("mouseleave",function(){hovered=null,render()}),valueSpan.textContent=display.toFixed(1)}return render(),root}document.getElementById("live-rating").appendChild(createRating({rating:4,showValue:!0}));var liveRoot=document.getElementById("live-rating");function refreshLive(){liveRoot.innerHTML="",liveRoot.appendChild(createRating({rating:parseFloat(document.getElementById("ctl-rating").value),size:document.getElementById("ctl-size").value,showValue:document.getElementById("ctl-value").checked,editable:document.getElementById("ctl-editable").checked,onChange:function(v){document.getElementById("ctl-rating").value=String(v)}}))}["ctl-rating","ctl-size","ctl-value","ctl-editable"].forEach(function(id){document.getElementById(id).addEventListener("change",refreshLive)}),refreshLive(),document.getElementById("case-1").appendChild(createRating({rating:4.5,showValue:!0})),document.getElementById("case-2").appendChild(createRating({rating:1.5,showValue:!0})),document.getElementById("case-3").appendChild(createRating({rating:5,size:"lg",showValue:!0})),document.getElementById("case-4").appendChild(createRating({rating:3.2})),document.getElementById("case-5").appendChild(createRating({rating:7.5,maxRating:10,showValue:!0,size:"sm"}));var out=document.getElementById("case-6-out");document.getElementById("case-6").appendChild(createRating({rating:0,editable:!0,showValue:!0,onChange:function(v){out.textContent="Note envoy\xE9e : "+v+" / 5"}}));function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de notation par étoiles autonome (HTML/CSS/JS vanilla, sans dépendance) capable d'afficher une note décimale (ex. 4.5/5 ou 3.2/5) en remplissant partiellement l'étoile correspondante grâce à un calque superposé dont la largeur correspond au pourcentage de remplissage, avec 3 tailles (sm/default/lg), un nombre d'étoiles maximum configurable, l'affichage optionnel de la valeur numérique à côté, et un mode éditable où le survol prévisualise la note et le clic la fixe (avec un rappel de changement). Illustre plusieurs cas d'usage : avis produit, note faible, échelle sur 10 étoiles, et un mini-formulaire de notation éditable avec retour affiché après le clic. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

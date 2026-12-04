@@ -1,0 +1,71 @@
+# AK DESIGN — COMPOSANT : Bandeau d'annonce
+# id : AlphaKorner/kibo-announcement
+# catégorie : notifications
+# description : Bandeau pilule en haut de page avec étiquette, icône, texte, chevron 'en savoir plus' et fermeture animée — sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Announcement — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kib-announcement{display:inline-flex;align-items:center;gap:8px;max-width:100%;border-radius:999px;background:var(--background);border:1px solid var(--border);padding:3px 14px 3px 4px;box-shadow:0 1px 2px #0000000a;transition:box-shadow .15s,opacity .2s,transform .2s;font-size:12.8px}.kib-announcement:hover{box-shadow:0 3px 10px #00000014}.kib-announcement.kib-themed{border-color:color-mix(in srgb,var(--foreground) 5%,transparent)}.kib-announcement-tag{flex-shrink:0;border-radius:999px;background:color-mix(in srgb,var(--foreground) 6%,transparent);padding:4px 10px;font-size:11px;font-weight:600;white-space:nowrap}.kib-announcement.kib-themed .kib-announcement-tag{background:color-mix(in srgb,var(--background) 60%,transparent)}.kib-announcement-title{display:flex;align-items:center;gap:6px;padding:4px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--foreground)}.kib-announcement-title svg{width:13px;height:13px;flex-shrink:0;stroke:currentColor;stroke-width:2.2;fill:none}.kib-announcement-close{border:none;background:transparent;color:var(--muted-foreground);cursor:pointer;width:18px;height:18px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:2px}.kib-announcement-close:hover{background:color-mix(in srgb,var(--foreground) 8%,transparent);color:var(--foreground)}.kib-announcement-close svg{width:11px;height:11px;stroke:currentColor;stroke-width:2.4;fill:none}.kib-announcement-bar{display:flex;align-items:center;justify-content:center;width:100%;transition:max-height .25s ease,opacity .2s ease,margin .25s ease,padding .25s ease;overflow:hidden}.kib-announcement-bar.kib-closed{max-height:0!important;opacity:0;margin:0!important;padding-top:0!important;padding-bottom:0!important}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Announcement</h1>
+<p>Port HTML/CSS/JS autonome de <code>announcement/index.tsx</code> — bandeau pilule avec étiquette, icône, texte, chevron « en savoir plus » et fermeture animée.</p>
+</div>
+<div class="reui-section">
+<h2>Bandeau en haut de page (fermable)</h2>
+<div class="reui-panel" style="display:flex;justify-content:center;padding:32px 20px;">
+<div class="kib-announcement-bar" id="bar-1">
+<span class="kib-announcement">
+<span class="kib-announcement-tag">Nouveau</span>
+<span class="kib-announcement-title">
+<svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+Alpha Wheel v5 est disponible
+<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+</span>
+<button class="kib-announcement-close" id="close-1" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</span>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Variante « thémée » (fond assorti)</h2>
+<div class="reui-panel" style="display:flex;justify-content:center;padding:32px 20px;background:linear-gradient(135deg,#2563eb,#7c3aed);border-radius:14px;">
+<div class="kib-announcement-bar" id="bar-2">
+<span class="kib-announcement kib-themed" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);">
+<span class="kib-announcement-tag" style="color:#fff;">Promo</span>
+<span class="kib-announcement-title" style="color:#fff;">
+-20% sur Alpha Korner ce mois-ci
+<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+</span>
+<button class="kib-announcement-close" id="close-2" style="color:rgba(255,255,255,.85);" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</span>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Sans croix de fermeture</h2>
+<div class="reui-panel" style="display:flex;justify-content:center;padding:24px 20px;">
+<span class="kib-announcement">
+<span class="kib-announcement-tag">Info</span>
+<span class="kib-announcement-title">Maintenance planifiée le 30 septembre<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+</span>
+</div>
+</div>
+</div><script>(function(){"use strict";function wireClose(closeId,barId){var closeBtn=document.getElementById(closeId),bar=document.getElementById(barId);!closeBtn||!bar||closeBtn.addEventListener("click",function(){bar.style.maxHeight=bar.scrollHeight+"px",requestAnimationFrame(function(){bar.classList.add("kib-closed")})})}wireClose("close-1","bar-1"),wireClose("close-2","bar-2")})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant bandeau d'annonce autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/kibo-ui (announcement, basé sur un badge). Il doit gérer : une forme de pilule affichée en haut de page contenant une étiquette compacte à gauche (ex. 'Nouveau', 'Promo'), un texte principal avec une petite icône optionnelle et un chevron cliquable qui suggère 'en savoir plus', une légère ombre qui s'intensifie au survol, une variante 'thémée' où le fond de l'étiquette et du bandeau s'adaptent à un arrière-plan coloré (ex. bandeau sur un fond dégradé), et une croix de fermeture qui masque le bandeau avec une animation de disparition fluide (réduction de hauteur, opacité et marges) plutôt qu'une disparition brutale. Prévoit un exemple fermable classique, un exemple thémé sur fond dégradé, et un exemple sans croix de fermeture. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

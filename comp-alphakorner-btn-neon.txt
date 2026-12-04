@@ -1,0 +1,29 @@
+# AK DESIGN — COMPOSANT : Bouton Néon Pulsé
+# id : AlphaKorner/btn-neon
+# catégorie : boutons
+# description : Bouton tube néon rose qui respire doucement, grésille au survol puis s'allume plein, avec reflet au sol.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bouton Néon Pulsé — Alpha Korner</title><style>:root{--ak-neon-bg:#07060a;--ak-neon-color:#ff2bd6;--ak-neon-core:#ffd6f6;--ak-neon-radius:14px;--ak-neon-pulse:2.4s;--ak-neon-ease:cubic-bezier(.45,0,.55,1)}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow-x:hidden;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(40% 30% at 50% 50%,rgba(255,43,214,.12),transparent 70%),repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 34px),linear-gradient(180deg,#0d0b12,var(--ak-neon-bg));background-color:var(--ak-neon-bg)}.ak-btn-neon{position:relative;display:inline-flex;align-items:center;gap:.6em;padding:1em 2.2em;border-radius:var(--ak-neon-radius);cursor:pointer;font:700 clamp(16px,1vw + 12px,23px)/1 sans-serif;font-family:inherit;letter-spacing:.22em;text-transform:uppercase;color:var(--ak-neon-core);background:#ff2bd60a;border:2px solid var(--ak-neon-core);text-shadow:0 0 4px var(--ak-neon-color),0 0 12px var(--ak-neon-color),0 0 28px var(--ak-neon-color);box-shadow:0 0 6px var(--ak-neon-color),0 0 18px var(--ak-neon-color),0 0 42px #ff2bd68c,inset 0 0 8px var(--ak-neon-color),inset 0 0 22px #ff2bd659;animation:ak-neon-pulse var(--ak-neon-pulse) var(--ak-neon-ease) infinite;transition:background-color .3s ease,color .3s ease,transform .25s ease;-webkit-tap-highlight-color:transparent}.ak-btn-neon:after{content:"";position:absolute;left:8%;right:8%;top:calc(100% + 16px);height:26px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,43,214,.45),transparent);filter:blur(8px);animation:inherit}.ak-btn-neon svg{width:1.1em;height:1.1em;filter:drop-shadow(0 0 4px var(--ak-neon-color)) drop-shadow(0 0 10px var(--ak-neon-color))}.ak-btn-neon:hover{animation:ak-neon-flicker 1.2s linear 1,ak-neon-pulse var(--ak-neon-pulse) var(--ak-neon-ease) 1.2s infinite;background:var(--ak-neon-color);color:#1a0016;text-shadow:none}.ak-btn-neon:hover svg{filter:none}.ak-btn-neon:active{transform:scale(.97)}.ak-btn-neon:focus-visible{outline:2px dashed var(--ak-neon-core);outline-offset:8px}@keyframes ak-neon-pulse{0%,to{filter:brightness(1) saturate(1)}50%{filter:brightness(1.35) saturate(1.25)}}@keyframes ak-neon-flicker{0%,18%,22%,25%,53%,57%,to{opacity:1}20%,24%,55%{opacity:.35}}@media(prefers-reduced-motion:reduce){.ak-btn-neon,.ak-btn-neon:after,.ak-btn-neon:hover{animation:none}}
+</style></head>
+<body>
+<button class="ak-btn-neon" type="button" aria-label="Réserver ma soirée">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+Réserver
+</button>
+</body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée un bouton néon : bordure 2px #ffd6f6 (cœur du tube), radius 14px, padding 1em 2.2em, texte majuscule 700 fluide 16→23px interlettrage .22em, couleur #ffd6f6 avec text-shadow en 3 couches rose #ff2bd6 (4/12/28px) et box-shadow externes + internes rose pour l'effet tube lumineux. Scène : mur sombre #07060a à fines lignes horizontales et lueur rose centrale. Une respiration continue (2,4 s, cubic-bezier(.45,0,.55,1)) fait varier brightness 1 → 1.35 et la saturation. Un reflet flou rose apparaît au sol sous le bouton. Au survol : grésillement d'allumage (opacité clignotante sur 1,2 s) puis remplissage #ff2bd6 avec texte sombre #1a0016. Active : scale .97. Focus-visible : outline pointillé 8px. Animations coupées sous prefers-reduced-motion. Préfixe .ak-btn-neon, variables --ak-neon-*. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

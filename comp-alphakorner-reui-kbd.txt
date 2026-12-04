@@ -1,0 +1,112 @@
+# AK DESIGN — COMPOSANT : Touche clavier (Kbd)
+# id : AlphaKorner/reui-kbd
+# catégorie : textes
+# description : Étiquette de touche et groupement de raccourcis, composée dans un champ de recherche, une info-bulle et une liste de raccourcis — sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReUI Kbd — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#0a0a0a;--primary:#18181b;--primary-foreground:#fafafa;--accent:#f4f4f5;--kbd-bg:#f4f4f5;--kbd-fg:#3f3f46;--kbd-border:#d4d4d8;--kbd-shadow:0 1px 0 0 rgba(0,0,0,.06);--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--accent:#1f1f23;--kbd-bg:#27272a;--kbd-fg:#d4d4d8;--kbd-border:#3f3f46;--kbd-shadow:0 1px 0 0 rgba(0,0,0,.4)}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--accent:#1f1f23;--kbd-bg:#27272a;--kbd-fg:#d4d4d8;--kbd-border:#3f3f46;--kbd-shadow:0 1px 0 0 rgba(0,0,0,.4)}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:900px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:22px;display:flex;justify-content:center}.reui-panel.reui-align-start{justify-content:flex-start}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted);align-items:flex-end}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select,.reui-control input[type=text]{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control input[type=checkbox]{width:16px;height:16px}.reui-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;font-size:12.5px;font-weight:500;padding:6px 12px;cursor:pointer;border:1px solid transparent;background:var(--primary);color:var(--primary-foreground)}.reui-btn.outline{background:transparent;border-color:var(--border);color:var(--foreground)}.cn-kbd{pointer-events:none;display:inline-flex;align-items:center;justify-content:center;user-select:none;gap:.3em;height:1.4em;min-width:1.4em;padding:0 .45em;border-radius:5px;background:var(--kbd-bg);color:var(--kbd-fg);border:1px solid var(--kbd-border);box-shadow:var(--kbd-shadow);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78em;font-weight:500;line-height:1;white-space:nowrap}.cn-kbd svg{width:11px;height:11px;flex-shrink:0}.cn-kbd-group{display:inline-flex;align-items:center;gap:4px}.reui-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border)}.reui-row:last-child{border-bottom:none}.reui-row .lbl{color:var(--muted-foreground);font-size:13px}.cn-input-group{display:flex;align-items:center;border:1px solid var(--input);border-radius:8px;background:var(--background);padding:0 8px;gap:8px;height:36px}.cn-input-group input{border:none;outline:none;background:transparent;flex:1;font-size:13px;color:var(--foreground);font-family:var(--font)}.reui-tooltip-demo{position:relative;display:inline-block}.reui-tooltip-bubble{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%);background:var(--foreground);color:var(--background);padding:6px 10px;border-radius:8px;font-size:12px;white-space:nowrap;display:none;align-items:center;gap:8px}.reui-tooltip-bubble.show{display:flex}.reui-tooltip-bubble .cn-kbd{--kbd-bg:rgba(255,255,255,.15);--kbd-fg:var(--background);--kbd-border:rgba(255,255,255,.25);--kbd-shadow:none}:root[data-theme=dark] .reui-tooltip-bubble .cn-kbd{--kbd-bg:rgba(0,0,0,.3);--kbd-fg:var(--background)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .reui-tooltip-bubble .cn-kbd{--kbd-bg:rgba(0,0,0,.3);--kbd-fg:var(--background)}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:22px;margin-bottom:16px}.reui-variant-block:last-child{margin-bottom:0}.reui-variant-demo{display:flex;align-items:flex-start;justify-content:flex-start;min-height:32px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Kbd</h1>
+<p>Étiquette de touche clavier et groupement de touches — port HTML/CSS/JS autonome de <code>registry/bases/base/ui/kbd.tsx</code> (aucune variante CVA : le composant est volontairement minimal, la richesse vient de la composition).</p>
+</div>
+<div class="reui-section">
+<h2>Constructeur de raccourci en direct</h2>
+<p class="reui-section-desc">Compose une combinaison de touches et vois le rendu Kbd correspondant.</p>
+<div class="reui-controls">
+<div class="reui-control">
+<label>Touches (séparées par +)</label>
+<input type="text" id="ctl-keys" value="Ctrl+Shift+P" style="width:220px;">
+</div>
+<div class="reui-control">
+<label>Icône sur la 1ère touche</label>
+<input type="checkbox" id="ctl-icon">
+</div>
+<div class="reui-control">
+<label>Groupées (KbdGroup)</label>
+<input type="checkbox" id="ctl-group" checked>
+</div>
+</div>
+<div class="reui-panel" id="live-kbd-panel"></div>
+</div>
+<div class="reui-section">
+<h2>Kbd seul vs KbdGroup</h2>
+<div class="reui-panel" style="gap:32px;flex-wrap:wrap;">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+<span style="font-size:11px;color:var(--muted-foreground);">Kbd isolés</span>
+<div style="display:flex;gap:8px;"><kbd class="cn-kbd">Ctrl</kbd><kbd class="cn-kbd">⌘K</kbd><kbd class="cn-kbd">Ctrl + B</kbd></div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+<span style="font-size:11px;color:var(--muted-foreground);">KbdGroup</span>
+<span class="cn-kbd-group"><kbd class="cn-kbd">Ctrl</kbd><kbd class="cn-kbd">Shift</kbd><kbd class="cn-kbd">P</kbd></span>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+<span style="font-size:11px;color:var(--muted-foreground);">Avec icônes</span>
+<span class="cn-kbd-group">
+<kbd class="cn-kbd"><span data-icon="arrowleft"></span>Gauche</kbd>
+<kbd class="cn-kbd"><span data-icon="voice"></span>Voix activée</kbd>
+</span>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables (composés depuis les demos)</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Champ de recherche avec raccourci"><div class="reui-mini-label">Champ de recherche avec raccourci</div>
+<div class="reui-variant-demo"><div class="cn-input-group" style="max-width:260px;width:100%;">
+<span data-icon="search" style="display:flex;color:var(--muted-foreground);"></span>
+<input type="text" placeholder="Rechercher…">
+<kbd class="cn-kbd">Espace</kbd>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Champ de recherche</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Info-bulle avec raccourci"><div class="reui-mini-label">Info-bulle avec raccourci</div>
+<div class="reui-variant-demo"><div class="reui-tooltip-demo">
+<button class="reui-btn outline" id="tooltip-trigger" style="width:36px;height:36px;padding:0;"><span data-icon="save"></span></button>
+<div class="reui-tooltip-bubble" id="tooltip-bubble">Enregistrer <kbd class="cn-kbd">S</kbd></div>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Info-bulle</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Liste de raccourcis clavier"><div class="reui-mini-label">Liste de raccourcis clavier</div>
+<div class="reui-variant-demo"><div style="width:100%;max-width:320px;">
+<p style="margin:0 0 10px;font-size:13px;font-weight:600;">Raccourcis clavier</p>
+<hr style="border:none;border-top:1px solid var(--border);margin:0 0 4px;">
+<div id="shortcut-list"></div>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Liste de raccourcis</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+</div><script>(function(){"use strict";function svg(path){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+"</svg>"}var ICONS={arrowleft:svg('<path d="M19 12H5M12 19l-7-7 7-7"/>'),voice:svg('<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/>'),search:svg('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),save:svg('<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>')};document.querySelectorAll("[data-icon]").forEach(function(el){el.innerHTML=ICONS[el.getAttribute("data-icon")]||""});var keysInput=document.getElementById("ctl-keys"),iconChk=document.getElementById("ctl-icon"),groupChk=document.getElementById("ctl-group"),panel=document.getElementById("live-kbd-panel");function renderLive(){var raw=keysInput.value.trim(),keys=raw.length?raw.split("+").map(function(s){return s.trim()}).filter(Boolean):["Ctrl"],html="";keys.forEach(function(k,i){var icon=i===0&&iconChk.checked?ICONS.arrowleft:"";html+='<kbd class="cn-kbd">'+icon+escapeHtml(k)+"</kbd>"}),groupChk.checked?panel.innerHTML='<span class="cn-kbd-group">'+html+"</span>":panel.innerHTML='<div style="display:flex;gap:8px;">'+html+"</div>"}function escapeHtml(s){var d=document.createElement("div");return d.textContent=s,d.innerHTML}[keysInput,iconChk,groupChk].forEach(function(el){el.addEventListener("input",renderLive),el.addEventListener("change",renderLive)}),renderLive();var trigger=document.getElementById("tooltip-trigger"),bubble=document.getElementById("tooltip-bubble");function show(){bubble.classList.add("show")}function hide(){bubble.classList.remove("show")}trigger.addEventListener("mouseenter",show),trigger.addEventListener("mouseleave",hide),trigger.addEventListener("focus",show),trigger.addEventListener("blur",hide);var shortcuts=[{label:"Rechercher",keys:["\u2318","K"]},{label:"Nouveau fichier",keys:["\u2318","N"]},{label:"Enregistrer",keys:["\u2318","S"]},{label:"Annuler",keys:["\u2318","Z"]},{label:"R\xE9tablir",keys:["\u2318","\u21E7","Z"]}],list=document.getElementById("shortcut-list");shortcuts.forEach(function(s){var row=document.createElement("div");row.className="reui-row";var keyHtml=s.keys.map(function(k){return'<kbd class="cn-kbd">'+k+"</kbd>"}).join("");row.innerHTML='<span class="lbl">'+s.label+'</span><span class="cn-kbd-group">'+keyHtml+"</span>",list.appendChild(row)});var TOOLTIP_ENGINE="(function(){var t=document.getElementById('tooltip-trigger'),b=document.getElementById('tooltip-bubble');if(!t||!b)return;function show(){b.classList.add('show');}function hide(){b.classList.remove('show');}t.addEventListener('mouseenter',show);t.addEventListener('mouseleave',hide);t.addEventListener('focus',show);t.addEventListener('blur',hide);})();";function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+<script>
+`+TOOLTIP_ENGINE+`
+<\/script>
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant "Kbd" autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré du design system shadcn/reui : une étiquette de touche clavier stylée (fond léger, bordure, ombre fine, police monospace) et un KbdGroup qui aligne plusieurs touches consécutives sans espace excessif entre elles. Fournis un constructeur interactif permettant de composer une combinaison de touches (ex. Ctrl+Shift+P) séparées par "+", avec une option pour préfixer la première touche d'une icône. Ajoute les compositions notables suivantes : un champ de recherche avec une touche "Espace" collée à droite de l'input, une info-bulle qui affiche un raccourci (ex. "Enregistrer" + touche S) au survol d'un bouton icône, et une liste de raccourcis clavier (ligne libellé + groupe de touches, séparées par une ligne de séparation) pour un panneau d'aide. Respecte l'accessibilité et prefers-reduced-motion. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

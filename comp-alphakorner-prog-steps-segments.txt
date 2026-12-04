@@ -1,0 +1,47 @@
+# AK DESIGN — COMPOSANT : Barre à étapes segmentées
+# id : AlphaKorner/prog-steps-segments
+# catégorie : progression
+# description : Barre linéaire en 5 segments dégradés violet-cyan, segment courant partiel avec reflet, navigation.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barre à étapes segmentées</title><style>:root{--ak-seg-bg:#0a0a0b;--ak-seg-card:rgba(255,255,255,.035);--ak-seg-line:rgba(255,255,255,.08);--ak-seg-text:#ececf1;--ak-seg-muted:#8b8b99;--ak-seg-a:#8b5cf6;--ak-seg-b:#22d3ee;--ak-seg-rail:rgba(255,255,255,.07);--ak-seg-ease:cubic-bezier(.22,1,.36,1)}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px 16px;box-sizing:border-box;background:radial-gradient(900px 500px at 50% 0%,#1a1430 0%,transparent 60%),radial-gradient(700px 400px at 90% 100%,#0c2230 0%,transparent 60%),var(--ak-seg-bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ak-seg-text);overflow-x:hidden}.ak-seg,.ak-seg *,.ak-seg *:before,.ak-seg *:after{box-sizing:border-box}.ak-seg{width:min(620px,100%);padding:28px clamp(18px,4vw,34px);border-radius:22px;background:var(--ak-seg-card);border:1px solid var(--ak-seg-line);box-shadow:0 30px 80px -30px #000c,inset 0 1px #ffffff0f;backdrop-filter:blur(12px)}.ak-seg__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}.ak-seg__kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ak-seg-muted)}.ak-seg__count{font-variant-numeric:tabular-nums;font-size:13px;color:var(--ak-seg-muted)}.ak-seg__count b{color:var(--ak-seg-text)}.ak-seg__title{margin:0 0 22px;font-size:clamp(20px,3.4vw,26px);font-weight:700;letter-spacing:-.01em}.ak-seg__track{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.ak-seg__item{display:flex;flex-direction:column;gap:10px;min-width:0}.ak-seg__bar{position:relative;height:8px;border-radius:99px;background:var(--ak-seg-rail);overflow:hidden}.ak-seg__fill{position:absolute;inset:0;border-radius:inherit;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--ak-seg-a),var(--ak-seg-b));background-size:500% 100%;transition:transform .7s var(--ak-seg-ease);transition-delay:calc(var(--i)*70ms)}.ak-seg__item:nth-child(1) .ak-seg__fill{background-position:0 0}.ak-seg__item:nth-child(2) .ak-seg__fill{background-position:25% 0}.ak-seg__item:nth-child(3) .ak-seg__fill{background-position:50% 0}.ak-seg__item:nth-child(4) .ak-seg__fill{background-position:75% 0}.ak-seg__item:nth-child(5) .ak-seg__fill{background-position:100% 0}.ak-seg__item.is-done .ak-seg__fill{transform:scaleX(1)}.ak-seg__item.is-current .ak-seg__fill{transform:scaleX(.55);box-shadow:0 0 14px #8b5cf699}.ak-seg__item.is-current .ak-seg__bar:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);width:40%;animation:ak-seg-sweep 1.8s cubic-bezier(.4,0,.2,1) infinite}@keyframes ak-seg-sweep{0%{transform:translate(-110%)}to{transform:translate(260%)}}.ak-seg__label{font-size:12px;color:var(--ak-seg-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}.ak-seg__label span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:2px}.ak-seg__item.is-done .ak-seg__label,.ak-seg__item.is-current .ak-seg__label{color:var(--ak-seg-text)}.ak-seg__foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}.ak-seg__hint{font-size:13px;color:var(--ak-seg-muted);margin:0}.ak-seg__btns{display:flex;gap:10px;margin-left:auto}.ak-seg__btn{font:inherit;font-size:14px;font-weight:600;padding:10px 18px;border-radius:12px;cursor:pointer;border:1px solid var(--ak-seg-line);background:#ffffff0a;color:var(--ak-seg-text);transition:transform .2s var(--ak-seg-ease),background .2s,border-color .2s,box-shadow .2s}.ak-seg__btn:hover{background:#ffffff14;border-color:#ffffff29}.ak-seg__btn:active{transform:scale(.96)}.ak-seg__btn:focus-visible{outline:2px solid var(--ak-seg-b);outline-offset:3px}.ak-seg__btn--primary{border-color:transparent;background:linear-gradient(135deg,var(--ak-seg-a),#6d5cf6 50%,#3b82f6);box-shadow:0 8px 24px -8px #8b5cf6b3}.ak-seg__btn--primary:hover{background:linear-gradient(135deg,#9d74ff,#7c6cff 50%,#4f93ff);box-shadow:0 10px 30px -8px #8b5cf6e6}.ak-seg__btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.ak-seg__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media(max-width:480px){.ak-seg__label{font-size:0}.ak-seg__label span{font-size:10px}.ak-seg__btns{width:100%}.ak-seg__btn{flex:1}}@media(prefers-reduced-motion:reduce){.ak-seg__fill,.ak-seg__btn{transition:none}.ak-seg__item.is-current .ak-seg__bar:after{animation:none}}
+</style></head>
+<body>
+<section class="ak-seg" aria-label="Progression de l'inscription">
+<div class="ak-seg__head">
+<span class="ak-seg__kicker">Création du compte</span>
+<span class="ak-seg__count">Étape <b class="ak-seg__n">3</b> sur 5</span>
+</div>
+<h2 class="ak-seg__title">Vos préférences</h2>
+<div class="ak-seg__track" role="progressbar" aria-label="Étapes de l'inscription" aria-valuemin="1" aria-valuemax="5" aria-valuenow="3" aria-valuetext="Étape 3 sur 5 : Préférences">
+<div class="ak-seg__item" style="--i:0"><div class="ak-seg__bar"><div class="ak-seg__fill"></div></div><div class="ak-seg__label"><span>01</span>Compte</div></div>
+<div class="ak-seg__item" style="--i:1"><div class="ak-seg__bar"><div class="ak-seg__fill"></div></div><div class="ak-seg__label"><span>02</span>Profil</div></div>
+<div class="ak-seg__item" style="--i:2"><div class="ak-seg__bar"><div class="ak-seg__fill"></div></div><div class="ak-seg__label"><span>03</span>Préférences</div></div>
+<div class="ak-seg__item" style="--i:3"><div class="ak-seg__bar"><div class="ak-seg__fill"></div></div><div class="ak-seg__label"><span>04</span>Paiement</div></div>
+<div class="ak-seg__item" style="--i:4"><div class="ak-seg__bar"><div class="ak-seg__fill"></div></div><div class="ak-seg__label"><span>05</span>Confirmation</div></div>
+</div>
+<div class="ak-seg__foot">
+<p class="ak-seg__hint">Environ <b class="ak-seg__eta">2 min</b> restantes</p>
+<div class="ak-seg__btns">
+<button class="ak-seg__btn ak-seg__prev" type="button" aria-label="Étape précédente">Précédent</button>
+<button class="ak-seg__btn ak-seg__btn--primary ak-seg__next" type="button" aria-label="Étape suivante">Suivant</button>
+</div>
+</div>
+<p class="ak-seg__sr" aria-live="polite"></p>
+</section><script>(function(){var root=document.querySelector(".ak-seg"),items=root.querySelectorAll(".ak-seg__item"),track=root.querySelector(".ak-seg__track"),n=root.querySelector(".ak-seg__n"),title=root.querySelector(".ak-seg__title"),eta=root.querySelector(".ak-seg__eta"),live=root.querySelector(".ak-seg__sr"),prev=root.querySelector(".ak-seg__prev"),next=root.querySelector(".ak-seg__next"),titres=["Votre compte","Votre profil","Vos pr\xE9f\xE9rences","Paiement s\xE9curis\xE9","Tout est pr\xEAt !"],noms=["Compte","Profil","Pr\xE9f\xE9rences","Paiement","Confirmation"],step=0;function render(){items.forEach(function(it,i){it.classList.toggle("is-done",i<step),it.classList.toggle("is-current",i===step)}),n.textContent=step+1,title.textContent=titres[step],eta.textContent=step===4?"0 min":5-step-1+" min",track.setAttribute("aria-valuenow",step+1),track.setAttribute("aria-valuetext","\xC9tape "+(step+1)+" sur 5 : "+noms[step]),live.textContent="\xC9tape "+(step+1)+" : "+noms[step],prev.disabled=step===0,next.textContent=step===4?"Terminer":"Suivant"}prev.addEventListener("click",function(){step>0&&(step--,render())}),next.addEventListener("click",function(){step=step<4?step+1:0,render()}),render(),setTimeout(function(){step=2,render()},250)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Crée une barre de progression linéaire segmentée pour un parcours en 5 étapes (Compte, Profil, Préférences, Paiement, Confirmation) dans une carte verre sombre (min(620px,100%), rayon 22px) sur fond #0a0a0b. Grille de 5 rails de 8px arrondis ; chaque segment rempli par scaleX avec un dégradé continu #8b5cf6→#22d3ee, transition .7s cubic-bezier(.22,1,.36,1) décalée de 70 ms par segment. Segment courant rempli à 55 % avec lueur violette et reflet blanc qui balaie en 1,8 s. Libellés numérotés sous chaque segment, compteur « Étape 3 sur 5 ». Boutons Précédent / Suivant, hover éclairci, active scale .96, focus-visible cyan. role=progressbar avec aria-valuetext, annonce aria-live. prefers-reduced-motion : sans transitions ni balayage. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

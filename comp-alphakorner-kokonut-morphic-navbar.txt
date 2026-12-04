@@ -1,0 +1,44 @@
+# AK DESIGN — COMPOSANT : Navbar à morphing liquide
+# id : AlphaKorner/kokonut-morphic-navbar
+# catégorie : navigation
+# description : Barre de navigation dont l'indicateur actif (fond arrondi sombre) glisse en fondu liquide d'un item à l'autre au clic, en s'adaptant à la largeur réelle du libellé — sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morphic Navbar — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:60px 20px;display:flex;justify-content:center}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kok-nav{position:relative;display:inline-flex;padding:5px;border-radius:16px;border:1px solid var(--border);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(10px)}.kok-nav-pill{position:absolute;top:5px;left:5px;height:calc(100% - 10px);border-radius:12px;background:var(--foreground);transition:transform .45s cubic-bezier(.65,0,.35,1),width .45s cubic-bezier(.65,0,.35,1);z-index:1}.kok-nav-item{position:relative;z-index:2;padding:9px 20px;border-radius:12px;border:0;background:transparent;font-family:var(--font);font-weight:600;font-size:13.5px;color:var(--muted-foreground);cursor:pointer;transition:color .3s;white-space:nowrap}.kok-nav-item.kok-active{color:var(--background)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Morphic Navbar</h1>
+<p>Port HTML/CSS/JS autonome de <code>morphic-navbar.tsx</code> — barre de navigation dont l'indicateur actif (fond arrondi) glisse en fondu liquide d'un item à l'autre au clic, en calculant sa position/largeur réelles.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<p class="reui-section-desc">Cliquez sur un item : l'indicateur sombre se déplace et s'adapte à la largeur du libellé avec une transition fluide façon "liquid".</p>
+<div class="reui-panel">
+<nav class="kok-nav" id="kok-nav">
+<div class="kok-nav-pill" id="kok-nav-pill"></div>
+<button class="kok-nav-item kok-active" data-path="/" type="button">accueil</button>
+<button class="kok-nav-item" data-path="/works" type="button">réalisations</button>
+<button class="kok-nav-item" data-path="/blog" type="button">blog</button>
+<button class="kok-nav-item" data-path="/about" type="button">à propos</button>
+</nav>
+</div>
+</div>
+</div><script>(function(){"use strict";var nav=document.getElementById("kok-nav"),pill=document.getElementById("kok-nav-pill"),items=nav.querySelectorAll(".kok-nav-item");function movePill(target){var navRect=nav.getBoundingClientRect(),r=target.getBoundingClientRect();pill.style.width=r.width+"px",pill.style.transform="translateX("+(r.left-navRect.left-5)+"px)"}function setActive(target){items.forEach(function(i){i.classList.remove("kok-active")}),target.classList.add("kok-active"),movePill(target)}items.forEach(function(item){item.addEventListener("click",function(){setActive(item)})}),window.addEventListener("resize",function(){var active=nav.querySelector(".kok-nav-item.kok-active");active&&movePill(active)}),requestAnimationFrame(function(){pill.style.transition="none",movePill(nav.querySelector(".kok-nav-item.kok-active")),requestAnimationFrame(function(){pill.style.transition="transform .45s cubic-bezier(.65,0,.35,1), width .45s cubic-bezier(.65,0,.35,1)"})})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de barre de navigation à morphing autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré de KokonutUI. Les items de navigation (accueil, réalisations, blog, à propos) sont affichés côte à côte dans un conteneur en verre dépoli ; un indicateur de fond sombre (pilule arrondie) se positionne derrière l'item actif. Au clic sur un autre item, l'indicateur calcule dynamiquement la position et la largeur réelles du nouvel item cliqué (getBoundingClientRect) puis glisse fluidement vers sa nouvelle position et largeur via une transition CSS (transform translateX + width) avec un easing prononcé façon liquide, tandis que la couleur du texte de l'item bascule progressivement. L'indicateur se recalcule aussi au redimensionnement de la fenêtre pour rester aligné avec l'item actif. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

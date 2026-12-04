@@ -1,0 +1,57 @@
+# AK DESIGN — COMPOSANT : Carte à effet de souris
+# id : AlphaKorner/kokonut-mouse-effect-card
+# catégorie : premium
+# description : Carte avec lueur radiale, motif de points masqué et léger tilt 3D (perspective + rotateX/rotateY) qui suivent la position du curseur en direct sur mousemove.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carte à effet de souris — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kok-mec-stage{display:flex;justify-content:center;padding:20px 0;perspective:1400px}.kok-mec-card{position:relative;width:100%;max-width:460px;height:380px;border-radius:20px;overflow:hidden;border:1px solid color-mix(in srgb,var(--foreground) 8%,transparent);background:linear-gradient(145deg,#e4e4e7,#fafafa);transform-style:preserve-3d;transition:transform .12s ease-out,box-shadow .25s ease;box-shadow:0 10px 30px #00000014;will-change:transform;--mx:50%;--my:50%}.kok-mec-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 45%);opacity:0;transition:opacity .25s ease;mix-blend-mode:screen}.kok-mec-card.is-hover .kok-mec-glow{opacity:1}.kok-mec-dots{position:absolute;inset:0;background-image:radial-gradient(circle,color-mix(in srgb,var(--foreground) 22%,transparent) 1px,transparent 1.4px);background-size:18px 18px;mask-image:radial-gradient(circle at var(--mx) var(--my),rgba(0,0,0,.9),transparent 55%);-webkit-mask-image:radial-gradient(circle at var(--mx) var(--my),rgba(0,0,0,.9),transparent 55%);opacity:.5}.kok-mec-tag{position:absolute;top:22px;left:22px;z-index:3}.kok-mec-tag p{margin:0;font-weight:700;font-size:13px;color:#18181b}.kok-mec-tag span{font-size:11px;color:#18181b99;font-weight:500}.kok-mec-body{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 24px;text-align:center}.kok-mec-body h2{margin:0;font-size:34px;font-weight:700;color:#18181b;letter-spacing:-.02em}.kok-mec-body p{margin:0;max-width:280px;font-size:14px;color:#3f3f46;font-weight:500;line-height:1.5}.kok-mec-ctas{display:flex;gap:10px;margin-top:4px}.kok-mec-btn{border-radius:999px;padding:9px 20px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:opacity .15s,background .15s}.kok-mec-btn.primary{background:#18181b;color:#fff;box-shadow:0 6px 16px #0000002e}.kok-mec-btn.primary:hover{opacity:.86}.kok-mec-btn.outline{background:transparent;border-color:#18181b40;color:#18181b}.kok-mec-btn.outline:hover{background:#18181b0f}.kok-mec-foot{position:absolute;left:0;right:0;bottom:18px;z-index:3;text-align:center}.kok-mec-foot span{font-size:11.5px;font-weight:500;color:#18181b99;background:#ffffff8c;padding:4px 12px;border-radius:999px}.kok-mec-hint{margin-top:14px;text-align:center;font-size:12px;color:var(--muted-foreground)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Carte à effet de souris</h1>
+<p>Port HTML/CSS/JS autonome de <code>mouse-effect-card.tsx</code> — lueur radiale et léger tilt 3D qui suivent la position du curseur en direct.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Déplacez la souris au-dessus de la carte : la lueur, le motif de points et l'inclinaison suivent le curseur (calcul de position relative sur <code>mousemove</code>).</p>
+<div class="reui-panel">
+<div class="kok-mec-stage">
+<div class="kok-mec-card" id="kok-mec-card" tabindex="0" aria-label="Acme — Créez des interfaces avec des motifs interactifs">
+<div class="kok-mec-dots"></div>
+<div class="kok-mec-glow"></div>
+<div class="kok-mec-tag">
+<p>Étude de cas</p>
+<span>Découvrez quelque chose de nouveau</span>
+</div>
+<div class="kok-mec-body">
+<h2>Acme</h2>
+<p>Créez des interfaces avec des motifs interactifs qui réagissent à chaque mouvement.</p>
+<div class="kok-mec-ctas">
+<button class="kok-mec-btn primary" type="button">Commencer</button>
+<button class="kok-mec-btn outline" type="button">Voir la doc</button>
+</div>
+</div>
+<div class="kok-mec-foot"><span>On s'occupe de tout</span></div>
+</div>
+</div>
+<p class="kok-mec-hint">Astuce : la carte reste focusable (Tab) — le focus centre l'effet pour l'accessibilité clavier.</p>
+</div>
+</div>
+</div><script>(function(){"use strict";var card=document.getElementById("kok-mec-card"),MAX_TILT=8;function setFromPoint(px,py,rect){var xPct=px/rect.width*100,yPct=py/rect.height*100;card.style.setProperty("--mx",xPct+"%"),card.style.setProperty("--my",yPct+"%");var rotY=(px/rect.width-.5)*MAX_TILT*2,rotX=-(py/rect.height-.5)*MAX_TILT*2;card.style.transform="rotateX("+rotX.toFixed(2)+"deg) rotateY("+rotY.toFixed(2)+"deg)"}card.addEventListener("mousemove",function(e){var rect=card.getBoundingClientRect(),px=e.clientX-rect.left,py=e.clientY-rect.top;card.classList.add("is-hover"),setFromPoint(px,py,rect)}),card.addEventListener("mouseleave",function(){card.classList.remove("is-hover"),card.style.transform="rotateX(0deg) rotateY(0deg)",card.style.setProperty("--mx","50%"),card.style.setProperty("--my","50%")}),card.addEventListener("focus",function(){var rect=card.getBoundingClientRect();card.classList.add("is-hover"),setFromPoint(rect.width/2,rect.height/2,rect)}),card.addEventListener("blur",function(){card.classList.remove("is-hover"),card.style.transform="rotateX(0deg) rotateY(0deg)"}),card.addEventListener("keydown",function(e){var rect=card.getBoundingClientRect(),step=Math.min(rect.width,rect.height)*.12,cur=card.getAttribute("data-px")?parseFloat(card.getAttribute("data-px")):rect.width/2,cuy=card.getAttribute("data-py")?parseFloat(card.getAttribute("data-py")):rect.height/2,nx=cur,ny=cuy;if(e.key==="ArrowUp")ny=Math.max(0,cuy-step),e.preventDefault();else if(e.key==="ArrowDown")ny=Math.min(rect.height,cuy+step),e.preventDefault();else if(e.key==="ArrowLeft")nx=Math.max(0,cur-step),e.preventDefault();else if(e.key==="ArrowRight")nx=Math.min(rect.width,cur+step),e.preventDefault();else return;card.setAttribute("data-px",nx),card.setAttribute("data-py",ny),setFromPoint(nx,ny,rect)})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux une carte premium interactive qui réagit au mouvement de la souris : quand le curseur se déplace au-dessus de la carte, je veux une lueur radiale qui suit sa position, un motif de points en arrière-plan révélé autour du curseur, et une légère inclinaison 3D (perspective + rotateX/rotateY) calculée à partir de la position relative du curseur dans la carte. Au survol la carte doit aussi projeter une ombre plus marquée, et au départ de la souris tout doit revenir doucement à l'état neutre. La carte contient un badge en haut à gauche, un titre, un sous-titre, deux boutons d'appel à l'action et un texte de pied de carte. Elle doit rester accessible au clavier (le focus centre l'effet, les flèches permettent de le déplacer). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

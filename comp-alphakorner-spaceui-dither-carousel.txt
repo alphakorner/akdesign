@@ -1,0 +1,63 @@
+# AK DESIGN — COMPOSANT : Carrousel tramé (dither)
+# id : AlphaKorner/spaceui-dither-carousel
+# catégorie : galeries
+# description : Carrousel 3D vertical en perspective CSS avec effet de tramage (dithering) animé en overlay canvas — sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dither Carousel — Bibliothèque de composants</title><style><style> :root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-dither-stage{position:relative;height:420px;border-radius:16px;overflow:hidden;background:#101014;perspective:1300px;cursor:grab;touch-action:none;user-select:none;outline:none}.su-dither-stage:active{cursor:grabbing}.su-dither-ring{position:absolute;top:50%;left:50%;width:0;height:0;transform-style:preserve-3d}.su-dither-card{position:absolute;width:150px;height:184px;margin:-92px 0 0 -75px;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px #00000073;backface-visibility:hidden;transition:box-shadow .2s}.su-dither-card[data-hover=true]{box-shadow:0 22px 54px #0009}.su-dither-card-inner{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10px}.su-dither-card-label{color:#fff;font-size:11px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.6)}.su-dither-canvas{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.85}.su-dither-hud{position:absolute;inset:0;pointer-events:none;font-family:var(--font)}.su-dither-brand{position:absolute;top:6%;left:5%;color:#fff;font-size:13px;font-weight:600;letter-spacing:-.01em;text-shadow:0 1px 3px rgba(0,0,0,.5)}.su-dither-title{position:absolute;bottom:7%;left:5%;color:#fff;font-size:22px;font-weight:600;letter-spacing:-.01em;text-shadow:0 2px 6px rgba(0,0,0,.55)}.su-dither-count{position:absolute;bottom:7%;right:5%;color:#ffffffbf;font-size:13px;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.5)}.su-dither-count span{opacity:.5}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Dither Carousel</h1>
+<p>Port HTML/CSS/JS autonome du carrousel 3D <code>block/dither-carousel.tsx</code> — anneau de cartes en perspective CSS 3D (le rendu WebGL2 d'origine est remplacé), molette/glisser pour tourner, tramage (dithering) en post-effet via un canvas superposé, aucune dépendance, aucune requête réseau.</p>
+</div>
+<div class="reui-section">
+<h2>Carrousel</h2>
+<p class="reui-section-desc">Molette ou glisser-déposer vertical pour faire défiler. Flèches ↑ / ↓ au clavier. Cliquer une carte pour la centrer.</p>
+<div class="reui-controls">
+<div class="reui-control"><label>Motif de tramage</label>
+<select id="dc-shape">
+<option value="dots" selected>points</option>
+<option value="cross">croix</option>
+<option value="diamond">diamant</option>
+<option value="bayer">bayer</option>
+</select>
+</div>
+<div class="reui-control"><label>Taille de cellule</label>
+<select id="dc-cell">
+<option value="4">fin</option>
+<option value="7" selected>moyen</option>
+<option value="12">grossier</option>
+</select>
+</div>
+</div>
+<div class="reui-panel" style="padding:0;">
+<div class="su-dither-stage" id="dc-stage" tabindex="0">
+<div class="su-dither-ring" id="dc-ring"></div>
+<canvas class="su-dither-canvas" id="dc-canvas"></canvas>
+<div class="su-dither-hud">
+<div class="su-dither-brand">Alpha Korner — Galerie</div>
+<div class="su-dither-title" id="dc-title"></div>
+<div class="su-dither-count" id="dc-count"></div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var PALETTES=[["#F0E6EB","#B05A49"],["#8FAAD7","#B0CDF2"],["#D0AE93","#FAEDCE"],["#EDF5F8","#C8D5DA"],["#EDEDEE","#332D2D"],["#FAF7EE","#EBCA94"]],ITEMS=["Refonte Alpha Korner","Alsa Services","Volt&Go","AURA","Cin\xE9Go","ZYRA Protocol"].map(function(title,i){return{title,palette:PALETTES[i%PALETTES.length]}}),count=ITEMS.length,stage=document.getElementById("dc-stage"),ring=document.getElementById("dc-ring"),canvas=document.getElementById("dc-canvas"),ctx=canvas.getContext("2d"),titleEl=document.getElementById("dc-title"),countEl=document.getElementById("dc-count"),shapeSel=document.getElementById("dc-shape"),cellSel=document.getElementById("dc-cell"),reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,RADIUS=170,ANGLE_STEP=360/count,progress=0,goal=0,active=0,cardEls=ITEMS.map(function(item,i){var el=document.createElement("div");el.className="su-dither-card";var grad="linear-gradient(160deg,"+item.palette[0]+","+item.palette[1]+")";return el.innerHTML='<div class="su-dither-card-inner" style="background:'+grad+';"><span class="su-dither-card-label">'+item.title+"</span></div>",el.addEventListener("click",function(){var want=((i-0)%count+count)%count,to=want+Math.round((goal-want)/count)*count;goal=to}),ring.appendChild(el),el});function layout(){for(var i=0;i<count;i++){var slot=((i-progress)%count+count)%count;slot>count/2&&(slot-=count);var angle=slot*ANGLE_STEP,t="translate(-50%,-50%) rotateX("+-angle+"deg) translateZ("+RADIUS+"px)";cardEls[i].style.transform=t;var depth=Math.cos(angle*Math.PI/180);cardEls[i].style.opacity=String(Math.max(.18,.35+.65*depth)),cardEls[i].style.zIndex=String(Math.round(depth*100)),cardEls[i].setAttribute("data-hover",Math.abs(slot)<.5?"true":"false")}var near=(Math.round(goal)%count+count)%count;near!==active&&(active=near,titleEl.textContent=ITEMS[active].title,countEl.innerHTML=String(active+1).padStart(2,"0")+"<span> / "+String(count).padStart(2,"0")+"</span>")}function resizeCanvas(){var r=stage.getBoundingClientRect();canvas.width=r.width,canvas.height=r.height,drawDither()}function drawDither(){var w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);var cell=parseInt(cellSel.value,10),shape=shapeSel.value;if(ctx.fillStyle="rgba(255,255,255,0.5)",shape==="bayer"){for(var m=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]],y=0;y<h;y+=cell)for(var x=0;x<w;x+=cell){var v=m[(y/cell|0)%4][(x/cell|0)%4]/16;ctx.fillStyle="rgba(255,255,255,"+(v*.35).toFixed(3)+")",ctx.fillRect(x,y,cell-1,cell-1)}return}for(var yy=cell/2;yy<h;yy+=cell)for(var xx=cell/2;xx<w;xx+=cell){ctx.beginPath();var r=cell*.24;shape==="dots"?(ctx.arc(xx,yy,r,0,Math.PI*2),ctx.fill()):shape==="cross"?(ctx.fillRect(xx-r,yy-1,r*2,2),ctx.fillRect(xx-1,yy-r,2,r*2)):shape==="diamond"&&(ctx.moveTo(xx,yy-r),ctx.lineTo(xx+r,yy),ctx.lineTo(xx,yy+r),ctx.lineTo(xx-r,yy),ctx.closePath(),ctx.fill())}}shapeSel.addEventListener("change",drawDither),cellSel.addEventListener("change",drawDither),window.addEventListener("resize",resizeCanvas);var lastInput=0,snapped=!0;function onWheel(e){e.preventDefault(),goal+=e.deltaY*.0035,lastInput=performance.now(),snapped=!1}stage.addEventListener("wheel",onWheel,{passive:!1});var dragFrom=null;stage.addEventListener("pointerdown",function(e){dragFrom=e.clientY,stage.setPointerCapture(e.pointerId)}),stage.addEventListener("pointermove",function(e){if(dragFrom!==null){var travel=dragFrom-e.clientY;dragFrom=e.clientY,goal+=travel*.012,lastInput=performance.now(),snapped=!1}}),window.addEventListener("pointerup",function(){dragFrom=null}),stage.addEventListener("keydown",function(e){e.key==="ArrowDown"?(goal+=1,e.preventDefault()):e.key==="ArrowUp"&&(goal-=1,e.preventDefault())});function tick(){requestAnimationFrame(tick),!snapped&&performance.now()-lastInput>260&&(goal=Math.round(goal),snapped=!0);var ease=reduced?1:snapped?.08:.14;progress+=(goal-progress)*ease,layout()}resizeCanvas(),layout(),titleEl.textContent=ITEMS[0].title,countEl.innerHTML="01<span> / "+String(count).padStart(2,"0")+"</span>",requestAnimationFrame(tick)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant carrousel 3D autonome (HTML/CSS/JS vanilla, sans dépendance, sans WebGL) inspiré d'un design system shadcn/spaceui. Il doit afficher un anneau de cartes en perspective CSS 3D qui tourne verticalement à la molette ou au glisser-pointeur, avec accroche (snap) sur la carte la plus proche après un temps d'inactivité, navigation au clavier (flèches haut/bas), clic sur une carte pour la centrer, titre et compteur (01/06) de la carte active en overlay, et un effet de tramage (dithering) animé par-dessus tout le carrousel via un canvas en mix-blend-mode avec au moins 4 motifs sélectionnables (points, croix, diamant, bayer) et une taille de cellule réglable. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

@@ -1,0 +1,52 @@
+# AK DESIGN — COMPOSANT : Fondu liquide tramé
+# id : AlphaKorner/spaceui-fluid-dither-crossfade
+# catégorie : fonds
+# description : Fondu-enchaîné Canvas 2D entre deux dégradés, déformé par une onde liquide suivant le curseur, avec tramage procédural façon Bayer et pixellisation réglable.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluid Dither Crossfade — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select,.reui-control input[type=range]{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-fdc{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0e0e0e;cursor:crosshair}.su-fdc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Fluid Dither Crossfade</h1>
+<p>Port Canvas 2D + JS autonome d'un effet de fondu-enchaîné entre deux dégradés, déformé par une onde liquide qui suit le curseur, avec tramage (dithering) procédural façon Bayer — remplace le shader WebGL/Three.js d'origine.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Déplacez le curseur sur la zone pour créer des ondulations ; la grille de tramage pixelise le rendu façon impression demi-teinte.</p>
+<div class="reui-controls">
+<div class="reui-control"><label>Taille du pinceau</label>
+<input type="range" id="fdc-brush" min="0.1" max="0.6" step="0.02" value="0.3">
+</div>
+<div class="reui-control"><label>Grille de trame</label>
+<input type="range" id="fdc-grid" min="6" max="48" step="1" value="20">
+</div>
+<div class="reui-control"><label>Pixellisation</label>
+<input type="range" id="fdc-pixel" min="20" max="200" step="5" value="90">
+</div>
+<label class="reui-control chk"><input type="checkbox" id="fdc-dither" checked> Tramage activé</label>
+</div>
+<div class="reui-panel" style="padding:0;">
+<div class="su-fdc" id="fdc">
+<canvas id="fdc-canvas"></canvas>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var wrap=document.getElementById("fdc"),canvas=document.getElementById("fdc-canvas"),ctx=canvas.getContext("2d",{willReadFrequently:!0}),brushCtl=document.getElementById("fdc-brush"),gridCtl=document.getElementById("fdc-grid"),pixelCtl=document.getElementById("fdc-pixel"),ditherCtl=document.getElementById("fdc-dither"),reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,BAYER4=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]],W=0,H=0,dpr=1,mouseX=.5,mouseY=.5,targetX=.5,targetY=.5,moving=!1,idleTimer=null,t=0,GRID=48,field=new Float32Array(GRID*GRID),fieldVel=new Float32Array(GRID*GRID);function resize(){var rect=wrap.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2),W=rect.width,H=rect.height,canvas.width=Math.round(W*dpr),canvas.height=Math.round(H*dpr)}window.addEventListener("resize",resize),new ResizeObserver(resize).observe(wrap),resize();function gradA(u,v){var r=Math.floor(30+u*180+v*20),g=Math.floor(40+v*90+u*40),b=Math.floor(90+(1-u)*120);return[r,g,b]}function gradB(u,v){var r=Math.floor(20+(1-v)*60),g=Math.floor(30+u*70+v*30),b=Math.floor(80+v*150+u*30);return[r,g,b]}function addImpulse(px,py,strength){for(var gx=Math.floor(px*(GRID-1)),gy=Math.floor(py*(GRID-1)),radius=Math.max(1,Math.round(parseFloat(brushCtl.value)*GRID*.5)),y=-radius;y<=radius;y++)for(var x=-radius;x<=radius;x++){var xi=gx+x,yi=gy+y;if(!(xi<0||yi<0||xi>=GRID||yi>=GRID)){var d=Math.sqrt(x*x+y*y)/radius;if(!(d>1)){var falloff=(1-d)*(1-d);field[yi*GRID+xi]+=strength*falloff}}}}function stepField(){for(var y=0;y<GRID;y++)for(var x=0;x<GRID;x++){var i=y*GRID+x,sum=0,count=0;x>0&&(sum+=field[i-1],count++),x<GRID-1&&(sum+=field[i+1],count++),y>0&&(sum+=field[i-GRID],count++),y<GRID-1&&(sum+=field[i+GRID],count++);var avg=count?sum/count:0;fieldVel[i]+=(avg-field[i])*.28,fieldVel[i]*=.9}for(var k=0;k<field.length;k++)field[k]+=fieldVel[k],field[k]*=.965}function sampleField(u,v){var gx=Math.min(GRID-1,Math.max(0,Math.round(u*(GRID-1)))),gy=Math.min(GRID-1,Math.max(0,Math.round(v*(GRID-1))));return field[gy*GRID+gx]}function render(){t+=reduced?0:.016,mouseX+=(targetX-mouseX)*.12,mouseY+=(targetY-mouseY)*.12,moving&&!reduced&&addImpulse(mouseX,mouseY,.9),reduced||stepField();var pixelRes=Math.round(parseFloat(pixelCtl.value)),gridSize=Math.round(parseFloat(gridCtl.value)),ditherOn=ditherCtl.checked,cw=Math.max(1,Math.round(pixelRes)),ch=Math.max(1,Math.round(pixelRes*(H/W))),off=render._off||(render._off=document.createElement("canvas"));off.width=cw,off.height=ch;for(var octx=off.getContext("2d"),imgData=octx.createImageData(cw,ch),data=imgData.data,y=0;y<ch;y++)for(var x=0;x<cw;x++){var u=x/(cw-1||1),v=y/(ch-1||1),warp=sampleField(u,v)*.6,uu=Math.min(1,Math.max(0,u+warp)),vv=Math.min(1,Math.max(0,v-warp*.6)),dx=u-mouseX,dy=v-mouseY,dist=Math.sqrt(dx*dx+dy*dy),mix=Math.min(1,Math.max(0,.55-dist*1.1+Math.sin(t*1.3+u*6)*.03)),a=gradA(uu,vv),b=gradB(uu,vv),r=a[0]+(b[0]-a[0])*mix,g=a[1]+(b[1]-a[1])*mix,bl=a[2]+(b[2]-a[2])*mix;if(ditherOn){var bx=Math.floor(x/(cw/gridSize))%4,by=Math.floor(y/(ch/gridSize))%4,threshold=(BAYER4[by][bx]/16-.5)*28;r+=threshold,g+=threshold,bl+=threshold}var idx=(y*cw+x)*4;data[idx]=Math.min(255,Math.max(0,r)),data[idx+1]=Math.min(255,Math.max(0,g)),data[idx+2]=Math.min(255,Math.max(0,bl)),data[idx+3]=255}octx.putImageData(imgData,0,0),ctx.imageSmoothingEnabled=!1,ctx.clearRect(0,0,canvas.width,canvas.height),ctx.drawImage(off,0,0,canvas.width,canvas.height),requestAnimationFrame(render)}requestAnimationFrame(render),wrap.addEventListener("pointermove",function(e){var rect=wrap.getBoundingClientRect();targetX=(e.clientX-rect.left)/rect.width,targetY=(e.clientY-rect.top)/rect.height,moving=!0,clearTimeout(idleTimer),idleTimer=setTimeout(function(){moving=!1},600)}),wrap.addEventListener("pointerleave",function(){moving=!1,clearTimeout(idleTimer)})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un effet visuel autonome (HTML/CSS/JS vanilla, sans dépendance, utilisant uniquement Canvas 2D — pas de WebGL/Three.js) qui simule un fondu-enchaîné entre deux images (remplacées par des dégradés procéduraux) déformé par une onde liquide qui suit le curseur de la souris (grille de simulation basse résolution relaxée à chaque frame, façon champ de hauteur qui se propage et s'amortit). Le rendu final doit être pixellisé (résolution réglable) puis tramé avec une matrice de Bayer 4×4 pour un rendu façon impression demi-teinte, avec un réglage d'activation du tramage, de taille de grille de trame et de taille du pinceau d'interaction. Le mélange entre les deux dégradés doit être centré sur la position du curseur (plus on est proche, plus l'image B domine). Respecte prefers-reduced-motion (arrête l'accumulation d'ondes). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

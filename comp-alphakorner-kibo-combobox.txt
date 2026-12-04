@@ -1,0 +1,67 @@
+# AK DESIGN — COMPOSANT : Combobox
+# id : AlphaKorner/kibo-combobox
+# catégorie : selecteurs
+# description : Champ de sélection avec recherche en direct, navigation clavier, coche visuelle sur l'option choisie et état "aucun résultat".
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combobox — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kib-combo{position:relative;width:280px;max-width:100%}.kib-combo-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;height:36px;padding:0 12px;border:1px solid var(--input);border-radius:8px;background:var(--background);color:var(--foreground);font-size:13.5px;font-family:var(--font);cursor:pointer}.kib-combo-trigger:hover{background:var(--muted)}.kib-combo-trigger:focus-visible,.kib-combo-trigger.kib-open{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 30%,transparent)}.kib-combo-trigger .kib-placeholder{color:var(--muted-foreground)}.kib-combo-trigger svg{width:15px;height:15px;color:var(--muted-foreground);flex-shrink:0;transition:transform .15s ease}.kib-combo-trigger.kib-open svg{transform:rotate(180deg)}.kib-combo-panel{position:absolute;top:calc(100% + 6px);left:0;width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 28px -12px #00000047;z-index:20;overflow:hidden;display:none}.kib-combo-panel.kib-show{display:block}.kib-combo-search{border-bottom:1px solid var(--border);padding:6px 10px;display:flex;align-items:center;gap:6px}.kib-combo-search svg{width:14px;height:14px;color:var(--muted-foreground);flex-shrink:0}.kib-combo-search input{flex:1;border:none;outline:none;background:transparent;color:var(--foreground);font-size:13px;font-family:var(--font);padding:6px 0}.kib-combo-list{max-height:220px;overflow-y:auto;padding:4px}.kib-combo-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:7px;font-size:13px;cursor:pointer}.kib-combo-item:hover,.kib-combo-item.kib-active{background:var(--accent)}.kib-combo-item .kib-check{width:14px;height:14px;color:var(--primary);visibility:hidden;flex-shrink:0}.kib-combo-item.kib-selected .kib-check{visibility:visible}.kib-combo-empty{padding:18px 10px;text-align:center;font-size:12.5px;color:var(--muted-foreground)}.kib-combo-value-row{display:flex;align-items:center;gap:8px;overflow:hidden}.kib-combo-value-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kib-combo-demos{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}@media(max-width:700px){.kib-combo-demos{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Combobox</h1>
+<p>Port HTML/CSS/JS autonome de <code>combobox/index.tsx</code> — champ select avec recherche en direct, navigation clavier et coche visuelle sur la sélection.</p>
+</div>
+<div class="reui-section">
+<h2>Sélecteur de framework</h2>
+<p class="reui-section-desc">Cliquez pour ouvrir, tapez pour filtrer, ↑/↓ pour naviguer, Entrée pour valider, Échap ou clic extérieur pour fermer.</p>
+<div class="kib-combo-demos">
+<div class="reui-panel">
+<div class="kib-combo" id="combo-1">
+<button class="kib-combo-trigger" type="button" aria-haspopup="listbox">
+<span class="kib-combo-value-row"><span class="kib-placeholder">Choisir un framework...</span></span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>
+</button>
+<div class="kib-combo-panel">
+<div class="kib-combo-search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+<input type="text" placeholder="Rechercher un framework..." autocomplete="off">
+</div>
+<div class="kib-combo-list" role="listbox"></div>
+</div>
+</div>
+</div>
+<div class="reui-panel">
+<div class="kib-combo" id="combo-2">
+<button class="kib-combo-trigger" type="button" aria-haspopup="listbox">
+<span class="kib-combo-value-row"><span class="kib-placeholder">Assigner à...</span></span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>
+</button>
+<div class="kib-combo-panel">
+<div class="kib-combo-search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+<input type="text" placeholder="Rechercher un membre..." autocomplete="off">
+</div>
+<div class="kib-combo-list" role="listbox"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>',DATASETS={"combo-1":{type:"framework",placeholder:"Choisir un framework...",items:[{value:"nextjs",label:"Next.js"},{value:"remix",label:"Remix"},{value:"astro",label:"Astro"},{value:"nuxt",label:"Nuxt.js"},{value:"sveltekit",label:"SvelteKit"},{value:"vite",label:"Vite"},{value:"gatsby",label:"Gatsby"},{value:"solidstart",label:"SolidStart"}]},"combo-2":{type:"membre",placeholder:"Assigner \xE0...",items:[{value:"brice",label:"Brice Jacotet"},{value:"yanis",label:"Yanis BGH"},{value:"amel",label:"Amel K."},{value:"paul",label:"Paul Weiss"},{value:"sofia",label:"Sofia Muller"}]}};function initCombo(root){var data=DATASETS[root.id],trigger=root.querySelector(".kib-combo-trigger"),panel=root.querySelector(".kib-combo-panel"),input=root.querySelector(".kib-combo-search input"),list=root.querySelector(".kib-combo-list"),valueRow=root.querySelector(".kib-combo-value-row"),open=!1,activeIdx=-1,selectedValue=null,filtered=data.items.slice();function renderList(){if(list.innerHTML="",filtered.length===0){list.innerHTML='<div class="kib-combo-empty">Aucun r\xE9sultat trouv\xE9.</div>';return}filtered.forEach(function(item,idx){var row=document.createElement("div");row.className="kib-combo-item"+(item.value===selectedValue?" kib-selected":"")+(idx===activeIdx?" kib-active":""),row.setAttribute("role","option"),row.dataset.value=item.value,row.innerHTML="<span>"+item.label+'</span><span class="kib-check">'+CHECK+"</span>",row.addEventListener("mouseenter",function(){activeIdx=idx,renderList()}),row.addEventListener("click",function(){selectItem(item)}),list.appendChild(row)})}function selectItem(item){selectedValue=item.value,valueRow.innerHTML="<span>"+item.label+"</span>",closePanel(),trigger.focus()}function filterItems(q){var query=q.trim().toLowerCase();filtered=data.items.filter(function(it){return it.label.toLowerCase().indexOf(query)>-1}),activeIdx=filtered.length?0:-1,renderList()}function openPanel(){open=!0,panel.classList.add("kib-show"),trigger.classList.add("kib-open"),input.value="",filterItems(""),setTimeout(function(){input.focus()},0)}function closePanel(){open=!1,panel.classList.remove("kib-show"),trigger.classList.remove("kib-open")}function togglePanel(){open?closePanel():openPanel()}trigger.addEventListener("click",togglePanel),input.addEventListener("input",function(){filterItems(input.value)}),input.addEventListener("keydown",function(e){e.key==="ArrowDown"?(e.preventDefault(),filtered.length&&(activeIdx=Math.min(filtered.length-1,activeIdx+1),renderList())):e.key==="ArrowUp"?(e.preventDefault(),filtered.length&&(activeIdx=Math.max(0,activeIdx-1),renderList())):e.key==="Enter"?(e.preventDefault(),activeIdx>-1&&filtered[activeIdx]&&selectItem(filtered[activeIdx])):e.key==="Escape"&&(e.preventDefault(),closePanel(),trigger.focus())}),document.addEventListener("click",function(e){open&&!root.contains(e.target)&&closePanel()}),renderList()}document.querySelectorAll(".kib-combo").forEach(initCombo)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant "Combobox" : un champ de sélection avec un menu déroulant qui s'ouvre au clic et se ferme au clic à l'extérieur ou avec la touche Échap. Le menu contient un champ de recherche qui filtre la liste d'options en direct au fil de la frappe, avec navigation possible au clavier (flèches haut/bas pour parcourir les options, Entrée pour valider). L'option actuellement sélectionnée doit afficher une coche visuelle, et si aucune option ne correspond à la recherche, un état "aucun résultat trouvé" doit s'afficher proprement. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

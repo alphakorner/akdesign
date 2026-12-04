@@ -1,0 +1,113 @@
+# AK DESIGN — COMPOSANT : Bouton copier
+# id : AlphaKorner/spaceui-copy
+# catégorie : boutons
+# description : Bouton de copie presse-papiers avec icône qui morphe de la copie vers une coche de confirmation, puis revient après quelques secondes.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copy — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:12px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-copy{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;position:relative;overflow:hidden;transition:background-color .12s,border-color .12s}.su-copy:hover{background:var(--muted)}.su-copy.sm{width:28px;height:28px;border-radius:7px}.su-copy.lg{width:36px;height:36px}.su-copy svg{width:15px;height:15px;position:absolute;transition:opacity .18s,transform .18s}.su-copy .icon-copy{opacity:1;transform:scale(1) rotate(0)}.su-copy .icon-check{opacity:0;transform:scale(.5) rotate(-45deg);color:#16a34a}.su-copy.copied .icon-copy{opacity:0;transform:scale(.5) rotate(45deg)}.su-copy.copied .icon-check{opacity:1;transform:scale(1) rotate(0)}.su-copy-row{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--muted);border-radius:10px;padding:8px 8px 8px 14px;font-family:ui-monospace,monospace;font-size:12.5px;max-width:340px}.su-copy-row span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--foreground)}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Copy</h1>
+<p>Port HTML/CSS/JS autonome d'un bouton de copie presse-papiers avec icône qui « morphe » de la copie vers la coche de confirmation, puis revient après un délai.</p>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Bouton seul">
+<div class="reui-mini-label">Bouton seul</div>
+<div class="reui-variant-demo">
+<button type="button" class="su-copy" data-copy="strassweb67@gmail.com" aria-label="Copier l'e-mail">
+<svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+<svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Bouton seul</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Ligne de code / clé API">
+<div class="reui-mini-label">Ligne de code / clé API</div>
+<div class="reui-variant-demo">
+<div class="su-copy-row">
+<span>npm install @alpha-os/akdesign</span>
+<button type="button" class="su-copy sm" data-copy="npm install @alpha-os/akdesign" aria-label="Copier la commande">
+<svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+<svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+</button>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Ligne de code</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Grande taille">
+<div class="reui-mini-label">Grande taille</div>
+<div class="reui-variant-demo">
+<button type="button" class="su-copy lg" data-copy="https://alpha-korner.com" aria-label="Copier le lien">
+<svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+<svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+</button>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Grande taille</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
+</div><script>(function(){"use strict";function copyText(text){return navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(text).catch(function(){fallbackCopy(text)}):(fallbackCopy(text),Promise.resolve())}function fallbackCopy(text){var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.opacity="0",document.body.appendChild(ta),ta.select();try{document.execCommand("copy")}catch{}document.body.removeChild(ta)}Array.prototype.forEach.call(document.querySelectorAll(".su-copy"),function(btn){var timer=null;btn.addEventListener("click",function(){var text=btn.getAttribute("data-copy")||"";copyText(text),btn.classList.add("copied"),btn.setAttribute("aria-label","Copi\xE9 !"),clearTimeout(timer),timer=setTimeout(function(){btn.classList.remove("copied"),btn.setAttribute("aria-label","Copier")},3e3)})});var COPY_ENGINE_JS=`function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).catch(function(){ fallbackCopy(text); });
+  }
+  fallbackCopy(text);
+  return Promise.resolve();
+}
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");
+  ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{document.execCommand("copy");}catch(e){}
+  document.body.removeChild(ta);
+}
+Array.prototype.forEach.call(document.querySelectorAll(".su-copy"),function(btn){
+  var timer=null;
+  btn.addEventListener("click",function(){
+    var text=btn.getAttribute("data-copy")||"";
+    copyText(text);
+    btn.classList.add("copied");
+    btn.setAttribute("aria-label","Copi\xE9 !");
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove("copied");
+      btn.setAttribute("aria-label","Copier");
+    },3000);
+  });
+});`;function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+<script>
+(function(){
+"use strict";
+`+COPY_ENGINE_JS+`
+})();
+<\/script>
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un bouton de copie dans le presse-papiers autonome en HTML/CSS/JS vanilla, sans dépendance : au clic, le texte fourni est copié via `navigator.clipboard.writeText` (avec repli sur un `<textarea>` + `document.execCommand('copy')` si l'API n'est pas disponible ou le contexte non sécurisé), l'icône passe en 200ms environ d'une icône de copie à une coche verte avec une petite rotation/échelle façon morph, puis revient à l'état initial après quelques secondes. Prévoit 3 tailles de bouton (petit/normal/grand), un exemple isolé, un exemple intégré dans une ligne de commande façon terminal avec le texte tronqué si trop long, et un `aria-label` qui reflète l'état (« Copier » / « Copié ! »). Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

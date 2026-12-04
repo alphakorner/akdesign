@@ -1,0 +1,45 @@
+# AK DESIGN — COMPOSANT : Ciel et nuages animés
+# id : AlphaKorner/spaceui-cloud
+# catégorie : fonds
+# description : Fond animé de ciel et nuages procéduraux en Canvas 2D avec parallaxe à la souris et couleurs personnalisables — sans dépendance.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud — Bibliothèque de composants</title><style><style> :root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-cloud-wrap{position:relative;height:300px;border-radius:16px;overflow:hidden}.su-cloud-wrap canvas{display:block;width:100%;height:100%}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Cloud</h1>
+<p>Port HTML/CSS/JS autonome du fond animé <code>shader/cloud.tsx</code> — ciel et nuages procéduraux en Canvas 2D (dégradés radiaux superposés, dérive animée, parallaxe à la souris), remplace le shader WebGPU d'origine, sans dépendance.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Ciel</label>
+<select id="cl-sky"><option value="#68b8d7" selected>jour</option><option value="#2b4a7a">crépuscule</option><option value="#0d1b33">nuit</option></select>
+</div>
+<div class="reui-control"><label>Vitesse</label>
+<select id="cl-speed"><option value="0.4">lente</option><option value="1" selected>normale</option><option value="2.2">rapide</option></select>
+</div>
+</div>
+<div class="reui-panel" style="padding:0;">
+<div class="su-cloud-wrap"><canvas id="cl-canvas"></canvas></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var canvas=document.getElementById("cl-canvas"),ctx=canvas.getContext("2d"),skySel=document.getElementById("cl-sky"),speedSel=document.getElementById("cl-speed"),reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function resize(){var r=canvas.parentElement.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr),canvas.height=Math.round(r.height*dpr)}resize(),window.addEventListener("resize",resize);var mouseX=.5,mouseY=.5,easeX=.5,easeY=.5;canvas.addEventListener("pointermove",function(e){var r=canvas.getBoundingClientRect();mouseX=(e.clientX-r.left)/Math.max(r.width,1),mouseY=(e.clientY-r.top)/Math.max(r.height,1)});function seededBlobs(n,seed){var arr=[],s=seed;function rand(){return s=(s*9301+49297)%233280,s/233280}for(var i=0;i<n;i++)arr.push({x:rand(),y:.15+rand()*.5,r:.09+rand()*.16,speed:.05+rand()*.12,phase:rand()*100});return arr}var layerFar=seededBlobs(6,11),layerNear=seededBlobs(4,42),start=performance.now();function frame(now){requestAnimationFrame(frame);var w=canvas.width,h=canvas.height;if(!w||!h)return;var speed=parseFloat(speedSel.value),t=reduced?0:(now-start)/1e3*speed;easeX+=(mouseX-easeX)*.05,easeY+=(mouseY-easeY)*.05;var sky=skySel.value,grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,sky),grad.addColorStop(1,"#eaf3fa"),ctx.fillStyle=grad,ctx.fillRect(0,0,w,h);var sunX=w*(.75+(easeX-.5)*.08),sunY=h*(.22+(easeY-.5)*.06),sunR=Math.min(w,h)*.16,sunGrad=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,sunR*2.2);sunGrad.addColorStop(0,"rgba(255,220,150,0.9)"),sunGrad.addColorStop(.4,"rgba(255,190,110,0.35)"),sunGrad.addColorStop(1,"rgba(255,190,110,0)"),ctx.fillStyle=sunGrad,ctx.beginPath(),ctx.arc(sunX,sunY,sunR*2.2,0,Math.PI*2),ctx.fill();function drawLayer(blobs,parallax,opacity,scale){blobs.forEach(function(b){var drift=t*b.speed*.06%1.4-.2,x=(b.x+drift)%1.2*w-(easeX-.5)*w*parallax,y=b.y*h+(easeY-.5)*h*parallax*.4,r=b.r*Math.min(w,h)*scale,g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba(255,255,255,"+.9*opacity+")"),g.addColorStop(.55,"rgba(230,238,245,"+.55*opacity+")"),g.addColorStop(1,"rgba(200,210,225,0)"),ctx.fillStyle=g,ctx.beginPath(),ctx.ellipse(x,y,r*1.5,r*.7,0,0,Math.PI*2),ctx.fill()})}drawLayer(layerFar,.03,.55,1.1),drawLayer(layerNear,.08,.9,1.5)}requestAnimationFrame(frame)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant de fond animé « ciel et nuages » autonome (HTML/CSS/JS vanilla, sans dépendance, sans WebGPU) inspiré d'un design system shadcn/spaceui. Il doit dessiner en Canvas 2D un dégradé de ciel, un soleil lumineux avec halo, et plusieurs couches de nuages (dégradés radiaux flous) dérivant horizontalement à des vitesses différentes (effet de parallaxe), le tout réagissant légèrement à la position du curseur (parallaxe souris amortie), avec des couleurs de ciel et une vitesse d'animation réglables. Respecte prefers-reduced-motion. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

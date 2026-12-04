@@ -1,0 +1,186 @@
+# AK DESIGN — COMPOSANT : Collapsible
+# id : AlphaKorner/reui-collapsible
+# catégorie : formulaires
+# description : Panneau repliable animé (hauteur réelle mesurée) avec variantes bordée/fantôme, déclencheur haut/bas, et compositions imbriquées.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReUI — Collapsible</title><style>:root{--radius:.625rem;--radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);--background:oklch(1 0 0);--foreground:oklch(.145 0 0);--card:oklch(1 0 0);--card-foreground:oklch(.145 0 0);--popover:oklch(1 0 0);--popover-foreground:oklch(.145 0 0);--primary:oklch(.205 0 0);--primary-foreground:oklch(.985 0 0);--secondary:oklch(.97 0 0);--secondary-foreground:oklch(.205 0 0);--muted:oklch(.97 0 0);--muted-foreground:oklch(.556 0 0);--accent:oklch(.97 0 0);--accent-foreground:oklch(.205 0 0);--destructive:oklch(.577 .245 27.325);--destructive-foreground:#991b1b;--success:#10b981;--success-foreground:#065f46;--info:#8b5cf6;--info-foreground:#4c1d95;--warning:#eab308;--warning-foreground:#713f12;--border:oklch(.922 0 0);--input:oklch(.922 0 0);--ring:oklch(.708 0 0);--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:oklch(.145 0 0);--foreground:oklch(.985 0 0);--card:oklch(.205 0 0);--card-foreground:oklch(.985 0 0);--popover:oklch(.269 0 0);--popover-foreground:oklch(.985 0 0);--primary:oklch(.922 0 0);--primary-foreground:oklch(.205 0 0);--secondary:oklch(.269 0 0);--secondary-foreground:oklch(.985 0 0);--muted:oklch(.269 0 0);--muted-foreground:oklch(.708 0 0);--accent:oklch(.371 0 0);--accent-foreground:oklch(.985 0 0);--destructive:oklch(.704 .191 22.216);--destructive-foreground:#fca5a5;--success:#34d399;--success-foreground:#a7f3d0;--info:#a78bfa;--info-foreground:#ddd6fe;--warning:#facc15;--warning-foreground:#fef08a;--border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0)}}:root[data-theme=dark]{--background:oklch(.145 0 0);--foreground:oklch(.985 0 0);--card:oklch(.205 0 0);--card-foreground:oklch(.985 0 0);--popover:oklch(.269 0 0);--popover-foreground:oklch(.985 0 0);--primary:oklch(.922 0 0);--primary-foreground:oklch(.205 0 0);--secondary:oklch(.269 0 0);--secondary-foreground:oklch(.985 0 0);--muted:oklch(.269 0 0);--muted-foreground:oklch(.708 0 0);--accent:oklch(.371 0 0);--accent-foreground:oklch(.985 0 0);--destructive:oklch(.704 .191 22.216);--destructive-foreground:#fca5a5;--success:#34d399;--success-foreground:#a7f3d0;--info:#a78bfa;--info-foreground:#ddd6fe;--warning:#facc15;--warning-foreground:#fef08a;--border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0)}*,*:before,*:after{box-sizing:border-box}html,body{margin:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}.reui-shell{max-width:1080px;margin:0 auto;padding:36px 20px 90px}.reui-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px;flex-wrap:wrap}.reui-header h1{font-size:22px;font-weight:600;margin:0 0 6px}.reui-header p{margin:0;color:var(--muted-foreground);font-size:13px;max-width:560px}.reui-theme-btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:var(--radius-md);height:32px;padding:0 12px;font-size:12.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.reui-theme-btn:hover{background:var(--accent)}h2.reui-h2{font-size:14px;font-weight:600;margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}.reui-panel{display:flex;flex-wrap:wrap;gap:20px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);margin-bottom:16px}.reui-field{display:flex;flex-direction:column;gap:6px;min-width:120px}.reui-field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}.reui-seg{display:inline-flex;border:1px solid var(--input);border-radius:var(--radius-sm);overflow:hidden}.reui-seg button{border:0;background:var(--background);color:var(--foreground);font-size:12px;padding:5px 10px;cursor:pointer;border-right:1px solid var(--input)}.reui-seg button:last-child{border-right:0}.reui-seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}.reui-stage{min-height:120px;display:flex;align-items:flex-start;justify-content:center;border:1px dashed var(--border);border-radius:var(--radius-lg);padding:30px}.reui-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.reui-card{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:16px;display:flex;flex-direction:column;gap:10px}.reui-card h3{font-size:12.5px;font-weight:600;margin:0}.reui-card p.desc{margin:0;color:var(--muted-foreground);font-size:11.5px}.reui-collapsible{width:340px}.reui-collapsible[data-variant=bordered]{border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}.reui-collapsible-trigger{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:10px 12px;font:inherit;font-size:12.5px;font-weight:500;color:var(--foreground);cursor:pointer;text-align:left}.reui-collapsible[data-variant=bordered] .reui-collapsible-trigger:hover{background:var(--accent)}.reui-collapsible-trigger .chev{width:14px;height:14px;color:var(--muted-foreground);transition:transform .2s ease;margin-left:auto;flex:none}.reui-collapsible[data-pos=bottom] .reui-collapsible-trigger .chev{margin-left:0;margin-right:auto;order:-1}.reui-collapsible[data-open=true] .reui-collapsible-trigger .chev{transform:rotate(180deg)}.reui-collapsible-panel{overflow:hidden;height:0;transition:height .22s cubic-bezier(.22,1,.36,1)}.reui-collapsible-panel-inner{padding:0 12px 12px;font-size:12.5px;color:var(--muted-foreground)}.reui-collapsible[data-variant=bordered] .reui-collapsible-panel-inner{border-top:1px solid var(--border);padding-top:10px}.reui-tree{font-size:12.5px}.reui-tree-row{display:flex;align-items:center;gap:6px;padding:5px 4px;border-radius:var(--radius-sm);cursor:pointer}.reui-tree-row:hover{background:var(--accent)}.reui-tree-row .chev{width:12px;height:12px;color:var(--muted-foreground);transition:transform .18s}.reui-tree-row[data-open=true] .chev{transform:rotate(90deg)}.reui-tree-children{overflow:hidden;height:0;transition:height .2s ease;margin-left:16px}.reui-tree .icon{width:13px;height:13px;color:var(--muted-foreground)}.reui-tree-action{margin-left:auto;opacity:0;background:none;border:0;cursor:pointer;color:var(--muted-foreground);display:flex}.reui-tree-row:hover .reui-tree-action{opacity:1}.reui-tree-action svg{width:12px;height:12px}@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}.reui-variant-block{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:16px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-shell">
+<div class="reui-header">
+<div>
+<h1>Collapsible</h1>
+<p>Port HTML/CSS/JS du Collapsible ReUI (Base UI Collapsible.Root/Trigger/Panel) : hauteur animée réelle, clavier, prefers-reduced-motion.</p>
+</div>
+<button class="reui-theme-btn" id="themeBtn" type="button">🌙 Thème</button>
+</div>
+<h2 class="reui-h2">Configurateur</h2>
+<div class="reui-panel">
+<div class="reui-field">
+<label>Variante</label>
+<div class="reui-seg" id="segVariant">
+<button aria-pressed="true" data-v="bordered">Encadrée</button>
+<button data-v="ghost">Ghost</button>
+</div>
+</div>
+<div class="reui-field">
+<label>Position du déclencheur</label>
+<div class="reui-seg" id="segPos">
+<button aria-pressed="true" data-v="top">Haut</button>
+<button data-v="bottom">Bas</button>
+</div>
+</div>
+<div class="reui-field">
+<label>État</label>
+<div class="reui-seg" id="segState">
+<button data-v="closed">Fermé</button>
+<button aria-pressed="true" data-v="open">Ouvert</button>
+</div>
+</div>
+</div>
+<div class="reui-stage">
+<div class="reui-collapsible" id="liveCollapsible" data-variant="bordered" data-pos="top" data-open="true">
+<button class="reui-collapsible-trigger" id="liveTrigger" aria-expanded="true">
+<span>Qu'est-ce qu'un composant Collapsible ?</span>
+<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div class="reui-collapsible-panel" id="livePanel">
+<div class="reui-collapsible-panel-inner">Un conteneur qui affiche ou masque son contenu au clic, avec une hauteur animée et un état ARIA <code>aria-expanded</code> synchronisé.</div>
+</div>
+</div>
+</div>
+<h2 class="reui-h2">Cas d'usage notables</h2>
+<div class="reui-grid" id="cas-usage-grid">
+<div class="reui-card reui-variant-block" data-variant-name="Carte animée">
+<h3>Carte animée</h3>
+<p class="desc">c-collapsible-3</p>
+<div class="reui-variant-demo"><div class="reui-collapsible js-simple" data-variant="bordered" data-pos="top" data-open="false" style="width:100%">
+<button class="reui-collapsible-trigger">
+<span>Détails de la commande #4821</span>
+<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div class="reui-collapsible-panel">
+<div class="reui-collapsible-panel-inner">3 articles · 42,90 € · Livraison estimée le 3 octobre.</div>
+</div>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Carte animée</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Déclencheur en bas">
+<h3>Déclencheur en bas</h3>
+<p class="desc">c-collapsible-4</p>
+<div class="reui-variant-demo"><div class="reui-collapsible js-simple" data-variant="bordered" data-pos="bottom" data-open="false" style="width:100%">
+<div class="reui-collapsible-panel">
+<div class="reui-collapsible-panel-inner">Historique : créée le 12/09, payée le 12/09, expédiée le 14/09.</div>
+</div>
+<button class="reui-collapsible-trigger">
+<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+<span>Voir l'historique</span>
+</button>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Déclencheur en bas</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Champs de formulaire repliables">
+<h3>Champs de formulaire repliables</h3>
+<p class="desc">c-collapsible-5 · options avancées</p>
+<div class="reui-variant-demo"><div class="reui-collapsible js-simple" data-variant="ghost" data-pos="top" data-open="false" style="width:100%">
+<button class="reui-collapsible-trigger" style="padding-left:0">
+<span>Options avancées</span>
+<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div class="reui-collapsible-panel">
+<div class="reui-collapsible-panel-inner" style="padding-left:0">
+<div style="display:flex;flex-direction:column;gap:6px">
+<input type="text" placeholder="Code promo" style="height:26px;border:1px solid var(--input);border-radius:6px;padding:0 8px;font-size:12px;background:var(--background);color:var(--foreground)">
+<input type="text" placeholder="Numéro TVA" style="height:26px;border:1px solid var(--input);border-radius:6px;padding:0 8px;font-size:12px;background:var(--background);color:var(--foreground)">
+</div>
+</div>
+</div>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Formulaire repliable</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Arborescence de fichiers">
+<h3>Arborescence de fichiers</h3>
+<p class="desc">c-collapsible-10 · imbrication + actions au survol</p>
+<div class="reui-variant-demo"><div class="reui-tree" id="fileTree">
+<div class="reui-tree-row" data-open="true" data-target="t1">
+<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+<span>src</span>
+<button class="reui-tree-action" title="Nouveau fichier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+<div class="reui-tree-children" id="t1" style="height:auto">
+<div class="reui-tree-row" data-open="false" data-target="t2">
+<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+<span>components</span>
+</div>
+<div class="reui-tree-children" id="t2">
+<div class="reui-tree-row"><span style="width:12px"></span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>button.tsx</span></div>
+<div class="reui-tree-row"><span style="width:12px"></span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>card.tsx</span></div>
+</div>
+<div class="reui-tree-row"><span style="width:12px"></span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>app.tsx</span></div>
+</div>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Arborescence</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Menu multi-niveaux">
+<h3>Menu multi-niveaux</h3>
+<p class="desc">c-collapsible-9 · navigation latérale</p>
+<div class="reui-variant-demo"><div class="reui-tree">
+<div class="reui-tree-row" data-open="true" data-target="m1">
+<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+<span>Paramètres</span>
+</div>
+<div class="reui-tree-children" id="m1" style="height:auto">
+<div class="reui-tree-row"><span style="width:12px"></span><span>Profil</span></div>
+<div class="reui-tree-row"><span style="width:12px"></span><span>Sécurité</span></div>
+<div class="reui-tree-row" data-open="false" data-target="m2"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span>Facturation</span></div>
+<div class="reui-tree-children" id="m2">
+<div class="reui-tree-row"><span style="width:24px"></span><span>Factures</span></div>
+<div class="reui-tree-row"><span style="width:24px"></span><span>Moyens de paiement</span></div>
+</div>
+</div>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Menu multi-niveaux</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Profil utilisateur repliable">
+<h3>Profil utilisateur repliable</h3>
+<p class="desc">c-collapsible-8</p>
+<div class="reui-variant-demo"><div class="reui-collapsible js-simple" data-variant="bordered" data-pos="top" data-open="false" style="width:100%">
+<button class="reui-collapsible-trigger">
+<span style="display:flex;align-items:center;gap:8px"><span style="width:20px;height:20px;border-radius:999px;background:var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700">BJ</span>Brice Jacotet</span>
+<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div class="reui-collapsible-panel">
+<div class="reui-collapsible-panel-inner">strassweb67@gmail.com · Alpha OS · Schiltigheim</div>
+</div>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Profil repliable</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div><script>(function(){"use strict";function setPanelHeight(panel,open){var inner=panel.querySelector(".reui-collapsible-panel-inner")||panel;open?panel.style.height=inner.scrollHeight+"px":panel.style.height="0px"}function wireCollapsible(root){var trigger=root.querySelector(".reui-collapsible-trigger"),panel=root.querySelector(".reui-collapsible-panel");function apply(open){root.dataset.open=open?"true":"false",trigger&&trigger.setAttribute("aria-expanded",open?"true":"false"),setPanelHeight(panel,open)}return apply(root.dataset.open==="true"),trigger&&trigger.addEventListener("click",function(){apply(root.dataset.open!=="true")}),window.addEventListener("resize",function(){root.dataset.open==="true"&&setPanelHeight(panel,!0)}),apply}var live=document.getElementById("liveCollapsible"),applyLive=wireCollapsible(live);function bindSeg(id,attr){var seg=document.getElementById(id);seg.querySelectorAll("button").forEach(function(btn){btn.addEventListener("click",function(){seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed","false")}),btn.setAttribute("aria-pressed","true"),attr==="data-open"?applyLive(btn.dataset.v==="open"):live.setAttribute(attr,btn.dataset.v)})})}bindSeg("segVariant","data-variant"),bindSeg("segPos","data-pos"),bindSeg("segState","data-open"),document.querySelectorAll(".js-simple").forEach(wireCollapsible),document.querySelectorAll(".reui-tree-row[data-target]").forEach(function(row){var target=document.getElementById(row.dataset.target);function apply(open){row.dataset.open=open?"true":"false",open?target.style.height="auto":target.style.height="0px"}apply(row.dataset.open==="true"),row.addEventListener("click",function(e){e.stopPropagation(),apply(row.dataset.open!=="true")})});var themeBtn=document.getElementById("themeBtn");try{var saved=localStorage.getItem("reui-theme");saved&&(document.documentElement.setAttribute("data-theme",saved),themeBtn.textContent=saved==="dark"?"\u2600\uFE0F Th\xE8me":"\u{1F319} Th\xE8me")}catch{}themeBtn.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme"),next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next),themeBtn.textContent=next==="dark"?"\u2600\uFE0F Th\xE8me":"\u{1F319} Th\xE8me";try{localStorage.setItem("reui-theme",next)}catch{}});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif);">
+`+innerHtml+`
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btnEl){var block=btnEl.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btnEl.textContent;btnEl.textContent="\u2713 Copi\xE9 !",btnEl.classList.add("copied"),setTimeout(function(){btnEl.textContent=old,btnEl.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Composant Collapsible : panneau repliable/dépliable inspiré de reui.io, avec animation de hauteur réelle basée sur scrollHeight (pas de simple opacity), configurateur live pour la variante (bordée/fantôme), la position du déclencheur (haut/bas) et l'état ouvert/fermé. Galerie de cas notables : carte animée, carte à déclencheur en bas, champs de formulaire repliables, arborescence de fichiers avec collapsibles indépendants imbriqués, menu multi-niveaux, panneau de profil utilisateur. Respecte prefers-reduced-motion. Tout en HTML/CSS/JS natif sans dépendance. Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====

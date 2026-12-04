@@ -47,6 +47,7 @@ Sinon, déduis-la du type de site et annonce ton choix.
 
 ### Étape B : charger et lire TOUTE la bibliothèque
 
+0. **Sans terminal** (Gemini, ChatGPT, Claude.ai…) : lis https://alphakorner.github.io/akdesign/catalogue.txt. **Sites flash** (`catalogue-flash.txt`, code `flash-<id>.txt`) = sites complets prêts à l'emploi : si l'un correspond au besoin, il devient la BASE du site, reprise à l'identique puis personnalisée. **Composants** (`catalogue-composants-<famille>.txt`, code `comp-<id>.txt`) = briques à ajouter section par section. Lis chaque catalogue utile EN ENTIER. Les étapes suivantes s'appliquent pareil.
 1. `python3 -I akdesign.py build` puis `python3 -I akdesign.py fams`.
 2. Pour chaque section prévue, liste **la famille entière** (`list --fam <famille>`) et lis TOUTES les
    descriptions, pas seulement les premières lignes.
@@ -71,7 +72,7 @@ Pour **chaque section** du site :
 1. Rassemble **20 à 30 candidats** du même rôle et du même style (ou proches).
    S'il en existe moins, prends **tous** ceux qui existent, avec un minimum de 2 à 3.
    Si moins de 2 existent, élargis à la famille voisine (ex. `cartes` ↔ `conteneurs`, `fonds` ↔ `premium`).
-2. Pour chaque candidat : `get <id> --out ./candidats/<section>` puis **lis le code en entier**
+2. Pour chaque candidat : ouvre son `flash-<id>.txt` / `comp-<id>.txt` (ou `get <id> --out ./candidats/<section>`) puis **lis le code en entier**
    (HTML, CSS, JS) **et** son `.prompt.txt` s'il existe. Ne juge jamais sur le nom seul.
 3. Note chaque candidat avec la grille ci-dessous (sur 100) :
 

@@ -1,0 +1,103 @@
+# AK DESIGN — COMPOSANT : Transfert de devises
+# id : AlphaKorner/kokonut-currency-transfer
+# catégorie : cartes
+# description : Carte de transfert d'argent entre deux comptes avec conversion de devise en direct, montant qui vole visuellement du compte source vers le compte destination, et confirmation animée.
+# dépendances CDN : aucune
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
+# Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
+
+===== CODE (fichier .html complet) =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transfert de devises — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select,.reui-control input{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kok-ct-card{max-width:340px;margin:0 auto;display:flex;flex-direction:column;align-items:center}.kok-ct-icon-zone{position:relative;width:100px;height:100px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}.kok-ct-glow{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,#10b981 18%,transparent),transparent 70%);filter:blur(14px)}.kok-ct-icon-wrap{position:relative;z-index:1;width:100%;height:100%;display:flex;align-items:center;justify-content:center}.kok-ct-spinner-ring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:#10b981;border-left-color:color-mix(in srgb,#10b981 20%,transparent);animation:kok-ct-spin 2.6s linear infinite,kok-ct-pulse 1.8s ease-in-out infinite}.kok-ct-icon-badge{position:relative;z-index:2;background:var(--card);border-radius:50%;padding:18px;box-shadow:0 0 15px #10b9811f;display:flex;align-items:center;justify-content:center;border:1px solid transparent;transition:transform .5s ease}.kok-ct-icon-badge svg{width:34px;height:34px;color:#10b981}.kok-ct-icon-badge.kok-ct-done{border-color:#10b981;transform:rotate(0)}.kok-hidden{display:none!important}@keyframes kok-ct-spin{to{transform:rotate(360deg)}}@keyframes kok-ct-pulse{0%,to{transform:scale(1)}50%{transform:scale(1.02)}}.kok-ct-title{font-size:17px;font-weight:600;text-transform:uppercase;letter-spacing:-.02em;text-align:center;margin:4px 0 2px;transition:opacity .3s,transform .3s}.kok-ct-sub{font-size:11.5px;font-weight:500;color:#10b981;text-align:center;margin-bottom:14px;transition:opacity .3s}.kok-ct-accounts{position:relative;width:100%;display:flex;flex-direction:column;gap:12px;transition:gap .5s cubic-bezier(.32,.72,0,1)}.kok-ct-accounts.kok-ct-merged{gap:0}.kok-ct-account{width:100%;border-radius:12px;border:1px solid var(--border);background:var(--muted);padding:10px;transition:all .3s}.kok-ct-accounts.kok-ct-merged .kok-ct-from{border-bottom:none;border-radius:12px 12px 0 0}.kok-ct-accounts.kok-ct-merged .kok-ct-to{border-top:none;border-radius:0 0 12px 12px}.kok-ct-acc-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:6px}.kok-ct-acc-label svg{width:11px;height:11px}.kok-ct-acc-row{display:flex;align-items:center;gap:10px}.kok-ct-badge{flex-shrink:0;width:28px;height:28px;border-radius:8px;border:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;box-shadow:0 2px 6px #00000014;transition:transform .2s}.kok-ct-badge:hover{transform:scale(1.05)}.kok-ct-acc-info{display:flex;flex-direction:column}.kok-ct-amount{font-weight:600;letter-spacing:-.01em;font-size:13.5px;transition:opacity .3s}.kok-ct-bank{font-size:11px;color:var(--muted-foreground)}.kok-ct-fly{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);width:26px;height:26px;border-radius:8px;background:#10b981;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #10b98166;opacity:0;pointer-events:none;transition:transform .05s linear,opacity .05s linear;z-index:5}.kok-ct-rate{margin-top:12px;font-size:11.5px;color:var(--muted-foreground);text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}.kok-ct-rate svg{width:11px;height:11px;opacity:.6}.kok-ct-form-row{display:flex;gap:10px;width:100%;margin-top:18px}.kok-ct-form-row .reui-control{flex:1}.kok-ct-actions{display:flex;gap:10px;width:100%;margin-top:14px}.kok-ct-btn{flex:1;height:38px;border-radius:9px;border:none;background:#10b981;color:#fff;font-weight:600;font-size:13px;cursor:pointer;transition:opacity .15s,transform .1s}.kok-ct-btn:hover{opacity:.88}.kok-ct-btn:active{transform:scale(.98)}.kok-ct-btn:disabled{opacity:.5;cursor:not-allowed}.kok-ct-btn-ghost{background:transparent;border:1px solid var(--border);color:var(--foreground)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Transfert de devises</h1>
+<p>Port HTML/CSS/JS autonome de <code>currency-transfer.tsx</code> (KokonutUI) — animation de transfert entre deux comptes avec conversion de devise en direct, montants qui s'incrémentent/décrémentent, et confirmation animée.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<p class="reui-section-desc">Choisissez les devises et le montant, puis lancez le transfert pour voir l'animation de bout en bout.</p>
+<div class="reui-panel">
+<div class="kok-ct-card">
+<div class="kok-ct-icon-zone">
+<div class="kok-ct-glow"></div>
+<div class="kok-ct-icon-wrap">
+<div class="kok-ct-spinner-ring" id="ct-ring"></div>
+<div class="kok-ct-icon-badge" id="ct-badge-icon">
+<svg id="ct-icon-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V4M21 4l-4 4M21 4l4 4M3 8v12M3 20l4-4M3 20l-4-4"/></svg>
+<svg id="ct-icon-check" class="kok-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+</div>
+</div>
+<h3 class="kok-ct-title" id="ct-title">Transfert en attente</h3>
+<div class="kok-ct-sub" id="ct-sub">Prêt à démarrer</div>
+<div class="kok-ct-accounts" id="ct-accounts">
+<div class="kok-ct-account kok-ct-from" id="ct-acc-from">
+<div class="kok-ct-acc-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Depuis</div>
+<div class="kok-ct-acc-row">
+<span class="kok-ct-badge" id="ct-badge-from">$</span>
+<div class="kok-ct-acc-info">
+<span class="kok-ct-amount" id="ct-amount-from">500.00 USD</span>
+<span class="kok-ct-bank">Chase Bank ••••4589</span>
+</div>
+</div>
+</div>
+<div class="kok-ct-account kok-ct-to" id="ct-acc-to">
+<div class="kok-ct-acc-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Vers</div>
+<div class="kok-ct-acc-row">
+<span class="kok-ct-badge" id="ct-badge-to">€</span>
+<div class="kok-ct-acc-info">
+<span class="kok-ct-amount" id="ct-amount-to">0.00 EUR</span>
+<span class="kok-ct-bank">Deutsche Bank ••••7823</span>
+</div>
+</div>
+</div>
+<div class="kok-ct-fly" id="ct-fly">$</div>
+</div>
+<div class="kok-ct-rate" id="ct-rate">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+<span id="ct-rate-text">Choisissez un montant et lancez le transfert</span>
+</div>
+<div class="kok-ct-form-row">
+<div class="reui-control"><label>Depuis</label>
+<select id="ct-cur-from">
+<option value="USD" selected>USD — Dollar</option>
+<option value="EUR">EUR — Euro</option>
+<option value="GBP">GBP — Livre</option>
+<option value="JPY">JPY — Yen</option>
+</select>
+</div>
+<div class="reui-control"><label>Vers</label>
+<select id="ct-cur-to">
+<option value="USD">USD — Dollar</option>
+<option value="EUR" selected>EUR — Euro</option>
+<option value="GBP">GBP — Livre</option>
+<option value="JPY">JPY — Yen</option>
+</select>
+</div>
+<div class="reui-control" style="flex:.7;"><label>Montant</label>
+<input type="number" id="ct-amount-input" value="500" min="1" step="1">
+</div>
+</div>
+<div class="kok-ct-actions">
+<button class="kok-ct-btn" id="ct-transfer-btn">Transférer</button>
+<button class="kok-ct-btn kok-ct-btn-ghost" id="ct-reset-btn">Réinitialiser</button>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,SYMBOLS={USD:"$",EUR:"\u20AC",GBP:"\xA3",JPY:"\xA5"},NAMES={USD:"Chase Bank \u2022\u2022\u2022\u20224589",EUR:"Deutsche Bank \u2022\u2022\u2022\u20227823",GBP:"Barclays \u2022\u2022\u2022\u20222210",JPY:"Mizuho Bank \u2022\u2022\u2022\u20229931"},RATES={USD:1,EUR:.92,GBP:.79,JPY:149.5},els={ring:document.getElementById("ct-ring"),badgeIcon:document.getElementById("ct-badge-icon"),iconSwap:document.getElementById("ct-icon-swap"),iconCheck:document.getElementById("ct-icon-check"),title:document.getElementById("ct-title"),sub:document.getElementById("ct-sub"),accounts:document.getElementById("ct-accounts"),badgeFrom:document.getElementById("ct-badge-from"),badgeTo:document.getElementById("ct-badge-to"),amountFrom:document.getElementById("ct-amount-from"),amountTo:document.getElementById("ct-amount-to"),accFrom:document.getElementById("ct-acc-from"),accTo:document.getElementById("ct-acc-to"),fly:document.getElementById("ct-fly"),rateText:document.getElementById("ct-rate-text"),curFrom:document.getElementById("ct-cur-from"),curTo:document.getElementById("ct-cur-to"),amountInput:document.getElementById("ct-amount-input"),transferBtn:document.getElementById("ct-transfer-btn"),resetBtn:document.getElementById("ct-reset-btn")};function bankLine(cur){return NAMES[cur]||cur+" account"}function paintIdle(){var from=els.curFrom.value,to=els.curTo.value,amt=parseFloat(els.amountInput.value)||0;els.badgeFrom.textContent=SYMBOLS[from],els.badgeTo.textContent=SYMBOLS[to],els.amountFrom.textContent=amt.toFixed(2)+" "+from,els.amountTo.textContent="0.00 "+to,els.accFrom.querySelector(".kok-ct-bank").textContent=bankLine(from),els.accTo.querySelector(".kok-ct-bank").textContent=bankLine(to),els.fly.textContent=SYMBOLS[from]}["change","input"].forEach(function(ev){els.curFrom.addEventListener(ev,paintIdle),els.curTo.addEventListener(ev,paintIdle),els.amountInput.addEventListener(ev,paintIdle)}),paintIdle();function easeOutCubic(t){return 1-Math.pow(1-t,3)}function runTransfer(){var from=els.curFrom.value,to=els.curTo.value,amount=parseFloat(els.amountInput.value)||0,converted=amount*(RATES[to]/RATES[from]);els.transferBtn.disabled=!0,els.resetBtn.disabled=!0,els.title.textContent="Transfert en cours",els.sub.textContent="Traitement de la transaction...",els.rateText.textContent="Calcul du taux de change...",els.accounts.classList.add("kok-ct-merged"),els.badgeIcon.classList.remove("kok-ct-done"),els.iconCheck.classList.add("kok-hidden"),els.iconSwap.classList.remove("kok-hidden");var duration=reduceMotion?0:1400;if(duration===0){els.amountFrom.textContent="0.00 "+from,els.amountTo.textContent=converted.toFixed(2)+" "+to,finish(from,to);return}var fromRect=els.badgeFrom.getBoundingClientRect(),toRect=els.badgeTo.getBoundingClientRect(),wrapRect=els.accounts.getBoundingClientRect(),startX=fromRect.left+fromRect.width/2-wrapRect.left,startY=fromRect.top+fromRect.height/2-wrapRect.top,endX=toRect.left+toRect.width/2-wrapRect.left,endY=toRect.top+toRect.height/2-wrapRect.top,midX=(startX+endX)/2+46,midY=(startY+endY)/2;els.fly.style.opacity="1";var startTime=null;function step(ts){startTime===null&&(startTime=ts);var t=Math.min((ts-startTime)/duration,1),e=easeOutCubic(t),x=(1-e)*(1-e)*startX+2*(1-e)*e*midX+e*e*endX,y=(1-e)*(1-e)*startY+2*(1-e)*e*midY+e*e*endY;els.fly.style.left=x+"px",els.fly.style.top=y+"px";var scale=t<.15?t/.15:t>.85?(1-t)/.15:1;els.fly.style.transform="translate(-50%,-50%) scale("+Math.max(0,Math.min(1,scale))+")";var fromLeft=Math.max(0,amount*(1-e)),toGained=converted*e;els.amountFrom.textContent=fromLeft.toFixed(2)+" "+from,els.amountTo.textContent=toGained.toFixed(2)+" "+to,t<1?requestAnimationFrame(step):(els.fly.style.opacity="0",finish(from,to,converted))}requestAnimationFrame(step)}function finish(from,to,converted){els.amountFrom.textContent="0.00 "+from,els.amountTo.textContent=(typeof converted=="number"?converted:(parseFloat(els.amountInput.value)||0)*(RATES[to]/RATES[from])).toFixed(2)+" "+to,els.iconSwap.classList.add("kok-hidden"),els.iconCheck.classList.remove("kok-hidden"),els.badgeIcon.classList.add("kok-ct-done"),els.title.textContent="Transfert termin\xE9",els.sub.textContent="ID de transaction : TXN-"+Math.random().toString(36).slice(2,10).toUpperCase();var rate=(RATES[to]/RATES[from]).toFixed(4);els.rateText.textContent="Taux de change : 1 "+from+" = "+rate+" "+to,els.transferBtn.disabled=!1,els.resetBtn.disabled=!1}function reset(){els.accounts.classList.remove("kok-ct-merged"),els.title.textContent="Transfert en attente",els.sub.textContent="Pr\xEAt \xE0 d\xE9marrer",els.rateText.textContent="Choisissez un montant et lancez le transfert",els.iconCheck.classList.add("kok-hidden"),els.iconSwap.classList.remove("kok-hidden"),els.badgeIcon.classList.remove("kok-ct-done"),els.fly.style.opacity="0",els.transferBtn.disabled=!1,els.resetBtn.disabled=!1,paintIdle()}els.transferBtn.addEventListener("click",runTransfer),els.resetBtn.addEventListener("click",reset)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+
+===== PROMPT DÉTAILLÉ (description visuelle et cahier des charges de l'effet) =====
+Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) de carte de transfert d'argent inspiré du design system shadcn/reui. Il doit afficher deux comptes (« Depuis » et « Vers ») avec badge de devise, montant et nom de banque, un sélecteur de devise source et cible, un champ de montant, et un bouton « Transférer » qui déclenche une animation complète : une pastille représentant le montant qui « vole » visuellement du compte source vers le compte destination en suivant une trajectoire courbe (calculée en JS, transition de position + fondu), les montants des deux comptes qui s'incrémentent et se décrémentent en direct pendant l'animation selon le taux de change choisi, une icône centrale avec anneau de chargement qui tourne puis se transforme en coche de validation à la fin, un titre et un sous-titre qui changent d'état (en attente / en cours / terminé avec ID de transaction), et une ligne affichant le taux de change final. Prévoit aussi un bouton de réinitialisation. Respecte prefers-reduced-motion en proposant une version instantanée sans animation. Voici le code de référence HTML + CSS + JS à reproduire à l'identique en l'adaptant à mon projet :
+===== FIN DU PROMPT =====
