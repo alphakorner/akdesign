@@ -74,9 +74,9 @@ for f in os.listdir(OUT):  # nettoie l'export précédent
 
 KIND = {
     "flash": ("SITE FLASH", "Site complet PRÊT À L'EMPLOI. Reprends-le À L'IDENTIQUE comme base du site (structure, effets, animations, style) "
-              "et modifie uniquement les contenus du client : textes, images, logo, couleurs de marque, liens, sections à retirer ou dupliquer."),
+              "et modifie uniquement les contenus du client : textes, images, logo, couleurs de marque, liens. Effets et animations strictement identiques, rien de simplifié ni retiré."),
     "comp": ("COMPOSANT", "Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS "
-             "(voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire."),
+             "(voir AGENTS.md), puis adapte textes, images et couleurs de marque. Effets et animations strictement identiques : ne simplifie, n'allège, ne réécris rien. Aucune limite sur le nombre d'effets."),
 }
 written = {}
 parts = {}

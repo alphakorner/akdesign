@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Câbles Lumineux — PARTIE 1/3
+# AK DESIGN — COMPOSANT Câbles Lumineux — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-originkit-light-cables-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -7,7 +7,7 @@
 # catégorie : premium
 # description : Faisceau de câbles lumineux fluides avec pulsations animées et réaction magnétique au pointeur.
 # dépendances CDN : aucune
-# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs. Ne recrée jamais l'effet de mémoire.
+# USAGE IA : Brique à AJOUTER dans un site (une section = un composant). Copie le code À L'IDENTIQUE, isole son CSS/JS (voir AGENTS.md), puis adapte textes, images et couleurs de marque. Effets et animations strictement identiques : ne simplifie, n'allège, ne réécris rien. Aucune limite sur le nombre d'effets.
 # Le bloc CODE est un fichier .html autonome qui fonctionne tel quel.
 # Source : https://alphakorner.github.io/akdesign/ · @ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg
 
@@ -24,6 +24,5 @@
 <canvas id="canvas"></canvas>
 </div><script>(function(){"use strict";var MAX_DPR=2,MAX_CABLES=48,GRAIN=.012,VERT_SRC=`attribute vec2 a_pos;
 void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
-`,FRAG_SRC=["#ifdef GL_FRAGMENT_PRECISION_HIGH","precision highp float;","#else","precision mediump float;","#endif","uniform vec2  uRes;","uniform float uTime;","uniform vec2  uMouse;","uniform float uHover;","uniform vec3  uBg;","uniform vec3  uBase;","uniform vec3  uAccent;","uniform vec3  uHigh;","uniform float uCount;","uniform float uBend;","uniform float uSpread;","uniform float uWStart;","uniform float uWEnd;","uniform float uAxis;","uniform float uDir;","uniform float uPosX;","uniform float uPosY;","uniform float uThick;","uniform float uFlow;","uniform float uPulses;","uniform float uGrab;","uniform float uGrain;","float sat(float x) { return clamp(x, 0.0, 1.0); }","float h21(vec2 p) {","    p = fract(p * vec2(123.34, 456.21));","    p += dot(p, p + 34.56);","    return fract(p.x * p.y);","}","float vnoise(vec2 p) {","    vec2 i = floor(p), f = fract(p);","    f = f * f * (3.0 - 2.0 * f);","    float a = h21(i), b = h21(i + vec2(1.0, 0.0));","    float c = h21(i + vec2(0.0, 1.0)), d = h21(i + vec2(1.0, 1.0));","    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);","}","float fbm5(vec2 p) {","    float s = 0.0, a = 0.5;","    for (int i = 0; i < 5; i++) { s += a * vnoise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; }","    return s;","}","float fbm3(vec2 p) {","    float s = 0.0, a = 0.5;","    for (int i = 0; i < 3; i++) { s += a * vnoise(p); p = p * 2.07 + vec2(4.1, 2.3); a *= 0.5; }","    return s;","}","void main() {","    float ar = uRes.x / max(uRes.y, 1.0);","    vec2 uv = gl_FragCoord.xy / uRes;","    vec2 p = (uv - 0.5) * vec2(ar, 1.0);","    float t = uTime;","    vec2 pAdj = p - vec2(uPosX * ar, uPosY) * 0.5;","    vec3 col = uBg;","    vec2 sm = p - vec2(-0.05, -0.28);","    col += uBase * exp(-pow(length(sm * vec2(0.75, 1.9)) / 0.42, 1.7)) * 0.50","         * (0.6 + 0.6 * fbm3(p * 2.4 + vec2(t * 0.05, 0.0)));","    float extent = mix(ar, 1.0, uAxis);","    float along = mix(pAdj.x, pAdj.y, uAxis) * uDir;","    float across = mix(pAdj.y, pAdj.x, uAxis);","    float s01 = sat((along + extent * 0.5) / max(extent, 0.001));","    vec2 ptrRaw = (uMouse - 0.5) * vec2(ar, 1.0);","    float ptrAlong = mix(ptrRaw.x, ptrRaw.y, uAxis) * uDir;","    float ptrAcross = mix(ptrRaw.y, ptrRaw.x, uAxis);","    float kAlong = -0.18;","    float kAcross = 0.10;","    vec3 acc = vec3(0.0);","    float surge = 0.0;","    for (int i = 0; i < 48; i++) {","        if (float(i) >= uCount) break;","        float fi = float(i) / max(uCount - 1.0, 1.0);","        float o = fi - 0.5;","        float rnd = h21(vec2(fi * 7.31, 2.0));","        float kAlongi = kAlong + o * 0.10 + (rnd - 0.5) * 0.03;","        float bi = uBend * (0.88 + 0.24 * rnd);"," 
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-originkit-light-cables-p2.txt

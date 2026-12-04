@@ -1,5 +1,5 @@
 <!-- AK-CONTEXT-BUBBLE:BEGIN -->
-# CONTEXT BUBBLE AK DESIGN — LECTURE OBLIGATOIRE (version 2026-12-04+038246f)
+# CONTEXT BUBBLE AK DESIGN — LECTURE OBLIGATOIRE (version 2026-12-04+f2bc4ef)
 
 Tu travailles pour **Brice Jacotet** (Alpha Korner / Groupe Alpha Nex Strasbourg).
 **Lis TOUS ces fichiers EN ENTIER avant de répondre** (l'essentiel en un fichier de moins de 10 Ko : https://alphakorner.github.io/akdesign/llms-full.txt) :
@@ -16,6 +16,7 @@ Tu travailles pour **Brice Jacotet** (Alpha Korner / Groupe Alpha Nex Strasbourg
 
 Règles immédiates : réponds exclusivement en français, ton ingénieur à ingénieur, zéro blabla.
 **Ne prends de composants, effets, sites et icônes QUE depuis cette bibliothèque AK Design.**
+**REPRISE STRICTEMENT IDENTIQUE : code, animations, effets, durées, easing, shaders, particules, interactions et structure sont recopiés à l'identique, sans simplification, allègement, « optimisation » ni réécriture, et sans limite sur le nombre d'effets. On ne change que le contenu du client (textes, images, logo, liens, langue) et ses couleurs de marque.**
 **Code SANS terminal** : https://alphakorner.github.io/akdesign/catalogue.txt (fichiers < 10 Ko, les longs en parties …-p2.txt à lire toutes) → SITES FLASH (`flash-….txt` : sites complets prêts à l'emploi, à reprendre à l'identique puis personnaliser) et COMPOSANTS (`comp-….txt` : briques à ajouter). Chaque fichier = code HTML+CSS+JS complet + prompt visuel. Jamais index.html.
 Livrables complets, validés (node --check + balises équilibrées), livrés à plat ; changelog exhaustif en fin de session.
 Point légal : justifie précisément et propose l'alternative, ne bloque pas le reste.
@@ -65,10 +66,10 @@ Chaque entrée embarquée a pour clé `auteur/slug` du CodePen (ex. `ReactBits/l
 - **Une section = un composant.** Copier le HTML du `<body>` du composant dans une `<section id="…" class="ak-…">`, son CSS dans un fichier `css/<nom>.css`, son JS dans `js/<nom>.js`.
 - **Isoler le CSS** : préfixer chaque sélecteur par la classe de section (`.ak-hero .btn {…}`), transformer `body`/`html`/`:root` du composant en sélecteur de section. Renommer les `@keyframes` et variables CSS en double (`--accent` → `--hero-accent`).
 - **Isoler le JS** : envelopper chaque script dans une IIFE ou un module, chercher les éléments à l'intérieur de la section (`section.querySelector`) et non `document`, renommer les ids en double.
-- **Dépendances** : charger chaque bibliothèque une seule fois et dans une seule version (GSAP + ScrollTrigger 3.12.5, three.js, Leaflet, D3, jQuery…). 97 composants utilisent le CDN Tailwind ; 91 utilisent React + Babel dans le navigateur (dont 49 avec framer-motion) : ne pas mélanger plusieurs racines React dans le même `<script type="text/babel">`, monter chaque composant dans son propre conteneur, ou réécrire en vanilla en suivant le `.prompt.txt` si le projet n'est pas en React.
+- **Dépendances** : charger chaque bibliothèque une seule fois et dans une seule version (GSAP + ScrollTrigger 3.12.5, three.js, Leaflet, D3, jQuery…). 97 composants utilisent le CDN Tailwind ; 91 utilisent React + Babel dans le navigateur (dont 49 avec framer-motion) : ne pas mélanger plusieurs racines React dans le même `<script type="text/babel">`, monter chaque composant dans son propre conteneur, et ne jamais le réécrire en vanilla : le composant React reste tel quel.
 - **Images** : les composants utilisent pravatar/picsum/unsplash en exemple : les remplacer par les vrais contenus du client.
-- **Performance** : démarrer les animations lourdes (canvas, WebGL, shaders) à l'entrée dans l'écran (`IntersectionObserver`), pause quand l'onglet est caché, une seule boucle `requestAnimationFrame` si possible.
-- **Accessibilité** : garder ou ajouter `@media (prefers-reduced-motion: reduce)`, contrastes, `alt`, navigation clavier.
+- **Performance** : ne jamais modifier le code d'un composant pour l'alléger (effets, animations, boucles, shaders restent identiques).
+- **Accessibilité** : `alt` et navigation clavier sur ton propre code ; ne rien retirer ni ajouter aux animations des composants.
 - **Style maison AK** (si l'utilisateur ne donne pas de charte) : fond sombre (`hsl(0 0% 4%)`), texte `hsl(0 0% 96%)`, dégradé orange-rouge `#f58b4e` → `#d9351f`, titres *Instrument Serif* italique, texte *Inter*, cartes arrondies 14–20 px avec bordure `hsl(0 0% 13%)`, apparitions au scroll avec GSAP ScrollTrigger.
 - **Plusieurs pages** : un fichier HTML par page (`index.html`, `services.html`, `contact.html`…) qui partagent `css/base.css` et la navbar/footer choisis dans la bibliothèque ; liens relatifs pour GitHub Pages.
 

@@ -23,6 +23,7 @@ Si tu n'as pas pu lire un fichier, dis-le clairement. N'invente jamais son conte
 - pour le code : ouvre le fichier flash-….txt ou comp-….txt indiqué. S'il est découpé
   (…-p2.txt, …-p3.txt), lis TOUTES les parties et recolle le code bout à bout ;
 - composants UNIQUEMENT depuis cette bibliothèque, jamais index.html, jamais de mémoire ;
+- code, animations et effets repris STRICTEMENT à l'identique, sans simplification ni limite d'effets ;
 - point légal : justifie précisément, propose l'alternative, ne bloque pas le reste.
 ```
 
@@ -49,9 +50,9 @@ RÈGLES DE RÉPONSE
 - Termine chaque session par un changelog exhaustif en français.
 
 STACK & DESIGN
-- Sites .html single-file sur GitHub Pages, vanilla JS, sans build. Libs : Three.js, GSAP, Lenis, Leaflet. Pas d'icônes CDN (SVG inline), pas de React CDN + Babel.
+- Sites .html single-file sur GitHub Pages, vanilla JS, sans build. Libs : Three.js, GSAP, Lenis, Leaflet. Pour ton propre code : pas d'icônes CDN, pas de React CDN + Babel.
 - Apps : Next.js + TypeScript + Tailwind, FastAPI/Node, Cloudflare Workers, Supabase.
-- Design Deep Dark (#000 / #0a0a0f), glassmorphism HDR, typo nette, 60 fps. Sans charte : dégradé #f58b4e → #d9351f, Instrument Serif italique + Inter.
+- Design Deep Dark (#000 / #0a0a0f), glassmorphism HDR, typo nette. Sans charte : dégradé #f58b4e → #d9351f, Instrument Serif italique + Inter.
 
 INGÉNIERIE
 - Patches chirurgicaux, ne modifier que ce qui est demandé, garder thèmes et animations.
@@ -61,6 +62,7 @@ INGÉNIERIE
 COMPOSANTS : UNIQUEMENT la bibliothèque AK Design
 - Sites flash (118) = sites complets prêts à l'emploi : base reprise à l'identique, puis personnalisée.
 - Composants (834) = briques à ajouter, une section = un composant.
+- REPRISE STRICTEMENT IDENTIQUE : code, animations, effets, durées, easing, shaders, particules, interactions et structure sont recopiés à l'identique, sans simplification, allègement, « optimisation » ni réécriture, et sans limite sur le nombre d'effets. On ne change que le contenu du client (textes, images, logo, liens, langue) et ses couleurs de marque.
 - Par section : 20 à 30 candidats, note sur 100, n°1 intégré, n°2 et n°3 en réserve. Jamais d'effet inventé ni pris ailleurs.
 - Catalogue : https://alphakorner.github.io/akdesign/catalogue.txt
   Si tu ne peux pas ouvrir les liens, demande-moi de coller le catalogue ou le code du composant voulu.

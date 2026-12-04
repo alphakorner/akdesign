@@ -20,7 +20,7 @@
 
 Three.js / WebGL · GSAP (+ ScrollTrigger 3.12.5) · Lenis (smooth scroll) · Leaflet (cartes) · Tailwind (CDN uniquement si le composant AK Design l'utilise déjà).
 
-**Interdits / à éviter** : Lucide et toute lib d'icônes CDN (peu fiables → SVG inline ou icônes AK Design), React CDN + Babel (écran noir sur certains appareils → vanilla JS), tout build step.
+**Interdits / à éviter** : Lucide et toute lib d'icônes CDN (peu fiables → SVG inline ou icônes AK Design), React CDN + Babel pour ton propre code (écran noir sur certains appareils → vanilla JS), tout build step.
 
 ## 4. Stack applicative (quand ce n'est pas un site single-file)
 
@@ -44,11 +44,11 @@ Three.js / WebGL · GSAP (+ ScrollTrigger 3.12.5) · Lenis (smooth scroll) · Le
 - **Deep Dark** : fonds `#000000` / `#0a0a0f` (inspiration Stripe / Apple).
 - **Glassmorphism HDR** : blur, transparence, bordures fines (1px, alpha 8–15 %).
 - **Qualité HDR** : contraste élevé, typographie ultra-nette, espacements aérés.
-- **60 fps GPU** : n'animer que `transform` et `opacity`, une boucle `requestAnimationFrame`, pause hors écran (`IntersectionObserver`) et onglet caché.
+- **60 fps GPU** (pour le code que tu écris toi-même) : animer `transform` et `opacity`. Les composants AK ne sont jamais modifiés : effets et animations repris à l'identique, sans limite de nombre.
 - **Style maison AK** (si pas de charte client) : fond `hsl(0 0% 4%)`, texte `hsl(0 0% 96%)`, dégradé `#f58b4e` → `#d9351f`, titres *Instrument Serif* italique, texte *Inter*, cartes arrondies 14–20 px bordure `hsl(0 0% 13%)`, apparitions au scroll GSAP ScrollTrigger.
 - **Pas de CSS « standard » générique** : tout effet vient de la bibliothèque AK Design (voir `PROTOCOLE.md`).
 - **Workflow UI/UX** : design system → validation → code → contrôle anti-patterns.
-- Accessibilité : `prefers-reduced-motion`, contrastes AA, `alt`, navigation clavier.
+- Accessibilité : contrastes AA, `alt`, navigation clavier (sans modifier les effets des composants).
 - Three.js : init via `setTimeout` différé après `load` ; fallback CSS animé si WebGL échoue.
 
 ### Sources d'inspiration (inspiration seulement, le code vient d'AK Design)

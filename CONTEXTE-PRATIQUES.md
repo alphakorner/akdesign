@@ -42,7 +42,7 @@ console.log('OK si aucune ligne au-dessus');
 | Piège | Règle |
 |---|---|
 | CDN d'icônes (Lucide…) | Peu fiables → SVG inline ou icônes AK Design (`akx-icons-data`) |
-| React CDN + Babel | Écran noir sur certains appareils → vanilla JS |
+| React CDN + Babel | Pour ton propre code : vanilla JS (écran noir possible). Un composant AK en React reste tel quel, monté dans son conteneur |
 | Three.js au chargement | `setTimeout` différé après `load` + fallback CSS si WebGL indisponible |
 | Plusieurs versions de GSAP | Une seule version, chargée une fois |
 | Animations lourdes | `IntersectionObserver` + pause `visibilitychange` |
@@ -66,6 +66,8 @@ Cette règle s'étend à tous les projets : **zéro contenu inventé présenté 
 7. Validation (section 2), livraison à plat, changelog.
 
 ## 7. Source unique des composants
+
+REPRISE STRICTEMENT IDENTIQUE : code, animations, effets, durées, easing, shaders, particules, interactions et structure sont recopiés à l'identique, sans simplification, allègement, « optimisation » ni réécriture, et sans limite sur le nombre d'effets. On ne change que le contenu du client (textes, images, logo, liens, langue) et ses couleurs de marque.
 
 **Tous les composants, effets, sites complets et icônes viennent UNIQUEMENT de la bibliothèque AK Design** (https://github.com/alphakorner/akdesign). Interdit : CodePen externe, shadcn, Aceternity, Tailwind UI, Dribbble, mémoire du modèle, ou « un effet dans le même esprit ». Détails : `PROTOCOLE.md` section 1.
 Si rien dans la bibliothèque ne répond au besoin : le dire et proposer le plus proche. Ne rien créer en douce.

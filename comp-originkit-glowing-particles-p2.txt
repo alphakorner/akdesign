@@ -2,6 +2,7 @@
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-originkit-glowing-particles-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
+* flick;","    vLife = t;","}"].join(`
 `),PARTICLE_FRAGMENT=["uniform vec3 uColor;","uniform vec3 uHot;","varying float vLife;","varying float vBright;","void main() {","    float d = length(gl_PointCoord - 0.5) * 2.0;","    if (d > 1.0) discard;","    float fall = 1.0 - d;","    float shape = pow(fall, 5.0) + pow(fall, 1.6) * 0.3;","    vec3 col = mix(uHot, uColor, smoothstep(0.0, 0.55, vLife));","    float a = shape * vBright;","    gl_FragColor = vec4(col * a, a);","}"].join(`
 `),HAZE_VERTEX=["varying vec2 vUv;","void main() {","    vUv = uv;","    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);","}"].join(`
 `),HAZE_FRAGMENT=["uniform vec3 uColor;","uniform float uHaze;","varying vec2 vUv;","void main() {","    float d = length(vUv - 0.5) * 2.0;","    if (d > 1.0) discard;","    float haze = pow(1.0 - d, 1.5);","    float a = clamp(haze * uHaze, 0.0, 1.0);","    gl_FragColor = vec4(uColor * a, a);","}"].join(`

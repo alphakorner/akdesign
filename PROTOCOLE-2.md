@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | **Jeune / tendance** | marques lifestyle, apps, créateurs, gaming, événements, mode streetwear, 15-35 ans | couleurs vives, néon, gooey, glitch, texte animé, cartes tilt 3D, marquee, néo-brutalisme, gros titres | `néon`, `gooey`, `glitch`, `brutal`, `tilt`, `marquee`, `particules`, `confettis`, `liquide` | lenteur, sobriété excessive |
 | **Normal / classique** | artisans, commerces, PME, cabinets, associations | animations douces (fondu, blur-in, glissé), cartes propres, navbar simple, couleurs sobres | `révélation`, `blur`, `simple`, `minimal`, `accordéon`, `témoignages` | effets 3D lourds, néon, glitch |
-| **Premium / luxe** | restaurants gastronomiques, hôtels, immobilier haut de gamme, mode, joaillerie | typographie éditoriale (serif), beaucoup d'espace, parallaxe lente, révélations au scroll, fonds subtils (silk, aurora, mesh) | `premium`, `éditorial`, `parallax`, `silk`, `aurora`, `scroll`, `portfolio`, `verre` | couleurs criardes, gadgets, trop d'effets |
+| **Premium / luxe** | restaurants gastronomiques, hôtels, immobilier haut de gamme, mode, joaillerie | typographie éditoriale (serif), beaucoup d'espace, parallaxe lente, révélations au scroll, fonds subtils (silk, aurora, mesh) | `premium`, `éditorial`, `parallax`, `silk`, `aurora`, `scroll`, `portfolio`, `verre` | couleurs criardes, gadgets |
 | **Corporate / tech** | SaaS, fintech, IA, B2B, agences digitales | bento, globe 3D, dashboards, grilles de points, chiffres clés animés, logos défilants | `SaaS`, `bento`, `globe`, `dashboard`, `stats`, `fintech`, `grille` | effets enfantins |
 
 Une fois le profil choisi, **toutes** les sections doivent le respecter. Si le client ne précise rien :
@@ -46,6 +46,6 @@ et des micro-interactions (boutons, loaders, notifications) prises elles aussi d
 - Prendre les premiers résultats sans avoir parcouru la famille entière.
 - Choisir sur le nom ou la description sans avoir lu le code.
 - Mélanger des styles incompatibles (ex. néo-brutaliste + luxe éditorial) sans que le client le demande.
-- Empiler les effets lourds au point de ralentir le site sur mobile.
+- Simplifier, alléger, réécrire ou retirer un effet ou une animation d'un composant.
 - Utiliser une source extérieure à la bibliothèque AK Design.
 - Annoncer « terminé » sans le contrôle qualité de l'étape E.

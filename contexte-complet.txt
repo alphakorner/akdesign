@@ -1,5 +1,5 @@
 # AK DESIGN — CONTEXTE INTÉGRAL (agents avec terminal ; les IA web lisent llms-full.txt)
-# VERSION : 2026-12-04+038246f
+# VERSION : 2026-12-04+f2bc4ef
 # Source : https://alphakorner.github.io/akdesign
 # Fichiers inclus : BOOT.md, CONTEXTE-PROFIL.md, CONTEXTE-STACK.md, CONTEXTE-PRATIQUES.md, CONTEXTE-PROJETS.md, CONTEXTE-SECURITE.md, CONTEXTE-PERSO.md, CONTEXTE-PERSO-2.md, PROTOCOLE.md, PROTOCOLE-2.md, catalogue.txt, AGENTS.md
 # Instruction : lis ce fichier EN ENTIER avant de répondre, puis applique-le à 100 %.
@@ -34,6 +34,7 @@ Si tu n'as pas pu lire un fichier, dis-le clairement. N'invente jamais son conte
 - pour le code : ouvre le fichier flash-….txt ou comp-….txt indiqué. S'il est découpé
   (…-p2.txt, …-p3.txt), lis TOUTES les parties et recolle le code bout à bout ;
 - composants UNIQUEMENT depuis cette bibliothèque, jamais index.html, jamais de mémoire ;
+- code, animations et effets repris STRICTEMENT à l'identique, sans simplification ni limite d'effets ;
 - point légal : justifie précisément, propose l'alternative, ne bloque pas le reste.
 ```
 
@@ -60,9 +61,9 @@ RÈGLES DE RÉPONSE
 - Termine chaque session par un changelog exhaustif en français.
 
 STACK & DESIGN
-- Sites .html single-file sur GitHub Pages, vanilla JS, sans build. Libs : Three.js, GSAP, Lenis, Leaflet. Pas d'icônes CDN (SVG inline), pas de React CDN + Babel.
+- Sites .html single-file sur GitHub Pages, vanilla JS, sans build. Libs : Three.js, GSAP, Lenis, Leaflet. Pour ton propre code : pas d'icônes CDN, pas de React CDN + Babel.
 - Apps : Next.js + TypeScript + Tailwind, FastAPI/Node, Cloudflare Workers, Supabase.
-- Design Deep Dark (#000 / #0a0a0f), glassmorphism HDR, typo nette, 60 fps. Sans charte : dégradé #f58b4e → #d9351f, Instrument Serif italique + Inter.
+- Design Deep Dark (#000 / #0a0a0f), glassmorphism HDR, typo nette. Sans charte : dégradé #f58b4e → #d9351f, Instrument Serif italique + Inter.
 
 INGÉNIERIE
 - Patches chirurgicaux, ne modifier que ce qui est demandé, garder thèmes et animations.
@@ -72,6 +73,7 @@ INGÉNIERIE
 COMPOSANTS : UNIQUEMENT la bibliothèque AK Design
 - Sites flash (118) = sites complets prêts à l'emploi : base reprise à l'identique, puis personnalisée.
 - Composants (834) = briques à ajouter, une section = un composant.
+- REPRISE STRICTEMENT IDENTIQUE : code, animations, effets, durées, easing, shaders, particules, interactions et structure sont recopiés à l'identique, sans simplification, allègement, « optimisation » ni réécriture, et sans limite sur le nombre d'effets. On ne change que le contenu du client (textes, images, logo, liens, langue) et ses couleurs de marque.
 - Par section : 20 à 30 candidats, note sur 100, n°1 intégré, n°2 et n°3 en réserve. Jamais d'effet inventé ni pris ailleurs.
 - Catalogue : https://alphakorner.github.io/akdesign/catalogue.txt
   Si tu ne peux pas ouvrir les liens, demande-moi de coller le catalogue ou le code du composant voulu.
@@ -177,7 +179,7 @@ Traduction opérationnelle pour l'IA :
 
 Three.js / WebGL · GSAP (+ ScrollTrigger 3.12.5) · Lenis (smooth scroll) · Leaflet (cartes) · Tailwind (CDN uniquement si le composant AK Design l'utilise déjà).
 
-**Interdits / à éviter** : Lucide et toute lib d'icônes CDN (peu fiables → SVG inline ou icônes AK Design), React CDN + Babel (écran noir sur certains appareils → vanilla JS), tout build step.
+**Interdits / à éviter** : Lucide et toute lib d'icônes CDN (peu fiables → SVG inline ou icônes AK Design), React CDN + Babel pour ton propre code (écran noir sur certains appareils → vanilla JS), tout build step.
 
 ## 4. Stack applicative (quand ce n'est pas un site single-file)
 
@@ -201,11 +203,11 @@ Three.js / WebGL · GSAP (+ ScrollTrigger 3.12.5) · Lenis (smooth scroll) · Le
 - **Deep Dark** : fonds `#000000` / `#0a0a0f` (inspiration Stripe / Apple).
 - **Glassmorphism HDR** : blur, transparence, bordures fines (1px, alpha 8–15 %).
 - **Qualité HDR** : contraste élevé, typographie ultra-nette, espacements aérés.
-- **60 fps GPU** : n'animer que `transform` et `opacity`, une boucle `requestAnimationFrame`, pause hors écran (`IntersectionObserver`) et onglet caché.
+- **60 fps GPU** (pour le code que tu écris toi-même) : animer `transform` et `opacity`. Les composants AK ne sont jamais modifiés : effets et animations repris à l'identique, sans limite de nombre.
 - **Style maison AK** (si pas de charte client) : fond `hsl(0 0% 4%)`, texte `hsl(0 0% 96%)`, dégradé `#f58b4e` → `#d9351f`, titres *Instrument Serif* italique, texte *Inter*, cartes arrondies 14–20 px bordure `hsl(0 0% 13%)`, apparitions au scroll GSAP ScrollTrigger.
 - **Pas de CSS « standard » générique** : tout effet vient de la bibliothèque AK Design (voir `PROTOCOLE.md`).
 - **Workflow UI/UX** : design system → validation → code → contrôle anti-patterns.
-- Accessibilité : `prefers-reduced-motion`, contrastes AA, `alt`, navigation clavier.
+- Accessibilité : contrastes AA, `alt`, navigation clavier (sans modifier les effets des composants).
 - Three.js : init via `setTimeout` différé après `load` ; fallback CSS animé si WebGL échoue.
 
 ### Sources d'inspiration (inspiration seulement, le code vient d'AK Design)
@@ -280,7 +282,7 @@ console.log('OK si aucune ligne au-dessus');
 | Piège | Règle |
 |---|---|
 | CDN d'icônes (Lucide…) | Peu fiables → SVG inline ou icônes AK Design (`akx-icons-data`) |
-| React CDN + Babel | Écran noir sur certains appareils → vanilla JS |
+| React CDN + Babel | Pour ton propre code : vanilla JS (écran noir possible). Un composant AK en React reste tel quel, monté dans son conteneur |
 | Three.js au chargement | `setTimeout` différé après `load` + fallback CSS si WebGL indisponible |
 | Plusieurs versions de GSAP | Une seule version, chargée une fois |
 | Animations lourdes | `IntersectionObserver` + pause `visibilitychange` |
@@ -304,6 +306,8 @@ Cette règle s'étend à tous les projets : **zéro contenu inventé présenté 
 7. Validation (section 2), livraison à plat, changelog.
 
 ## 7. Source unique des composants
+
+REPRISE STRICTEMENT IDENTIQUE : code, animations, effets, durées, easing, shaders, particules, interactions et structure sont recopiés à l'identique, sans simplification, allègement, « optimisation » ni réécriture, et sans limite sur le nombre d'effets. On ne change que le contenu du client (textes, images, logo, liens, langue) et ses couleurs de marque.
 
 **Tous les composants, effets, sites complets et icônes viennent UNIQUEMENT de la bibliothèque AK Design** (https://github.com/alphakorner/akdesign). Interdit : CodePen externe, shadcn, Aceternity, Tailwind UI, Dribbble, mémoire du modèle, ou « un effet dans le même esprit ». Détails : `PROTOCOLE.md` section 1.
 Si rien dans la bibliothèque ne répond au besoin : le dire et proposer le plus proche. Ne rien créer en douce.
@@ -615,9 +619,12 @@ Tu donnes ton maximum : pas de travail bâclé, pas de premier résultat pris au
    sites de Brice (« Mes sites »), icônes (1 554). C'est la SEULE source autorisée.
 2. **Interdit** : inventer un composant, réécrire un effet « dans le même esprit », prendre du code sur
    CodePen, GitHub, Tailwind UI, shadcn, Aceternity, Dribbble, un autre site, ou dans ta mémoire.
-3. **Autorisé** : adapter un composant choisi (textes, images, couleurs, tailles, espacements, langue,
-   contenu du client), le rendre responsive, corriger un bug, isoler son CSS/JS pour l'assembler.
-   L'effet, l'animation et la structure d'origine doivent rester reconnaissables.
+3. **REPRISE STRICTEMENT IDENTIQUE** : le code, les animations, les effets, les durées, l'easing, les shaders,
+   les particules, les interactions et la structure sont recopiés À L'IDENTIQUE. Interdit de simplifier, d'alléger,
+   d'« optimiser », de réécrire (ex. React → vanilla) ou de retirer un effet. Aucune limite sur le nombre d'effets.
+   Seuls changent : le contenu du client (textes, images, logo, liens, langue) et ses couleurs de marque.
+   Techniquement permis sans toucher au rendu : préfixer le CSS / isoler le JS pour assembler plusieurs composants,
+   corriger un bug avéré (le signaler).
 4. Le seul code que tu écris toi-même : la « colle » (structure des pages, liens, intégration, contenu).
 5. Si aucun élément de la bibliothèque ne répond à un besoin, **dis-le au client** et propose le plus
    proche de la bibliothèque. Ne crée rien en douce.
@@ -677,9 +684,9 @@ Pour **chaque section** du site :
 | Qualité de l'animation | 20 | fluidité (transform/opacity, rAF, GSAP), easing naturel, pas de saccade ni d'effet gadget |
 | Adéquation au profil de style et au métier | 20 | correspond-il au client (section 3 et 4) ? |
 | Cohérence avec les autres sections déjà choisies | 10 | même famille visuelle, mêmes rayons, mêmes ombres, même énergie |
-| Qualité technique | 10 | responsive, accessibilité, `prefers-reduced-motion`, dépendances légères, pas d'erreur |
+| Qualité technique | 10 | responsive, accessibilité, pas d'erreur console |
 | Facilité d'intégration | 10 | CSS isolable, peu de conflits, pas de dépendance exotique |
-| Performance mobile | 5 | poids, WebGL/canvas raisonnables, pause hors écran |
+| Performance mobile | 5 | fluidité constatée sur mobile (critère de choix uniquement : on ne modifie jamais le code) |
 
 4. Classe les candidats. Garde le **n°1 (choix)**, plus les n°2 et n°3 **en réserve** pour les changements.
 5. Montre au client un tableau par section : rang, nom, id, note, et en une phrase pourquoi le n°1 est le plus classe.
@@ -690,15 +697,16 @@ Pour **chaque section** du site :
 2. Copie le **code original complet** du n°1 (`get`), puis intègre-le selon `AGENTS.md`
    (une section = un composant, CSS préfixé, JS isolé, dépendances chargées une seule fois).
 3. Remplace les contenus de démonstration (textes, images pravatar/picsum/unsplash) par ceux du client.
-4. Harmonise l'ensemble : une seule palette, une ou deux polices, des rayons et des ombres identiques partout.
+4. Ne retouche pas le style des composants pour les harmoniser : choisis d'emblée des composants cohérents entre eux
+   (critère « cohérence »). Seules les couleurs de marque du client peuvent être appliquées, sans toucher aux effets.
 
 ### Étape E : contrôle qualité avant livraison
 
 Ouvre le résultat dans un navigateur si tu le peux, sinon relis le code ligne par ligne. Vérifie :
 - aucune erreur console, toutes les animations jouent, rien ne se chevauche ;
 - rendu mobile (360 px), tablette et desktop ;
-- `prefers-reduced-motion` respecté, contrastes lisibles, navigation clavier ;
-- pas plus de 2 effets « spectaculaires » (WebGL, particules, shader) visibles en même temps à l'écran ;
+- contrastes lisibles, navigation clavier ;
+- chaque composant rend exactement comme son original (mêmes effets, mêmes animations, mêmes durées) ;
 - chaque section vient bien de la bibliothèque, avec son id noté en commentaire HTML :
   `<!-- AK Design : AlphaKorner/bg-aurora -->`.
 
@@ -720,7 +728,7 @@ Livre ensuite un **récapitulatif** : section, élément choisi, id, et les rés
 |---|---|---|---|---|
 | **Jeune / tendance** | marques lifestyle, apps, créateurs, gaming, événements, mode streetwear, 15-35 ans | couleurs vives, néon, gooey, glitch, texte animé, cartes tilt 3D, marquee, néo-brutalisme, gros titres | `néon`, `gooey`, `glitch`, `brutal`, `tilt`, `marquee`, `particules`, `confettis`, `liquide` | lenteur, sobriété excessive |
 | **Normal / classique** | artisans, commerces, PME, cabinets, associations | animations douces (fondu, blur-in, glissé), cartes propres, navbar simple, couleurs sobres | `révélation`, `blur`, `simple`, `minimal`, `accordéon`, `témoignages` | effets 3D lourds, néon, glitch |
-| **Premium / luxe** | restaurants gastronomiques, hôtels, immobilier haut de gamme, mode, joaillerie | typographie éditoriale (serif), beaucoup d'espace, parallaxe lente, révélations au scroll, fonds subtils (silk, aurora, mesh) | `premium`, `éditorial`, `parallax`, `silk`, `aurora`, `scroll`, `portfolio`, `verre` | couleurs criardes, gadgets, trop d'effets |
+| **Premium / luxe** | restaurants gastronomiques, hôtels, immobilier haut de gamme, mode, joaillerie | typographie éditoriale (serif), beaucoup d'espace, parallaxe lente, révélations au scroll, fonds subtils (silk, aurora, mesh) | `premium`, `éditorial`, `parallax`, `silk`, `aurora`, `scroll`, `portfolio`, `verre` | couleurs criardes, gadgets |
 | **Corporate / tech** | SaaS, fintech, IA, B2B, agences digitales | bento, globe 3D, dashboards, grilles de points, chiffres clés animés, logos défilants | `SaaS`, `bento`, `globe`, `dashboard`, `stats`, `fintech`, `grille` | effets enfantins |
 
 Une fois le profil choisi, **toutes** les sections doivent le respecter. Si le client ne précise rien :
@@ -760,7 +768,7 @@ et des micro-interactions (boutons, loaders, notifications) prises elles aussi d
 - Prendre les premiers résultats sans avoir parcouru la famille entière.
 - Choisir sur le nom ou la description sans avoir lu le code.
 - Mélanger des styles incompatibles (ex. néo-brutaliste + luxe éditorial) sans que le client le demande.
-- Empiler les effets lourds au point de ralentir le site sur mobile.
+- Simplifier, alléger, réécrire ou retirer un effet ou une animation d'un composant.
 - Utiliser une source extérieure à la bibliothèque AK Design.
 - Annoncer « terminé » sans le contrôle qualité de l'étape E.
 
@@ -880,10 +888,10 @@ Chaque entrée embarquée a pour clé `auteur/slug` du CodePen (ex. `ReactBits/l
 - **Une section = un composant.** Copier le HTML du `<body>` du composant dans une `<section id="…" class="ak-…">`, son CSS dans un fichier `css/<nom>.css`, son JS dans `js/<nom>.js`.
 - **Isoler le CSS** : préfixer chaque sélecteur par la classe de section (`.ak-hero .btn {…}`), transformer `body`/`html`/`:root` du composant en sélecteur de section. Renommer les `@keyframes` et variables CSS en double (`--accent` → `--hero-accent`).
 - **Isoler le JS** : envelopper chaque script dans une IIFE ou un module, chercher les éléments à l'intérieur de la section (`section.querySelector`) et non `document`, renommer les ids en double.
-- **Dépendances** : charger chaque bibliothèque une seule fois et dans une seule version (GSAP + ScrollTrigger 3.12.5, three.js, Leaflet, D3, jQuery…). 97 composants utilisent le CDN Tailwind ; 91 utilisent React + Babel dans le navigateur (dont 49 avec framer-motion) : ne pas mélanger plusieurs racines React dans le même `<script type="text/babel">`, monter chaque composant dans son propre conteneur, ou réécrire en vanilla en suivant le `.prompt.txt` si le projet n'est pas en React.
+- **Dépendances** : charger chaque bibliothèque une seule fois et dans une seule version (GSAP + ScrollTrigger 3.12.5, three.js, Leaflet, D3, jQuery…). 97 composants utilisent le CDN Tailwind ; 91 utilisent React + Babel dans le navigateur (dont 49 avec framer-motion) : ne pas mélanger plusieurs racines React dans le même `<script type="text/babel">`, monter chaque composant dans son propre conteneur, et ne jamais le réécrire en vanilla : le composant React reste tel quel.
 - **Images** : les composants utilisent pravatar/picsum/unsplash en exemple : les remplacer par les vrais contenus du client.
-- **Performance** : démarrer les animations lourdes (canvas, WebGL, shaders) à l'entrée dans l'écran (`IntersectionObserver`), pause quand l'onglet est caché, une seule boucle `requestAnimationFrame` si possible.
-- **Accessibilité** : garder ou ajouter `@media (prefers-reduced-motion: reduce)`, contrastes, `alt`, navigation clavier.
+- **Performance** : ne jamais modifier le code d'un composant pour l'alléger (effets, animations, boucles, shaders restent identiques).
+- **Accessibilité** : `alt` et navigation clavier sur ton propre code ; ne rien retirer ni ajouter aux animations des composants.
 - **Style maison AK** (si l'utilisateur ne donne pas de charte) : fond sombre (`hsl(0 0% 4%)`), texte `hsl(0 0% 96%)`, dégradé orange-rouge `#f58b4e` → `#d9351f`, titres *Instrument Serif* italique, texte *Inter*, cartes arrondies 14–20 px avec bordure `hsl(0 0% 13%)`, apparitions au scroll avec GSAP ScrollTrigger.
 - **Plusieurs pages** : un fichier HTML par page (`index.html`, `services.html`, `contact.html`…) qui partagent `css/base.css` et la navbar/footer choisis dans la bibliothèque ; liens relatifs pour GitHub Pages.
 
@@ -1100,4 +1108,4 @@ Noms exacts utilisables avec `get "<nom>"` (si un nom existe en double, utiliser
 - **-** (6) : Strass&Go ; Osiris ; Alpha Wheel ; CinéGo ; ZYRA Protocol ; Volt&Go
 
 
-# FIN DU CONTEXTE — VERSION 2026-12-04+038246f
+# FIN DU CONTEXTE — VERSION 2026-12-04+f2bc4ef

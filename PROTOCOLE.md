@@ -20,9 +20,12 @@ Tu donnes ton maximum : pas de travail bâclé, pas de premier résultat pris au
    sites de Brice (« Mes sites »), icônes (1 554). C'est la SEULE source autorisée.
 2. **Interdit** : inventer un composant, réécrire un effet « dans le même esprit », prendre du code sur
    CodePen, GitHub, Tailwind UI, shadcn, Aceternity, Dribbble, un autre site, ou dans ta mémoire.
-3. **Autorisé** : adapter un composant choisi (textes, images, couleurs, tailles, espacements, langue,
-   contenu du client), le rendre responsive, corriger un bug, isoler son CSS/JS pour l'assembler.
-   L'effet, l'animation et la structure d'origine doivent rester reconnaissables.
+3. **REPRISE STRICTEMENT IDENTIQUE** : le code, les animations, les effets, les durées, l'easing, les shaders,
+   les particules, les interactions et la structure sont recopiés À L'IDENTIQUE. Interdit de simplifier, d'alléger,
+   d'« optimiser », de réécrire (ex. React → vanilla) ou de retirer un effet. Aucune limite sur le nombre d'effets.
+   Seuls changent : le contenu du client (textes, images, logo, liens, langue) et ses couleurs de marque.
+   Techniquement permis sans toucher au rendu : préfixer le CSS / isoler le JS pour assembler plusieurs composants,
+   corriger un bug avéré (le signaler).
 4. Le seul code que tu écris toi-même : la « colle » (structure des pages, liens, intégration, contenu).
 5. Si aucun élément de la bibliothèque ne répond à un besoin, **dis-le au client** et propose le plus
    proche de la bibliothèque. Ne crée rien en douce.
@@ -82,9 +85,9 @@ Pour **chaque section** du site :
 | Qualité de l'animation | 20 | fluidité (transform/opacity, rAF, GSAP), easing naturel, pas de saccade ni d'effet gadget |
 | Adéquation au profil de style et au métier | 20 | correspond-il au client (section 3 et 4) ? |
 | Cohérence avec les autres sections déjà choisies | 10 | même famille visuelle, mêmes rayons, mêmes ombres, même énergie |
-| Qualité technique | 10 | responsive, accessibilité, `prefers-reduced-motion`, dépendances légères, pas d'erreur |
+| Qualité technique | 10 | responsive, accessibilité, pas d'erreur console |
 | Facilité d'intégration | 10 | CSS isolable, peu de conflits, pas de dépendance exotique |
-| Performance mobile | 5 | poids, WebGL/canvas raisonnables, pause hors écran |
+| Performance mobile | 5 | fluidité constatée sur mobile (critère de choix uniquement : on ne modifie jamais le code) |
 
 4. Classe les candidats. Garde le **n°1 (choix)**, plus les n°2 et n°3 **en réserve** pour les changements.
 5. Montre au client un tableau par section : rang, nom, id, note, et en une phrase pourquoi le n°1 est le plus classe.
@@ -95,15 +98,16 @@ Pour **chaque section** du site :
 2. Copie le **code original complet** du n°1 (`get`), puis intègre-le selon `AGENTS.md`
    (une section = un composant, CSS préfixé, JS isolé, dépendances chargées une seule fois).
 3. Remplace les contenus de démonstration (textes, images pravatar/picsum/unsplash) par ceux du client.
-4. Harmonise l'ensemble : une seule palette, une ou deux polices, des rayons et des ombres identiques partout.
+4. Ne retouche pas le style des composants pour les harmoniser : choisis d'emblée des composants cohérents entre eux
+   (critère « cohérence »). Seules les couleurs de marque du client peuvent être appliquées, sans toucher aux effets.
 
 ### Étape E : contrôle qualité avant livraison
 
 Ouvre le résultat dans un navigateur si tu le peux, sinon relis le code ligne par ligne. Vérifie :
 - aucune erreur console, toutes les animations jouent, rien ne se chevauche ;
 - rendu mobile (360 px), tablette et desktop ;
-- `prefers-reduced-motion` respecté, contrastes lisibles, navigation clavier ;
-- pas plus de 2 effets « spectaculaires » (WebGL, particules, shader) visibles en même temps à l'écran ;
+- contrastes lisibles, navigation clavier ;
+- chaque composant rend exactement comme son original (mêmes effets, mêmes animations, mêmes durées) ;
 - chaque section vient bien de la bibliothèque, avec son id noté en commentaire HTML :
   `<!-- AK Design : AlphaKorner/bg-aurora -->`.
 
