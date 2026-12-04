@@ -1,8 +1,20 @@
-# AK DESIGN — COMPOSANT Arbre de tournoi — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-tournament-bracket-p2.txt)
+# AK DESIGN — COMPOSANT Arbre de tournoi — PARTIE 3/6 (suite directe de comp-alphakorner-spaceui-tournament-bracket-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-tournament-bracket-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-Positions[rIdx-1][2*mIdx+1]-yTop,elbow=document.createElement("div");elbow.className="su-tb-elbow",elbow.style.width="20px",elbow.style.height=Math.max(height,1)+"px",elbow.style.transform="translate("+(getXPos(rIdx-1)+250)+"px,"+yTop+"px)",elbow.style.opacity=rIdx>currentRound?"1":"0",elbow.innerHTML='<span class="su-tb-elbow-stub" style="width:20px;"></span>',canvas.appendChild(elbow)})}),tournamentRounds.forEach(function(round,rIdx){round.matches.forEach(function(match,mIdx){var wrap=document.createElement("div");wrap.className="su-tb-match-wrap",wrap.style.transform="translate("+getXPos(rIdx)+"px,"+(yPositions[rIdx][mIdx]-62)+"px)",wrap.style.opacity=rIdx>=currentRound?"1":"0",wrap.style.pointerEvents=rIdx<currentRound?"none":"auto",wrap.innerHTML=matchHtml(match),canvas.appendChild(wrap)})})}render();function updateClock(){var now=new Date,fmt=new Intl.DateTimeFormat("fr-FR",{timeZone:"Asia/Singapore",weekday:"short",year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:!1}).format(now);clockEl.innerHTML="Heures en UTC+8 \xB7 Heure actuelle : <time>"+fmt+"</time>"}updateClock(),reduceMotion||setInterval(updateClock,1e3)}BracketContainer(document.getElementById("bracket-root"),rounds,2)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+var(--border)}.su-tb-match-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.su-tb-match-date{color:var(--muted-foreground);font-size:13px;line-height:20px}.su-tb-match-ft{background:color-mix(in srgb,var(--muted) 55%,transparent);color:var(--muted-foreground);border-radius:999px;padding:0 10px;font-size:11px;font-weight:600;line-height:20px}.su-tb-side{display:flex;align-items:center;gap:12px;margin-top:10px}.su-tb-side:first-of-type{margin-top:0}.su-tb-flag{flex-shrink:0;height:20px;width:28px;border-radius:4px;border:1px solid color-mix(in srgb,var(--border) 60%,transparent);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff}.su-tb-team-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:500}.su-tb-team-name.loser{color:var(--muted-foreground)}.su-tb-score{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}.su-tb-score.loser{color:var(--muted-foreground)}.su-tb-winner-mark{width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:6px solid transparent}.su-tb-winner-mark.is-winner{border-left-color:var(--foreground)}.su-tb-clock{border-top:1px solid var(--border);margin-top:32px;padding-top:20px;text-align:center;color:var(--muted-foreground);font-size:12.5px;font-style:italic}.su-tb-clock time{font-variant-numeric:tabular-nums;font-style:normal}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Tournament Bracket</h1>
+<p>Port HTML/CSS/JS autonome de <code>su__tournament-bracket.tsx</code> — arbre de tournoi (données de démonstration fictives inspirées d'une coupe du monde) avec pagination de ronde, connecteurs en coude reliant les matchs, drapeaux en pastilles colorées (aucune image externe) et horloge en direct.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<div class="reui-panel">
+<div class="su-tb" id="bracket-root"></div>
+</div>
+</div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-tournament-bracket-p4.txt

@@ -1,0 +1,21 @@
+# AK DESIGN — COMPOSANT Carte de position DeFi — PARTIE 5/5 (suite directe de comp-alphakorner-oxygen-position-card-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+</div><script>(function(){"use strict";var DATA={SOL:{amount:"142.5",value:"$10,623.50",apy:"7.2%",initial:"S",img:"https://cryptologos.cc/logos/solana-sol-logo.png"},USDC:{amount:"12,500",value:"$12,500.00",apy:"3.1%",initial:"U",img:"https://cryptologos.cc/logos/usd-coin-usdc-logo.png"},BONK:{amount:"9.2M",value:"$184.30",apy:"18.4%",initial:"B",img:"https://broken-url-for-fallback-demo.invalid/bonk.png"}},ctlSymbol=document.getElementById("ctl-symbol"),ctlTrend=document.getElementById("ctl-trend"),ctlBroken=document.getElementById("ctl-broken-icon"),elIconWrap=document.getElementById("live-poscard-icon"),elSkeleton=document.getElementById("live-poscard-skeleton"),elImg=document.getElementById("live-poscard-img"),elSymbol=document.getElementById("live-poscard-symbol"),elApy=document.getElementById("live-poscard-apy"),elAmount=document.getElementById("live-poscard-amount"),elValue=document.getElementById("live-poscard-value");function showFallback(letter){elIconWrap.innerHTML='<div class="fallback">'+letter+"</div>"}function render(){var sym=ctlSymbol.value,trend=ctlTrend.value,broken=ctlBroken.checked,d=DATA[sym];if(elSymbol.textContent=sym,elApy.textContent=d.apy+" APY",elApy.className="oxy-poscard-apy "+trend,elAmount.textContent=d.amount,elValue.textContent=d.value,broken)showFallback(sym.charAt(0));else{elIconWrap.innerHTML='<div class="skeleton"></div><img alt="'+sym+'" style="opacity:0;" width="48" height="48">';var img=elIconWrap.querySelector("img"),skel=elIconWrap.querySelector(".skeleton");img.addEventListener("load",function(){img.style.opacity="1",skel.style.display="none"}),img.addEventListener("error",function(){showFallback(sym.charAt(0))}),img.src=d.img}}[ctlSymbol,ctlTrend,ctlBroken].forEach(function(el){el.addEventListener("change",render)}),render();function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

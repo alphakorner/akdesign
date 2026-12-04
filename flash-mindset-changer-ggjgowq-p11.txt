@@ -1,0 +1,91 @@
+# AK DESIGN — SITE FLASH Michael Smith — Portfolio '26 — PARTIE 11/11 (suite directe de flash-mindset-changer-ggjgowq-p10.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+                    hls.loadSource(videoUrl);
+                    hls.attachMedia(video);
+                } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                    video.src = videoUrl;
+                }
+            }
+            setupVideo('#hero-video');
+            setupVideo('#footer-video');
+
+
+            /* ========================================================
+               4. SCROLL INTERACTIONS (GSAP)
+               ======================================================== */
+            
+            // Navbar drop shadow on scroll
+            const navPill = document.getElementById('nav-pill');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    navPill.classList.add('shadow-md', 'shadow-black/20');
+                } else {
+                    navPill.classList.remove('shadow-md', 'shadow-black/20');
+                }
+            });
+
+            // Fade Up elements on scroll
+            gsap.utils.toArray('.gsap-fade-up').forEach(element => {
+                gsap.fromTo(element, 
+                    { opacity: 0, y: 30 },
+                    { 
+                        opacity: 1, 
+                        y: 0, 
+                        duration: 1, 
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: element,
+                            start: "top bottom-=100px",
+                            toggleActions: "play none none none"
+                        }
+                    }
+                );
+            });
+
+            // Parallax Section (Desktop only)
+            if (window.matchMedia("(min-width: 768px)").matches) {
+                ScrollTrigger.create({
+                    trigger: "#parallax-section",
+                    pin: "#parallax-center",
+                    start: "top top",
+                    end: "bottom bottom",
+                    pinSpacing: false
+                });
+
+                gsap.to(".parallax-col-1", {
+                    y: "-150vh",
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: "#parallax-section",
+                        start: "top top",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+
+                gsap.to(".parallax-col-2", {
+                    y: "-100vh",
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: "#parallax-section",
+                        start: "top top",
+                        end: "bottom top",
+                        scrub: true
+                    }
+                });
+            }
+
+            // Marquee Animation
+            gsap.to(".marquee-track", {
+                xPercent: -50,
+                ease: "none",
+                duration: 20,
+                repeat: -1
+            });
+        });
+</script>
+</body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

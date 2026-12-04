@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Cartes qui pèlent au scroll — PARTIE 1/2
+# AK DESIGN — COMPOSANT Cartes qui pèlent au scroll — PARTIE 1/3
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-stack-scroll-reveal-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,26 +21,5 @@ Je veux un composant de révélation de cartes au défilement, autonome (HTML/CS
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stack Scroll Reveal — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:0;overflow:hidden}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-intro,.usl-outro{display:flex;align-items:center;justify-content:center;min-height:140px;color:var(--muted-foreground);font-size:13px;text-align:center;padding:20px}.usl-track{position:relative;height:280vh}.usl-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;perspective:1200px;overflow:hidden}.usl-stage{position:relative;width:min(94%,860px);height:420px}.usl-stack-card{position:absolute;inset:0 0 auto;width:100%;will-change:transform}.usl-stack-inner{position:relative;height:420px;width:100%;border-radius:24px;overflow:hidden;transform-style:preserve-3d;will-change:transform}.usl-stack-inner .usl-ph{position:absolute;inset:0;width:100%;height:100%}.usl-stack-inner:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000000bf,#00000059 45%,#00000014)}.usl-stack-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:28px;color:#fff}.usl-stack-index{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:300;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin:0}.usl-stack-body h3{margin:0 0 8px;font-size:clamp(1.2rem,2.6vw,1.7rem);font-weight:600;letter-spacing:-.02em;max-width:30rem}.usl-stack-body p{margin:0;font-size:13.5px;line-height:1.55;color:#fffc;max-width:30rem}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Stack Scroll Reveal</h1>
-<p>Port HTML/CSS/JS autonome de <code>stack-scroll-reveal.tsx</code> — cartes d'étude de cas liées au défilement qui s'épinglent puis pèlent, s'agrandissent et s'estompent en descendant la page.</p>
-</div>
-<div class="reui-section">
-<h2>Démo</h2>
-<p class="reui-section-desc">Faites défiler la zone ci-dessous : les cartes empilées se dévoilent une à une, pilotées par la position de défilement (<code>IntersectionObserver</code>/scroll listener + <code>position: sticky</code>).</p>
-<div class="reui-panel">
-<div class="usl-intro">↓ Défilez pour commencer ↓</div>
-<div class="usl-track" id="usl-track">
-<div class="usl-sticky">
-<div class="usl-stage" id="usl-stage"></div>
-</div>
-</div>
-<div class="usl-outro">FIN</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-stack-scroll-reveal-p2.txt

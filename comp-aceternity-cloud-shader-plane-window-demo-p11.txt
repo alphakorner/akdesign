@@ -1,0 +1,124 @@
+# AK DESIGN — COMPOSANT Hero Hublot d'avion — PARTIE 11/13 (suite directe de comp-aceternity-cloud-shader-plane-window-demo-p10.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-cloud-shader-plane-window-demo-p12.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+      const d = sdRoundedBox(px, py, halfW, halfH, r);
+      const idx = y * W + x;
+      field[idx] = d > 0 ? 0 : samplePhi(phi, Math.min(bevel, -d));
+    }
+  }
+
+  const data = new Uint8ClampedArray(W * H * 4);
+  const EPS = 1;
+
+  for (let y = 0; y < H; y++) {
+    const py = y - halfH + 0.5;
+    for (let x = 0; x < W; x++) {
+      const px = x - halfW + 0.5;
+      const i = (y * W + x) << 2;
+      const d = sdRoundedBox(px, py, halfW, halfH, r);
+
+      if (d > 0) {
+        data[i] = 128;
+        data[i + 1] = 128;
+        data[i + 2] = 128;
+        data[i + 3] = 0;
+        continue;
+      }
+
+      const x0 = Math.max(0, x - EPS);
+      const x1 = Math.min(W - 1, x + EPS);
+      const y0 = Math.max(0, y - EPS);
+      const y1 = Math.min(H - 1, y + EPS);
+      const dPhiX =
+        ((field[y * W + x1] ?? 0) - (field[y * W + x0] ?? 0)) / (x1 - x0 || 1);
+      const dPhiY =
+        ((field[y1 * W + x] ?? 0) - (field[y0 * W + x] ?? 0)) / (y1 - y0 || 1);
+
+      // Cap so the rim compresses but never folds over itself.
+      const dx = Math.max(-1, Math.min(1, dPhiX * gain));
+      const dy = Math.max(-1, Math.min(1, dPhiY * gain));
+
+      // Rim light from surface normal (SDF gradient) · light dir.
+      let specular = 0;
+      if (d >= -bevel) {
+        const gx =
+          sdRoundedBox(px + EPS, py, halfW, halfH, r) -
+          sdRoundedBox(px - EPS, py, halfW, halfH, r);
+        const gy =
+          sdRoundedBox(px, py + EPS, halfW, halfH, r) -
+          sdRoundedBox(px, py - EPS, halfW, halfH, r);
+        const len = Math.hypot(gx, gy) || 1;
+        const nx = gx / len;
+        const ny = gy / len;
+        const facing = Math.max(0, nx * lx + ny * ly);
+        const opposite = Math.max(0, -(nx * lx + ny * ly)) * 0.35;
+        const rim = 1 - Math.min(1, -d / bevel);
+        specular = (facing + opposite) * rim;
+      }
+
+      data[i] = 128 + dx * 127;
+      data[i + 1] = 128 + dy * 127;
+      data[i + 2] = Math.round(specular * 255);
+      data[i + 3] = 255;
+    }
+  }
+
+  return { data, width: W, height: H };
+}
+
+/** PNG blob URL for feImage (WebKit rejects data: URIs inside feImage). */
+async function generateDisplacementBlobUrl(opts: {
+  width: number;
+  height: number;
+  radius: number;
+  bevelDepth: number;
+  dpr?: number;
+}): Promise<string> {
+  const { data, width, height } = computeDisplacementData(opts);
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("2d context unavailable");
+  ctx.putImageData(new ImageData(data, width, height), 0, 0);
+
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/png"),
+  );
+  if (!blob) throw new Error("Failed to encode displacement map");
+  return URL.createObjectURL(blob);
+}
+
+/** Inner `<filter>…</filter>` markup — optics via feDisplacementMap. */
+function buildFilterSvg(opts: {
+  id: string;
+  mapUrl: string;
+  width: number;
+  height: number;
+  scale: number;
+  aberration: number;
+  frost: number;
+}): string {
+  const { id, mapUrl, width, height, scale, aberration, frost } = opts;
+
+  const pad = Math.ceil(scale + aberration + 4);
+  const px = ((pad / Math.max(1, width)) * 100).toFixed(3);
+  const py = ((pad / Math.max(1, height)) * 100).toFixed(3);
+  const w = (100 + 2 * Number(px)).toFixed(3);
+  const h = (100 + 2 * Number(py)).toFixed(3);
+
+  // Pixel-sized map matched to the lens — % units stretch against the padded
+  // filter region and wash out the rim bend.
+  const map = `<feImage href="${mapUrl}" xlink:href="${mapUrl}" x="0" y="0" width="${width}" height="${height}" result="map" preserveAspectRatio="none"/>`;
+
+  let filter: string;
+  if (aberration <= 0) {
+    const blur =
+      frost > 0
+        ? `\n  <feGaussianBlur in="disp" stdDeviation="${frost}"/>`
+        : "";
+    filter = `<filter id="${id}" color-interpolation-filters="sRGB" x="-${px}%" y="-${py}%" width="${w}%" height="${h}%">
+  ${map}
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-cloud-shader-plane-window-demo-p12.txt

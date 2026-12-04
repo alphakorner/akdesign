@@ -1,0 +1,96 @@
+# AK DESIGN — SITE FLASH Get Inspired — Showcase — PARTIE 6/7 (suite directe de flash-mindset-changer-lerrgmr-p5.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-lerrgmr-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+            <a href="#" class="hover:text-foreground transition-colors">Privacy</a>
+            <a href="#" class="hover:text-foreground transition-colors">Terms</a>
+            <a href="#" class="hover:text-foreground transition-colors">Contact</a>
+        </div>
+    </footer>
+
+    
+</body>
+</html>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: "hsl(var(--background))",
+                        foreground: "hsl(var(--foreground))",
+                        card: "hsl(var(--card))",
+                        "card-foreground": "hsl(var(--card-foreground))",
+                        primary: "hsl(var(--primary))",
+                        "primary-foreground": "hsl(var(--primary-foreground))",
+                        secondary: "hsl(var(--secondary))",
+                        "secondary-foreground": "hsl(var(--secondary-foreground))",
+                        muted: "hsl(var(--muted))",
+                        "muted-foreground": "hsl(var(--muted-foreground))",
+                        accent: "hsl(var(--accent))",
+                        "accent-foreground": "hsl(var(--accent-foreground))",
+                        border: "hsl(var(--border))",
+                        input: "hsl(var(--input))",
+                        ring: "hsl(var(--ring))",
+                        "hero-subtitle": "hsl(var(--hero-subtitle))",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Instrument Serif', 'serif'],
+                    }
+                }
+            }
+        }
+
+document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Fade Up Animations (Intersection Observer)
+            const fadeElements = document.querySelectorAll('.fade-up');
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        fadeObserver.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -100px 0px', threshold: 0.1 });
+            
+            fadeElements.forEach(el => fadeObserver.observe(el));
+
+            // 2. Scroll-Driven Word-by-Word Reveal
+            const prepareRevealText = (selector, highlightWords) => {
+                const el = document.querySelector(selector);
+                if (!el) return;
+                
+                const text = el.innerText;
+                el.innerHTML = '';
+                const words = text.split(' ');
+                
+                words.forEach(word => {
+                    const span = document.createElement('span');
+                    // Remove punctuation for exact word matching
+                    const cleanWord = word.replace(/[.,—]/g, ''); 
+                    
+                    span.textContent = word + ' ';
+                    span.className = 'reveal-word opacity-15 inline-block';
+                    
+                    if (highlightWords.includes(cleanWord)) {
+                        span.style.color = 'hsl(var(--foreground))';
+                    }
+                    
+                    el.appendChild(span);
+                });
+            };
+
+            // Prepare paragraphs based on instructions
+            prepareRevealText('#reveal-text-1', ['curiosity', 'meets', 'clarity']);
+            prepareRevealText('#reveal-text-2', []);
+
+            const container = document.querySelector('.scroll-reveal-container');
+            const allWords = container.querySelectorAll('.reveal-word');
+
+            window.addEventListener('scroll', () => {
+                const rect = container.getBoundingClientRect();
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-lerrgmr-p7.txt

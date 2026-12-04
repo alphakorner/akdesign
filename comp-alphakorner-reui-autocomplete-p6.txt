@@ -1,0 +1,26 @@
+# AK DESIGN — COMPOSANT Champ autocomplétion — PARTIE 6/7 (suite directe de comp-alphakorner-reui-autocomplete-p5.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-autocomplete-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+.textContent="Aucun r\xE9sultat.",popup.appendChild(e);return}avail.forEach(function(v){var el=document.createElement("div");el.className="cn-ac-item",el.textContent=v,el.addEventListener("mousedown",function(ev){ev.preventDefault(),chosen.push(v),input.value="",renderChips(),openPopup()}),popup.appendChild(el)})}function openPopup(){acRoot.classList.add("open"),popup.style.display="block",popup.style.position="absolute",popup.style.top="calc(100% + 6px)",popup.style.left="0",popup.style.right="0",renderPopup(input.value)}function closePopup(){acRoot.classList.remove("open"),popup.style.display="none"}return input.addEventListener("focus",openPopup),input.addEventListener("input",function(){openPopup()}),input.addEventListener("keydown",function(e){e.key==="Backspace"&&!input.value&&chosen.length&&(chosen.pop(),renderChips())}),document.addEventListener("click",function(e){!wrap.contains(e.target)&&!acRoot.contains(e.target)&&closePopup()}),chosen=(initialChosen||[]).slice(),renderChips(),{getChosen:function(){return chosen.slice()}}}window.AC_FRAMEWORKS=FRAMEWORKS,window.AC_CITIES=CITIES,window.Autocomplete=Autocomplete,window.mountChipsPicker=mountChipsPicker})();
+</script><script>(function(){"use strict";var FRAMEWORKS=window.AC_FRAMEWORKS,CITIES=window.AC_CITIES;Autocomplete(document.getElementById("live-ac"),{items:FRAMEWORKS}),document.getElementById("ctl-size").addEventListener("change",function(){var el=document.getElementById("live-ac");el.className="cn-ac ac-sz-"+this.value}),Autocomplete(document.getElementById("group-ac"),{items:CITIES}),mountChipsPicker(document.getElementById("chips-wrap"),document.getElementById("chips-input"),document.getElementById("chips-ac"),FRAMEWORKS,["React","Next.js"]);var engineSrc=document.getElementById("rui-ac-engine").textContent;function standaloneVariantDoc(name,innerHtml,bootScript){var fullCss=document.querySelector("style").textContent,scriptsHtml=bootScript?`
+<script>
+`+engineSrc+`
+<\/script>
+<script>
+`+bootScript+`
+<\/script>`:"";return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+scriptsHtml+`
+</body>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-autocomplete-p7.txt

@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Barre de recherche à actions — PARTIE 5/5 (suite directe de comp-alphakorner-kokonut-action-search-bar-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+Box.innerHTML="S\xE9lection : <b>"+action.label+"</b>",close(),input.blur()}function updateIcon(){var hasText=input.value.length>0;iconSearch.style.opacity=hasText?"0":"1",iconSearch.style.transform=hasText?"translateY(20px)":"translateY(0)",iconSend.style.opacity=hasText?"1":"0",iconSend.style.transform=hasText?"translateY(0)":"translateY(-20px)"}input.addEventListener("input",function(){updateIcon(),selectedBox.innerHTML="",clearTimeout(debounceTimer),debounceTimer=setTimeout(function(){isOpen&&(filtered=filterActions(),activeIndex=-1,render())},200)}),input.addEventListener("focus",function(){selectedBox.innerHTML="",open()}),input.addEventListener("blur",function(){setTimeout(function(){close()},150)}),input.addEventListener("keydown",function(e){!isOpen||filtered.length===0||(e.key==="ArrowDown"?(e.preventDefault(),activeIndex=activeIndex<filtered.length-1?activeIndex+1:0,render()):e.key==="ArrowUp"?(e.preventDefault(),activeIndex=activeIndex>0?activeIndex-1:filtered.length-1,render()):e.key==="Enter"?(e.preventDefault(),activeIndex>=0&&filtered[activeIndex]&&selectAction(filtered[activeIndex])):e.key==="Escape"&&(close(),input.blur()))}),updateIcon()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

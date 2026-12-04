@@ -1,3 +1,7 @@
+# AK DESIGN — SITE FLASH Scrolling Zoom in Text Animation with Back — PARTIE 1/2
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jerora98-onrrkzr-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — SITE FLASH : Scrolling Zoom in Text Animation with Back
 # id : jerora98/oNRrKzR
 # catégorie : Effets & animations
@@ -121,41 +125,5 @@ document.addEventListener('DOMContentLoaded', function () {
     const transitionAreaRect = transitionArea.getBoundingClientRect();
     const viewportHeight = window.innerHeight;
 
-    const scrollProgress = Math.min(Math.max((window.scrollY - transitionArea.offsetTop) / (transitionArea.offsetHeight - viewportHeight), 0), 1);
-
-    if (transitionAreaRect.top <= 0 && transitionAreaRect.bottom >= viewportHeight) {
-      container.style.position = 'fixed';
-      container.style.top = '0';
-    } else if (transitionAreaRect.bottom < viewportHeight) {
-      container.style.position = 'absolute';
-      container.style.top = transitionArea.offsetHeight - container.offsetHeight + 'px';
-    } else if (transitionAreaRect.top > 0) {
-      container.style.position = 'relative';
-      container.style.top = '0';
-    }
-
-    if (scrollProgress >= 0.1 && scrollProgress <= 0.9) {
-      const sizeProgress = (scrollProgress - 0.1) / 0.8;
-      const fontSizeValue = 20 + sizeProgress * 1000; // 20vw to 2000vw
-      txtAdventure.style.fontSize = `${fontSizeValue}vw`;
-      txtAdventure.style.visibility = 'visible';
-      background2.style.visibility = 'hidden';
-    } else if (scrollProgress < 0.1) {
-      txtAdventure.style.fontSize = '20vw';
-      txtAdventure.style.visibility = 'visible';
-      background2.style.visibility = 'hidden';
-    } else if (scrollProgress > 0.9) {
-      txtAdventure.style.fontSize = '1000vw';
-      txtAdventure.style.visibility = 'hidden';
-      background2.style.visibility = 'visible';
-    }
-  }
-
-  window.addEventListener('scroll', onScroll);
-  onScroll();
-});
-//# sourceURL=pen.js
-</script>
-</body>
-</html>
-===== FIN DU CODE =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-jerora98-onrrkzr-p2.txt

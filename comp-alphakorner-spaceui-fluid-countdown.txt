@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Compte à rebours fluide — PARTIE 1/2
+# AK DESIGN — COMPOSANT Compte à rebours fluide — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-fluid-countdown-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,44 +21,5 @@ Je veux un composant de compte à rebours autonome (HTML/CSS/JS vanilla, sans d�
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SpaceUI Fluid Countdown — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-cd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:30px 10px}.su-cd-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted-foreground)}.su-cd-digits{display:flex;align-items:baseline;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:clamp(48px,12vw,110px)}.su-cd-digits .sep{padding:0 .04em;opacity:.5}.su-cd-unit{position:relative;display:inline-flex;overflow:hidden;height:1em}.su-cd-unit .digit{display:inline-block;transition:transform .32s cubic-bezier(.16,1,.3,1),opacity .32s}.su-cd-unit .digit.enter{animation:su-cd-in .32s cubic-bezier(.16,1,.3,1)}@keyframes su-cd-in{0%{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}.su-cd-controls{display:flex;align-items:center;gap:10px}.su-cd-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--input);background:var(--background);color:var(--foreground);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background-color .15s,transform .15s}.su-cd-btn:hover{background:var(--muted)}.su-cd-btn:active{transform:scale(.92)}.su-cd-btn svg{width:17px;height:17px}.su-cd-btn.main{width:52px;height:52px;background:#ff3828;color:#fff;border:none}.su-cd-btn.main:hover{filter:brightness(1.08)}.su-cd-btn.reset{color:#ff3828;border-color:color-mix(in srgb,#ff3828 40%,var(--border))}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Fluid Countdown</h1>
-<p>Port HTML/CSS/JS autonome de <code>su/fluid-countdown.tsx</code> — minuteur MM:SS avec transition de chiffres glissée, horodatage résistant au throttling d'onglet, et contrôles lecture/pause, +30 s, réinitialiser.</p>
-</div>
-<div class="reui-section">
-<h2>Explorateur</h2>
-<div class="reui-controls">
-<div class="reui-control"><label>Durée</label>
-<select id="ctl-duration"><option value="33" selected>33 s</option><option value="60">1 min</option><option value="300">5 min</option><option value="1500">25 min</option></select>
-</div>
-<div class="reui-control"><label>Boucle</label>
-<select id="ctl-loop"><option value="0" selected>Non</option><option value="1">Oui</option></select>
-</div>
-<div class="reui-control"><label>Couleur accent</label>
-<select id="ctl-color"><option value="#ff3828" selected>Rouge</option><option value="#2563eb">Bleu</option><option value="#16a34a">Vert</option></select>
-</div>
-</div>
-<div class="reui-panel">
-<div class="su-cd" role="timer" aria-atomic="true">
-<span class="su-cd-label" id="cd-label">Décompte</span>
-<div class="su-cd-digits" id="cd-digits"></div>
-<div class="su-cd-controls">
-<button class="su-cd-btn" id="cd-add" title="Ajouter 30 s" aria-label="Ajouter 30 secondes">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-</button>
-<button class="su-cd-btn main" id="cd-toggle" title="Lecture / Pause" aria-label="Démarrer ou mettre en pause">
-<svg id="cd-toggle-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-</button>
-<button class="su-cd-btn reset" id="cd-reset" title="Réinitialiser" aria-label="Réinitialiser le minuteur">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-</button>
-</div>
-</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-fluid-countdown-p2.txt

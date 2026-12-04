@@ -1,0 +1,222 @@
+# AK DESIGN — SITE FLASH Smart Lighting Landing Page — PARTIE 6/11 (suite directe de flash-jerora98-zxobxwg-p5.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jerora98-zxobxwg-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2px;
+	margin-bottom: 80px;
+}
+.demo-card {
+	aspect-ratio: 4/3;
+	border: 1px solid var(--border);
+	overflow: hidden;
+	position: relative;
+}
+.demo-card img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	display: block;
+}
+.demo-card .img-placeholder {
+	height: 100%;
+	border: none;
+	border-radius: 0;
+}
+
+/* warm scene mock */
+.scene-warm {
+	background: radial-gradient(
+		ellipse at 50% 80%,
+		rgba(245, 150, 50, 0.25) 0%,
+		rgba(6, 6, 8, 0.9) 60%
+	);
+}
+.scene-cool {
+	background: radial-gradient(
+		ellipse at 50% 80%,
+		rgba(100, 150, 255, 0.2) 0%,
+		rgba(6, 6, 8, 0.9) 60%
+	);
+}
+.scene-focus {
+	background: radial-gradient(
+		ellipse at 50% 80%,
+		rgba(220, 220, 180, 0.18) 0%,
+		rgba(6, 6, 8, 0.9) 60%
+	);
+}
+.scene-label {
+	position: absolute;
+	bottom: 16px;
+	left: 16px;
+	font-size: 10px;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	color: var(--amber);
+	padding: 4px 10px;
+	border: 1px solid rgba(245, 201, 122, 0.3);
+	border-radius: 2px;
+	background: rgba(6, 6, 8, 0.7);
+}
+
+/* App mockup lines */
+.app-lines {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding: 24px;
+	gap: 8px;
+	pointer-events: none;
+}
+.app-line {
+	height: 3px;
+	border-radius: 2px;
+	background: rgba(245, 201, 122, 0.2);
+	transform-origin: left;
+	animation: line-grow 1.8s 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.app-line:nth-child(1) {
+	width: 60%;
+}
+.app-line:nth-child(2) {
+	width: 40%;
+	animation-delay: 0.65s;
+}
+.app-line:nth-child(3) {
+	width: 75%;
+	animation-delay: 0.8s;
+}
+@keyframes line-grow {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+
+/* ─── HORIZONTAL SCROLL LOGOS (fake partners) ─── */
+.logos-section {
+	padding: 60px 24px;
+	border-bottom: 1px solid var(--border);
+}
+.logos-label {
+	text-align: center;
+	font-size: 10px;
+	letter-spacing: 0.25em;
+	text-transform: uppercase;
+	color: var(--text-dim);
+	margin-bottom: 36px;
+}
+.logos-row {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 56px;
+	flex-wrap: wrap;
+}
+.logo-item {
+	font-family: "Syne", sans-serif;
+	font-size: 14px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.15);
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+/* ─── TIMELINE / HOW IT WORKS ─── */
+.how-section {
+	background: var(--bg2);
+}
+.timeline {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 0;
+	border: 1px solid var(--border);
+	margin-top: 0;
+}
+.timeline-step {
+	padding: 40px 32px;
+	border-right: 1px solid var(--border);
+	position: relative;
+	transition: background 0.3s;
+}
+.timeline-step:last-child {
+	border-right: none;
+}
+.timeline-step:hover {
+	background: rgba(245, 201, 122, 0.02);
+}
+.step-num {
+	font-size: 10px;
+	letter-spacing: 0.2em;
+	color: var(--amber);
+	margin-bottom: 20px;
+	font-family: "DM Mono", monospace;
+}
+.timeline-step h3 {
+	font-family: "Syne", sans-serif;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--warm);
+	margin-bottom: 10px;
+}
+.timeline-step p {
+	font-size: 12px;
+	line-height: 1.7;
+	color: var(--text-dim);
+}
+.step-line {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: transparent;
+	overflow: hidden;
+}
+.step-line::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg, transparent, var(--amber), transparent);
+	animation: slide-line 3s linear infinite;
+}
+@keyframes slide-line {
+	to {
+		left: 100%;
+	}
+}
+.timeline-step:nth-child(2) .step-line::after {
+	animation-delay: -0.75s;
+}
+.timeline-step:nth-child(3) .step-line::after {
+	animation-delay: -1.5s;
+}
+.timeline-step:nth-child(4) .step-line::after {
+	animation-delay: -2.25s;
+}
+
+/* ─── SUCCESS STATE ─── */
+.success-msg {
+	display: none;
+	align-items: center;
+	gap: 10px;
+	font-size: 13px;
+	color: #7ecfa0;
+	letter-spacing: 0.06em;
+}
+.success-msg.show {
+	display: flex;
+}
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-jerora98-zxobxwg-p7.txt

@@ -1,0 +1,47 @@
+# AK DESIGN — COMPOSANT Menu déroulant profil — PARTIE 3/4 (suite directe de comp-alphakorner-kokonut-profile-dropdown-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-profile-dropdown-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+5s,border-color .15s}.kok-pd-item:hover,.kok-pd-item.is-active{background:var(--muted);border-color:var(--border)}.kok-pd-item svg{width:15px;height:15px;flex-shrink:0;color:var(--muted-foreground)}.kok-pd-item .val{margin-left:auto;font-size:10.5px;font-weight:600;padding:3px 7px;border-radius:6px;background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary)}.kok-pd-item .chev{margin-left:auto;width:13px;height:13px;color:var(--muted-foreground);transition:transform .15s}.kok-pd-item.has-submenu.is-open .chev{transform:rotate(90deg)}.kok-pd-sep{height:1px;background:var(--border);margin:8px 4px}.kok-pd-signout{width:100%;display:flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--destructive) 10%,transparent);color:var(--destructive);font-weight:600;font-size:13px;cursor:pointer;transition:background .15s}.kok-pd-signout:hover{background:color-mix(in srgb,var(--destructive) 18%,transparent)}.kok-pd-signout svg{width:15px;height:15px}.kok-pd-submenu{overflow:hidden;max-height:0;transition:max-height .2s ease;padding-left:8px}.kok-pd-submenu.is-open{max-height:120px}.kok-pd-sub-item{display:flex;align-items:center;gap:8px;width:100%;border:none;background:none;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:500;color:var(--foreground);cursor:pointer}.kok-pd-sub-item:hover{background:var(--muted)}.kok-pd-sub-item svg{width:13px;height:13px;color:var(--muted-foreground)}.kok-pd-sub-item.is-selected{color:var(--primary)}.kok-pd-sub-item.is-selected svg{color:var(--primary)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Menu déroulant profil</h1>
+<p>Port HTML/CSS/JS autonome de <code>profile-dropdown.tsx</code> — avatar + nom déclenchent un menu (Profil, Modèle, Abonnement, Paramètres, Mentions légales), sous-menu Thème imbriqué, fermeture au clic extérieur.</p>
+</div>
+<div class="reui-section">
+<h2>Démo</h2>
+<p class="reui-section-desc">Cliquez sur le déclencheur. Le sous-menu « Thème » s'ouvre en place et permet de choisir clair/sombre/système. Échap ou un clic à l'extérieur ferme le menu.</p>
+<div class="reui-panel" style="min-height:340px;display:flex;justify-content:center;padding-top:60px;">
+<div class="kok-pd-wrap" id="kok-pd-wrap">
+<button class="kok-pd-trigger" id="kok-pd-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+<div class="kok-pd-info">
+<div class="name">Eugène Anh</div>
+<div class="email">eugene@alpha-korner.com</div>
+</div>
+<div class="kok-pd-avatar"><div class="kok-pd-avatar-inner">EA</div></div>
+</button>
+<div class="kok-pd-caret">
+<svg viewBox="0 0 12 24" width="12" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4C6 8 6 16 2 20" stroke-linecap="round"/></svg>
+</div>
+<div class="kok-pd-menu" id="kok-pd-menu" role="menu">
+<button class="kok-pd-item" type="button" role="menuitem">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg>
+Profil
+</button>
+<button class="kok-pd-item" type="button" role="menuitem">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/></svg>
+Modèle
+<span class="val">Gemini 2.0</span>
+</button>
+<button class="kok-pd-item" type="button" role="menuitem">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+Abonnement
+<span class="val">PRO</span>
+</button>
+<button class="kok-pd-item has-submenu" type="button" id="kok-pd-theme-toggle" aria-expanded="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+Thème
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-profile-dropdown-p4.txt

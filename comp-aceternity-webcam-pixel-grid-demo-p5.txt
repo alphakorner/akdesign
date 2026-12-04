@@ -1,9 +1,134 @@
-# AK DESIGN — COMPOSANT Fond webcam en grille de pixels — PARTIE 5/5 (suite directe de comp-aceternity-webcam-pixel-grid-demo-p4.txt)
+# AK DESIGN — COMPOSANT Fond webcam en grille de pixels — PARTIE 5/10 (suite directe de comp-aceternity-webcam-pixel-grid-demo-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-webcam-pixel-grid-demo-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+const createGlobe = (window.__shims && window.__shims.createGlobe) || null;
+const createNoise3D = (window.__shims && window.__shims.createNoise3D) || null;
+const DottedMap = (window.__shims && window.__shims.DottedMap) || null;
+const THREE = (window.__shims && window.__shims.THREE) || null;
+const useDropzone = window.__useDropzoneShim || function() { return { getRootProps: () => ({}), getInputProps: () => ({}), isDragActive: false }; };
+const useTheme = function() { return { theme: "dark", setTheme: function(){} }; };
+
+
+
+// ---- ui/webcam-pixel-grid ----
+
+type WebcamPixelGridProps = {
+  /** Number of columns in the grid */
+  gridCols?: number;
+  /** Number of rows in the grid */
+  gridRows?: number;
+  /** Maximum elevation for motion detection */
+  maxElevation?: number;
+  /** Motion sensitivity (0-1) */
+  motionSensitivity?: number;
+  /** Smoothing factor for elevation transitions */
+  elevationSmoothing?: number;
+  /** Color mode: 'webcam' uses actual colors, 'monochrome' uses single color */
+  colorMode?: "webcam" | "monochrome";
+  /** Base color when in monochrome mode */
+  monochromeColor?: string;
+  /** Background color */
+  backgroundColor?: string;
+  /** Whether to mirror the webcam feed */
+  mirror?: boolean;
+  /** Gap between cells (0-1, fraction of cell size) */
+  gapRatio?: number;
+  /** Invert the colors */
+  invertColors?: boolean;
+  /** Darken factor (0-1, 0 = no darkening, 1 = fully dark) */
+  darken?: number;
+  /** Border color for cells */
+  borderColor?: string;
+  /** Border opacity (0-1) */
+  borderOpacity?: number;
+  /** Additional class name */
+  className?: string;
+  /** Callback when webcam access is denied */
+  onWebcamError?: (error: Error) => void;
+  /** Callback when webcam is ready */
+  onWebcamReady?: () => void;
+};
+
+type PixelData = {
+  r: number;
+  g: number;
+  b: number;
+  motion: number;
+  targetElevation: number;
+  currentElevation: number;
+};
+
+const WebcamPixelGrid: React.FC<WebcamPixelGridProps> = ({
+  gridCols = 64,
+  gridRows = 48,
+  maxElevation = 15,
+  motionSensitivity = 0.4,
+  elevationSmoothing = 0.1,
+  colorMode = "webcam",
+  monochromeColor = "#00ff88",
+  backgroundColor = "#0a0a0a",
+  mirror = true,
+  gapRatio = 0.1,
+  invertColors = false,
+  darken = 0,
+  borderColor = "#ffffff",
+  borderOpacity = 0.08,
+  className,
+  onWebcamError,
+  onWebcamReady,
+}) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const processingCanvasRef = useRef<HTMLCanvasElement>(null);
+  const displayCanvasRef = useRef<HTMLCanvasElement>(null);
+  const previousFrameRef = useRef<Uint8ClampedArray | null>(null);
+  const pixelDataRef = useRef<PixelData[][]>([]);
+  const animationRef = useRef<number>(0);
+  const [isReady, setIsReady] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [showErrorPopup, setShowErrorPopup] = useState(true);
+
+  // Parse monochrome color
+  const monoRGB = React.useMemo(() => {
+    const hex = monochromeColor.replace("#", "");
+    return {
+      r: parseInt(hex.slice(0, 2), 16),
+      g: parseInt(hex.slice(2, 4), 16),
+      b: parseInt(hex.slice(4, 6), 16),
+    };
+  }, [monochromeColor]);
+
+  // Parse border color
+  const borderRGB = React.useMemo(() => {
+    const hex = borderColor.replace("#", "");
+    return {
+      r: parseInt(hex.slice(0, 2), 16),
+      g: parseInt(hex.slice(2, 4), 16),
+      b: parseInt(hex.slice(4, 6), 16),
+    };
+  }, [borderColor]);
+
+  // Initialize pixel data
+  useEffect(() => {
+    pixelDataRef.current = Array.from({ length: gridRows }, () =>
+      Array.from({ length: gridCols }, () => ({
+        r: 30,
+        g: 30,
+        b: 30,
+        motion: 0,
+        targetElevation: 0,
+        currentElevation: 0,
+      })),
+    );
+  }, [gridCols, gridRows]);
+
+  const streamRef = useRef<MediaStream | null>(null);
+
+  // Request camera access
+  const requestCameraAccess = useCallback(async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          width: { ideal: 640 },
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-webcam-pixel-grid-demo-p6.txt

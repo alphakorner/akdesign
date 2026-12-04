@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Menu de commandes avec recherche globale — PARTIE 9/9 (suite directe de comp-alphakorner-blocks-command-menu-04-p8.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+st.add("show"),reset(),render(),setTimeout(function(){input.focus()},0)}function close(){overlay.classList.remove("show")}document.getElementById("cmd04Open").addEventListener("click",open),document.getElementById("cmd04Close").addEventListener("click",close),clearBtn.addEventListener("click",function(){reset(),render(),input.focus()}),overlay.addEventListener("click",function(e){e.target===overlay&&close()}),tabs.addEventListener("click",function(e){var btn=e.target.closest(".blk-gs-tab");btn&&(filter=btn.getAttribute("data-f"),selected=0,tabs.querySelectorAll(".blk-gs-tab").forEach(function(t){t.classList.toggle("active",t===btn)}),render())}),input.addEventListener("input",function(){selected=0,render()}),input.addEventListener("keydown",function(e){var needle=input.value.trim(),count=needle?matches().length:LAST_OPENED_IDS.length+RECENT_IDS.length;e.key==="ArrowDown"?(e.preventDefault(),selected=(selected+1)%Math.max(1,count),render()):e.key==="ArrowUp"?(e.preventDefault(),selected=(selected-1+count)%Math.max(1,count),render()):(e.key==="Enter"||e.key==="Escape")&&(e.preventDefault(),close())}),document.addEventListener("keydown",function(e){(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"?(e.preventDefault(),overlay.classList.contains("show")?close():open()):e.key==="Escape"&&overlay.classList.contains("show")&&close()})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

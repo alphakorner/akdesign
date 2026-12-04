@@ -1,7 +1,103 @@
-# AK DESIGN — SITE FLASH Emails — PARTIE 9/10 (suite directe de flash-alphakorner-sq-emails-p8.txt)
+# AK DESIGN — SITE FLASH Emails — PARTIE 9/23 (suite directe de flash-alphakorner-sq-emails-p8.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-alphakorner-sq-emails-p10.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-Sarah`,"2024-06-20T16:20",1,0,[]]].map(function(a,i){var u=users[a[0]];return{id:String(i+1),from:{name:u[0],email:u[1],seed:u[2],verified:!!u[3]},subject:a[1],body:a[2],date:a[3],read:!!a[4],starred:!!a[5],attachments:a[6]}}),MS=["January","February","March","April","May","June","July","August","September","October","November","December"];function p2(n){return(n<10?"0":"")+n}function fmt(d,f){var y=+d.slice(0,4),mo=+d.slice(5,7)-1,da=+d.slice(8,10),h=+d.slice(11,13),mi=d.slice(14,16),h12=h%12||12;return f==="short"?MS[mo].slice(0,3)+" "+p2(da):f==="mid"?MS[mo].slice(0,3)+" "+p2(da)+", "+y:MS[mo]+" "+p2(da)+", "+y+" "+p2(h12)+":"+mi}var S={sel:null,folder:"inbox",drawer:!1,sheet:!1};function isMobile(){return innerWidth<768}function selectEmail(id){S.sel=id,emails.forEach(function(e){e.id===id&&(e.read=!0)})}var top1=[["sparkles","Sparkles","Sparkles"],["gallery-vertical-end","Gallery","Gallery"],["mail","Mail","Inbox",1],["folder-closed","Folders","Drafts"],["audio-lines","Audio","Sent"],["git-fork","Git","Junk"],["files","Files","Trash"]],bot1=[["shield","Shield","Security"],["unplug","Unplug","Disconnect"],["life-buoy","Help","Help"]];function vsHTML(){var h='<button class="btn logo ic8" style="margin-bottom:8px">'+LOGO+'</button><div class="col">';return top1.forEach(function(t){h+='<button class="btn gh ic8'+(t[3]?" on":"")+'" data-tip="'+t[1]+'" data-side="right">'+I(t[0])+"</button>"}),h+='</div><div style="flex:1"></div><div class="col">',bot1.forEach(function(t){h+='<button class="btn gh ic8 mute" data-tip="'+t[1]+'" data-side="right">'+I(t[0])+"</button>"}),h+'</div><span class="av" style="cursor:pointer;'+glass("User")+'"></span>'}function msHTML(){var h='<div style="display:flex;align-items:center;gap:8px"><button class="btn logo" style="width:36px;height:36px">'+LOGO+'</button><div style="display:flex;flex-direction:column"><span style="font-size:14px;font-weight:600">Square UI</span><span style="font-size:12px" class="mute">lndev.me</span></div></div><div class="col">';return top1.forEach(function(t){h+='<button class="btn gh it2'+(t[3]?" on":"")+'" data-close="1">'+I(t[0])+"<span>"+t[2]+"</span></button>"}),h+='</div><div style="flex:1"></div><div class="col">',bot1.forEach(function(t){h+='<button class="btn gh it2 mute" data-close="1">'+I(t[0])+"<span>"+t[2]+"</span></button>"}),h+'</div><button class="btn gh it2" style="height:auto;padding:8px 12px"><span class="av" style="border-radius:10px;'+glass("User")+'"></span><span style="display:flex;flex-direction:column;align-items:flex-start"><span style="font-size:12px;font-weight:500">John Doe</span><span style="font-size:10px;font-weight:400" class="mute">john@example.com</span></span></button></div>'}var GHURL="https://github.com/ln-dev7/square-ui/tree/master/templates/emails";function themeBtn(){return'<button class="btn gh ic8 tg" data-menu="theme">'+I("sun","sun")+I("moon","moon")+'<span class="sr">Toggle theme</span></button>'}function hdHTML(){var h='<div class="hl"><button class="btn gh ic8 md-hide" data-act="sheet">'+I("menu","s5")+'</button><div style="display:flex;align-items:center;gap:10px">'+I("mail")+'<p>Emails</p></div><div class="cnt"><div class="dot1"></div><p>'+emails.length+" emails</p></div></div>";h+='<div class="hr"><div class="hm"><p style="font-size:13px" class="mute">Last update 3 days ago</p><div class="stk">';for(var i=1;i<=4;i++)h+='<span class="av" style="'+glass("User"+i)+'"></span>';return h+='</div></div><div class="hm">'+themeBtn()+'<a class="btn sec sm" href="'+GHURL+'" target="_blank" rel="noopener noreferrer">'+I("github")+'GitHub</a><button class="btn aur sm">'+I("wand-sparkles")+"<span>Upgrade to Pro</span></button></div></div>",h+='<div class="hm md-hide"><a class="btn gh ic8" href="'+GHURL+'" target="_blank" rel="noopener noreferrer">'+I("github")+"</a>"+themeBtn()+'<button class="btn gh ic8" data-menu="hmore">'+I("ellipsis-vertical")+"</button></div>",h}var mainF=[["inbox","Inbox","inbox",1],["sent","Sent items","send"],["drafts","Drafts","file-spreadsheet"],["starred","Favorites","star"],["archive","Archive","archive"]],addF=[["deleted","Deleted","trash-2"],["spam","Spam","file-exclamation-point"],["junk","Junk","asterisk"]];function fbtn(f,noCount){var a=S.folder===f[0];return'<button class="btn gh sm'+(a?" on":"")+'" data-folder="'+f[0]+'">'+I(f[2])+"<span>"+f[1]+"</span>"+(!noCount&&f[3]&&a?'<span class="c">'+emails.length+"</span>":"")+"</button>"}function navHTML(){var h='<div class="navi"><button class="btn aur sm">'+I("mail-plus")+'<span class="hid-sm">Compose</span></button><div class="vsep hid-sm"></div>';return h+='<div class="nv nv-2xl">'+mainF.concat(addF).map(function(f){return fbtn(f)}).join("")+"</div>",h+='<div class="nv nv-xl">'+mainF.map(function(f){return fbtn(f)}).join("")+'<div class="vsep"></div><button class="btn gh sm" data-menu="more-xl">'+I("menu")+"<span>More</span></button></div>",h+='<div class="nv nv-lg">'+mainF.slice(0,3).map(function(f){return fbtn(f)}).join("")+'<div class="vsep"></div><button class="btn gh sm" data-menu="more-lg">'+I("menu")+"<span>More</span></button></div>",h+='<div class="nv nv-md">'+mainF.slice(0,2).map(function(f){return fbtn(f,1)}).join("")+'<div class="vsep"></div><button class="btn gh sm" data-menu="more-md">'+I("menu")+"</button></div>",h+"</div>"}function listHTML(){var h='<div class="list"><div class="lh"><div class="cb"></div><p class="b5">Inbox</p></div><div class="scroll" id="scr">';return emails.forEach(function(e){var sel=S.sel===e.id,un=!e.read;h+='<button class="it'+(sel?" sel":"")+(un?" unr":"")+'" data-email="'+e.id+'"><span class="av" style="'+glass(e.from.seed)+'"></span><div style="flex:1;overflow:hidden"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px"><div style="flex:1;overflow:hidden"><div style="display:flex;align-items:center;gap:4px"><p class="nm trunc'+(un||sel?" b5":"")+'">'+esc(e.from.name)+"</p>"+(e.from.verified?ver(16):"")+'</div><p class="em trunc">'+esc(e.from.email)+'</p></div><p class="tt'+(un?" b5":"")+'" style="flex-shrink:0;font-size:12px">'+fmt(e.date,"short")+'</p></div><p class="pv">'+esc(e.body)+"</p></div></button>"}),h+"</div></div>"}function attIcon(t){return/pdf|word|document|powerpoint|presentation/.test(t)?"file-text":/excel|spreadsheet/.test(t)?"file-spreadsheet":/image|png|jpg|jpeg/.test(t)?"image":/zip|archive/.test(t)?"file-archive":"file"}function attGrad(t){var g=/pdf/.test(t)?["#f75936","#a73a24"]:/word|document/.test(t)?["#2b5797","#1e3d6b"]:/excel|spreadsheet/.test(t)?["#217346","#165530"]:/powerpoint|presentation/.test(t)?["#d04423","#9b3319"]:/image|png|jpg|jpeg/.test(t)?["#8b5cf6","#6d28d9"]:/zip|archive/.test(t)?["#f59e0b","#d97706"]:["#6b7280","#4b5563"];return"linear-gradient(135deg,"+g[0]+","+g[1]+")"}var tbar=[["sparkles","AI Assistant",1],["archive","Archive"],["settings-2","Mark as spam"],["trash-2","Delete"],["mail-plus","Mark as unread"],["folder-open","Move to folder"]];function detHTML(){var e=null,idx=-1;if(emails.forEach(function(x,i){x.id===S.sel&&(e=x,idx=i)}),!e)return'<div class="empty"><p>Select an email to read</p></div>';var first=idx===0,last=idx===emails.length-1,h='<div class="det"><div class="dt"><div class="tb">';tbar.forEach(function(t){h+='<button class="btn gh ic8" data-tip="'+t[1]+'">'+I(t[0],t[2]?"":"mute")+"</button>"}),h+='<button class="btn gh ic8" data-menu="dmore">'+I("ellipsis-vertical","mute")+"</button></div>",h+='<div class="tbm"><button class="btn gh ic8">'+I("sparkles")+'</button><button class="btn gh ic8" data-menu="dmore-m">'+I("ellipsis-vertical","mute")+"</button></div>",h+='<div class="nav2"><button class="btn gh ic8 x" data-act="clear">'+I("x","mute")+"</button><p>"+(idx+1)+" from "+emails.length+'</p><div class="arr"><button class="btn gh ic8" data-act="prev"'+(first?" disabled":"")+">"+I("chevron-left","","color:"+(first?"color-mix(in oklab,var(--muted-foreground) 30%,transparent)":"var(--muted-foreground)"))+'</button><button class="btn gh ic8" data-act="next"'+(last?" disabled":"")+">"+I("chevron-right","","color:"+(last?"color-mix(in oklab,var(--muted-foreground) 30%,transparent)":"var(--muted-foreground)"))+"</button></div></div></div>";var star='<button class="btn gh ic8 st'+(e.starred?" st1":"")+'" data-act="star">'+I("star",e.starred?"":"mute")+"</button>";return h+='<div class="dfrom"><div class="dfi"><div class="dfl"><span class="av" style="'+glass(e.from.seed)+'"></span><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:4px"><p class="fn trunc">'+esc(e.from.name)+"</p>"+(e.from.verified?ver(12):"")+'</div><p class="fe trunc"><span class="hid-sm">From: </span><span style="color:var(--foreground)">'+esc(e.from.email)+'</span></p><p class="fd">'+fmt(e.date,"mid")+"</p></div></div>",h+='<div class="dr"><p class="dt2">'+fmt(e.date,"long")+"</p>"+star+'<button class="btn gh ic8 lgf">'+I("circle-arrow-out-up-right","mute")+'</button><button class="btn gh ic8 lgf">'+I("receipt-text","mute")+'
-<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+- Microservices architecture needs refinement
+
+Proposed Technical Solutions:
+
+1. Database Optimization
+   - Implement read replicas for better load distribution
+   - Add database indexing on frequently queried fields
+   - Consider sharding strategy for user data
+   - Implement query result caching
+
+2. Real-time Infrastructure
+   - Deploy WebSocket servers with Redis pub/sub
+   - Implement connection pooling and automatic reconnection
+   - Add fallback mechanisms for unsupported browsers
+   - Design efficient event broadcasting system
+
+3. Search Enhancement
+   - Integrate Elasticsearch for full-text search
+   - Implement fuzzy matching and relevance scoring
+   - Add search suggestions and autocomplete
+   - Design efficient index update mechanisms
+
+4. AI/ML Integration
+   - Set up dedicated ML service infrastructure
+   - Implement model versioning and A/B testing
+   - Design data pipeline for model training
+   - Plan for model monitoring and performance tracking
+
+5. Infrastructure Improvements
+   - Containerize all services using Docker
+   - Implement Kubernetes for orchestration
+   - Set up comprehensive monitoring with Prometheus/Grafana
+   - Enhance CI/CD pipeline for faster deployments
+
+Security Considerations:
+- All new endpoints will require authentication
+- Implement rate limiting on API endpoints
+- Add encryption for sensitive data transmission
+- Regular security audits and penetration testing
+
+Performance Goals:
+- Page load time: < 2 seconds
+- API response time: < 200ms for 95th percentile
+- Support for 100,000 concurrent users
+- 99.9% uptime SLA
+
+Timeline:
+- Weeks 1-2: Detailed design and architecture finalization
+- Weeks 3-6: Core infrastructure implementation
+- Weeks 7-10: Feature development
+- Weeks 11-12: Testing and optimization
+- Week 13: Production deployment
+
+I've prepared detailed technical specifications and architecture diagrams. Let's schedule a meeting next week to dive deeper into these proposals and address any concerns.
+
+Please review the attached documents and come prepared with questions and suggestions.
+
+Best regards,
+Michael`,"2024-06-29T08:00",0,0,[["architecture-diagram.png","1.8 MB","image/png"],["tech-specs.pdf","2.4 MB","application/pdf"]]],["4","Customer Success Report - Outstanding Results!",`Dear Team,
+
+I'm thrilled to share our customer success metrics for the past quarter. The numbers speak for themselves, and I couldn't be prouder of what we've accomplished together!
+
+Key Metrics Overview:
+
+Customer Satisfaction:
+- Overall CSAT score: 94% (up from 87%)
+- Net Promoter Score: 72 (industry average is 45)
+- Customer retention rate: 96%
+- Average support rating: 4.8/5 stars
+
+Response and Resolution:
+- Average first response time: 45 minutes (target was 2 hours)
+- Average resolution time: 4.3 hours
+- First contact resolution: 78%
+- Support ticket volume: Down 23% due to proactive initiatives
+
+Customer Growth:
+- 34 new enterprise clients onboarded
+- Average contract value increased by 18%
+- Expansion revenue: $2.3M (35% growth)
+- Churn rate: Only 2.4% (best in company history)
+
+What's Working:
+
+1. Proactive Outreach Program
+Our initiative to contact customers before they experience issues has been incredibly successful. We're identifying and resolving potential problems before they impact the customer experience.
+
+2. Enhanced Onboarding Process
+The new structured onboarding program has reduced time-to-value by 40%. Customers are seeing results faster and are more engaged from day one.
+
+3. Customer Education
+Our webinar series and knowledge base expansion have empowered customers to self-serve. We've seen a 300% increase in knowledge base usage.
+
+4. Success Team Expansion
+Adding three new customer success managers has allowed us to provide more personalized attention. Each CSM now manages fewer accounts, resulting in better relationships.
+
+5. Customer Feedback Loop
+<<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-alphakorner-sq-emails-p10.txt

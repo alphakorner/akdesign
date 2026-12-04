@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Cloche de notification — PARTIE 1/2
+# AK DESIGN — COMPOSANT Cloche de notification — PARTIE 1/5
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-notification-bell-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,40 +21,5 @@ Je veux un composant cloche de notification autonome en HTML/CSS/JS vanilla, san
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Notification Bell — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.rui-bell{position:relative;display:grid;place-items:center;border-radius:9999px;border:none;cursor:pointer;background:#f4f4f9;color:#868593;outline:none;transition:transform .15s}:root[data-theme=dark] .rui-bell{background:#262626;color:#9b9aa7}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rui-bell{background:#262626;color:#9b9aa7}}.rui-bell:active{transform:scale(.9)}.rui-bell:focus-visible{box-shadow:0 0 0 2px var(--ring)}.rui-bell svg{transform-origin:50% 12%}.rui-bell-clapper{transform-box:fill-box;transform-origin:50% 0%}.rui-bell-badge{position:absolute;z-index:2;display:grid;place-items:center;border-radius:9999px;color:#fff;font-weight:600;line-height:1;transform:scale(0);opacity:0;transition:transform .28s cubic-bezier(.34,1.56,.64,1),opacity .2s}.rui-bell-badge.rui-bb-show{transform:scale(1);opacity:1}.rui-bell-red{background:#ff3b30}.rui-bell-orange{background:#ff9500}.rui-bell-green{background:#34c759}.rui-bell-blue{background:#007aff}.rui-bell-violet{background:#af52de}.rui-bell-btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.rui-nb-btn{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:8px;padding:8px 14px;font-size:13px;font-family:var(--font);cursor:pointer}.rui-nb-btn:hover{background:var(--muted)}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Notification Bell</h1>
-<p>Port HTML/CSS/JS autonome de <code>notification-bell.tsx</code> — cloche de notification style iOS qui se balance (ressort amorti) à chaque nouvelle notification, avec un battant qui suit le mouvement en retard, et un badge de compteur non-lu qui apparaît en rebond et défile chiffre par chiffre.</p>
-</div>
-<div class="reui-section">
-<h2>Explorateur en direct</h2>
-<div class="reui-controls">
-<div class="reui-control"><label>Couleur badge</label>
-<select id="nb-color">
-<option value="red" selected>Rouge</option><option value="orange">Orange</option>
-<option value="green">Vert</option><option value="blue">Bleu</option><option value="violet">Violet</option>
-</select>
-</div>
-<div class="reui-control"><label>Variante</label>
-<select id="nb-variant"><option value="count" selected>Compteur</option><option value="dot">Point</option></select>
-</div>
-</div>
-<div class="reui-panel" style="display:flex;align-items:center;gap:20px;">
-<div id="nb-live"></div>
-<div class="rui-bell-btnrow">
-<button class="rui-nb-btn" id="nb-add1">+1 notification</button>
-<button class="rui-nb-btn" id="nb-add5">+5 notifications</button>
-<button class="rui-nb-btn" id="nb-clear">Tout lire</button>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Tailles &amp; couleurs</h2>
-<div class="reui-panel" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;" id="nb-gallery"></div>
-</div>
-<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://rareui.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Rare UI</a></p>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-notification-bell-p2.txt

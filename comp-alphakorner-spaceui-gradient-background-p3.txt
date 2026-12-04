@@ -1,0 +1,29 @@
+# AK DESIGN — COMPOSANT Fond en dégradé animé — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-gradient-background-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+rder:1px solid var(--border)}.su-gb-panel{width:100%;height:100%;background-size:400% 400%;animation:su-gb-move 15s ease-in-out infinite}@keyframes su-gb-move{0%{background-position:0% 50%}50%{background-position:100% 50%}to{background-position:0% 50%}}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Fond en dégradé animé</h1>
+<p>Port fidèle de <code>bg/gradient.tsx</code> — dégradé diagonal sur-échantillonné animé en boucle via background-position, 4 palettes et vitesse réglables.</p>
+</div>
+<div class="reui-section">
+<h2>Fond en dégradé animé</h2>
+<p class="reui-section-desc">Port fidèle de <code>bg/gradient.tsx</code> — dégradé sur-échantillonné (400% 400%) dont la position anime en boucle pour un déplacement fluide des couleurs.</p>
+<div class="reui-controls">
+<div class="reui-control"><label>Palette</label>
+<select id="gb-palette"><option value="violet" selected>bleu → violet → rose</option><option value="ocean">cyan → bleu → indigo</option><option value="sunset">orange → rouge → violet</option><option value="mono">gris clair → gris foncé</option></select>
+</div>
+<div class="reui-control"><label>Vitesse (s)</label><input type="range" id="gb-speed" min="4" max="40" step="1" value="15"></div>
+</div>
+<div class="reui-panel" style="padding:0;">
+<div class="su-gb-stage"><div class="su-gb-panel" id="gb-panel"></div></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var PALETTES={violet:"linear-gradient(to bottom right, #3b82f6, #a855f7, #ec4899)",ocean:"linear-gradient(to bottom right, #06b6d4, #3b82f6, #4338ca)",sunset:"linear-gradient(to bottom right, #f97316, #ef4444, #a855f7)",mono:"linear-gradient(to bottom right, #e4e4e7, #71717a, #27272a)"},panel=document.getElementById("gb-panel"),paletteSel=document.getElementById("gb-palette"),speedRange=document.getElementById("gb-speed");function apply(){panel.style.backgroundImage=PALETTES[paletteSel.value],panel.style.animationDuration=speedRange.value+"s"}paletteSel.addEventListener("change",apply),speedRange.addEventListener("input",apply),apply()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

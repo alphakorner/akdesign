@@ -1,0 +1,119 @@
+# AK DESIGN — COMPOSANT Zone de dépôt de fichiers — PARTIE 5/7 (suite directe de comp-aceternity-file-upload-demo-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-file-upload-demo-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+const createGlobe = (window.__shims && window.__shims.createGlobe) || null;
+const createNoise3D = (window.__shims && window.__shims.createNoise3D) || null;
+const DottedMap = (window.__shims && window.__shims.DottedMap) || null;
+const THREE = (window.__shims && window.__shims.THREE) || null;
+const useDropzone = window.__useDropzoneShim || function() { return { getRootProps: () => ({}), getInputProps: () => ({}), isDragActive: false }; };
+const useTheme = function() { return { theme: "dark", setTheme: function(){} }; };
+
+
+
+// ---- ui/file-upload ----
+
+const mainVariant = {
+  initial: {
+    x: 0,
+    y: 0,
+  },
+  animate: {
+    x: 20,
+    y: -20,
+    opacity: 0.9,
+  },
+};
+
+const secondaryVariant = {
+  initial: {
+    opacity: 0,
+  },
+  animate: {
+    opacity: 1,
+  },
+};
+
+const FileUpload = ({
+  onChange,
+}: {
+  onChange?: (files: File[]) => void;
+}) => {
+  const [files, setFiles] = useState<File[]>([]);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileChange = (newFiles: File[]) => {
+    setFiles((prevFiles) => [...prevFiles, ...newFiles]);
+    onChange && onChange(newFiles);
+  };
+
+  const handleClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const { getRootProps, isDragActive } = useDropzone({
+    multiple: false,
+    noClick: true,
+    onDrop: handleFileChange,
+    onDropRejected: (error) => {
+      console.log(error);
+    },
+  });
+
+  return (
+    <div className="w-full" {...getRootProps()}>
+      <motion.div
+        onClick={handleClick}
+        whileHover="animate"
+        className="group/file relative block w-full cursor-pointer overflow-hidden rounded-lg p-10"
+      >
+        <input
+          ref={fileInputRef}
+          id="file-upload-handle"
+          type="file"
+          onChange={(e) => handleFileChange(Array.from(e.target.files || []))}
+          className="hidden"
+        />
+        <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,white,transparent)]">
+          <GridPattern />
+        </div>
+        <div className="flex flex-col items-center justify-center">
+          <p className="relative z-20 font-sans text-base font-bold text-neutral-700 dark:text-neutral-300">
+            Upload file
+          </p>
+          <p className="relative z-20 mt-2 font-sans text-base font-normal text-neutral-400 dark:text-neutral-400">
+            Drag or drop your files here or click to upload
+          </p>
+          <div className="relative mx-auto mt-10 w-full max-w-xl">
+            {files.length > 0 &&
+              files.map((file, idx) => (
+                <motion.div
+                  key={"file" + idx}
+                  layoutId={idx === 0 ? "file-upload" : "file-upload-" + idx}
+                  className={cn(
+                    "relative z-40 mx-auto mt-4 flex w-full flex-col items-start justify-start overflow-hidden rounded-md bg-white p-4 md:h-24 dark:bg-neutral-900",
+                    "shadow-sm",
+                  )}
+                >
+                  <div className="flex w-full items-center justify-between gap-4">
+                    <motion.p
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      layout
+                      className="max-w-xs truncate text-base text-neutral-700 dark:text-neutral-300"
+                    >
+                      {file.name}
+                    </motion.p>
+                    <motion.p
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      layout
+                      className="shadow-input w-fit shrink-0 rounded-lg px-2 py-1 text-sm text-neutral-600 dark:bg-neutral-800 dark:text-white"
+                    >
+                      {(file.size / (1024 * 1024)).toFixed(2)} MB
+                    </motion.p>
+                  </div>
+
+                  <div className="mt-2 flex w-full flex-col items-start justify-between text-sm text-neutral-600 md:flex-row md:items-center dark:text-neutral-400">
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-file-upload-demo-p6.txt

@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Cartes de choix — PARTIE 1/2
+# AK DESIGN — COMPOSANT Cartes de choix — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-choicebox-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,50 +21,5 @@ Je veux un composant de cartes de choix autonome (HTML/CSS/JS vanilla, sans dép
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Choicebox — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kib-choicebox{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}@media(max-width:720px){.kib-choicebox{grid-template-columns:1fr}}.kib-choicebox-item{position:relative;display:flex;align-items:flex-start;gap:12px;border:1.5px solid var(--border);border-radius:12px;background:var(--background);padding:14px;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;outline:none}.kib-choicebox-item:hover{border-color:color-mix(in srgb,var(--primary) 40%,var(--border))}.kib-choicebox-item:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 30%,transparent)}.kib-choicebox-item.kib-active{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 6%,var(--background));box-shadow:0 0 0 1px var(--primary) inset}.kib-choicebox-icon{width:34px;height:34px;border-radius:9px;background:var(--muted);color:var(--muted-foreground);display:flex;align-items:center;justify-content:center;flex-shrink:0}.kib-choicebox-icon svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none}.kib-choicebox-item.kib-active .kib-choicebox-icon{background:var(--primary);color:var(--primary-foreground)}.kib-choicebox-content{flex:1;min-width:0}.kib-choicebox-title{font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:6px}.kib-choicebox-subtitle{font-size:11px;color:var(--muted-foreground);font-weight:500}.kib-choicebox-desc{font-size:12px;color:var(--muted-foreground);margin-top:3px;line-height:1.4}.kib-choicebox-indicator{width:16px;height:16px;border-radius:999px;border:1.5px solid var(--border);flex-shrink:0;margin-top:2px;position:relative;transition:border-color .15s}.kib-choicebox-indicator.kib-checkbox{border-radius:5px}.kib-choicebox-item.kib-active .kib-choicebox-indicator{border-color:var(--primary)}.kib-choicebox-indicator:after{content:"";position:absolute;inset:3px;border-radius:999px;background:var(--primary);opacity:0;transform:scale(.4);transition:opacity .12s,transform .12s}.kib-choicebox-indicator.kib-checkbox:after{inset:2px;border-radius:3px}.kib-choicebox-item.kib-active .kib-choicebox-indicator:after{opacity:1;transform:scale(1)}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Choicebox</h1>
-<p>Port HTML/CSS/JS autonome de <code>choicebox/index.tsx</code> — grille de cartes sélectionnables façon choix de plan, sélection unique (radio) ou multiple (checkbox), navigation clavier.</p>
-</div>
-<div class="reui-section">
-<h2>Sélection unique — choix de plan</h2>
-<div class="reui-panel">
-<div class="kib-choicebox" role="radiogroup" data-choicebox="single" id="cb-single">
-<div class="kib-choicebox-item kib-active" tabindex="0" data-value="starter" role="radio" aria-checked="true">
-<div class="kib-choicebox-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
-<div class="kib-choicebox-content">
-<div class="kib-choicebox-title">Starter <span class="kib-choicebox-subtitle">9€/mois</span></div>
-<div class="kib-choicebox-desc">Pour démarrer un site vitrine simple.</div>
-</div>
-<div class="kib-choicebox-indicator"></div>
-</div>
-<div class="kib-choicebox-item" tabindex="-1" data-value="pro" role="radio" aria-checked="false">
-<div class="kib-choicebox-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div>
-<div class="kib-choicebox-content">
-<div class="kib-choicebox-title">Pro <span class="kib-choicebox-subtitle">29€/mois</span></div>
-<div class="kib-choicebox-desc">SaaS complet avec Supabase et paiements.</div>
-</div>
-<div class="kib-choicebox-indicator"></div>
-</div>
-<div class="kib-choicebox-item" tabindex="-1" data-value="enterprise" role="radio" aria-checked="false">
-<div class="kib-choicebox-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div>
-<div class="kib-choicebox-content">
-<div class="kib-choicebox-title">Entreprise <span class="kib-choicebox-subtitle">Sur devis</span></div>
-<div class="kib-choicebox-desc">Multi-établissements, IA, support prioritaire.</div>
-</div>
-<div class="kib-choicebox-indicator"></div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Sélection multiple — options additionnelles</h2>
-<div class="reui-panel">
-<div class="kib-choicebox" data-choicebox="multiple" id="cb-multi">
-<div class="kib-choicebox-item" tabindex="0" data-value="seo" role="checkbox" aria-checked="false">
-<div class="kib-choicebox-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-choicebox-p2.txt

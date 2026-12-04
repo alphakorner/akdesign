@@ -1,70 +1,7 @@
-# AK DESIGN — COMPOSANT Layout tableau de bord — PARTIE 2/2 (suite directe de comp-alphakorner-box-dashboard-layout.txt)
+# AK DESIGN — COMPOSANT Layout tableau de bord — PARTIE 2/6 (suite directe de comp-alphakorner-box-dashboard-layout.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-box-dashboard-layout-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-size:12px}.ak-bxd__list span{font-weight:600;font-variant-numeric:tabular-nums}.ak-bxd__pill{font-size:11px;padding:3px 8px;border-radius:99px;font-weight:600}.ak-bxd__pill.ok{background:#34d3991f;color:var(--ak-bxd-ok)}.ak-bxd__pill.wait{background:#fbbf241f;color:var(--ak-bxd-warn)}.ak-bxd__veil{display:none}@media(max-width:1024px){.ak-bxd__kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ak-bxd__row{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.ak-bxd,.ak-bxd.is-mini{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "main"}.ak-bxd__side{position:fixed;inset:0 auto 0 0;width:260px;transform:translate(-100%);transition:transform .45s var(--ak-bxd-ease);box-shadow:20px 0 60px #0009}.ak-bxd.is-open .ak-bxd__side{transform:none}.ak-bxd.is-mini .ak-bxd__lbl,.ak-bxd.is-mini .ak-bxd__link span,.ak-bxd.is-mini .ak-bxd__link em,.ak-bxd.is-mini .ak-bxd__brand span,.ak-bxd.is-mini .ak-bxd__plan{opacity:1;pointer-events:auto}.ak-bxd__veil{display:block;position:fixed;inset:0;z-index:2;background:#00000080;opacity:0;pointer-events:none;transition:opacity .35s}.ak-bxd.is-open .ak-bxd__veil{opacity:1;pointer-events:auto}.ak-bxd__head{padding:0 12px}.ak-bxd__main{padding:16px}.ak-bxd__search kbd{display:none}}@media(max-width:420px){.ak-bxd__kpi b{font-size:21px}.ak-bxd__card{padding:14px}}@media(prefers-reduced-motion:reduce){.ak-bxd *,.ak-bxd{animation:none!important;transition:none!important}.ak-bxd__chart .l{stroke-dashoffset:0}}
-</style></head>
-<body>
-<div class="ak-bxd">
-<!-- Barre latérale -->
-<aside class="ak-bxd__side" id="ak-bxd-side" aria-label="Navigation principale">
-<div class="ak-bxd__brand"><i aria-hidden="true"></i><span>Kaléo</span></div>
-<nav class="ak-bxd__nav">
-<span class="ak-bxd__lbl">Général</span>
-<a class="ak-bxd__link" href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Vue d'ensemble</span></a>
-<a class="ak-bxd__link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span>Commandes</span><em>12</em></a>
-<a class="ak-bxd__link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Clients</span></a>
-<a class="ak-bxd__link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg><span>Analyses</span></a>
-<span class="ak-bxd__lbl">Compte</span>
-<a class="ak-bxd__link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15.1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5.9z"/></svg><span>Paramètres</span></a>
-</nav>
-<div class="ak-bxd__plan"><b>Offre Pro</b><small>7 200 / 10 000 commandes ce mois</small><div></div></div>
-</aside>
-<!-- En-tête -->
-<header class="ak-bxd__head">
-<button class="ak-bxd__ibtn" type="button" aria-label="Replier le menu" aria-controls="ak-bxd-side" aria-expanded="true" data-ak-bxd-toggle>
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
-<label class="ak-bxd__search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Rechercher…" aria-label="Rechercher"><kbd>⌘K</kbd></label>
-<span class="ak-bxd__sp"></span>
-<button class="ak-bxd__ibtn" type="button" aria-label="Notifications, 3 non lues"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></button>
-<span class="ak-bxd__me" role="img" aria-label="Profil de Camille"></span>
-</header>
-<!-- Contenu -->
-<main class="ak-bxd__main">
-<div class="ak-bxd__title">
-<div><h1>Bonjour Camille</h1><p>Voici l'activité de votre boutique aujourd'hui.</p></div>
-<div class="ak-bxd__seg" role="group" aria-label="Période"><button type="button" aria-pressed="false">24 h</button><button type="button" aria-pressed="true">7 jours</button><button type="button" aria-pressed="false">30 jours</button></div>
-</div>
-<section class="ak-bxd__kpis" aria-label="Indicateurs clés">
-<div class="ak-bxd__card ak-bxd__kpi" style="--i:0"><small>Chiffre d'affaires</small><b>24 380 €</b><span class="ak-bxd__trend">▲ 12,5 %</span></div>
-<div class="ak-bxd__card ak-bxd__kpi" style="--i:1"><small>Commandes</small><b>1 284</b><span class="ak-bxd__trend">▲ 8,1 %</span></div>
-<div class="ak-bxd__card ak-bxd__kpi" style="--i:2"><small>Panier moyen</small><b>61,40 €</b><span class="ak-bxd__trend dn">▼ 1,9 %</span></div>
-<div class="ak-bxd__card ak-bxd__kpi" style="--i:3"><small>Conversion</small><b>3,42 %</b><span class="ak-bxd__trend">▲ 0,4 pt</span></div>
-</section>
-<div class="ak-bxd__row">
-<section class="ak-bxd__card" style="--i:4" aria-labelledby="ak-bxd-c1">
-<div class="ak-bxd__ch"><h2 id="ak-bxd-c1">Ventes de la semaine</h2><small>vs semaine passée</small></div>
-<svg class="ak-bxd__chart" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Courbe des ventes en hausse sur 7 jours">
-<defs><linearGradient id="ak-bxd-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c83ff" stop-opacity=".35"/><stop offset="1" stop-color="#7c83ff" stop-opacity="0"/></linearGradient></defs>
-<g stroke="rgba(255,255,255,.06)"><path d="M0 40H600M0 90H600M0 140H600"/></g>
-<path d="M0 150 C60 140 90 110 150 118 S250 70 300 84 S400 40 450 52 S550 20 600 26 V190 H0Z" fill="url(#ak-bxd-g)"/>
-<path class="l2" d="M0 160 C70 150 110 140 160 136 S260 110 310 118 S410 96 460 100 S550 80 600 84"/>
-<path class="l" d="M0 150 C60 140 90 110 150 118 S250 70 300 84 S400 40 450 52 S550 20 600 26"/>
-</svg>
-</section>
-<section class="ak-bxd__card" style="--i:5" aria-labelledby="ak-bxd-c2">
-<div class="ak-bxd__ch"><h2 id="ak-bxd-c2">Dernières commandes</h2><small>Aujourd'hui</small></div>
-<ul class="ak-bxd__list">
-<li><i style="--g:linear-gradient(135deg,#60a5fa,#1d4ed8)"></i><div><b>Léa Schmitt</b><small>#4821 · <span class="ak-bxd__pill ok">Payée</span></small></div><span>89 €</span></li>
-<li><i style="--g:linear-gradient(135deg,#f472b6,#be185d)"></i><div><b>Yanis Keller</b><small>#4820 · <span class="ak-bxd__pill wait">En attente</span></small></div><span>142 €</span></li>
-<li><i style="--g:linear-gradient(135deg,#34d399,#047857)"></i><div><b>Nora Weber</b><small>#4819 · <span class="ak-bxd__pill ok">Payée</span></small></div><span>56 €</span></li>
-<li><i style="--g:linear-gradient(135deg,#fbbf24,#b45309)"></i><div><b>Tom Muller</b><small>#4818 · <span class="ak-bxd__pill ok">Payée</span></small></div><span>210 €</span></li>
-</ul>
-</section>
-</div>
-</main>
-<div class="ak-bxd__veil" data-ak-bxd-close></div>
-</div><script>(function(){var app=document.querySelector(".ak-bxd"),btn=document.querySelector("[data-ak-bxd-toggle]"),veil=document.querySelector("[data-ak-bxd-close]"),mq=window.matchMedia("(max-width:760px)");function sync(){var open=mq.matches?app.classList.contains("is-open"):!app.classList.contains("is-mini");btn.setAttribute("aria-expanded",open),btn.setAttribute("aria-label",open?"Replier le menu":"Ouvrir le menu")}btn.addEventListener("click",function(){app.classList.toggle(mq.matches?"is-open":"is-mini"),sync()}),veil.addEventListener("click",function(){app.classList.remove("is-open"),sync()}),document.addEventListener("keydown",function(e){e.key==="Escape"&&app.classList.contains("is-open")&&(app.classList.remove("is-open"),sync(),btn.focus())}),mq.addEventListener("change",sync),sync();var seg=document.querySelectorAll(".ak-bxd__seg button");seg.forEach(function(b){b.addEventListener("click",function(){seg.forEach(function(x){x.setAttribute("aria-pressed",x===b)})})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-<<<FIN
+<title>Layout tableau de bord — Alpha Korner</title><style>:root{--ak-bxd-bg:#0a0a0c;--ak-bxd-panel:#111114;--ak-bxd-card:#141418;--ak-bxd-line:rgba(255,255,255,.07);--ak-bxd-accent:#7c83ff;--ak-bxd-ok:#34d399;--ak-bxd-warn:#fbbf24;--ak-bxd-text:#f4f4f5;--ak-bxd-muted:#8b8b95;--ak-bxd-side:236px;--ak-bxd-head:62px;--ak-bxd-ease:cubic-bezier(.22,1,.36,1)}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--ak-bxd-bg);color:var(--ak-bxd-text);overflow-x:hidden;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:14px}.ak-bxd{height:100vh;height:100dvh;display:grid;grid-template-columns:var(--ak-bxd-side) minmax(0,1fr);grid-template-rows:var(--ak-bxd-head) minmax(0,1fr);grid-template-areas:"side head" "side main";transition:grid-template-columns .45s var(--ak-bxd-ease)}.ak-bxd.is-mini{--ak-bxd-side:72px}.ak-bxd__side{grid-area:side;display:flex;flex-direction:column;gap:6px;padding:14px 12px;background:var(--ak-bxd-panel);border-right:1px solid var(--ak-bxd-line);overflow:hidden;z-index:3}.ak-bxd__brand{display:flex;align-items:center;gap:10px;height:40px;padding:0 6px;margin-bottom:10px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}.ak-bxd__brand i{flex:none;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--ak-bxd-accent),#c084fc)}.ak-bxd__lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ak-bxd-muted);padding:10px 10px 4px;white-space:nowrap}.ak-bxd__nav{display:flex;flex-direction:column;gap:2px}.ak-bxd__link{position:relative;display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:10px;color:var(--ak-bxd-muted);text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}.ak-bxd__link svg{flex:none;width:18px;height:18px}.ak-bxd__link:hover{background:#ffffff0d;color:var(--ak-bxd-text)}.ak-bxd__link:focus-visible{outline:2px solid var(--ak-bxd-accent);outline-offset:-2px}.ak-bxd__link[aria-current=page]{background:#7c83ff21;color:#fff}.ak-bxd__link[aria-current=page]:before{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--ak-bxd-accent)}.ak-bxd__link em{margin-left:auto;font-style:normal;font-size:11px;padding:2px 7px;border-radius:99px;background:var(--ak-bxd-accent);color:#fff}.ak-bxd.is-mini .ak-bxd__lbl,.ak-bxd.is-mini .ak-bxd__link span,.ak-bxd.is-mini .ak-bxd__link em,.ak-bxd.is-mini .ak-bxd__brand span,.ak-bxd.is-mini .ak-bxd__plan{opacity:0;pointer-events:none}.ak-bxd__plan{margin-top:auto;padding:14px;border-radius:14px;background:linear-gradient(160deg,#7c83ff33,#7c83ff0a);border:1px solid rgba(124,131,255,.25);transition:opacity .3s;white-space:normal}.ak-bxd__plan b{display:block;margin-bottom:4px}.ak-bxd__plan small{color:var(--ak-bxd-muted);font-size:12px}.ak-bxd__plan div{height:6px;border-radius:9px;background:#ffffff14;margin-top:10px;overflow:hidden}.ak-bxd__plan div:after{content:"";display:block;width:72%;height:100%;background:var(--ak-bxd-accent);border-radius:inherit}.ak-bxd__head{grid-area:head;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--ak-bxd-line);background:#0a0a0ccc;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);min-width:0}.ak-bxd__ibtn{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--ak-bxd-line);background:transparent;color:var(--ak-bxd-text);display:grid;place-items:center;cursor:pointer;position:relative;transition:background .25s}.ak-bxd__ibtn:hover{background:#ffffff0f}.ak-bxd__ibtn:active{transform:scale(.95)}.ak-bxd__ibtn:focus-visible{outline:2px solid var(--ak-bxd-accent);outline-offset:2px}.ak-bxd__ibtn .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:#f43f5e;box-shadow:0 0 0 2px var(--ak-bxd-bg)}.ak-bxd__search{flex:1;max-width:380px;min-width:0;display:flex;align-items:center;gap:8px;height:38px;padding:0 
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-box-dashboard-layout-p3.txt

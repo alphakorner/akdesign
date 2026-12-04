@@ -1,0 +1,35 @@
+# AK DESIGN — COMPOSANT Animoji — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-animoji-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+nimoji-glyph:hover{animation:su-animoji-pop .5s cubic-bezier(.34,1.6,.64,1)}@keyframes su-animoji-bob{0%,to{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}@keyframes su-animoji-pop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.35) rotate(-8deg)}70%{transform:scale(.92) rotate(6deg)}to{transform:scale(1) rotate(0)}}@media(prefers-reduced-motion:reduce){.su-animoji-glyph{animation:none}}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Animoji</h1>
+<p>Port HTML/CSS/JS autonome d'un composant de texte animé inspiré de Space UI (spaceui.one) — chaque émoji Unicode d'un texte est détecté, agrandi et animé individuellement (balancement au repos, rebond au survol), sans image externe ni dépendance.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<p class="reui-section-desc">Modifiez le texte ci-dessous : chaque émoji est isolé et rendu plus grand avec une animation propre.</p><textarea class="su-animoji-input" id="animoji-input">Bienvenue chez Alpha Korner 🚀 — sites, SaaS et IA pour Strasbourg 🥨✨</textarea><div class="su-animoji-presets">
+<button type="button" class="su-animoji-preset" data-text="Merci pour votre confiance 🙏💙">Remerciement</button>
+<button type="button" class="su-animoji-preset" data-text="Livraison du projet terminée ✅🎉🚀">Livraison</button>
+<button type="button" class="su-animoji-preset" data-text="Nouveau café coup de cœur à Strasbourg ☕🥨😍">Local</button>
+</div>
+<div class="reui-panel">
+<div class="su-animoji-preview" id="animoji-preview"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Détails</h2>
+<div class="reui-grid-3">
+<div class="reui-panel"><div class="reui-mini-label">Détection Unicode</div>Les émojis sont repérés via les classes de caractères <code>\p{Extended_Pictographic}</code> et les séquences <code>ZWJ</code> (drapeaux, familles, emoji combinés).</div>
+<div class="reui-panel"><div class="reui-mini-label">Aucune requête réseau</div>Le rendu utilise les glyphes natifs de la police système — aucune image ni police externe n'est chargée.</div>
+<div class="reui-panel"><div class="reui-mini-label">Décalage aléatoire</div>Chaque émoji reçoit un délai d'animation légèrement différent pour éviter un balancement synchronisé et mécanique.</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var input=document.getElementById("animoji-input"),preview=document.getElementById("animoji-preview"),EMOJI_RE;try{EMOJI_RE=new RegExp("(\\p{Extended_Pictographic}|\\p{Emoji_Presentation})(\\u200d(\\p{Extended_Pictographic}|\\p{Emoji_Presentation}))*\\uFE0F?","gu")}catch{EMOJI_RE=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]+/gu}function render(text){preview.innerHTML="";var lastIndex=0,match;for(EMOJI_RE.lastIndex=0;match=EMOJI_RE.exec(text);){match.index>lastIndex&&preview.appendChild(document.createTextNode(text.slice(lastIndex,match.index)));var span=document.createElement("span");span.className="su-animoji-glyph",span.textContent=match[0],span.style.setProperty("--su-delay",(Math.random()*1.6).toFixed(2)+"s"),preview.appendChild(span),lastIndex=match.index+match[0].length}lastIndex<text.length&&preview.appendChild(document.createTextNode(text.slice(lastIndex)))}input.addEventListener("input",function(){render(input.value)}),document.querySelectorAll(".su-animoji-preset").forEach(function(btn){btn.addEventListener("click",function(){input.value=btn.getAttribute("data-text"),render(input.value)})}),render(input.value)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

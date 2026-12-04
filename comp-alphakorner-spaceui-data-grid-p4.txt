@@ -1,0 +1,65 @@
+# AK DESIGN — COMPOSANT Data Grid — PARTIE 4/6 (suite directe de comp-alphakorner-spaceui-data-grid-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-data-grid-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+ata-active=true]{background:var(--primary);color:var(--primary-foreground)}.su-dg-pginfo{font-size:12.5px;color:var(--muted-foreground);white-space:nowrap}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Data Grid</h1>
+<p>Port HTML/CSS/JS autonome d'un composant tableau de données inspiré de Space UI (spaceui.one) — tri de colonnes, sélection de lignes, recherche et pagination, sans dépendance.</p>
+</div>
+<div class="reui-section">
+<h2>Tableau interactif</h2>
+<p class="reui-section-desc">Cliquez sur un en-tête pour trier, cochez des lignes pour les sélectionner, filtrez par nom/e-mail et changez de page.</p>
+<div class="su-datagrid">
+<div class="su-dg-toolbar">
+<div class="su-dg-search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+<input type="text" id="dg-search" placeholder="Rechercher un membre…" autocomplete="off">
+</div>
+<div class="su-dg-meta">
+<span id="dg-selmeta" style="display:none;" class="su-dg-selcount">0 sélectionnée(s)</span>
+<span id="dg-totalmeta">47 membres</span>
+</div>
+</div>
+<div class="su-dg-scroll">
+<table class="su-dg-table">
+<thead>
+<tr>
+<th style="width:38px;"><input type="checkbox" class="su-dg-checkbox" id="dg-selectall" aria-label="Tout sélectionner"></th>
+<th data-col="name"><button class="su-dg-th-btn" data-sort-key="name">Membre <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button></th>
+<th data-col="role"><button class="su-dg-th-btn" data-sort-key="role">Rôle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button></th>
+<th data-col="status">Statut</th>
+<th data-col="date"><button class="su-dg-th-btn" data-sort-key="date">Inscription <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button></th>
+</tr>
+</thead>
+<tbody id="dg-tbody"></tbody>
+</table>
+</div>
+<div class="su-dg-pagination">
+<div class="su-dg-pgleft">
+<span>Lignes par page</span>
+<select id="dg-pagesize">
+<option value="5">5</option>
+<option value="10" selected>10</option>
+<option value="25">25</option>
+<option value="50">50</option>
+</select>
+</div>
+<div class="su-dg-pginfo" id="dg-pginfo">1–10 sur 47</div>
+<div class="su-dg-pgright" id="dg-pgbuttons"></div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables</h2>
+<div class="reui-grid-3">
+<div class="reui-panel"><div class="reui-mini-label">Tri multi-état</div>Cliquer un en-tête bascule croissant → décroissant → ordre d'origine.</div>
+<div class="reui-panel"><div class="reui-mini-label">Sélection indéterminée</div>La case d'en-tête passe à l'état « indéterminé » quand seule une partie des lignes visibles est cochée.</div>
+<div class="reui-panel"><div class="reui-mini-label">État vide</div>Un message s'affiche quand la recherche ne retourne aucun résultat, sans casser la pagination.</div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-data-grid-p5.txt

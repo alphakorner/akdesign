@@ -1,0 +1,39 @@
+# AK DESIGN — COMPOSANT Révélation de texte « gooey » — PARTIE 3/4 (suite directe de comp-alphakorner-spaceui-gooey-text-reveal-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-gooey-text-reveal-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+}.su-gtr-p{font-size:15px;font-weight:400;color:var(--muted-foreground);line-height:1.6}.su-gtr-seg{display:inline-block;filter:url(#su-gtr-filter) blur(.35em);opacity:0;transform:translateY(8px);transition:filter .5s cubic-bezier(.25,.1,.25,1),opacity .5s cubic-bezier(.25,.1,.25,1),transform .5s cubic-bezier(.25,.1,.25,1);will-change:filter,opacity,transform}.su-gtr-seg.in{filter:url(#su-gtr-filter) blur(0em);opacity:1;transform:translateY(0)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Révélation de texte « gooey »</h1>
+<p>Port HTML/CSS/JS autonome de <code>su/gooey-text-reveal.tsx</code> — texte flouté qui se révèle net via un filtre SVG durcissant les bords, déclenché au défilement et échelonné.</p>
+</div>
+<svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+<defs><filter id="su-gtr-filter" x="-50%" y="-50%" width="200%" height="200%">
+<feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/>
+</filter></defs>
+</svg>
+<div class="reui-section">
+<h2>Révélation de texte « gooey »</h2>
+<p class="reui-section-desc">Port de <code>su/gooey-text-reveal.tsx</code> — le flou se résorbe à travers un filtre SVG qui durcit les bords (effet « gluant »), déclenché au scroll et échelonné par segment.</p>
+<div class="reui-controls">
+<div class="reui-control"><label>Découpage</label>
+<select id="gtr-split"><option value="words" selected>mots</option><option value="characters">caractères</option><option value="lines">lignes</option></select>
+</div>
+<div class="reui-control"><label>Direction</label>
+<select id="gtr-dir"><option value="up" selected>vers le haut</option><option value="down">vers le bas</option><option value="none">aucune</option></select>
+</div>
+<div class="reui-control"><label>Cascade (ms)</label><input type="range" id="gtr-stagger" min="10" max="150" step="5" value="45"></div>
+<button class="su-btn primary" id="gtr-replay" type="button" style="align-self:flex-end;">Rejouer</button>
+</div>
+<div class="reui-panel">
+<div class="su-gtr-block su-gtr-h" id="gtr-target" data-text="Une interface qui se révèle avec netteté."></div>
+<div class="su-gtr-block su-gtr-p" id="gtr-target2" data-text="Chaque segment apparaît flouté puis se stabilise via un filtre SVG, donnant un rendu plus organique qu'un simple fondu.">
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";function splitTextTo(container,mode){var text=container.getAttribute("data-text");container.innerHTML="";var parts;mode==="characters"?parts=Array.from(text):mode==="lines"?parts=text.split(`
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-gooey-text-reveal-p4.txt

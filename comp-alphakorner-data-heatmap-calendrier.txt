@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Heatmap calendrier — PARTIE 1/2
+# AK DESIGN — COMPOSANT Heatmap calendrier — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-data-heatmap-calendrier-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -22,29 +22,5 @@ Crée une heatmap calendrier façon contributions : grille CSS de 53 colonnes ×
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heatmap calendrier d'activité</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>:root{--ak-dcal-bg:#0a0a0b;--ak-dcal-panel:#121215;--ak-dcal-line:rgba(255,255,255,.07);--ak-dcal-text:#f4f4f5;--ak-dcal-sub:#a1a1aa;--ak-dcal-muted:#71717a;--ak-dcal-l0:rgba(255,255,255,.055);--ak-dcal-l1:#14432f;--ak-dcal-l2:#17704b;--ak-dcal-l3:#1fa46a;--ak-dcal-l4:#4ade80;--ak-dcal-cell:12px;--ak-dcal-gap:3px;--ak-dcal-ease:cubic-bezier(.22,1,.36,1)}*{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px 14px;background:radial-gradient(900px 500px at 50% -10%,rgba(74,222,128,.09),transparent 60%),var(--ak-dcal-bg);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ak-dcal-text)}.ak-dcal{position:relative;width:min(900px,100%);padding:22px;border-radius:20px;border:1px solid var(--ak-dcal-line);background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 140px),var(--ak-dcal-panel);box-shadow:0 30px 80px -30px #000c}.ak-dcal__head{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}.ak-dcal__head h2{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}.ak-dcal__head h2 small{display:block;font-size:13px;font-weight:400;color:var(--ak-dcal-sub);margin-top:2px}.ak-dcal__stats{display:flex;gap:22px}.ak-dcal__stat b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.ak-dcal__stat span{font-size:12px;color:var(--ak-dcal-muted)}.ak-dcal__scroll{overflow-x:auto;padding:4px 2px 6px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}.ak-dcal__wrap{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;width:max-content;margin:0 auto}.ak-dcal__months{grid-column:2;position:relative;height:16px;font-size:11px;color:var(--ak-dcal-muted)}.ak-dcal__months span{position:absolute;top:0}.ak-dcal__days{display:grid;grid-template-rows:repeat(7,var(--ak-dcal-cell));gap:var(--ak-dcal-gap);font-size:10.5px;color:var(--ak-dcal-muted);line-height:var(--ak-dcal-cell)}.ak-dcal__grid{display:grid;grid-template-rows:repeat(7,var(--ak-dcal-cell));grid-auto-flow:column;grid-auto-columns:var(--ak-dcal-cell);gap:var(--ak-dcal-gap);outline:none;border-radius:4px}.ak-dcal__grid:focus-visible{box-shadow:0 0 0 2px var(--ak-dcal-l4);outline-offset:4px}.ak-dcal__c{border-radius:3px;background:var(--ak-dcal-l0);transition:transform .2s var(--ak-dcal-ease),box-shadow .2s;animation:ak-dcal-pop .6s var(--ak-dcal-ease) both;animation-delay:calc(var(--w)*16ms + var(--d)*30ms)}@keyframes ak-dcal-pop{0%{opacity:0;transform:scale(.2)}}.ak-dcal__c[data-l="1"]{background:var(--ak-dcal-l1)}.ak-dcal__c[data-l="2"]{background:var(--ak-dcal-l2)}.ak-dcal__c[data-l="3"]{background:var(--ak-dcal-l3)}.ak-dcal__c[data-l="4"]{background:var(--ak-dcal-l4)}.ak-dcal__c.is-empty{visibility:hidden}.ak-dcal__c.is-on{transform:scale(1.35);box-shadow:0 0 0 2px var(--ak-dcal-panel),0 0 0 3.5px #ffffffd9;position:relative;z-index:1}.ak-dcal__foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;font-size:12px;color:var(--ak-dcal-muted)}.ak-dcal__legend{display:flex;align-items:center;gap:4px}.ak-dcal__legend i{width:12px;height:12px;border-radius:3px}.ak-dcal__tip{position:absolute;left:0;top:0;z-index:4;pointer-events:none;padding:8px 11px;border-radius:9px;background:#18181cf7;border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 26px -8px #000c;font-size:12.5px;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 12px));transition:opacity .15s}.ak-dcal__tip.is-on{opacity:1}.ak-dcal__tip b{font-weight:600}.ak-dcal__tip span{color:var(--ak-dcal-sub)}@media(max-width:520px){.ak-dcal{padding:18px 14px}.ak-dcal__stats{gap:16px}}@media(prefers-reduced-motion:reduce){.ak-dcal *{animation:none!important;transition:none!important}}
-</style></head>
-<body>
-<section class="ak-dcal" aria-labelledby="ak-dcal-h">
-<div class="ak-dcal__head">
-<h2 id="ak-dcal-h">Activité de l'équipe<small>Déploiements et revues · 12 derniers mois</small></h2>
-<div class="ak-dcal__stats">
-<div class="ak-dcal__stat"><b class="ak-dcal__tot">—</b><span>contributions</span></div>
-<div class="ak-dcal__stat"><b class="ak-dcal__best">—</b><span>plus longue série</span></div>
-<div class="ak-dcal__stat"><b class="ak-dcal__cur">—</b><span>série en cours</span></div>
-</div>
-</div>
-<div class="ak-dcal__scroll">
-<div class="ak-dcal__wrap">
-<div class="ak-dcal__months" aria-hidden="true"></div>
-<div class="ak-dcal__days" aria-hidden="true"><span></span><span>Lun</span><span></span><span>Mer</span><span></span><span>Ven</span><span></span></div>
-<div class="ak-dcal__grid" tabindex="0" role="img"></div>
-</div>
-</div>
-<div class="ak-dcal__foot">
-<span>Survolez un jour ou utilisez les flèches du clavier.</span>
-<span class="ak-dcal__legend" aria-hidden="true">Moins <i style="background:var(--ak-dcal-l0)"></i><i style="background:var(--ak-dcal-l1)"></i><i style="background:var(--ak-dcal-l2)"></i><i style="background:var(--ak-dcal-l3)"></i><i style="background:var(--ak-dcal-l4)"></i> Plus</span>
-</div>
-<div class="ak-dcal__tip" role="tooltip" aria-live="polite"></div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-data-heatmap-calendrier-p2.txt

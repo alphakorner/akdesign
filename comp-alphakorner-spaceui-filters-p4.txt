@@ -1,21 +1,36 @@
-# AK DESIGN — COMPOSANT Barre de filtres dynamique — PARTIE 4/4 (suite directe de comp-alphakorner-spaceui-filters-p3.txt)
+# AK DESIGN — COMPOSANT Barre de filtres dynamique — PARTIE 4/8 (suite directe de comp-alphakorner-spaceui-filters-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-filters-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-Child(search);var list=document.createElement("div");list.className="su-fpop-list",pop.appendChild(list);function draw(q){list.innerHTML="";var used={},avail=FIELDS.filter(function(f){return!q||f.label.toLowerCase().indexOf(q.toLowerCase())>-1});if(avail.length===0){var e=document.createElement("div");e.className="su-fpop-empty",e.textContent="Aucun champ trouv\xE9.",list.appendChild(e);return}avail.forEach(function(f){var item=document.createElement("div");item.className="su-fpop-item",item.innerHTML=f.icon+"<span>"+f.label+"</span>",item.addEventListener("click",function(e2){e2.stopPropagation(),addFilter(f.key),closeAllPopovers()}),list.appendChild(item)})}return search.addEventListener("input",function(){draw(search.value)}),draw(""),setTimeout(function(){search.focus()},10),pop}function render(){root.innerHTML="";var addWrap=document.createElement("span");addWrap.className="su-fpop-wrap";var addBtn=document.createElement("button");addBtn.type="button",addBtn.className="su-fbtn",addBtn.innerHTML=ICONS.plus+"Filtre",addBtn.addEventListener("click",function(e){if(e.stopPropagation(),addWrap.querySelector(".su-fpop.open")){closeAllPopovers();return}var pop=buildAddFilterMenu();ensureBackdrop(),addWrap.appendChild(pop)}),addWrap.appendChild(addBtn),root.appendChild(addWrap),filters.forEach(function(f){root.appendChild(renderChip(f))})}filters=[{id:uid(),fieldKey:"status",operator:"is",values:["progress"]},{id:uid(),fieldKey:"assignee",operator:"any",values:["brice","yanis"]}],render(),document.addEventListener("keydown",function(e){e.key==="Escape"&&closeAllPopovers()});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<div class="reui-variant-demo">
+<div class="su-fchip">
+<span class="su-fchip-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Nom</span>
+<button class="su-fchip-op" type="button">contient</button>
+<span style="padding:0 10px;height:30px;display:flex;align-items:center;"><input class="su-fchip-val-text" placeholder="Rechercher…" style="border:none;background:transparent;color:inherit;font-size:12.5px;"></span>
+<button class="su-fchip-remove" type="button" aria-label="Retirer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Champ texte</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Sélection multiple"><div class="reui-mini-label">Sélection multiple</div>
+<div class="reui-variant-demo">
+<div class="su-fchip">
+<span class="su-fchip-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>Assigné</span>
+<button class="su-fchip-op" type="button">l'un de</button>
+<button class="su-fchip-val" type="button"><span class="su-fchip-swatch" style="background:#f59e0b"></span><span class="su-fchip-swatch" style="background:#22c55e"></span>2 sélectionnés</button>
+<button class="su-fchip-remove" type="button" aria-label="Retirer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Sélection multiple</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Vide / Non vide"><div class="reui-mini-label">Vide / Non vide</div>
+<div class="reui-variant-demo">
+<div class="su-fchip">
+<span class="su-fchip-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>Échéance</span>
+<button class="su-fchip-op" type="button">est vide</button>
+<button class="su-fchip-remove" type="button" aria-label="Retirer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Vide / Non vide</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-filters-p5.txt

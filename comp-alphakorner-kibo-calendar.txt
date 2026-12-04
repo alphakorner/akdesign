@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Calendrier mensuel — PARTIE 1/2
+# AK DESIGN — COMPOSANT Calendrier mensuel — PARTIE 1/5
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-calendar-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,34 +21,5 @@ Je veux un composant calendrier mensuel autonome (HTML/CSS/JS vanilla, sans dép
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kibo Calendar — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-grid-2{display:grid;grid-template-columns:1fr 280px;gap:16px;align-items:start}@media(max-width:760px){.reui-grid-2{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kib-cal-card{padding:0;overflow:hidden}.kib-cal-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border)}.kib-cal-title{font-size:15px;font-weight:700;text-transform:capitalize}.kib-cal-nav{display:flex;gap:4px}.kib-cal-navbtn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--background);color:var(--foreground);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.kib-cal-navbtn:hover{background:var(--muted)}.kib-cal-navbtn svg{width:16px;height:16px}.kib-cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid var(--border)}.kib-cal-weekdays span{padding:8px 6px;text-align:right;font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.02em}.kib-cal-grid{display:grid;grid-template-columns:repeat(7,1fr)}.kib-cal-cell{position:relative;aspect-ratio:1/1;border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:6px;display:flex;flex-direction:column;gap:3px;cursor:pointer;background:var(--card)}.kib-cal-grid .kib-cal-cell:nth-child(7n){border-right:none}.kib-cal-cell:hover{background:var(--muted)}.kib-cal-cell.out{background:var(--secondary);color:var(--muted-foreground)}.kib-cal-cell.out:hover{background:var(--secondary)}.kib-cal-cell .num{font-size:12px;color:var(--muted-foreground);align-self:flex-end}.kib-cal-cell.today .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--primary);color:var(--primary-foreground);font-weight:700}.kib-cal-cell.selected{outline:2px solid var(--primary);outline-offset:-2px;border-radius:6px;z-index:1}.kib-cal-dots{display:flex;flex-direction:column;gap:2px;overflow:hidden}.kib-cal-dot-row{display:flex;align-items:center;gap:4px;font-size:9.5px;color:var(--foreground);overflow:hidden}.kib-cal-dot{width:6px;height:6px;border-radius:999px;flex-shrink:0}.kib-cal-dot-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kib-cal-more{font-size:9.5px;color:var(--muted-foreground)}.kib-cal-side h3{font-size:12.5px;font-weight:700;margin:0 0 10px}.kib-cal-side-empty{font-size:12.5px;color:var(--muted-foreground)}.kib-cal-event{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}.kib-cal-event:last-child{border-bottom:none}.kib-cal-event .kib-cal-dot{margin-top:5px}.kib-cal-event-title{font-size:12.5px;font-weight:600}.kib-cal-event-status{font-size:11px;color:var(--muted-foreground)}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Calendar</h1>
-<p>Port HTML/CSS/JS autonome de <code>kibo-ui/calendar</code> — calendrier mensuel avec navigation, événements factices et panneau de détail au clic sur un jour.</p>
-</div>
-<div class="reui-section">
-<div class="reui-grid-2">
-<div class="reui-panel kib-cal-card">
-<div class="kib-cal-header">
-<div class="kib-cal-title" id="cal-title"></div>
-<div class="kib-cal-nav">
-<button class="kib-cal-navbtn" id="cal-prev" aria-label="Mois précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-<button class="kib-cal-navbtn" id="cal-next" aria-label="Mois suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
-</div>
-</div>
-<div class="kib-cal-weekdays">
-<span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
-</div>
-<div class="kib-cal-grid" id="cal-grid"></div>
-</div>
-<div class="reui-panel kib-cal-side">
-<h3 id="side-title">Événements du jour</h3>
-<div id="side-content"><p class="kib-cal-side-empty">Cliquez sur un jour pour voir ses événements.</p></div>
-</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-calendar-p2.txt

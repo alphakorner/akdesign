@@ -1,8 +1,54 @@
-# AK DESIGN — COMPOSANT Combobox — PARTIE 4/4 (suite directe de comp-alphakorner-reui-combobox-p3.txt)
+# AK DESIGN — COMPOSANT Combobox — PARTIE 4/8 (suite directe de comp-alphakorner-reui-combobox-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-combobox-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+ng:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-shell">
+<div class="reui-header">
+<div>
+<h1>Combobox</h1>
+<p>Port du Combobox ReUI (Base UI Combobox) : recherche filtrante, groupes, navigation clavier, sélection unique ou multiple avec puces, effacement, invalid/disabled.</p>
+</div>
+<button class="reui-theme-btn" id="themeBtn" type="button">🌙 Thème</button>
+</div>
+<h2 class="reui-h2">Configurateur</h2>
+<div class="reui-panel">
+<div class="reui-field"><label>Mode</label>
+<div class="reui-seg" id="segMode"><button aria-pressed="true" data-v="single">Simple</button><button data-v="multi">Multiple</button></div>
+</div>
+<div class="reui-field"><label>Effaçable</label>
+<div class="reui-seg" id="segClear"><button aria-pressed="true" data-v="true">Oui</button><button data-v="false">Non</button></div>
+</div>
+<div class="reui-field"><label>État</label>
+<div class="reui-seg" id="segStatus"><button aria-pressed="true" data-v="normal">Normal</button><button data-v="disabled">Disabled</button><button data-v="invalid">Invalid</button></div>
+</div>
+</div>
+<div style="display:flex;justify-content:center;padding:20px 0">
+<div class="reui-combo" id="liveCombo">
+<div class="reui-combo-trigger">
+<svg class="icon-addon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg>
+<input placeholder="Sélectionner un framework…" autocomplete="off">
+<button class="reui-combo-clear" title="Effacer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+</div>
+<div class="reui-combo-popup" role="listbox"></div>
+</div>
+</div>
+<h2 class="reui-h2">Cas d'usage notables</h2>
+<p style="margin:-6px 0 14px;color:var(--muted-foreground);font-size:12px;">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid" id="cas-usage-grid">
+<div class="reui-card reui-variant-block" data-variant-name="Groupes + séparateurs">
+<h3>Groupes + séparateurs</h3>
+<p class="desc">c-combobox-6 / 7</p>
+<div class="reui-variant-demo" style="width:100%;">
+<div class="reui-combo" data-preset="grouped"><div class="reui-combo-trigger"><input placeholder="Choisir un fuseau…" autocomplete="off"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="reui-combo-popup"></div></div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Groupes</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Sélecteur de statut">
+<h3>Sélecteur de statut</h3>
+<p class="desc">c-combobox-21 · point de couleur</p>
+<div class="reui-variant-demo" style="width:100%;">
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-combobox-p5.txt

@@ -1,0 +1,41 @@
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 20/34 (suite directe de flash-mindset-changer-ypwejrm-p19.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p21.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+                    <div><label htmlFor="email" className="sr-only">Your Email</label><input id="email" type="email" placeholder="Your Email" className="w-full px-5 py-4 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-lg focus:ring-2 focus:ring-orange-500 outline-none transition-shadow" /></div>
+                    <div><label htmlFor="message" className="sr-only">Your Message</label><textarea id="message" placeholder="Your Message" rows={5} className="w-full px-5 py-4 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-lg focus:ring-2 focus:ring-orange-500 outline-none transition-shadow" /></div>
+                    <button type="submit" className="w-full py-4 bg-orange-600 text-white font-bold rounded-lg hover:bg-orange-700 transition-colors shadow-md">Send Message</button>
+                </form>
+            </main>
+        );
+
+        // ... [Rest of components WishlistPage, SearchPage, Hero, etc. logic is fine]
+        // Keeping components the same but passing down firebase connected props in App.
+
+        const WishlistPage = ({ wishlist, onToggleWishlist, onProductSelect }) => (
+            <main className="max-w-screen-xl mx-auto px-4 my-12">
+                <h1 className="text-3xl md:text-4xl font-bold mb-8 text-center text-gray-900 dark:text-white">My Wishlist</h1>
+                {wishlist.length === 0 ? <div className="text-center py-16 bg-gray-50 dark:bg-gray-800 rounded-xl"><p className="text-gray-500 dark:text-gray-400 text-lg">Your wishlist is currently empty.</p></div> : <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">{wishlist.map(p => <ProductCard key={p.id} product={p} onProductSelect={onProductSelect} onToggleWishlist={onToggleWishlist} wishlist={wishlist} />)}</div>}
+            </main>
+        );
+        
+        const SearchPage = ({ products, onProductSelect, onToggleWishlist, wishlist }) => {
+            const [query, setQuery] = useState('');
+            const searchInputRef = useRef(null);
+            useEffect(() => { searchInputRef.current?.focus(); }, []);
+            
+            const filteredProducts = useMemo(() => {
+                if (query.trim().length < 2) return [];
+                const lowerQuery = query.toLowerCase();
+                // Safe checks for potentially missing fields
+                return products.filter(p => p.name.toLowerCase().includes(lowerQuery) || p.description?.toLowerCase().includes(lowerQuery) || p.longDescription?.toLowerCase().includes(lowerQuery) || Object.values(p.specs || {}).some(s => s.toLowerCase().includes(lowerQuery)));
+            }, [query, products]);
+
+            return (
+                <main className="max-w-screen-xl mx-auto px-4 my-12 min-h-[60vh]">
+                    <div className="relative max-w-2xl mx-auto"><label htmlFor="search-input" className="sr-only">Search</label><input id="search-input" ref={searchInputRef} type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search for products, brands, or categories..." className="w-full p-4 pl-12 text-lg border-2 border-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-white rounded-full focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none shadow-sm transition-all" /><div className="absolute left-4 top-1/2 -translate-y-1/2"><SearchIcon c="w-6 h-6 text-gray-400" /></div></div>
+                    {query.trim().length < 2 ? (
+                        <div className="text-center mt-12">
+                            <h3 className="text-lg font-semibold mb-6 text-gray-900 dark:text-white">Trending Searches</h3>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p21.txt

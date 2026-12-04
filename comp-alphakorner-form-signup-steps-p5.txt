@@ -1,0 +1,23 @@
+# AK DESIGN — COMPOSANT Inscription multi-étapes — PARTIE 5/6 (suite directe de comp-alphakorner-form-signup-steps-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-form-signup-steps-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<label class="ak-su-opt"><input type="radio" name="plan" value="studio"><span class="ak-su-plan"><span class="ak-su-radio"></span><span><b>Studio</b><small>Membres illimités, SSO</small></span><span class="ak-su-price">49 €<sub>/mois</sub></span></span></label>
+</div></fieldset>
+</section>
+<!-- Terminé -->
+<section class="ak-su-panel" data-step="3" aria-labelledby="ak-su-h4" inert tabindex="-1">
+<div class="ak-su-done"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"/><path d="m24 37 8 8 16-17"/></svg>
+<h2 id="ak-su-h4">Bienvenue à bord !</h2>
+<p class="ak-su-sub">Un e-mail de confirmation vient de partir vers <b id="ak-su-recap"></b>.</p></div>
+</section>
+</div>
+<div class="ak-su-actions">
+<button type="button" class="ak-su-btn ak-su-prev" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour</button>
+<button type="submit" class="ak-su-btn ak-su-next"><span>Continuer</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+<p id="ak-su-live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+</form><script>(function(){var form=document.querySelector(".ak-su"),panels=[].slice.call(form.querySelectorAll(".ak-su-panel")),steps=[].slice.call(form.querySelectorAll(".ak-su-steps li")),ol=form.querySelector(".ak-su-steps"),pct=document.getElementById("ak-su-pct"),prev=form.querySelector(".ak-su-prev"),next=form.querySelector(".ak-su-next"),live=document.getElementById("ak-su-live"),pw=document.getElementById("ak-su-pw"),cur=0,COLORS=["#ff6b81","#fbbf24","#5eead4","#2ee6a8"];function err(id,msg){var i=document.getElementById(id);return i.setAttribute("aria-invalid",msg?"true":"false"),document.getElementById(id+"-e").textContent=msg||"",msg?i:null}var RULES=[function(){var m=err("ak-su-mail",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(document.getElementById("ak-su-mail").value.trim())?"":"Adresse e-mail invalide."),p=err("ak-su-pw",pw.value.length>=8?"":"Au moins 8 caract\xE8res.");return m||p},function(){return err("ak-su-name",document.getElementById("ak-su-name").value.trim().length>1?"":"Indiquez votre nom.")},function(){return null}];pw.addEventListener("input",function(){var v=pw.value,s=0;v.length>=8&&s++,/[A-Z]/.test(v)&&/[a-z]/.test(v)&&s++,/\d/.test(v)&&s++,/[^\w]/.test(v)&&s++,[].forEach.call(form.querySelectorAll(".ak-su-meter i"),function(b,i){b.style.background=i<s?COLORS[s-1]:""})}),form.addEventListener("input",function(e){e.target.getAttribute("aria-invalid")==="true"&&RULES[cur]()});function go(n){var dir=n>cur;panels.forEach(function(p2,i){p2.classList.toggle("on",i===n),p2.classList.toggle("back",i<n),i===n?p2.removeAttribute("inert"):p2.setAttribute("inert","")}),steps.forEach(function(s,i){s.classList.toggle("done",i<n),i===n?s.setAttribute("aria-current","step"):s.removeAttribute("aria-current")});var p=Math.round(n/3*100);if(pct.textContent=p+"%",ol.style.setProperty("--ak-su-p",Math.min(n,2)/2*66.68+"%"),cur=n,prev.disabled=n===0||n===3,next.querySelector("span").textContent=n===2?"Cr\xE9er mon compte":n===3?"Acc\xE9der \xE0 l\u2019espace":"Continuer",live.textContent=n<3?"\xC9tape "+(n+1)+" sur 3":"Inscription termin\xE9e",n===3)document.getElementById("ak-su-recap").textContent=document.getElementById("ak-su-mail").value,panels[3].focus();else if(dir||n<3){var f=panels[n].querySelector("input");f&&document.activeElement!==document.body&&setTimeout(function(){f.focus({preventScroll:!0})},260)}}form.addEventListener("submit",function(e){if(e.preventDefault(),cur!==3){var bad=RULES[cur]();if(bad){form.classList.remove("ak-su-shake"),form.offsetWidth,form.classList.add("ak-su-shake"),bad.focus();return}go(cur+1)}}),prev.addEventListener("click",function(){cur>0&&go(cur-1)}),form.addEventListener("animationend",function(){form.classList.remove("ak-su-shake")}),pw.value="Verdane#2026",pw.dispatchEvent(new Event("input"))})();
+</script></body>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-form-signup-steps-p6.txt

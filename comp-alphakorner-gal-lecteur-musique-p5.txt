@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Lecteur musique visualiseur — PARTIE 5/5 (suite directe de comp-alphakorner-gal-lecteur-musique-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+ssed")!=="true")}};root.querySelectorAll("[data-act]").forEach(function(b2){b2.addEventListener("click",function(){acts[b2.dataset.act](b2)})}),root.querySelector(".ak-gmu__like").addEventListener("click",function(){var on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on),this.setAttribute("aria-label",on?"Retirer des favoris":"Ajouter aux favoris")}),seek.addEventListener("input",function(){t=+seek.value,render()}),document.addEventListener("keydown",function(e){e.code==="Space"&&e.target===document.body&&(acts.play(),e.preventDefault())});var lv=bars.map(function(){return .06});function loop(now){var dt=(now-last)/1e3;last=now,playing&&(t+=dt,t>=tracks[cur].d&&(root.querySelector("[data-act=repeat]").getAttribute("aria-pressed")==="true"?t=0:load(cur+1,!0)),render());for(var s=now/1e3,beat=Math.pow(Math.max(0,Math.sin(s*Math.PI*2*2)),8),i2=0;i2<N;i2++){var x=i2/N,env=Math.exp(-x*1.6)*.85+.15,v=playing?(.35+.3*Math.sin(s*(2+x*5)+phase[i2])+.25*Math.sin(s*7.3+i2*.7)+.35*beat*(1-x))*env:.05+.03*Math.sin(s+i2*.4);reduce&&playing&&(v=.3*env+.1),v=Math.max(.05,Math.min(1,v)),lv[i2]+=(v-lv[i2])*(v>lv[i2]?.45:.12),bars[i2].style.transform="scaleY("+lv[i2].toFixed(3)+")"}requestAnimationFrame(loop)}load(0),setPlay(!0),requestAnimationFrame(loop)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

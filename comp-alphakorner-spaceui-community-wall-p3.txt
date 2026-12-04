@@ -1,0 +1,46 @@
+# AK DESIGN — COMPOSANT Mur communautaire — PARTIE 3/5 (suite directe de comp-alphakorner-spaceui-community-wall-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-community-wall-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+owrap;overflow:hidden;text-overflow:ellipsis}.su-wall-overlay{position:fixed;inset:0;background:#00000080;display:none;align-items:center;justify-content:center;z-index:80;padding:20px}.su-wall-overlay.open{display:flex}.su-wall-dialog{background:var(--card);border:1px solid var(--border);border-radius:16px;max-width:400px;width:100%;padding:22px}.su-wall-dialog h3{margin:0 0 4px;font-size:16px}.su-wall-dialog p.sub{margin:0 0 16px;font-size:12.5px;color:var(--muted-foreground)}.su-wall-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.su-wall-field label{font-size:11.5px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.su-wall-field input,.su-wall-field textarea{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:9px;padding:9px 11px;font:14px var(--font);resize:vertical}.su-wall-swatches{display:flex;gap:8px}.su-wall-swatch{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent}.su-wall-swatch.sel{border-color:var(--foreground)}.su-wall-actions{display:flex;gap:10px;margin-top:6px}.su-wall-actions button{flex:1;border:0;border-radius:10px;padding:11px;font:600 13.5px var(--font);cursor:pointer}.su-wall-actions .primary{background:var(--primary);color:var(--primary-foreground)}.su-wall-actions .ghost{background:var(--muted);color:var(--foreground)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Community Wall</h1>
+<p>Port HTML/CSS/JS autonome de <code>block/community-wall.tsx</code> (+ carte de note) — mur communautaire déroulant façon post-it, avatars générés, bouton flottant « Laisser un mot » avec formulaire modal.</p>
+</div>
+<div class="reui-section">
+<h2>Aperçu</h2>
+<p class="reui-section-desc">Le mur se fait glisser (drag) ou défile pour parcourir les notes.</p>
+<div class="reui-panel" style="padding:0;">
+<div class="su-wall">
+<button class="su-wall-fab" id="wall-fab"><span class="dot"></span>Laisser un mot</button>
+<div class="su-wall-viewport" id="wall-viewport">
+<div class="su-wall-canvas" id="wall-canvas"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="su-wall-overlay" id="wall-overlay">
+<div class="su-wall-dialog">
+<h3>Laisser un mot</h3>
+<p class="sub">Partagez un message avec la communauté Alpha Korner.</p>
+<div class="su-wall-field">
+<label>Votre nom</label>
+<input type="text" id="wall-name" placeholder="Ex. Camille">
+</div>
+<div class="su-wall-field">
+<label>Message</label><textarea id="wall-message" rows="3" maxlength="140" placeholder="Un petit mot sympa…"></textarea></div>
+<div class="su-wall-field">
+<label>Couleur du post-it</label>
+<div class="su-wall-swatches" id="wall-swatches"></div>
+</div>
+<div class="su-wall-actions">
+<button class="ghost" id="wall-cancel">Annuler</button>
+<button class="primary" id="wall-submit">Publier</button>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-community-wall-p4.txt

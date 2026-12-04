@@ -1,0 +1,16 @@
+# AK DESIGN — COMPOSANT Bouton Enregistrer animé — PARTIE 3/3 (suite directe de comp-alphakorner-uselayouts-save-button-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="usl-sb-wrap">
+<button type="button" class="usl-sb-btn" id="usl-sb-btn">
+<span id="usl-sb-text"></span>
+</button>
+<div class="usl-sb-badge" id="usl-sb-badge"></div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var btn=document.getElementById("usl-sb-btn"),textEl=document.getElementById("usl-sb-text"),badge=document.getElementById("usl-sb-badge"),status="idle",LABELS={idle:"Enregistrer",loading:"Enregistrement",success:"Enregistr\xE9"};function renderText(text){textEl.innerHTML="",text.split("").forEach(function(ch,i){var span=document.createElement("span");span.className="usl-sb-char",span.style.opacity="0",span.style.transform="scale(0)",span.style.filter="blur(4px)",span.textContent=ch===" "?"\xA0":ch,textEl.appendChild(span),setTimeout(function(){span.style.opacity="1",span.style.transform="scale(1)",span.style.filter="blur(0)"},10+i*12)})}function renderBadge(){if(status==="idle"){badge.classList.remove("is-visible","is-success"),badge.innerHTML="";return}badge.classList.add("is-visible"),badge.classList.toggle("is-success",status==="success"),status==="loading"?badge.innerHTML='<div class="usl-sb-spinner"></div>':status==="success"&&(badge.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>')}function setStatus(s){status=s,btn.classList.toggle("is-busy",s!=="idle"),btn.disabled=s!=="idle",renderText(LABELS[s]),renderBadge()}btn.addEventListener("click",function(){status==="idle"&&(setStatus("loading"),setTimeout(function(){setStatus("success"),setTimeout(function(){setStatus("idle")},2e3)},2500))}),setStatus("idle")})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

@@ -1,0 +1,15 @@
+# AK DESIGN — COMPOSANT Ciel et nuages animés — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-cloud-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<select id="cl-speed"><option value="0.4">lente</option><option value="1" selected>normale</option><option value="2.2">rapide</option></select>
+</div>
+</div>
+<div class="reui-panel" style="padding:0;">
+<div class="su-cloud-wrap"><canvas id="cl-canvas"></canvas></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var canvas=document.getElementById("cl-canvas"),ctx=canvas.getContext("2d"),skySel=document.getElementById("cl-sky"),speedSel=document.getElementById("cl-speed"),reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function resize(){var r=canvas.parentElement.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr),canvas.height=Math.round(r.height*dpr)}resize(),window.addEventListener("resize",resize);var mouseX=.5,mouseY=.5,easeX=.5,easeY=.5;canvas.addEventListener("pointermove",function(e){var r=canvas.getBoundingClientRect();mouseX=(e.clientX-r.left)/Math.max(r.width,1),mouseY=(e.clientY-r.top)/Math.max(r.height,1)});function seededBlobs(n,seed){var arr=[],s=seed;function rand(){return s=(s*9301+49297)%233280,s/233280}for(var i=0;i<n;i++)arr.push({x:rand(),y:.15+rand()*.5,r:.09+rand()*.16,speed:.05+rand()*.12,phase:rand()*100});return arr}var layerFar=seededBlobs(6,11),layerNear=seededBlobs(4,42),start=performance.now();function frame(now){requestAnimationFrame(frame);var w=canvas.width,h=canvas.height;if(!w||!h)return;var speed=parseFloat(speedSel.value),t=reduced?0:(now-start)/1e3*speed;easeX+=(mouseX-easeX)*.05,easeY+=(mouseY-easeY)*.05;var sky=skySel.value,grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,sky),grad.addColorStop(1,"#eaf3fa"),ctx.fillStyle=grad,ctx.fillRect(0,0,w,h);var sunX=w*(.75+(easeX-.5)*.08),sunY=h*(.22+(easeY-.5)*.06),sunR=Math.min(w,h)*.16,sunGrad=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,sunR*2.2);sunGrad.addColorStop(0,"rgba(255,220,150,0.9)"),sunGrad.addColorStop(.4,"rgba(255,190,110,0.35)"),sunGrad.addColorStop(1,"rgba(255,190,110,0)"),ctx.fillStyle=sunGrad,ctx.beginPath(),ctx.arc(sunX,sunY,sunR*2.2,0,Math.PI*2),ctx.fill();function drawLayer(blobs,parallax,opacity,scale){blobs.forEach(function(b){var drift=t*b.speed*.06%1.4-.2,x=(b.x+drift)%1.2*w-(easeX-.5)*w*parallax,y=b.y*h+(easeY-.5)*h*parallax*.4,r=b.r*Math.min(w,h)*scale,g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba(255,255,255,"+.9*opacity+")"),g.addColorStop(.55,"rgba(230,238,245,"+.55*opacity+")"),g.addColorStop(1,"rgba(200,210,225,0)"),ctx.fillStyle=g,ctx.beginPath(),ctx.ellipse(x,y,r*1.5,r*.7,0,0,Math.PI*2),ctx.fill()})}drawLayer(layerFar,.03,.55,1.1),drawLayer(layerNear,.08,.9,1.5)}requestAnimationFrame(frame)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

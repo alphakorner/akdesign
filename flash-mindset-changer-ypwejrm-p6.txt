@@ -1,146 +1,85 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 6/15 (suite directe de flash-mindset-changer-ypwejrm-p5.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 6/34 (suite directe de flash-mindset-changer-ypwejrm-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-        const MoonIcon = ({c="w-5 h-5"}) => <svg aria-hidden="true" className={c} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg>;
+        .order-btn.animate .truck:after { animation: door2 2.4s ease forwards 0.6s; }
+        .order-btn.animate .truck .light:before, .order-btn.animate .truck .light:after { animation: light 10s ease forwards; }
+        .order-btn.animate .box { animation: box 10s ease forwards; }
+        .order-btn.animate .lines { animation: lines 10s ease forwards; }
+        @keyframes truck { 10%, 30% { transform: translateX(-164px); } 40% { transform: translateX(-104px); } 60% { transform: translateX(-224px); } 75%, 100% { transform: translateX(24px); } }
+        @keyframes lines { 0%, 30% { opacity: 0; transform: scaleY(0.7) translateX(0); } 35%, 65% { opacity: 1; } 70% { opacity: 0; } 100% { transform: scaleY(0.7) translateX(-400px); } }
+        @keyframes light { 0%, 30% { opacity: 0; transform: perspective(2px) rotateY(-15deg) scaleX(0.88); } 40%, 100% { opacity: 1; transform: perspective(2px) rotateY(-15deg) scaleX(0.94); } }
+        @keyframes door1 { 30%, 50% { transform: rotate(32deg); } }
+        @keyframes door2 { 30%, 50% { transform: rotate(-32deg); } }
+        @keyframes box { 8%, 10% { transform: translateX(40px); opacity: 1; } 25% { transform: translateX(112px); opacity: 1; } 26% { transform: translateX(112px); opacity: 0; } 27%, 100% { transform: translateX(0px); opacity: 0; } }
+    </style>
+    
+    <!-- FIREBASE IMPORTMAP -->
+    
+</head>
+<body>
+    <div id="root"></div>
 
-        const Toast = ({ message, type, onClose }) => {
-            useEffect(() => { const timer = setTimeout(onClose, 3000); return () => clearTimeout(timer); }, [onClose]);
-            return (
-                <div role="alert" className={`fixed bottom-5 right-5 ${type === 'success' ? 'bg-green-500' : 'bg-red-500'} text-white py-2 px-4 rounded-md shadow-lg z-50`}>
-                    {message}
-                </div>
-            );
-        };
+    
+</body>
+</html>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+tailwind.config = {
+          darkMode: 'class',
+          theme: {
+            extend: {
+              fontFamily: {
+                 sans: ['Outfit', 'sans-serif'],
+              }
+            }
+          }
+        }
 
-        const Modal = ({ title, children, onClose }) => (
-            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={onClose}>
-                <div className="bg-white rounded-lg shadow-xl w-full max-w-md" onClick={(e) => e.stopPropagation()}>
-                    <div className="flex justify-between items-center p-4 border-b">
-                        <h3 id="modal-title" className="text-lg font-semibold">{title}</h3>
-                        <button onClick={onClose} aria-label="Close modal"><CloseIcon c="w-5 h-5" /></button>
-                    </div>
-                    {children}
-                </div>
-            </div>
-        );
+{
+          "imports": {
+            "react": "https://esm.sh/react@18.2.0",
+            "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+            "firebase/app": "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js",
+            "firebase/auth": "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js",
+            "firebase/firestore": "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js",
+            "firebase/storage": "https://www.gstatic.com/firebasejs/9.23.0/firebase-storage.js"
+          }
+        }
 
-        // Updated for Firebase compatibility
-        const UpdateProfileModal = ({ user, onClose, onSave, showToast }) => {
-            const [name, setName] = useState(user.name);
-            const [profilePicture, setProfilePicture] = useState(user.profilePicture);
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+        import ReactDOM from 'react-dom/client';
+        
+        // --- FIREBASE CONFIGURATION & INITIALIZATION ---
+        import { initializeApp } from "firebase/app";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, updatePassword as updateFirebasePassword, deleteUser } from "firebase/auth";
+        import { getFirestore, collection, getDocs, doc, setDoc, addDoc, updateDoc, getDoc, serverTimestamp } from "firebase/firestore";
 
-            const handleSave = () => { onSave({ name, profilePicture }); onClose(); }; // onSave is now updateUserProfile
-            
-            // Note: Uploading files properly requires Firebase Storage references. 
-            // For this snippet we use a base64 string or keep it as URL text input to be safe for a single file demo.
-            const handleFileChange = (e) => { 
-                const file = e.target.files?.[0]; 
-                if (file) { 
-                    const reader = new FileReader(); 
-                    reader.onloadend = () => setProfilePicture(reader.result); 
-                    reader.readAsDataURL(file); 
-                } 
-            };
+        // IMPORTANT: Replace this with your own Firebase Config from the console
+        const firebaseConfig = {
+  apiKey: "AIzaSyCThUyIhJRvFavNeuoiAi0mELb2-fKohSE",
+  authDomain: "quicke-commerce.firebaseapp.com",
+  databaseURL: "https://quicke-commerce-default-rtdb.firebaseio.com",
+  projectId: "quicke-commerce",
+  storageBucket: "quicke-commerce.firebasestorage.app",
+  messagingSenderId: "458373799389",
+  appId: "1:458373799389:web:eccdaa1c9f130a8b24aa34"
+};
 
-            return (
-                <Modal title="Update profile" onClose={onClose}>
-                    <div className="p-6 space-y-4">
-                        <div className="flex flex-col items-center gap-4">
-                            <ProfileIcon c="w-24 h-24" src={profilePicture} />
-                            <input type="file" aria-label="Upload profile picture" accept="image/*" onChange={handleFileChange} className="text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100" />
-                        </div>
-                        <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Full Name" aria-label="Full Name" className="w-full p-2 border rounded" />
-                        <button onClick={handleSave} className="w-full py-2 bg-orange-600 text-white rounded">Save Changes</button>
-                    </div>
-                </Modal>
-            );
-        };
 
-        const UpdatePasswordModal = ({ onClose, showToast }) => {
-            const [showPasswords, setShowPasswords] = useState(false);
-            const handleSave = () => { showToast('Password updated successfully! (Function not connected for demo)'); onClose(); };
-            return (
-                <Modal title="Update password" onClose={onClose}>
-                    <div className="p-6 space-y-4">
-                        <input type={showPasswords ? 'text' : 'password'} placeholder="New password" aria-label="New password" className="w-full p-2 border rounded" />
-                        <input type={showPasswords ? 'text' : 'password'} placeholder="Confirm new password" aria-label="Confirm new password" className="w-full p-2 border rounded" />
-                        <div className="flex items-center">
-                            <input type="checkbox" id="showpass" checked={showPasswords} onChange={(e) => setShowPasswords(e.target.checked)} className="h-4 w-4 rounded" />
-                            <label htmlFor="showpass" className="ml-2 text-sm text-gray-600">Show passwords</label>
-                        </div>
-                        <button onClick={handleSave} className="w-full py-2 bg-orange-600 text-white rounded">Update Password</button>
-                    </div>
-                </Modal>
-            );
-        };
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
 
-        const DeleteAccountModal = ({ onClose, onDelete }) => {
-            const [confirmation, setConfirmation] = useState('');
-            const requiredText = 'delete my account';
-            const isConfirmed = confirmation === requiredText;
-
-            return (
-                <Modal title="Delete Account" onClose={onClose}>
-                    <div className="p-6">
-                        <div className="bg-red-50 text-red-700 p-4 rounded-md text-sm mb-6">
-                            Warning: This action is permanent.
-                        </div>
-                        
-                        <div className="mb-6">
-                            <label className="block text-sm text-gray-700 mb-2">
-                                Type <span className="font-bold select-all">{requiredText}</span> to confirm:
-                            </label>
-                            <input type="text" value={confirmation} onChange={(e) => setConfirmation(e.target.value)} placeholder={requiredText} className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-red-500 outline-none" />
-                        </div>
-
-                        <div className="flex justify-end gap-4">
-                            <button onClick={onClose} className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-md font-medium transition-colors">Cancel</button>
-                            <button onClick={onDelete} disabled={!isConfirmed} className={`px-4 py-2 text-white rounded-md font-medium transition-colors ${isConfirmed ? 'bg-red-600 hover:bg-red-700' : 'bg-red-300 cursor-not-allowed'}`}>Delete Account</button>
-                        </div>
-                    </div>
-                </Modal>
-            );
-        };
-
-        // ... [SlideButton and OrderButton CSS/Code components remain unchanged]
-        const SlideButton = ({ onClick, initialLabel = 'Slide to Buy', successLabel = 'Order Successful' }) => {
-            const buttonRef = useRef(null);
-            const swipeBtnRef = useRef(null);
-            const [isDragging, setIsDragging] = useState(false);
-            const dragStartX = useRef(0);
-            const [swiped, setSwiped] = useState(false);
-
-            useEffect(() => {
-                if (!isDragging) return;
-                const handleMouseMove = (e) => processMove(e.clientX);
-                const handleTouchMove = (e) => processMove(e.touches[0].clientX);
-                const processMove = (clientX) => {
-                    if (!buttonRef.current || !swipeBtnRef.current) return;
-                    const button = buttonRef.current;
-                    const swipeBtn = swipeBtnRef.current;
-                    const paddingInline = 5; 
-                    const minX = 0;
-                    const maxX = button.offsetWidth - swipeBtn.offsetWidth - (paddingInline * 2);
-                    const dx = Math.min(Math.max(clientX - dragStartX.current, minX), maxX);
-                    button.style.setProperty("--swiped-blur", (dx / maxX).toString());
-                    swipeBtn.style.transform = `translateX(${dx}px)`;
-                };
-                const handleUp = (e) => {
-                    setIsDragging(false);
-                    if (!buttonRef.current || !swipeBtnRef.current) return;
-                    const button = buttonRef.current;
-                    const swipeBtn = swipeBtnRef.current;
-                    const paddingInline = 5;
-                    const maxX = button.offsetWidth - swipeBtn.offsetWidth - (paddingInline * 2);
-                    const transform = window.getComputedStyle(swipeBtn).transform;
-                    const matrix = new DOMMatrix(transform);
-                    const currentX = matrix.m41;
-
-                    if (currentX >= maxX - 5) {
-                        swipeBtn.style.transition = 'transform 0.3s ease';
-                        swipeBtn.style.transform = `translateX(${maxX}px)`;
-                        button.style.setProperty("--swiped", "1");
-                        setSwiped(true);
+        // --- UTILS ---
+        const getDeviceDetails = () => {
+            const ua = navigator.userAgent;
+            let os = "Unknown OS";
+            if (ua.indexOf("Win") !== -1) os = "Windows";
+            if (ua.indexOf("Mac") !== -1) os = "macOS";
+            if (ua.indexOf("Linux") !== -1) os = "Linux";
+            if (ua.indexOf("Android") !== -1) os = "Android";
+            if (ua.indexOf("like Mac") !== -1) os = "iOS";
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p7.txt

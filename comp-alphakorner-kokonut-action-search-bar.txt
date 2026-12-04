@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Barre de recherche à actions — PARTIE 1/2
+# AK DESIGN — COMPOSANT Barre de recherche à actions — PARTIE 1/5
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-action-search-bar-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,34 +21,5 @@ Je veux un composant de barre de recherche à actions autonome (HTML/CSS/JS vani
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Action Search Bar — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:32px 20px 60px}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kok-wrap{max-width:420px;margin:0 auto;position:relative}.kok-label{font-size:12px;font-weight:500;color:var(--muted-foreground);margin:0 0 6px;display:block}.kok-field-wrap{position:relative}.kok-input{width:100%;height:38px;border-radius:10px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font-family:var(--font);font-size:13.5px;padding:0 36px 0 14px;outline:none;transition:border-color .15s,box-shadow .15s}.kok-input:focus{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 20%,transparent)}.kok-icon-slot{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted-foreground)}.kok-icon-slot svg{width:100%;height:100%;display:block}.kok-icon-slot .kok-icon-anim{position:absolute;inset:0;transition:opacity .2s,transform .2s}.kok-results{margin-top:6px;border:1px solid var(--border);border-radius:10px;background:var(--card);box-shadow:0 8px 24px #00000014;overflow:hidden;max-height:0;opacity:0;transform:translateY(-4px);transition:max-height .35s ease,opacity .25s ease,transform .25s ease}.kok-results.kok-open{max-height:340px;opacity:1;transform:translateY(0)}.kok-results ul{list-style:none;margin:0;padding:6px;max-height:250px;overflow-y:auto}.kok-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:background .12s}.kok-item:hover,.kok-item.kok-active{background:var(--muted)}.kok-item-left{display:flex;align-items:center;gap:9px;min-width:0}.kok-item-icon{width:16px;height:16px;flex-shrink:0}.kok-item-icon svg{width:100%;height:100%}.kok-item-label{font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kok-item-desc{font-size:11.5px;color:var(--muted-foreground);white-space:nowrap}.kok-item-right{display:flex;align-items:center;gap:8px;flex-shrink:0}.kok-item-right span{font-size:11px;color:var(--muted-foreground)}.kok-results-footer{display:flex;justify-content:space-between;padding:8px 12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted-foreground)}.kok-empty{padding:20px 12px;text-align:center;font-size:12.5px;color:var(--muted-foreground)}.kok-selected{margin-top:14px;font-size:12.5px;color:var(--muted-foreground);text-align:center;min-height:16px}.kok-selected b{color:var(--foreground)}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Action Search Bar</h1>
-<p>Port HTML/CSS/JS autonome de <code>action-search-bar.tsx</code> — barre de recherche avec liste de résultats/actions filtrée en direct, icônes par type, navigation clavier (flèches + Entrée) et fermeture à Échap.</p>
-</div>
-<div class="reui-section">
-<h2>Démonstration</h2>
-<p class="reui-section-desc">Cliquez dans le champ pour ouvrir les résultats, tapez pour filtrer, utilisez ↑/↓ puis Entrée pour sélectionner, Échap pour fermer.</p>
-<div class="reui-panel">
-<div class="kok-wrap">
-<label class="kok-label" for="kok-search">Rechercher une commande</label>
-<div class="kok-field-wrap">
-<input type="text" id="kok-search" class="kok-input" placeholder="Quoi de neuf ?" role="combobox" aria-autocomplete="list" aria-expanded="false" autocomplete="off">
-<div class="kok-icon-slot">
-<div class="kok-icon-anim" id="kok-icon-search" style="opacity:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></div>
-<div class="kok-icon-anim" id="kok-icon-send" style="opacity:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></div>
-</div>
-</div>
-<div class="kok-results" id="kok-results" role="listbox" aria-label="Résultats de recherche">
-<ul id="kok-list"></ul>
-<div class="kok-results-footer"><span>Appuyez sur ⌘K pour ouvrir les commandes</span><span>Échap pour annuler</span></div>
-</div>
-<div class="kok-selected" id="kok-selected"></div>
-</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-action-search-bar-p2.txt

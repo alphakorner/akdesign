@@ -1,123 +1,72 @@
-# AK DESIGN — SITE FLASH Work Smarter — AI Landing — PARTIE 3/3 (suite directe de flash-mindset-changer-ypgvwgr-p2.txt)
+# AK DESIGN — SITE FLASH Work Smarter — AI Landing — PARTIE 3/7 (suite directe de flash-mindset-changer-ypgvwgr-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypgvwgr-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                                                <Circle className="w-5 h-5"/> Define Objectives
-                                            </li>
-                                            <li className="flex items-center gap-3 text-sm text-gray-400">
-                                                <Circle className="w-5 h-5"/> Invite Team
-                                            </li>
-                                            <li className="flex items-center gap-3 text-sm text-gray-400">
-                                                <Circle className="w-5 h-5"/> Start Analysis
-                                            </li>
-                                        </ul>
-                                    </>
-                                )}
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        );
+        const Circle = ({ className, fill="none" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+        );
+        const GridDots = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none" className={className}>
+                <rect x="3" y="3" width="6" height="6" rx="1"></rect>
+                <rect x="15" y="3" width="6" height="6" rx="1"></rect>
+                <rect x="15" y="15" width="6" height="6" rx="1"></rect>
+                <rect x="3" y="15" width="6" height="6" rx="1"></rect>
+            </svg>
+        );
+        const MoreHorizontal = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none" className={className}>
+                <circle cx="12" cy="12" r="2"></circle>
+                <circle cx="19" cy="12" r="2"></circle>
+                <circle cx="5" cy="12" r="2"></circle>
+            </svg>
+        );
 
-                                {activeTab === 'train' && (
-                                    <>
-                                        <h3 className="font-semibold text-lg text-black mb-4">AI Model Training</h3>
-                                        <div className="w-full bg-gray-100 rounded-full h-2 mb-2">
-                                            <div className="bg-orange-500 h-2 rounded-full" style={{ width: '67%' }}></div>
-                                        </div>
-                                        <div className="text-sm text-gray-500 mb-6">Training in progress... (67%)</div>
-                                        <div className="grid grid-cols-2 gap-4 text-sm">
-                                            <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-                                                <div className="text-gray-500 text-xs mb-1">Epochs</div>
-                                                <div className="font-semibold text-black">42 / 100</div>
-                                            </div>
-                                            <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-                                                <div className="text-gray-500 text-xs mb-1">Loss</div>
-                                                <div className="font-semibold text-black">0.014</div>
-                                            </div>
-                                            <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-                                                <div className="text-gray-500 text-xs mb-1">Accuracy</div>
-                                                <div className="font-semibold text-green-600">98.4%</div>
-                                            </div>
-                                            <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
-                                                <div className="text-gray-500 text-xs mb-1">Time Left</div>
-                                                <div className="font-semibold text-black">12m</div>
-                                            </div>
-                                        </div>
-                                    </>
-                                )}
+        const App = () => {
+            const tabs = [
+                { id: 'analyse', label: 'Analyse', icon: BarChart3 },
+                { id: 'train', label: 'Train', icon: BookOpen },
+                { id: 'testing', label: 'Testing', icon: Users },
+                { id: 'deploy', label: 'Deploy', icon: Rocket }
+            ];
 
-                                {activeTab === 'testing' && (
-                                    <>
-                                        <h3 className="font-semibold text-lg text-black mb-4">Test Suite Results</h3>
-                                        <div className="bg-green-50 text-green-700 p-3 rounded-lg mb-6 flex items-center gap-3 border border-green-100">
-                                            <CheckCircle className="w-6 h-6 text-green-600"/> 
-                                            <span className="font-medium text-sm">127 / 127 Tests Passed</span>
-                                        </div>
-                                        <ul className="space-y-4">
-                                            <li className="flex items-center justify-between text-sm">
-                                                <span className="text-gray-700 font-medium">Data ingestion</span>
-                                                <Check className="w-4 h-4 text-green-600"/>
-                                            </li>
-                                            <li className="flex items-center justify-between text-sm">
-                                                <span className="text-gray-700 font-medium">NLP Processing</span>
-                                                <Check className="w-4 h-4 text-green-600"/>
-                                            </li>
-                                            <li className="flex items-center justify-between text-sm">
-                                                <span className="text-gray-700 font-medium">Output generation</span>
-                                                <Check className="w-4 h-4 text-green-600"/>
-                                            </li>
-                                        </ul>
-                                    </>
-                                )}
+            const [activeTab, setActiveTab] = useState('analyse');
 
-                                {activeTab === 'deploy' && (
-                                    <>
-                                        <h3 className="font-semibold text-lg text-black mb-4">Deploy to Production</h3>
-                                        <ul className="space-y-3 mb-6">
-                                            <li className="flex items-center gap-3 text-sm font-medium text-gray-700">
-                                                <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center"><Check className="w-3 h-3 text-green-600"/></div> Environment ready
-                                            </li>
-                                            <li className="flex items-center gap-3 text-sm font-medium text-gray-700">
-                                                <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center"><Check className="w-3 h-3 text-green-600"/></div> Code merged
-                                            </li>
-                                            <li className="flex items-center gap-3 text-sm font-medium text-gray-700">
-                                                <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center"><Check className="w-3 h-3 text-green-600"/></div> Tests passed
-                                            </li>
-                                            <li className="flex items-center gap-3 text-sm font-medium text-gray-700">
-                                                <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center"><Check className="w-3 h-3 text-green-600"/></div> Approval received
-                                            </li>
-                                        </ul>
-                                        <button className="bg-black text-white w-full py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 transition-colors">
-                                            Deploy Now
-                                        </button>
-                                    </>
-                                )}
-                            </div>
+            useEffect(() => {
+                const interval = setInterval(() => {
+                    setActiveTab(current => {
+                        const idx = tabs.findIndex(t => t.id === current);
+                        return tabs[(idx + 1) % tabs.length].id;
+                    });
+                }, 4000);
+                return () => clearInterval(interval);
+            }, []);
+
+            return (
+                <div className="bg-white min-h-screen">
+                    {/* NAVIGATION */}
+                    <nav className="px-6 py-4 flex items-center justify-between max-w-7xl mx-auto animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.1s' }}>
+                        <div className="flex items-center gap-2">
+                            <Star className="w-5 h-5 fill-black" fill="currentColor" />
+                            <span className="text-lg font-semibold text-black">Stellar.ai</span>
                         </div>
-
-                        {/* Company Logos */}
-                        <div className="mt-24 flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-60 grayscale animate-fade-in-up" style={{ opacity: 0, animationDelay: '0.8s' }}>
-                            <div className="font-bold text-xl tracking-tighter">INTERSCOPE</div>
-                            <div className="flex items-center gap-1 font-bold text-xl tracking-tight">
-                                <Circle className="fill-current w-5 h-5" fill="currentColor"/> SPOTIFY
-                            </div>
-                            <div className="flex items-center gap-2 font-semibold text-lg">
-                                <GridDots className="w-6 h-6"/> Nexera
-                            </div>
-                            <div className="font-serif italic font-bold text-2xl">M3</div>
-                            <div className="flex items-center gap-2">
-                                <div className="w-8 h-8 rounded-full border-[3px] border-black flex items-center justify-center font-bold text-[10px]">LC</div>
-                                <span className="font-semibold text-sm">LAURA COLE</span>
-                            </div>
-                            <div className="flex items-center gap-1 font-medium text-lg tracking-tight">
-                                <MoreHorizontal className="w-6 h-6"/> vertex
-                            </div>
+                        
+                        <div className="hidden md:flex items-center gap-8">
+                            <button className="flex items-center gap-1 text-sm text-gray-700 hover:text-black transition-colors">
+                                Solutions <ChevronDown className="w-4 h-4" />
+                            </button>
+                            <button className="flex items-center gap-1 text-sm text-gray-700 hover:text-black transition-colors">
+                                For Teams <ChevronDown className="w-4 h-4" />
+                            </button>
+                            <a href="#" className="text-sm text-gray-700 hover:text-black transition-colors">About Us</a>
+                            <a href="#" className="text-sm text-gray-700 hover:text-black transition-colors">Learn Hub</a>
                         </div>
-
-                    </main>
-                </div>
-            );
-        };
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
-</script>
-</body>
-</html>
-===== FIN DU CODE =====
+                        
+                        <div className="flex items-center gap-6">
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypgvwgr-p4.txt

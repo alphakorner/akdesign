@@ -1,0 +1,93 @@
+# AK DESIGN — COMPOSANT Field — PARTIE 4/6 (suite directe de comp-alphakorner-reui-field-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-field-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+nt:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--border)}.reui-fld-sep span{position:relative;margin:0 auto;background:var(--card);padding:0 8px;font-size:11.5px;color:var(--muted-foreground)}
+</style></head>
+<body>
+<div class="reui-page">
+<div class="reui-topbar">
+<div>
+<h1 class="reui-h1">Field</h1>
+<p class="reui-lead">Primitives de formulaire — <code>Field</code>, <code>FieldGroup</code>, <code>FieldSet</code>/<code>FieldLegend</code>, <code>FieldLabel</code>, <code>FieldDescription</code>, <code>FieldError</code>, <code>FieldSeparator</code>. Port fidèle de <code>ui/field.tsx</code>, orientations <code>vertical / horizontal / responsive</code>.</p>
+</div>
+<button class="reui-theme-toggle" id="themeToggle" aria-label="Basculer le thème">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+</button>
+</div>
+<div class="reui-section">
+<p class="reui-section-title">Playground — orientation</p>
+<div class="reui-panel">
+<div class="reui-controls">
+<div class="reui-field-ctl">
+<label>Orientation</label>
+<div class="reui-seg" data-group="orientation">
+<button data-value="vertical" aria-pressed="true">Vertical</button>
+<button data-value="horizontal">Horizontal</button>
+<button data-value="responsive">Responsive</button>
+</div>
+</div>
+<div class="reui-field-ctl">
+<label>État</label>
+<div class="reui-seg" data-group="fstate">
+<button data-value="default" aria-pressed="true">Default</button>
+<button data-value="invalid">Invalide</button>
+</div>
+</div>
+</div>
+<div class="reui-preview">
+<div style="width:100%;max-width:420px;">
+<div class="reui-fld" id="fldPreview" data-orientation="vertical" data-invalid="false">
+<label class="reui-fld-label" for="fldDemoInput">Nom complet</label>
+<div class="reui-fld-content">
+<input class="reui-input" id="fldDemoInput" placeholder="Jeanne Dupont">
+<p class="reui-fld-desc" id="fldDemoDesc">Ce nom apparaîtra sur votre profil public.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<p class="reui-section-title">Compositions notables</p>
+<div class="reui-grid">
+<div class="reui-usecase">
+<div class="reui-usecase-head">Groupe de champs (profil)</div>
+<div class="reui-usecase-body">
+<div class="reui-field-group" style="max-width:280px;">
+<div class="reui-fld" data-orientation="vertical">
+<label class="reui-fld-label">Nom complet <span style="color:var(--destructive);">*</span></label>
+<div class="reui-fld-content">
+<input class="reui-input" placeholder="Entrez votre nom">
+<p class="reui-fld-desc">Affiché sur votre profil public.</p>
+</div>
+</div>
+<div class="reui-fld" data-orientation="vertical">
+<label class="reui-fld-label">Nom d'utilisateur</label>
+<div class="reui-fld-content">
+<input class="reui-input" placeholder="nom.utilisateur">
+<p class="reui-fld-desc" style="color:var(--success);">Ce nom d'utilisateur est disponible.</p>
+</div>
+</div>
+<div class="reui-fld" data-orientation="vertical" data-invalid="true">
+<label class="reui-fld-label">Adresse email</label>
+<div class="reui-fld-content">
+<input class="reui-input" aria-invalid="true" style="border-color:var(--destructive);" value="pas-un-email">
+<p class="reui-fld-error">Merci de saisir une adresse email valide.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-usecase">
+<div class="reui-usecase-head">FieldSet — cases & radios</div>
+<div class="reui-usecase-body">
+<div style="max-width:280px;width:100%;">
+<fieldset class="reui-field-set">
+<legend class="reui-field-legend" data-variant="label">Notifications email</legend>
+<div class="reui-field-group" style="gap:10px;">
+<div class="reui-fld" data-orientation="horizontal">
+<input class="reui-checkbox" type="checkbox" checked style="margin-top:2px;">
+<div class="reui-fld-content">
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-field-p5.txt

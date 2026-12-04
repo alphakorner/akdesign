@@ -1,0 +1,35 @@
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 16/34 (suite directe de flash-mindset-changer-ypwejrm-p15.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p17.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+                        <div className="truck"><div className="back"></div><div className="front"><div className="window"></div></div><div className="light top"></div><div className="light bottom"></div></div>
+                        <div className="lines"></div>
+                    </button>
+                </div>
+            );
+        };
+        // ... [End of button components]
+
+        const HighlightedText = ({ text, highlight }) => {
+            if (!highlight || highlight.trim().length < 2) return <>{text}</>;
+            const parts = text.split(new RegExp(`(${highlight})`, 'gi'));
+            return <span>{parts.map((part, i) => part.toLowerCase() === highlight.toLowerCase() ? <span key={i} className="bg-yellow-200 dark:bg-yellow-600 dark:text-white text-gray-900 rounded px-0.5">{part}</span> : part)}</span>;
+        };
+
+        const ProductCard = ({ product, onProductSelect, onToggleWishlist, wishlist, onQuickView, highlight }) => {
+            const isInWishlist = wishlist.some(item => item.id === product.id);
+            // Defaulting imageUrl to placeholder if missing
+            const imgUrl = product.imageUrl || 'https://via.placeholder.com/300?text=No+Image';
+            
+            return (
+                <div className="bg-white dark:bg-gray-800 group text-left relative flex flex-col h-full rounded-lg transition-colors duration-200">
+                    <div className="relative bg-gray-100 dark:bg-gray-700 p-4 rounded-lg flex items-center justify-center aspect-square overflow-hidden mb-4 group transition-colors duration-200">
+                        <button onClick={() => onProductSelect(product)} className="w-full h-full flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-orange-500 rounded-lg transition-transform duration-300 group-hover:scale-105" aria-label={`View details for ${product.name}`}><img src={imgUrl} alt="" className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal" /></button>
+                        <button onClick={(e) => { e.stopPropagation(); onToggleWishlist(product); }} aria-label={isInWishlist ? "Remove from wishlist" : "Add to wishlist"} className="absolute top-3 right-3 bg-white dark:bg-gray-800 w-8 h-8 rounded-full flex items-center justify-center z-10 shadow-sm hover:shadow-md transition-shadow focus:outline-none focus:ring-2 focus:ring-orange-500"><HeartIcon c="w-4 h-4" f={isInWishlist} /></button>
+                        {onQuickView && (<div className="absolute inset-0 bg-black/5 dark:bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><button onClick={(e) => { e.stopPropagation(); onQuickView(product); }} className="pointer-events-auto bg-white dark:bg-gray-800 text-gray-900 dark:text-white px-4 py-2 rounded-full shadow-lg font-medium text-sm flex items-center gap-2 hover:bg-orange-600 hover:text-white dark:hover:bg-orange-600 transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300 border border-transparent dark:border-gray-700"><SearchIcon c="w-4 h-4" /> Quick View</button></div>)}
+                    </div>
+                    <div>
+                        <button onClick={() => onProductSelect(product)} className="text-left w-full focus:outline-none focus:underline hover:text-orange-600 dark:hover:text-orange-500 transition-colors"><h3 className="text-gray-800 dark:text-white font-medium text-base truncate"><HighlightedText text={product.name} highlight={highlight} /></h3></button>
+                        <div className="flex items-center mt-2" aria-label={`Rating: ${product.rating} out of 5 stars`}>{[...Array(5)].map((_, i) => <React.Fragment key={i}><StarIcon c="w-4 h-4" f={i < Math.round(product.rating)} /></React.Fragment>)}<span className="text-gray-500 dark:text-gray-400 text-sm ml-2">({product.rating})</span></div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p17.txt

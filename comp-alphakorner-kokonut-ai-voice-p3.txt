@@ -1,0 +1,25 @@
+# AK DESIGN — COMPOSANT AI Voice — PARTIE 3/3 (suite directe de comp-alphakorner-kokonut-ai-voice-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<p class="reui-section-desc">Cliquez sur le micro pour démarrer/arrêter l'enregistrement simulé.</p>
+<div class="reui-panel">
+<div class="kok-av">
+<button class="kok-av-btn" type="button" id="kok-av-btn" aria-pressed="false" aria-label="Démarrer l'enregistrement">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/></svg>
+<div class="kok-av-square"></div>
+</button>
+<div class="kok-av-timer" id="kok-av-timer">00:00</div>
+<div class="kok-av-bars" id="kok-av-bars"></div>
+<p class="kok-av-hint" id="kok-av-hint">Cliquez pour parler</p>
+<button class="kok-av-stop" type="button" id="kok-av-stop">
+<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+Arrêter
+</button>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";for(var BAR_COUNT=48,btn=document.getElementById("kok-av-btn"),timerEl=document.getElementById("kok-av-timer"),barsBox=document.getElementById("kok-av-bars"),hint=document.getElementById("kok-av-hint"),stopBtn=document.getElementById("kok-av-stop"),bars=[],i=0;i<BAR_COUNT;i++){var b=document.createElement("div");b.className="kok-av-bar",barsBox.appendChild(b),bars.push(b)}var recording=!1,seconds=0,timeIv=null,barIv=null;function formatTime(s){var m=Math.floor(s/60),r=s%60;return(m<10?"0"+m:m)+":"+(r<10?"0"+r:r)}function animateBars(){bars.forEach(function(b2){recording?b2.style.height=20+Math.random()*80+"%":b2.style.height="4px"})}function start(){recording=!0,seconds=0,btn.classList.add("is-rec"),btn.setAttribute("aria-pressed","true"),btn.setAttribute("aria-label","Arr\xEAter l'enregistrement"),timerEl.classList.add("is-rec"),hint.textContent="\xC9coute en cours...",stopBtn.classList.add("is-visible"),bars.forEach(function(b2){b2.classList.add("is-rec")}),timerEl.textContent=formatTime(seconds),timeIv=setInterval(function(){seconds++,timerEl.textContent=formatTime(seconds)},1e3),barIv=setInterval(animateBars,150)}function stop(){recording=!1,clearInterval(timeIv),clearInterval(barIv),btn.classList.remove("is-rec"),btn.setAttribute("aria-pressed","false"),btn.setAttribute("aria-label","D\xE9marrer l'enregistrement"),timerEl.classList.remove("is-rec"),hint.textContent="Cliquez pour parler",stopBtn.classList.remove("is-visible"),bars.forEach(function(b2){b2.classList.remove("is-rec"),b2.style.height="4px"}),seconds=0,timerEl.textContent=formatTime(0)}btn.addEventListener("click",function(){recording?stop():start()}),stopBtn.addEventListener("click",stop)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

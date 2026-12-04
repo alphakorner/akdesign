@@ -1,0 +1,65 @@
+# AK DESIGN — COMPOSANT Édition en ligne avec validation — PARTIE 3/4 (suite directe de comp-alphakorner-uselayouts-inline-edit-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-inline-edit-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+translate(0);opacity:1}}.usl-hint{margin-top:14px;font-size:12px;color:var(--muted-foreground);text-align:center}.usl-mini-row{display:flex;align-items:center;gap:10px}.usl-mini-label-text{font-size:13px;color:var(--muted-foreground);min-width:70px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Édition en ligne</h1>
+<p>Port HTML/CSS/JS autonome de <code>inline-edit.tsx</code> — champ nom d'utilisateur en lecture seule jusqu'au clic sur le crayon, qui se transforme ensuite en coche de sauvegarde avec un rebond ressort.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Au clic sur le crayon : le champ devient éditable (anneau de focus, texte sélectionné), le bouton bascule en coche primaire avec une transition de type ressort (<code>cubic-bezier(.34,1.56,.64,1)</code>). Au clic sur la coche (ou Entrée) : retour en lecture seule.</p>
+<div class="reui-panel">
+<div class="usl-stage">
+<div class="usl-field" id="usl-field">
+<input id="usl-input" type="text" value="this.urvish" readonly>
+<button class="usl-field-btn" id="usl-btn" type="button" aria-label="Modifier le nom d'utilisateur">
+<svg id="usl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z"/></svg>
+</button>
+</div>
+</div>
+<p class="usl-hint">Astuce : Entrée valide, Échap annule et restaure la valeur précédente.</p>
+</div>
+</div>
+<div class="reui-section">
+<h2>Variantes d'état</h2>
+<div class="reui-grid-3">
+<div class="reui-panel">
+<div class="reui-mini-label">Lecture seule (repos)</div>
+<div class="usl-mini-row">
+<div class="usl-field" style="pointer-events:none;">
+<input value="jane.doe" readonly style="width:140px;">
+<button class="usl-field-btn" type="button" tabindex="-1">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z"/></svg>
+</button>
+</div>
+</div>
+</div>
+<div class="reui-panel">
+<div class="reui-mini-label">En édition (focus)</div>
+<div class="usl-mini-row">
+<div class="usl-field is-editing" style="pointer-events:none;">
+<input value="jane.doe" style="width:140px;color:var(--foreground);">
+<button class="usl-field-btn usl-save" type="button" tabindex="-1">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+</button>
+</div>
+</div>
+</div>
+<div class="reui-panel">
+<div class="reui-mini-label">Champ pilule pleine largeur</div>
+<div class="usl-field" style="width:100%;pointer-events:none;">
+<input value="mon-pseudo-tres-long" style="width:100%;">
+<button class="usl-field-btn" type="button" tabindex="-1">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z"/></svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-inline-edit-p4.txt

@@ -1,0 +1,176 @@
+# AK DESIGN — COMPOSANT Terminal animé — PARTIE 6/9 (suite directe de comp-aceternity-terminal-demo-p5.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-terminal-demo-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+      readyRef.current = false;
+      bufferRef.current = null;
+      ctxRef.current = null;
+      if (context) void context.close().catch(() => {});
+    };
+  }, [enabled]);
+
+  const playSound = (sound: [number, number] | undefined) => {
+    if (!readyRef.current || !ctxRef.current || !bufferRef.current || !sound)
+      return;
+    if (ctxRef.current.state === "suspended") ctxRef.current.resume();
+    const src = ctxRef.current.createBufferSource();
+    src.buffer = bufferRef.current;
+    src.connect(ctxRef.current.destination);
+    src.start(0, sound[0] / 1000, sound[1] / 1000);
+  };
+
+  const down = (key: string) =>
+    playSound(KEY_SOUNDS_DOWN[key.toUpperCase()] || KEY_SOUNDS_DOWN[key]);
+  const up = (key: string) =>
+    playSound(KEY_SOUNDS_UP[key.toUpperCase()] || KEY_SOUNDS_UP[key]);
+
+  return { down, up };
+}
+
+function useInView(ref: React.RefObject<HTMLElement | null>, once = true) {
+  const [inView, setInView] = useState(false);
+  const triggered = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || (once && triggered.current)) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !triggered.current) {
+          setInView(true);
+          if (once) {
+            triggered.current = true;
+            observer.disconnect();
+          }
+        }
+      },
+      { threshold: 0.1 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref, once]);
+
+  return inView;
+}
+
+type TokenType =
+  | "command"
+  | "flag"
+  | "string"
+  | "number"
+  | "operator"
+  | "path"
+  | "variable"
+  | "comment"
+  | "default";
+
+interface Token {
+  type: TokenType;
+  value: string;
+}
+
+function tokenizeBash(text: string): Token[] {
+  const tokens: Token[] = [];
+  const words = text.split(/(\s+)/);
+
+  let isFirstWord = true;
+
+  for (const word of words) {
+    if (/^\s+$/.test(word)) {
+      tokens.push({ type: "default", value: word });
+      continue;
+    }
+
+    if (word.startsWith("#")) {
+      tokens.push({ type: "comment", value: word });
+      continue;
+    }
+
+    if (word.startsWith("$")) {
+      tokens.push({ type: "variable", value: word });
+      isFirstWord = false;
+      continue;
+    }
+
+    if (word.startsWith("--") || word.startsWith("-")) {
+      tokens.push({ type: "flag", value: word });
+      isFirstWord = false;
+      continue;
+    }
+
+    if (/^["'].*["']$/.test(word)) {
+      tokens.push({ type: "string", value: word });
+      isFirstWord = false;
+      continue;
+    }
+
+    if (/^\d+$/.test(word)) {
+      tokens.push({ type: "number", value: word });
+      isFirstWord = false;
+      continue;
+    }
+
+    if (/^[|>&<]+$/.test(word)) {
+      tokens.push({ type: "operator", value: word });
+      isFirstWord = true;
+      continue;
+    }
+
+    if (word.includes("/") || word.startsWith(".") || word.startsWith("~")) {
+      tokens.push({ type: "path", value: word });
+      isFirstWord = false;
+      continue;
+    }
+
+    if (isFirstWord) {
+      tokens.push({ type: "command", value: word });
+      isFirstWord = false;
+      continue;
+    }
+
+    tokens.push({ type: "default", value: word });
+  }
+
+  return tokens;
+}
+
+const tokenColors: Record<TokenType, string> = {
+  command: "text-emerald-400",
+  flag: "text-sky-400",
+  string: "text-amber-300",
+  number: "text-purple-400",
+  operator: "text-red-400",
+  path: "text-cyan-300",
+  variable: "text-pink-400",
+  comment: "text-neutral-500",
+  default: "text-neutral-300",
+};
+
+function SyntaxHighlightedText({ text }: { text: string }) {
+  const tokens = tokenizeBash(text);
+
+  return (
+    <>
+      {tokens.map((token, i) => (
+        <span key={i} className={tokenColors[token.type]}>
+          {token.value}
+        </span>
+      ))}
+    </>
+  );
+}
+
+interface TerminalLine {
+  type: "command" | "output";
+  content: string;
+}
+
+interface TerminalProps {
+  commands: string[];
+  outputs?: Record<number, string[]>;
+  username?: string;
+  className?: string;
+  typingSpeed?: number;
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-terminal-demo-p7.txt

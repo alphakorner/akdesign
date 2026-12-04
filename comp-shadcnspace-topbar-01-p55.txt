@@ -1,0 +1,43 @@
+# AK DESIGN — COMPOSANT Barre de Navigation Simple — PARTIE 55/91 (suite directe de comp-shadcnspace-topbar-01-p54.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-shadcnspace-topbar-01-p56.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+t.body),left=cs[gapMode==="padding"?"paddingLeft":"marginLeft"],top=cs[gapMode==="padding"?"paddingTop":"marginTop"],right=cs[gapMode==="padding"?"paddingRight":"marginRight"];return[parse(left),parse(top),parse(right)]},getGapWidth=function(gapMode){if(gapMode===void 0&&(gapMode="margin"),typeof window>"u")return zeroGap;var offsets=getOffset(gapMode),documentWidth=document.documentElement.clientWidth,windowWidth=window.innerWidth;return{left:offsets[0],top:offsets[1],right:offsets[2],gap:Math.max(0,windowWidth-documentWidth+offsets[2]-offsets[0])}},Style=styleSingleton(),lockAttribute="data-scroll-locked",getStyles=function(_a,allowRelative,gapMode,important){var left=_a.left,top=_a.top,right=_a.right,gap=_a.gap;return gapMode===void 0&&(gapMode="margin"),`
+  .`.concat(noScrollbarsClassName,` {
+   overflow: hidden `).concat(important,`;
+   padding-right: `).concat(gap,"px ").concat(important,`;
+  }
+  body[`).concat(lockAttribute,`] {
+    overflow: hidden `).concat(important,`;
+    overscroll-behavior: contain;
+    `).concat([allowRelative&&"position: relative ".concat(important,";"),gapMode==="margin"&&`
+    padding-left: `.concat(left,`px;
+    padding-top: `).concat(top,`px;
+    padding-right: `).concat(right,`px;
+    margin-left:0;
+    margin-top:0;
+    margin-right: `).concat(gap,"px ").concat(important,`;
+    `),gapMode==="padding"&&"padding-right: ".concat(gap,"px ").concat(important,";")].filter(Boolean).join(""),`
+  }
+  
+  .`).concat(zeroRightClassName,` {
+    right: `).concat(gap,"px ").concat(important,`;
+  }
+  
+  .`).concat(fullWidthClassName,` {
+    margin-right: `).concat(gap,"px ").concat(important,`;
+  }
+  
+  .`).concat(zeroRightClassName," .").concat(zeroRightClassName,` {
+    right: 0 `).concat(important,`;
+  }
+  
+  .`).concat(fullWidthClassName," .").concat(fullWidthClassName,` {
+    margin-right: 0 `).concat(important,`;
+  }
+  
+  body[`).concat(lockAttribute,`] {
+    `).concat(removedBarSizeVariable,": ").concat(gap,`px;
+  }
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-shadcnspace-topbar-01-p56.txt

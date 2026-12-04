@@ -1,0 +1,122 @@
+# AK DESIGN — COMPOSANT Badge avec pile d'images — PARTIE 5/7 (suite directe de comp-aceternity-images-badge-demo-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-images-badge-demo-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+const createGlobe = (window.__shims && window.__shims.createGlobe) || null;
+const createNoise3D = (window.__shims && window.__shims.createNoise3D) || null;
+const DottedMap = (window.__shims && window.__shims.DottedMap) || null;
+const THREE = (window.__shims && window.__shims.THREE) || null;
+const useDropzone = window.__useDropzoneShim || function() { return { getRootProps: () => ({}), getInputProps: () => ({}), isDragActive: false }; };
+const useTheme = function() { return { theme: "dark", setTheme: function(){} }; };
+
+
+
+// ---- ui/images-badge ----
+
+
+interface ImagesBadgeProps {
+  text: string;
+  images: string[];
+  className?: string;
+  /** Optional link URL */
+  href?: string;
+  /** Link target attribute (e.g., "_blank" for new tab) */
+  target?: string;
+  /** Folder dimensions { width, height } in pixels */
+  folderSize?: { width: number; height: number };
+  /** Image dimensions when teased (peeking) { width, height } in pixels */
+  teaserImageSize?: { width: number; height: number };
+  /** Image dimensions when hovered { width, height } in pixels */
+  hoverImageSize?: { width: number; height: number };
+  /** How far images translate up on hover in pixels */
+  hoverTranslateY?: number;
+  /** How far images spread horizontally on hover in pixels */
+  hoverSpread?: number;
+  /** Rotation angle for fanned images on hover in degrees */
+  hoverRotation?: number;
+}
+
+function ImagesBadge({
+  text,
+  images,
+  className,
+  href,
+  target,
+  folderSize = { width: 32, height: 24 },
+  teaserImageSize = { width: 20, height: 14 },
+  hoverImageSize = { width: 48, height: 32 },
+  hoverTranslateY = -35,
+  hoverSpread = 20,
+  hoverRotation = 15,
+}: ImagesBadgeProps) {
+  const [isHovered, setIsHovered] = useState(false);
+
+  // Limit to max 3 images
+  const displayImages = images.slice(0, 3);
+
+  // Calculate folder tab dimensions proportionally
+  const tabWidth = folderSize.width * 0.375;
+  const tabHeight = folderSize.height * 0.25;
+
+  const Component = href ? "a" : "div";
+
+  return (
+    <Component
+      href={href}
+      target={target}
+      rel={target === "_blank" ? "noopener noreferrer" : undefined}
+      className={cn(
+        "inline-flex cursor-pointer items-center gap-2 perspective-[1000px] transform-3d",
+        className,
+      )}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {/* Folder Container */}
+      <motion.div
+        className="relative"
+        style={{
+          width: folderSize.width,
+          height: folderSize.height,
+          transformStyle: "preserve-3d",
+        }}
+      >
+        {/* Folder Back */}
+        <div className="absolute inset-0 rounded-[4px] bg-gradient-to-b from-amber-400 to-amber-500 shadow-sm dark:from-amber-500 dark:to-amber-600">
+          {/* Folder Tab */}
+          <div
+            className="absolute left-0.5 rounded-t-[2px] bg-gradient-to-b from-amber-300 to-amber-400 dark:from-amber-400 dark:to-amber-500"
+            style={{
+              top: -tabHeight * 0.65,
+              width: tabWidth,
+              height: tabHeight,
+            }}
+          />
+        </div>
+
+        {/* Images that pop out */}
+        {displayImages.map((image, index) => {
+          const totalImages = displayImages.length;
+
+          // Calculate rotation based on index
+          const baseRotation =
+            totalImages === 1
+              ? 0
+              : totalImages === 2
+                ? (index - 0.5) * hoverRotation
+                : (index - 1) * hoverRotation;
+
+          // Hover positions - fan out
+          const hoverY = hoverTranslateY - (totalImages - 1 - index) * 3;
+          const hoverX =
+            totalImages === 1
+              ? 0
+              : totalImages === 2
+                ? (index - 0.5) * hoverSpread
+                : (index - 1) * hoverSpread;
+
+          // Teaser positions - slight peek from folder
+          const teaseY = -4 - (totalImages - 1 - index) * 1;
+          const teaseRotation =
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-images-badge-demo-p6.txt

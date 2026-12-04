@@ -1,8 +1,33 @@
-# AK DESIGN — COMPOSANT Révélation en grille — PARTIE 3/3 (suite directe de comp-alphakorner-rareui-grid-reveal-p2.txt)
+# AK DESIGN — COMPOSANT Révélation en grille — PARTIE 3/6 (suite directe de comp-alphakorner-rareui-grid-reveal-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-grid-reveal-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-eveal({src:url,aspect:1,caption:"G\xE9n\xE9ration en cours\u2026",estimatedDuration:3800}),liveHost.appendChild(liveInstance.el)}document.getElementById("gr-run").addEventListener("click",runLive),document.getElementById("gr-image").addEventListener("change",runLive),runLive(),document.getElementById("gr-sq").appendChild(createGridReveal({src:makeGradientDataUrl("#0EA5E9","#6366F1",480,480),aspect:1,estimatedDuration:2600}).el),document.getElementById("gr-portrait").appendChild(createGridReveal({src:makeGradientDataUrl("#F59E0B","#EF4444",480,640),aspect:3/4,estimatedDuration:3200}).el),document.getElementById("gr-wide").appendChild(createGridReveal({src:makeGradientDataUrl("#10B981","#0EA5E9",640,360),aspect:16/9,estimatedDuration:4e3}).el)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<h1>Grid Reveal</h1>
+<p>Port HTML/CSS/JS autonome de <code>grid-reveal.tsx</code> — état de chargement pour image IA : une grille de cellules (quadtree, 180 cellules) se subdivise progressivement puis se colore et laisse place à l'image réelle dès son arrivée, avec légende animée en surimpression. Rendu 100% Canvas 2D, sans dépendance.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration en direct</h2>
+<p class="reui-section-desc">Lance une "génération" simulée : la grille se subdivise à son propre rythme puis termine dès que l'image est chargée, exactement comme lors d'une génération IA à durée inconnue.</p>
+<div class="reui-gr-btnrow">
+<button class="rui-gr-btn" id="gr-run">Relancer la génération</button>
+<select class="rui-gr-btn" id="gr-image">
+<option value="0">Dégradé violet/bleu</option>
+<option value="1">Dégradé orange/rose</option>
+<option value="2">Dégradé vert/cyan</option>
+</select>
+</div>
+<div class="reui-panel">
+<div id="gr-live" style="max-width:480px;margin:0 auto;"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Galerie (ratios différents)</h2>
+<div class="reui-grid-3">
+<div><div class="reui-mini-label">Carré 1:1</div><div id="gr-sq"></div></div>
+<div><div class="reui-mini-label">Portrait 3:4</div><div id="gr-portrait"></div></div>
+<div><div class="reui-mini-label">Paysage 16:9</div><div id="gr-wide"></div></div>
+</div>
+</div>
+<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://rareui.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Rare UI</a></p>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-grid-reveal-p4.txt

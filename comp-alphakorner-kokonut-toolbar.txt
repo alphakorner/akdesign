@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Barre d'outils flottante — PARTIE 1/2
+# AK DESIGN — COMPOSANT Barre d'outils flottante — PARTIE 1/5
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-toolbar-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,28 +21,5 @@ Je veux un composant de barre d'outils flottante autonome (HTML/CSS/JS vanilla, 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Toolbar — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:60px 20px;display:flex;justify-content:center}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kok-toolbar{position:relative;display:flex;align-items:center;gap:6px;padding:8px;border-radius:16px;border:1px solid var(--border);background:var(--card);box-shadow:0 4px 16px #0000000f}.kok-tool-btn{position:relative;display:flex;align-items:center;gap:0;padding:9px;border-radius:10px;border:0;background:transparent;color:var(--muted-foreground);cursor:pointer;font-family:var(--font);font-size:13px;font-weight:500;white-space:nowrap;transition:background .25s,color .25s,padding .25s,gap .25s}.kok-tool-btn:hover{background:var(--muted);color:var(--foreground)}.kok-tool-btn.kok-selected{background:var(--primary);color:var(--primary-foreground);padding:9px 14px;gap:7px}.kok-tool-btn svg{width:16px;height:16px;flex-shrink:0}.kok-tool-btn .kok-tool-label{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .25s ease,opacity .2s ease}.kok-tool-btn.kok-selected .kok-tool-label{max-width:140px;opacity:1}.kok-sep{width:1px;height:22px;background:var(--border);margin:0 2px}.kok-lock-btn{display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:12px;border:1px solid var(--border);background:var(--background);color:var(--muted-foreground);font-weight:500;font-size:13px;cursor:pointer;transition:all .2s}.kok-lock-btn:hover{background:var(--muted);color:var(--foreground);box-shadow:0 2px 8px #00000014}.kok-lock-btn.kok-on{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}.kok-lock-btn svg{width:14px;height:14px}.kok-toast{position:absolute;top:-42px;left:50%;transform:translate(-50%) translateY(8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}.kok-toast.kok-show{opacity:1;transform:translate(-50%) translateY(-4px)}.kok-toast-pill{background:var(--primary);color:var(--primary-foreground);border-radius:999px;padding:5px 12px;font-size:11.5px;white-space:nowrap;position:relative}.kok-toast-line{position:absolute;left:0;bottom:-3px;height:2px;width:100%;background:var(--primary);transform-origin:left;transform:scaleX(0);transition:transform .2s ease-out}.kok-toast.kok-show .kok-toast-line{transform:scaleX(1)}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Toolbar</h1>
-<p>Port HTML/CSS/JS autonome de <code>toolbar.tsx</code> — barre d'outils flottante avec icônes, item actif visuellement distinct qui s'étend pour révéler son libellé, notification éphémère au clic, et bouton de verrouillage indépendant.</p>
-</div>
-<div class="reui-section">
-<h2>Démonstration</h2>
-<p class="reui-section-desc">Cliquez un outil pour le sélectionner (il s'étend et affiche son nom) ; une notification apparaît brièvement au-dessus de la barre. Le bouton à droite bascule un état verrouillé/déverrouillé indépendant.</p>
-<div class="reui-panel">
-<div class="kok-toolbar" id="kok-toolbar">
-<div class="kok-toast" id="kok-toast"><span class="kok-toast-pill" id="kok-toast-text"><span class="kok-toast-line"></span></span></div>
-<div id="kok-items" style="display:flex;align-items:center;gap:4px;"></div>
-<div class="kok-sep"></div>
-<button class="kok-lock-btn" id="kok-lock" type="button">
-<span id="kok-lock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-<span id="kok-lock-label">Off</span>
-</button>
-</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-toolbar-p2.txt

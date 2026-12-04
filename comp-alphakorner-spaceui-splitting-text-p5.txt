@@ -1,0 +1,25 @@
+# AK DESIGN — COMPOSANT Texte fragmenté animé — PARTIE 5/5 (suite directe de comp-alphakorner-spaceui-splitting-text-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+var play=`+play.toString()+";",VARIANT_CALLS={"case-chars":'play(document.getElementById("case-chars"), "Alpha OS", "chars", 0.045, 150);',"case-words":'play(document.getElementById("case-words"), "Chaque mot appara\xEEt un par un, en douceur.", "words", 0.14, 150);',"case-lines":'play(document.getElementById("case-lines"), ["Premi\xE8re ligne anim\xE9e", "Deuxi\xE8me ligne, juste apr\xE8s", "Troisi\xE8me et derni\xE8re ligne"], "lines", 0.25, 150);',"case-inview":'(function(){var inviewEl=document.getElementById("case-inview");splitInto(inviewEl,"Ceci se r\xE9v\xE8le au scroll","chars",0.03,0);if("IntersectionObserver" in window && !reduceMotion){var played=false;var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting && !played){played=true;play(inviewEl,"Ceci se r\xE9v\xE8le au scroll","chars",0.03,0);io.disconnect();}});},{threshold:0.4});io.observe(inviewEl);}else{play(inviewEl,"Ceci se r\xE9v\xE8le au scroll","chars",0.03,0);}})();'};function standaloneVariantDoc(name,innerHtml,mountCall){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+<script>
+`+SPLIT_ENGINE+`
+`+mountCall+`
+<\/script>
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source"),mountEl=demo.querySelector("[id]"),mountId=mountEl?mountEl.id:"";srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim(),VARIANT_CALLS[mountId]||"")});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

@@ -1,0 +1,19 @@
+# AK DESIGN — COMPOSANT Barre de filtres dynamique — PARTIE 7/8 (suite directe de comp-alphakorner-spaceui-filters-p6.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-filters-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+ener("click",function(e){if(e.stopPropagation(),vWrap.querySelector(".su-fpop.open")){closeAllPopovers();return}var pop=buildValuePopover(field,filter.values,function(val){var isMulti=field.type==="multiselect",isSel=filter.values.indexOf(val)>-1,next;isSel?next=filter.values.filter(function(v){return v!==val}):next=isMulti?filter.values.concat([val]):[val],updateFilter(filter.id,{values:next})});ensureBackdrop(),vWrap.appendChild(pop)}),vWrap.appendChild(vBtn),chip.appendChild(vWrap)}var rm=document.createElement("button");return rm.type="button",rm.className="su-fchip-remove",rm.innerHTML=ICONS.x,rm.setAttribute("aria-label","Retirer le filtre "+field.label),rm.addEventListener("click",function(e){e.stopPropagation(),removeFilter(filter.id)}),chip.appendChild(rm),chip}function buildAddFilterMenu(){var pop=document.createElement("div");pop.className="su-fpop open";var search=document.createElement("input");search.className="su-fpop-search",search.placeholder="Filtrer\u2026",pop.appendChild(search);var list=document.createElement("div");list.className="su-fpop-list",pop.appendChild(list);function draw(q){list.innerHTML="";var used={},avail=FIELDS.filter(function(f){return!q||f.label.toLowerCase().indexOf(q.toLowerCase())>-1});if(avail.length===0){var e=document.createElement("div");e.className="su-fpop-empty",e.textContent="Aucun champ trouv\xE9.",list.appendChild(e);return}avail.forEach(function(f){var item=document.createElement("div");item.className="su-fpop-item",item.innerHTML=f.icon+"<span>"+f.label+"</span>",item.addEventListener("click",function(e2){e2.stopPropagation(),addFilter(f.key),closeAllPopovers()}),list.appendChild(item)})}return search.addEventListener("input",function(){draw(search.value)}),draw(""),setTimeout(function(){search.focus()},10),pop}function render(){root.innerHTML="";var addWrap=document.createElement("span");addWrap.className="su-fpop-wrap";var addBtn=document.createElement("button");addBtn.type="button",addBtn.className="su-fbtn",addBtn.innerHTML=ICONS.plus+"Filtre",addBtn.addEventListener("click",function(e){if(e.stopPropagation(),addWrap.querySelector(".su-fpop.open")){closeAllPopovers();return}var pop=buildAddFilterMenu();ensureBackdrop(),addWrap.appendChild(pop)}),addWrap.appendChild(addBtn),root.appendChild(addWrap),filters.forEach(function(f){root.appendChild(renderChip(f))})}filters=[{id:uid(),fieldKey:"status",operator:"is",values:["progress"]},{id:uid(),fieldKey:"assignee",operator:"any",values:["brice","yanis"]}],render(),document.addEventListener("keydown",function(e){e.key==="Escape"&&closeAllPopovers()});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-filters-p8.txt

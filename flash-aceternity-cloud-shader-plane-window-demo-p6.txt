@@ -1,152 +1,141 @@
-# AK DESIGN — SITE FLASH Hero Hublot d'avion — PARTIE 6/6 (suite directe de flash-aceternity-cloud-shader-plane-window-demo-p5.txt)
+# AK DESIGN — SITE FLASH Hero Hublot d'avion — PARTIE 6/13 (suite directe de flash-aceternity-cloud-shader-plane-window-demo-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-plane-window-demo-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-        !supportsUrlBackdropFilter() ||
-        prefersReducedTransparency()
-      ) {
-        if (blobRef.current) {
-          URL.revokeObjectURL(blobRef.current);
-          blobRef.current = null;
-        }
-        if (!cancelled) {
-          setFilterSvg("");
-          setFilterId("");
-          setRefract(false);
-        }
-        return;
-      }
+// one drifting cloud: horizontal wrap + gentle vertical bob
+vec3 cloudPass(vec3 color, vec3 sky, vec2 p, float aspect, float t,
+               float spd, float phase, float y, vec2 r, float seed, float dist) {
+  float cx = mix(-r.x - 0.25, aspect + r.x + 0.25, fract(t * spd + phase));
+  float cy = y + sin(t * 0.05 + phase * 6.2831) * 0.012;
+  return shadeCloud(color, sky, p, vec2(cx, cy), r, seed, t, dist);
+}
 
-      const r = Math.min(radius, size.w / 2, size.h / 2);
-      // dpr capped at 1 — the pane covers the whole page and the map is O(w*h).
-      const mapUrl = await generateDisplacementBlobUrl({
-        width: size.w,
-        height: size.h,
-        radius: r,
-        bevelDepth: Math.min(bevelDepth, Math.min(size.w, size.h) / 2),
-        dpr: 1,
-      });
+void main() {
+  float aspect = u_res.x / u_res.y;
+  vec2 p = vec2(v_uv.x * aspect, v_uv.y);
+  float t = u_time;
 
-      if (cancelled) {
-        URL.revokeObjectURL(mapUrl);
-        return;
-      }
+  vec3 sky = mix(u_skyBottom, u_skyTop, v_uv.y);
+  vec3 color = sky;
 
-      if (blobRef.current) URL.revokeObjectURL(blobRef.current);
-      blobRef.current = mapUrl;
+  // faint haze band near the horizon
+  color = mix(color, u_skyBottom * 1.06, smoothstep(0.35, 0.0, v_uv.y) * 0.5);
 
-      // Fresh id each rebuild — Safari caches filter output by id.
-      const id = `lg-${reactId}-${size.w}x${size.h}-${Date.now().toString(36)}`;
-      const svg = buildFilterSvg({
-        id,
-        mapUrl,
-        width: size.w,
-        height: size.h,
-        scale,
-        aberration,
-        frost,
-      });
+  // soft sun glow, upper area
+  vec2 sunPos = vec2(aspect * 0.78, 0.92);
+  float sunDist = length(p - sunPos);
+  color += vec3(1.0, 0.95, 0.82) * exp(-sunDist * sunDist * 5.0) * 0.28;
 
-      // Ensure the map image is decoded before the filter attaches.
-      await new Promise<void>((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve();
-        img.onerror = () => resolve();
-        img.src = mapUrl;
-      });
+  // thin cirrus streaks, stretched horizontally, high in the sky
+  float cirrusBand = smoothstep(0.55, 0.8, v_uv.y) * (1.0 - smoothstep(0.9, 1.0, v_uv.y));
+  if (cirrusBand > 0.01) {
+    float streak = fbm(vec2(p.x * 1.6 - t * 0.006, p.y * 12.0));
+    float wisp = smoothstep(0.52, 0.78, streak) * cirrusBand;
+    color = mix(color, u_cloud * 0.98, wisp * 0.35);
+  }
 
-      if (cancelled) return;
-      setFilterId(id);
-      setFilterSvg(svg);
-      setRefract(true);
+  // far layer: small, high, slow
+  if (u_count > 5.5) {
+    color = cloudPass(color, sky, p, aspect, t, 0.006, 0.10, 0.84, vec2(0.20, 0.10), 43.7, 1.0);
+  }
+  if (u_count > 4.5) {
+    color = cloudPass(color, sky, p, aspect, t, 0.008, 0.62, 0.73, vec2(0.24, 0.12), 71.3, 0.85);
+  }
+
+  // middle layer
+  if (u_count > 3.5) {
+    color = cloudPass(color, sky, p, aspect, t, 0.011, 0.33, 0.60, vec2(0.34, 0.16), 17.3, 0.55);
+  }
+  if (u_count > 2.5) {
+    color = cloudPass(color, sky, p, aspect, t, 0.013, 0.80, 0.47, vec2(0.30, 0.15), 29.9, 0.45);
+  }
+
+  // near layer: big, low, fast
+  if (u_count > 1.5) {
+    color = cloudPass(color, sky, p, aspect, t, 0.016, 0.05, 0.35, vec2(0.46, 0.20), 91.1, 0.15);
+  }
+  color = cloudPass(color, sky, p, aspect, t, 0.020, 0.48, 0.20, vec2(0.56, 0.24), 57.2, 0.0);
+
+  gl_FragColor = vec4(color, 1.0);
+}
+`;
+
+function parseHex(color: string): [number, number, number] {
+  const value = color.trim();
+  if (value.startsWith("#")) {
+    const hex = value.slice(1);
+    if (hex.length === 3) {
+      return [
+        parseInt(hex[0] + hex[0], 16) / 255,
+        parseInt(hex[1] + hex[1], 16) / 255,
+        parseInt(hex[2] + hex[2], 16) / 255,
+      ];
     }
+    return [
+      parseInt(hex.slice(0, 2), 16) / 255,
+      parseInt(hex.slice(2, 4), 16) / 255,
+      parseInt(hex.slice(4, 6), 16) / 255,
+    ];
+  }
+  const rgb = value.match(/[\d.]+/g);
+  if (rgb && rgb.length >= 3) {
+    return [Number(rgb[0]) / 255, Number(rgb[1]) / 255, Number(rgb[2]) / 255];
+  }
+  return [0.95, 0.95, 0.95];
+}
 
-    void build();
-    return () => {
-      cancelled = true;
-    };
-  }, [
-    simpleGlass,
-    size.w,
-    size.h,
-    radius,
-    bevelDepth,
-    scale,
-    aberration,
-    frost,
-    reactId,
-  ]);
+function compile(gl: WebGLRenderingContext, type: number, source: string) {
+  const shader = gl.createShader(type);
+  if (!shader) return null;
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    gl.deleteShader(shader);
+    return null;
+  }
+  return shader;
+}
 
-  useEffect(() => {
-    return () => {
-      if (blobRef.current) {
-        URL.revokeObjectURL(blobRef.current);
-        blobRef.current = null;
-      }
-    };
-  }, []);
+const CloudShader = ({
+  className,
+  children,
+  speed = 1,
+  count = 6,
+  cloudColor = "#fbf8f2",
+  skyTopColor = "#3876ba",
+  skyBottomColor = "#8cbfe8",
+}: CloudShaderProps) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const paramsRef = useRef({
+    speed,
+    count,
+    cloudColor,
+    skyTopColor,
+    skyBottomColor,
+  });
 
-  // Single filter in the chain — every extra step re-filters the whole
-  // backdrop each frame while the clouds animate.
-  const backdropFilter = refract
-    ? `url(#${filterId}) saturate(1.5)`
-    : simpleGlass
-      ? "blur(8px) saturate(1.4)"
-      : "blur(10px) saturate(1.6) brightness(1.04)";
-
-  const style: CSSProperties = {
-    borderRadius: radius,
-    background: `rgb(255 255 255 / ${simpleGlass ? 0.16 : tint})`,
-    backdropFilter,
-    WebkitBackdropFilter: backdropFilter,
+  paramsRef.current = {
+    speed,
+    count,
+    cloudColor,
+    skyTopColor,
+    skyBottomColor,
   };
 
-  return (
-    <div
-      ref={rootRef}
-      aria-hidden
-      className={`pointer-events-none overflow-hidden ${className ?? ""}`}
-      style={style}
-    >
-      {filterSvg ? (
-        <span
-          key={filterId}
-          className="pointer-events-none absolute size-0 overflow-hidden"
-          dangerouslySetInnerHTML={{ __html: filterSvg }}
-        />
-      ) : null}
-    </div>
-  );
-};
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
 
-const __DemoDefault__ = CloudShaderPlaneWindowDemo;
+    const gl = canvas.getContext("webgl", {
+      alpha: false,
+      antialias: false,
+      premultipliedAlpha: false,
+    });
+    if (!gl) return;
 
+    const vert = compile(gl, gl.VERTEX_SHADER, VERT);
+    const frag = compile(gl, gl.FRAGMENT_SHADER, FRAG);
+    if (!vert || !frag) return;
 
-const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
-const root = ReactDOM.createRoot(document.getElementById("root"));
-try {
-  root.render(React.createElement(RootComp));
-  setTimeout(function() {
-    var r = document.getElementById("root");
-    if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
-      var first = r.firstElementChild;
-      var cls = (first && first.className) || "";
-      var isFull = /min-h-screen|h-screen|w-screen|fixed|absolute/.test(String(cls));
-      if (!isFull) {
-        r.style.display = "flex";
-        r.style.alignItems = "center";
-        r.style.justifyContent = "center";
-        r.style.minHeight = "100vh";
-        r.style.padding = "2rem";
-      }
-    }
-  }, 50);
-} catch (e) {
-  document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
-  console.error(e);
-}
-</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-plane-window-demo-p7.txt

@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Notation par étoiles — PARTIE 1/2
+# AK DESIGN — COMPOSANT Notation par étoiles — PARTIE 1/5
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-rating-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,41 +21,5 @@ Je veux un composant de notation par étoiles autonome (HTML/CSS/JS vanilla, san
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rating — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-rating{display:inline-flex;align-items:center;gap:10px}.su-rating-stars{display:flex;align-items:center;gap:2px}.su-rating-sm .su-rating-stars{gap:8px}.su-rating-lg .su-rating-stars{gap:12px}.su-rating-star{position:relative;width:20px;height:20px;flex-shrink:0}.su-rating-sm .su-rating-star{width:16px;height:16px}.su-rating-lg .su-rating-star{width:24px;height:24px}.su-rating[data-editable=true] .su-rating-star{cursor:pointer}.su-rating-star svg{position:absolute;inset:0;width:100%;height:100%}.su-rating-star .su-star-empty{stroke:color-mix(in srgb,var(--muted-foreground) 55%,transparent);fill:none;stroke-width:1.6}.su-rating-star .su-star-fill-wrap{position:absolute;inset:0;overflow:hidden}.su-rating-star .su-star-fill{stroke:#facc15;fill:#facc15}.su-rating-value{color:var(--muted-foreground);font-size:13px;width:26px}.su-rating-sm .su-rating-value{font-size:11.5px}.su-rating-lg .su-rating-value{font-size:15px}.su-rating[data-editable=true] .su-rating-star:hover~.su-rating-star .su-star-fill-wrap{width:0!important}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px;flex-direction:column;gap:8px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);width:100%}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Rating</h1>
-<p>Port HTML/CSS/JS autonome de <code>su__rating.tsx</code> — étoiles avec remplissage partiel (décimales), 3 tailles, valeur numérique optionnelle et mode éditable au clic/survol.</p>
-</div>
-<div class="reui-section">
-<h2>Explorateur interactif</h2>
-<div class="reui-controls">
-<div class="reui-control"><label>Note</label>
-<select id="ctl-rating">
-<option value="0.5">0.5</option><option value="1.5">1.5</option><option value="2">2</option>
-<option value="3.2">3.2</option><option value="4" selected>4</option><option value="4.5">4.5</option><option value="5">5</option>
-</select>
-</div>
-<div class="reui-control"><label>Taille</label>
-<select id="ctl-size"><option value="sm">sm</option><option value="default" selected>default</option><option value="lg">lg</option></select>
-</div>
-<label class="reui-control chk"><input type="checkbox" id="ctl-value" checked> Afficher la valeur</label>
-<label class="reui-control chk"><input type="checkbox" id="ctl-editable"> Éditable (clic/survol)</label>
-</div>
-<div class="reui-panel">
-<div id="live-rating"></div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Cas d'usage</h2>
-<div class="reui-grid-3" id="cas-usage-grid">
-<div class="reui-variant-block" data-variant-name="Avis produit (4.5/5)"><div class="reui-mini-label">Avis produit (4.5/5)</div>
-<div class="reui-variant-demo"><div id="case-1"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Avis produit</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Note faible (1.5/5)"><div class="reui-mini-label">Note faible (1.5/5)</div>
-<div class="reui-variant-demo"><div id="case-2"></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Note faible</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-rating-p2.txt

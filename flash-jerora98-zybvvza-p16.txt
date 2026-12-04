@@ -1,0 +1,55 @@
+# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 16/16 (suite directe de flash-jerora98-zybvvza-p15.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+    Cart.addItem(product, opts);
+    showToast(`${product.name} added to cart`);
+    close();
+    openCart();
+  });
+}
+
+// ── NAV / MOBILE ──────────────────────────────────────────────────
+function bindNav() {
+  document.getElementById("cart-btn").addEventListener("click", openCart);
+  const ham = document.getElementById("hamburger");
+  const mob = document.getElementById("mob-nav");
+  if (ham && mob) {
+    ham.addEventListener("click", () => {
+      const open = mob.classList.toggle("open");
+      ham.classList.toggle("is-open", open);
+      document.body.style.overflow = open ? "hidden" : "";
+    });
+    mob.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => {
+      mob.classList.remove("open");
+      ham.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }));
+
+  }
+}
+
+// ── BOOT ──────────────────────────────────────────────────────────
+(function init() {
+  injectCartDrawer();
+  bindNav();
+  Cart.subscribe(syncCartUI);
+
+  document.getElementById("sort-select").addEventListener("change", e => {
+    activeSort = e.target.value;
+    renderGrid();
+  });
+  document.getElementById("search-input").addEventListener("input", e => {
+    searchQuery = e.target.value.toLowerCase().trim();
+    renderGrid();
+  });
+
+  renderFilters();
+  renderGrid();
+})();
+//# sourceURL=pen.js
+</script>
+</body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

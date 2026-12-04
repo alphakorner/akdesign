@@ -1,0 +1,51 @@
+# AK DESIGN — COMPOSANT Défilement Vertical d'Avis — PARTIE 40/42 (suite directe de comp-shadcnspace-marquee-03-p39.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-shadcnspace-marquee-03-p41.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+urn(0,import_jsx_runtime.jsx)("div",{"data-slot":"card",className:cn("flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm",className),...props})}function CardContent({className,...props}){return(0,import_jsx_runtime.jsx)("div",{"data-slot":"card-content",className:cn("px-6",className),...props})}var import_jsx_runtime2=__toESM(require_jsx_runtime());function Marquee({className,reverse=!1,pauseOnHover=!1,children,vertical=!1,repeat=4,...props}){return(0,import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment,{children:[(0,import_jsx_runtime2.jsx)("style",{children:`
+          @keyframes marquee {
+            from {
+              transform: translateX(0);
+            }
+            to {
+              transform: translateX(calc(-100% - var(--gap)));
+            }
+          }
+ 
+          @keyframes marquee-vertical {
+            from {
+              transform: translateY(0);
+            }
+            to {
+              transform: translateY(calc(-100% - var(--gap)));
+            }
+          }
+ 
+          @keyframes scroll {
+            to {
+              transform: translate(calc(-50% - 0.5rem));
+            }
+          }
+ 
+          .animate-marquee {
+            animation: marquee var(--duration) linear infinite;
+          }
+ 
+          .animate-marquee-vertical {
+            animation: marquee-vertical var(--duration) linear infinite;
+          }
+ 
+          .animate-reverse {
+            animation-direction: reverse !important;
+          }
+ 
+          .pause-on-hover:hover .animate-marquee,
+          .pause-on-hover:hover .animate-marquee-vertical {
+            animation-play-state: paused !important;
+          }
+ 
+          .animate-scroll {
+            animation: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite;
+          }
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-shadcnspace-marquee-03-p41.txt

@@ -1,0 +1,35 @@
+# AK DESIGN — COMPOSANT Champs à label flottant — PARTIE 3/3 (suite directe de comp-alphakorner-ui-floating-field-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+;color:var(--ak-ff-ok)}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation:none!important}}
+</style></head>
+<body>
+<form class="ak-ff" novalidate aria-labelledby="ak-ff-title">
+<h1 id="ak-ff-title">Créer un compte</h1>
+<p class="ak-ff-sub">Quelques secondes suffisent.</p>
+<div class="ak-ff-field">
+<input class="ak-ff-input" id="ak-ff-name" name="nom" placeholder=" " autocomplete="name" required minlength="2" aria-describedby="ak-ff-name-m" value="Brice Jacotet">
+<label class="ak-ff-label" for="ak-ff-name">Nom complet</label>
+<svg class="ak-ff-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+<div class="ak-ff-msg"><span id="ak-ff-name-m" aria-live="polite"></span></div>
+</div>
+<div class="ak-ff-field">
+<input class="ak-ff-input" id="ak-ff-mail" name="email" type="email" placeholder=" " autocomplete="email" required aria-describedby="ak-ff-mail-m" value="brice@exemple">
+<label class="ak-ff-label" for="ak-ff-mail">Adresse e-mail</label>
+<svg class="ak-ff-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+<div class="ak-ff-msg"><span id="ak-ff-mail-m" aria-live="polite"></span></div>
+</div>
+<div class="ak-ff-field">
+<input class="ak-ff-input" id="ak-ff-pass" name="motdepasse" type="password" placeholder=" " autocomplete="new-password" required minlength="8" aria-describedby="ak-ff-pass-m">
+<label class="ak-ff-label" for="ak-ff-pass">Mot de passe</label>
+<svg class="ak-ff-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+<div class="ak-ff-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="ak-ff-msg"><span id="ak-ff-pass-m" aria-live="polite"></span></div>
+</div>
+<button class="ak-ff-btn" type="submit">Continuer</button>
+<p class="ak-ff-status" role="status"></p>
+</form><script>(function(){var form=document.querySelector(".ak-ff"),status=form.querySelector(".ak-ff-status"),rules={nom:function(v){return v.trim().length<2?"Indiquez au moins 2 caract\xE8res.":""},email:function(v){return/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)?"":"Adresse e-mail invalide (ex. nom@domaine.fr)."},motdepasse:function(v){return v.length<8?"8 caract\xE8res minimum.":""}},colors=["#f87171","#fb923c","#facc15","#34d399"];function check(inp,force){var f=inp.closest(".ak-ff-field"),m=f.querySelector(".ak-ff-msg span"),e=rules[inp.name](inp.value);return!inp.value&&!force?(f.removeAttribute("data-state"),inp.removeAttribute("aria-invalid"),m.textContent="",!0):(f.setAttribute("data-state",e?"err":"ok"),inp.setAttribute("aria-invalid",e?"true":"false"),m.textContent=e,!e)}function meter(v){var s=0;v.length>=8&&s++,/[A-Z]/.test(v)&&/[a-z]/.test(v)&&s++,/\d/.test(v)&&s++,/[^\w]/.test(v)&&s++,form.querySelectorAll(".ak-ff-meter i").forEach(function(b,i){b.style.background=i<s?colors[s-1]:""})}form.querySelectorAll(".ak-ff-input").forEach(function(inp){inp.addEventListener("blur",function(){check(inp)}),inp.addEventListener("input",function(){inp.name==="motdepasse"&&meter(inp.value),inp.closest(".ak-ff-field").hasAttribute("data-state")&&check(inp)}),inp.value&&check(inp)}),form.addEventListener("submit",function(ev){ev.preventDefault();var first=null;form.querySelectorAll(".ak-ff-input").forEach(function(inp){if(!check(inp,!0)){var f=inp.closest(".ak-ff-field");f.classList.remove("ak-ff-shake"),f.offsetWidth,f.classList.add("ak-ff-shake"),first=first||inp}}),first?(first.focus(),status.textContent=""):status.textContent="Compte pr\xEAt \u2014 tout est valide."})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

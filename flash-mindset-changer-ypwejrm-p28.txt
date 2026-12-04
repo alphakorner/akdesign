@@ -1,0 +1,41 @@
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 28/34 (suite directe de flash-mindset-changer-ypwejrm-p27.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p29.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+                        <div className="text-center mb-8"><h1 className="text-3xl font-bold text-gray-900 mb-2">{isLogin ? 'Welcome Back' : 'Create Account'}</h1><p className="text-gray-500">{isLogin ? 'Enter your credentials to access your account' : 'Sign up to start shopping'}</p></div>
+                         {errorMsg && <div className="mb-4 text-center text-red-500 text-sm bg-red-50 p-2 rounded">{errorMsg}</div>}
+                        <form onSubmit={handleSubmit} className="space-y-4">
+                            {!isLogin && (<div><label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label><input type="text" value={name} onChange={(e) => setName(e.target.value)} className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none transition-all" placeholder="John Doe" required={!isLogin} /></div>)}
+                            <div><label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none transition-all" placeholder="name@example.com" required /></div>
+                            <div><label className="block text-sm font-medium text-gray-700 mb-1">Password</label><input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-500 outline-none transition-all" placeholder="••••••••" required /></div>
+                            <button type="submit" className="w-full py-3 bg-orange-600 text-white font-bold rounded-lg hover:bg-orange-700 transition-colors shadow-md mt-4">{isLogin ? 'Sign In' : 'Create Account'}</button>
+                        </form>
+                        <div className="mt-6 text-center text-sm text-gray-600">{isLogin ? "Don't have an account? " : "Already have an account? "}<button onClick={() => { setIsLogin(!isLogin); }} className="text-orange-600 font-semibold hover:underline">{isLogin ? 'Sign Up' : 'Log In'}</button></div>
+                    </div>
+                </main>
+            );
+        };
+
+        // --- UPDATED ACCOUNT PAGE ---
+        // Includes delete user handling logic linked to firebase
+        const AccountPage = ({ onNavigate, user, onUpdateUser, showToast, deviceInfo, onDeleteAccount, initialTab = 'profile' }) => {
+            const [activeTab, setActiveTab] = useState(initialTab);
+            const [showProfileModal, setShowProfileModal] = useState(false);
+            const [showPasswordModal, setShowPasswordModal] = useState(false);
+            const [showDeleteModal, setShowDeleteModal] = useState(false);
+
+            useEffect(() => setActiveTab(initialTab), [initialTab]);
+
+            return (
+                <main className="max-w-screen-xl mx-auto px-4 my-8">
+                    <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">My Account</h1>
+                    <div className="flex flex-col md:flex-row gap-8">
+                        {/* Sidebar */}
+                        <div className="w-full md:w-64 flex-shrink-0">
+                            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                                <nav className="flex flex-col">
+                                    <button onClick={() => setActiveTab('profile')} className={`px-6 py-4 text-left font-medium flex items-center gap-3 transition-colors ${activeTab === 'profile' ? 'bg-orange-50 dark:bg-gray-700 text-orange-600' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}>
+                                        <UserCircleIcon /> Profile
+                                    </button>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p29.txt

@@ -1,0 +1,30 @@
+# AK DESIGN — COMPOSANT Écran principal de wallet mobile — PARTIE 5/5 (suite directe de comp-alphakorner-oxygen-crypto-wallet-main-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<input type="text" placeholder="Search tokens or dApps..." id="wm-search">
+</div>
+<button type="button" class="oxy-wm-add-btn" id="wm-add-btn" aria-label="Add">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+</div>
+</div>
+</div>
+<p style="text-align:center;font-size:11.5px;color:var(--muted-foreground);margin-top:12px;">Cliquez sur les onglets Home/Trade/Predict/Explore (pastille blanche qui glisse), sur le nom de compte (menu déroulant animé), ou tapez dans la recherche.</p>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-panel">
+<div class="reui-mini-label">Comportement des interactions</div>
+<ul style="font-size:12.5px;color:var(--muted-foreground);margin:0;padding-left:18px;">
+<li>La navigation par onglets utilise une pastille blanche unique qui se déplace en <code>transform</code> vers l'onglet actif (équivalent CSS de <code>layoutId</code> de Motion).</li>
+<li>Le menu de sélection de compte s'ouvre/se ferme avec une transition d'échelle + translation + fondu, et se ferme au clic extérieur.</li>
+<li>Chaque ligne de token a un effet <code>active:scale-95</code> et un survol de fond, reproduit ici en CSS pur.</li>
+</ul>
+</div>
+</div>
+<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</div><script>(function(){"use strict";var nav=document.getElementById("wm-nav"),navButtons=Array.prototype.slice.call(nav.querySelectorAll("button")),pill=document.createElement("div");pill.className="oxy-wm-nav-pill",navButtons[0].querySelector(".oxy-wm-nav-pill").remove(),navButtons[0].insertBefore(pill,navButtons[0].firstChild);function movePillTo(btn){var navRect=nav.getBoundingClientRect(),btnRect=btn.getBoundingClientRect(),offsetX=btnRect.left-navRect.left-4;pill.style.width=btnRect.width+"px",pill.style.height=btnRect.height+"px",pill.style.transform="translateX("+(btn.offsetLeft-navButtons[0].offsetLeft)+"px)",btn.insertBefore(pill,btn.firstChild),pill.style.transform="none"}navButtons.forEach(function(btn){btn.addEventListener("click",function(){navButtons.forEach(function(b){b.classList.toggle("active",b===btn)}),movePillTo(btn)})});var accountBtn=document.getElementById("wm-account-btn"),accountMenu=document.getElementById("wm-account-menu"),accountName=document.getElementById("wm-account-name"),menuOpen=!1;function setMenuOpen(open){menuOpen=open,accountMenu.classList.toggle("open",open),accountBtn.setAttribute("aria-expanded",open?"true":"false")}accountBtn.addEventListener("click",function(e){e.stopPropagation(),setMenuOpen(!menuOpen)}),accountMenu.querySelectorAll("button[data-account]").forEach(function(item){item.addEventListener("click",function(){accountName.textContent=item.dataset.account,accountMenu.querySelectorAll("button").forEach(function(b){b.classList.toggle("selected",b===item)}),setMenuOpen(!1)})}),document.addEventListener("click",function(e){menuOpen&&!accountMenu.contains(e.target)&&e.target!==accountBtn&&setMenuOpen(!1)}),document.addEventListener("keydown",function(e){e.key==="Escape"&&menuOpen&&setMenuOpen(!1)}),document.querySelectorAll(".oxy-wm-token").forEach(function(row){row.setAttribute("tabindex","0"),row.setAttribute("role","button")})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

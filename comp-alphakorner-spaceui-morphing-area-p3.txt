@@ -1,0 +1,31 @@
+# AK DESIGN — COMPOSANT Zone qui morphe entre ratios — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-morphing-area-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+x}.su-ma-box{background:linear-gradient(135deg,var(--primary),#a855f7);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;text-align:center;padding:10px;flex-shrink:0}.su-ma-box.squircle{corner-shape:squircle}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Zone qui morphe entre ratios</h1>
+<p>Port fidèle de <code>su/morphing-area.tsx</code> — conteneur qui transite en douceur entre plusieurs formats (paysage, carré, portrait) avec un rayon de coin et une vitesse de morph réglables, option squircle.</p>
+</div>
+<div class="reui-section">
+<h2>Zone qui morphe entre ratios</h2>
+<p class="reui-section-desc">Port fidèle de <code>su/morphing-area.tsx</code> — la boîte anime en douceur sa largeur, sa hauteur et son rayon de coin (cubic-bezier avec léger rebond) au changement de format.</p>
+<div class="reui-controls">
+<div class="reui-control"><label>Format</label>
+<select id="ma-ratio"><option value="land" selected>paysage 4:3</option><option value="square">carré 1:1</option><option value="tall">portrait 3:4</option></select>
+</div>
+<div class="reui-control"><label>Arrondi (px)</label><input type="range" id="ma-rounded" min="0" max="80" step="2" value="16"></div>
+<div class="reui-control"><label>Vitesse morph</label><input type="range" id="ma-morph" min="0" max="100" step="5" value="50"></div>
+<label class="reui-control chk"><input type="checkbox" id="ma-squircle"> Squircle</label>
+</div>
+<div class="reui-panel">
+<div class="su-ma-stage"><div class="su-ma-box" id="ma-box">Contenu</div></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var OPTIONS={land:{w:"17.25rem",h:"12.9375rem"},square:{w:"14.9375rem",h:"14.9375rem"},tall:{w:"12.9375rem",h:"17.25rem"}},box=document.getElementById("ma-box"),ratioSel=document.getElementById("ma-ratio"),roundedRange=document.getElementById("ma-rounded"),morphRange=document.getElementById("ma-morph"),squircleBox=document.getElementById("ma-squircle");function apply(){var opt=OPTIONS[ratioSel.value],morphNorm=Math.min(100,Math.max(0,parseInt(morphRange.value,10)))/100,durationMs=Math.round(520*(.3+morphNorm*.7));box.style.transition="width "+durationMs+"ms cubic-bezier(.34,1.56,.64,1), height "+durationMs+"ms cubic-bezier(.34,1.56,.64,1), border-radius "+durationMs+"ms ease-out",box.style.width=opt.w,box.style.height=opt.h,box.style.borderRadius=roundedRange.value+"px",box.classList.toggle("squircle",squircleBox.checked)}[ratioSel,roundedRange,morphRange,squircleBox].forEach(function(el){el.addEventListener("input",apply),el.addEventListener("change",apply)}),apply()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

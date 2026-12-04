@@ -1,0 +1,20 @@
+# AK DESIGN — COMPOSANT Formes gluantes déplaçables — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-gooey-blobs-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -7" result="goo"/>
+<feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+</filter>
+</svg>
+<div class="su-gooey-layer" style="filter:url(#gooFilter1);">
+<div class="su-gooey-blob su-gooey-blob-big" id="blob-big"></div>
+<div class="su-gooey-blob su-gooey-blob-small" id="blob-small"></div>
+</div>
+</div>
+<p style="text-align:center;color:var(--muted-foreground);font-size:12px;margin:10px 0 0;">Glissez les deux formes — l'effet gluant persiste tant qu'elles restent proches.</p>
+</div>
+</div>
+</div><script>(function(){"use strict";var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;function makeDraggable(el,constraint){var origin={x:0,y:0},start={x:0,y:0},dragging=!1;el.addEventListener("pointerdown",function(e){dragging=!0,el.setPointerCapture(e.pointerId),start.x=e.clientX,start.y=e.clientY,el.style.transition="none"}),el.addEventListener("pointermove",function(e){if(dragging){var dx=clamp(e.clientX-start.x,constraint.left,constraint.right),dy=clamp(e.clientY-start.y,constraint.top,constraint.bottom);el.style.setProperty("--drag-x",dx+"px"),el.style.setProperty("--drag-y",dy+"px"),el.style.transform=(el.dataset.baseTransform||"")+" translate("+dx+"px,"+dy+"px)"}});function release(e){dragging&&(dragging=!1,el.style.transition="transform .45s cubic-bezier(.34,1.56,.64,1)",el.style.transform=el.dataset.baseTransform||"")}el.addEventListener("pointerup",release),el.addEventListener("pointercancel",release)}function clamp(v,min,max){return Math.min(max,Math.max(min,v))}var big=document.getElementById("blob-big"),small=document.getElementById("blob-small");big.dataset.baseTransform="translateY(60px)",big.style.transform="translateY(60px)";function growBig(){big.dataset.baseTransform="translateY(0px)",big.style.transition="width .45s cubic-bezier(.34,1.56,.64,1),height .45s cubic-bezier(.34,1.56,.64,1),border-radius .45s cubic-bezier(.34,1.56,.64,1),transform .45s cubic-bezier(.34,1.56,.64,1)",big.setAttribute("data-grown","true"),big.style.transform="translateY(0px)"}reduceMotion?growBig():setTimeout(growBig,150),makeDraggable(big,{top:-100,bottom:100,left:-100,right:100}),makeDraggable(small,{top:-100,bottom:100,left:-100,right:100})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Morphing Input — PARTIE 1/2
+# AK DESIGN — COMPOSANT Morphing Input — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-morphing-input-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,35 +21,5 @@ Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Morphing Input — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;display:flex;align-items:center;justify-content:center;min-height:110px}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-pill{display:flex;width:100%;max-width:380px;align-items:center;justify-content:center;overflow:hidden;border-radius:999px;background:var(--muted);padding:4px;gap:0}.usl-icon-btn{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;border-radius:999px;background:var(--background);padding:10px;border:none;cursor:pointer;box-shadow:0 1px 2px #0000000f}.usl-icon-btn:hover{background:color-mix(in srgb,var(--background) 80%,var(--muted-foreground) 6%)}.usl-icon-swap{position:relative;width:20px;height:20px;flex-shrink:0;overflow:hidden}.usl-icon-swap svg{position:absolute;inset:0;width:20px;height:20px;color:var(--foreground);transition:opacity .22s cubic-bezier(.32,.72,0,1),transform .22s cubic-bezier(.32,.72,0,1),filter .22s ease}.usl-icon-swap svg.usl-icon-hidden{opacity:0;transform:scale(.82) rotateY(90deg);filter:blur(3px);pointer-events:none}.usl-icon-swap svg.usl-icon-shown{opacity:1;transform:scale(1) rotateY(0);filter:blur(0)}.usl-chevron{width:11px;height:11px;flex-shrink:0;color:var(--muted-foreground)}.usl-field{flex:1;position:relative;min-width:0}.usl-field input{width:100%;border:none;outline:none;background:transparent;padding:0 0 0 8px;font-size:13.5px;font-family:var(--font);color:var(--foreground);height:36px}.usl-placeholder{pointer-events:none;position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;padding-left:8px;font-size:13.5px;color:var(--muted-foreground);white-space:nowrap;transition:opacity .15s ease}.usl-placeholder.usl-ph-hidden{opacity:0}.usl-letter{display:inline-block;opacity:0;transform:translateY(6px);filter:blur(2px);animation:usl-letter-in .2s cubic-bezier(.32,.72,0,1) forwards}@keyframes usl-letter-in{to{opacity:1;transform:translateY(0);filter:blur(0)}}.usl-send{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;align-self:stretch;border:none;background:var(--background);border-radius:999px;padding:0 14px;cursor:pointer;box-shadow:0 1px 2px #0000000f;transition:transform .15s ease}.usl-send:active{transform:scale(.94)}.usl-send svg{width:16px;height:16px;color:var(--foreground)}.usl-variant-row{display:flex;flex-direction:column;gap:8px;width:100%;max-width:380px}.usl-variant-row p{margin:0;font-size:11.5px;color:var(--muted-foreground)}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Morphing Input</h1>
-<p>Port HTML/CSS/JS autonome de <code>morphing-input.tsx</code> (uselayouts) — champ de recherche dont les lettres du placeholder se retournent en cascade, et dont l'icône bascule le mode (recherche vs génération) avec un effet de retournement flouté.</p>
-</div>
-<div class="reui-section">
-<h2>Champ à mode basculant</h2>
-<p class="reui-section-desc">Cliquez sur l'icône de gauche pour changer de mode. Le texte de substitution se réécrit lettre par lettre tant que le champ est vide.</p>
-<div class="reui-panel">
-<div class="usl-variant-row">
-<div class="usl-pill" id="usl-mi-main">
-<button type="button" class="usl-icon-btn" id="usl-mi-icon-btn" aria-label="Changer de mode">
-<span class="usl-icon-swap" id="usl-mi-icon-swap"></span>
-<svg class="usl-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 8l5-5 5 5M7 16l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</button>
-<div class="usl-field">
-<div class="usl-placeholder" id="usl-mi-placeholder"></div>
-<input type="text" id="usl-mi-input" autocomplete="off">
-</div>
-<button type="button" class="usl-send" aria-label="Envoyer">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</button>
-</div>
-<p>Mode actif : <strong id="usl-mi-mode-label">Recherche</strong></p>
-</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-morphing-input-p2.txt

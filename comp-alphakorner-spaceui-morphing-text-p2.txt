@@ -1,32 +1,59 @@
-# AK DESIGN — COMPOSANT Texte qui se métamorphose — PARTIE 2/2 (suite directe de comp-alphakorner-spaceui-morphing-text.txt)
+# AK DESIGN — COMPOSANT Texte qui se métamorphose — PARTIE 2/4 (suite directe de comp-alphakorner-spaceui-morphing-text.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-morphing-text-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-<div class="reui-variant-demo"><div class="su-mt" style="min-height:70px;"><span class="su-mt-text su-mt-mini" id="mt-demo-3"></span></div></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Multilingue</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted);}
+.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px;}
+.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px;}
+.reui-control select,.reui-control input{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font);}
+.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media (max-width:820px){.reui-grid-3{grid-template-columns:1fr;}}
+.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em;}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
+
+/* ===== su-morph-text ===== */
+.su-mt{position:relative;width:100%;min-height:110px;display:flex;align-items:center;justify-content:center;text-align:center;}
+.su-mt-text{position:relative;display:inline-flex;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:clamp(26px,5vw,46px);letter-spacing:-.02em;color:var(--foreground);white-space:pre;}
+.su-mt-ch{display:inline-block;white-space:pre;transition:opacity .24s ease-out,transform .24s ease-out,filter .24s ease-out;}
+.su-mt-ch.leaving{opacity:0;transform:translateY(-8px);filter:blur(8px);}
+.su-mt-ch.entering{opacity:0;transform:translateY(8px);filter:blur(8px);}
+.su-mt-ch.settled{opacity:1;transform:translateY(0);filter:blur(0);}
+
+.su-mt-mini{font-size:clamp(18px,3.4vw,28px);}
+
+/* ===== Copie par variante (convention akdesign) ===== */
+.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;}
+.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px;}
+.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);}
+.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;}
+.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.reui-variant-copy-btn:hover{background:var(--muted);}
+.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a;}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Morphing Text</h1>
+<p>Port HTML/CSS/JS autonome de <code>su/morphing-text.tsx</code> — un texte se transforme caractère par caractère en un autre (fondu + flou + léger déplacement), avec pause au survol.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Intervalle</label>
+<select id="ctl-interval"><option value="1600">1,6 s</option><option value="2400" selected>2,4 s</option><option value="3600">3,6 s</option></select>
+</div>
+<div class="reui-control"><label>Textes (séparés par ;)</label>
+<input id="ctl-texts" value="Alpha OS;Alpha Korner;Groupe Alpha Nex;Sites sur-mesure" style="width:320px;">
 </div>
 </div>
-</div><script id="mt-engine">(function(){"use strict";var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;function MorphingText(host,texts,interval,pauseOnHover){var idx=0,timer=null,paused=!1,current="";function diffAndRender(nextText){if(reduceMotion){host.textContent="",Array.from(nextText).forEach(function(ch){var s=document.createElement("span");s.className="su-mt-ch settled",s.textContent=ch===" "?"\xA0":ch,host.appendChild(s)}),current=nextText;return}var oldSpans=Array.prototype.slice.call(host.children);oldSpans.forEach(function(s){s.classList.remove("settled"),s.classList.add("leaving")}),setTimeout(function(){host.innerHTML="",Array.from(nextText).forEach(function(ch,i){var s=document.createElement("span");s.className="su-mt-ch entering",s.style.transitionDelay=i*14+"ms",s.textContent=ch===" "?"\xA0":ch,host.appendChild(s)}),requestAnimationFrame(function(){requestAnimationFrame(function(){Array.prototype.forEach.call(host.children,function(s){s.classList.remove("entering"),s.classList.add("settled")})})})},oldSpans.length?220:0),current=nextText}function next(){paused||(idx=(idx+1)%texts.length,diffAndRender(texts[idx]))}function start(){stop(),!(texts.length<2)&&(timer=setInterval(next,interval))}function stop(){timer&&(clearInterval(timer),timer=null)}if(diffAndRender(texts[0]),start(),pauseOnHover){var wrap=host.closest(".su-mt");wrap&&(wrap.addEventListener("mouseenter",function(){paused=!0}),wrap.addEventListener("mouseleave",function(){paused=!1}))}return{setTexts:function(newTexts,newInterval){texts=newTexts,interval=newInterval,idx=0,diffAndRender(texts[0]),start()}}}window.MorphingText=MorphingText})();
-</script><script>(function(){"use strict";var MorphingText=window.MorphingText,liveInstance=MorphingText(document.getElementById("mt-live-text"),["Alpha OS","Alpha Korner","Groupe Alpha Nex","Sites sur-mesure"],2400,!0);function applyLive(){var interval=parseInt(document.getElementById("ctl-interval").value,10),texts=document.getElementById("ctl-texts").value.split(";").map(function(t){return t.trim()}).filter(Boolean);texts.length===0&&(texts=["SpaceUI"]),liveInstance.setTexts(texts,interval)}document.getElementById("ctl-interval").addEventListener("change",applyLive),document.getElementById("ctl-texts").addEventListener("change",applyLive);var VARIANT_ARGS={"Accroche produit":{texts:["Plus rapide","Plus simple","Sans code"],interval:2200,pauseOnHover:!0},"Statuts de chargement":{texts:["Chargement\u2026","Presque pr\xEAt\u2026","Finalisation\u2026"],interval:1800,pauseOnHover:!0},Multilingue:{texts:["Bonjour","Hello","Hallo","Ciao"],interval:2e3,pauseOnHover:!0}};MorphingText(document.getElementById("mt-demo-1"),VARIANT_ARGS["Accroche produit"].texts,VARIANT_ARGS["Accroche produit"].interval,!0),MorphingText(document.getElementById("mt-demo-2"),VARIANT_ARGS["Statuts de chargement"].texts,VARIANT_ARGS["Statuts de chargement"].interval,!0),MorphingText(document.getElementById("mt-demo-3"),VARIANT_ARGS.Multilingue.texts,VARIANT_ARGS.Multilingue.interval,!0);var engineSrc=document.getElementById("mt-engine").textContent;function standaloneVariantDoc(name){var fullCss=document.querySelector("style").textContent,args=VARIANT_ARGS[name];return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-<div class="su-mt" style="min-height:70px;"><span class="su-mt-text su-mt-mini" id="mt-mount"></span></div>
-<script>
-`+engineSrc+`
-<\/script>
-<script>
-window.MorphingText(document.getElementById("mt-mount"), `+JSON.stringify(args.texts)+", "+args.interval+", "+args.pauseOnHover+`);
-<\/script>
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name)});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<div class="reui-panel">
+<div class="su-mt" id="mt-live"><span class="su-mt-text" id="mt-live-text"></span></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Accroche produit"><div class="reui-mini-label">Accroche produit</div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-morphing-text-p3.txt

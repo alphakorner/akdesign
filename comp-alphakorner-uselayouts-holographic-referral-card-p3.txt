@@ -1,0 +1,53 @@
+# AK DESIGN — COMPOSANT Carte d'invitation holographique — PARTIE 3/4 (suite directe de comp-alphakorner-uselayouts-holographic-referral-card-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-holographic-referral-card-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+}.usl-holo-bottom span:last-child{font-family:Georgia,Times New Roman,serif;font-size:15px;color:#ffffff80;padding-left:10px}.usl-holo-glow{position:absolute;inset:0;border-radius:20px;pointer-events:none;mix-blend-mode:overlay;opacity:0;transition:opacity .4s ease;background:radial-gradient(circle at 50% 50%,#ffffffe6 10%,#ffffffbf 20%,#fff0 80%)}.usl-holo-hint{margin-top:16px;text-align:center;font-size:12px;color:var(--muted-foreground)}.usl-holo-mini{width:100%;border-radius:14px;background:#1f2121;padding:10px;aspect-ratio:3/4;position:relative;overflow:hidden;filter:saturate(.15)}.usl-holo-mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}.usl-holo-mini .usl-holo-mini-label{position:relative;z-index:2;color:#fff;font-size:11px;text-transform:uppercase}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Carte d'invitation holographique</h1>
+<p>Port HTML/CSS/JS autonome de <code>holographic-referral-card.tsx</code> — une carte sombre qui s'incline en 3D selon la position du curseur, avec une lueur holographique qui la suit ; reste immobile au toucher, et affiche une lueur discrète au focus clavier (Tab).</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Déplacez la souris sur la carte : rotation 3D (<code>perspective + rotateX/rotateY</code>) proportionnelle à la position du curseur, dégradé radial « holographique » qui suit le point de survol en <code>mix-blend-mode: overlay</code>, désaturation levée au survol. Testez aussi Tab pour le focus clavier.</p>
+<div class="usl-stage">
+<div class="usl-holo-shell">
+<article class="usl-holo-card" id="usl-holo-card" tabindex="0" aria-label="Carte d'invitation Comet">
+<div class="usl-holo-top">
+<span class="usl-holo-logo">
+<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><circle cx="12" cy="12" r="9" opacity=".85"/><circle cx="9" cy="10" r="2.4" fill="#1f2121"/></svg>
+</span>
+<span class="usl-holo-num">01</span>
+</div>
+<div class="usl-holo-img-wrap">
+<img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='533'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23334155'/%3E%3Cstop offset='1' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='533' fill='url(%23g)'/%3E%3C/svg%3E" alt="Fond de carte">
+<div class="usl-holo-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.78" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.2a2.2 2.2 0 0 1 2.2-2.2h1a2.2 2.2 0 0 0 1.55-.64l.7-.7a2.2 2.2 0 0 1 3.12 0l.7.7c.412.41.97.64 1.55.64h1a2.2 2.2 0 0 1 2.2 2.2v1c0 .58.23 1.138.64 1.55l.7.7a2.2 2.2 0 0 1 0 3.12l-.7.7a2.2 2.2 0 0 0-.64 1.55v1a2.2 2.2 0 0 1-2.2 2.2h-1a2.2 2.2 0 0 0-1.55.64l-.7.7a2.2 2.2 0 0 1-3.12 0l-.7-.7a2.2 2.2 0 0 0-1.55-.64h-1a2.2 2.2 0 0 1-2.2-2.2v-1a2.2 2.2 0 0 0-.64-1.55l-.7-.7a2.2 2.2 0 0 1 0-3.12l.7-.7A2.2 2.2 0 0 0 5 8.2v-1"/><path d="m9 12 2 2 4-4"/></svg>
+</div>
+</div>
+<div class="usl-holo-bottom">
+<span>Comet</span>
+<span>Admit One</span>
+</div>
+<div class="usl-holo-glow" id="usl-holo-glow"></div>
+</article>
+</div>
+</div>
+<p class="usl-holo-hint">Astuce : au toucher (mobile), la carte reste immobile — seul le survol souris pilote l'effet.</p>
+</div>
+<div class="reui-section">
+<h2>Autres titres de carte</h2>
+<p class="reui-section-desc">Le même composant accepte un titre, une description et un logo différents pour d'autres cas d'usage (badge d'accès, pass VIP, ticket).</p>
+<div class="reui-grid-3">
+<div class="reui-panel">
+<div class="reui-holo-mini-wrap usl-holo-mini">
+<img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Crect width='300' height='400' fill='%23312e81'/%3E%3C/svg%3E" alt="">
+<div class="usl-holo-mini-label">VIP Access — Gold</div>
+</div>
+</div>
+<div class="reui-panel">
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-holographic-referral-card-p4.txt

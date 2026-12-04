@@ -1,0 +1,16 @@
+# AK DESIGN — COMPOSANT Info-bulle gluante extensible — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-gooey-slots-tooltip-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<p>Port HTML/CSS/JS autonome de <code>su__gooey-slots-tooltip.tsx</code> — un bouton rond se transforme, au survol, en un panneau qui grandit avec un effet gluant (filtre SVG gooey), révélant un contenu libre (notifications, aide, menu…).</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration — survolez les boutons</h2>
+<div class="reui-panel">
+<div class="su-gst-demo-row" id="demo-row"></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var BELL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>',HELP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>',USER_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',filterCounter=0;function createGooeySlot(triggerSvg,innerHtml){filterCounter++;var filterId="gstFilter"+filterCounter,root=document.createElement("div");return root.className="su-gst",root.innerHTML='<svg class="su-gst-goo" style="position:absolute;width:0;height:0;" aria-hidden="true"><filter id="'+filterId+'"><feGaussianBlur in="SourceGraphic" stdDeviation="10"/><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -10"/></filter></svg><div class="su-gst-goo" style="filter:url(#'+filterId+')"><div class="su-gst-panel"></div></div><div class="su-gst-content-wrap"><div class="su-gst-content"><div class="su-gst-content-inner">'+innerHtml+'</div></div></div><button type="button" class="su-gst-trigger" aria-haspopup="dialog">'+triggerSvg+"</button>",root.addEventListener("mouseenter",function(){root.setAttribute("data-open","true")}),root.addEventListener("mouseleave",function(){root.setAttribute("data-open","false")}),root}var row=document.getElementById("demo-row");row.appendChild(createGooeySlot(BELL_SVG,"<h4>Notifications</h4><ul><li>Nouveau message de L\xE9a</li><li>Facture #4821 pay\xE9e</li><li>Mise \xE0 jour disponible</li></ul>")),row.appendChild(createGooeySlot(HELP_SVG,"<h4>Besoin d'aide ?</h4><p>Consultez la documentation ou contactez le support Alpha Korner en un clic.</p>")),row.appendChild(createGooeySlot(USER_SVG,"<h4>Mon compte</h4><ul><li>Profil</li><li>Facturation</li><li>Se d\xE9connecter</li></ul>"))})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

@@ -1,29 +1,32 @@
-# AK DESIGN — COMPOSANT Select — PARTIE 4/4 (suite directe de comp-alphakorner-reui-select-p3.txt)
+# AK DESIGN — COMPOSANT Select — PARTIE 4/8 (suite directe de comp-alphakorner-reui-select-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-select-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-{placeholder:"S\xE9lectionner des comp\xE9tences",multiple:!0,defaultValue:["js","css"],items:[{value:"js",label:"JavaScript"},{value:"ts",label:"TypeScript"},{value:"css",label:"CSS"},{value:"html",label:"HTML"},{value:"react",label:"React"},{value:"node",label:"Node.js"},{value:"sql",label:"SQL"}]});var root=document.documentElement,btn=document.getElementById("themeToggle");try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}btn.addEventListener("click",function(){var next=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}});var VARIANT_OPTS={selFruit:{placeholder:"S\xE9lectionner un fruit",items:[{value:"apple",label:"Pomme"},{value:"banana",label:"Banane"},{value:"blueberry",label:"Myrtille"},{value:"grapes",label:"Raisin"},{value:"pineapple",label:"Ananas"}]},selDisabledItem:{placeholder:"S\xE9lectionner un fruit",items:[{value:"apple",label:"Pomme"},{value:"banana",label:"Banane"},{value:"blueberry",label:"Myrtille"},{value:"grapes",label:"Raisin (rupture de stock)",disabled:!0},{value:"pineapple",label:"Ananas"}]},selSearch:{placeholder:"Choisir un framework",searchable:!0,items:[{value:"next",label:"Next.js"},{value:"svelte",label:"SvelteKit"},{value:"nuxt",label:"Nuxt.js"},{value:"remix",label:"Remix"},{value:"astro",label:"Astro"},{value:"vite",label:"Vite"},{value:"gatsby",label:"Gatsby"}]},selDesc:{placeholder:"Niveau d'acc\xE8s",items:[{value:"full",label:"Acc\xE8s complet",description:"Peut modifier l'acc\xE8s \xE0 la liste"},{value:"rw",label:"Lecture et \xE9criture",description:"Peut \xE9diter et publier"},{value:"r",label:"Lecture seule",description:"Peut consulter uniquement"}]},selDot:{placeholder:"Statut",items:[{value:"1",label:"En cours",dot:"#8b5cf6"},{value:"2",label:"Termin\xE9",dot:"#22c55e"},{value:"3",label:"En attente",dot:"var(--primary)"},{value:"4",label:"Annul\xE9",dot:"#eab308"},{value:"5",label:"Rejet\xE9",dot:"var(--destructive)"}]},selBadge:{placeholder:"Statut",items:[{value:"1",label:"",badge:{label:"En cours",variant:"warning-outline"}},{value:"2",label:"",badge:{label:"Termin\xE9",variant:"success-outline"}},{value:"3",label:"",badge:{label:"En attente",variant:"info-outline"}},{value:"4",label:"",badge:{label:"Annul\xE9",variant:"primary-outline"}},{value:"5",label:"",badge:{label:"Rejet\xE9",variant:"destructive-outline"}}]},selAvatar:{placeholder:"Assigner \xE0",items:[{value:"1",label:"Alex Johnson",avatarText:"AJ"},{value:"2",label:"Sarah Chen",avatarText:"SC"},{value:"3",label:"David Kim",avatarText:"DK"},{value:"4",label:"Maya Torres",avatarText:"MT"}]},selGroup:{placeholder:"Choisir un fuseau",items:[{value:"paris",label:"Paris (UTC+1)",groupLabel:"Europe"},{value:"london",label:"Londres (UTC+0)"},{value:"berlin",label:"Berlin (UTC+1)",separatorAfter:!0},{value:"ny",label:"New York (UTC-5)",groupLabel:"Am\xE9riques"},{value:"la",label:"Los Angeles (UTC-8)"}]},selSmall:{placeholder:"Filtre",size:"sm",items:[{value:"all",label:"Tous"},{value:"active",label:"Actifs"},{value:"inactive",label:"Inactifs"}]},selDisabled:{placeholder:"Indisponible",disabled:!0,items:[{value:"1",label:"Option 1"}]},selMulti:{placeholder:"S\xE9lectionner des comp\xE9tences",multiple:!0,defaultValue:["js","css"],items:[{value:"js",label:"JavaScript"},{value:"ts",label:"TypeScript"},{value:"css",label:"CSS"},{value:"html",label:"HTML"},{value:"react",label:"React"},{value:"node",label:"Node.js"},{value:"sql",label:"SQL"}]}},SELECT_ENGINE="var CHEVRON="+JSON.stringify(CHEVRON)+`;
-var CHECK=`+JSON.stringify(CHECK)+`;
-var XICON=`+JSON.stringify(XICON)+`;
-var openSelect=null;
-var createSelect=`+createSelect.toString()+";";function standaloneVariantDoc(name,innerHtml,mountId){var fullCss=document.querySelector("style").textContent,mountCall="createSelect(document.getElementById("+JSON.stringify(mountId)+"), "+JSON.stringify(VARIANT_OPTS[mountId])+");",script=SELECT_ENGINE+`
-`+mountCall;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-<script>
-`+script+`
-<\/script>
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),mountId=demo.querySelector("[id]").id,srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim(),mountId)});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn2){var block=btn2.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn2.textContent;btn2.textContent="\u2713 Copi\xE9 !",btn2.classList.add("copied"),setTimeout(function(){btn2.textContent=old,btn2.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<label class="field-label">Assigné à</label>
+<div class="reui-variant-demo"><div id="selAvatar"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Avatars</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Groupes + séparateur">
+<h3>Groupes + séparateur</h3>
+<label class="field-label">Fuseau horaire</label>
+<div class="reui-variant-demo"><div id="selGroup"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Groupes</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Taille sm">
+<h3>Taille sm</h3>
+<label class="field-label">Filtre</label>
+<div class="reui-variant-demo"><div id="selSmall"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Taille sm</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Désactivé">
+<h3>Désactivé</h3>
+<label class="field-label">Indisponible</label>
+<div class="reui-variant-demo"><div id="selDisabled"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Désactivé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Sélection multiple (tags)" style="grid-column:span 2;">
+<h3>Sélection multiple (tags)</h3>
+<label class="field-label">Compétences</label>
+<div class="reui-variant-demo"><div id="selMulti"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Multiple</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</section>
+<footer class="note">@ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</footer>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-select-p5.txt

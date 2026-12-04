@@ -1,8 +1,57 @@
-# AK DESIGN — COMPOSANT Panneau de wallet — PARTIE 4/4 (suite directe de comp-alphakorner-oxygen-wallet-sheet-p3.txt)
+# AK DESIGN — COMPOSANT Panneau de wallet — PARTIE 4/8 (suite directe de comp-alphakorner-oxygen-wallet-sheet-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-wallet-sheet-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</div><script>(function(){"use strict";function tokenSheetHTML(idPrefix){return'<button type="button" class="oxy-ws-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div class="oxy-ws-address-row"><span class="oxy-ws-address"><span>0x71C7...9E3f</span><button type="button" data-copy="0x71C7656EC7ab88b098defB751B7401B5f6d8976F9E3f"><svg data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span></div><div class="oxy-ws-balance-hero"><span class="oxy-ws-balance-num">$24,850.50</span><span class="oxy-ws-balance-change"><span class="pos">+$142.80</span><span class="pos">(+2.45%)</span></span></div><div class="oxy-ws-actions"><button type="button" class="oxy-ws-action"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span>Send</span></button><button type="button" class="oxy-ws-action"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span>Swap</span></button><button type="button" class="oxy-ws-action"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg></span><span>Receive</span></button><button type="button" class="oxy-ws-action"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span>Buy</span></button></div><div class="oxy-ws-tokens"><div class="oxy-ws-tokens-head"><span>Tokens</span><span class="count">2 assets</span></div><div class="oxy-ws-token-row"><div class="oxy-ws-token-left"><div class="oxy-ws-token-icon" style="background:#3b0764;color:#d8b4fe;">SOL</div><div><p class="oxy-ws-token-name">Solana</p><p class="oxy-ws-token-sub">142.5 SOL</p></div></div><div><span class="oxy-ws-token-value">$10,623.50</span><span class="oxy-ws-token-change" style="color:#34d399;">+2.4%</span></div></div><div class="oxy-ws-token-row"><div class="oxy-ws-token-left"><div class="oxy-ws-token-icon" style="background:#1e3a8a;color:#93c5fd;">USDC</div><div><p class="oxy-ws-token-name">USD Coin</p><p class="oxy-ws-token-sub">12,500 USDC</p></div></div><div><span class="oxy-ws-token-value">$12,500.00</span><span class="oxy-ws-token-change" style="color:#34d399;">+0.01%</span></div></div></div><div class="oxy-ws-footer"><button type="button" class="oxy-ws-disconnect">Disconnect</button></div>'}function setupSheet(stageId,triggerId,overlayId,sideClass){var stage=document.getElementById(stageId),trigger=document.getElementById(triggerId),overlay=document.getElementById(overlayId),sheet=document.createElement("div");sheet.className="oxy-ws-sheet "+sideClass,sheet.innerHTML=tokenSheetHTML(),stage.appendChild(sheet);function open(){overlay.classList.add("open"),sheet.classList.add("open")}function close(){overlay.classList.remove("open"),sheet.classList.remove("open")}return trigger.addEventListener("click",open),overlay.addEventListener("click",close),sheet.querySelector("[data-close]").addEventListener("click",close),sheet.querySelector(".oxy-ws-disconnect").addEventListener("click",close),sheet.querySelectorAll("[data-copy]").forEach(function(btn){btn.addEventListener("click",function(){var addr=btn.getAttribute("data-copy");navigator.clipboard.writeText(addr).then(function(){var icon=btn.querySelector("svg"),original=icon.outerHTML;icon.outerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="color:#34d399;"><path d="M20 6L9 17l-5-5"/></svg>',setTimeout(function(){btn.innerHTML=original},2e3)})})}),document.addEventListener("keydown",function(e){e.key==="Escape"&&sheet.classList.contains("open")&&close()}),{open,close}}setupSheet("stage-right","trigger-right","overlay-right","side-right"),setupSheet("stage-left","trigger-left","overlay-left","side-left"),setupSheet("stage-bottom","trigger-bottom","overlay-bottom","side-bottom"),setupSheet("stage-modal","trigger-modal","overlay-modal","side-modal")})();function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}function akxCopyVariant(btn){var block=btn.closest(".reui-variant-block"),src=block.querySelector(".reui-variant-source"),code=src.textContent.trim().replace(/&lt;(\/?)([a-zA-Z][a-zA-Z0-9-]*)/g,"<$1$2").replace(/&gt;/g,">");akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}
-</script></body>
-</html>
-===== FIN DU CODE =====
+;font-family:ui-monospace,monospace;color:#f4f4f5;text-align:right}.oxy-ws-token-change{font-size:10.5px;font-family:ui-monospace,monospace}.oxy-ws-footer{margin-top:auto;padding:14px;border-top:1px solid #27272a}.oxy-ws-disconnect{width:100%;height:38px;border-radius:12px;border:1px solid #27272a;background:transparent;color:#f87171;font-weight:700;font-size:11.5px;cursor:pointer;transition:background-color .15s ease}.oxy-ws-disconnect:hover{background:#7f1d1d33}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Wallet Sheet</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/wallet-sheet.tsx</code> — panneau de sélection/gestion de wallet type Radix Dialog, avec 4 positions (drawer droite/gauche/bas, modal centré), adresse copiable, solde en avant, boutons d'action rapide (Send/Swap/Receive/Buy) et liste de tokens scrollable. Chaque variante ci-dessous est déclenchable et copiable indépendamment.</p>
+</div>
+<div class="reui-section">
+<h2>Variantes</h2>
+<p class="reui-section-desc">Cliquez sur le bouton pour ouvrir chaque variante dans sa scène ; le code HTML/CSS/JS autonome est copiable séparément pour chacune.</p>
+<div class="reui-variant-block" data-variant-name="Drawer (droite)">
+<div class="reui-variant-demo">
+<div style="width:100%;">
+<div class="oxy-ws-stage" id="stage-right">
+<button type="button" class="oxy-ws-trigger" id="trigger-right" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M22 10H2"/></svg>
+<span>0x71...9E3f</span>
+</button>
+<div class="oxy-ws-overlay" id="overlay-right"></div>
+</div>
+</div>
+</div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Drawer (droite)</span>
+<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source">
+&lt;!-- Bouton déclencheur --&gt;
+&lt;button type="button" class="oxy-ws-trigger" onclick="document.getElementById('my-wallet-sheet').classList.add('open');document.getElementById('my-wallet-overlay').classList.add('open')"&gt;
+  &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;&lt;rect x="2" y="6" width="20" height="12" rx="2"/&gt;&lt;path d="M22 10H2"/&gt;&lt;/svg&gt;
+  &lt;span&gt;0x71...9E3f&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- Voile + panneau (à placer dans un conteneur position:relative en pleine page) --&gt;
+&lt;div class="oxy-ws-overlay" id="my-wallet-overlay" onclick="document.getElementById('my-wallet-sheet').classList.remove('open');this.classList.remove('open')"&gt;&lt;/div&gt;
+&lt;div class="oxy-ws-sheet side-right" id="my-wallet-sheet"&gt;
+  &lt;button type="button" class="oxy-ws-close" onclick="document.getElementById('my-wallet-sheet').classList.remove('open');document.getElementById('my-wallet-overlay').classList.remove('open')"&gt;
+    &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"&gt;&lt;path d="M18 6 6 18M6 6l12 12"/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="oxy-ws-address-row"&gt;
+    &lt;span class="oxy-ws-address"&gt;&lt;span&gt;0x71C7...9E3f&lt;/span&gt;
+      &lt;button type="button" onclick="navigator.clipboard.writeText('0x71C7656EC7ab88b098defB751B7401B5f6d8976F9E3f')"&gt;
+        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;&lt;rect x="9" y="9" width="13" height="13" rx="2"/&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="oxy-ws-balance-hero"&gt;
+    &lt;span class="oxy-ws-balance-num"&gt;$24,850.50&lt;/span&gt;
+    &lt;span class="oxy-ws-balance-change"&gt;&lt;span class="pos"&gt;+$142.80&lt;/span&gt;&lt;span class="pos"&gt;(+2.45%)&lt;/span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="oxy-ws-actions"&gt;
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-wallet-sheet-p5.txt

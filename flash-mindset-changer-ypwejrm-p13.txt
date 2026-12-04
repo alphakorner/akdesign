@@ -1,123 +1,62 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 13/15 (suite directe de flash-mindset-changer-ypwejrm-p12.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 13/34 (suite directe de flash-mindset-changer-ypwejrm-p12.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p14.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-            useEffect(() => setActiveTab(initialTab), [initialTab]);
+        const Modal = ({ title, children, onClose }) => (
+            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={onClose}>
+                <div className="bg-white rounded-lg shadow-xl w-full max-w-md" onClick={(e) => e.stopPropagation()}>
+                    <div className="flex justify-between items-center p-4 border-b">
+                        <h3 id="modal-title" className="text-lg font-semibold">{title}</h3>
+                        <button onClick={onClose} aria-label="Close modal"><CloseIcon c="w-5 h-5" /></button>
+                    </div>
+                    {children}
+                </div>
+            </div>
+        );
+
+        // Updated for Firebase compatibility
+        const UpdateProfileModal = ({ user, onClose, onSave, showToast }) => {
+            const [name, setName] = useState(user.name);
+            const [profilePicture, setProfilePicture] = useState(user.profilePicture);
+
+            const handleSave = () => { onSave({ name, profilePicture }); onClose(); }; // onSave is now updateUserProfile
+            
+            // Note: Uploading files properly requires Firebase Storage references. 
+            // For this snippet we use a base64 string or keep it as URL text input to be safe for a single file demo.
+            const handleFileChange = (e) => { 
+                const file = e.target.files?.[0]; 
+                if (file) { 
+                    const reader = new FileReader(); 
+                    reader.onloadend = () => setProfilePicture(reader.result); 
+                    reader.readAsDataURL(file); 
+                } 
+            };
 
             return (
-                <main className="max-w-screen-xl mx-auto px-4 my-8">
-                    <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">My Account</h1>
-                    <div className="flex flex-col md:flex-row gap-8">
-                        {/* Sidebar */}
-                        <div className="w-full md:w-64 flex-shrink-0">
-                            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-                                <nav className="flex flex-col">
-                                    <button onClick={() => setActiveTab('profile')} className={`px-6 py-4 text-left font-medium flex items-center gap-3 transition-colors ${activeTab === 'profile' ? 'bg-orange-50 dark:bg-gray-700 text-orange-600' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}>
-                                        <UserCircleIcon /> Profile
-                                    </button>
-                                    <button onClick={() => setActiveTab('orders')} className={`px-6 py-4 text-left font-medium flex items-center gap-3 transition-colors ${activeTab === 'orders' ? 'bg-orange-50 dark:bg-gray-700 text-orange-600' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}>
-                                        <ShoppingBagIcon /> Orders
-                                    </button>
-                                    <button onClick={() => setActiveTab('settings')} className={`px-6 py-4 text-left font-medium flex items-center gap-3 transition-colors ${activeTab === 'settings' ? 'bg-orange-50 dark:bg-gray-700 text-orange-600' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}>
-                                        <GearIcon /> Settings
-                                    </button>
-                                </nav>
-                            </div>
+                <Modal title="Update profile" onClose={onClose}>
+                    <div className="p-6 space-y-4">
+                        <div className="flex flex-col items-center gap-4">
+                            <ProfileIcon c="w-24 h-24" src={profilePicture} />
+                            <input type="file" aria-label="Upload profile picture" accept="image/*" onChange={handleFileChange} className="text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100" />
                         </div>
-
-                        {/* Content Area */}
-                        <div className="flex-1">
-                            {activeTab === 'profile' && (
-                                <div className="space-y-6">
-                                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-                                        <div className="flex items-center gap-6 mb-6">
-                                            <ProfileIcon c="w-20 h-20" src={user.profilePicture} />
-                                            <div>
-                                                <h2 className="text-xl font-bold text-gray-900 dark:text-white">{user.name}</h2>
-                                                <p className="text-gray-500 dark:text-gray-400">{user.email}</p>
-                                            </div>
-                                        </div>
-                                        <button onClick={() => setShowProfileModal(true)} className="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors">Edit Profile</button>
-                                    </div>
-                                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-                                        <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Device Information</h3>
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                            <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg flex items-center gap-3">
-                                                <DesktopComputerIcon c="w-6 h-6 text-gray-500" />
-                                                <div><p className="text-sm text-gray-500 dark:text-gray-400">Operating System</p><p className="font-medium text-gray-900 dark:text-white">{deviceInfo.os}</p></div>
-                                            </div>
-                                            <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg flex items-center gap-3">
-                                                <ShieldCheckIcon c="w-6 h-6 text-gray-500" />
-                                                <div><p className="text-sm text-gray-500 dark:text-gray-400">Browser</p><p className="font-medium text-gray-900 dark:text-white">{deviceInfo.browser}</p></div>
-                                            </div>
-                                        </div>
-                                        <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">Last seen: {deviceInfo.lastSeen}</p>
-                                    </div>
-                                </div>
-                            )}
-
-                            {activeTab === 'orders' && (
-                                <div className="space-y-4">
-                                    <p className="text-gray-500">Order history is viewed from the Admin panel in this demo configuration, but recent order submissions are logged in backend.</p>
-                                </div>
-                            )}
-
-                            {activeTab === 'settings' && (
-                                <div className="space-y-6">
-                                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
-                                        <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Security</h3>
-                                        <button onClick={() => setShowPasswordModal(true)} className="w-full sm:w-auto px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Change Password</button>
-                                    </div>
-                                    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-red-100 dark:border-red-900/30">
-                                        <h3 className="text-lg font-semibold mb-2 text-red-600">Danger Zone</h3>
-                                        <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Permanently delete your account and all associated data.</p>
-                                        <button onClick={() => setShowDeleteModal(true)} className="px-4 py-2 bg-red-50 text-red-600 border border-red-200 rounded-lg hover:bg-red-100 transition-colors">Delete Account</button>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
+                        <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Full Name" aria-label="Full Name" className="w-full p-2 border rounded" />
+                        <button onClick={handleSave} className="w-full py-2 bg-orange-600 text-white rounded">Save Changes</button>
                     </div>
-
-                    {showProfileModal && <UpdateProfileModal user={user} onClose={() => setShowProfileModal(false)} onSave={onUpdateUser} showToast={showToast} />}
-                    {showPasswordModal && <UpdatePasswordModal onClose={() => setShowPasswordModal(false)} showToast={showToast} />}
-                    {showDeleteModal && <DeleteAccountModal onClose={() => setShowDeleteModal(false)} onDelete={onDeleteAccount} />}
-                </main>
+                </Modal>
             );
         };
 
-        const App = () => {
-            const [currentPage, setCurrentPage] = useState('home');
-            const [user, setUser] = useState(null);
-            const [authError, setAuthError] = useState('');
-            const [selectedProduct, setSelectedProduct] = useState(null);
-            
-            // Core Data
-            const [products, setProducts] = useState([]);
-            const [cart, setCart] = useState([]);
-            const [wishlist, setWishlist] = useState([]);
-            
-            const [loading, setLoading] = useState(true);
-            const [toast, setToast] = useState(null);
-            const [showGoToTop, setShowGoToTop] = useState(false);
-            const [deviceInfo, setDeviceInfo] = useState(null);
-            const [navigationHistory, setNavigationHistory] = useState([]);
-            const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
-
-            // 1. Initial Load: Fetch Products & Device Info
-            useEffect(() => { 
-                setLoading(true); 
-                setDeviceInfo(getDeviceDetails()); 
-                fetchProducts();
-            }, []);
-
-            // Fetch Products from Firestore
-            const fetchProducts = async () => {
-                try {
-                    const productsCol = collection(db, 'products');
-                    const productSnapshot = await getDocs(productsCol);
-                    if (!productSnapshot.empty) {
-                        const productList = productSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                        setProducts(productList);
-                    } else {
+        const UpdatePasswordModal = ({ onClose, showToast }) => {
+            const [showPasswords, setShowPasswords] = useState(false);
+            const handleSave = () => { showToast('Password updated successfully! (Function not connected for demo)'); onClose(); };
+            return (
+                <Modal title="Update password" onClose={onClose}>
+                    <div className="p-6 space-y-4">
+                        <input type={showPasswords ? 'text' : 'password'} placeholder="New password" aria-label="New password" className="w-full p-2 border rounded" />
+                        <input type={showPasswords ? 'text' : 'password'} placeholder="Confirm new password" aria-label="Confirm new password" className="w-full p-2 border rounded" />
+                        <div className="flex items-center">
+                            <input type="checkbox" id="showpass" checked={showPasswords} onChange={(e) => setShowPasswords(e.target.checked)} className="h-4 w-4 rounded" />
+                            <label htmlFor="showpass" className="ml-2 text-sm text-gray-600">Show passwords</label>
+                        </div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p14.txt

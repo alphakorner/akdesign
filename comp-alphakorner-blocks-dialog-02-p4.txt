@@ -1,0 +1,36 @@
+# AK DESIGN — COMPOSANT Dialogue avec icône d'avertissement — PARTIE 4/4 (suite directe de comp-alphakorner-blocks-dialog-02-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+lk-switch:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.blk-switch-row{display:flex;align-items:flex-start;gap:12px}.blk-switch-row .blk-switch{margin-top:2px}.blk-switch-text strong{display:block;font-size:13px;font-weight:500}.blk-switch-text p{margin:2px 0 0;font-size:12px;color:var(--muted-foreground)}.blk-icon-circle{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}.blk-icon-circle.success{background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)}.blk-icon-circle.warning{background:color-mix(in srgb,var(--destructive) 14%,transparent);color:var(--destructive)}.blk-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0}.blk-badge{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:500;color:var(--muted-foreground);background:var(--background)}@keyframes blk-spin{to{transform:rotate(360deg)}}.blk-d2-body{display:flex;gap:16px;align-items:flex-start;padding-top:24px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Dialogue avec icône d'avertissement</h1>
+<p>Port du dialogue de désactivation de compte : icône d'avertissement dans un cercle, message de mise en garde, et deux actions de pied de page empilées en mobile puis alignées à droite en desktop.</p>
+</div>
+<div class="reui-section">
+<h2>Aperçu interactif</h2>
+<p class="reui-section-desc">Cliquez pour ouvrir le dialogue d'avertissement.</p>
+<div class="reui-panel">
+<button class="reui-btn destructive" id="open-d2" type="button">Désactiver le compte</button>
+</div>
+</div>
+</div>
+<dialog class="blk-dialog" data-wide id="dlg-2" aria-labelledby="d2-title">
+<div class="blk-dialog-body blk-d2-body">
+<div class="blk-icon-circle warning"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+<div>
+<h3 class="blk-dialog-title" id="d2-title">Désactiver le compte</h3>
+<p class="blk-dialog-desc">Êtes-vous sûr de vouloir désactiver votre compte ? Toutes vos données seront définitivement supprimées. Cette action est irréversible.</p>
+</div>
+</div>
+<div class="blk-dialog-footer stack-mobile">
+<button class="reui-btn blk-btn-half" data-close type="button">Annuler</button>
+<button class="reui-btn destructive blk-btn-half" data-close type="button">Désactiver</button>
+</div>
+</dialog><script>(function(){"use strict";function blkWireDialog(dialog,opts){opts=opts||{};function reduceMotion(){return window.matchMedia("(prefers-reduced-motion: reduce)").matches}function open(){typeof dialog.showModal=="function"&&dialog.showModal(),requestAnimationFrame(function(){requestAnimationFrame(function(){dialog.classList.add("show")})}),opts.onOpen&&opts.onOpen()}function close(){dialog.classList.remove("show");var delay=reduceMotion()?0:160;setTimeout(function(){try{dialog.close()}catch{}},delay),opts.onClose&&opts.onClose()}return dialog.querySelectorAll("[data-close]").forEach(function(btn){btn.addEventListener("click",function(e){e.preventDefault(),close()})}),dialog.addEventListener("cancel",function(e){e.preventDefault(),close()}),dialog.addEventListener("click",function(e){var rect=dialog.getBoundingClientRect(),inside=e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom;inside||close()}),{open,close}}var d2=document.getElementById("dlg-2"),w2=blkWireDialog(d2);document.getElementById("open-d2").addEventListener("click",w2.open)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

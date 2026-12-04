@@ -1,0 +1,28 @@
+# AK DESIGN — COMPOSANT Jauge compteur de vitesse — PARTIE 3/3 (suite directe de comp-alphakorner-prog-gauge-speed-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<path class="ak-gau__arc ak-gau__glow" d="M30 200 A170 170 0 0 1 370 200" fill="none" stroke="url(#akGauG)" stroke-width="18" stroke-linecap="round" stroke-dasharray="534.07" stroke-dashoffset="534.07"/>
+<g class="ak-gau__ticks"></g>
+<!-- Aiguille -->
+<g class="ak-gau__needle">
+<path d="M200 58 L206 196 L200 214 L194 196 Z" fill="#fff"/>
+<path d="M200 58 L203 150 L197 150 Z" fill="#ef4444"/>
+</g>
+<circle cx="200" cy="200" r="15" fill="url(#akGauHub)" stroke="rgba(255,255,255,.18)"/>
+<circle cx="200" cy="200" r="4" fill="#ef4444"/>
+</svg>
+</div>
+<figcaption class="ak-gau__read">
+<span class="ak-gau__num">0</span>
+<span class="ak-gau__unit">km/h</span>
+<span class="ak-gau__mode">Éco</span>
+</figcaption>
+<div class="ak-gau__ctrl">
+<label for="akGauR">Accélérateur</label>
+<input class="ak-gau__range" id="akGauR" type="range" min="0" max="240" step="1" value="0" aria-label="Régler la vitesse">
+</div>
+</figure><script>(function(){for(var root=document.querySelector(".ak-gau"),g=root.querySelector(".ak-gau__ticks"),arc=root.querySelector(".ak-gau__arc"),needle=root.querySelector(".ak-gau__needle"),num=root.querySelector(".ak-gau__num"),mode=root.querySelector(".ak-gau__mode"),dial=root.querySelector(".ak-gau__dial"),range=root.querySelector(".ak-gau__range"),NS="http://www.w3.org/2000/svg",MAX=240,L=534.07,shown=0,raf=null,v=0;v<=MAX;v+=10){var a=Math.PI*(1-v/MAX),big=v%40===0,r1=150,r2=big?134:142,l=document.createElementNS(NS,"line");if(l.setAttribute("x1",200+r1*Math.cos(a)),l.setAttribute("y1",200-r1*Math.sin(a)),l.setAttribute("x2",200+r2*Math.cos(a)),l.setAttribute("y2",200-r2*Math.sin(a)),l.setAttribute("stroke",big?"rgba(255,255,255,.55)":"rgba(255,255,255,.2)"),l.setAttribute("stroke-width",big?2.5:1.5),l.setAttribute("stroke-linecap","round"),g.appendChild(l),big){var t=document.createElementNS(NS,"text");t.setAttribute("class","ak-gau__tick-l"),t.setAttribute("text-anchor","middle"),t.setAttribute("x",200+116*Math.cos(a)),t.setAttribute("y",205-116*Math.sin(a)),t.textContent=v,g.appendChild(t)}}function set(val){val=Math.max(0,Math.min(MAX,val));var k=val/MAX;arc.style.strokeDashoffset=L*(1-k),needle.style.transform="rotate("+(-90+180*k)+"deg)",dial.setAttribute("aria-valuenow",Math.round(val)),dial.setAttribute("aria-valuetext",Math.round(val)+" km/h"),root.classList.toggle("is-hot",val>=175),root.classList.toggle("is-warm",val>=110&&val<175),mode.textContent=val>=175?"Zone rouge":val>=110?"Sport":val>=50?"Confort":"\xC9co";var from=shown,t0=performance.now();cancelAnimationFrame(raf),(function step(t2){var p=Math.min(1,(t2-t0)/900),e=1-Math.pow(1-p,3);shown=from+(val-from)*e,num.textContent=Math.round(shown),p<1&&(raf=requestAnimationFrame(step))})(t0)}range.addEventListener("input",function(){set(+range.value)}),setTimeout(function(){range.value=186,set(186)},200),setTimeout(function(){range.value=132,set(132)},1300)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

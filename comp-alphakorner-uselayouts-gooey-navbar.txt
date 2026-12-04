@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Navigation gooey fusionnante — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-gooey-navbar-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Navigation gooey fusionnante
 # id : AlphaKorner/uselayouts-gooey-navbar
 # catégorie : navigation
@@ -17,40 +21,5 @@ Je veux une barre de navigation autonome (HTML/CSS/JS vanilla, sans dépendance)
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gooey Navbar — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:48px 20px;display:flex;justify-content:center}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-nav-wrap{position:relative;display:inline-flex;user-select:none}.usl-goo-layer{position:absolute;inset:0;filter:url(#usl-goo);pointer-events:none;z-index:0}.usl-blob{position:absolute;top:0;left:0;height:100%;border-radius:999px;background:#000;transform:translate(0);transition:transform .35s cubic-bezier(.22,1,.36,1),width .35s cubic-bezier(.22,1,.36,1),opacity .2s ease}.usl-blob.usl-blob-hover{opacity:0}.usl-links{position:relative;z-index:2;display:flex;align-items:center}.usl-links a{position:relative;display:flex;align-items:center;justify-content:center;height:47px;padding:0 24px;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.02em;color:#0000008c;text-decoration:none;white-space:nowrap;transition:color .3s ease}:root:not([data-theme=light]) .usl-links a,:root[data-theme=dark] .usl-links a{color:#ffffff8c}.usl-links a.is-covered{color:#fff}.usl-links a .usl-dot{position:absolute;left:50%;bottom:6px;margin-left:-2px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:0;transition:opacity .2s}.usl-links a.is-active .usl-dot{opacity:1}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Gooey Navbar</h1>
-<p>Port HTML/CSS/JS autonome de <code>gooey-navbar.tsx</code> — navigation en pilules qui fusionnent l'une dans l'autre au survol grâce à un filtre SVG (technique gooey), avec point actif.</p>
-</div>
-<div class="reui-section">
-<h2>Démo</h2>
-<p class="reui-section-desc">Survolez les liens : la pilule active et la pilule survolée se fondent l'une dans l'autre par effet liquide.</p>
-<div class="reui-panel">
-<div class="usl-nav-wrap" id="usl-nav">
-<svg width="0" height="0" style="position:absolute">
-<filter id="usl-goo">
-<feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur" />
-<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -11" result="goo" />
-</filter>
-</svg>
-<div class="usl-goo-layer">
-<div class="usl-blob usl-blob-active" id="usl-blob-active"></div>
-<div class="usl-blob usl-blob-hover" id="usl-blob-hover"></div>
-</div>
-<nav class="usl-links" id="usl-links" aria-label="Navigation principale">
-<a href="#home" data-idx="0">Accueil<span class="usl-dot"></span></a>
-<a href="#work" data-idx="1">Projets<span class="usl-dot"></span></a>
-<a href="#about" data-idx="2">À propos<span class="usl-dot"></span></a>
-<a href="#lab" data-idx="3">Labo<span class="usl-dot"></span></a>
-<a href="#contact" data-idx="4">Contact<span class="usl-dot"></span></a>
-</nav>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var wrap=document.getElementById("usl-nav"),links=document.getElementById("usl-links"),items=Array.prototype.slice.call(links.querySelectorAll("a")),blobActive=document.getElementById("usl-blob-active"),blobHover=document.getElementById("usl-blob-hover"),activeIdx=0,hoveredIdx=null;function positionBlob(el,link){el.style.width=link.offsetWidth+"px",el.style.transform="translateX("+link.offsetLeft+"px)"}function render(){items.forEach(function(a,idx){var isActive=idx===activeIdx,isHovered=idx===hoveredIdx;a.classList.toggle("is-active",isActive),a.classList.toggle("is-covered",isActive||isHovered)}),positionBlob(blobActive,items[activeIdx]),hoveredIdx!==null&&hoveredIdx!==activeIdx?(blobHover.style.opacity="1",positionBlob(blobHover,items[hoveredIdx])):blobHover.style.opacity="0"}items.forEach(function(a,idx){a.addEventListener("mouseenter",function(){hoveredIdx=idx,render()}),a.addEventListener("click",function(e){e.preventDefault(),activeIdx=idx,render()})}),wrap.addEventListener("mouseleave",function(){hoveredIdx=null,render()}),window.addEventListener("resize",render),render(),setTimeout(render,60)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-gooey-navbar-p2.txt

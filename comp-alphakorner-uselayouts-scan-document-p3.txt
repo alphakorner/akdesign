@@ -1,0 +1,43 @@
+# AK DESIGN — COMPOSANT Scan Document — PARTIE 3/4 (suite directe de comp-alphakorner-uselayouts-scan-document-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-scan-document-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+eight:7px;border-radius:999px;background:linear-gradient(to bottom,#fb923c,#f97316,#ea580c);box-shadow:0 0 16px 3px #fdba7499,0 5px 9px -1px #ffedd599;z-index:5;opacity:0}.usl-sd-bar.animate{animation:usl-sd-scan 4.5s cubic-bezier(.645,.045,.355,1) 1;opacity:1}@keyframes usl-sd-scan{0%{transform:translate(-50%) translateY(0);opacity:1}10%{transform:translate(-50%) translateY(0)}45%{transform:translate(-50%) translateY(132px)}55%{transform:translate(-50%) translateY(132px)}90%{transform:translate(-50%) translateY(0)}to{transform:translate(-50%) translateY(0);opacity:1}}.usl-sd-btn{display:inline-flex;align-items:center;gap:8px;border-radius:8px;border:1px solid #84cc16;border-bottom-width:4px;background:var(--primary);color:var(--primary-foreground);padding:8px 22px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font);transition:transform .2s ease,opacity .2s ease}.usl-sd-btn:active{transform:scale(.97)}.usl-sd-btn:disabled{opacity:.7;cursor:not-allowed}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Scan Document</h1>
+<p>Cliquez sur Scanner et une page se déplie, se retourne, et une barre lumineuse la lit. Terminé reste affiché, puis ça se réinitialise.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Au clic, la page se déplie depuis le bas (scaleY), puis pivote en 3D (rotateY) pendant qu'une barre lumineuse orange balaie de haut en bas. L'état "Terminé" reste affiché un instant avant réinitialisation automatique.</p>
+<div class="reui-panel">
+<div class="usl-sd">
+<div class="usl-sd-stage">
+<div class="usl-sd-doc" id="usl-sd-doc">
+<div class="usl-sd-spine"></div>
+<div class="usl-sd-flip" id="usl-sd-flip">
+<div class="usl-sd-face usl-sd-front">
+<div class="ln ln1"></div><div class="ln ln2"></div><div class="ln ln3"></div><div class="ln ln4"></div><div class="ln ln5"></div><div class="ln ln6"></div>
+<div class="usl-sd-signature"></div>
+</div>
+<div class="usl-sd-face usl-sd-back"></div>
+<div class="usl-sd-bar" id="usl-sd-bar" style="z-index:6"></div>
+<div class="usl-sd-bar" id="usl-sd-bar2" style="z-index:4"></div>
+</div>
+</div>
+</div>
+<button class="usl-sd-btn" id="usl-sd-btn" type="button">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.77 10a1 1 0 0 1-1-1V6.92A4.92 4.92 0 0 1 6.69 2h2.31a1 1 0 1 1 0 1.77H6.69A3.15 3.15 0 0 0 3.54 6.92v2.31a1 1 0 0 1-.77.77Z"/><path d="M21.23 10a1 1 0 0 1-.77-.77V6.92a3.15 3.15 0 0 0-3.15-3.15h-2.31a1 1 0 1 1 0-1.77h2.31A4.92 4.92 0 0 1 22.23 6.92v2.31a1 1 0 0 1-1 .77Z"/></svg>
+<span id="usl-sd-label">Scanner</span>
+</button>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var btn=document.getElementById("usl-sd-btn"),label=document.getElementById("usl-sd-label"),doc=document.getElementById("usl-sd-doc"),flip=document.getElementById("usl-sd-flip"),bar=document.getElementById("usl-sd-bar"),bar2=document.getElementById("usl-sd-bar2"),reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,status="idle",t1=null,t2=null;function clearTimers(){t1&&(clearTimeout(t1),t1=null),t2&&(clearTimeout(t2),t2=null)}btn.addEventListener("click",function(){if(status==="idle"){status="scanning",btn.disabled=!0,label.textContent="Num\xE9risation",clearTimers(),doc.classList.add("show");var scanMs=reduceMotion?900:5e3,flipDuration=reduceMotion?"0.2s":"4.5s";flip.style.transitionDuration=flipDuration,bar.style.animationDuration=flipDuration,bar2.style.animationDuration=flipDuration,requestAnimationFrame(function(){flip.classList.add("spin"),bar.classList.add("animate"),bar2.classList.add("animate")}),t1=window.setTimeout(function(){status="done",label.textContent="Termin\xE9",t2=window.setTimeout(function(){status="idle",btn.disabled=!1,label.textContent="Scanner",doc.classList.remove("show"),flip.classList.remove("spin"),bar.classList.remove("animate"),bar2.classList.remove("animate")},1100)},scanMs)}})})();
+</script></body>
+</html>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-scan-document-p4.txt

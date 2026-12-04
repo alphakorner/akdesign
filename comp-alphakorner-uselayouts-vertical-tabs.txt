@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Onglets verticaux à galerie — PARTIE 1/2
+# AK DESIGN — COMPOSANT Onglets verticaux à galerie — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-vertical-tabs-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,37 +21,5 @@ Je veux un composant d'onglets verticaux autonome (HTML/CSS/JS vanilla, sans dé
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vertical Tabs — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:24px}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-grid{display:grid;grid-template-columns:1fr;gap:28px}@media(min-width:760px){.usl-grid{grid-template-columns:5fr 7fr;align-items:start}}.usl-tabs-col{display:flex;flex-direction:column}.usl-heading{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0 0 24px}.usl-tablist{display:flex;flex-direction:column}.usl-tab{position:relative;display:flex;align-items:flex-start;gap:14px;padding:18px 0 18px 16px;border-top:1px solid var(--border);cursor:pointer;background:none;border-left:none;border-right:none;border-bottom:none;text-align:left;font:inherit;color:var(--muted-foreground)}.usl-tab:first-child{border-top:none}.usl-tab.is-active{color:var(--foreground)}.usl-tab-rail{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--border)}.usl-tab-rail-fill{position:absolute;top:0;left:0;width:100%;height:0;background:var(--foreground);transition:height linear}.usl-tab.is-active .usl-tab-rail-fill{height:100%}.usl-tab-num{font-size:10px;font-weight:600;margin-top:3px;opacity:.5;font-variant-numeric:tabular-nums;flex-shrink:0}.usl-tab-body{display:flex;flex-direction:column;gap:6px;flex:1}.usl-tab-title{font-size:22px;font-weight:400;letter-spacing:-.01em;transition:color .15s}.usl-tab.is-active .usl-tab-title{color:var(--foreground)}.usl-tab-desc{max-height:0;opacity:0;overflow:hidden;transition:max-height .3s cubic-bezier(.23,1,.32,1),opacity .3s ease;font-size:13.5px;color:var(--muted-foreground);line-height:1.5;max-width:26rem}.usl-tab.is-active .usl-tab-desc{max-height:80px;opacity:1}.usl-gallery{position:relative;aspect-ratio:4/3;border-radius:28px;overflow:hidden;border:1px solid var(--border);background:var(--muted)}.usl-slide{position:absolute;inset:0;transform:translateY(-100%);transition:transform .34s cubic-bezier(.32,.72,0,1)}.usl-slide.is-current{transform:translateY(0)}.usl-slide.is-exit{transform:translateY(100%)}.usl-slide .usl-ph{width:100%;height:100%;display:block}.usl-gallery-nav{position:absolute;bottom:20px;right:20px;display:flex;gap:10px;z-index:5}.usl-gallery-btn{all:unset;box-sizing:border-box;width:42px;height:42px;border-radius:999px;background:color-mix(in srgb,var(--background) 80%,transparent);backdrop-filter:blur(8px);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--foreground)}.usl-gallery-btn:active{transform:scale(.92)}.usl-gallery-btn svg{width:18px;height:18px}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Vertical Tabs</h1>
-<p>Port HTML/CSS/JS autonome de <code>vertical-tabs.tsx</code> — onglets verticaux avec barre de progression auto-play et changement de contenu fluide (glissement vertical).</p>
-</div>
-<div class="reui-section">
-<h2>Démo</h2>
-<p class="reui-section-desc">Chaque onglet avance automatiquement toutes les 5 secondes ; survolez la galerie pour mettre en pause.</p>
-<div class="reui-panel">
-<div class="usl-grid">
-<div class="usl-tabs-col">
-<h2 class="usl-heading">Comment je peux vous aider</h2>
-<div class="usl-tablist" id="usl-tablist"></div>
-</div>
-<div>
-<div class="usl-gallery" id="usl-gallery">
-<div class="usl-gallery-nav">
-<button type="button" class="usl-gallery-btn" id="usl-prev" aria-label="Précédent">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-</button>
-<button type="button" class="usl-gallery-btn" id="usl-next" aria-label="Suivant">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-vertical-tabs-p2.txt

@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Textarea reui — zone de texte complète — PARTIE 1/2
+# AK DESIGN — COMPOSANT Textarea reui — zone de texte complète — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-textarea-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,53 +21,5 @@ Crée une zone de texte (textarea) façon reui.io/shadcn, en HTML/CSS/JS vanille
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>reui — Textarea</title><style>:root{--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--background:#ffffff;--foreground:#252525;--card:#ffffff;--secondary:#f7f7f7;--muted:#f7f7f7;--muted-foreground:#8a8a8a;--accent:#f2f2f2;--destructive:#e0393f;--warning:#d97706;--border:#e5e5e5;--input:#e0e0e0;--ring:#b5b5b5;--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#212121;--foreground:#f7f7f7;--card:#2a2a2a;--secondary:#3a3a3a;--muted:#383838;--muted-foreground:#a8a8a8;--accent:#454545;--destructive:#f47b7b;--warning:#fbbf24;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.16);--ring:#707070}}:root[data-theme=dark]{--background:#212121;--foreground:#f7f7f7;--card:#2a2a2a;--secondary:#3a3a3a;--muted:#383838;--muted-foreground:#a8a8a8;--accent:#454545;--destructive:#f47b7b;--warning:#fbbf24;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.16);--ring:#707070}*{box-sizing:border-box}html,body{margin:0}body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:14px;line-height:1.5;padding:24px 16px 64px;-webkit-font-smoothing:antialiased}.wrap{max-width:960px;margin:0 auto}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}h1{font-size:22px;font-weight:600;margin:0 0 4px}.sub{color:var(--muted-foreground);margin:0;font-size:13.5px;max-width:560px}.theme-btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:var(--radius-md);padding:7px 12px;font-size:13px;cursor:pointer}.theme-btn:hover{background:var(--accent)}section{margin-bottom:36px}h2.h{font-size:16px;margin:0 0 14px}.panel{border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);padding:22px}.panel .desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 18px}.controls{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:18px;border-bottom:1px dashed var(--border)}.ctrl-group{display:flex;flex-direction:column;gap:6px}.ctrl-group label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground)}.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-md);padding:2px;background:var(--secondary)}.seg button{border:none;background:transparent;color:var(--muted-foreground);font-size:12.5px;font-weight:500;padding:5px 11px;border-radius:calc(var(--radius-md) - 2px);cursor:pointer}.seg button[aria-pressed=true]{background:var(--card);color:var(--foreground);box-shadow:0 1px 2px #00000014}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);padding:18px;display:flex;flex-direction:column;gap:10px}.card-title{font-size:12px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em;margin:0}.field-label{font-size:13px;font-weight:500}.field-desc{font-size:12px;color:var(--muted-foreground)}.reui-textarea{display:flex;width:100%;min-height:64px;border-radius:var(--radius-lg);border:1px solid var(--input);background:transparent;color:inherit;font:inherit;padding:9px 11px;outline:none;resize:vertical;transition:border-color .15s,box-shadow .15s}.reui-textarea::placeholder{color:var(--muted-foreground)}.reui-textarea:focus-visible{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 35%,transparent)}.reui-textarea[aria-invalid=true]{border-color:var(--destructive);box-shadow:0 0 0 3px color-mix(in srgb,var(--destructive) 20%,transparent)}.reui-textarea:disabled{cursor:not-allowed;opacity:.5;background:var(--muted)}.counter{font-size:11.5px;color:var(--muted-foreground);text-align:right;font-variant-numeric:tabular-nums}.counter.warn{color:var(--warning)}.counter.limit{color:var(--destructive);font-weight:600}.row-between{display:flex;align-items:center;justify-content:space-between}footer{text-align:center;color:var(--muted-foreground);font-size:11.5px;margin-top:40px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head>
-<body>
-<div class="wrap">
-<div class="top">
-<div>
-<h1>Textarea</h1>
-<p class="sub">Port HTML/CSS/JS autonome du composant Textarea de reui.io — états (normal, invalide, désactivé) et compositions notables.</p>
-</div>
-<button class="theme-btn" id="themeBtn" type="button">Thème</button>
-</div>
-<section>
-<h2 class="h">Playground</h2>
-<div class="panel">
-<p class="desc">Basculez l'état pour voir les styles de focus, d'erreur et de désactivation.</p>
-<div class="controls">
-<div class="ctrl-group">
-<label>État</label>
-<div class="seg" id="stateSeg">
-<button type="button" aria-pressed="true" data-s="default">Défaut</button>
-<button type="button" aria-pressed="false" data-s="invalid">Invalide</button>
-<button type="button" aria-pressed="false" data-s="disabled">Désactivé</button>
-</div>
-</div>
-</div><textarea class="reui-textarea" id="playArea" rows="4" placeholder="Tapez votre message ici…"></textarea></div>
-</section>
-<section>
-<h2 class="h">Compositions notables</h2>
-<div class="grid">
-<div class="card">
-<p class="card-title">Simple</p><textarea class="reui-textarea" rows="4" placeholder="Tapez votre message ici…"></textarea></div>
-<div class="card">
-<p class="card-title">Avec libellé</p>
-<label class="field-label" for="ta-label">Votre message</label><textarea class="reui-textarea" id="ta-label" rows="4" placeholder="Tapez votre message ici…"></textarea></div>
-<div class="card">
-<p class="card-title">Avec libellé et description</p>
-<label class="field-label" for="ta-desc">Retour</label><textarea class="reui-textarea" id="ta-desc" rows="4" placeholder="Tapez votre message ici…"></textarea><span class="field-desc">Tapez votre message et appuyez sur Entrée pour envoyer.</span>
-</div>
-<div class="card">
-<p class="card-title">Désactivé</p>
-<label class="field-label" for="ta-dis">Message (désactivé)</label><textarea class="reui-textarea" id="ta-dis" rows="4" placeholder="Tapez votre message ici…" disabled></textarea></div>
-<div class="card">
-<p class="card-title">Invalide</p>
-<label class="field-label" for="ta-inv">Commentaire</label><textarea class="reui-textarea" id="ta-inv" rows="4" aria-invalid="true" placeholder="Tapez votre message ici…"></textarea><span class="field-desc" style="color:var(--destructive)">Ce champ est requis.</span>
-</div>
-<div class="card">
-<p class="card-title">Auto-redimension + compteur de caractères</p>
-<div class="row-between">
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-textarea-p2.txt

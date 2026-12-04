@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Texte Matrix — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-matrix-text-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Texte Matrix
 # id : AlphaKorner/kokonut-matrix-text
 # catégorie : textes
@@ -17,28 +21,5 @@ Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) de texte a
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Texte Matrix — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control input{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kok-mx-btn{height:34px;padding:0 16px;border-radius:8px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font-weight:600;font-size:12.5px;cursor:pointer;align-self:flex-end}.kok-mx-btn:hover{background:var(--muted)}.kok-mx-stage{display:flex;align-items:center;justify-content:center;min-height:150px;background:#050505;border-radius:14px;padding:20px}.kok-mx-text{display:flex;flex-wrap:wrap;justify-content:center}.kok-mx-letter{display:inline-block;width:1ch;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:44px;color:#e5e5e5;font-variant-numeric:tabular-nums;transition:color .1s,text-shadow .1s}.kok-mx-letter.kok-mx-on{color:#00ff5f;text-shadow:0 2px 8px rgba(0,255,95,.55)}@media(max-width:600px){.kok-mx-letter{font-size:30px}}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Texte Matrix</h1>
-<p>Port HTML/CSS/JS autonome de <code>matrix-text.tsx</code> (KokonutUI) — chaque lettre passe par des caractères aléatoires avant de se fixer sur la lettre finale, façon décodage Matrix.</p>
-</div>
-<div class="reui-section">
-<h2>Démonstration</h2>
-<p class="reui-section-desc">L'animation se joue automatiquement au chargement. Modifiez le texte ou cliquez sur « Rejouer » pour la relancer.</p>
-<div class="reui-controls">
-<div class="reui-control" style="flex:1;min-width:220px;"><label>Texte</label>
-<input type="text" id="mx-input" value="HelloWorld!" maxlength="24">
-</div>
-<button class="kok-mx-btn" id="mx-replay">Rejouer</button>
-</div>
-<div class="reui-panel kok-mx-stage">
-<div class="kok-mx-text" id="mx-text" aria-label="Animation de texte façon Matrix"></div>
-</div>
-</div>
-</div><script>(function(){"use strict";var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,input=document.getElementById("mx-input"),replayBtn=document.getElementById("mx-replay"),textEl=document.getElementById("mx-text"),LETTER_ANIM_DURATION=500,LETTER_INTERVAL=90,INITIAL_DELAY=250,running=!1,timers=[];function clearTimers(){timers.forEach(function(t){clearTimeout(t)}),timers=[]}function randChar(){return Math.random()>.5?"1":"0"}function build(text){textEl.innerHTML="",text.split("").forEach(function(ch){var span=document.createElement("span");span.className="kok-mx-letter",span.textContent=ch===" "?"\xA0":ch,textEl.appendChild(span)})}function animate(text){clearTimers(),running=!0;var spans=Array.prototype.slice.call(textEl.querySelectorAll(".kok-mx-letter"));if(reduceMotion){spans.forEach(function(span,i){span.textContent=text[i]===" "?"\xA0":text[i],span.classList.remove("kok-mx-on")}),running=!1;return}text.split("").forEach(function(ch,index){if(ch!==" "){var t1=setTimeout(function(){var span=spans[index];span.textContent=randChar(),span.classList.add("kok-mx-on");var t2=setTimeout(function(){span.textContent=ch,span.classList.remove("kok-mx-on")},LETTER_ANIM_DURATION);timers.push(t2)},index*LETTER_INTERVAL);timers.push(t1)}});var totalTime=text.length*LETTER_INTERVAL+LETTER_ANIM_DURATION,t3=setTimeout(function(){running=!1},totalTime);timers.push(t3)}function replay(){var text=input.value||"HelloWorld!";build(text),animate(text)}replayBtn.addEventListener("click",replay),input.addEventListener("keydown",function(e){e.key==="Enter"&&replay()}),input.addEventListener("blur",function(){build(input.value||"HelloWorld!")}),build(input.value),setTimeout(function(){animate(input.value||"HelloWorld!")},INITIAL_DELAY)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-matrix-text-p2.txt

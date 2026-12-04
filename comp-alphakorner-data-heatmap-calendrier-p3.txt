@@ -1,0 +1,31 @@
+# AK DESIGN — COMPOSANT Heatmap calendrier — PARTIE 3/4 (suite directe de comp-alphakorner-data-heatmap-calendrier-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-data-heatmap-calendrier-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+rtant}}
+</style></head>
+<body>
+<section class="ak-dcal" aria-labelledby="ak-dcal-h">
+<div class="ak-dcal__head">
+<h2 id="ak-dcal-h">Activité de l'équipe<small>Déploiements et revues · 12 derniers mois</small></h2>
+<div class="ak-dcal__stats">
+<div class="ak-dcal__stat"><b class="ak-dcal__tot">—</b><span>contributions</span></div>
+<div class="ak-dcal__stat"><b class="ak-dcal__best">—</b><span>plus longue série</span></div>
+<div class="ak-dcal__stat"><b class="ak-dcal__cur">—</b><span>série en cours</span></div>
+</div>
+</div>
+<div class="ak-dcal__scroll">
+<div class="ak-dcal__wrap">
+<div class="ak-dcal__months" aria-hidden="true"></div>
+<div class="ak-dcal__days" aria-hidden="true"><span></span><span>Lun</span><span></span><span>Mer</span><span></span><span>Ven</span><span></span></div>
+<div class="ak-dcal__grid" tabindex="0" role="img"></div>
+</div>
+</div>
+<div class="ak-dcal__foot">
+<span>Survolez un jour ou utilisez les flèches du clavier.</span>
+<span class="ak-dcal__legend" aria-hidden="true">Moins <i style="background:var(--ak-dcal-l0)"></i><i style="background:var(--ak-dcal-l1)"></i><i style="background:var(--ak-dcal-l2)"></i><i style="background:var(--ak-dcal-l3)"></i><i style="background:var(--ak-dcal-l4)"></i> Plus</span>
+</div>
+<div class="ak-dcal__tip" role="tooltip" aria-live="polite"></div>
+</section><script>(function(){var root=document.querySelector(".ak-dcal"),grid=root.querySelector(".ak-dcal__grid"),months=root.querySelector(".ak-dcal__months"),tip=root.querySelector(".ak-dcal__tip"),sc=root.querySelector(".ak-dcal__scroll"),END=new Date(2026,8,28),START=new Date(END);START.setDate(END.getDate()-364),START.setDate(START.getDate()-(START.getDay()+6)%7);var seed=42;function rnd(){return seed=seed*16807%2147483647,seed/2147483647}for(var days=[],d=new Date(START),tot=0;d<=END;){var dow=(d.getDay()+6)%7,m=d.getMonth(),boost=m===2||m===9||m===5?1.6:1,we=dow>4?.25:1,r=rnd(),v=r<.18*(dow>4?2.5:1)?0:Math.round(Math.pow(rnd(),1.6)*14*boost*we);END-d<6*864e5&&(v=Math.max(v,2+Math.round(rnd()*6))),days.push({d:new Date(d),v,dow}),tot+=v,d.setDate(d.getDate()+1)}function lvl(v2){return v2===0?0:v2<3?1:v2<6?2:v2<10?3:4}var df=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),MN=["janv.","f\xE9vr.","mars","avr.","mai","juin","juil.","ao\xFBt","sept.","oct.","nov.","d\xE9c."],frag=document.createDocumentFragment(),cells=[],lastM=-1,cw=15;days.forEach(function(o,i){var w=Math.floor(i/7),c=document.createElement("div");if(c.className="ak-dcal__c",c.dataset.l=lvl(o.v),c.style.cssText="--w:"+w+";--d:"+o.dow,c.dataset.i=i,frag.appendChild(c),cells.push(c),o.dow===0&&o.d.getMonth()!==lastM&&o.d.getDate()<=7&&(lastM=o.d.getMonth(),w<52)){var s=document.createElement("span");s.textContent=MN[lastM],s.style.left=w*cw+"px",months.appendChild(s)}}),grid.appendChild(frag);var best=0,run=0;days.forEach(function(o){run=o.v?run+1:0,best=Math.max(best,run)});for(var cur=0,k=days.length-1;k>=0&&days[k].v;k--)cur++;var nf=new Intl.NumberFormat("fr-FR");root.querySelector(".ak-dcal__tot").textContent=nf.format(tot),root.querySelector(".ak-dcal__best").textContent=best+" j",root.querySelector(".ak-dcal__cur").textContent=cur+" j",grid.setAttribute("aria-label","Calendrier d'activit\xE9 : "+nf.format(tot)+" contributions sur 12 mois");var sel=-1;function show(i){sel>=0&&cells[sel].classList.remove("is-on"),sel=i;var c=cells[i],o=days[i];c.classList.add("is-on"),tip.innerHTML="<b>"+(o.v?o.v+" contribution"+(o.v>1?"s":""):"Aucune contribution")+"</b><br><span>"+df.format(o.d)+"</span>";var r2=root.getBoundingClientRect(),cr=c.getBoundingClientRect(),w=tip.offsetWidth,x=cr.left+cr.width/2-r2.left;tip.style.left=Math.max(w/2+6,Math.min(r2.width-w/2-6,x))+"px",tip.style.top=cr.top-r2.top+"px",tip.classList.add("is-on")}function hide(){sel>=0&&cells[sel].classList.remove("is-on"),sel=-1,tip.classList.remove("is-on")}grid.addEventListener("pointerover",function(e){var c=e.target.closest(".ak-dcal__
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-data-heatmap-calendrier-p4.txt

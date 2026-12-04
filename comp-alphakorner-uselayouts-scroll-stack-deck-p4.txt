@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Scroll Stack Deck — PARTIE 4/4 (suite directe de comp-alphakorner-uselayouts-scroll-stack-deck-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+s.length-1]};for(var i=0;i<steps.length-1;i++)if(t>=steps[i]&&t<=steps[i+1]){var span=steps[i+1]-steps[i],local=span===0?0:(t-steps[i])/span;return{y:kf.y[i]+(kf.y[i+1]-kf.y[i])*local,scale:kf.scale[i]+(kf.scale[i+1]-kf.scale[i])*local}}return{y:0,scale:1}}var keyframes=PROJECTS.map(function(_,i){return keyframesFor(i)}),smoothed=0;function update(){var spaceRect=space.getBoundingClientRect(),total_h=space.offsetHeight-window.innerHeight,scrolled=-spaceRect.top,raw=total_h>0?Math.min(1,Math.max(0,scrolled/total_h)):0;smoothed+=(raw-smoothed)*.25,cards.forEach(function(card,i){var v=interp(keyframes[i],smoothed);card.style.transform="translateY("+v.y.toFixed(1)+"px) scale("+v.scale.toFixed(4)+")"}),requestAnimationFrame(update)}requestAnimationFrame(update)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

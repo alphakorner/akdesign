@@ -1,0 +1,84 @@
+# AK DESIGN — COMPOSANT Encart d'action (swap/stake) — PARTIE 4/6 (suite directe de comp-alphakorner-oxygen-action-box-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-action-box-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+er-radius:12px;border:none;background:var(--primary);color:var(--primary-foreground);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 6px -1px #0000001a;transition:transform .1s ease,opacity .15s ease}.oxy-ab-submit:hover{opacity:.92}.oxy-ab-submit:active{transform:scale(.97)}.oxy-demo-card{background:var(--muted);border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:center}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Action Box</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/action-box.tsx</code> — encart d'action (swap/stake/bridge) avec sélecteur de token en popover filtrable, saisie de montant en grand format avec raccourcis Half/Max calculés depuis le solde, lignes de détail et bouton de validation.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Libellé de l'encart</label>
+<select id="ctl-label">
+<option value="You pay" selected>You pay</option>
+<option value="Stake amount">Stake amount</option>
+<option value="Bridge from Solana">Bridge from Solana</option>
+</select>
+</div>
+<div class="reui-control"><label>Bouton</label>
+<select id="ctl-submit-label">
+<option value="Swap" selected>Swap</option>
+<option value="Stake">Stake</option>
+<option value="Bridge">Bridge</option>
+</select>
+</div>
+</div>
+<div class="reui-panel oxy-demo-card">
+<div class="oxy-ab" id="live-ab" data-slot="action-box">
+<span class="oxy-ab-label" id="live-ab-label">You pay</span>
+<div class="oxy-ab-tokeninput">
+<div class="oxy-ab-balance-row">
+<span class="oxy-ab-balance">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M22 10H2"/></svg>
+142.50 SOL
+</span>
+<div class="oxy-ab-quick">
+<button type="button" id="live-ab-half">Half</button>
+<button type="button" id="live-ab-max">Max</button>
+</div>
+</div>
+<div class="oxy-ab-row">
+<div style="position:relative;">
+<button type="button" class="oxy-ab-combo-btn" id="live-ab-combo-btn" aria-expanded="false">
+<span class="icon" id="live-ab-combo-icon">S</span>
+<span id="live-ab-combo-symbol">SOL</span>
+<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>
+</button>
+<div class="oxy-ab-popover" id="live-ab-popover">
+<div class="oxy-ab-search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+<input type="text" placeholder="Search tokens..." id="live-ab-search">
+</div>
+<div class="oxy-ab-token-list" id="live-ab-token-list"></div>
+</div>
+</div>
+<div class="oxy-ab-amount-col">
+<input type="text" class="oxy-ab-amount-input" placeholder="0" inputmode="decimal" id="live-ab-amount">
+<span class="oxy-ab-usd" id="live-ab-usd">$0.00</span>
+</div>
+</div>
+</div>
+<div class="oxy-ab-sep"></div>
+<div class="oxy-ab-details">
+<div class="oxy-ab-detail-row"><span class="k">Rate</span><span class="v">1 SOL = 142.30 USDC</span></div>
+<div class="oxy-ab-detail-row"><span class="k">Network fee</span><span class="v">~$0.0021</span></div>
+<div class="oxy-ab-detail-row"><span class="k">Slippage</span><span class="v">0.5%</span></div>
+</div>
+<button type="button" class="oxy-ab-submit" id="live-ab-submit">Swap</button>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-panel">
+<div class="reui-mini-label">Comportement</div>
+<ul style="font-size:12.5px;color:var(--muted-foreground);margin:0;padding-left:18px;">
+<li><strong>Half / Max</strong> recalculent automatiquement le montant à partir du solde affiché (parsing numérique tolérant aux symboles).</li>
+<li>Le <strong>sélecteur de token</strong> s'ouvre en popover avec recherche live, liste filtrée et coche sur le token actif ; fermeture au clic extérieur ou après sélection.</li>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-action-box-p5.txt

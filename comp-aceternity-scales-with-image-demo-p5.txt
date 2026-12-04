@@ -1,0 +1,134 @@
+# AK DESIGN — COMPOSANT Illustration avec échelle de mesure — PARTIE 5/6 (suite directe de comp-aceternity-scales-with-image-demo-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-scales-with-image-demo-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+const createGlobe = (window.__shims && window.__shims.createGlobe) || null;
+const createNoise3D = (window.__shims && window.__shims.createNoise3D) || null;
+const DottedMap = (window.__shims && window.__shims.DottedMap) || null;
+const THREE = (window.__shims && window.__shims.THREE) || null;
+const useDropzone = window.__useDropzoneShim || function() { return { getRootProps: () => ({}), getInputProps: () => ({}), isDragActive: false }; };
+const useTheme = function() { return { theme: "dark", setTheme: function(){} }; };
+
+
+
+// ---- ui/scales ----
+
+interface ScalesProps {
+  orientation?: "horizontal" | "vertical" | "diagonal";
+  size?: number;
+  className?: string;
+  color?: string;
+}
+
+const Scales = ({
+  orientation = "diagonal",
+  size = 10,
+  className,
+  color,
+}: ScalesProps) => {
+  const getGradientAngle = () => {
+    switch (orientation) {
+      case "horizontal":
+        return "0deg";
+      case "vertical":
+        return "90deg";
+      case "diagonal":
+      default:
+        return "315deg";
+    }
+  };
+
+  return (
+    <div
+      className={cn(
+        "absolute inset-0 h-full w-full overflow-hidden",
+        "[--pattern-scales:var(--color-neutral-950)]/10",
+        "dark:[--pattern-scales:var(--color-white)]/10",
+        className,
+      )}
+      style={
+        {
+          "--scales-size": `${size}px`,
+          "--scales-angle": getGradientAngle(),
+          ...(color && { "--pattern-scales": color }),
+        } as React.CSSProperties
+      }
+    >
+      <div
+        className="h-full w-full bg-[repeating-linear-gradient(var(--scales-angle),var(--pattern-scales)_0,var(--pattern-scales)_1px,transparent_0,transparent_50%)]"
+        style={{
+          backgroundSize: `var(--scales-size) var(--scales-size)`,
+        }}
+      />
+    </div>
+  );
+};
+
+interface ScalesContainerProps extends ScalesProps {
+  children?: React.ReactNode;
+  containerClassName?: string;
+}
+
+const ScalesContainer = ({
+  children,
+  orientation = "diagonal",
+  size = 10,
+  className,
+  containerClassName,
+  color,
+}: ScalesContainerProps) => {
+  return (
+    <div className={cn("relative", containerClassName)}>
+      <Scales
+        orientation={orientation}
+        size={size}
+        className={className}
+        color={color}
+      />
+      <div className="relative z-10">{children}</div>
+    </div>
+  );
+};
+
+Scales;
+
+
+
+function ScalesWithImageDemo() {
+  return (
+    <div className="relative mx-auto flex w-full items-center justify-center overflow-hidden py-10 md:py-20">
+      <div className="relative h-80 w-72 rounded-lg bg-gray-100 dark:bg-neutral-800/50">
+        <div className="absolute -inset-y-[30%] -left-10 h-[160%] w-8 mask-t-from-90% mask-b-from-90%">
+          <Scales size={8} className="rounded-lg" />
+        </div>
+        <div className="absolute -inset-y-[30%] -right-10 h-[160%] w-8 mask-t-from-90% mask-b-from-90%">
+          <Scales size={8} className="rounded-lg" />
+        </div>
+        <div className="absolute -inset-x-[30%] -top-10 h-8 w-[160%] mask-r-from-90% mask-l-from-90%">
+          <Scales size={8} className="rounded-lg" />
+        </div>
+        <div className="absolute -inset-x-[30%] -bottom-10 h-8 w-[160%] mask-r-from-90% mask-l-from-90%">
+          <Scales size={8} className="rounded-lg" />
+        </div>
+        <div className="relative z-10 h-full w-full overflow-hidden rounded-none bg-white shadow-sm ring-1 shadow-black/10 ring-black/5 dark:bg-neutral-800">
+          <img
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1288&auto=format&fit=crop"
+            alt="Portrait"
+            className="h-full w-full object-cover filter"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const __DemoDefault__ = ScalesWithImageDemo;
+
+
+const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
+const root = ReactDOM.createRoot(document.getElementById("root"));
+try {
+  root.render(React.createElement(RootComp));
+  setTimeout(function() {
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-scales-with-image-demo-p6.txt

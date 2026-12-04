@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Spinner — PARTIE 1/2
+# AK DESIGN — COMPOSANT Spinner — PARTIE 1/6
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-spinner-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,54 +21,5 @@ Je veux un composant de spinners/loaders autonome (HTML/CSS/JS vanilla, sans dé
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spinner — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select,.reui-control input[type=color]{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kib-sp-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:820px){.kib-sp-gallery{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.kib-sp-gallery{grid-template-columns:1fr}}.kib-sp-cell{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 10px;border:1px solid var(--border);border-radius:12px;background:var(--card)}.kib-sp-cell span{font-size:11.5px;color:var(--muted-foreground);font-family:ui-monospace,monospace}.kib-sp-icon{display:inline-flex;color:var(--foreground)}@keyframes kib-spin{to{transform:rotate(360deg)}}.kib-sp-throbber,.kib-sp-pinwheel,.kib-sp-circle-filled .kib-sp-cf-fg,.kib-sp-circle-filled .kib-sp-cf-bg{animation:kib-spin 1s linear infinite}.kib-sp-circle-filled{position:relative;display:inline-block}.kib-sp-circle-filled .kib-sp-cf-bg{position:absolute;inset:0;opacity:.2;transform:rotate(180deg)}.kib-sp-live{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.reui-variant-block{border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:0;background:var(--card)}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:80px;padding:12px}.reui-variant-footer{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11.5px;font-weight:600;color:var(--muted-foreground);font-family:ui-monospace,monospace}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;width:100%}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Spinner</h1>
-<p>Port HTML/CSS/JS autonome de <code>kibo-ui/spinner</code> — 7 variantes de loaders, avec sélecteur de taille et de couleur.</p>
-</div>
-<div class="reui-section">
-<h2>Explorateur</h2>
-<div class="reui-controls">
-<div class="reui-control"><label>Variante</label>
-<select id="kib-ctl-variant">
-<option value="default" selected>default</option>
-<option value="throbber">throbber</option>
-<option value="pinwheel">pinwheel</option>
-<option value="circle-filled">circle-filled</option>
-<option value="ellipsis">ellipsis</option>
-<option value="ring">ring</option>
-<option value="bars">bars</option>
-<option value="infinite">infinite</option>
-</select>
-</div>
-<div class="reui-control"><label>Taille</label>
-<select id="kib-ctl-size">
-<option value="16">16px</option>
-<option value="24" selected>24px</option>
-<option value="32">32px</option>
-<option value="48">48px</option>
-</select>
-</div>
-<div class="reui-control"><label>Couleur</label>
-<input type="color" id="kib-ctl-color" value="#2563eb">
-</div>
-</div>
-<div class="reui-panel kib-sp-live" id="kib-sp-live"></div>
-</div>
-<div class="reui-section">
-<h2>Toutes les variantes</h2>
-<p class="reui-section-desc">Galerie des 7 loaders disponibles, taille 28px.</p>
-<div class="kib-sp-gallery" id="kib-sp-gallery"></div>
-</div>
-<div class="reui-section">
-<h2>Cas d'usage</h2>
-<div class="reui-panel" style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
-<div style="display:flex;align-items:center;gap:8px;"><span class="kib-sp-icon" data-variant="circle-filled" data-size="18"></span> Chargement des données…</div>
-<button style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:8px;border:1px solid transparent;background:var(--primary);color:var(--primary-foreground);font-size:13.5px;font-family:var(--font);cursor:pointer;"><span class="kib-sp-icon" data-variant="throbber" data-size="15"></span> Enregistrement…</button>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-spinner-p2.txt

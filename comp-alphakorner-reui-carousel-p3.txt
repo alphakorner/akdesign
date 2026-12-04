@@ -1,0 +1,52 @@
+# AK DESIGN — COMPOSANT Carrousel d'images — PARTIE 3/5 (suite directe de comp-alphakorner-reui-carousel-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-carousel-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+tion-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:linear-gradient(to top,rgba(0,0,0,.75),transparent 60%);color:#fff;border-radius:10px}.caption-overlay h3{margin:0 0 2px;font-size:16px}.caption-overlay p{margin:0;font-size:12px;opacity:.9}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Carousel</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/carousel.tsx</code> (embla-carousel → JS vanilla) — navigation précédent/suivant, points, clavier ← →, boucle, orientation horizontale/verticale, autoplay.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Orientation</label>
+<select id="ctl-orient"><option value="horizontal" selected>horizontal</option><option value="vertical">vertical</option></select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-loop" checked> Boucle</label>
+</div>
+<div class="reui-panel" style="max-width:420px;margin:0 auto;">
+<div class="cn-carousel" data-orientation="horizontal" id="live-carousel" tabindex="0">
+<div class="cn-carousel-viewport" style="height:240px;">
+<div class="cn-carousel-track" id="live-track"></div>
+</div>
+<button class="cn-carousel-btn prev" aria-label="Précédent">‹</button>
+<button class="cn-carousel-btn next" aria-label="Suivant">›</button>
+</div>
+<div class="cn-carousel-dots" id="live-dots"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-2" id="cas-usage-grid">
+<div class="reui-panel reui-variant-block" data-variant-name="Légende cinématique"><div class="reui-mini-label">Légende cinématique</div>
+<div class="reui-variant-demo" style="width:100%;">
+<div class="cn-carousel" data-orientation="horizontal" id="cap-carousel" style="max-width:360px;">
+<div class="cn-carousel-viewport" style="height:200px;position:relative;"><div class="cn-carousel-track" id="cap-track"></div></div>
+<button class="cn-carousel-btn prev" aria-label="Précédent">‹</button>
+<button class="cn-carousel-btn next" aria-label="Suivant">›</button>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Légende cinématique</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel reui-variant-block" data-variant-name="Vertical + autoplay"><div class="reui-mini-label">Vertical + lecture automatique (2s)</div>
+<div class="reui-variant-demo" style="width:100%;">
+<div class="cn-carousel" data-orientation="vertical" id="auto-carousel" style="max-width:200px;margin:0 auto;">
+<div class="cn-carousel-viewport" style="height:220px;"><div class="cn-carousel-track" id="auto-track"></div></div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-carousel-p4.txt

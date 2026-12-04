@@ -1,0 +1,38 @@
+# AK DESIGN — COMPOSANT Fond « bulles gooey » — PARTIE 3/4 (suite directe de comp-alphakorner-spaceui-bubble-background-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-bubble-background-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+ow:hidden;background:linear-gradient(135deg,#4c1d95,#1e3a8a)}.su-bub-goo{position:absolute;inset:0;filter:url(#su-bub-goo) blur(28px)}.su-bub-blob{position:absolute;border-radius:999px;mix-blend-mode:hard-light;will-change:transform}.su-bub-1{width:80%;height:80%;top:10%;left:10%;background:radial-gradient(circle at center,#1271ffcc,#1271ff00 50%);animation:su-bub-drift-y 18s ease-in-out infinite}.su-bub-2-orbit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-origin:calc(50% - 160px);animation:su-bub-spin 14s linear infinite}.su-bub-2{width:80%;height:80%;background:radial-gradient(circle at center,#dd4affcc,#dd4aff00 50%)}.su-bub-3-orbit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-origin:calc(50% + 160px);animation:su-bub-spin 24s linear infinite}.su-bub-3{width:70%;height:70%;background:radial-gradient(circle at center,#00dcffcc,#00dcff00 50%);top:30%;left:-40%}.su-bub-4{width:80%;height:80%;top:10%;left:10%;background:radial-gradient(circle at center,#c83232bf,#c8323200 50%);animation:su-bub-drift-x 22s ease-in-out infinite}.su-bub-cursor{width:100%;height:100%;top:0;left:0;background:radial-gradient(circle at center,#8c64ffcc,#8c64ff00 50%);transition:transform .25s cubic-bezier(.2,.6,.2,1)}@keyframes su-bub-drift-y{0%,to{transform:translateY(-40px)}50%{transform:translateY(40px)}}@keyframes su-bub-drift-x{0%,to{transform:translate(-40px)}50%{transform:translate(40px)}}@keyframes su-bub-spin{to{transform:rotate(360deg)}}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Fond « bulles gooey »</h1>
+<p>Port HTML/CSS/JS autonome de <code>bg/bubble.tsx</code> — bulles en dégradé radial fusionnées par filtre SVG goo, en orbite/dérive continue, avec bulle interactive suivant le curseur.</p>
+</div>
+<svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+<defs><filter id="su-bub-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo"/><feBlend in="SourceGraphic" in2="goo"/></filter></defs>
+</svg>
+<div class="reui-section">
+<h2>Fond « bulles gooey »</h2>
+<p class="reui-section-desc">Port fidèle de <code>bg/bubble.tsx</code> — plusieurs dégradés radiaux fusionnés par un filtre SVG goo, animés en orbite/dérive continue, avec une bulle suivant le curseur en mode interactif.</p>
+<div class="reui-controls">
+<label class="reui-control chk"><input type="checkbox" id="bub-interactive"> Bulle interactive (suit le curseur)</label>
+<div class="reui-control"><label>Palette</label>
+<select id="bub-palette"><option value="default" selected>défaut</option><option value="warm">chaude</option><option value="cool">froide</option></select>
+</div>
+</div>
+<div class="reui-panel" style="padding:0;">
+<div class="su-bub-stage" id="bub-stage">
+<div class="su-bub-goo">
+<div class="su-bub-blob su-bub-1"></div>
+<div class="su-bub-2-orbit"><div class="su-bub-blob su-bub-2"></div></div>
+<div class="su-bub-3-orbit"><div class="su-bub-blob su-bub-3"></div></div>
+<div class="su-bub-blob su-bub-4" style="opacity:.7;"></div>
+<div class="su-bub-blob su-bub-cursor" id="bub-cursor" style="display:none;opacity:.7;"></div>
+</div>
+</div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-bubble-background-p4.txt

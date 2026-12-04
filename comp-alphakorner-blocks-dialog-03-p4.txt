@@ -1,0 +1,39 @@
+# AK DESIGN — COMPOSANT Dialogue avec champ de saisie — PARTIE 4/5 (suite directe de comp-alphakorner-blocks-dialog-03-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-03-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+ch:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.blk-switch-row{display:flex;align-items:flex-start;gap:12px}.blk-switch-row .blk-switch{margin-top:2px}.blk-switch-text strong{display:block;font-size:13px;font-weight:500}.blk-switch-text p{margin:2px 0 0;font-size:12px;color:var(--muted-foreground)}.blk-icon-circle{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}.blk-icon-circle.success{background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)}.blk-icon-circle.warning{background:color-mix(in srgb,var(--destructive) 14%,transparent);color:var(--destructive)}.blk-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0}.blk-badge{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:500;color:var(--muted-foreground);background:var(--background)}@keyframes blk-spin{to{transform:rotate(360deg)}}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Dialogue avec champ de saisie</h1>
+<p>Port du dialogue d'édition de profil : véritable champ de saisie contrôlé, avec validation basique visuelle (bordure et message d'erreur) avant l'enregistrement.</p>
+</div>
+<div class="reui-section">
+<h2>Aperçu interactif</h2>
+<p class="reui-section-desc">Cliquez pour ouvrir le dialogue d'édition avec champ de saisie.</p>
+<div class="reui-panel">
+<button class="reui-btn solid" id="open-d3" type="button">Modifier le profil</button>
+</div>
+</div>
+</div>
+<dialog class="blk-dialog" id="dlg-3" aria-labelledby="d3-title">
+<div class="blk-dialog-header">
+<h3 class="blk-dialog-title" id="d3-title">Modifier le profil</h3>
+<p class="blk-dialog-desc">Apportez des modifications à votre profil ici. Cliquez sur enregistrer une fois terminé.</p>
+</div>
+<form id="d3-form" novalidate>
+<div class="blk-dialog-body">
+<div class="blk-field">
+<label class="blk-label" for="d3-username">Nom d'utilisateur</label>
+<input class="blk-input" id="d3-username" name="username" type="text" placeholder="Votre nom d'utilisateur" autocomplete="off">
+<p class="blk-error-text" id="d3-error">Le nom d'utilisateur doit contenir au moins 3 caractères.</p>
+</div>
+</div>
+<div class="blk-dialog-footer" style="padding-top:0;">
+<button class="reui-btn solid" type="submit" style="width:100%;">Enregistrer les modifications</button>
+</div>
+</form>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-03-p5.txt

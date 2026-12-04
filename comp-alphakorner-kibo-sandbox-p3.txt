@@ -1,0 +1,73 @@
+# AK DESIGN — COMPOSANT Bac à sable de code — PARTIE 3/3 (suite directe de comp-alphakorner-kibo-sandbox-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<p>Port HTML/CSS/JS autonome de <code>kibo-ui/sandbox</code> (Sandpack) — éditeur multi-fichiers (HTML/CSS/JS) à gauche, aperçu live dans une iframe à droite, mise à jour avec un léger debounce.</p>
+</div>
+<div class="reui-section">
+<div class="kib-sb">
+<div class="kib-sb-split">
+<div class="kib-sb-pane">
+<div class="kib-sb-tabs" id="sb-tabs">
+<button class="kib-sb-tab" data-tab="html" data-active="true">index.html</button>
+<button class="kib-sb-tab" data-tab="css">style.css</button>
+<button class="kib-sb-tab" data-tab="js">script.js</button>
+</div>
+<div class="kib-sb-editor-wrap"><textarea class="kib-sb-editor" id="ed-html" data-active="true" spellcheck="false"></textarea><textarea class="kib-sb-editor" id="ed-css" spellcheck="false"></textarea><textarea class="kib-sb-editor" id="ed-js" spellcheck="false"></textarea></div>
+</div>
+<div class="kib-sb-pane">
+<div class="kib-sb-preview-bar">
+<span><span class="kib-sb-dot"><span></span><span></span><span></span></span>Aperçu</span>
+<span id="sb-status">à jour</span>
+</div>
+<iframe class="kib-sb-preview" id="sb-preview" title="Aperçu en direct" sandbox="allow-scripts"></iframe>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var DEFAULT_HTML=`<div class="card">
+  <h1>Bonjour \u{1F44B}</h1>
+  <p>Modifiez le code \xE0 gauche, l'aper\xE7u se met \xE0 jour automatiquement.</p>
+  <button id="btn">Cliquez-moi</button>
+  <p id="count">0 clic(s)</p>
+</div>`,DEFAULT_CSS=`body{
+  margin:0;
+  font-family:-apple-system,sans-serif;
+  background:#f4f4f5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+}
+.card{
+  background:#fff;
+  border-radius:14px;
+  padding:28px 32px;
+  box-shadow:0 12px 32px -8px rgba(0,0,0,.15);
+  text-align:center;
+  max-width:280px;
+}
+h1{ margin:0 0 8px; font-size:20px; }
+p{ color:#52525b; font-size:13.5px; }
+button{
+  background:#2563eb;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  padding:8px 16px;
+  font-size:13px;
+  cursor:pointer;
+}
+button:hover{ background:#1d4ed8; }`,DEFAULT_JS=`let count = 0;
+const btn = document.getElementById("btn");
+const out = document.getElementById("count");
+
+btn.addEventListener("click", () => {
+  count++;
+  out.textContent = count + " clic(s)";
+});`,edHtml=document.getElementById("ed-html"),edCss=document.getElementById("ed-css"),edJs=document.getElementById("ed-js");edHtml.value=DEFAULT_HTML,edCss.value=DEFAULT_CSS,edJs.value=DEFAULT_JS;var tabs=document.querySelectorAll(".kib-sb-tab"),editors={html:edHtml,css:edCss,js:edJs};tabs.forEach(function(tab){tab.addEventListener("click",function(){tabs.forEach(function(t){t.removeAttribute("data-active")}),Object.values(editors).forEach(function(ed){ed.removeAttribute("data-active")}),tab.setAttribute("data-active","true"),editors[tab.getAttribute("data-tab")].setAttribute("data-active","true")})});var preview=document.getElementById("sb-preview"),statusEl=document.getElementById("sb-status"),debounceTimer=null;function buildSrcdoc(){return"<!doctype html><html><head><meta charset='utf-8'><style>"+edCss.value+"</style></head><body>"+edHtml.value+`<script>try{
+`+edJs.value+`
+}catch(e){document.body.insertAdjacentHTML('beforeend','<pre style="color:red;font-size:11px;padding:8px;">'+e+'</pre>');}<\/script></body></html>`}function updatePreview(){statusEl.textContent="mise \xE0 jour\u2026",preview.srcdoc=buildSrcdoc(),clearTimeout(debounceTimer),debounceTimer=setTimeout(function(){statusEl.textContent="\xE0 jour"},250)}[edHtml,edCss,edJs].forEach(function(ed){ed.addEventListener("input",function(){clearTimeout(debounceTimer),statusEl.textContent="frappe\u2026",debounceTimer=setTimeout(updatePreview,400)})}),updatePreview()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

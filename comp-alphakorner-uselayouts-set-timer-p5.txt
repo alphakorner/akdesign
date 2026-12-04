@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Minuteur pilule à roue — PARTIE 5/5 (suite directe de comp-alphakorner-uselayouts-set-timer-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+click",function(){totalSeconds=selectedMinutes*60,remainingSeconds=totalSeconds,deadline=Date.now()+totalSeconds*1e3,timeDisplay.textContent=formatTime(remainingSeconds),pauseBtn.textContent="Pause",pauseBtn.classList.remove("is-paused"),updateBorder(),setMode("running"),tickInterval&&clearInterval(tickInterval),tickInterval=setInterval(tick,250),tick()}),pauseBtn.addEventListener("click",function(){mode==="running"?(deadline=null,clearInterval(tickInterval),pauseBtn.textContent="Resume",pauseBtn.classList.add("is-paused"),setMode("paused")):mode==="paused"&&(deadline=Date.now()+remainingSeconds*1e3,pauseBtn.textContent="Pause",pauseBtn.classList.remove("is-paused"),setMode("running"),tickInterval=setInterval(tick,250))}),document.getElementById("btn-cancel").addEventListener("click",function(){deadline=null,tickInterval&&clearInterval(tickInterval),setMode("compact")}),buildWheel(),setMode("compact")})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

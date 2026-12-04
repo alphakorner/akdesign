@@ -1,13 +1,63 @@
-# AK DESIGN — COMPOSANT Sélecteur Long/Short — PARTIE 3/3 (suite directe de comp-alphakorner-oxygen-trade-buttons-p2.txt)
+# AK DESIGN — COMPOSANT Sélecteur Long/Short — PARTIE 3/6 (suite directe de comp-alphakorner-oxygen-trade-buttons-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-trade-buttons-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Chaque bouton a <code>role="radio"</code> et <code>aria-checked</code> ; le remplissage coloré se déplace avec une transition à ressort entre Long et Short.</p>
+er-select:none;box-shadow:0 1px 2px #00000008}.oxy-trade-btn{position:relative;flex:1;padding:8px 16px;border-radius:12px;font-size:12px;font-weight:700;transition:color .15s ease;outline:none;cursor:pointer;text-align:center;border:none;background:transparent;color:var(--muted-foreground);font-family:var(--font)}.oxy-trade-btn:hover:not(.active){color:var(--foreground);background:var(--muted)}.oxy-trade-btn:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--ring) 40%,transparent)}.oxy-trade-btn .oxy-trade-fill{position:absolute;inset:0;border-radius:12px;z-index:0;transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .2s ease;opacity:0;transform:scale(.9)}.oxy-trade-btn.active .oxy-trade-fill{opacity:1;transform:scale(1)}.oxy-trade-btn .oxy-trade-label{position:relative;z-index:1}.oxy-trade-btn.active{color:#fff}.oxy-trade-btn.long .oxy-trade-fill{background:#10b981;box-shadow:0 1px 8px #10b9814d}.oxy-trade-btn.short .oxy-trade-fill{background:#f43f5e;box-shadow:0 1px 8px #f43f5e4d}.oxy-demo-card{background:var(--muted);border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:center}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Trade Buttons</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/trade-buttons.tsx</code> — sélecteur Long/Short avec remplissage animé à ressort qui se déplace entre les deux options (vert pour Long, rouge pour Short).</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Sélection par défaut</label>
+<select id="ctl-default">
+<option value="long" selected>Long</option>
+<option value="short">Short</option>
+</select>
+</div>
+<div class="reui-control"><label>Libellés</label>
+<select id="ctl-labels">
+<option value="Long,Short" selected>Long / Short</option>
+<option value="Buy,Sell">Buy / Sell</option>
+<option value="Acheter,Vendre">Acheter / Vendre</option>
+</select>
+</div>
+</div>
+<div class="reui-panel oxy-demo-card">
+<div style="width:100%;max-width:320px;">
+<div class="oxy-trade" role="group" aria-label="Trade direction selector" id="live-trade">
+<button type="button" role="radio" class="oxy-trade-btn long active" id="live-trade-long" aria-checked="true">
+<span class="oxy-trade-fill"></span><span class="oxy-trade-label" id="live-trade-long-label">Long</span>
+</button>
+<button type="button" role="radio" class="oxy-trade-btn short" id="live-trade-short" aria-checked="false">
+<span class="oxy-trade-fill"></span><span class="oxy-trade-label" id="live-trade-short-label">Short</span>
+</button>
+</div>
+<p style="text-align:center;font-size:11.5px;color:var(--muted-foreground);margin:12px 0 0;">Sélection actuelle : <strong id="live-trade-status">long</strong></p>
 </div>
 </div>
 </div>
-<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</div><script>(function(){"use strict";function oxyTradeSelect(btn,value){var group=btn.closest(".oxy-trade");group.querySelectorAll(".oxy-trade-btn").forEach(function(b){var active=b===btn;b.classList.toggle("active",active),b.setAttribute("aria-checked",active?"true":"false")})}window.oxyTradeSelect=oxyTradeSelect,document.querySelectorAll(".oxy-demo-trade").forEach(function(group){group.querySelectorAll(".oxy-trade-btn").forEach(function(btn){btn.addEventListener("click",function(){oxyTradeSelect(btn)})})});var liveGroup=document.getElementById("live-trade"),liveLong=document.getElementById("live-trade-long"),liveShort=document.getElementById("live-trade-short"),liveLongLabel=document.getElementById("live-trade-long-label"),liveShortLabel=document.getElementById("live-trade-short-label"),liveStatus=document.getElementById("live-trade-status"),ctlDefault=document.getElementById("ctl-default"),ctlLabels=document.getElementById("ctl-labels");function selectLive(value){var isLong=value==="long";liveLong.classList.toggle("active",isLong),liveLong.setAttribute("aria-checked",isLong?"true":"false"),liveShort.classList.toggle("active",!isLong),liveShort.setAttribute("aria-checked",isLong?"false":"true"),liveStatus.textContent=value}liveLong.addEventListener("click",function(){selectLive("long")}),liveShort.addEventListener("click",function(){selectLive("short")});function applyLabels(){var parts=ctlLabels.value.split(",");liveLongLabel.textContent=parts[0],liveShortLabel.textContent=parts[1]}ctlLabels.addEventListener("change",applyLabels),ctlDefault.addEventListener("change",function(){selectLive(ctlDefault.value)}),applyLabels(),selectLive(ctlDefault.value)})();function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}function akxCopyVariant(btn){var block=btn.closest(".reui-variant-block"),src=block.querySelector(".reui-variant-source"),code=src.textContent.trim().replace(/&lt;(\/?)script&gt;/g,"<$1script>");akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}
-</script></body>
-</html>
-===== FIN DU CODE =====
+<div class="reui-section">
+<h2>Variantes</h2>
+<p class="reui-section-desc">Chaque variante ci-dessous est copiable indépendamment.</p>
+<div class="reui-variant-block" data-variant-name="Long actif">
+<div class="reui-variant-demo">
+<div style="width:100%;max-width:280px;">
+<div class="oxy-trade oxy-demo-trade">
+<button type="button" role="radio" class="oxy-trade-btn long active" aria-checked="true"><span class="oxy-trade-fill"></span><span class="oxy-trade-label">Long</span></button>
+<button type="button" role="radio" class="oxy-trade-btn short" aria-checked="false"><span class="oxy-trade-fill"></span><span class="oxy-trade-label">Short</span></button>
+</div>
+</div>
+</div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Long actif</span>
+<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source">
+<div class="oxy-trade" role="group" aria-label="Trade direction selector">
+  <button type="button" role="radio" class="oxy-trade-btn long active" aria-checked="true" onclick="oxyTradeSelect(this,'long')">
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-trade-buttons-p4.txt

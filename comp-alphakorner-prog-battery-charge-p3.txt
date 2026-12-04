@@ -1,0 +1,29 @@
+# AK DESIGN — COMPOSANT Batterie en charge — PARTIE 3/3 (suite directe de comp-alphakorner-prog-battery-charge-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+ansparent);color:var(--ak-bat-c1);transition:background .6s,color .6s}.ak-bat__chip i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;animation:ak-bat-pulse 1.2s infinite}@media(prefers-reduced-motion:reduce){.ak-bat__wave,.ak-bat__bub,.ak-bat__bolt,.ak-bat__chip i{animation:none}.ak-bat__bub{display:none}.ak-bat__liquid,.ak-bat__body{transition:none}}
+</style></head>
+<body>
+<div class="ak-bat">
+<button class="ak-bat__body" type="button" role="meter" aria-label="Niveau de batterie — cliquer pour brancher ou débrancher" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<span class="ak-bat__cell">
+<span class="ak-bat__liquid">
+<svg class="ak-bat__wave" viewBox="0 0 28 200" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h14c8 12 8 13 0 25s-8 13 0 25 8 13 0 25-8 13 0 25 8 13 0 25-8 13 0 25 8 13 0 25-8 13 0 25H0z"/></svg>
+<span class="ak-bat__bub"></span><span class="ak-bat__bub"></span><span class="ak-bat__bub"></span><span class="ak-bat__bub"></span>
+</span>
+</span>
+<span class="ak-bat__center">
+<svg class="ak-bat__bolt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6z"/></svg>
+<span class="ak-bat__pct"><span class="ak-bat__n">0</span><small>%</small></span>
+</span>
+</button>
+<div class="ak-bat__info" aria-live="polite">
+<p class="ak-bat__status">Charge rapide</p>
+<p class="ak-bat__eta">Calcul du temps restant…</p>
+<span class="ak-bat__chip"><i></i><span class="ak-bat__src">Secteur · 65 W</span></span>
+</div>
+</div><script>(function(){var root=document.querySelector(".ak-bat"),body=root.querySelector(".ak-bat__body"),n=root.querySelector(".ak-bat__n"),st=root.querySelector(".ak-bat__status"),eta=root.querySelector(".ak-bat__eta"),src=root.querySelector(".ak-bat__src"),css=document.documentElement.style,lvl=30,on=!0,shown=0;function colors(v){return v<20?["#f87171","#dc2626"]:v<50?["#fbbf24","#d97706"]:["#34d399","#059669"]}function render(){var c=colors(lvl);if(css.setProperty("--ak-bat-c1",c[0]),css.setProperty("--ak-bat-c2",c[1]),css.setProperty("--ak-bat-lvl",(lvl/100).toFixed(3)),n.textContent=Math.round(lvl),body.setAttribute("aria-valuenow",Math.round(lvl)),on){var m=Math.round((100-lvl)*(lvl<80?.9:2.2));st.textContent=lvl>=100?"Charg\xE9e":lvl<80?"Charge rapide":"Charge optimis\xE9e",eta.textContent=lvl>=100?"Vous pouvez d\xE9brancher":"Pleine dans "+(m>=60?Math.floor(m/60)+" h "+m%60+" min":m+" min"),src.textContent="Secteur \xB7 65 W"}else{var h=Math.round(lvl*.11*10)/10;st.textContent="Sur batterie",eta.textContent="Autonomie estim\xE9e : "+String(h).replace(".",",")+" h",src.textContent="D\xE9branch\xE9e"}}setInterval(function(){on&&lvl<100?lvl=Math.min(100,lvl+(lvl<80?.9:.35)):!on&&lvl>1&&(lvl=Math.max(1,lvl-.25)),render()},120),body.addEventListener("click",function(){on=!on,root.classList.toggle("is-off",!on),render()}),render()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

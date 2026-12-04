@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Révélation de texte au scroll — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-scroll-text-reveal-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Révélation de texte au scroll
 # id : AlphaKorner/spaceui-scroll-text-reveal
 # catégorie : textes
@@ -17,37 +21,5 @@ Je veux un composant de révélation de texte au défilement autonome (HTML/CSS/
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scroll Text Reveal — Bibliothèque de composants</title><style><style> :root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-reveal-demo{height:340px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;background:var(--background);padding:0}.su-reveal-demo .spacer{height:120px}.su-reveal-block{padding:34px 30px;max-width:640px}.su-reveal-text{font-size:21px;line-height:1.5;font-weight:600;letter-spacing:-.01em;margin:0}.su-reveal-text .tok{transition:opacity .05s linear}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Scroll Text Reveal</h1>
-<p>Port HTML/CSS/JS autonome du texte révélé au défilement <code>su/scroll-text-reveal.tsx</code> — chaque caractère ou mot passe d'une opacité atténuée à pleine opacité selon la position de défilement, calcul de progression sans dépendance (remplace <code>motion/react</code>).</p>
-</div>
-<div class="reui-section">
-<h2>Démonstration</h2>
-<div class="reui-controls">
-<div class="reui-control"><label>Découpage</label>
-<select id="rv-splitby"><option value="character" selected>caractère</option><option value="word">mot</option></select>
-</div>
-</div>
-<p class="reui-section-desc">Faites défiler la zone : le texte se révèle progressivement.</p>
-<div class="reui-panel" style="padding:0;">
-<div class="su-reveal-demo" id="rv-container">
-<div class="spacer"></div>
-<div class="su-reveal-block">
-<p class="su-reveal-text" id="rv-text-1" data-reveal>Alpha Korner conçoit des produits web sur mesure pour les commerces de Strasbourg.</p>
-</div>
-<div class="spacer"></div>
-<div class="su-reveal-block">
-<p class="su-reveal-text" id="rv-text-2" data-reveal>Chaque plateforme est pensée sans dépendance lourde, rapide à charger et facile à maintenir.</p>
-</div>
-<div class="spacer" style="height:200px;"></div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var container=document.getElementById("rv-container"),splitSel=document.getElementById("rv-splitby"),INACTIVE=.18,ACTIVE=1,REVEAL_RATIO=.85,blocks=[];function buildTokens(el,splitBy){var text=el.getAttribute("data-original")||el.textContent;el.setAttribute("data-original",text),el.innerHTML="";var tokens=splitBy==="word"?text.trim().split(/\s+/):text.split(""),spans=[];return tokens.forEach(function(tok,i){var span=document.createElement("span");span.className="tok",span.textContent=splitBy==="word"?tok:tok===" "?"\xA0":tok,el.appendChild(span),splitBy==="word"&&i<tokens.length-1&&el.appendChild(document.createTextNode(" ")),spans.push(span)}),spans}function setup(){blocks=[];var splitBy=splitSel.value;Array.prototype.forEach.call(container.querySelectorAll("[data-reveal]"),function(el){var spans=buildTokens(el,splitBy);blocks.push({el,spans})}),update()}function progressFor(el){var rect=el.getBoundingClientRect(),cRect=container.getBoundingClientRect(),start=cRect.bottom,end=cRect.top+cRect.height*.4,raw=(start-rect.top)/(start-end);return Math.max(0,Math.min(1,raw))}function update(){blocks.forEach(function(block){var progress=progressFor(block.el),total=block.spans.length;block.spans.forEach(function(span,i){var step=REVEAL_RATIO/Math.max(total,1),start=i*step,end=Math.min(REVEAL_RATIO,start+step*1.5),t=end>start?(progress-start)/(end-start):progress>=start?1:0;t=Math.max(0,Math.min(1,t)),span.style.opacity=String(INACTIVE+(ACTIVE-INACTIVE)*t)})})}var ticking=!1;container.addEventListener("scroll",function(){ticking||(ticking=!0,requestAnimationFrame(function(){update(),ticking=!1}))},{passive:!0}),window.addEventListener("resize",update),splitSel.addEventListener("change",setup),setup()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-scroll-text-reveal-p2.txt

@@ -1,0 +1,53 @@
+# AK DESIGN — COMPOSANT Dialogue assistant multi-étapes — PARTIE 4/5 (suite directe de comp-alphakorner-blocks-dialog-11-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-11-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+witch:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.blk-switch-row{display:flex;align-items:flex-start;gap:12px}.blk-switch-row .blk-switch{margin-top:2px}.blk-switch-text strong{display:block;font-size:13px;font-weight:500}.blk-switch-text p{margin:2px 0 0;font-size:12px;color:var(--muted-foreground)}.blk-icon-circle{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}.blk-icon-circle.success{background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)}.blk-icon-circle.warning{background:color-mix(in srgb,var(--destructive) 14%,transparent);color:var(--destructive)}.blk-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0}.blk-badge{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:500;color:var(--muted-foreground);background:var(--background)}@keyframes blk-spin{to{transform:rotate(360deg)}}.blk-progress{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 24px 0}.blk-progress-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background .15s,transform .15s}.blk-progress-dot.active{background:var(--primary);transform:scale(1.25)}.blk-progress-dot.done{background:var(--primary);opacity:.5}.blk-step{display:none}.blk-step.active{display:block}.blk-step-kicker{display:flex;align-items:center;gap:10px;margin-bottom:10px}.blk-step-num{width:22px;height:22px;border-radius:6px;background:var(--muted);color:var(--foreground);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Dialogue assistant multi-étapes</h1>
+<p>Port du dialogue d'initialisation de projet, restructuré en assistant à 4 étapes avec indicateur de progression par points, navigation Précédent/Suivant qui change réellement le contenu affiché, bouton Précédent désactivé à l'étape 1, et bouton Suivant qui devient « Terminer » à la dernière étape.</p>
+</div>
+<div class="reui-section">
+<h2>Aperçu interactif</h2>
+<p class="reui-section-desc">Cliquez pour ouvrir l'assistant multi-étapes.</p>
+<div class="reui-panel">
+<button class="reui-btn solid" id="open-d11" type="button">Initialiser un nouveau projet</button>
+</div>
+</div>
+</div>
+<dialog class="blk-dialog" data-wide id="dlg-11" aria-labelledby="d11-title">
+<div class="blk-dialog-header bordered">
+<h3 class="blk-dialog-title" id="d11-title">Initialiser un nouveau projet</h3>
+</div>
+<div class="blk-progress" id="d11-progress">
+<span class="blk-progress-dot" data-dot="1"></span>
+<span class="blk-progress-dot" data-dot="2"></span>
+<span class="blk-progress-dot" data-dot="3"></span>
+<span class="blk-progress-dot" data-dot="4"></span>
+</div>
+<div class="blk-dialog-body">
+<div class="blk-step" data-step="1">
+<div class="blk-step-kicker"><span class="blk-step-num">1</span><label class="blk-label" for="d11-framework" style="margin:0;">Sélectionner le framework</label></div>
+<select class="blk-select" id="d11-framework">
+<option value="react" selected>Next.js</option>
+<option value="vue">React Router</option>
+<option value="angular">Tanstack Start</option>
+<option value="svelte">SvelteKit</option>
+<option value="vanilla">SolidStart</option>
+</select>
+</div>
+<div class="blk-step" data-step="2">
+<div class="blk-step-kicker"><span class="blk-step-num">2</span><label class="blk-label" for="d11-pm" style="margin:0;">Choisir le gestionnaire de paquets</label></div>
+<select class="blk-select" id="d11-pm">
+<option value="npm" selected>npm</option>
+<option value="yarn">yarn</option>
+<option value="pnpm">pnpm</option>
+<option value="bun">bun</option>
+</select>
+</div>
+<div class="blk-step" data-step="3">
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-11-p5.txt

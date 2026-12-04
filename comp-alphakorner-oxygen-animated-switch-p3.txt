@@ -1,42 +1,60 @@
-# AK DESIGN — COMPOSANT Interrupteur toggle animé — PARTIE 3/3 (suite directe de comp-alphakorner-oxygen-animated-switch-p2.txt)
+# AK DESIGN — COMPOSANT Interrupteur toggle animé — PARTIE 3/7 (suite directe de comp-alphakorner-oxygen-animated-switch-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-animated-switch-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-.oxy-switch-track{position:relative;display:inline-flex;height:28px;width:48px;flex-shrink:0;cursor:not-allowed;border-radius:999px;padding:4px;border:none;opacity:.5;}
-.oxy-switch-track.on{background:#7c3aed;}
-.oxy-switch-thumb{pointer-events:none;display:block;height:20px;width:20px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(0.34,1.56,0.64,1);}
-.oxy-switch-track.on .oxy-switch-thumb{transform:translateX(20px);}
-</style>
-      </script></div>
+id var(--border);background:var(--card);padding:18px;box-shadow:0 1px 2px #0000000a;user-select:none;font-family:var(--font)}.oxy-switch-left{display:flex;align-items:flex-start;gap:12px}.oxy-switch-icon{margin-top:2px;display:flex;height:32px;width:32px;flex-shrink:0;align-items:center;justify-content:center;border-radius:12px;background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary)}.oxy-switch-icon svg{width:16px;height:16px}.oxy-switch-text{display:flex;flex-direction:column}.oxy-switch-label{font-size:13px;font-weight:700;color:var(--foreground)}.oxy-switch-desc{font-size:11.5px;color:var(--muted-foreground);line-height:1.4;margin-top:2px}.oxy-switch-track{position:relative;display:inline-flex;height:28px;width:48px;flex-shrink:0;cursor:pointer;border-radius:999px;padding:4px;border:none;transition:background-color .18s ease;outline:none}.oxy-switch-track:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 45%,transparent)}.oxy-switch-track.on{background:var(--primary)}.oxy-switch-track.off{background:var(--border)}.oxy-switch-track:disabled{cursor:not-allowed;opacity:.5}.oxy-switch-thumb{pointer-events:none;display:block;height:20px;width:20px;border-radius:999px;background:#fff;box-shadow:0 1px 3px #00000040;transition:transform .3s cubic-bezier(.34,1.56,.64,1);transform:translate(0)}.oxy-switch-track.on .oxy-switch-thumb{transform:translate(20px)}.oxy-switch-track:not(:disabled):active .oxy-switch-thumb{transform:scale(.94) translate(var(--tx,0))}.oxy-demo-card{background:var(--muted);border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:center}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Animated Switch</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/animated-switch.tsx</code> — interrupteur toggle animé avec thumb à ressort, icône, libellé et description, état contrôlé/non contrôlé et désactivé.</p>
 </div>
 <div class="reui-section">
-<h2>Cas d'usage</h2>
-<div class="reui-grid-3">
-<div class="reui-panel"><div class="reui-mini-label">Compact, sans description</div>
-<div class="oxy-switch-container" style="padding:12px 16px;max-width:220px;">
-<span class="oxy-switch-label">Notifications</span>
-<button type="button" role="switch" class="oxy-switch-track on oxy-demo-toggle" aria-checked="true" style="margin-left:auto;"><span class="oxy-switch-thumb"></span></button>
+<h2>Explorateur interactif</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Libellé</label>
+<select id="ctl-label">
+<option value="Priority Mode" selected>Priority Mode</option>
+<option value="Auto-Compound">Auto-Compound</option>
+<option value="Dark Mode">Dark Mode</option>
+</select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-checked" checked> Activé par défaut</label>
+<label class="reui-control chk"><input type="checkbox" id="ctl-disabled"> Désactivé</label>
+</div>
+<div class="reui-panel oxy-demo-card">
+<div class="oxy-switch-container" id="live-switch" data-slot="animated-switch-container">
+<div class="oxy-switch-left">
+<div class="oxy-switch-icon">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/></svg>
+</div>
+<div class="oxy-switch-text">
+<span class="oxy-switch-label" id="live-switch-label">Priority Mode</span>
+<span class="oxy-switch-desc">Enable high performance processing</span>
 </div>
 </div>
-<div class="reui-panel"><div class="reui-mini-label">Dans une liste de réglages</div>
-<div style="display:flex;flex-direction:column;gap:10px;width:100%;">
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="font-size:12.5px;font-weight:600;">Wi-Fi</span>
-<button type="button" role="switch" class="oxy-switch-track on oxy-demo-toggle" aria-checked="true" style="height:22px;width:38px;"><span class="oxy-switch-thumb" style="height:16px;width:16px;"></span></button>
-</div>
-<div style="display:flex;align-items:center;justify-content:space-between;">
-<span style="font-size:12.5px;font-weight:600;">Bluetooth</span>
-<button type="button" role="switch" class="oxy-switch-track off oxy-demo-toggle" aria-checked="false" style="height:22px;width:38px;"><span class="oxy-switch-thumb" style="height:16px;width:16px;"></span></button>
+<button type="button" role="switch" class="oxy-switch-track on" id="live-switch-btn" aria-checked="true">
+<span class="oxy-switch-thumb"></span>
+</button>
 </div>
 </div>
 </div>
-<div class="reui-panel"><div class="reui-mini-label">Feedback clavier (Tab + Entrée/Espace)</div>
-<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Tabulez jusqu'au switch et pressez Entrée ou Espace pour basculer — testez sur le switch principal en haut de page.</p>
+<div class="reui-section">
+<h2>Variantes</h2>
+<p class="reui-section-desc">Chaque variante ci-dessous est copiable indépendamment.</p>
+<div class="reui-variant-block" data-variant-name="Interrupteur activé">
+<div class="reui-variant-demo">
+<div class="oxy-switch-container">
+<div class="oxy-switch-left">
+<div class="oxy-switch-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6z"/></svg></div>
+<div class="oxy-switch-text">
+<span class="oxy-switch-label">Priority Mode</span>
+<span class="oxy-switch-desc">Enable high performance processing</span>
 </div>
 </div>
+<button type="button" role="switch" class="oxy-switch-track on oxy-demo-toggle" aria-checked="true"><span class="oxy-switch-thumb"></span></button>
 </div>
-<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</div><script>(function(){"use strict";function oxySwitchToggle(btn){if(!btn.disabled){var on=btn.classList.toggle("on");btn.classList.toggle("off",!on),btn.setAttribute("aria-checked",on?"true":"false")}}window.oxySwitchToggle=oxySwitchToggle,document.querySelectorAll(".oxy-demo-toggle").forEach(function(btn){btn.addEventListener("click",function(){oxySwitchToggle(btn)}),btn.addEventListener("keydown",function(e){(e.key===" "||e.key==="Enter")&&(e.preventDefault(),oxySwitchToggle(btn))})});var liveBtn=document.getElementById("live-switch-btn"),liveLabel=document.getElementById("live-switch-label"),ctlLabel=document.getElementById("ctl-label"),ctlChecked=document.getElementById("ctl-checked"),ctlDisabled=document.getElementById("ctl-disabled");liveBtn.addEventListener("click",function(){oxySwitchToggle(liveBtn)}),liveBtn.addEventListener("keydown",function(e){(e.key===" "||e.key==="Enter")&&(e.preventDefault(),oxySwitchToggle(liveBtn))});function syncLive(){liveLabel.textContent=ctlLabel.value;var on=ctlChecked.checked;liveBtn.classList.toggle("on",on),liveBtn.classList.toggle("off",!on),liveBtn.setAttribute("aria-checked",on?"true":"false"),liveBtn.disabled=ctlDisabled.checked}ctlLabel.addEventListener("change",syncLive),ctlChecked.addEventListener("change",syncLive),ctlDisabled.addEventListener("change",syncLive),syncLive()})();function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}function akxCopyVariant(btn){var block=btn.closest(".reui-variant-block"),src=block.querySelector(".reui-variant-source"),code=src.textContent.trim().replace(/&lt;(\/?)script&gt;/g,"<$1script>");akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}
-</script></body>
-</html>
-===== FIN DU CODE =====
+</div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-animated-switch-p4.txt

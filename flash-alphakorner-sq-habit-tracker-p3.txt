@@ -1,65 +1,7 @@
-# AK DESIGN — SITE FLASH Habit Tracker — PARTIE 3/6 (suite directe de flash-alphakorner-sq-habit-tracker-p2.txt)
+# AK DESIGN — SITE FLASH Habit Tracker — PARTIE 3/12 (suite directe de flash-alphakorner-sq-habit-tracker-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-alphakorner-sq-habit-tracker-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-umn;gap:16px;padding-top:8px}.f-lbl{font-size:12px;color:var(--muted-foreground);margin-bottom:8px;font-weight:500}.ico-g{display:flex;flex-wrap:wrap;gap:6px}.ico-o{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--muted);transition:background .15s}.ico-o:hover{background:color-mix(in oklab,var(--muted) 80%,transparent)}.ico-o.on{background:color-mix(in oklab,var(--primary) 20%,transparent);box-shadow:0 0 0 2px color-mix(in oklab,var(--primary) 50%,transparent)}.col-g{display:flex;flex-wrap:wrap;gap:8px}.col-o{width:28px;height:28px;border-radius:999px;transition:all .15s}.col-o.on{box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--foreground);transform:scale(1.1)}.prev{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}.sheet-ovl{position:fixed;inset:0;z-index:50;background:#00000080;animation:fi .3s}.wrap.mob .sb{left:0;width:18rem;z-index:51;border-right:1px solid var(--border);box-shadow:var(--shadow-lg);transform:translate(-100%);transition:transform .3s ease-in-out}.wrap.mob.mopen .sb{transform:none}.wrap.mob .sb-gap{display:none}@keyframes fi{0%{opacity:0}}@keyframes zi{0%{opacity:0;transform:translate(-50%,-50%) scale(.95)}}[hidden]{display:none!important}.notr *,.notr *:before,.notr *:after{transition:none!important}@media(min-width:640px){.dlg{max-width:24rem}.dlg h2{text-align:left}}@media(min-width:768px){.inp{font-size:14px}}@media(min-width:1024px){.mini{display:flex}}@media(max-width:767px){.cont{padding:24px}.hdr{padding:12px 24px}}@media(max-width:639px){.cont{padding:16px}.hdr{padding:12px 16px}.h1,.big,.v3{font-size:24px;line-height:32px}.big small{font-size:18px;line-height:28px}.row{padding:16px}.row-top{gap:12px}.chk{width:40px;height:40px}.st-col{gap:24px}.p5{padding:16px}.nh-t,.tt .nm{display:none}.nh{width:32px;padding:0}}
-</style></head>
-<body>
-<div class="wrap" id="wrap">
-<div class="sb-gap"></div>
-<aside class="sb" id="sb">
-<div class="sb-head"><div style="display:flex;align-items:center;gap:8px;width:100%"><div class="logo"><svg class="i"><use href="#i-chk"/></svg></div><span style="font-size:14px;font-weight:700;letter-spacing:-.025em">Square UI</span></div></div>
-<div class="sb-content">
-<div class="sb-group"><ul class="menu" id="nav"></ul></div>
-<div class="sep"></div>
-<div class="hb-head"><span class="upl" style="line-height:16px">Habits</span><button class="btn b-ghost s6 hb-add" data-add="1" aria-label="Add habit"><svg class="i" style="width:14px;height:14px"><use href="#i-plus"/></svg></button></div>
-<div class="hb-list" id="hbList"></div>
-</div>
-<div class="sb-foot">
-<div class="promo">
-<div class="promo-t">Open-source layouts by lndev-ui</div>
-<div class="xs mf">Collection of beautifully crafted open-source layouts built with shadcn/ui.</div>
-<a class="promo-a" href="https://square.lndevui.com" target="_blank" rel="noreferrer"><span class="sr">Square by lndev-ui</span></a>
-<a class="btn b-pri" href="https://square.lndevui.com" target="_blank" rel="noopener noreferrer">square.lndevui.com</a>
-</div>
-</div>
-</aside>
-<div class="main-col">
-<div class="main-in">
-<header class="hdr">
-<div class="hdr-l">
-<button class="btn b-ghost s7" id="sbTrig" style="margin-left:-8px" aria-label="Toggle Sidebar"><svg class="i"><use href="#i-panel"/></svg></button>
-<div class="crumb" id="crumb"></div>
-</div>
-<div class="hdr-r">
-<button class="btn b-out nh" data-add="1"><svg class="i" style="width:14px;height:14px"><use href="#i-plus"/></svg><span class="nh-t">New habit</span></button>
-<button class="btn b-ghost s9" id="themeBtn" aria-label="Toggle theme"><svg class="i"><use href="#i-sun" id="themeUse"/></svg></button>
-<a class="btn b-ghost s8" href="https://github.com/ln-dev7/square-ui" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="i"><use href="#i-gh"/></svg></a>
-</div>
-</header>
-<main id="main"><div class="cont" id="view"></div></main>
-</div>
-</div>
-</div>
-<div class="tip" id="tip"></div>
-<div id="dlgRoot"></div>
-<!-- Icônes lucide (licence ISC) -->
-<svg width="0" height="0" style="position:absolute">
-<symbol id="i-panel" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
-<symbol id="i-chk" viewBox="0 0 24 24"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11 3 3L22 4"/></symbol>
-<symbol id="i-bar" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
-<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
-<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
-<symbol id="i-gh" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
-<symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-<symbol id="i-trend" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
-<symbol id="i-party" viewBox="0 0 24 24"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></symbol>
-<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
-<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></symbol>
-<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-<<<FIN
+pacity:.5}.b-ghost:hover{background:var(--accent);color:var(--accent-foreground)}.dark .b-ghost:hover{background:color-mix(in oklab,var(--accent) 50%,transparent)}.b-out{border:1px solid var(--border);background:var(--background);box-shadow:var(--shadow-xs)}.b-out:hover{background:var(--accent);color:var(--accent-foreground)}.dark .b-out{background:color-mix(in oklab,var(--input) 30%,transparent);border-color:var(--input)}.dark .b-out:hover{background:color-mix(in oklab,var(--input) 50%,transparent)}.b-pri{background:var(--primary);color:var(--primary-foreground)}.b-pri:hover{background:color-mix(in oklab,var(--primary) 90%,transparent)}.s9{width:36px;height:36px}.s8{width:32px;height:32px}.s7{width:28px;height:28px}.s6{width:24px;height:24px}.wrap{display:flex;min-height:100svh;width:100%;background:var(--sidebar)}.sb-gap{position:relative;width:var(--sw);flex-shrink:0;transition:width .2s linear}.sb{position:fixed;inset:0 auto 0 0;z-index:10;width:var(--sw);height:100svh;display:flex;flex-direction:column;background:var(--sidebar);color:var(--sidebar-foreground);border-right:1px solid var(--border);transition:left .2s linear}.wrap.collapsed .sb-gap{width:0}.wrap.collapsed .sb{left:calc(var(--sw)*-1)}.sb-head{height:60px;display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border);flex-shrink:0}.logo{width:28px;height:28px;border-radius:8px;background:var(--primary);color:var(--primary-foreground);display:flex;align-items:center;justify-content:center;flex-shrink:0}.sb-content{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}.sb-group{padding:8px}.menu{display:flex;flex-direction:column;gap:4px;list-style:none}.mbtn{display:flex;width:100%;align-items:center;gap:8px;overflow:hidden;border-radius:6px;padding:8px;height:36px;font-size:14px;line-height:20px;text-align:left}.mbtn:hover{background:var(--sidebar-accent);color:var(--sidebar-accent-foreground)}.mbtn.active{background:var(--sidebar-accent);color:var(--sidebar-accent-foreground);font-weight:500}.cnt{margin-left:auto;font-size:12px;line-height:16px;padding:2px 6px;border-radius:999px;font-weight:600;background:var(--muted);color:var(--muted-foreground)}.active .cnt{background:color-mix(in oklab,var(--primary) 20%,transparent);color:var(--primary)}.sep{height:1px;width:100%;background:var(--border);flex-shrink:0}.hb-head{padding:12px 16px;display:flex;align-items:center;justify-content:space-between}.hb-add{color:var(--muted-foreground)}.hb-add:hover{color:var(--foreground)}.hb-list{padding:0 8px 16px;display:flex;flex-direction:column;gap:2px}.hb{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;transition:background .15s}.hb:hover{background:color-mix(in oklab,var(--sidebar-accent) 60%,transparent)}.hb.sel{background:var(--sidebar-accent)}.hb-ic{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}.hb-name{font-size:14px;font-weight:500;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb.done .hb-name{text-decoration:line-through;opacity:.6}.hb-st{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:11px;color:var(--muted-foreground)}.hb-del{opacity:0;color:var(--muted-foreground)}.hb:hover .hb-del{opacity:1}.hb-del:hover{color:var(--destructive)}.sb-foot{padding:8px 12px 12px;display:flex;flex-direction:column;gap:8px}.promo{position:relative;display:flex;flex-direction:column;gap:8px;border-radius:8px;border:1px solid var(--border);padding:16px;font-size:14px;background:var(--background)}.promo-t{font-size:16px;font-weight:600;line-height:1.25;text-wrap:balance}.promo .btn{position:relative;height:32px;padding:0 12px;width:100%;border-radius:6px}.promo-a{position:absolute;inset:0}.main-col{height:100svh;overflow:hidden;width:100%;min-width:0;flex:1}.main-in{display:flex;flex-direction:column;height:100%;width:100%;background:var(--background);overflow:hidden}.hdr
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-alphakorner-sq-habit-tracker-p4.txt

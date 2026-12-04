@@ -1,0 +1,39 @@
+# AK DESIGN — COMPOSANT Dialogue avec liste de membres — PARTIE 4/5 (suite directe de comp-alphakorner-blocks-dialog-07-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-07-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+tch:focus-visible{outline:2px solid var(--ring);outline-offset:2px}.blk-switch-row{display:flex;align-items:flex-start;gap:12px}.blk-switch-row .blk-switch{margin-top:2px}.blk-switch-text strong{display:block;font-size:13px;font-weight:500}.blk-switch-text p{margin:2px 0 0;font-size:12px;color:var(--muted-foreground)}.blk-icon-circle{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}.blk-icon-circle.success{background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)}.blk-icon-circle.warning{background:color-mix(in srgb,var(--destructive) 14%,transparent);color:var(--destructive)}.blk-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0}.blk-badge{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:500;color:var(--muted-foreground);background:var(--background)}@keyframes blk-spin{to{transform:rotate(360deg)}}.blk-d7-invite-row{display:flex;gap:8px;align-items:stretch}.blk-d7-h4{margin:20px 0 4px;font-size:12.5px;font-weight:600;color:var(--foreground)}.blk-d7-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}.blk-d7-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}.blk-d7-identity{display:flex;align-items:center;gap:10px;min-width:0}.blk-d7-name{font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.blk-d7-role{height:30px;border:1px solid var(--input);border-radius:8px;background:var(--background);color:var(--foreground);font-size:12px;padding:0 8px;font-family:var(--font);flex-shrink:0}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Dialogue avec liste de membres</h1>
+<p>Port du dialogue d'invitation de membres : formulaire d'ajout par e-mail, liste des personnes ayant déjà accès avec avatars à initiales colorées, et un sélecteur de rôle fonctionnel par membre.</p>
+</div>
+<div class="reui-section">
+<h2>Aperçu interactif</h2>
+<p class="reui-section-desc">Cliquez pour ouvrir le dialogue de gestion des membres.</p>
+<div class="reui-panel">
+<button class="reui-btn solid" id="open-d7" type="button">Inviter des membres</button>
+</div>
+</div>
+</div>
+<dialog class="blk-dialog" data-wider id="dlg-7" aria-labelledby="d7-title">
+<div class="blk-dialog-header">
+<h3 class="blk-dialog-title" id="d7-title">Inviter des membres</h3>
+<p class="blk-dialog-desc">Ajoutez de nouveaux membres à votre espace de travail. Respectez les règles de votre organisation lors de l'ajout de personnes externes.</p>
+</div>
+<div class="blk-dialog-body">
+<form id="d7-invite-form" class="blk-d7-invite-row" novalidate>
+<div class="blk-input-wrap icon-left" style="flex:1;">
+<span class="blk-input-icon left"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg></span>
+<input class="blk-input" id="d7-email" type="email" placeholder="Ajouter un e-mail...">
+</div>
+<button class="reui-btn solid" type="submit">Inviter</button>
+</form>
+<p class="blk-error-text" id="d7-error" style="margin-top:4px;">Merci de saisir une adresse e-mail valide.</p>
+<h4 class="blk-d7-h4">Personnes ayant déjà accès</h4>
+<ul class="blk-d7-list" id="d7-list"></ul>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-07-p5.txt

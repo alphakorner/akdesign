@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Comparaison avant/après — PARTIE 1/2
+# AK DESIGN — COMPOSANT Comparaison avant/après — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-comparison-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,50 +21,5 @@ Je veux un composant de comparaison d'images avant/après autonome (HTML/CSS/JS 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Comparison — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}.reui-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.reui-grid-2{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kib-cmp{position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;user-select:none;touch-action:none;border:1px solid var(--border)}.kib-cmp-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.4)}.kib-cmp-before{background:linear-gradient(135deg,#334155,#0f172a 60%,#1e293b)}.kib-cmp-after{background:linear-gradient(135deg,#f59e0b,#ef4444 55%,#db2777)}.kib-cmp-tag{position:absolute;top:10px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:#00000073;padding:3px 8px;border-radius:999px}.kib-cmp-tag.left{left:10px}.kib-cmp-tag.right{right:10px}.kib-cmp-handle{position:absolute;top:0;bottom:0;width:40px;transform:translate(-50%);display:flex;align-items:center;justify-content:center;cursor:grab}.kib-cmp-handle:active{cursor:grabbing}.kib-cmp-handle-line{position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translate(-50%);background:#fff;box-shadow:0 0 0 1px #00000026}.kib-cmp-handle-grip{position:relative;z-index:2;width:32px;height:32px;border-radius:999px;background:#fff;box-shadow:0 2px 8px #00000059;display:flex;align-items:center;justify-content:center;color:#111}.kib-cmp-handle-grip svg{width:16px;height:16px}.kib-cmp-hover{cursor:col-resize}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Comparison</h1>
-<p>Port HTML/CSS/JS autonome de <code>kibo-ui/comparison</code> — slider avant/après avec poignée déplaçable (glisser), révélant plus ou moins le calque "après" via <code>clip-path</code>.</p>
-</div>
-<div class="reui-section">
-<h2>Mode glisser (drag)</h2>
-<p class="reui-section-desc">Cliquez-glissez la poignée, ou glissez au doigt sur mobile.</p>
-<div class="reui-panel">
-<div class="kib-cmp" id="kib-cmp-drag" data-mode="drag">
-<div class="kib-cmp-layer kib-cmp-before">Avant</div>
-<div class="kib-cmp-layer kib-cmp-after" id="kib-cmp-drag-after" style="clip-path:inset(0 50% 0 0);">Après</div>
-<span class="kib-cmp-tag left">Avant</span>
-<span class="kib-cmp-tag right">Après</span>
-<div class="kib-cmp-handle" id="kib-cmp-drag-handle" style="left:50%;">
-<div class="kib-cmp-handle-line"></div>
-<div class="kib-cmp-handle-grip">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 7 4 12l4 5M16 7l4 5-4 5"/></svg>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Mode survol (hover)</h2>
-<p class="reui-section-desc">La position du curseur pilote directement le curseur de comparaison, sans clic.</p>
-<div class="reui-grid-2">
-<div class="reui-panel">
-<div class="kib-cmp kib-cmp-hover" id="kib-cmp-hover" data-mode="hover">
-<div class="kib-cmp-layer kib-cmp-before" style="background:linear-gradient(135deg,#0891b2,#0e7490 60%,#164e63);">Sans filtre</div>
-<div class="kib-cmp-layer kib-cmp-after" id="kib-cmp-hover-after" style="clip-path:inset(0 50% 0 0);background:linear-gradient(135deg,#22c55e,#15803d 60%,#052e16);">Avec filtre</div>
-<div class="kib-cmp-handle" id="kib-cmp-hover-handle" style="left:50%;">
-<div class="kib-cmp-handle-line"></div>
-</div>
-</div>
-</div>
-<div class="reui-panel">
-<div class="reui-mini-label">À propos de ce mode</div>
-<p style="color:var(--muted-foreground);font-size:13px;margin:0;">En mode <code>hover</code>, le calque « après » suit la souris tant qu'elle survole le cadre — utile pour une démonstration rapide sans interaction de glissement à maintenir.</p>
-</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-comparison-p2.txt

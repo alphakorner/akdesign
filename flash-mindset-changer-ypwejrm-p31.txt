@@ -1,0 +1,93 @@
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 31/34 (suite directe de flash-mindset-changer-ypwejrm-p30.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p32.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+                        // Keep state empty so the user sees empty screen (and instructions to seed)
+                         setProducts([]);
+                    }
+                } catch (error) {
+                    console.error("Error loading products:", error);
+                } finally {
+                    setLoading(false);
+                }
+            };
+            
+            // Helper: Seed Database if empty
+            const seedDatabase = async () => {
+                 setLoading(true);
+                 try {
+                     const productsCol = collection(db, 'products');
+                     for (const product of MOCK_PRODUCTS_SEED) {
+                         // Use custom IDs based on MOCK IDs if desired, or let auto-id happen. 
+                         // Here we map using doc() with specific ID so duplicates aren't created easily on multi-click
+                         await setDoc(doc(db, "products", product.id), product);
+                     }
+                     showToast("Database seeded! Refreshing...", "success");
+                     fetchProducts();
+                 } catch (e) {
+                     showToast("Error seeding database: " + e.message, "error");
+                     setLoading(false);
+                 }
+            };
+
+            // 2. Authentication Listener
+            useEffect(() => {
+                const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+                    if (firebaseUser) {
+                        setUser({
+                            uid: firebaseUser.uid,
+                            email: firebaseUser.email,
+                            name: firebaseUser.displayName || 'User',
+                            profilePicture: firebaseUser.photoURL
+                        });
+                        // Could also fetch user-specific Cart/Wishlist from 'users' collection here
+                    } else {
+                        setUser(null);
+                    }
+                });
+                return () => unsubscribe();
+            }, []);
+
+            // 3. UI Helpers
+            useEffect(() => { 
+                const handleScroll = () => setShowGoToTop(window.scrollY > 400); 
+                window.addEventListener('scroll', handleScroll); 
+                return () => window.removeEventListener('scroll', handleScroll); 
+            }, []);
+
+            useEffect(() => {
+                if (theme === 'dark') { document.documentElement.classList.add('dark'); } 
+                else { document.documentElement.classList.remove('dark'); }
+                localStorage.setItem('theme', theme);
+            }, [theme]);
+
+            const toggleTheme = () => setTheme(prev => prev === 'light' ? 'dark' : 'light');
+            const goToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+            const showToast = (message, type = 'success') => setToast({ message, type });
+
+            const handleNavigate = (page) => { 
+                if (currentPage !== page) setNavigationHistory(prev => [...prev, currentPage]);
+                setSelectedProduct(null); 
+                setCurrentPage(page); 
+                window.scrollTo(0, 0); 
+            };
+
+            const handleBack = () => {
+                if (navigationHistory.length === 0) return;
+                const newHistory = [...navigationHistory];
+                const lastPage = newHistory.pop();
+                setNavigationHistory(newHistory);
+                if (lastPage) setCurrentPage(lastPage);
+            };
+
+            // Auth Functions
+            const handleAuthAction = async (data, isLogin) => {
+                setAuthError('');
+                setLoading(true);
+                try {
+                    if (isLogin) {
+                        await signInWithEmailAndPassword(auth, data.email, data.password);
+                    } else {
+                        const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p32.txt

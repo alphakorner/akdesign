@@ -1,0 +1,51 @@
+# AK DESIGN — COMPOSANT Badge pilule — PARTIE 3/3 (suite directe de comp-alphakorner-kibo-pill-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+:#10b981}.kib-pill-dot.error{background:#ef4444}.kib-pill-dot.warning{background:#f59e0b}.kib-pill-dot.info{background:#0ea5e9}.kib-pill-dot.pulse:after{content:"";position:absolute;inset:0;border-radius:999px;background:currentColor;animation:kib-pill-ping 1.4s cubic-bezier(0,0,.2,1) infinite}@keyframes kib-pill-ping{75%,to{transform:scale(2.4);opacity:0}}.kib-pill-icon{width:12px;height:12px;stroke:currentColor;stroke-width:2;fill:none;flex-shrink:0}.kib-pill-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.kib-pill-fade,.kib-pill.kib-pill-removed{display:none}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Pill</h1>
+<p>Port HTML/CSS/JS autonome de <code>pill/index.tsx</code> — badge en forme de pilule, variantes de couleur, icône, avatar, indicateur de statut et croix de suppression.</p>
+</div>
+<div class="reui-section">
+<h2>Variantes de couleur</h2>
+<div class="reui-panel kib-pill-row">
+<span class="kib-pill kib-pill-secondary">Secondaire</span>
+<span class="kib-pill kib-pill-outline">Contour</span>
+<span class="kib-pill kib-pill-success">Succès</span>
+<span class="kib-pill kib-pill-error">Erreur</span>
+<span class="kib-pill kib-pill-warning">Attention</span>
+<span class="kib-pill kib-pill-info">Info</span>
+</div>
+</div>
+<div class="reui-grid-3">
+<div class="reui-panel"><div class="reui-mini-label">Avec icône</div>
+<span class="kib-pill kib-pill-secondary"><svg class="kib-pill-icon" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>Premium</span>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Avec avatar</div>
+<span class="kib-pill kib-pill-outline"><span class="kib-pill-avatar">BJ</span>Brice Jacotet</span>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Supprimable</div>
+<span class="kib-pill kib-pill-secondary" id="pill-removable">Filtre actif<button class="kib-pill-btn" id="pill-remove-btn" aria-label="Retirer"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></span>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Statut serveur (pulse)</div>
+<span class="kib-pill kib-pill-outline"><span class="kib-pill-status"><span class="kib-pill-dot success pulse"></span>En ligne</span>128 ms</span>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Statut hors ligne</div>
+<span class="kib-pill kib-pill-outline"><span class="kib-pill-status"><span class="kib-pill-dot error"></span>Hors ligne</span>Depuis 2h</span>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Delta (variation)</div>
+<span class="kib-pill kib-pill-success"><svg class="kib-pill-icon" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>+12,4%</span>
+</div>
+</div>
+<div class="reui-section" style="margin-top:32px;">
+<h2>Groupe de filtres (tags cliquables)</h2>
+<div class="reui-panel kib-pill-row" id="pill-filters"></div>
+</div>
+</div><script>(function(){"use strict";var removeBtn=document.getElementById("pill-remove-btn");removeBtn&&removeBtn.addEventListener("click",function(){document.getElementById("pill-removable").classList.add("kib-pill-removed")});var filters=["Strasbourg","Web","SaaS","IA","Local","Alsace"],container=document.getElementById("pill-filters");filters.forEach(function(label){var pill=document.createElement("span");pill.className="kib-pill kib-pill-outline",pill.style.cursor="pointer",pill.textContent=label,pill.addEventListener("click",function(){pill.classList.toggle("kib-pill-outline"),pill.classList.toggle("kib-pill-secondary")}),container.appendChild(pill)})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

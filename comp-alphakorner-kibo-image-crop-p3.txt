@@ -1,0 +1,75 @@
+# AK DESIGN — COMPOSANT Recadrage d'image interactif — PARTIE 3/5 (suite directe de comp-alphakorner-kibo-image-crop-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-image-crop-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+border-radius:50%}.kib-crop-handle.kib-h-nw{top:-7px;left:-7px;cursor:nwse-resize;border-radius:50%}.kib-crop-handle.kib-h-se{bottom:-7px;right:-7px;cursor:nwse-resize;border-radius:50%}.kib-crop-handle.kib-h-sw{bottom:-7px;left:-7px;cursor:nesw-resize;border-radius:50%}.kib-crop-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}.kib-crop-info{font-size:12px;color:var(--muted-foreground);background:var(--muted);border-radius:8px;padding:8px 12px;margin-top:14px;font-family:ui-monospace,monospace}.kib-crop-result{margin-top:10px;font-size:13px;font-weight:600;color:var(--primary);display:none}.kib-crop-result.kib-show{display:block}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Image Crop</h1>
+<p>Port HTML/CSS/JS autonome de <code>image-crop/index.tsx</code> — cadre de recadrage déplaçable et redimensionnable par ses poignées (JS vanilla, pointer events), zone hors cadre assombrie, sélecteur de ratio, export simulé.</p>
+</div>
+<div class="reui-section">
+<h2>Recadreur interactif</h2>
+<div class="reui-panel">
+<div class="reui-controls">
+<span class="reui-mini-label" style="margin:0;">Ratio</span>
+<button class="cn-btn kib-active" data-ratio="free">Libre</button>
+<button class="cn-btn" data-ratio="1">1:1</button>
+<button class="cn-btn" data-ratio="1.7778">16:9</button>
+<button class="cn-btn" data-ratio="1.3333">4:3</button>
+<span style="flex:1;"></span>
+<button class="cn-btn" id="crop-reset">Réinitialiser</button>
+</div>
+<div class="kib-crop-stage" id="crop-stage">
+<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#2563eb"/>
+<stop offset="55%" stop-color="#7c3aed"/>
+<stop offset="100%" stop-color="#db2777"/>
+</linearGradient>
+<linearGradient id="g2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0%" stop-color="#f59e0b"/>
+<stop offset="100%" stop-color="#ef4444"/>
+</linearGradient>
+</defs>
+<rect width="600" height="400" fill="url(#g1)"/>
+<circle cx="120" cy="300" r="150" fill="url(#g2)" opacity=".55"/>
+<circle cx="480" cy="90" r="130" fill="#ffffff" opacity=".12"/>
+<path d="M0 260 Q150 180 300 260 T600 260 V400 H0 Z" fill="#000000" opacity=".18"/>
+<g opacity=".5">
+<circle cx="80" cy="80" r="4" fill="#fff"/>
+<circle cx="200" cy="50" r="3" fill="#fff"/>
+<circle cx="340" cy="120" r="5" fill="#fff"/>
+<circle cx="520" cy="220" r="3" fill="#fff"/>
+<circle cx="440" cy="340" r="4" fill="#fff"/>
+<circle cx="60" cy="200" r="3" fill="#fff"/>
+</g>
+</svg>
+<div class="kib-crop-mask" id="mask-top"></div>
+<div class="kib-crop-mask" id="mask-bottom"></div>
+<div class="kib-crop-mask" id="mask-left"></div>
+<div class="kib-crop-mask" id="mask-right"></div>
+<div class="kib-crop-box" id="crop-box">
+<div class="kib-crop-grid"></div>
+<div class="kib-crop-handle kib-h-n" data-dir="n"></div>
+<div class="kib-crop-handle kib-h-s" data-dir="s"></div>
+<div class="kib-crop-handle kib-h-e" data-dir="e"></div>
+<div class="kib-crop-handle kib-h-w" data-dir="w"></div>
+<div class="kib-crop-handle kib-h-ne" data-dir="ne"></div>
+<div class="kib-crop-handle kib-h-nw" data-dir="nw"></div>
+<div class="kib-crop-handle kib-h-se" data-dir="se"></div>
+<div class="kib-crop-handle kib-h-sw" data-dir="sw"></div>
+</div>
+</div>
+<div class="kib-crop-toolbar">
+<div class="kib-crop-info" id="crop-info">x:0 y:0 · 0×0 px</div>
+<button class="cn-btn cn-btn-primary" id="crop-apply">Recadrer</button>
+</div>
+<div class="kib-crop-result" id="crop-result"></div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-image-crop-p4.txt

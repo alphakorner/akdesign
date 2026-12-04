@@ -1,21 +1,28 @@
-# AK DESIGN — COMPOSANT Tableau Kanban — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-kanban-p2.txt)
+# AK DESIGN — COMPOSANT Tableau Kanban — PARTIE 3/7 (suite directe de comp-alphakorner-spaceui-kanban-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-kanban-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-kanban-col");if(overCol&&overCol!==colEl){var overIdx=Array.prototype.indexOf.call(board.children,overCol),curIdx=colOrder.indexOf(colId),overColId=overCol.getAttribute("data-col"),overColIdx=colOrder.indexOf(overColId);overColIdx!==-1&&overColIdx!==curIdx&&(colOrder.splice(curIdx,1),colOrder.splice(overColIdx,0,colId),render(),colEl2Restore())}}function colEl2Restore(){var newColEl=board.querySelector('.su-kanban-col[data-col="'+colId+'"]');newColEl&&(newColEl.style.opacity="0.35")}function onUp(){window.removeEventListener("pointermove",onMove),window.removeEventListener("pointerup",onUp),ghost.remove();var finalColEl=board.querySelector('.su-kanban-col[data-col="'+colId+'"]');finalColEl&&(finalColEl.style.opacity="")}window.addEventListener("pointermove",onMove),window.addEventListener("pointerup",onUp)})}render();function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+nban-list{display:flex;flex-direction:column;gap:8px;min-height:60px;flex:1}.su-kanban-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 11px;cursor:grab;box-shadow:0 1px 2px #00000008;touch-action:none}.su-kanban-card:active{cursor:grabbing}.su-kanban-card[data-dragging=true]{opacity:.35}.su-kanban-card[data-disabled=true]{opacity:.5;cursor:not-allowed}.su-kanban-card-title{font-size:12.5px;font-weight:600;margin-bottom:5px}.su-kanban-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}.su-kanban-tag{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 7px;border-radius:999px}.su-kanban-tag.tag-low{background:color-mix(in srgb,#22c55e 18%,transparent);color:#16803c}.su-kanban-tag.tag-med{background:color-mix(in srgb,#f59e0b 20%,transparent);color:#92620a}.su-kanban-tag.tag-high{background:color-mix(in srgb,var(--destructive) 18%,transparent);color:var(--destructive)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .su-kanban-tag.tag-low{color:#4ade80}}:root[data-theme=dark] .su-kanban-tag.tag-low{color:#4ade80}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .su-kanban-tag.tag-med{color:#fbbf24}}:root[data-theme=dark] .su-kanban-tag.tag-med{color:#fbbf24}.su-kanban-avatar{width:19px;height:19px;border-radius:999px;background:var(--primary);color:var(--primary-foreground);font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.su-kanban-placeholder{border:2px dashed var(--ring);border-radius:10px;background:color-mix(in srgb,var(--ring) 8%,transparent);height:52px}.su-kanban-ghost{position:fixed;pointer-events:none;z-index:999;opacity:.92;transform:scale(1.03) rotate(1.5deg);box-shadow:0 12px 28px #00000038}.su-kanban-empty{font-size:11.5px;color:var(--muted-foreground);text-align:center;padding:14px 6px;border:1px dashed var(--border);border-radius:10px}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Kanban</h1>
+<p>Port HTML/CSS/JS autonome d'un tableau Kanban <code>su/kanban.tsx</code> — colonnes glissables, cartes réordonnables entre colonnes, poignée dédiée, carte désactivée et emplacement fantôme d'insertion, sans dépendance (dnd-kit remplacé par des Pointer Events).</p>
+</div>
+<div class="reui-section">
+<h2>Tableau interactif</h2>
+<p class="reui-section-desc">Glissez une carte par sa poignée (⋮⋮) vers une autre colonne ou position. Glissez l'en-tête d'une colonne pour réordonner les colonnes.</p>
+<div class="reui-panel">
+<div class="su-kanban" id="su-kanban-board"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-panel reui-variant-block" data-variant-name="Étiquettes de priorité"><div class="reui-mini-label">Étiquettes de priorité</div>
+<div class="reui-variant-demo" style="width:100%;">
+<div class="su-kanban-card" style="cursor:default;">
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-kanban-p4.txt

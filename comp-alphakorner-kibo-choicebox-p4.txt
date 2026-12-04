@@ -1,0 +1,13 @@
+# AK DESIGN — COMPOSANT Cartes de choix — PARTIE 4/4 (suite directe de comp-alphakorner-kibo-choicebox-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="kib-choicebox-indicator kib-checkbox"></div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";function initChoicebox(el){var mode=el.getAttribute("data-choicebox"),items=Array.prototype.slice.call(el.querySelectorAll(".kib-choicebox-item"));function setActive(item,active){item.classList.toggle("kib-active",active),item.setAttribute("aria-checked",active?"true":"false")}function selectSingle(target){items.forEach(function(it){var active=it===target;setActive(it,active),it.tabIndex=active?0:-1}),target.focus()}function toggleMulti(target){var active=!target.classList.contains("kib-active");setActive(target,active)}items.forEach(function(item,idx){item.addEventListener("click",function(){mode==="single"?selectSingle(item):toggleMulti(item)}),item.addEventListener("keydown",function(ev){if(ev.key===" "||ev.key==="Enter")ev.preventDefault(),mode==="single"?selectSingle(item):toggleMulti(item);else if(ev.key==="ArrowRight"||ev.key==="ArrowDown"){ev.preventDefault();var next=items[(idx+1)%items.length];mode==="single"?selectSingle(next):(next.tabIndex=0,item.tabIndex=-1,next.focus())}else if(ev.key==="ArrowLeft"||ev.key==="ArrowUp"){ev.preventDefault();var prev=items[(idx-1+items.length)%items.length];mode==="single"?selectSingle(prev):(prev.tabIndex=0,item.tabIndex=-1,prev.focus())}})})}document.querySelectorAll("[data-choicebox]").forEach(initChoicebox)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

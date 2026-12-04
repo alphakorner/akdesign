@@ -1,74 +1,7 @@
-# AK DESIGN — COMPOSANT Sidebar chat liste de contacts — PARTIE 2/2 (suite directe de comp-alphakorner-bag-sidebar1.txt)
+# AK DESIGN — COMPOSANT Sidebar chat liste de contacts — PARTIE 2/5 (suite directe de comp-alphakorner-bag-sidebar1.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-bag-sidebar1-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
--ak-muted);margin:2px 0 0}.ak-main__body{padding:32px;flex:1}.ak-main__bubble{max-width:60%;padding:12px 16px;border-radius:16px;margin-bottom:12px;font-size:14px;line-height:1.5}.ak-main__bubble--in{background:var(--ak-bg);border:1px solid var(--ak-border);color:var(--ak-fg);border-bottom-left-radius:4px}.ak-main__bubble--out{background:var(--ak-btn-bg);color:var(--ak-btn-fg);margin-left:auto;border-bottom-right-radius:4px}.ak-main__placeholder-note{margin-top:24px;padding:16px 20px;border:1px dashed var(--ak-border);border-radius:12px;color:var(--ak-muted);font-size:13px;line-height:1.6}@media(prefers-reduced-motion:reduce){.ak-sb1,.ak-sb1__contact{animation:none;opacity:1;transform:none}.ak-sb1__icon-btn,.ak-sb1__tab,.ak-sb1__new-chat,.ak-sb1__contact{transition:none}}
-</style></head>
-<body>
-<div class="ak-app-shell">
-<aside class="ak-sb1">
-<div class="ak-sb1__header">
-<div class="ak-sb1__me">Moi</div>
-<div class="ak-sb1__header-actions">
-<button class="ak-sb1__icon-btn" aria-label="Notifications" type="button">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
-</button>
-<button class="ak-sb1__icon-btn" aria-label="Plus d'options" type="button">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
-</button>
-</div>
-</div>
-<div class="ak-sb1__search">
-<div class="ak-sb1__search-inner">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-<input class="ak-sb1__search-input" type="text" placeholder="Rechercher des discussions" id="ak-sb1-search">
-</div>
-</div>
-<div class="ak-sb1__tabs" role="tablist">
-<button class="ak-sb1__tab is-active" data-filter="all" type="button">
-<span class="ak-sb1__tab-bg"></span>
-<span class="ak-sb1__tab-label">Tous</span>
-<span class="ak-sb1__tab-count">24</span>
-</button>
-<button class="ak-sb1__tab" data-filter="friends" type="button">
-<span class="ak-sb1__tab-bg"></span>
-<span class="ak-sb1__tab-label">Amis</span>
-<span class="ak-sb1__tab-count">18</span>
-</button>
-<button class="ak-sb1__tab" data-filter="groups" type="button">
-<span class="ak-sb1__tab-bg"></span>
-<span class="ak-sb1__tab-label">Groupes</span>
-<span class="ak-sb1__tab-count">6</span>
-</button>
-</div>
-<div class="ak-sb1__list" id="ak-sb1-list">
-<!-- injected by JS -->
-</div>
-<div class="ak-sb1__footer">
-<button class="ak-sb1__new-chat" type="button">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-Nouvelle discussion
-</button>
-</div>
-</aside>
-<main class="ak-main">
-<div class="ak-main__header">
-<div class="ak-main__header-avatar" aria-hidden="true"></div>
-<div>
-<p class="ak-main__header-name">Alex Morgan</p>
-<p class="ak-main__header-status">En ligne</p>
-</div>
-</div>
-<div class="ak-main__body">
-<div class="ak-main__bubble ak-main__bubble--in">Salut ! Tu as vu la dernière maquette ?</div>
-<div class="ak-main__bubble ak-main__bubble--out">Oui, elle est top. Je pousse les retours cet après-midi.</div>
-<div class="ak-main__bubble ak-main__bubble--in">Parfait, à tout à l'heure 👋</div>
-<div class="ak-main__placeholder-note">
-Zone de contenu principal — placeholder pour montrer la sidebar de chat en contexte réel à côté d'une fenêtre de conversation. Remplacez ce bloc par votre propre vue de discussion.
-</div>
-</div>
-</main>
-</div><script>(function(){"use strict";var CONTACTS=[{name:"Alex Morgan",avatar:"AM",message:"On se voit demain \u{1F44B}",time:"2m",online:!0,verified:!0,unread:2,gradient:"linear-gradient(135deg,#6366f1,#9333ea)",group:"friends"},{name:"Isabella Green",avatar:"IG",message:"Les designs sont superbes !",time:"15m",online:!1,verified:!1,unread:0,gradient:"linear-gradient(135deg,#fb923c,#ef4444)",group:"friends"},{name:"Creative Board",avatar:"CB",message:"Nouveau projet ajout\xE9.",time:"1h",online:!1,verified:!0,unread:5,gradient:"linear-gradient(135deg,#b91c1c,#7f1d1d)",group:"groups"},{name:"Victoria Stone",avatar:"VS",message:"Merci pour ton retour.",time:"3h",online:!0,verified:!1,unread:0,gradient:"linear-gradient(135deg,#38bdf8,#2563eb)",group:"friends"}],listEl=document.getElementById("ak-sb1-list"),searchInput=document.getElementById("ak-sb1-search"),activeFilter="all";function checkIcon(){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'}function render(){var query=(searchInput.value||"").toLowerCase().trim(),html="",visibleIndex=0;CONTACTS.forEach(function(c){activeFilter!=="all"&&c.group!==activeFilter||query&&c.name.toLowerCase().indexOf(query)===-1||(html+='<div class="ak-sb1__contact" style="animation-delay:'+visibleIndex*.05+'s">',html+='  <div class="ak-sb1__avatar-wrap">',html+='    <div class="ak-sb1__avatar" style="background:'+c.gradient+'">'+c.avatar+"</div>",c.online&&(html+='<span class="ak-sb1__online-dot"></span>'),html+="  </div>",html+='  <div class="ak-sb1__info">',html+='    <div class="ak-sb1__info-top">',html+='      <div class="ak-sb1__name-row">',html+='        <span class="ak-sb1__name">'+c.name+"</span>",c.verified&&(html+='<span class="ak-sb1__verified">'+checkIcon()+"</span>"),html+="      </div>",html+='      <span class="ak-sb1__time">'+c.time+"</span>",html+="    </div>",html+='    <div class="ak-sb1__info-bottom">',html+='      <p class="ak-sb1__message">'+c.message+"</p>",c.unread>0&&(html+='<span class="ak-sb1__unread">'+c.unread+"</span>"),html+="    </div>",html+="  </div>",html+="</div>",visibleIndex++)}),html||(html='<div style="padding:24px 16px;color:var(--ak-faint);font-size:13px;text-align:center;">Aucune discussion trouv\xE9e.</div>'),listEl.innerHTML=html}document.querySelectorAll(".ak-sb1__tab").forEach(function(tab){tab.addEventListener("click",function(){activeFilter=tab.getAttribute("data-filter"),document.querySelectorAll(".ak-sb1__tab").forEach(function(t){t.classList.remove("is-active")}),tab.classList.add("is-active"),render()})}),searchInput.addEventListener("input",render),render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-<<<FIN
+<title>Bag Sidebar 1 — Sidebar de chat avec liste de contacts</title><style>:root{--ak-bg:#ffffff;--ak-border:#f3f4f6;--ak-fg:#111827;--ak-muted:#6b7280;--ak-faint:#9ca3af;--ak-hover:#f9fafb;--ak-pill-bg:#f3f4f6;--ak-pill-fg:#6b7280;--ak-pill-active-bg:#f3f4f6;--ak-pill-active-fg:#111827;--ak-badge-bg:#1f2937;--ak-badge-fg:#ffffff;--ak-badge-muted-bg:#e5e7eb;--ak-badge-muted-fg:#4b5563;--ak-input-bg:#f3f4f6;--ak-btn-bg:#111827;--ak-btn-bg-hover:#1f2937;--ak-btn-fg:#ffffff;--ak-main-bg:#fafafa}@media(prefers-color-scheme:dark){:root{--ak-bg:#0f1115;--ak-border:#1f2229;--ak-fg:#f3f4f6;--ak-muted:#9ca3af;--ak-faint:#6b7280;--ak-hover:#171a20;--ak-pill-bg:#1c1f26;--ak-pill-fg:#9ca3af;--ak-pill-active-bg:#232630;--ak-pill-active-fg:#f3f4f6;--ak-badge-bg:#f3f4f6;--ak-badge-fg:#111827;--ak-badge-muted-bg:#262932;--ak-badge-muted-fg:#9ca3af;--ak-input-bg:#1c1f26;--ak-btn-bg:#f3f4f6;--ak-btn-bg-hover:#e5e7eb;--ak-btn-fg:#111827;--ak-main-bg:#0a0b0e}}*{box-sizing:border-box}html,body{margin:0;padding:0;height:100%}body{background:var(--ak-main-bg);color:var(--ak-fg);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}.ak-app-shell{display:flex;height:100vh;min-height:640px;overflow:hidden}.ak-sb1{width:320px;flex-shrink:0;height:100%;display:flex;flex-direction:column;background:var(--ak-bg);border-right:1px solid var(--ak-border);opacity:0;transform:translate(-10px);animation:ak-sb1-in .3s ease forwards}@media(min-width:1024px){.ak-sb1{width:340px}}@keyframes ak-sb1-in{to{opacity:1;transform:translate(0)}}.ak-sb1__header{padding:16px;display:flex;align-items:center;justify-content:space-between}.ak-sb1__me{width:40px;height:40px;border-radius:999px;background:linear-gradient(135deg,#fb923c,#f59e0b);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px}.ak-sb1__header-actions{display:flex;align-items:center;gap:4px}.ak-sb1__icon-btn{width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--ak-muted);background:none;border:none;cursor:pointer;transition:background .2s ease}.ak-sb1__icon-btn:hover{background:var(--ak-hover)}.ak-sb1__icon-btn svg{width:18px;height:18px}.ak-sb1__search{padding:0 16px 12px}.ak-sb1__search-inner{position:relative}.ak-sb1__search-inner svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--ak-faint);pointer-events:none}.ak-sb1__search-input{width:100%;padding:8px 16px 8px 36px;background:var(--ak-input-bg);border-radius:12px;font-size:14px;color:var(--ak-fg);border:none;outline:none}.ak-sb1__search-input::placeholder{color:var(--ak-faint)}.ak-sb1__tabs{padding:0 16px 12px;display:flex;align-items:center;gap:4px}.ak-sb1__tab{position:relative;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ak-pill-fg);background:none;border:none;cursor:pointer;transition:color .2s ease}.ak-sb1__tab.is-active{color:var(--ak-pill-active-fg)}.ak-sb1__tab-bg{position:absolute;inset:0;border-radius:999px;background:var(--ak-pill-active-bg);display:none}.ak-sb1__tab.is-active .ak-sb1__tab-bg{display:block}.ak-sb1__tab-label,.ak-sb1__tab-count{position:relative}.ak-sb1__tab-count{font-size:11px;padding:2px 6px;border-radius:999px;font-weight:600;background:var(--ak-badge-muted-bg);color:var(--ak-badge-muted-fg)}.ak-sb1__tab.is-active .ak-sb1__tab-count{background:var(--ak-badge-bg);color:var(--ak-badge-fg)}.ak-sb1__list{flex:1;overflow-y:auto}.ak-sb1__contact{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;transition:background .2s ease;opacity:0;transform:translateY(8px);animation:ak-sb1-contact-in .35s ease forwards}.ak-sb1__contact:hover{background:var(--ak-hover)}@keyframes ak-sb1-contact-in{to{opacity:1;transform:translateY(0)}}.ak-sb1__avatar-wrap{position:relative;flex-shrink:0}.ak-sb1__avatar{width:48px;
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-bag-sidebar1-p3.txt

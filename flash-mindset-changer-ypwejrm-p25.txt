@@ -1,0 +1,27 @@
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 25/34 (suite directe de flash-mindset-changer-ypwejrm-p24.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p26.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+                <main className="max-w-screen-xl mx-auto px-4 my-8 md:my-12">
+                    <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
+                        <div className="space-y-4">
+                            <div className="border rounded-2xl p-6 md:p-10 flex items-center justify-center aspect-square bg-white relative overflow-hidden"><ZoomableImage src={selectedImage} alt={product.name} /></div>
+                            <div className="grid grid-cols-4 gap-4">{gallery.map((img, i) => <button key={i} onClick={() => setSelectedImage(img)} className={`border rounded-xl p-2 aspect-square flex items-center justify-center transition-all ${selectedImage === img ? 'border-orange-600 ring-2 ring-orange-100' : 'border-gray-200 hover:border-orange-300'}`}><img src={img} alt="" className="w-full h-full object-contain mix-blend-multiply" /></button>)}</div>
+                        </div>
+                        <div>
+                            <div className="mb-6"><span className="text-sm text-orange-600 font-medium tracking-wider uppercase">{product.specs?.category || 'General'}</span><h1 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">{product.name}</h1><div className="flex items-center gap-4 mb-6"><div className="flex text-orange-500" aria-label={`Rating: ${product.rating} stars`}>{[...Array(5)].map((_, i) => <React.Fragment key={i}><StarIcon c="w-5 h-5" f={i < Math.round(product.rating)} /></React.Fragment>)}</div><span className="text-gray-500">({product.reviews?.length || 0} reviews)</span></div><div className="flex items-baseline gap-4 mb-8"><span className="text-4xl font-bold text-gray-900">₹{product.price.toLocaleString('en-IN')}</span>{product.originalPrice && <span className="text-xl text-gray-400 line-through">₹{product.originalPrice.toLocaleString('en-IN')}</span>}</div></div>
+                            <p className="text-gray-600 text-lg leading-relaxed mb-8">{product.longDescription || product.description}</p>
+                            <div className="grid grid-cols-2 gap-4 mb-8 p-4 bg-gray-50 rounded-xl border border-gray-100"><div><span className="block text-sm text-gray-500 mb-1">Brand</span><span className="font-medium text-gray-900">{product.specs?.brand || 'Generic'}</span></div><div><span className="block text-sm text-gray-500 mb-1">Color</span><span className="font-medium text-gray-900">{product.specs?.color || 'Standard'}</span></div></div>
+                            <div className="flex flex-col gap-4">
+                                 <div className="w-full"><SlideButton onClick={() => onAddToCart(product, 1)} initialLabel="Slide to Add to Cart" successLabel="Added to Cart!" /></div>
+                                 <div className="flex gap-4"><button onClick={handleOrderClick} className="flex-1 bg-black text-white font-bold h-[64px] rounded-xl hover:bg-gray-800 transition-colors shadow-lg shadow-gray-200">Buy Now</button><button onClick={() => onToggleWishlist(product)} className={`px-4 py-3 h-[64px] w-[64px] border-2 rounded-xl flex items-center justify-center gap-2 font-medium transition-all ${isInWishlist ? 'border-red-200 bg-red-50 text-red-600' : 'border-gray-200 hover:border-gray-300 text-gray-700'}`}><HeartIcon c="w-6 h-6" f={isInWishlist} /></button></div>
+                            </div>
+                        </div>
+                    </div>
+                    <ReviewsSection reviews={product.reviews} />
+                    {/* Assuming FeaturedProductsSection relies on static 'popular' array - would need passing all products */}
+                     <div className="mt-16 md:mt-24">
+                        <div className="flex flex-col items-start mb-8"><p className="text-2xl md:text-3xl font-bold text-gray-900">Related Products</p><div className="w-20 h-1 bg-orange-600 mt-3 rounded-full" /></div>
+                    </div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p26.txt

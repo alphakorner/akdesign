@@ -1,46 +1,7 @@
-# AK DESIGN — COMPOSANT Login with Magic Link and SSO — PARTIE 2/2 (suite directe de comp-alphakorner-blocks-login-06.txt)
+# AK DESIGN — COMPOSANT Login with Magic Link and SSO — PARTIE 2/4 (suite directe de comp-alphakorner-blocks-login-06.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-login-06-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-<input class="blk-input" id="l06-pw" type="password" placeholder="Votre mot de passe">
-<p class="blk-err" id="l06-err-pw">Mot de passe requis.</p>
-</div>
-<button class="blk-btn" type="submit">Se connecter</button>
-</form>
-</div>
-<div id="l06-panel-magic" class="blk-panel-hidden">
-<form id="l06-form-magic" novalidate>
-<div class="blk-field">
-<input class="blk-input" id="l06-email-magic" type="email" placeholder="Votre email">
-<p class="blk-err" id="l06-err-email-magic">Email invalide.</p>
-</div>
-<div class="blk-stack">
-<button class="blk-btn" type="submit">Envoyer le lien magique</button>
-</div>
-</form>
-<div class="blk-toast" id="l06-toast">Lien magique envoyé — vérifiez votre boîte de réception (démonstration).</div>
-</div>
-<div class="blk-sep"><span>OU</span></div>
-<div class="blk-sso-list">
-<a class="blk-btn blk-btn-outline" href="#" id="l06-sso-google">
-<svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.9 32.6 29.4 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.1 8.1 3l6-6C34.5 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15.1 18.9 12 24 12c3.1 0 5.9 1.1 8.1 3l6-6C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.7 13.5-4.7l-6.2-5.2C29.3 35.9 26.7 36.8 24 36.8c-5.2 0-9.6-3.3-11.3-8l-6.6 5.1C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1.1 3.1-3.4 5.6-6.3 7.1l6.2 5.2C39.6 36.8 44 31.1 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
-<span>Google</span>
-</a>
-<a class="blk-btn blk-btn-outline" href="#" id="l06-sso-ms">
-<svg width="16" height="16" viewBox="0 0 23 23" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#F25022"/><rect x="12" y="1" width="10" height="10" fill="#7FBA00"/><rect x="1" y="12" width="10" height="10" fill="#00A4EF"/><rect x="12" y="12" width="10" height="10" fill="#FFB900"/></svg>
-<span>Microsoft</span>
-</a>
-<a class="blk-btn blk-btn-outline" href="#" id="l06-sso-okta">
-<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#007DC1"/><circle cx="12" cy="12" r="4.2" fill="#fff"/></svg>
-<span>Okta</span>
-</a>
-</div>
-<p class="blk-terms">Vous reconnaissez avoir lu et accepté nos <a href="#">conditions d'utilisation</a> et notre <a href="#">politique de confidentialité</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";function isValidEmail(v){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}var tabPw=document.getElementById("l06-tab-pw"),tabMagic=document.getElementById("l06-tab-magic"),panelPw=document.getElementById("l06-panel-pw"),panelMagic=document.getElementById("l06-panel-magic");function setMode(mode){var isPw=mode==="pw";tabPw.setAttribute("aria-selected",isPw?"true":"false"),tabMagic.setAttribute("aria-selected",isPw?"false":"true"),panelPw.classList.toggle("blk-panel-hidden",!isPw),panelMagic.classList.toggle("blk-panel-hidden",isPw)}tabPw.addEventListener("click",function(){setMode("pw")}),tabMagic.addEventListener("click",function(){setMode("magic")}),document.getElementById("l06-form-pw").addEventListener("submit",function(e){e.preventDefault();var email=document.getElementById("l06-email-pw"),pw=document.getElementById("l06-pw"),okEmail=isValidEmail(email.value.trim()),okPw=pw.value.length>0;email.setAttribute("aria-invalid",okEmail?"false":"true"),pw.setAttribute("aria-invalid",okPw?"false":"true"),document.getElementById("l06-err-email-pw").setAttribute("data-show",okEmail?"false":"true"),document.getElementById("l06-err-pw").setAttribute("data-show",okPw?"false":"true")}),document.getElementById("l06-form-magic").addEventListener("submit",function(e){e.preventDefault();var email=document.getElementById("l06-email-magic"),ok=isValidEmail(email.value.trim());email.setAttribute("aria-invalid",ok?"false":"true"),document.getElementById("l06-err-email-magic").setAttribute("data-show",ok?"false":"true");var toast=document.getElementById("l06-toast");toast.setAttribute("data-show",ok?"true":"false"),ok&&window.setTimeout(function(){toast.setAttribute("data-show","false")},4e3)}),["l06-sso-google","l06-sso-ms","l06-sso-okta"].forEach(function(id){document.getElementById(id).addEventListener("click",function(e){e.preventDefault()})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-<<<FIN
+<title>Login with Magic Link and SSO — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#0a0a0a;--primary:#18181b;--primary-foreground:#fafafa;--secondary:#f4f4f5;--secondary-foreground:#18181b;--accent:#f4f4f5;--destructive:#dc2626;--destructive-light:#fee2e2;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--secondary:#1f1f23;--secondary-foreground:#fafafa;--accent:#1f1f23;--destructive-light:#450a0a}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--secondary:#1f1f23;--secondary-foreground:#fafafa;--accent:#1f1f23;--destructive-light:#450a0a}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:920px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:36px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:22px}.blk-stage{display:flex;align-items:center;justify-content:center;min-height:640px;padding:20px}.blk-card{width:100%;max-width:380px;border:1px solid var(--border);border-radius:28px;background:var(--card);padding:36px 28px 30px;box-shadow:0 1px 3px #0000000f;text-align:center}.blk-h{font-weight:600;font-size:26px;margin:20px 0 6px;color:var(--foreground)}.blk-sub{color:var(--muted-foreground);font-size:13px;margin:0 0 24px}.blk-sub a{color:var(--foreground);text-decoration:underline;text-underline-offset:2px}.blk-tabs{display:flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:18px}.blk-tab{flex:1;border:0;background:transparent;color:var(--muted-foreground);padding:8px 6px;font-size:12.5px;font-weight:500;font-family:var(--font);cursor:pointer}.blk-tab[aria-selected=true]{background:var(--primary);color:var(--primary-foreground)}.blk-input{width:100%;border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:12px;padding:9px 12px;font-size:13.5px;font-family:var(--font);outline:none;transition:border-color .15s,box-shadow .15s;text-align:left}.blk-input:focus{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 20%,transparent)}.blk-input[aria-invalid=true]{border-color:var(--destructive)}.blk-field{margin-bottom:12px;text-align:left}.blk-err{color:var(--destructive);font-size:11.5px;margin:5px 0 0;display:none;text-align:left}.blk-err[data-show=true]{display:block}.blk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px solid var(--primary);background:var(--primary);color:var(--primary-foreground);border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600;font-family:var(--font);cursor:pointer;transition:opacity .15s}.blk-btn:hover{opacity:.9}.blk-btn-link{background:transparent;border:0;color:var(--muted-foreground);font-weight:500;padding:6px}.blk-btn-link:hover{color:var(--foreground)}.blk-btn-outline{background:var(--background);color:var(--foreground);border:1px solid var(--border)}.blk-btn-outline:hover{background:var(--muted);opacity
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-login-06-p3.txt

@@ -1,0 +1,11 @@
+# AK DESIGN — COMPOSANT Slider plein écran — PARTIE 5/5 (suite directe de comp-alphakorner-gal-slider-plein-ecran-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<button class="ak-gsl__btn" data-dir="1" aria-label="Diapositive suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+</div>
+</section><script>(function(){var root=document.querySelector(".ak-gsl"),slides=[].slice.call(root.querySelectorAll(".ak-gsl__slide")),thumbs=[].slice.call(root.querySelectorAll(".ak-gsl__thumb")),bar=root.querySelector(".ak-gsl__bar"),curEl=root.querySelector("[data-cur]"),reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches,cur=0,busy=!1,n=slides.length;function restartBar(){reduce||(bar.classList.remove("is-run"),bar.offsetWidth,bar.classList.add("is-run"))}function go(i,dir){if(i=(i+n)%n,!(busy||i===cur)){busy=!0,dir=dir||(i>cur?1:-1);var old=slides[cur],nw=slides[i];nw.style.transition="none",nw.style.clipPath=dir>0?"inset(0 0 0 100%)":"inset(0 100% 0 0)",nw.offsetWidth,nw.style.transition="",old.classList.remove("is-active"),old.classList.add("is-leaving"),nw.classList.add("is-active"),nw.style.clipPath="",thumbs[cur].removeAttribute("aria-current"),thumbs[i].setAttribute("aria-current","true"),cur=i,curEl.textContent=("0"+(i+1)).slice(-2),restartBar(),setTimeout(function(){old.classList.remove("is-leaving"),busy=!1},reduce?60:1150)}}bar.addEventListener("animationend",function(){go(cur+1,1)}),root.querySelectorAll("[data-dir]").forEach(function(b){b.addEventListener("click",function(){var d=+b.getAttribute("data-dir");go(cur+d,d)})}),thumbs.forEach(function(t,i){t.addEventListener("click",function(){go(i)})}),root.addEventListener("keydown",function(e){e.key==="ArrowRight"&&(go(cur+1,1),e.preventDefault()),e.key==="ArrowLeft"&&(go(cur-1,-1),e.preventDefault())});var x0=null;root.addEventListener("pointerdown",function(e){e.target.closest("button")||(x0=e.clientX)}),root.addEventListener("pointerup",function(e){if(x0!==null){var dx=e.clientX-x0;x0=null,Math.abs(dx)>50&&go(cur+(dx<0?1:-1),dx<0?1:-1)}}),restartBar()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

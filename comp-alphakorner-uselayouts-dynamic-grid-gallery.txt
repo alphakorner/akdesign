@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Galerie grille dynamique 3×2 — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-dynamic-grid-gallery-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Galerie grille dynamique 3×2
 # id : AlphaKorner/uselayouts-dynamic-grid-gallery
 # catégorie : galeries
@@ -17,24 +21,5 @@ Je veux un composant de galerie autonome (HTML/CSS/JS vanilla, sans dépendance)
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dynamic Grid Gallery — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1200px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-gallery-wrap{aspect-ratio:3/2;width:100%}.usl-gg-grid{width:100%;height:100%;display:grid;gap:10px;transition:grid-template-columns .5s cubic-bezier(.25,1,.5,1),grid-template-rows .5s cubic-bezier(.25,1,.5,1)}.usl-gg-tile{position:relative;width:100%;height:100%;overflow:hidden;cursor:pointer;background:#171717}.usl-gg-tile .usl-ph{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s ease;filter:brightness(.98) contrast(1.04)}.usl-gg-tile:hover .usl-ph{transform:scale(1.05)}.usl-gg-vignette{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.35),transparent 55%,rgba(0,0,0,.14));transition:opacity .3s;pointer-events:none}.usl-gg-tile.is-hovered .usl-gg-vignette{opacity:0}.usl-gg-label{position:absolute;left:14px;bottom:12px;color:#fff;font-size:12.5px;font-weight:600;letter-spacing:-.01em;text-shadow:0 1px 4px rgba(0,0,0,.5);opacity:0;transition:opacity .3s}.usl-gg-tile.is-hovered .usl-gg-label{opacity:1}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Dynamic Grid Gallery</h1>
-<p>Port HTML/CSS/JS autonome de <code>dynamic-grid-gallery.tsx</code> — grille photo 3×2 où la ligne et la colonne survolées grandissent pour qu'une seule image occupe le devant de la scène.</p>
-</div>
-<div class="reui-section">
-<h2>Démo</h2>
-<p class="reui-section-desc">Survolez une vignette : sa ligne et sa colonne se redimensionnent (<code>grid-template-columns</code>/<code>rows</code> animés).</p>
-<div class="reui-panel">
-<div class="usl-gallery-wrap">
-<div class="usl-gg-grid" id="usl-gg-grid"></div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";function g(a,b){return"linear-gradient(140deg,"+a+","+b+")"}var ITEMS=[{title:"Cr\xEAtes de dunes",grad:g("#e0b070","#8a5a2f")},{title:"Lueur du canyon",grad:g("#d09060","#7a3f2a")},{title:"Monolithe dor\xE9",grad:g("#e0a050","#8a5020")},{title:"Cr\xEAtes de terre cuite",grad:g("#c07050","#701f1a")},{title:"Solitude du Sahara",grad:g("#e0c090","#8a6a30")},{title:"Coucher de soleil \xE0 Sedona",grad:g("#d08060","#802f20")}],gap=10,expandFactor=1.95,cols=3,rows=2,grid=document.getElementById("usl-gg-grid"),hoveredIndex=null;ITEMS.forEach(function(item,idx){var tile=document.createElement("div");tile.className="usl-gg-tile",tile.innerHTML='<div class="usl-ph" style="background:'+item.grad+'"></div><div class="usl-gg-vignette"></div><div class="usl-gg-label">'+item.title+"</div>",tile.addEventListener("mouseenter",function(){hoveredIndex=idx,render()}),grid.appendChild(tile)}),grid.addEventListener("mouseleave",function(){hoveredIndex=null,render()});function render(){var colTemplate,rowTemplate;if(hoveredIndex===null)colTemplate="1fr 1fr 1fr",rowTemplate="1fr 1fr";else{var hr=Math.floor(hoveredIndex/cols),hc=hoveredIndex%cols;rowTemplate=[0,1].map(function(r){return(r===hr?expandFactor:.9)+"fr"}).join(" "),colTemplate=[0,1,2].map(function(c){return(c===hc?expandFactor:.9)+"fr"}).join(" ")}grid.style.gridTemplateColumns=colTemplate,grid.style.gridTemplateRows=rowTemplate,grid.style.gap=gap+"px",Array.prototype.forEach.call(grid.children,function(tile,idx){tile.classList.toggle("is-hovered",idx===hoveredIndex)})}render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-dynamic-grid-gallery-p2.txt

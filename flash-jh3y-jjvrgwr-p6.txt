@@ -1,142 +1,81 @@
-# AK DESIGN — SITE FLASH Scroll Driven Portal Layout — PARTIE 6/6 (suite directe de flash-jh3y-jjvrgwr-p5.txt)
+# AK DESIGN — SITE FLASH Scroll Driven Portal Layout — PARTIE 6/13 (suite directe de flash-jh3y-jjvrgwr-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jh3y-jjvrgwr-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-      return Math.max(260, window.innerWidth * 0.45) * 1;
-    },
-    y: -30,
-    r: -5,
-    h: 400,
-    w: (index, el) => {
-      return Math.max(305, el.parentNode.offsetWidth * 0.45);
-    } },
-
-  {
-    x: (index, el) => {
-      return Math.max(260, window.innerWidth * 0.45) * -1;
-    },
-    y: -45,
-    r: -20,
-    h: 525,
-    w: (index, el) => {
-      return Math.max(160, el.parentNode.offsetWidth * 0.3);
-    } },
-
-  {
-    x: (index, el) => {
-      return Math.max(260, window.innerWidth * 0.45) * 1;
-    },
-    y: 10,
-    r: 10,
-    h: 160,
-    w: (index, el) => {
-      return Math.max(320, el.parentNode.offsetWidth * 0.55);
-    } }];
-
-
-
-  gsap.registerPlugin(ScrollTrigger);
-  console.info('gsap: ScrollTrigger registered');
-
-  gsap.set('.hero', { position: 'absolute' });
-
-  const cards = document.querySelectorAll('.card');
-
-  for (const [index, card] of [...cards].entries()) {
-    if (CONFIG[index]) {
-      gsap.from(card, {
-        x: CONFIG[index].x,
-        yPercent: CONFIG[index].y,
-        height: `${CONFIG[index].h}%`,
-        rotate: CONFIG[index].r,
-        width: CONFIG[index].w,
-        scrollTrigger: {
-          trigger: '.scroller',
-          start: 'top bottom',
-          end: 'top 50%',
-          scrub: true } });
-
-
-    }
-  }
-
-  gsap.from(
-  [
-  '.card__content',
-  '.card--two .card__column:last-of-type',
-  '.card--three .card__column:last-of-type',
-  '.card--five .card__column:last-of-type'],
-
-  {
-    y: '-100cqh',
-    scrollTrigger: {
-      trigger: '.scroller',
-      start: 'top 80%',
-      end: 'top top',
-      scrub: true } });
-
-
-
-  gsap.from(['.card__avatar img', '.password svg'], {
-    opacity: 0,
-    scrollTrigger: {
-      trigger: '.scroller',
-      start: 'top 50%',
-      end: 'top top',
-      scrub: true } });
-
-
-  gsap.from(['.card--five .card__dummy', '.card--six .card__dummy'], {
-    width: (index, el) => el.parentNode.offsetWidth * 0.26,
-    scrollTrigger: {
-      trigger: '.scroller',
-      start: 'top 80%',
-      end: 'top top',
-      scrub: true } });
-
-
-  gsap.from(['.card--one .card__avatar', '.card--four .card__avatar'], {
-    scale: 2,
-    scrollTrigger: {
-      trigger: '.scroller',
-      start: 'top bottom',
-      end: 'top top',
-      scrub: true } });
-
-
-  gsap.from('.card--two .card__avatar', {
-    width: (index, el) => Math.max(330, el.parentNode.offsetWidth * 0.55) - 32,
-    borderRadius: '12px',
-    height: 'calc(300cqh - 2rem)',
-    scrollTrigger: {
-      trigger: '.scroller',
-      start: 'top bottom',
-      end: 'top 20%',
-      scrub: true } });
-
-
-  gsap.from('.card--six .card__column:last-of-type .card__company', {
-    width: 120,
-    x: '-1rem',
-    scrollTrigger: {
-      trigger: '.scroller',
-      start: 'top bottom',
-      end: 'top 20%',
-      scrub: true } });
-
-
-  gsap.from('.cta', {
-    scale: 1,
-    scrollTrigger: {
-      trigger: '.scroller',
-      start: 'top bottom',
-      end: 'top 20%',
-      scrub: true } });
-
-
-}
-//# sourceURL=pen.js
-</script>
-</body>
-</html>
-===== FIN DU CODE =====
+                    </div>
+                  </div>
+                </div>
+                <div class="card__column">
+                  <div class="card__company alexa">
+                    <svg
+                      role="img"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <title>Amazon Alexa</title>
+                      <path
+                        d="M12 0C5.37 0 0 5.37 0 12C0 18.09 4.53 23.11 10.4 23.9V21.5A1.59 1.59 0 0 0 9.32 19.97A8.41 8.41 0 0 1 3.6 11.8A8.37 8.37 0 0 1 12.09 3.6A8.4 8.4 0 0 1 20.4 12.31L20.39 12.38A8.68 8.68 0 0 1 20.36 12.76C20.36 12.83 20.35 12.9 20.34 12.96C20.34 13.04 20.33 13.12 20.32 13.19L20.3 13.29C19.27 20.07 10.45 23.87 10.4 23.9C10.92 23.97 11.46 24 12 24C18.63 24 24 18.63 24 12S18.63 0 12 0Z"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="panel__row">
+              <div class="card card--three">
+                <!-- In here we have various moving section on scroll -->
+                <!-- 1. Two side columns and a shifting middle -->
+                <div class="card__column">
+                  <div class="card__avatar">
+                    <svg
+                      role="img"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <title>Google Chrome</title>
+                      <path
+                        fill="#4285F4"
+                        d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z"
+                      />
+                    </svg>
+                    <img
+                      src="https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/430.jpg"
+                      alt=""
+                    />
+                  </div>
+                  <div class="card__dummy">
+                    <div class="text-wrap">
+                      <div class="text"></div>
+                      <div class="text"></div>
+                    </div>
+                    <div class="cta"></div>
+                  </div>
+                </div>
+                <!-- Inside the content you have two sliding panels -->
+                <div class="card__content">
+                  <div class="card__details">
+                    <div class="text"></div>
+                    <div class="image youtube">
+                      <svg
+                        role="img"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <title>YouTube</title>
+                        <path
+                          d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="text"></div>
+                  </div>
+                </div>
+                <div class="card__column">
+                  <div class="card__company slack">
+                    <svg
+                      role="img"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-jh3y-jjvrgwr-p7.txt

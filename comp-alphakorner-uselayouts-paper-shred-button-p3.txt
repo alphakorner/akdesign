@@ -1,0 +1,32 @@
+# AK DESIGN — COMPOSANT Paper Shred Button — PARTIE 3/3 (suite directe de comp-alphakorner-uselayouts-paper-shred-button-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+f;font-size:16px;font-weight:600;font-family:var(--font);transition:transform .18s cubic-bezier(.215,.61,.355,1),box-shadow .18s ease,background .15s ease}.usl-psb-btn:hover{background:#dc2626}.usl-psb-btn:active{border-bottom-width:2px;transform:translate(-50%) translateY(2px)}.usl-psb-btn[disabled]{cursor:not-allowed}.usl-psb-stage[data-state=preview] .usl-psb-btn{transform:translate(-50%) translateY(-2px) scale(1.03);box-shadow:0 8px 18px #991b1b2e}.usl-psb-btn svg{width:20px;height:20px;fill:#ffffffd9;transition:transform .3s ease}.usl-psb-stage[data-state=preview] .usl-psb-btn svg{transform:rotate(-8deg) scale(1.35)}.usl-psb-stage[data-state=shredding] .usl-psb-btn svg{transform:rotate(-8deg) scale(1.15)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Paper Shred Button</h1>
+<p>Survolez Supprimer et une page apparaît au-dessus. Cliquez et la page se découpe en lamelles de papier qui se dessinent en dessous. Après quelques secondes, ça se réinitialise.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Survol : la page se soulève au-dessus du bouton. Clic : la page se découpe (clip-path) pendant que des lamelles se déploient en dessous avec un léger décalage temporel, puis tout se réinitialise après 2,5&nbsp;s.</p>
+<div class="reui-panel">
+<div class="usl-psb-stage" id="usl-psb-stage" data-state="idle">
+<div class="usl-psb-doc">
+<div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div>
+</div>
+<div class="usl-psb-strips" id="usl-psb-strips"></div>
+<button class="usl-psb-btn" id="usl-psb-btn" type="button" aria-label="Supprimer le document">
+<svg viewBox="0 0 24 24"><path d="M16.5 4.478v.227a48.816 48.816 0 0 1 3.878.512.75.75 0 1 1-.256 1.478l-.209-.035-1.005 13.07a3 3 0 0 1-2.991 2.77H8.084a3 3 0 0 1-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 0 1-.256-1.478A48.567 48.567 0 0 1 7.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 0 1 3.369 0c1.603.051 2.815 1.387 2.815 2.951Z"/></svg>
+<span id="usl-psb-label">Supprimer</span>
+</button>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";for(var stage=document.getElementById("usl-psb-stage"),btn=document.getElementById("usl-psb-btn"),label=document.getElementById("usl-psb-label"),stripsWrap=document.getElementById("usl-psb-strips"),reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,state="idle",shredTimer=null,resetTimer=null,N=11,i=0;i<N;i++){var s=document.createElement("div");s.className="usl-psb-strip";var rot=(Math.random()*10-5).toFixed(1);s.style.setProperty("--r",rot+"deg"),s.style.transitionDelay=reduceMotion?"0s":.25+i*.035+"s",stripsWrap.appendChild(s)}function setState(s2){state=s2,stage.setAttribute("data-state",s2)}function clearTimers(){shredTimer&&(clearTimeout(shredTimer),shredTimer=null),resetTimer&&(clearTimeout(resetTimer),resetTimer=null)}btn.addEventListener("mouseenter",function(){state==="idle"&&setState("preview")}),btn.addEventListener("mouseleave",function(){state==="preview"&&setState("idle")}),btn.addEventListener("focus",function(){state==="idle"&&setState("preview")}),btn.addEventListener("blur",function(){state==="preview"&&setState("idle")}),btn.addEventListener("click",function(){if(!(state!=="idle"&&state!=="preview")){clearTimers(),setState("shredding"),btn.disabled=!0,label.textContent="Supprimer";var shredDelay=reduceMotion?120:1500;shredTimer=window.setTimeout(function(){setState("shredded"),label.textContent="Supprim\xE9",resetTimer=window.setTimeout(function(){setState("idle"),btn.disabled=!1,label.textContent="Supprimer"},2500)},shredDelay)}})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

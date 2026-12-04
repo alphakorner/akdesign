@@ -1,0 +1,45 @@
+# AK DESIGN — COMPOSANT Chiffres à défilement (odomètre) — PARTIE 3/5 (suite directe de comp-alphakorner-oxygen-digit-swap-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-digit-swap-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+tabular-nums}.oxy-digitswap-glyph{position:relative;display:inline-block;height:1.1em;width:1ch;flex-shrink:0;overflow:hidden;vertical-align:bottom}.oxy-digitswap-glyph-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1;opacity:1;transform:translateY(0);transition:opacity .18s cubic-bezier(.19,1,.22,1),transform .18s cubic-bezier(.19,1,.22,1)}.oxy-digitswap-space{display:inline-block;width:.7ch}.oxy-digitswap-suffix{color:var(--muted-foreground)}@media(prefers-reduced-motion:reduce){.oxy-digitswap-glyph-inner{transition:opacity .1s linear!important}}.oxy-price-tile{display:inline-flex;flex-direction:column;gap:2px;padding:14px 20px;border-radius:16px;background:var(--card);border:1px solid var(--border);min-width:180px}.oxy-price-tile .lbl{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em}.oxy-price-tile .oxy-digitswap{font-size:26px;font-weight:800;font-family:ui-monospace,monospace}.oxy-price-tile .oxy-digitswap.up{color:#10b981}.oxy-price-tile .oxy-digitswap.down{color:#ef4444}p.oxy-attr{text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Digit Swap</h1>
+<p>Port HTML/CSS/JS autonome de <code>motion/digit-swap.tsx</code> — chiffres qui "roulent" façon compteur odométrique lorsqu'une valeur change, chaque glyphe animé indépendamment avec un léger décalage (stagger), direction haut/bas configurable et zone de suffixe stylée séparément. Respecte prefers-reduced-motion.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-section-desc">Changez la valeur pour déclencher l'animation glyphe par glyphe.</div>
+<div class="reui-controls">
+<div class="reui-control"><label>Valeur</label>
+<input type="text" id="ctl-value" value="1,248.57" style="width:140px;">
+</div>
+<div class="reui-control"><label>Direction</label>
+<select id="ctl-direction">
+<option value="up" selected>up</option>
+<option value="down">down</option>
+</select>
+</div>
+<div class="reui-control"><label>Longueur suffixe</label>
+<input type="number" id="ctl-suffix" value="3" min="0" max="10" style="width:70px;">
+</div>
+<div class="reui-control">
+<label>&nbsp;</label>
+<button type="button" id="btn-randomize" class="reui-variant-copy-btn" style="align-self:flex-start;">🎲 Valeur aléatoire</button>
+</div>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<span id="live-digitswap" class="oxy-digitswap" style="font-size:32px;font-weight:800;font-family:ui-monospace,monospace;"></span>
+</div>
+</div>
+<div class="reui-section">
+<h2>Variantes</h2>
+<div class="reui-section-desc">Cas d'usage typiques : compteur de prix crypto en direct, TPS qui s'incrémente, solde qui varie.</div>
+<div class="reui-grid-3" id="variant-container"></div>
+</div>
+<p class="oxy-attr">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-digit-swap-p4.txt

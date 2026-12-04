@@ -1,0 +1,48 @@
+# AK DESIGN — COMPOSANT Graphique de contributions — PARTIE 3/4 (suite directe de comp-alphakorner-kibo-contribution-graph-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-contribution-graph-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+ace:nowrap}.kib-cg-tooltip.show{opacity:1}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Contribution Graph</h1>
+<p>Port HTML/CSS/JS autonome de <code>kibo-ui/contribution-graph</code> — grille annuelle d'activité façon GitHub, 53 semaines × 7 jours, 5 niveaux d'intensité, info-bulle au survol.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Niveau max</label>
+<select id="ctl-maxlevel">
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4" selected>4</option>
+</select>
+</div>
+<div class="reui-control"><label>Densité d'activité</label>
+<select id="ctl-density">
+<option value="low">Faible</option>
+<option value="mid" selected>Moyenne</option>
+<option value="high">Élevée</option>
+</select>
+</div>
+</div>
+<div class="reui-panel kib-cg-card">
+<div class="kib-cg-scroll">
+<svg class="kib-cg-svg" id="cg-svg"></svg>
+</div>
+<div class="kib-cg-footer">
+<div class="kib-cg-total" id="cg-total"></div>
+<div class="kib-cg-legend">
+<span>Moins</span>
+<span id="cg-legend-swatches" style="display:flex;gap:3px;margin:0 2px;"></span>
+<span>Plus</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="kib-cg-tooltip" id="cg-tooltip"></div><script>(function(){"use strict";var MONTHS_FR=["Janv.","F\xE9vr.","Mars","Avr.","Mai","Juin","Juil.","Ao\xFBt","Sept.","Oct.","Nov.","D\xE9c."],WEEKDAYS_FR=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."],BLOCK_SIZE=11,BLOCK_MARGIN=3,BLOCK_RADIUS=2,LABEL_HEIGHT=18;function pad(n){return n<10?"0"+n:""+n}function isoDate(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}function frDate(d){return d.getDate()+" "+MONTHS_FR[d.getMonth()].replace(".","").toLowerCase()+" "+d.getFullYear()}function seededRandom(seed){var s=seed>>>0;return function(){return s=s*1664525+1013904223>>>0,s/4294967296}}function generateData(days,maxLevel,density){var rand=seededRandom(20260101),zeroChance=density==="low"?.62:density==="high"?.22:.42,out=[],end=new Date(2026,8,29),start=new Date(end);start.setDate(start.getDate()-(days-1));for(var i=0;i<days;i++){var d=new Date(start);d.setDate(d.getDate()+i);var r=rand(),count=0;if(r>zeroChance){var boost=density==="high"?22:density==="low"?8:14;count=Math.max(1,Math.round(rand()*boost))}var level=0;if(count>0){var step=Math.max(1,Math.ceil(boostThreshold(density)));level=Math.min(maxLevel,Math.max(1,Math.ceil(count/step)))}out.push({date:isoDate(d),count,level})}return out}function boostThreshold(density){return density==="high"?6:density==="low"?2.5:4}function groupByWeeks(data){if(!data.length)return[];for(var first=new Date(data[0].date+"T00:00:00"),firstDow=first.getDay(),padded=new Array(firstDow).fill(null).concat(data),weeks=[],i=0;i<padded.length;i+=7)weeks.push(padded.slice(i,i+7));return weeks}function getMonthLabels(weeks){var labels=[],prevMonth=-1;return weeks.forEach(function(week,wi){for(var firstActivity=null,i=0;i<week.length;i++)if(week[i]){firstActivity=week[i];break}if(firstActivity){var m=new Date(firstActivity.date+"T00:00:00").getMonth();m!==prevMonth&&(labels.push({weekIndex:wi,label:MONTHS_FR[m]}),prevMonth=m)}}),labels}var svg=document.getElementById("cg-svg"),tooltip=document.getElementById("cg-tooltip"),totalEl=document.getElementById("cg-total"),legendSwatches=document.getElementById("cg-legend-swatches");function render(){var maxLevel=parseInt(document.getElementById("ctl-maxlevel").value,10),density=document.getElementById("ctl-density").value,data=generateData(371,maxLevel,density),weeks=groupByWeeks(data),width=weeks.length*(BLOCK_SIZE+BLOCK_MARGIN)-BLOCK_MARGIN,height=LABEL_HEIGHT+(BLOCK_SIZE+BLOCK_MARGIN)*7-BLOCK_MARGIN;svg.setAttribute("width",width),svg.setAttribute("height",height),svg.setAttribute("viewBox","0 0 "+width+" "+height),svg.innerHTML="";var monthLabels=getMonthLabels(weeks),gLabels=document.createElementNS("http://www.w3.org/2000/svg","g");monthLabels.forEach(function(ml){var t=document
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-contribution-graph-p4.txt

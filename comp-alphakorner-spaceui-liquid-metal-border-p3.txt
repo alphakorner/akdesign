@@ -1,0 +1,35 @@
+# AK DESIGN — COMPOSANT Bordure métal liquide — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-liquid-metal-border-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<p>Port HTML/CSS/JS autonome de la bordure liquide <code>su/liquid-metal-border.tsx</code> — surface métallique animée en Canvas 2D (bandes déformées par distorsion sinusoïdale, 6 préréglages de couleur), remplace le shader <code>@paper-design/shaders-react</code> d'origine, sans dépendance.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Préréglage</label>
+<select id="lq-preset">
+<option value="chrome" selected>chrome</option>
+<option value="gold">or</option>
+<option value="ocean">océan</option>
+<option value="sunset">coucher de soleil</option>
+<option value="emerald">émeraude</option>
+<option value="violet">violet</option>
+</select>
+</div>
+</div>
+<div class="reui-panel">
+<div class="su-liquid-box">
+<canvas id="lq-canvas"></canvas>
+<span class="su-liquid-label">Alpha OS</span>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Les 6 préréglages</h2>
+<div class="su-liquid-grid" id="lq-grid"></div>
+</div>
+</div><script>(function(){"use strict";var PRESETS={chrome:{back:"#AAAAAC",tint:"#ffffff"},gold:{back:"#8a6a1f",tint:"#ffe9a8"},ocean:{back:"#0f3f5c",tint:"#7fdcff"},sunset:{back:"#7a2a3a",tint:"#ffb37a"},emerald:{back:"#134e3a",tint:"#6ee7b7"},violet:{back:"#3b1c6b",tint:"#c9a6ff"}},reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function hexToRgb(hex){var h=hex.replace("#","");return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}function mix(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}function makeLiquid(canvas,getPreset){var ctx=canvas.getContext("2d"),RES=64;function resize(){var r=canvas.getBoundingClientRect(),ratio=r.height>0?r.width/r.height:1.6;canvas.width=RES,canvas.height=Math.max(24,Math.round(RES/ratio))}resize(),window.addEventListener("resize",resize);var start=performance.now(),frameSkip=0;function frame(now){if(requestAnimationFrame(frame),!(reduced&&(frameSkip++,frameSkip%6!==0&&canvas._painted))){var w=canvas.width,h=canvas.height;if(!(!w||!h)){for(var t=reduced?0:(now-start)/1e3*.6,preset=PRESETS[getPreset()],back=hexToRgb(preset.back),tint=hexToRgb(preset.tint),img=ctx.createImageData(w,h),y=0;y<h;y++)for(var x=0;x<w;x++){var u=x/w,v=y/h,wave=Math.sin(u*8+Math.sin(v*5+t)*2+t*1.6)+Math.sin(v*6-Math.cos(u*4-t)*2-t*1.1)*.7+Math.sin((u+v)*10+t*2)*.35,n=(wave+2.05)/4.1;n=Math.max(0,Math.min(1,n));var c=mix(back,tint,Math.pow(n,1.4)),idx=(y*w+x)*4;img.data[idx]=c[0],img.data[idx+1]=c[1],img.data[idx+2]=c[2],img.data[idx+3]=255}ctx.putImageData(img,0,0),canvas._painted=!0}}}requestAnimationFrame(frame)}var mainCanvas=document.getElementById("lq-canvas"),presetSel=document.getElementById("lq-preset");makeLiquid(mainCanvas,function(){return presetSel.value});var grid=document.getElementById("lq-grid"),LABELS={chrome:"Chrome",gold:"Or",ocean:"Oc\xE9an",sunset:"Coucher de soleil",emerald:"\xC9meraude",violet:"Violet"};Object.keys(PRESETS).forEach(function(key){var box=document.createElement("div");box.className="su-liquid-box su-liquid-mini";var c=document.createElement("canvas"),label=document.createElement("span");label.className="su-liquid-label",label.style.fontSize="12px",label.textContent=LABELS[key],box.appendChild(c),box.appendChild(label),grid.appendChild(box),makeLiquid(c,function(){return key})})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

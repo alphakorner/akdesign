@@ -1,78 +1,176 @@
-# AK DESIGN — SITE FLASH HTML Hero Section For Restaurant Website — PARTIE 2/2 (suite directe de flash-creativesalahu-kklnbgg.txt)
+# AK DESIGN — SITE FLASH HTML Hero Section For Restaurant Website — PARTIE 2/3 (suite directe de flash-creativesalahu-kklnbgg.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-creativesalahu-kklnbgg-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-									<span class="creative-text"></span>
-								</span>
-							</h1>
-						</div>
-						<a href="https://creativesalahu.com/about/" title="About Us" class="creative-btn"><span class="btn-heading" data-text="About Us">About Us</span> <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span></a>
-						<img src="https://imgpanda.com/upload/ib/iO4orbuunn.png" class="animated-banner" alt="">
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-<!-- Buy Me A Coffee -->
-<a href="https://www.patreon.com/CreativeSalahu/shop/buy-me-coffee-support-digital-creativity-1419706?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=productshare_fan&utm_content=join_link" class="coffee-button" target="_blank">
-    <span class="coffee-icon">☕</span> Buy me a coffee
-  </a>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
-$(document).ready(function () {
-  const heading = $('.creative-heading');
-  const textData = JSON.parse(heading.attr('data-text'));
-  const textElement = $('.creative-text');
-  let currentIndex = 0;
+    background-color: #282725;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 19px 32px 16px;
+    border-radius: 4px;
+    font-family: "Bebas Neue", sans-serif;
+    display: inline-flex;
+    column-gap: 10px;
+    overflow: hidden;
+    -webkit-transition: all .3s ease-in-out;
+    transition: all .3s ease-in-out;
 
-  function showWord(index) {
-    const currentWord = textData[index];
-    const nextIndex = (index + 1) % textData.length;
+}
+.creative-btn .btn-heading {
+    transition: opacity .65s, transform .85s;
+    transition-timing-function: cubic-bezier(.15,.85,.31,1);
+}
+.creative-btn .btn-heading:before{
+	    content: attr(data-text);
+    display: inline-block;
+    position: absolute;
+    white-space: nowrap;
+    top: 50%;
+    opacity: 0;
+    left: 50%;
+    transform: translate(-50%, 100%);
+    transition: opacity .5s, transform .8s;
+    transition-timing-function: cubic-bezier(.15,.85,.31,1);
+}
 
-    // Split text into characters
-    const chars = currentWord.split('');
-    textElement.empty();
-    chars.forEach((char, i) => {
-      const span = $('<span></span>').
-      addClass('splitting-char').
-      css('transition-delay', `${i * 0.05}s`).
-      text(char);
-      textElement.append(span);
-    });
-
-    // Animate in
-    textElement.find('.splitting-char').each(function (i, char) {
-      setTimeout(() => {
-        $(char).css({
-          opacity: 1,
-          transform: 'rotateX(0)' });
-
-      }, i * 50); // Adjust the delay as needed
-    });
-
-    // Animate out after a delay
-    setTimeout(() => {
-      textElement.find('.splitting-char').each(function (i, char) {
-        setTimeout(() => {
-          $(char).css({
-            opacity: 0,
-            transform: 'rotateX(70deg)' });
-
-        }, i * 50); // Adjust the delay as needed
-      });
-    }, 2000); // Adjust the delay as needed
-
-    // Show the next word
-    setTimeout(() => {
-      showWord(nextIndex);
-    }, 3000); // Adjust the delay to match the hide animation duration + a buffer
+.creative-btn:hover .btn-heading:before {
+    transform: translate(-50%, 150%);
+    opacity: 1;
+}
+.creative-btn:hover .btn-heading {
+    transform: translateY(-200%);
+}
+.creative-btn:hover{
+	-webkit-box-shadow: 0 8px 30px 0 rgba(0, 0, 0, .15);
+    box-shadow: 0 8px 30px 0 rgba(0, 0, 0, .15);
+    -webkit-transform: translate3d(0, -2px, 0);
+    transform: translate3d(0, -2px, 0);
+}
+img.animated-banner {
+    right: -50px;
+    position: absolute;
+    bottom: 50px;
+    animation: float 2s linear .5s infinite alternate both;
+    max-width: 100%;
+    height: auto;
+    display: inline-block !important;
+}
+/* Float animation */ 
+.animation-float { 
+    animation: float 2000ms linear 500ms infinite alternate both; 
+} 
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(15px); }
+    100% { transform: translateY(30px); }
+}
+.animation-float-small { 
+    animation: float 2000ms linear 500ms infinite alternate both; 
+} 
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(5px); }
+    100% { transform: translateY(10px); }
+}
+/* ======== Sticky Footer ========= */
+  .sticky-footer{
+       position: fixed;
+    width: 100%;
+        background: #333;
+    z-index: 99;
+    bottom: 0;
   }
+.sticky-footer .footer-row{
+      display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    padding-right: 15px;
+}
+.creditd a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+        font-size: 16px;
+}
+.social ul{
+      display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0px;
+    column-gap: 10px;
+    align-items: center;
+}
+.social ul li a{
+     display: flex;
+    background: #fff;
+    height: 30px;
+    width: 30px;
+    border-radius: 4px;
+    align-items: center;
+    justify-content: center;
+}
+.social ul li a img{
+       max-width: 20px;
+}
 
-  // Start the animation
-  showWord(currentIndex);
-});
-//# sourceURL=pen.js
-</script>
-</body>
-</html>
-===== FIN DU CODE =====
+/* RESPONSIVE IPAD PRO */
+@media only screen and (max-width: 1024px) {
+section.hero-section{
+	    height: 685px;
+}
+.hero-inner{
+	    height: 630px;
+    width: 630px;
+}
+img.animated-banner{
+	    bottom: 20px;
+}
+.main-heading{
+	    font-size: 5.875rem;
+}
+}
+
+/* RESPONSIVE IPAD PRO */
+@media only screen and (max-width: 480px) {
+.hero-inner {
+        height: 320px;
+        width: 320px;
+        margin-left: 0px;
+        margin-right: 0px;
+    }
+    img.animated-banner{
+    	display: none !important;
+    }
+    p.sub-heading{
+    	    margin-top: 10px;
+        margin-bottom: 15px;
+        font-size: 17px;
+    line-height: 24px;
+    font-weight: 500;
+    }
+        .main-heading {
+        font-size: 3.5rem;
+        line-height: 36px;
+    }
+    .creative-btn{
+    	font-size: 16px;
+    padding: 10px 25px 8px;
+    }
+}
+/* ====================== Buy Me A Coffee =============================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+    .coffee-button {
+      position: fixed;
+      z-index:9;
+      top: 20px;
+      right: 20px;
+      background-color: #FFC107;
+      color: #333;
+      padding: 8px 16px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-family: "Dancing Script", cursive;
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-creativesalahu-kklnbgg-p3.txt

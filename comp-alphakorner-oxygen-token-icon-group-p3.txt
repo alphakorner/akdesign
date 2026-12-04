@@ -1,9 +1,49 @@
-# AK DESIGN — COMPOSANT Groupe d'icônes de tokens — PARTIE 3/3 (suite directe de comp-alphakorner-oxygen-token-icon-group-p2.txt)
+# AK DESIGN — COMPOSANT Groupe d'icônes de tokens — PARTIE 3/6 (suite directe de comp-alphakorner-oxygen-token-icon-group-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-token-icon-group-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block,idx){var name=block.getAttribute("data-variant-name"),presetKey=["a","b","c"][idx],srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneTigDoc(name,presetKey)});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</body>
-</html>
-===== FIN DU CODE =====
+border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Token Icon Group</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/token-icon-group.tsx</code> — groupe d'icônes de tokens superposées avec chevauchement configurable, plafond d'affichage (+N restant), et repli en initiale colorée si une image échoue.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur de variantes</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Taille (px)</label>
+<select id="ctl-size"><option value="20">20</option><option value="24" selected>24</option><option value="32">32</option><option value="40">40</option></select>
+</div>
+<div class="reui-control"><label>Chevauchement (px)</label>
+<select id="ctl-overlap"><option value="-4">-4</option><option value="-8">-8</option><option value="-10" selected>-10</option><option value="-14">-14</option></select>
+</div>
+<div class="reui-control"><label>Max visible</label>
+<select id="ctl-max"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="6">6</option></select>
+</div>
+<div class="reui-control"><label>Nombre de tokens</label>
+<select id="ctl-count"><option value="3">3</option><option value="4">4</option><option value="6" selected>6</option><option value="9">9</option></select>
+</div>
+</div>
+<div class="reui-panel" style="display:flex;align-items:center;justify-content:center;min-height:70px;">
+<div class="oxy-tig" id="oxy-tig-live"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Petit (16px), 2 tokens"><div class="reui-mini-label">Petit (16px), 2 tokens</div>
+<div class="reui-variant-demo"><div class="oxy-tig" data-preset="a"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Petit, 2 tokens</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Avec icône introuvable (repli)"><div class="reui-mini-label">Avec icône introuvable (repli)</div>
+<div class="reui-variant-demo"><div class="oxy-tig" data-preset="b"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Repli initiale</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Grand (36px), 8 tokens, max 5"><div class="reui-mini-label">Grand (36px), 8 tokens, max 5</div>
+<div class="reui-variant-demo"><div class="oxy-tig" data-preset="c"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Grand, max 5</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-token-icon-group-p4.txt

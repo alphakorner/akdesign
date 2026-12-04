@@ -1,0 +1,30 @@
+# AK DESIGN — COMPOSANT Onglets à indicateur glissant — PARTIE 3/3 (suite directe de comp-alphakorner-ui-tabs-slide-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<button class="ak-tab-btn" role="tab" id="ak-tab-2" aria-controls="ak-tab-p2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Tâches<span class="n">12</span></button>
+<button class="ak-tab-btn" role="tab" id="ak-tab-3" aria-controls="ak-tab-p3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5 6.5-5s5.7 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .5 3.2 2 3.5 5"/></svg>Équipe</button>
+<button class="ak-tab-btn" role="tab" id="ak-tab-4" aria-controls="ak-tab-p4" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Réglages</button>
+</div>
+<div class="ak-tab-panels">
+<section class="ak-tab-panel" role="tabpanel" id="ak-tab-p1" aria-labelledby="ak-tab-1" tabindex="0">
+<h2>Aperçu du sprint</h2><p>Vue d'ensemble de l'avancement sur les 14 derniers jours.</p>
+<div class="ak-tab-stats"><div><b>86 %</b><span>Complété</span></div><div><b>24</b><span>Livrables</span></div><div><b>3,2 j</b><span>Cycle moyen</span></div></div>
+</section>
+<section class="ak-tab-panel" role="tabpanel" id="ak-tab-p2" aria-labelledby="ak-tab-2" tabindex="0" hidden>
+<h2>Tâches ouvertes</h2>
+<div class="ak-tab-row">Refonte du tunnel<span>Aujourd'hui</span></div><div class="ak-tab-row">Audit accessibilité<span>Demain</span></div><div class="ak-tab-row">Export PDF<span>Vendredi</span></div>
+</section>
+<section class="ak-tab-panel" role="tabpanel" id="ak-tab-p3" aria-labelledby="ak-tab-3" tabindex="0" hidden>
+<h2>Équipe</h2><p>5 membres actifs, 2 invitations en attente.</p>
+<div class="ak-tab-row">Design<span>2 personnes</span></div><div class="ak-tab-row">Développement<span>3 personnes</span></div>
+</section>
+<section class="ak-tab-panel" role="tabpanel" id="ak-tab-p4" aria-labelledby="ak-tab-4" tabindex="0" hidden>
+<h2>Réglages</h2><p>Visibilité, notifications et intégrations du projet.</p>
+<div class="ak-tab-row">Visibilité<span>Privé</span></div><div class="ak-tab-row">Notifications<span>Activées</span></div>
+</section>
+</div>
+</div><script>(function(){var list=document.querySelector(".ak-tab-list"),ind=list.querySelector(".ak-tab-ind"),tabs=[].slice.call(list.querySelectorAll("[role=tab]"));function move(t){ind.style.width=t.offsetWidth+"px",ind.style.transform="translateX("+t.offsetLeft+"px)"}function activate(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute("aria-selected",on),x.tabIndex=on?0:-1,document.getElementById(x.getAttribute("aria-controls")).hidden=!on}),move(t),focus&&t.focus(),t.scrollIntoView({block:"nearest",inline:"nearest"})}tabs.forEach(function(t,i){t.addEventListener("click",function(){activate(t)}),t.addEventListener("keydown",function(e){var k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];k!==void 0&&(e.preventDefault(),activate(tabs[(k+tabs.length)%tabs.length],!0))})}),ind.style.transition="none",move(tabs[0]),ind.offsetWidth,ind.style.transition="",window.addEventListener("resize",function(){move(list.querySelector("[aria-selected=true]"))}),document.fonts&&document.fonts.ready.then(function(){move(list.querySelector("[aria-selected=true]"))})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

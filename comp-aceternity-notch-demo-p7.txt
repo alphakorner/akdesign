@@ -1,0 +1,133 @@
+# AK DESIGN — COMPOSANT Notch / île dynamique — PARTIE 7/8 (suite directe de comp-aceternity-notch-demo-p6.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-notch-demo-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.15 }}
+      className="flex w-fit items-center gap-1 p-1"
+    >
+      {items.map((item, index) => {
+        const selected = getSelectedOption(item);
+        const isLast = index === items.length - 1;
+
+        return (
+          <React.Fragment key={item.id}>
+            <button
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded={false}
+              onClick={() => setOpenItemId(item.id)}
+              className={cn(
+                "group flex items-center gap-2 rounded-full px-3 py-2 text-xs font-medium whitespace-nowrap text-neutral-300 transition-colors hover:bg-white/6 hover:text-white",
+                itemClassName,
+              )}
+            >
+              {item.icon ? (
+                <span className="flex shrink-0 items-center justify-center">
+                  {item.icon}
+                </span>
+              ) : null}
+              <span className="text-neutral-100">{item.label}</span>
+              {(item.showValue ?? showSelectedValue) && selected ? (
+                <span className="text-neutral-400">{selected.label}</span>
+              ) : null}
+            </button>
+            {showDividers && !isLast ? <NotchDivider /> : null}
+          </React.Fragment>
+        );
+      })}
+    </motion.div>
+  );
+
+  return (
+    <div
+      className={cn(
+        "pointer-events-none fixed inset-x-0 z-100 flex translate-z-0 px-4",
+        position === "top" ? "top-0" : "bottom-0",
+        alignClass,
+      )}
+      style={
+        position === "top"
+          ? { paddingTop: `max(${offset}px, env(safe-area-inset-top))` }
+          : { paddingBottom: `max(${offset}px, env(safe-area-inset-bottom))` }
+      }
+    >
+      <motion.div
+        ref={shellRef}
+        layoutId={shellLayoutId}
+        layout
+        initial={
+          reveal ? { opacity: 0, y: edgeOffset, filter: "blur(6px)" } : false
+        }
+        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        transition={SHELL_SPRING}
+        className={cn(
+          "pointer-events-auto flex w-fit flex-col overflow-hidden rounded-xl border border-white/10 bg-neutral-950/95 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.55)] ring-1 ring-neutral-800 backdrop-blur-2xl ring-inset",
+          className,
+        )}
+      >
+        <AnimatePresence mode="popLayout" initial={false}>
+          {optionsPanel}
+        </AnimatePresence>
+      </motion.div>
+    </div>
+  );
+};
+
+
+
+const COLORS = [
+  { id: "#3b82f6", label: "Blue" },
+  { id: "#8b5cf6", label: "Violet" },
+  { id: "#10b981", label: "Emerald" },
+  { id: "#f43f5e", label: "Rose" },
+];
+
+const ALIGNMENTS = [
+  { id: "left", label: "Left" },
+  { id: "center", label: "Center" },
+  { id: "right", label: "Right" },
+];
+
+function NotchDemo() {
+  const [bg, setBg] = useState("#3b82f6");
+  const [align, setAlign] = useState<"left" | "center" | "right">("center");
+
+  const items: NotchItem[] = [
+    {
+      id: "background",
+      label: "Background",
+      options: COLORS,
+      value: bg,
+      onChange: (id) => setBg(id),
+    },
+    {
+      id: "alignment",
+      label: "Alignment",
+      options: ALIGNMENTS,
+      value: align,
+      onChange: (id) => setAlign(id as "left" | "center" | "right"),
+    },
+  ];
+
+  const alignClass =
+    align === "left"
+      ? "items-start text-left"
+      : align === "right"
+        ? "items-end text-right"
+        : "items-center text-center";
+
+  return (
+    <div className="relative flex min-h-screen w-full translate-z-0 items-center justify-center overflow-hidden rounded-lg bg-neutral-100 dark:bg-neutral-950 [&_.fixed]:absolute">
+      <div
+        className={cn(
+          `relative flex w-80 flex-col justify-center gap-2 overflow-hidden rounded-2xl px-1 pt-1 pb-8 text-white shadow-xl transition-colors duration-300`,
+          alignClass,
+        )}
+      >
+        <div
+          style={{ background: bg }}
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-notch-demo-p8.txt

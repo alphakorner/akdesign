@@ -1,0 +1,65 @@
+# AK DESIGN — COMPOSANT Carte de pool de liquidité — PARTIE 3/6 (suite directe de comp-alphakorner-oxygen-pool-card-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-pool-card-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+ion:column}.oxy-pool-highlight .label{font-size:12px;color:var(--muted-foreground)}.oxy-pool-highlight .value{font-size:24px;font-weight:700;letter-spacing:-.01em}.oxy-pool-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;font-size:14px}.oxy-pool-metric{display:flex;flex-direction:column}.oxy-pool-metric .label{font-size:12px;color:var(--muted-foreground)}.oxy-pool-metric .value{font-weight:500}.oxy-pool-spark{position:relative;width:100%;height:60px}.oxy-pool-spark svg{width:100%;height:100%;display:block;overflow:visible}.oxy-pool-spark-change{position:absolute;right:0;font-size:12px;font-weight:500}.oxy-pool-spark-change.up{top:0;color:#10b981}.oxy-pool-spark-change.down{bottom:0;color:#f87171}.oxy-demo-card{background:var(--muted);border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:center}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Pool Card</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/pool-card.tsx</code> — carte de pool de liquidité avec icônes de tokens superposées, métrique mise en avant, grille de métriques secondaires et mini-graphique en ligne (sparkline SVG) coloré selon la tendance.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Paire de tokens</label>
+<select id="ctl-pair">
+<option value="SOL/USDC" selected>SOL/USDC</option>
+<option value="BONK/SOL">BONK/SOL</option>
+<option value="SOL">SOL (simple)</option>
+</select>
+</div>
+<div class="reui-control"><label>Tendance du sparkline</label>
+<select id="ctl-trend">
+<option value="up" selected>Haussière</option>
+<option value="down">Baissière</option>
+</select>
+</div>
+</div>
+<div class="reui-panel oxy-demo-card">
+<div class="oxy-pool" id="live-pool">
+<div>
+<div class="oxy-pool-title-row">
+<div class="oxy-pool-name">
+<div class="oxy-pool-icons" id="live-pool-icons"></div>
+<span id="live-pool-name-text">SOL/USDC</span>
+</div>
+<span id="live-pool-price">$142.30</span>
+</div>
+<p class="oxy-pool-desc">Pool de liquidité concentrée, frais 0.05%</p>
+</div>
+<div class="oxy-pool-highlight">
+<span class="label">TVL</span>
+<span class="value">$4.2M</span>
+</div>
+<div class="oxy-pool-metrics">
+<div class="oxy-pool-metric"><span class="label">Volume 24h</span><span class="value">$820K</span></div>
+<div class="oxy-pool-metric"><span class="label">APY</span><span class="value" style="color:#10b981;">18.4%</span></div>
+</div>
+<div class="oxy-pool-spark">
+<svg id="live-pool-svg" viewBox="0 0 300 60" preserveAspectRatio="none"></svg>
+<span class="oxy-pool-spark-change up" id="live-pool-change">+4.20%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Pool simple (1 token)"><div class="reui-mini-label">Pool simple (1 token)</div>
+<div class="reui-variant-demo">
+<div class="oxy-pool" style="max-width:100%;">
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-pool-card-p4.txt

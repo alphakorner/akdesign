@@ -1,0 +1,42 @@
+# AK DESIGN — COMPOSANT Bento Grid — PARTIE 3/5 (suite directe de comp-alphakorner-kokonut-bento-grid-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-bento-grid-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+.kok-t-item{position:relative;margin-bottom:11px;opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .4s;}
+.kok-card.kok-in .kok-t-item{opacity:1;transform:translateX(0);}
+.kok-t-item:before{content:"";position:absolute;left:-19px;top:3px;width:10px;height:10px;border-radius:999px;background:var(--card);border:2px solid var(--primary);}
+.kok-t-item b{display:block;font-size:12px;}
+.kok-t-item span{font-size:11px;color:var(--muted-foreground);}
+
+.kok-metric{margin-top:8px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;}
+.kok-card.kok-in .kok-metric{opacity:1;transform:translateY(0);}
+.kok-metric-head{display:flex;justify-content:space-between;font-size:12px;font-weight:500;margin-bottom:4px;}
+.kok-metric-track{height:6px;border-radius:999px;background:var(--muted);overflow:hidden;}
+.kok-metric-fill{height:100%;border-radius:999px;width:0;transition:width 1.1s cubic-bezier(.16,1,.3,1);}
+
+.kok-counter{margin-top:auto;display:flex;align-items:baseline;gap:4px;}
+.kok-counter b{font-size:34px;font-weight:700;letter-spacing:-.02em;}
+.kok-counter span{font-size:17px;color:var(--muted-foreground);font-weight:500;}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Bento Grid</h1>
+<p>Port HTML/CSS/JS autonome de <code>bento-grid.tsx</code> — grille responsive à cellules de tailles variées, contenu riche par cellule, animation d'entrée au scroll et léger tilt 3D au survol.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<p class="reui-section-desc">Chaque carte s'anime à l'apparition (fondu + translation en cascade) et réagit à la position du curseur (tilt 3D léger). Survolez une carte pour révéler la flèche.</p>
+<div class="kok-grid" id="kok-bento"></div>
+</div>
+</div><script>(function(){"use strict";var ICONS={check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>',arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',zap:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg>',sparkles:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>'};function tile(letter,label){return'<div class="kok-icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><text x="12" y="16" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" stroke="none" fill="currentColor">'+letter+"</text></svg><span>"+label+"</span></div>"}var CODE=`const createAgent = async () => {
+  const agent = new AIAgent({
+    model: 'claude-4',
+    tools: [codeAnalysis, dataProcessing],
+    memory: new ConversationalMemory()
+  });
+
+  await agent.learn(domainData);
+  return agent;
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-bento-grid-p4.txt

@@ -1,0 +1,46 @@
+# AK DESIGN — COMPOSANT Cascader — PARTIE 9/10 (suite directe de comp-alphakorner-reui-cascader-p8.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-cascader-p10.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+el+'</span><button data-v="'+v+'">'+iconCheck().replace("20 6 9 17l-5-5","18 6 6 18M6 6l12 12")+"</button>",chip.querySelector("button").addEventListener("click",function(){var next=chipsCtl.getSelected().filter(function(x){return x!==v});chipsCtl.setSelected(next),renderChips(next,allData)}),chipsDisplay.appendChild(chip)}})}var chipsData=[{value:"skills",label:"Comp\xE9tences",children:[{value:"js",label:"JavaScript"},{value:"php",label:"PHP"},{value:"react",label:"React"},{value:"sql",label:"SQL"}]}],chipsCtl=buildCascader(chipsHost,{multi:!0,selectableAny:!0,data:chipsData,onChange:function(v){renderChips(v,chipsData)}}),themeBtn=document.getElementById("themeBtn");try{var saved=localStorage.getItem("reui-theme");saved&&(document.documentElement.setAttribute("data-theme",saved),themeBtn.textContent=saved==="dark"?"\u2600\uFE0F Th\xE8me":"\u{1F319} Th\xE8me")}catch{}themeBtn.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme"),next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next),themeBtn.textContent=next==="dark"?"\u2600\uFE0F Th\xE8me":"\u{1F319} Th\xE8me";try{localStorage.setItem("reui-theme",next)}catch{}});var CASC_ENGINE_JS=tree.toString()+`
+`+iconChevron.toString()+`
+`+iconCheck.toString()+`
+`+buildCascader.toString(),VARIANT_MOUNTS={"Multi-s\xE9lection plafonn\xE9e":`buildCascader(document.getElementById("g-cap"), {
+  multi:true, cap:3,
+  data:[{value:"perm",label:"Permissions",children:[
+    {value:"read",label:"Lecture"},{value:"write",label:"\xC9criture"},{value:"delete",label:"Suppression"},
+    {value:"admin",label:"Administration"},{value:"billing",label:"Facturation"}
+  ]}]
+});`,"Recherche profonde":`var searchHost=document.getElementById("g-search");
+buildCascader(searchHost, {});
+setTimeout(function(){ var inp=searchHost.querySelector("input"); if(inp){ inp.value="chaussures"; inp.dispatchEvent(new Event("input")); } },0);`,"Lignes personnalis\xE9es, avatars et badges":`buildCascader(document.getElementById("g-avatar"), {
+  data:[{value:"team",label:"\xC9quipe",children:[
+    {value:"bj",label:"Brice Jacotet"},{value:"yb",label:"Yanis BGH"},{value:"cl",label:"Chlo\xE9 Lang"}
+  ]}],
+  rowExtra:function(n){ return n.children ? {} : {avatar:n.label.split(" ").map(function(w){return w[0];}).join("").slice(0,2), badge: n.value==="bj"?"Admin":"Membre"}; }
+});`,"Option d\xE9sactiv\xE9e":`buildCascader(document.getElementById("g-disabled"), {
+  data:[{value:"plan",label:"Forfaits",children:[
+    {value:"free",label:"Gratuit"},{value:"pro",label:"Pro"},{value:"enterprise",label:"Entreprise",disabled:true}
+  ]}]
+});`,"Libell\xE9s traduits (FR/EN)":`var i18nHost=document.getElementById("g-i18n");
+var dataFR=[{value:"clothing",label:"V\xEAtements",children:[{value:"men",label:"Homme"},{value:"women",label:"Femme"}]}];
+var dataEN=[{value:"clothing",label:"Clothing",children:[{value:"men",label:"Men"},{value:"women",label:"Women"}]}];
+var i18nCtl=buildCascader(i18nHost, {data:dataFR});
+var i18nIsEN=false;
+document.getElementById("i18nToggle").addEventListener("click", function(){
+  i18nIsEN=!i18nIsEN;
+  this.textContent = i18nIsEN ? "\u{1F310} FR" : "\u{1F310} EN";
+  i18nCtl=buildCascader(i18nHost, {data:i18nIsEN?dataEN:dataFR});
+});`,"Puces amovibles (rendu externe)":`var chipsHost=document.getElementById("g-chips");
+var chipsDisplay=document.getElementById("g-chips-host");
+function renderChips(values, allData){
+  chipsDisplay.innerHTML="";
+  values.forEach(function(v){
+    var node=null; (function find(nodes){ nodes.forEach(function(n){ if(n.value===v) node=n; if(n.children) find(n.children); }); })(allData);
+    if(!node) return;
+    var chip=document.createElement("span");
+    chip.className="reui-casc-chip";
+    chip.innerHTML="<span>"+node.label+"</span><button data-v=\\""+v+"\\">"+iconCheck().replace("20 6 9 17l-5-5","18 6 6 18M6 6l12 12")+"</button>";
+    chip.querySelector("button").addEventListener("click", function(){
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-cascader-p10.txt

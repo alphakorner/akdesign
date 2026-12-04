@@ -1,30 +1,45 @@
-# AK DESIGN — COMPOSANT Date Selector — PARTIE 4/4 (suite directe de comp-alphakorner-reui-date-selector-p3.txt)
+# AK DESIGN — COMPOSANT Date Selector — PARTIE 4/9 (suite directe de comp-alphakorner-reui-date-selector-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-date-selector-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</script><script>(function(){"use strict";var buildDateSelector=window.reuiBuildDateSelector;buildDateSelector(document.getElementById("liveDS"),{});var popTrigger=document.getElementById("popTrigger"),popPanel=document.getElementById("popPanel"),popLabel=document.getElementById("popLabel"),popCtl=buildDateSelector(popPanel,{onApply:function(v){popLabel.textContent=v||"S\xE9lectionner une date",popPanel.classList.remove("show")}});popTrigger.addEventListener("click",function(e){e.stopPropagation(),popPanel.classList.toggle("show")}),document.addEventListener("click",function(e){!popPanel.contains(e.target)&&e.target!==popTrigger&&popPanel.classList.remove("show")});var dlgOverlay=document.getElementById("dlgOverlay"),dlgHost=document.getElementById("dlgDS");buildDateSelector(dlgHost,{onApply:function(){dlgOverlay.classList.remove("show")}}),document.getElementById("dlgTrigger").addEventListener("click",function(){dlgOverlay.classList.add("show")}),dlgOverlay.addEventListener("click",function(e){e.target===dlgOverlay&&dlgOverlay.classList.remove("show")}),document.addEventListener("keydown",function(e){e.key==="Escape"&&dlgOverlay.classList.remove("show")});var ddTrigger=document.getElementById("ddTrigger"),ddPanel=document.getElementById("ddPanel"),ddChoice=document.getElementById("ddChoice");ddTrigger.addEventListener("click",function(e){e.stopPropagation(),ddPanel.classList.toggle("show")}),document.querySelectorAll(".reui-dd-opt").forEach(function(btn){btn.addEventListener("mouseenter",function(){btn.style.background="var(--accent)"}),btn.addEventListener("mouseleave",function(){btn.style.background="none"}),btn.addEventListener("click",function(){ddChoice.textContent=btn.textContent,ddPanel.classList.remove("show")})}),document.addEventListener("click",function(e){!ddPanel.contains(e.target)&&e.target!==ddTrigger&&ddPanel.classList.remove("show")});var themeBtn=document.getElementById("themeBtn");try{var saved=localStorage.getItem("reui-theme");saved&&(document.documentElement.setAttribute("data-theme",saved),themeBtn.textContent=saved==="dark"?"\u2600\uFE0F Th\xE8me":"\u{1F319} Th\xE8me")}catch{}themeBtn.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme"),next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next),themeBtn.textContent=next==="dark"?"\u2600\uFE0F Th\xE8me":"\u{1F319} Th\xE8me";try{localStorage.setItem("reui-theme",next)}catch{}});function dsWirePopover(){var buildDateSelector2=window.reuiBuildDateSelector,popTrigger2=document.getElementById("popTrigger"),popPanel2=document.getElementById("popPanel"),popLabel2=document.getElementById("popLabel");buildDateSelector2(popPanel2,{onApply:function(v){popLabel2.textContent=v||"S\xE9lectionner une date",popPanel2.classList.remove("show")}}),popTrigger2.addEventListener("click",function(e){e.stopPropagation(),popPanel2.classList.toggle("show")}),document.addEventListener("click",function(e){!popPanel2.contains(e.target)&&e.target!==popTrigger2&&popPanel2.classList.remove("show")})}function dsWireDialog(){var buildDateSelector2=window.reuiBuildDateSelector,dlgOverlay2=document.getElementById("dlgOverlay"),dlgHost2=document.getElementById("dlgDS");buildDateSelector2(dlgHost2,{onApply:function(){dlgOverlay2.classList.remove("show")}}),document.getElementById("dlgTrigger").addEventListener("click",function(){dlgOverlay2.classList.add("show")}),dlgOverlay2.addEventListener("click",function(e){e.target===dlgOverlay2&&dlgOverlay2.classList.remove("show")}),document.addEventListener("keydown",function(e){e.key==="Escape"&&dlgOverlay2.classList.remove("show")})}function dsWireDropdown(){var ddTrigger2=document.getElementById("ddTrigger"),ddPanel2=document.getElementById("ddPanel"),ddChoice2=document.getElementById("ddChoice");ddTrigger2.addEventListener("click",function(e){e.stopPropagation(),ddPanel2.classList.toggle("show")}),document.querySelectorAll(".reui-dd-opt").forEach(function(btn){btn.addEventListener("mouseenter",function(){btn.style.background="var(--accent)"}),btn.addEventListener("mouseleave",function(){btn.style.background="none"}),btn.addEventListener("click",function(){ddChoice2.textContent=btn.textContent,ddPanel2.classList.remove("show")})}),document.addEventListener("click",function(e){!ddPanel2.contains(e.target)&&e.target!==ddTrigger2&&ddPanel2.classList.remove("show")})}function standaloneDSDoc(name,bodyHtml,wireFn,needsEngine){var fullCss=document.querySelector("style").textContent,engineSrc=needsEngine?document.getElementById("reui-ds-engine").textContent:"",wireSrc="("+wireFn.toString()+")();";return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+bodyHtml+(engineSrc?`
-<script>
-`+engineSrc+`
-<\/script>`:"")+`
-<script>
-`+wireSrc+`
-<\/script>
-</body>
-</html>`}var dsWireMap={"Dans une popover":{fn:dsWirePopover,engine:!0},"Dans une bo\xEEte de dialogue":{fn:dsWireDialog,engine:!0},"Dans un menu d\xE9roulant":{fn:dsWireDropdown,engine:!1}};document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source"),cfg=dsWireMap[name],bodyHtml=demo.innerHTML.trim();name==="Dans une bo\xEEte de dialogue"&&(bodyHtml+=`
-<div class="reui-overlay" id="dlgOverlay">
-  <div id="dlgDS"></div>
-</div>`),srcTag.textContent=standaloneDSDoc(name,bodyHtml,cfg.fn,cfg.engine)});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+s:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}.reui-card{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:14px}.reui-card h3{font-size:12.5px;font-weight:600;margin:0 0 4px}.reui-card p.desc{margin:0 0 10px;color:var(--muted-foreground);font-size:11.5px}@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:14px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:40px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-shell">
+<div class="reui-header">
+<div>
+<h1>Date Selector</h1>
+<p>Port du Date Selector ReUI : onglets de période (Jour / Mois / Trimestre / Semestre / Année), opérateurs de filtre, navigation clavier et grilles de sélection.</p>
+</div>
+<button class="reui-theme-btn" id="themeBtn" type="button">🌙 Thème</button>
+</div>
+<h2 class="reui-h2">Configurateur</h2>
+<div style="display:flex;justify-content:center">
+<div class="reui-ds" id="liveDS"></div>
+</div>
+<h2 class="reui-h2">Cas d'usage notables</h2>
+<p style="color:var(--muted-foreground);font-size:12px;margin:-8px 0 14px;">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-gallery" id="cas-usage-grid">
+<div class="reui-card reui-variant-block" data-variant-name="Dans une popover">
+<h3>Dans une popover</h3>
+<p class="desc">c-date-selector-2</p>
+<div class="reui-variant-demo">
+<div class="reui-popover-wrap">
+<button class="reui-ds-trigger" id="popTrigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="popLabel">Sélectionner une date</span></button>
+<div class="reui-popover-abs" id="popPanel"></div>
+</div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Popover</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Dans une boîte de dialogue">
+<h3>Dans une boîte de dialogue</h3>
+<p class="desc">c-date-selector-3</p>
+<div class="reui-variant-demo"><button class="reui-btn" id="dlgTrigger">Ouvrir le sélecteur</button></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Boîte de dialogue</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-card reui-variant-block" data-variant-name="Dans un menu déroulant">
+<h3>Dans un menu déroulant</h3>
+<p class="desc">c-date-selector-4</p>
+<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
+<div class="reui-popover-wrap">
+<button class="reui-ds-trigger" id="ddTrigger">Période <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-date-selector-p5.txt

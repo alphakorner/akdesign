@@ -1,37 +1,7 @@
-# AK DESIGN — COMPOSANT Login Card Signup Form — PARTIE 2/2 (suite directe de comp-alphakorner-blocks-login-05.txt)
+# AK DESIGN — COMPOSANT Login Card Signup Form — PARTIE 2/4 (suite directe de comp-alphakorner-blocks-login-05.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-login-05-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-<button class="blk-pw-toggle" type="button" id="l05-toggle1" aria-label="Afficher le mot de passe">
-<svg class="l05-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
-</button>
-</div>
-<p class="blk-err" id="l05-err-pw">8 caractères minimum requis.</p>
-</div>
-<div class="blk-field">
-<label class="blk-label" for="l05-pw2">Confirmer le mot de passe</label>
-<div class="blk-relative">
-<input class="blk-input" id="l05-pw2" type="password" placeholder="Mot de passe">
-<button class="blk-pw-toggle" type="button" id="l05-toggle2" aria-label="Afficher le mot de passe">
-<svg class="l05-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
-</button>
-</div>
-<p class="blk-err" id="l05-err-pw2">Les mots de passe ne correspondent pas.</p>
-</div>
-<div class="blk-check-row">
-<input class="blk-checkbox" id="l05-news" type="checkbox">
-<label for="l05-news">S'inscrire à notre newsletter</label>
-</div>
-<button class="blk-btn" type="submit">Créer le compte</button>
-<p class="blk-terms">En vous inscrivant, vous acceptez nos <a href="#">conditions d'utilisation</a> et notre <a href="#">politique de confidentialité</a></p>
-</form>
-</div>
-<p class="blk-foot">Vous avez déjà un compte ? <a href="#">Se connecter</a></p>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";function isValidEmail(v){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}var form=document.getElementById("l05-form"),name=document.getElementById("l05-name"),email=document.getElementById("l05-email"),pw=document.getElementById("l05-pw"),pw2=document.getElementById("l05-pw2");function setErr(input,errEl,ok){input.setAttribute("aria-invalid",ok?"false":"true"),errEl.setAttribute("data-show",ok?"false":"true")}form.addEventListener("submit",function(e){e.preventDefault(),setErr(name,document.getElementById("l05-err-name"),name.value.trim().length>0),setErr(email,document.getElementById("l05-err-email"),isValidEmail(email.value.trim())),setErr(pw,document.getElementById("l05-err-pw"),pw.value.length>=8),setErr(pw2,document.getElementById("l05-err-pw2"),pw2.value.length>0&&pw2.value===pw.value)});function wireToggle(btnId,inputEl){var btn=document.getElementById(btnId),eye=btn.querySelector(".l05-eye");btn.addEventListener("click",function(){var show=inputEl.type==="password";inputEl.type=show?"text":"password",btn.setAttribute("aria-label",show?"Masquer le mot de passe":"Afficher le mot de passe"),eye.innerHTML=show?'<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.6 21.6 0 0 1 5.06-6.06M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.6 21.6 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>':'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/>'})}wireToggle("l05-toggle1",pw),wireToggle("l05-toggle2",pw2)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-<<<FIN
+<title>Login Card Signup Form — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#0a0a0a;--primary:#18181b;--primary-foreground:#fafafa;--secondary:#f4f4f5;--secondary-foreground:#18181b;--accent:#f4f4f5;--destructive:#dc2626;--destructive-light:#fee2e2;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--secondary:#1f1f23;--secondary-foreground:#fafafa;--accent:#1f1f23;--destructive-light:#450a0a}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--secondary:#1f1f23;--secondary-foreground:#fafafa;--accent:#1f1f23;--destructive-light:#450a0a}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:920px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:36px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:22px}.blk-stage{display:flex;align-items:center;justify-content:center;min-height:680px;padding:20px}.blk-card-frame{width:100%;max-width:400px}.blk-logo-center{display:flex;justify-content:center;margin-bottom:8px}.blk-h{text-align:center;font-weight:700;font-size:18px;margin:0 0 4px;color:var(--foreground)}.blk-sub{text-align:center;color:var(--muted-foreground);font-size:13px;margin:0 0 18px}.blk-card{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:22px;box-shadow:0 1px 2px #0000000a}.blk-label{display:block;font-weight:500;font-size:13px;margin-bottom:6px;color:var(--foreground)}.blk-input{width:100%;border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:8px 12px;font-size:13.5px;font-family:var(--font);outline:none;transition:border-color .15s,box-shadow .15s}.blk-input:focus{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 20%,transparent)}.blk-input[aria-invalid=true]{border-color:var(--destructive)}.blk-field{margin-bottom:14px}.blk-err{color:var(--destructive);font-size:12px;margin:6px 0 0;display:none}.blk-err[data-show=true]{display:block}.blk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px solid var(--primary);background:var(--primary);color:var(--primary-foreground);border-radius:8px;padding:9px 14px;font-size:13.5px;font-weight:500;font-family:var(--font);cursor:pointer;transition:opacity .15s}.blk-btn:hover{opacity:.9}.blk-check-row{display:flex;align-items:flex-start;gap:10px;margin:14px 0 16px}.blk-checkbox{width:16px;height:16px;margin-top:2px;border:1px solid var(--input);border-radius:4px;background:var(--background);appearance:none;cursor:pointer;position:relative;flex-shrink:0}.blk-checkbox:checked{background:var(--primary);border-color:var(--primary)}.blk-checkbox:checked:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--primary-foreground);border-width:0 2px 2px 0;transform:rotate(45deg)}.blk-check-row label{font-size:12.5px;color:var(--muted-foreground);line-height:1.5}.blk-te
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-login-05-p3.txt

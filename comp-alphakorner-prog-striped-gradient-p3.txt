@@ -1,0 +1,29 @@
+# AK DESIGN — COMPOSANT Barre à rayures animées — PARTIE 3/3 (suite directe de comp-alphakorner-prog-striped-gradient-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+var(--ak-str-a),var(--ak-str-b))}.ak-str.is-full .ak-str__fill{background:linear-gradient(90deg,#10b981,#34d399);box-shadow:0 0 24px -4px #10b981cc,inset 0 1px #ffffff59}.ak-str.is-full .ak-str__tag{background:#10b98124;color:#34d399}@media(prefers-reduced-motion:reduce){.ak-str__fill:before{animation:none}.ak-str__fill,.ak-str__bubble{transition:none}}
+</style></head>
+<body>
+<section class="ak-str" aria-labelledby="akStrT">
+<div class="ak-str__head">
+<div><h2 class="ak-str__title" id="akStrT">Migration des données</h2><p class="ak-str__sub">Serveur Orsay-02 → Cloud Brisa</p></div>
+<span class="ak-str__tag">En cours</span>
+</div>
+<div class="ak-str__bar" role="progressbar" aria-labelledby="akStrT" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<div class="ak-str__fill"></div>
+<span class="ak-str__bubble"><span class="ak-str__n">0</span> %</span>
+</div>
+<div class="ak-str__scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+<div class="ak-str__foot">
+<span class="ak-str__info"><b class="ak-str__files">0</b> / 1 240 fichiers transférés</span>
+<div class="ak-str__btns">
+<button class="ak-str__btn ak-str__minus" type="button" aria-label="Diminuer de 10 %">−10</button>
+<button class="ak-str__btn ak-str__plus" type="button" aria-label="Augmenter de 10 %">+10</button>
+<button class="ak-str__btn ak-str__btn--main ak-str__replay" type="button" aria-label="Rejouer la progression">Rejouer</button>
+</div>
+</div>
+</section><script>(function(){var root=document.querySelector(".ak-str"),bar=root.querySelector(".ak-str__bar"),n=root.querySelector(".ak-str__n"),files=root.querySelector(".ak-str__files"),tag=root.querySelector(".ak-str__tag"),val=0,shown=0,raf=null,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;function set(v){val=Math.max(0,Math.min(100,v)),root.style.setProperty("--ak-str-v",val),bar.setAttribute("aria-valuenow",val),root.classList.toggle("is-full",val===100),tag.textContent=val===100?"Termin\xE9":"En cours";var from=shown,t0=performance.now();cancelAnimationFrame(raf),(function step(t){var p=reduce?1:Math.min(1,(t-t0)/1200),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;shown=from+(val-from)*e,n.textContent=Math.round(shown),files.textContent=Math.round(shown*12.4).toLocaleString("fr-FR"),p<1&&(raf=requestAnimationFrame(step))})(t0)}root.querySelector(".ak-str__minus").addEventListener("click",function(){set(val-10)}),root.querySelector(".ak-str__plus").addEventListener("click",function(){set(val+10)}),root.querySelector(".ak-str__replay").addEventListener("click",function(){set(0),setTimeout(function(){set(68)},450)}),setTimeout(function(){set(68)},150)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

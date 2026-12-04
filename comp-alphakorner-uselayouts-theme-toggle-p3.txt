@@ -1,0 +1,58 @@
+# AK DESIGN — COMPOSANT Theme Toggle — PARTIE 3/4 (suite directe de comp-alphakorner-uselayouts-theme-toggle-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-theme-toggle-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+em .125em #00000080}.usl-track[data-on="1"] .usl-knob{background:#c5cdd8;box-shadow:inset 0 -.0625em .0625em .125em #00000029,inset 0 -.125em .0625em #00000038,inset 0 .1875em .0625em #ffffff80,0 .125em .125em #00000073}.usl-dots{position:absolute;display:grid;grid-template-columns:repeat(3,min-content);gap:.125em;margin:auto}.usl-dot{height:.125em;width:.125em;border-radius:999px}.usl-track[data-on="0"] .usl-dot{background:radial-gradient(circle at 50% 0,#f5f5f5,#c4c4c4)}.usl-track[data-on="1"] .usl-dot{background:radial-gradient(circle at 50% 0,#eef2f7,#64748b)}.usl-input{position:absolute;inset:0;z-index:1;height:100%;width:100%;margin:0;cursor:pointer;appearance:none;border-radius:inherit;opacity:0}@media(prefers-reduced-motion:reduce){.usl-knob{transition-duration:.12s}}.usl-label-row{display:flex;align-items:center;gap:10px}.usl-label-row span{font-size:13px;font-weight:600}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Theme Toggle</h1>
+<p>Port HTML/CSS/JS autonome de <code>theme-toggle.tsx</code> (uselayouts) — interrupteur physique à prise crantée : le bouton glisse sur une piste encastrée avec une légère anticipation puis un dépassement avant de se stabiliser. Bascule réellement le thème clair/sombre de cette page (persistant via <code>localStorage</code>).</p>
+</div>
+<div class="reui-section">
+<h2>Interrupteur — pilote le thème de la page</h2>
+<p class="reui-section-desc">Cliquez sur l'interrupteur ou appuyez sur Espace/Entrée après lui avoir donné le focus. L'attribut <code>data-theme</code> est posé sur <code>&lt;html&gt;</code> et sauvegardé.</p>
+<div class="reui-panel">
+<div class="usl-stage">
+<div class="usl-switch usl-sz-lg" id="usl-switch-main" data-on="0">
+<div class="usl-track" data-on="0" id="usl-track-main">
+<input class="usl-input" type="checkbox" id="usl-input-main" aria-label="Basculer le thème">
+<div class="usl-knob" data-toggle-button>
+<div class="usl-dots">
+<div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div>
+<div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div>
+<div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div>
+<div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div>
+</div>
+</div>
+</div>
+</div>
+<p class="usl-caption" id="usl-caption-main">Thème clair actif</p>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Tailles</h2>
+<p class="reui-section-desc">Le composant est unité en <code>em</code> : changer la taille de police change toute l'échelle de l'interrupteur.</p>
+<div class="reui-grid-3">
+<div class="reui-panel">
+<div class="reui-mini-label">Petit</div>
+<div class="usl-label-row">
+<div class="usl-switch usl-sz-sm usl-switch-mini" data-on="0">
+<div class="usl-track usl-track-mini" data-on="0">
+<input class="usl-input" type="checkbox" aria-label="Interrupteur petit">
+<div class="usl-knob" data-toggle-button><div class="usl-dots"><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div><div class="usl-dot"></div></div></div>
+</div>
+</div>
+<span>Compact</span>
+</div>
+</div>
+<div class="reui-panel">
+<div class="reui-mini-label">Moyen</div>
+<div class="usl-label-row">
+<div class="usl-switch usl-sz-md usl-switch-mini" data-on="1">
+<div class="usl-track usl-track-mini" data-on="1">
+<input class="usl-input" type="checkbox" checked aria-label="Interrupteur moyen">
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-theme-toggle-p4.txt

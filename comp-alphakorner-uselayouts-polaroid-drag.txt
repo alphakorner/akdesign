@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Polaroids glissables — PARTIE 1/2
+# AK DESIGN — COMPOSANT Polaroids glissables — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-polaroid-drag-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,32 +21,5 @@ Je veux un composant de galerie de photos façon Polaroid autonome (HTML/CSS/JS 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Polaroids glissables — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-pol-arena{position:relative;min-height:420px;border-radius:16px;background:#f6f4f6;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px;padding:40px 24px}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .usl-pol-arena{background:#1c1a1c}}:root[data-theme=dark] .usl-pol-arena{background:#1c1a1c}.usl-pol-card{position:relative;width:210px;padding:10px 10px 34px;background:#fff;border-radius:3px;box-shadow:0 10px 30px #0000001f,0 4px 12px #0000000f;cursor:grab;touch-action:none;user-select:none;transition:box-shadow .3s ease,transform .35s cubic-bezier(.34,1.56,.64,1);will-change:transform;border:1px solid rgba(0,0,0,.05)}.usl-pol-card.usl-dragging{cursor:grabbing;transition:box-shadow .3s ease;box-shadow:0 30px 60px #00000038,0 18px 36px #00000029;z-index:50}.usl-pol-photo{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;border-radius:1px;background:#e5e5e5;margin-bottom:12px}.usl-pol-card.usl-portrait .usl-pol-photo{aspect-ratio:3/4}.usl-pol-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.usl-pol-caption{text-align:center;font-family:Georgia,Brush Script MT,cursive;font-size:19px;color:#333}.usl-pol-tape{position:absolute;top:-12px;left:50%;transform:translate(-50%) rotate(-2deg);width:90px;height:26px;background:#fcd34d8c;border-top:1px solid rgba(180,140,20,.4);border-bottom:1px solid rgba(180,140,20,.4);pointer-events:none}.usl-pol-pin{position:absolute;top:-7px;left:50%;transform:translate(-50%);width:14px;height:14px;border-radius:999px;background:#ef4444;border:2px solid #b91c1c;pointer-events:none}.usl-pol-hint{margin-top:16px;text-align:center;font-size:12px;color:var(--muted-foreground)}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Polaroids glissables</h1>
-<p>Port HTML/CSS/JS autonome de <code>polaroid-drag.tsx</code> — des photos Polaroid que l'on glisse librement sur une table, qui s'inclinent selon la vélocité du geste, s'empilent au-dessus les unes des autres, et peuvent porter du ruban adhésif ou une épingle.</p>
-</div>
-<div class="reui-section">
-<h2>Démo interactive</h2>
-<p class="reui-section-desc">Chaque carte suit le pointeur (<code>pointerdown</code>/<code>pointermove</code>/<code>pointerup</code>). La vélocité horizontale du geste pilote une inclinaison supplémentaire pendant le glisser ; au relâchement, elle revient à sa rotation de repos avec un effet ressort (<code>cubic-bezier(.34,1.56,.64,1)</code>). Saisir une carte la ramène au premier plan.</p>
-<div class="usl-pol-arena" id="usl-pol-arena">
-<div class="usl-pol-card" data-rotate="-6" style="transform:rotate(-6deg) translate(-60px,10px);">
-<div class="usl-pol-photo"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cdefs%3E%3ClinearGradient id='p1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fca5a5'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='300' fill='url(%23p1)'/%3E%3Ccircle cx='150' cy='120' r='60' fill='rgba(255,255,255,.5)'/%3E%3C/svg%3E" alt="Souvenir 1"></div>
-<div class="usl-pol-caption">Lucidité des rêves</div>
-<div class="usl-pol-tape"></div>
-</div>
-<div class="usl-pol-card usl-portrait" data-rotate="6" style="transform:rotate(6deg) translate(20px,-10px);">
-<div class="usl-pol-photo"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Cdefs%3E%3ClinearGradient id='p2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2386efac'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='400' fill='url(%23p2)'/%3E%3Ccircle cx='150' cy='150' r='70' fill='rgba(255,255,255,.5)'/%3E%3C/svg%3E" alt="Souvenir 2"></div>
-<div class="usl-pol-caption">Le jardin des souvenirs</div>
-<div class="usl-pol-pin"></div>
-</div>
-<div class="usl-pol-card" data-rotate="-2" style="transform:rotate(-2deg) translate(80px,15px);">
-<div class="usl-pol-photo"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cdefs%3E%3ClinearGradient id='p3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fde68a'/%3E%3Cstop offset='1' stop-color='%23fca5a5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='300' fill='url(%23p3)'/%3E%3Ccircle cx='150' cy='120' r='60' fill='rgba(255,255,255,.5)'/%3E%3C/svg%3E" alt="Souvenir 3"></div>
-<div class="usl-pol-caption">Murmures de la mer</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-polaroid-drag-p2.txt

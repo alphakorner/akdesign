@@ -1,0 +1,32 @@
+# AK DESIGN — COMPOSANT Bucket — PARTIE 3/4 (suite directe de comp-alphakorner-uselayouts-bucket-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-bucket-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+hip-icon svg{width:19px;height:19px}.usl-bk-chip-text{display:flex;flex-direction:column;gap:1px;min-width:0}.usl-bk-chip-text strong{font-size:13px;font-weight:600;color:var(--foreground);line-height:1.2}.usl-bk-chip-text span{font-size:11.5px;color:var(--muted-foreground);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.usl-bk-chip.usl-bk-enter{transform:translateY(-90px) scale(.82);opacity:0}.usl-bk-chip.usl-bk-rest{transform:translateY(0) scale(1);opacity:1}.usl-bk-chip.usl-bk-exit{transform:translateY(64px) scale(.85);opacity:0}.usl-bk-below{margin-top:18px;text-align:center}.usl-bk-below h3{margin:0 0 4px;font-size:15px;font-weight:600}.usl-bk-below p{margin:0;font-size:12px;color:var(--muted-foreground)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Bucket</h1>
+<p>Port HTML/CSS/JS autonome de <code>bucket.tsx</code> (uselayouts) — trémie en verre qui projette des puces de fonctionnalités les unes après les autres, comme un panier de réception. Le verre et ses reflets sont recréés en CSS pur (dégradés + <code>clip-path</code>), sans requête réseau.</p>
+</div>
+<div class="reui-section">
+<h2>Trémie animée</h2>
+<p class="reui-section-desc">Chaque puce tombe dans le panier de verre, patiente environ deux secondes, puis s'efface pour laisser place à la suivante.</p>
+<div class="reui-panel">
+<div class="usl-bk-wrap">
+<div class="usl-bk-glass">
+<div class="usl-bk-funnel"></div>
+<div class="usl-bk-tray"></div>
+<div class="usl-bk-chip-zone" id="usl-bk-chip-zone"></div>
+</div>
+<div class="usl-bk-below">
+<h3 id="usl-bk-below-title">Prêt pour la production</h3>
+<p>Une fonctionnalité à la fois, en boucle continue.</p>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var ITEMS=[{title:"Pr\xEAt pour la production",desc:"Enti\xE8rement typ\xE9 et test\xE9",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5l-8-3Z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>'},{title:"Mouvement fluide",desc:"Optimisations 60 im/s int\xE9gr\xE9es",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" stroke-linejoin="round"/></svg>'},{title:"Accessible",desc:"Fonctionne parfaitement pour tous",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/><path d="M12 11v6M9 14h6" stroke-linecap="round"/></svg>'},{title:"Design moderne",desc:"Pens\xE9 pour une finition haut de gamme",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2L12 2Z" stroke-linejoin="round"/></svg>'}],zone=document.getElementById("usl-bk-chip-zone"),belowTitle=document.getElementById("usl-bk-below-title"),reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,idx=0;function buildChip(item){var el=document.createElement("div");return el.className="usl-bk-chip usl-bk-enter",el.innerHTML='<span class="usl-bk-chip-icon">'+item.icon+'</span><span class="usl-bk-chip-text"><strong>'+item.title+"</strong><span>"+item.desc+"</span></span>",el}function cycle(){var item=ITEMS[idx];belowTitle.textContent=item.title;var chip=buildChip(item);if(zone.appendChild(chip),reduceMotion){chip.classList.remove("usl-bk-enter"),chip.classList.add("usl-bk-rest"),setTimeout(function(){chip.remove(),idx=(idx+1)%ITEMS.length,cycle()},1600);return}requestAnimationFrame(function(){requestAnimationFrame(function(){chip.classList.remove("usl-bk-enter"),chip.classList.add("usl-bk-rest")})}),setTimeout(function(){chip.classList.remove("usl-bk-rest"),chip.classList.add("usl-bk-exit"),setTimeout(function(){chip.remove(),idx=(idx+1)%ITEMS.length,cycle()},500)},1500)}cycle()})();
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-bucket-p4.txt

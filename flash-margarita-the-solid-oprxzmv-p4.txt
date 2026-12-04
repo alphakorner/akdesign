@@ -1,179 +1,205 @@
-# AK DESIGN — SITE FLASH It Was Never A Competition — PARTIE 4/6 (suite directe de flash-margarita-the-solid-oprxzmv-p3.txt)
+# AK DESIGN — SITE FLASH It Was Never A Competition — PARTIE 4/13 (suite directe de flash-margarita-the-solid-oprxzmv-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-margarita-the-solid-oprxzmv-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-/* ══════════════════════════════════════════════════════
-       FOOTER
-    ══════════════════════════════════════════════════════ */
-footer {
-  background: var(--ink);
-  color: var(--canvas);
-  padding: 2rem clamp(2rem, 6vw, 5rem);
+#ch-me .chapter-num {
+  color: #1a8a00;
+}
+#ch-me .chapter-title .stroke {
+  -webkit-text-stroke: 3px #1a8a00;
+  color: transparent;
+}
+
+/* ── Photo frames ────────────────────────────────── */
+.photo-frame {
+  position: absolute;
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.photo-frame:hover {
+  transform: scale(1.04) rotate(0deg) !important;
+  box-shadow: 10px 10px 0 var(--ink);
+  z-index: 10;
+}
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.frame--ch1 {
+  width: 52%;
+  height: 60%;
+  bottom: 5%;
+  left: 5%;
+  transform: rotate(-2deg);
+  z-index: 1;
+}
+.frame--me-top {
+  width: 55%;
+  height: 52%;
+  top: 6%;
+  right: 4%;
+  transform: rotate(2deg);
+  z-index: 1;
+}
+.frame--me-bot {
+  width: 44%;
+  height: 40%;
+  bottom: 6%;
+  left: 5%;
+  transform: rotate(-1.5deg);
+  z-index: 1;
+}
+
+/* ── Ch1 chess visual ────────────────────────────── */
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: 240px;
+  border: 4px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  position: absolute;
+  top: 10%;
+  right: 6%;
+  z-index: 3;
+}
+.cell {
+  aspect-ratio: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  font-family: var(--mono);
-  font-size: 0.7rem;
+  justify-content: center;
+  font-size: 1.2rem;
 }
-.ft-logo {
+.cell.dark {
+  background: #1a1a2e;
+}
+.cell.light {
+  background: #f0f0f0;
+}
+
+.math-glyph {
+  position: absolute;
   font-family: var(--display);
   font-weight: 900;
-  font-size: 1rem;
-  color: var(--yellow);
+  color: rgba(0, 70, 180, 0.13);
+  pointer-events: none;
+  animation: floatMath 6s ease-in-out infinite;
 }
-.ft-credit {
-  opacity: 0.4;
+.glyph-1 {
+  top: 10%;
+  left: 6%;
+  font-size: 2.5rem;
+  animation-delay: 0s;
 }
-</style>
-</head>
-<body>
-<body>
+.glyph-2 {
+  top: 38%;
+  right: 8%;
+  font-size: 1.8rem;
+  animation-delay: 0.8s;
+}
+.glyph-3 {
+  bottom: 15%;
+  left: 10%;
+  font-size: 2.8rem;
+  animation-delay: 1.5s;
+}
+.glyph-4 {
+  top: 65%;
+  right: 22%;
+  font-size: 1.5rem;
+  animation-delay: 0.4s;
+}
+.glyph-5 {
+  bottom: 32%;
+  right: 5%;
+  font-size: 1.3rem;
+  animation-delay: 2s;
+}
 
-  <!-- TICKER -->
-  <div id="ticker" aria-hidden="true"><span id="ticker-inner"></span></div>
-  <div id="cur" aria-hidden="true"></div>
+/* ── Ch2 mother visual ───────────────────────────── */
+.mother-img-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  z-index: 1;
+}
+.mother-img-top img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.85);
+}
+.book-stack-zone {
+  position: relative;
+  z-index: 3;
+  padding: 1.5rem 2rem;
+  background: inherit;
+  margin-top: auto;
+  width: 100%;
+}
+.plane-wrapper {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 4;
+  animation: floatMath 4s ease-in-out infinite;
+}
 
-  <!-- ══════════════════════════ HERO ══════════════════════════ -->
-  <section id="hero" class="grain">
-    <div id="hero-text">
-      <div class="ghost ghost--path">PATH</div>
-      <div class="chip filled chip--label">✦ gender equity in tech — a family story</div>
-      <h1 class="reveal">
-        <span>IT WAS</span><br>
-        <span>NEVER A</span><br>
-        <span class="line2">COMPE&shy;TITION.</span>
-      </h1>
-      <p class="subtitle reveal reveal--d1">
-        // Two grandparents, a mother, a daughter.<br>
-        Factory floors, libraries, cockpit instruments, code editors.<br>
-        Nobody competed. Everyone just followed <strong>what they loved</strong>.
-      </p>
-      <div class="deco-row reveal reveal--d2">
-        <span class="chip">♟ Chess</span>
-        <span class="chip">📚 Books</span>
-        <span class="chip">✈ Planes</span>
-        <span class="chip">&lt;/&gt; Code</span>
-        <span class="chip">∑ Math</span>
-      </div>
-    </div>
+/* ── Book stack ──────────────────────────────────── */
+.book-stack {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.book {
+  width: clamp(150px, 20vw, 210px);
+  height: 38px;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  padding: 0 0.8rem 0 1.2rem;
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-top: -2px;
+  transition: transform 0.2s;
+  cursor: pointer;
+  position: relative;
+}
+.book:hover {
+  transform: translateX(8px) rotate(0.5deg);
+  z-index: 5;
+}
+.book .spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  background: var(--ink);
+}
 
-    <div id="hero-collage">
-      <img class="collage-img" src="https://cdn.cosmos.so/dcec6266-f8c7-4810-ac99-695dc8b9e773?format=jpeg" alt="" loading="lazy">
-      <img class="collage-img" src="https://cdn.cosmos.so/c1d6e80c-58e2-4166-abf6-af034bcf0e89?format=jpeg" alt="" loading="lazy">
-      <img class="collage-img" src="https://cdn.cosmos.so/6a03af1b-2ba3-4d04-adb7-5d3e04da147d?format=jpeg" alt="" loading="lazy">
-      <img class="collage-img" src="https://cdn.cosmos.so/b97b4bf8-3ac3-43d9-a99b-2115cf564507?format=jpeg" alt="" loading="lazy">
-      <div class="collage-label">✦ three generations</div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════ CH 1 · GRANDPARENTS ══════════════════════════ -->
-  <section class="chapter grain" id="ch-grandfather">
-    <div class="chapter-inner">
-      <div class="chapter-text reveal">
-        <div class="chapter-num">01 — Grandparents</div>
-        <h2 class="chapter-title">Working Hard<br>So Kids Could<br><span class="stroke">Think Further.</span></h2>
-        <div class="chapter-body">
-          <p>They worked at a factory. That was life — practical, unglamorous, necessary. The goal wasn't self-fulfilment. The goal was: give the next generation more room than we had.</p>
-          <p>Grandfather kept mathematics and chess for himself — quietly, on the side. Not a career, not a statement. Just something he loved, privately, that nobody could take away.</p>
-          <p>The lesson wasn't taught. It was lived: <em>you work, you sacrifice, and you make space for something better to grow</em>.</p>
-        </div>
-        <div class="chapter-tags">
-          <span class="chip">🏭 Factory</span>
-          <span class="chip">♟ Grandfather's chess</span>
-          <span class="chip">∑ Private math</span>
-          <span class="chip">★ Next generation</span>
-        </div>
-      </div>
-
-      <div class="chapter-visual">
-        <div class="photo-frame frame--ch1">
-          <img src="https://cdn.cosmos.so/dcec6266-f8c7-4810-ac99-695dc8b9e773?format=jpeg" alt="" loading="lazy">
-        </div>
-        <span class="math-glyph glyph-1">∑</span>
-        <span class="math-glyph glyph-2">π</span>
-        <span class="math-glyph glyph-3">∞</span>
-        <span class="math-glyph glyph-4">√</span>
-        <span class="math-glyph glyph-5">∂</span>
-        <div class="chess-board" id="chess-board"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════ CH 2 · MOTHER ══════════════════════════ -->
-  <section class="chapter grain" id="ch-mother">
-    <div class="chapter-inner chapter-inner--flip">
-      <div class="chapter-text reveal">
-        <div class="chapter-num">02 — Мама</div>
-        <h2 class="chapter-title">She Dreamed<br>of Libraries.<br><span class="stroke">Life Had Plans.</span></h2>
-        <div class="chapter-body">
-          <p>Early 1980s. She graduated in programming — not because tech was "cool" — because she was simply <em>good with precise thinking</em> and someone pointed the way.</p>
-          <p>Her real dream was to be a librarian. Surrounded by books. Reading endlessly. It was never really a contradiction — both are about finding meaning inside <strong>very precise systems</strong>.</p>
-          <p>She built a career working with instruments and measurement. She read constantly on the side. She never once framed it as remarkable.</p>
-          <p>She just lived her life.</p>
-        </div>
-        <div class="chapter-tags">
-          <span class="chip">📚 Books</span>
-          <span class="chip">💻 1980s Programmer</span>
-          <span class="chip">🔬 Instruments</span>
-          <span class="chip">✦ Just living</span>
-        </div>
-      </div>
-
-      <div class="chapter-visual chapter-visual--mother">
-        <div class="mother-img-top">
-          <img src="https://cdn.cosmos.so/7ded77c0-a780-4f28-8a4e-6c5069b60e5a?format=jpeg" alt="" loading="lazy">
-        </div>
-        <div class="book-stack-zone">
-          <div class="book-stack" id="book-stack"></div>
-        </div>
-        <div class="plane-wrapper">
-          <svg width="76" height="48" viewBox="0 0 76 48" fill="none">
-            <path d="M2 27 L46 17 L74 23 L50 29 Z" fill="#0A0A0A" />
-            <path d="M46 17 L54 7 L62 15 L50 21 Z" fill="#0A0A0A" opacity=".65" />
-            <path d="M16 27 L20 37 L30 31 Z" fill="#0A0A0A" opacity=".45" />
-            <circle cx="65" cy="23" r="3" fill="#FF2D9E" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════ CH 3 · ME ══════════════════════════ -->
-  <section class="chapter grain" id="ch-me">
-    <div class="chapter-inner">
-      <div class="chapter-text reveal">
-        <div class="chapter-num">03 — Me</div>
-        <h2 class="chapter-title">Books First.<br>Code Second.<br><span class="stroke">Surprise.</span></h2>
-        <div class="chapter-body">
-          <p>I didn't set out to follow anyone. I just loved books — deeply, obsessively — the same way my mother did. And then one day code felt like <em>the same thing</em>: a text with hidden logic, a story that runs.</p>
-          <p>I became a programmer. Not to prove a point. Because it was, quietly and obviously, <strong>where my mind wanted to live</strong>.</p>
-          <p>Only later did I notice the shape of the path. Grandfather's chess evenings. Mom's books and her ease with systems. My own hunger for both — reading and building.</p>
-          <p>Three generations. No gender debate. Just people doing what lights them up.</p>
-        </div>
-        <div class="chapter-tags">
-          <span class="chip">📚 Still Reading</span>
-          <span class="chip">&lt;/&gt; Programmer</span>
-          <span class="chip">◆ Systems</span>
-          <span class="chip">✧ Natural path</span>
-        </div>
-      </div>
-
-      <div class="chapter-visual chapter-visual--col chapter-visual--padded">
-        <div class="photo-frame frame--me-top">
-          <img src="https://cdn.cosmos.so/1a81f94d-b922-4694-826e-f7088a8ec791?format=jpeg" alt="" loading="lazy">
-        </div>
-        <div class="photo-frame frame--me-bot">
-          <img src="https://cdn.cosmos.so/54f55f00-9438-4129-afad-bb2dd12c1904?format=jpeg" alt="" loading="lazy">
-        </div>
-        <div class="terminal">
-          <div class="terminal-bar">
-            <div class="dot r"></div>
-            <div class="dot y"></div>
-            <div class="dot g"></div>
-            <span class="terminal-path">~/natural-path</span>
-          </div>
-          <div class="terminal-body">
+/* ── Ch3 terminal ────────────────────────────────── */
+.terminal {
+  width: clamp(240px, 32vw, 360px);
+  border: 4px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  background: #0d1117;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  align-self: center;
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-margarita-the-solid-oprxzmv-p5.txt

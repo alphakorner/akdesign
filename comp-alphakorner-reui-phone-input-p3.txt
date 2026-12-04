@@ -1,33 +1,47 @@
-# AK DESIGN — COMPOSANT Champ téléphone — PARTIE 3/3 (suite directe de comp-alphakorner-reui-phone-input-p2.txt)
+# AK DESIGN — COMPOSANT Champ téléphone — PARTIE 3/6 (suite directe de comp-alphakorner-reui-phone-input-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-phone-input-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</div><script>(function(){"use strict";var COUNTRIES=[{code:"FR",name:"France",dial:"33",flag:"\u{1F1EB}\u{1F1F7}"},{code:"US",name:"\xC9tats-Unis",dial:"1",flag:"\u{1F1FA}\u{1F1F8}"},{code:"GB",name:"Royaume-Uni",dial:"44",flag:"\u{1F1EC}\u{1F1E7}"},{code:"DE",name:"Allemagne",dial:"49",flag:"\u{1F1E9}\u{1F1EA}"},{code:"ES",name:"Espagne",dial:"34",flag:"\u{1F1EA}\u{1F1F8}"}],GLOBE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>',CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';function byCode(code){for(var i=0;i<COUNTRIES.length;i++)if(COUNTRIES[i].code===code)return COUNTRIES[i];return COUNTRIES[0]}var idCounter=0;function buildPhoneInput(opts){idCounter++;var uid="pi-"+idCounter,country=byCode(opts.country||"FR"),size=opts.size||"default",disabled=!!opts.disabled,readOnly=!!opts.readonly,invalid=!!opts.invalid,value=opts.value||"",root=document.createElement("div");root.className="cn-phone-input",root.setAttribute("data-size",size),disabled&&root.setAttribute("data-disabled","true"),invalid&&root.setAttribute("data-invalid","true"),root.style.position="relative",root.innerHTML='<button type="button" class="cn-phone-country-trigger" data-trigger '+(disabled?"disabled":"")+'><span class="flag">'+country.flag+"</span>"+CHEV+'</button><input class="cn-phone-input-field" data-field type="tel" placeholder="Entrez un num\xE9ro de t\xE9l\xE9phone" value="'+(value?escapeAttr(formatValue(country,value)):"")+'" '+(disabled?"disabled":"")+(readOnly?" readonly":"")+(invalid?' aria-invalid="true"':"")+'><div class="cn-phone-popover" data-popover><input class="cn-phone-search" data-search placeholder="ex. France" ><div class="cn-phone-list" data-list></div></div>';var trigger=root.querySelector("[data-trigger]"),field=root.querySelector("[data-field]"),popover=root.querySelector("[data-popover]"),search=root.querySelector("[data-search]"),list=root.querySelector("[data-list]"),current=country;function escapeAttr(s){var d=document.createElement("div");return d.textContent=s,d.innerHTML}function formatValue(c,v){return v&&v.indexOf("+")===0,v}function renderList(filter){var q=(filter||"").toLowerCase(),filtered=COUNTRIES.filter(function(c){return c.name.toLowerCase().indexOf(q)!==-1});if(!filtered.length){list.innerHTML='<div class="cn-phone-empty">Aucun pays trouv\xE9.</div>';return}list.innerHTML=filtered.map(function(c){return'<div class="cn-phone-option" data-value="'+c.code+'"><span class="flag">'+c.flag+'</span><span class="name">'+c.name+'</span><span class="code">+'+c.dial+"</span></div>"}).join("")}function openPopover(){disabled||readOnly||(renderList(""),popover.setAttribute("data-open","true"),search.value="",setTimeout(function(){search.focus()},0))}function closePopover(){popover.setAttribute("data-open","false")}return trigger.addEventListener("click",function(e){e.stopPropagation();var isOpen=popover.getAttribute("data-open")==="true";document.querySelectorAll('.cn-phone-popover[data-open="true"]').forEach(function(p){p.setAttribute("data-open","false")}),isOpen||openPopover()}),search.addEventListener("input",function(){renderList(search.value)}),list.addEventListener("click",function(e){var opt=e.target.closest("[data-value]");opt&&(current=byCode(opt.getAttribute("data-value")),trigger.querySelector(".flag").textContent=current.flag,(!field.value||/^\+\d*$/.test(field.value))&&(field.value="+"+current.dial+" "),closePopover(),field.focus())}),document.addEventListener("click",function(e){root.contains(e.target)||closePopover()}),document.addEventListener("keydown",function(e){e.key==="Escape"&&closePopover()}),root}var sizeSel=document.getElementById("ctl-size"),stateSel=document.getElementById("ctl-state"),countrySel=document.getElementById("ctl-country"),mount=document.getElementById("phone-input-live");function renderLive(){mount.innerHTML="";var state=stateSel.value,el=buildPhoneInput({size:sizeSel.value,country:countrySel.value,disabled:state==="disabled",readonly:state==="readonly",invalid:state==="invalid",value:state==="readonly"?"+"+byCode(countrySel.value).dial+" 6 00 00 00 00":""});mount.appendChild(el)}[sizeSel,stateSel,countrySel].forEach(function(el){el.addEventListener("change",renderLive)}),renderLive(),document.querySelectorAll(".phone-static").forEach(function(container){var el=buildPhoneInput({size:container.getAttribute("data-size")||"default",country:container.getAttribute("data-country")||"FR",value:container.getAttribute("data-value")||"",disabled:container.getAttribute("data-disabled")==="true",readonly:container.getAttribute("data-readonly")==="true",invalid:container.getAttribute("data-invalid")==="true"});container.appendChild(el)});var PHONE_ENGINE_JS="var COUNTRIES="+JSON.stringify(COUNTRIES)+`;
-var CHEV=`+JSON.stringify(CHEV)+`;
-var idCounter=0;
-function byCode(code){ for(var i=0;i<COUNTRIES.length;i++) if(COUNTRIES[i].code===code) return COUNTRIES[i]; return COUNTRIES[0]; }
-`+buildPhoneInput.toString();function standaloneVariantDoc(name,opts){var fullCss=document.querySelector("style").textContent,mountScript=`(function(){
-"use strict";
-`+PHONE_ENGINE_JS+`
-var el = buildPhoneInput(`+JSON.stringify(opts)+`);
-document.getElementById("phone-mount").appendChild(el);
-})();`;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-<div id="phone-mount"></div>
-<script>
-`+mountScript+`
-<\/script>
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),opts=JSON.parse(block.getAttribute("data-phone-opts")),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,opts)});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+phone-country-trigger{height:40px;padding:0 12px}.cn-phone-input-field{flex:1;min-width:0;border:1px solid var(--input);border-radius:0 8px 8px 0;background:var(--background);color:var(--foreground);padding:0 10px;font-size:13px;font-family:var(--font);height:36px;outline:none}.cn-phone-input-field:focus{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 25%,transparent);position:relative;z-index:1}.cn-phone-input[data-size=sm] .cn-phone-input-field{height:28px;font-size:12.5px}.cn-phone-input[data-size=lg] .cn-phone-input-field{height:40px}.cn-phone-input[data-disabled=true] .cn-phone-country-trigger,.cn-phone-input[data-disabled=true] .cn-phone-input-field{opacity:.5;pointer-events:none}.cn-phone-input[data-invalid=true] .cn-phone-country-trigger,.cn-phone-input[data-invalid=true] .cn-phone-input-field{border-color:var(--destructive)}.cn-phone-popover{position:absolute;top:calc(100% + 6px);left:0;width:260px;background:var(--popover);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 40px -10px #0000004d;z-index:50;display:none;overflow:hidden}.cn-phone-popover[data-open=true]{display:block}.cn-phone-search{border:none;border-bottom:1px solid var(--border);width:100%;padding:9px 12px;font-size:13px;font-family:var(--font);outline:none;background:transparent;color:var(--foreground)}.cn-phone-list{max-height:220px;overflow-y:auto;padding:4px}.cn-phone-option{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;cursor:pointer;font-size:13px}.cn-phone-option:hover,.cn-phone-option[data-focused=true]{background:var(--accent)}.cn-phone-option .flag{font-size:15px}.cn-phone-option .name{flex:1}.cn-phone-option .code{color:var(--muted-foreground);font-size:12px}.cn-phone-empty{padding:14px;text-align:center;color:var(--muted-foreground);font-size:12.5px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Phone Input</h1>
+<p>Champ téléphone avec sélecteur d'indicatif pays (recherche, drapeaux) — port HTML/CSS/JS autonome de <code>registry-reui/bases/base/reui/phone-input.tsx</code>. Pays disponibles : France, États-Unis, Royaume-Uni, Allemagne, Espagne.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur de variantes</h2>
+<div class="reui-controls">
+<div class="reui-control">
+<label>Taille (variant)</label>
+<select id="ctl-size"><option value="sm">sm</option><option value="default" selected>default</option><option value="lg">lg</option></select>
+</div>
+<div class="reui-control">
+<label>État</label>
+<select id="ctl-state">
+<option value="default">default</option>
+<option value="disabled">disabled</option>
+<option value="readonly">readOnly</option>
+<option value="invalid">aria-invalid</option>
+</select>
+</div>
+<div class="reui-control">
+<label>Pays par défaut</label>
+<select id="ctl-country"><option value="FR">France</option><option value="US">États-Unis</option><option value="GB">Royaume-Uni</option><option value="DE">Allemagne</option><option value="ES">Espagne</option></select>
+</div>
+</div>
+<div class="reui-panel" style="min-height:220px;align-items:flex-start;">
+<div id="phone-input-live"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-2" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Défaut (US)" data-phone-opts='{"size":"default","country":"US","value":"+12125551234"}'>
+<div class="reui-demo-label">Défaut (US)</div>
+<div class="reui-variant-demo"><div class="phone-static" data-country="US" data-value="+12125551234"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Défaut (US)</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-phone-input-p4.txt

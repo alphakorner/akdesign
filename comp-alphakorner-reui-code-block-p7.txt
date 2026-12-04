@@ -1,0 +1,54 @@
+# AK DESIGN — COMPOSANT Code Block — PARTIE 7/9 (suite directe de comp-alphakorner-reui-code-block-p6.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-code-block-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+    <title>Alpha Korner</title>
+  </head>
+  <body class="dark">
+    <h1>Bienvenue</h1>
+  </body>
+</html>`,css:`.reui-btn {
+  /* bouton principal */
+  background: var(--primary);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+}`,json:`{
+  "name": "alpha-korner",
+  "version": "1.0.0",
+  "private": true
+}`,bash:`#!/bin/bash
+cd ~/projects/alpha-korner
+git pull
+npm install
+npm run build`},liveState={lang:"js",numbers:!0,wrap:!1,theme:"auto"},liveCB=document.getElementById("liveCB");function renderLive(){renderCode(document.getElementById("liveCode"),SAMPLES[liveState.lang],liveState.lang,{numbers:liveState.numbers}),liveCB.dataset.numbers=liveState.numbers,liveCB.dataset.wrap=liveState.wrap,liveCB.dataset.theme=liveState.theme,document.getElementById("liveLangTag").textContent=liveState.lang}function bindSeg(id,key,cast){var seg=document.getElementById(id);seg.querySelectorAll("button").forEach(function(btn){btn.addEventListener("click",function(){seg.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed","false")}),btn.setAttribute("aria-pressed","true"),liveState[key]=cast?cast(btn.dataset.v):btn.dataset.v,renderLive()})})}bindSeg("segLang","lang"),bindSeg("segNum","numbers",function(v){return v==="true"}),bindSeg("segWrap","wrap",function(v){return v==="true"}),bindSeg("segTheme","theme"),renderLive();function bindCopyButtons(){document.querySelectorAll("[data-copy]").forEach(function(btn){btn._akxBound||(btn._akxBound=!0,btn.addEventListener("click",function(){var pre=btn.closest(".reui-cb").querySelector("pre"),text=pre.innerText;navigator.clipboard&&navigator.clipboard.writeText&&navigator.clipboard.writeText(text).catch(function(){});var old=btn.textContent;btn.textContent="Copi\xE9 !",setTimeout(function(){btn.textContent=old},1200)}))})}bindCopyButtons();function initDiffDemo(){renderCode(document.getElementById("diffCode"),`export function total(items) {
+  return items
+    .filter(i => i.active)
+    .reduce((a, i) => a + i.price, 0);
+}`,"js",{diff:{2:"del",3:"add",4:"add"}})}function initHlDemo(){renderCode(document.getElementById("hlCode"),`export const config = {
+  apiUrl: 'https://api.alpha-korner.com',
+  timeout: 5000,
+  retries: 3,
+};`,"js",{hlLines:[2],hlWords:["apiUrl"]})}function initTermDemo(){var term=document.getElementById("termCode");term.textContent=`$ npm run build
+> alpha-korner@1.0.0 build
+> vite build
+
+vite v5.4.0 building for production...
+\u2713 214 modules transformed.
+dist/index.html                  0.46 kB
+dist/assets/index-4f9c1a2b.js  142.30 kB
+\u2713 built in 3.21s`,bindCopyButtons()}function initSelDemo(){var selCode=`function debounce(fn, wait) {
+  let t;
+  return (...args) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...args), wait);
+  };
+}`;renderCode(document.getElementById("selCode"),selCode,"js",{});var selCountEl=document.getElementById("selCount");document.getElementById("selCode").addEventListener("click",function(e){var line=e.target.closest(".reui-cb-line");line&&(line.classList.toggle("selected"),selCountEl.textContent=document.getElementById("selCode").querySelectorAll(".selected").length)})}function initSearchDemo(){var searchCode=`function parseQuery(input) {
+  const params = new URLSearchParams(input);
+  const result = {};
+  for (const [key, value] of params) {
+    result[key] = value;
+  }
+  return result;
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-code-block-p8.txt

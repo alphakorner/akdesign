@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Albums photo empilés — PARTIE 1/2
+# AK DESIGN — COMPOSANT Albums photo empilés — PARTIE 1/3
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-photo-albums-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,29 +21,5 @@ Je veux un composant de galerie d'albums autonome (HTML/CSS/JS vanilla, sans dé
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Photo Albums — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1200px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:32px 20px;min-height:520px;display:flex;align-items:center;justify-content:center}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-scene{width:100%;max-width:460px}.usl-grid-collections{display:grid;grid-template-columns:1fr 1fr;gap:44px 24px}.usl-collection{display:flex;flex-direction:column;align-items:center;cursor:pointer;background:none;border:none;font:inherit;color:inherit}.usl-stack-wrap{position:relative;width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;margin-bottom:12px}.usl-stack-photo{position:absolute;width:56%;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:var(--muted);box-shadow:0 8px 20px #0000001f;transition:transform .35s cubic-bezier(.22,1,.36,1)}.usl-stack-photo .usl-ph{width:100%;height:100%;display:block}.usl-collection:hover .usl-stack-photo{transform:translateY(-6px) scale(1.04) rotate(var(--r))}.usl-collection-title{font-size:15px;font-weight:600;letter-spacing:-.01em;text-align:center}.usl-expanded-album{display:none;flex-direction:column;width:100%}.usl-expanded-album.is-open{display:flex}.usl-grid-collections.is-hidden{display:none}.usl-back-round{all:unset;display:flex;width:48px;height:48px;align-items:center;justify-content:center;border-radius:999px;background:var(--muted);cursor:pointer;margin-bottom:18px}.usl-back-round svg{width:22px;height:22px}.usl-back-round:active{transform:scale(.96)}.usl-album-title{font-size:26px;font-weight:500;letter-spacing:-.02em;margin:0 0 18px}.usl-photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-height:420px;overflow-y:auto}.usl-photo-grid .usl-photo-tile{aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:var(--muted);opacity:0;transform:scale(.94);animation:usl-photo-in .4s cubic-bezier(.22,1,.36,1) forwards}.usl-photo-grid .usl-photo-tile .usl-ph{width:100%;height:100%;display:block}@keyframes usl-photo-in{to{opacity:1;transform:scale(1)}}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Photo Albums</h1>
-<p>Port HTML/CSS/JS autonome de <code>photo-albums.tsx</code> — piles d'albums inclinées qui s'ouvrent en transition fluide vers une grille de photos.</p>
-</div>
-<div class="reui-section">
-<h2>Démo</h2>
-<p class="reui-section-desc">Cliquez une pile d'albums pour l'ouvrir en grille ; flèche retour pour revenir.</p>
-<div class="reui-panel">
-<div class="usl-scene">
-<div class="usl-grid-collections" id="usl-collections"></div>
-<div class="usl-expanded-album" id="usl-expanded-album">
-<button type="button" class="usl-back-round" id="usl-back">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-</button>
-<h2 class="usl-album-title" id="usl-album-title"></h2>
-<div class="usl-photo-grid" id="usl-photo-grid"></div>
-</div>
-</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-photo-albums-p2.txt

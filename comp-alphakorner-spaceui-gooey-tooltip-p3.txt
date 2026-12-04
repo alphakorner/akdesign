@@ -1,0 +1,38 @@
+# AK DESIGN — COMPOSANT Infobulle gooey — PARTIE 3/4 (suite directe de comp-alphakorner-spaceui-gooey-tooltip-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-gooey-tooltip-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+x;position:relative}.su-gt-zone{position:relative;width:280px;height:220px;display:flex;align-items:center;justify-content:center}.su-gt-btn{position:relative;z-index:10;height:44px;padding:0 26px;border-radius:999px;border:0;background:var(--foreground);color:var(--background);font-weight:600;font-size:14px;cursor:pointer;transition:transform .15s}.su-gt-btn:active{transform:scale(.92)}.su-gt-btn:hover{transform:scale(.97)}.su-gt-bubble{position:absolute;left:50%;top:50%;z-index:5;transform:translate(-50%,-50%) translateY(-70px) scale(.5);background:var(--foreground);color:var(--background);padding:10px 18px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .2s}.su-gt-bubble.show{opacity:1}.su-gt-dot{position:absolute;left:50%;top:50%;z-index:4;width:26px;height:26px;border-radius:999px;background:var(--foreground);transform:translate(-50%,-50%) scale(0);opacity:0;transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .2s;pointer-events:none}.su-gt-dot.show{opacity:1}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Infobulle gooey</h1>
+<p>Port HTML/CSS/JS autonome de <code>su/gooey-tooltip.tsx</code> — bouton, point de liaison et infobulle fusionnés par un filtre SVG (flou + contraste), l'infobulle suivant le curseur au survol.</p>
+</div>
+<div class="reui-section">
+<h2>Infobulle gooey</h2>
+<p class="reui-section-desc">Port de <code>su/gooey-tooltip.tsx</code> — un filtre SVG (flou + contraste) fusionne le bouton, une bulle-liaison et l'infobulle qui suit le curseur, pour un effet organique de fusion/séparation.</p>
+<div class="reui-controls">
+<div class="reui-control"><label>Texte bouton</label><input type="text" id="gt-label" value="Survolez-moi" style="width:160px;"></div>
+<div class="reui-control"><label>Texte infobulle</label><input type="text" id="gt-tooltip" value="Infobulle gooey !" style="width:160px;"></div>
+</div>
+<div class="reui-panel">
+<div class="su-gt-stage">
+<svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+<filter id="su-gt-filter" x="-50%" y="-50%" width="200%" height="200%">
+<feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="blur"/>
+<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 21 -8" result="gooey"/>
+<feBlend in="SourceGraphic" in2="gooey"/>
+</filter>
+</svg>
+<div class="su-gt-zone" id="gt-zone" style="filter:url(#su-gt-filter);">
+<button class="su-gt-btn" id="gt-btn" type="button">Survolez-moi</button>
+<div class="su-gt-dot" id="gt-dot"></div>
+<div class="su-gt-bubble" id="gt-bubble">Infobulle gooey !</div>
+</div>
+</div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-gooey-tooltip-p4.txt

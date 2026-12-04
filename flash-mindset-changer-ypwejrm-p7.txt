@@ -1,119 +1,38 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 7/15 (suite directe de flash-mindset-changer-ypwejrm-p6.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 7/34 (suite directe de flash-mindset-changer-ypwejrm-p6.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                        onClick();
-                        setTimeout(() => {
-                            setSwiped(false);
-                            button.style.setProperty("--swiped", "0");
-                            button.style.setProperty("--swiped-blur", "0");
-                            swipeBtn.style.transform = `translateX(0)`;
-                            swipeBtn.style.transition = ''; 
-                        }, 3000);
-                    } else {
-                        swipeBtn.style.transition = 'transform 0.3s ease';
-                        swipeBtn.style.transform = `translateX(0)`;
-                        button.style.setProperty("--swiped-blur", "0");
-                        setTimeout(() => { if (swipeBtnRef.current) swipeBtnRef.current.style.transition = ''; }, 300);
-                    }
-                };
-                window.addEventListener('mousemove', handleMouseMove);
-                window.addEventListener('mouseup', handleUp);
-                window.addEventListener('touchmove', handleTouchMove);
-                window.addEventListener('touchend', handleUp);
-                return () => {
-                    window.removeEventListener('mousemove', handleMouseMove);
-                    window.removeEventListener('mouseup', handleUp);
-                    window.removeEventListener('touchmove', handleTouchMove);
-                    window.removeEventListener('touchend', handleUp);
-                };
-            }, [isDragging, onClick]);
-
-            const handleDown = (clientX) => {
-                if (swiped) return;
-                setIsDragging(true);
-                dragStartX.current = clientX;
-                if (swipeBtnRef.current) swipeBtnRef.current.style.transition = 'none';
-            };
-
-            return (
-                <div className="w-full">
-                    <div className="slide-btn-container">
-                        <button ref={buttonRef} className="slide-btn" data-label={initialLabel} data-success={successLabel}>
-                            <div className="inner">
-                                <span ref={swipeBtnRef} className="knob" onMouseDown={(e) => handleDown(e.clientX)} onTouchStart={(e) => handleDown(e.touches[0].clientX)}>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6L15 12L9 18"></path></svg>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: '-8px' }}><path d="M9 6L15 12L9 18"></path></svg>
-                                </span>
-                            </div>
-                        </button>
-                    </div>
-                </div>
-            );
-        };
-
-        const OrderButton = ({ onClick, disabled }) => {
-            const [animate, setAnimate] = useState(false);
-            const handleClick = () => { if (!animate && !disabled) { setAnimate(true); onClick(); setTimeout(() => { setAnimate(false); }, 10000); } };
-            return (
-                <div className="flex justify-center w-full">
-                    <button className={`order-btn ${animate ? 'animate' : ''}`} onClick={handleClick} disabled={disabled}>
-                        <span className="default">Complete Order</span>
-                        <span className="success">Order Placed <svg viewBox="0 0 12 10"><polyline points="1.5 6 4.5 9 10.5 1"></polyline></svg></span>
-                        <div className="box"></div>
-                        <div className="truck"><div className="back"></div><div className="front"><div className="window"></div></div><div className="light top"></div><div className="light bottom"></div></div>
-                        <div className="lines"></div>
-                    </button>
-                </div>
-            );
-        };
-        // ... [End of button components]
-
-        const HighlightedText = ({ text, highlight }) => {
-            if (!highlight || highlight.trim().length < 2) return <>{text}</>;
-            const parts = text.split(new RegExp(`(${highlight})`, 'gi'));
-            return <span>{parts.map((part, i) => part.toLowerCase() === highlight.toLowerCase() ? <span key={i} className="bg-yellow-200 dark:bg-yellow-600 dark:text-white text-gray-900 rounded px-0.5">{part}</span> : part)}</span>;
-        };
-
-        const ProductCard = ({ product, onProductSelect, onToggleWishlist, wishlist, onQuickView, highlight }) => {
-            const isInWishlist = wishlist.some(item => item.id === product.id);
-            // Defaulting imageUrl to placeholder if missing
-            const imgUrl = product.imageUrl || 'https://via.placeholder.com/300?text=No+Image';
             
-            return (
-                <div className="bg-white dark:bg-gray-800 group text-left relative flex flex-col h-full rounded-lg transition-colors duration-200">
-                    <div className="relative bg-gray-100 dark:bg-gray-700 p-4 rounded-lg flex items-center justify-center aspect-square overflow-hidden mb-4 group transition-colors duration-200">
-                        <button onClick={() => onProductSelect(product)} className="w-full h-full flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-orange-500 rounded-lg transition-transform duration-300 group-hover:scale-105" aria-label={`View details for ${product.name}`}><img src={imgUrl} alt="" className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal" /></button>
-                        <button onClick={(e) => { e.stopPropagation(); onToggleWishlist(product); }} aria-label={isInWishlist ? "Remove from wishlist" : "Add to wishlist"} className="absolute top-3 right-3 bg-white dark:bg-gray-800 w-8 h-8 rounded-full flex items-center justify-center z-10 shadow-sm hover:shadow-md transition-shadow focus:outline-none focus:ring-2 focus:ring-orange-500"><HeartIcon c="w-4 h-4" f={isInWishlist} /></button>
-                        {onQuickView && (<div className="absolute inset-0 bg-black/5 dark:bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"><button onClick={(e) => { e.stopPropagation(); onQuickView(product); }} className="pointer-events-auto bg-white dark:bg-gray-800 text-gray-900 dark:text-white px-4 py-2 rounded-full shadow-lg font-medium text-sm flex items-center gap-2 hover:bg-orange-600 hover:text-white dark:hover:bg-orange-600 transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300 border border-transparent dark:border-gray-700"><SearchIcon c="w-4 h-4" /> Quick View</button></div>)}
-                    </div>
-                    <div>
-                        <button onClick={() => onProductSelect(product)} className="text-left w-full focus:outline-none focus:underline hover:text-orange-600 dark:hover:text-orange-500 transition-colors"><h3 className="text-gray-800 dark:text-white font-medium text-base truncate"><HighlightedText text={product.name} highlight={highlight} /></h3></button>
-                        <div className="flex items-center mt-2" aria-label={`Rating: ${product.rating} out of 5 stars`}>{[...Array(5)].map((_, i) => <React.Fragment key={i}><StarIcon c="w-4 h-4" f={i < Math.round(product.rating)} /></React.Fragment>)}<span className="text-gray-500 dark:text-gray-400 text-sm ml-2">({product.rating})</span></div>
-                        <p className="text-lg font-bold text-gray-900 dark:text-white mt-2">₹{product.price.toLocaleString('en-IN')}</p>
-                        {highlight && <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 line-clamp-2"><HighlightedText text={product.description} highlight={highlight} /></p>}
-                    </div>
-                </div>
-            );
+            let browser = "Unknown Browser";
+            if (ua.indexOf("Chrome") > -1 && ua.indexOf("Safari") > -1 && ua.indexOf("Edg") === -1) browser = "Chrome";
+            else if (ua.indexOf("Firefox") > -1) browser = "Firefox";
+            else if (ua.indexOf("Safari") > -1 && ua.indexOf("Chrome") === -1) browser = "Safari";
+            else if (ua.indexOf("Edg") > -1) browser = "Edge";
+
+            const now = new Date();
+            const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+            const date = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+
+            return { os, browser, lastSeen: `${date} at ${time}` };
         };
 
-        const NavLink = ({ page, children, onNavigate, setDrawerOpen }) => (
-            <button onClick={() => { onNavigate(page); setDrawerOpen(false); }} className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white py-2">{children}</button>
-        );
-
-        const Header = ({ onNavigate, cartItemsCount, user, onSignOut, toggleTheme, isDarkMode }) => {
-            const [isProfileOpen, setIsProfileOpen] = useState(false);
-            const [isDrawerOpen, setDrawerOpen] = useState(false);
-            const profileRef = useRef(null);
-
-            useEffect(() => {
-                const handleClickOutside = (event) => { if (profileRef.current && !profileRef.current.contains(event.target)) setIsProfileOpen(false); };
-                document.addEventListener('mousedown', handleClickOutside);
-                return () => document.removeEventListener('mousedown', handleClickOutside);
-            }, []);
-
-            const handleDropdownClick = (page) => { onNavigate(page); setIsProfileOpen(false); };
-
-            return (
+        // --- CONSTANTS ---
+        // We will use this to Seed your database if it's empty
+        const MOCK_PRODUCTS_SEED = [
+          { id: '1', name: 'Apple AirPods Pro 2nd gen', description: 'Apple AirPods Pro (2nd gen) with M...', longDescription: 'Apple AirPods Pro (2nd Gen) with MagSafe Case (USB-C) provide excellent sound, active noise cancellation, and a comfortable fit. The USB-C case ensures quick charging, and they pair seamlessly with Apple devices for an effortless audio experience.', price: 24900, originalPrice: 29900, rating: 4.5, imageUrl: 'https://m.media-amazon.com/images/I/61sRKTAfrhL._SX569_.jpg',
+           gallery: ['https://m.media-amazon.com/images/I/51emillNpWL._SX569_.jpg', 'https://m.media-amazon.com/images/I/5121OBX4JIL._SX569_.jpg', 'https://m.media-amazon.com/images/I/51aHwMRyg7L._SX569_.jpg'], specs: { brand: 'Generic', color: 'Multi', category: 'Earphone' },
+           reviews: [
+             { id: 1, userName: "John Doe", rating: 5, comment: "Amazing sound quality and noise cancellation!", date: "2023-10-15" }
+           ]
+          },
+          { id: '2', name: 'Canon EOS R5', description: 'The Canon EOS R5 is a game-chan...', longDescription: 'The Canon EOS R5 is a game-changing full-frame mirrorless camera, boasting a 45MP CMOS sensor, 8K video recording, and advanced Dual Pixel CMOS AF II.', price: 335990, rating: 4.8, imageUrl: 'https://m.media-amazon.com/images/I/51VJY3OFEBL._SX300_SY300_QL70_FMwebp_.jpg', 
+           gallery: ['https://m.media-amazon.com/images/I/51VJY3OFEBL._SX300_SY300_QL70_FMwebp_.jpg', 'https://m.media-amazon.com/images/I/71fESxcNJLL._SX450_.jpg' , 'https://m.media-amazon.com/images/I/61d3xeLiwxL._SX679_.jpg' , 'https://m.media-amazon.com/images/I/71WyvqHG27L._SX679_.jpg'], specs: { brand: 'Canon', color: 'Black', category: 'Camera' },
+           reviews: []
+          },
+          { id: '3', name: 'PlayStation 5', description: 'The PlayStation 5 takes gaming to t...', longDescription: 'Experience lightning-fast loading with an ultra-high-speed SSD, deeper immersion with support for haptic feedback, adaptive triggers, and 3D Audio.', price: 54990, rating: 4.9, imageUrl: 'https://quickcart.greatstack.in/_next/static/media/header_playstation_image.f40d654c.png', 
+           gallery: ['https://m.media-amazon.com/images/I/719sr21VHxL._SX679_.jpg','https://m.media-amazon.com/images/I/71-UWlkOzxL._SX679_.jpg','https://m.media-amazon.com/images/I/71YxOBqn+ZL._SX679_.jpg'], specs: { brand: 'Sony', color: 'White', category: 'Gaming' },
+           reviews: []
+          },
+          { id: '4', name: 'Samsung Galaxy S23', description: 'The Samsung Galaxy S23 offers an...', longDescription: 'The Samsung Galaxy S23 features a stunning Dynamic AMOLED 2X display and a pro-grade camera system to capture life\'s moments in breathtaking detail.', price: 74999, rating: 4.6, imageUrl: 'https://m.media-amazon.com/images/I/71RnJXDexML._SX569_.jpg', 
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p8.txt

@@ -1,0 +1,47 @@
+# AK DESIGN — COMPOSANT Carrousel gooey liquide — PARTIE 3/5 (suite directe de comp-alphakorner-spaceui-liquid-gooey-carousel-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-liquid-gooey-carousel-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+t-shadow:0 1px 3px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.su-lgc-info{position:absolute;left:5%;bottom:16px;pointer-events:none}.su-lgc-info .idx{font-size:11px;color:var(--muted-foreground);font-variant-numeric:tabular-nums;letter-spacing:.05em}.su-lgc-info .ttl{font-size:22px;font-weight:600;letter-spacing:-.01em;margin-top:2px}.su-lgc-nav{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}.su-lgc-nav button{width:32px;height:32px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--foreground);cursor:pointer;display:flex;align-items:center;justify-content:center}.su-lgc-nav button:hover{background:var(--muted)}.su-lgc-nav svg{width:16px;height:16px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Liquid Gooey Carousel</h1>
+<p>Port HTML/CSS/JS autonome d'un carrousel 3D avec fusion « gooey » entre cartes voisines (approximation Canvas/CSS d'un shader WebGL2) — glisser, molette ou flèches clavier pour naviguer.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Les cartes proches fusionnent visuellement via un filtre SVG gooey (flou + contraste) appliqué à une couche de fond, tandis que le contenu net reste au premier plan.</p>
+<div class="reui-controls">
+<div class="reui-control"><label>Espacement</label>
+<input type="range" id="lgc-spacing" min="120" max="260" value="190">
+</div>
+<div class="reui-control"><label>Arc (courbure)</label>
+<input type="range" id="lgc-arc" min="0" max="60" value="26">
+</div>
+<label class="reui-control chk"><input type="checkbox" id="lgc-threads" checked> Fils gooey</label>
+<label class="reui-control chk"><input type="checkbox" id="lgc-glass" checked> Reflet verre</label>
+</div>
+<div class="reui-panel" style="padding:0;overflow:hidden;">
+<div class="su-lgc" id="lgc" tabindex="0" role="listbox" aria-label="Carrousel gooey">
+<svg width="0" height="0" style="position:absolute;">
+<filter id="su-lgc-goo" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur"/>
+<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -11" result="goo"/>
+</filter>
+</svg>
+<div class="su-lgc-stage">
+<div class="su-lgc-blob-layer" id="lgc-blobs"></div>
+<div class="su-lgc-fg-layer" id="lgc-cards"></div>
+</div>
+<div class="su-lgc-info"><div class="idx" id="lgc-idx">01</div><div class="ttl" id="lgc-title"></div></div>
+<div class="su-lgc-nav">
+<button type="button" id="lgc-prev" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button type="button" id="lgc-next" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+</div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-liquid-gooey-carousel-p4.txt

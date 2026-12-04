@@ -1,0 +1,50 @@
+# AK DESIGN — COMPOSANT Curve Drawer — PARTIE 3/4 (suite directe de comp-alphakorner-uselayouts-curve-drawer-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-curve-drawer-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+ht:32px;border-radius:8px;border:none;background:transparent;color:var(--muted-foreground);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}.usl-cd-close:hover{background:var(--muted)}.usl-cd-body{padding:16px;font-size:13px;color:var(--muted-foreground);line-height:1.7}.usl-cd-nav{display:flex;flex-direction:column;gap:2px;padding:8px}.usl-cd-nav span{padding:9px 12px;border-radius:8px;font-size:13px;color:var(--foreground)}.usl-cd-nav span:hover{background:var(--muted)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Curve Drawer</h1>
+<p>Tiroirs latéraux dont le bord intérieur commence en renflement et se transforme en ligne droite quand le panneau se stabilise.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Le panneau glisse depuis le bord en 800ms. Le tracé SVG de son bord intérieur passe d'une courbe bombée (renflement quadratique) à une ligne droite à mesure que le tiroir se stabilise.</p>
+<div class="reui-panel">
+<div class="usl-demo">
+<button class="usl-btn usl-btn-outline" id="usl-open-left" type="button">Ouvrir à gauche</button>
+<button class="usl-btn usl-btn-primary" id="usl-open-right" type="button">Ouvrir à droite</button>
+</div>
+</div>
+</div>
+</div>
+<div class="usl-overlay" id="usl-overlay"></div>
+<div class="usl-cd-panel" data-side="left" id="usl-cd-left">
+<div class="usl-cd-inner">
+<div class="usl-cd-head">
+<div><h3>Menu</h3><p>Le bord intérieur démarre bombé, puis se stabilise.</p></div>
+<button class="usl-cd-close" data-close aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
+<nav class="usl-cd-nav">
+<span>Aperçu</span><span>Projets</span><span>Archives</span><span>Paramètres</span>
+</nav>
+</div>
+<svg class="usl-cd-curve" id="usl-curve-left" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="usl-curve-left-path" d=""/></svg>
+</div>
+<div class="usl-cd-panel" data-side="right" id="usl-cd-right">
+<div class="usl-cd-inner">
+<div class="usl-cd-head">
+<div><h3>Notes</h3><p>La même courbe, en miroir sur le bord intérieur gauche.</p></div>
+<button class="usl-cd-close" data-close aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
+<div class="usl-cd-body">
+<p>Le panneau glisse en 800ms. Le bord SVG passe d'un renflement quadratique à une arête droite.</p>
+<p>Le glissement tactile ne concerne que la poignée, la feuille ne se ferme donc pas lors du défilement.</p>
+</div>
+</div>
+<svg class="usl-cd-curve" id="usl-curve-right" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="usl-curve-right-path" d=""/></svg>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-curve-drawer-p4.txt

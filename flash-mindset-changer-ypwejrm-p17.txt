@@ -1,0 +1,49 @@
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 17/34 (suite directe de flash-mindset-changer-ypwejrm-p16.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p18.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+                        <p className="text-lg font-bold text-gray-900 dark:text-white mt-2">₹{product.price.toLocaleString('en-IN')}</p>
+                        {highlight && <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 line-clamp-2"><HighlightedText text={product.description} highlight={highlight} /></p>}
+                    </div>
+                </div>
+            );
+        };
+
+        const NavLink = ({ page, children, onNavigate, setDrawerOpen }) => (
+            <button onClick={() => { onNavigate(page); setDrawerOpen(false); }} className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white py-2">{children}</button>
+        );
+
+        const Header = ({ onNavigate, cartItemsCount, user, onSignOut, toggleTheme, isDarkMode }) => {
+            const [isProfileOpen, setIsProfileOpen] = useState(false);
+            const [isDrawerOpen, setDrawerOpen] = useState(false);
+            const profileRef = useRef(null);
+
+            useEffect(() => {
+                const handleClickOutside = (event) => { if (profileRef.current && !profileRef.current.contains(event.target)) setIsProfileOpen(false); };
+                document.addEventListener('mousedown', handleClickOutside);
+                return () => document.removeEventListener('mousedown', handleClickOutside);
+            }, []);
+
+            const handleDropdownClick = (page) => { onNavigate(page); setIsProfileOpen(false); };
+
+            return (
+                <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-40 transition-colors duration-200">
+                    <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex items-center justify-between h-20">
+                            <button onClick={() => onNavigate('home')} className="flex-shrink-0" aria-label="Go to Home"><img src="https://quickcart.greatstack.in/_next/static/media/logo.83ad3901.svg" alt="QuickCart Logo" className="w-32" /></button>
+                            <nav className="hidden md:flex items-center space-x-8" aria-label="Main Navigation">
+                                <NavLink page="home" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Home</NavLink>
+                                <NavLink page="shop" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Shop</NavLink>
+                                <NavLink page="about" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>About Us</NavLink>
+                                <NavLink page="contact" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Contact</NavLink>
+                            </nav>
+                            <div className="flex items-center space-x-4">
+                                <button onClick={toggleTheme} className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white" aria-label="Toggle Dark Mode">{isDarkMode ? <SunIcon /> : <MoonIcon />}</button>
+                                <button onClick={() => onNavigate('search')} className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white" aria-label="Search"><SearchIcon /></button>
+                                {user ? (
+                                    <div className="relative" ref={profileRef}>
+                                        <button onClick={() => setIsProfileOpen(p => !p)} aria-expanded={isProfileOpen} aria-haspopup="true" className="flex items-center gap-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"><AccountIcon /><span className="hidden sm:block">Account</span></button>
+                                        {isProfileOpen && (
+                                            <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-gray-800 rounded-lg shadow-xl z-50 border border-gray-100 dark:border-gray-700" role="menu">
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p18.txt

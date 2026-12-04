@@ -1,0 +1,36 @@
+# AK DESIGN — COMPOSANT 3D Book — PARTIE 3/3 (suite directe de comp-alphakorner-uselayouts-3d-book-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+ckface-visibility:hidden}.usl-book-hint{margin-top:16px;font-size:11.5px;color:var(--muted-foreground);text-align:center}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>3D Book</h1>
+<p>Port HTML/CSS/JS autonome de <code>3d-book.tsx</code> — composant livre 3D interactif avec animation de tournage de pages piloté par la position du curseur.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Déplacez le curseur (ou le doigt) sur le livre : plus vous êtes à gauche, plus il s'ouvre.</p>
+<div class="reui-panel" style="flex-direction:column;align-items:center;">
+<div class="usl-book-outer">
+<div class="usl-book" id="book-root">
+<div class="usl-book-back"></div>
+<div id="book-pages"></div>
+<div class="usl-book-cover" id="book-cover">
+<div class="usl-book-top"></div>
+<div class="usl-book-spine"><div></div><div></div></div>
+<div class="usl-book-title">Cahier</div>
+<div class="usl-book-backlabel">Alpha Korner</div>
+<div class="usl-book-cover-shadow"></div>
+</div>
+</div>
+</div>
+<div class="usl-book-hint">Glisser gauche → ouvre, glisser droite / relâcher → referme.</div>
+</div>
+</div>
+</div><script>(function(){"use strict";for(var book=document.getElementById("book-root"),cover=document.getElementById("book-cover"),pagesWrap=document.getElementById("book-pages"),totalPages=15,progress=0,dragging=!1,pageEls=[],i=1;i<=totalPages;i++){var rotationAngle=(i+1)*10,page=document.createElement("div");page.className="usl-book-page",page.style.zIndex=String(50+i),page.dataset.rot=rotationAngle,pagesWrap.appendChild(page),pageEls.push(page)}function lerp(a,b,t){return a+(b-a)*t}function applyProgress(p){progress=p,pageEls.forEach(function(page2){var angle=parseFloat(page2.dataset.rot);page2.style.transform="rotateY("+-angle*progress+"deg)"}),cover.style.transform="rotateY("+-165*progress+"deg)"}function handleMove(e){var rect=book.getBoundingClientRect(),clientX=e.clientX!==void 0?e.clientX:e.touches&&e.touches[0]?e.touches[0].clientX:rect.left+rect.width/2,bookCenterX=rect.left+rect.width/2,distanceFromCenter=(clientX-bookCenterX)/(rect.width/2),target=lerp(1,0,(distanceFromCenter+1)/2);applyProgress(Math.max(0,Math.min(1,target)))}book.addEventListener("pointerdown",function(e){dragging=!0,handleMove(e);try{book.setPointerCapture(e.pointerId)}catch{}}),book.addEventListener("pointermove",function(e){handleMove(e)}),book.addEventListener("pointerup",function(){dragging=!1,applyProgress(0)}),book.addEventListener("pointerleave",function(){dragging||applyProgress(0)}),applyProgress(0)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

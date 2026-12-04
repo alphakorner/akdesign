@@ -1,282 +1,33 @@
-# AK DESIGN — COMPOSANT Fond à points lumineux — PARTIE 3/4 (suite directe de comp-aceternity-dotted-glow-background-demo-p2.txt)
+# AK DESIGN — COMPOSANT Fond à points lumineux — PARTIE 3/8 (suite directe de comp-aceternity-dotted-glow-background-demo-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-dotted-glow-background-demo-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-        nextGlow = varGlow || darkGlowColor || nextGlow;
-      } else {
-        const varDot = resolveCssVariable(container, colorLightVar);
-        const varGlow = resolveCssVariable(container, glowColorLightVar);
-        nextColor = varDot || nextColor;
-        nextGlow = varGlow || nextGlow;
-      }
-
-      setResolvedColor(nextColor);
-      setResolvedGlowColor(nextGlow);
-    };
-
-    compute();
-
-    const mql = window.matchMedia
-      ? window.matchMedia("(prefers-color-scheme: dark)")
-      : null;
-    const handleMql = () => compute();
-    mql?.addEventListener?.("change", handleMql);
-
-    const mo = new MutationObserver(() => compute());
-    mo.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class", "style"],
-    });
-
-    return () => {
-      mql?.removeEventListener?.("change", handleMql);
-      mo.disconnect();
-    };
-  }, [
-    color,
-    darkColor,
-    glowColor,
-    darkGlowColor,
-    colorLightVar,
-    colorDarkVar,
-    glowColorLightVar,
-    glowColorDarkVar,
-  ]);
-
-  useEffect(() => {
-    const el = canvasRef.current;
-    const container = containerRef.current;
-    if (!el || !container) return;
-
-    const ctx = el.getContext("2d");
-    if (!ctx) return;
-
-    let raf = 0;
-    let stopped = false;
-    let isVisible = true;
-
-    const dpr = Math.min(Math.max(1, window.devicePixelRatio || 1), 2);
-
-    const resize = () => {
-      const { width, height } = container.getBoundingClientRect();
-      el.width = Math.max(1, Math.floor(width * dpr));
-      el.height = Math.max(1, Math.floor(height * dpr));
-      el.style.width = `${Math.floor(width)}px`;
-      el.style.height = `${Math.floor(height)}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    const ro = new ResizeObserver(resize);
-    ro.observe(container);
-    resize();
-
-    // Precompute dot metadata for a medium-sized grid and regenerate on resize
-    let dots: { x: number; y: number; phase: number; speed: number }[] = [];
-
-    const regenDots = () => {
-      dots = [];
-      const { width, height } = container.getBoundingClientRect();
-      const cols = Math.ceil(width / gap) + 2;
-      const rows = Math.ceil(height / gap) + 2;
-      const min = Math.min(speedMin, speedMax);
-      const max = Math.max(speedMin, speedMax);
-      for (let i = -1; i < cols; i++) {
-        for (let j = -1; j < rows; j++) {
-          const x = i * gap + (j % 2 === 0 ? 0 : gap * 0.5); // offset every other row
-          const y = j * gap;
-          // Randomize phase and speed slightly per dot
-          const phase = Math.random() * Math.PI * 2;
-          const span = Math.max(max - min, 0);
-          const speed = min + Math.random() * span; // configurable rad/s
-          dots.push({ x, y, phase, speed });
-        }
-      }
-    };
-
-    const regenThrottled = () => {
-      regenDots();
-    };
-
-    regenDots();
-
-    let last = performance.now();
-
-    const draw = (now: number) => {
-      if (stopped) return;
-      if (!isVisible) {
-        raf = requestAnimationFrame(draw);
-        return;
-      }
-      const dt = (now - last) / 1000; // seconds
-      last = now;
-      const { width, height } = container.getBoundingClientRect();
-
-      ctx.clearRect(0, 0, el.width, el.height);
-      ctx.globalAlpha = opacity;
-
-      // optional subtle background fade for depth (defaults to 0 = transparent)
-      if (backgroundOpacity > 0) {
-        const grad = ctx.createRadialGradient(
-          width * 0.5,
-          height * 0.4,
-          Math.min(width, height) * 0.1,
-          width * 0.5,
-          height * 0.5,
-          Math.max(width, height) * 0.7,
-        );
-        grad.addColorStop(0, "rgba(0,0,0,0)");
-        grad.addColorStop(
-          1,
-          `rgba(0,0,0,${Math.min(Math.max(backgroundOpacity, 0), 1)})`,
-        );
-        ctx.fillStyle = grad as unknown as CanvasGradient;
-        ctx.fillRect(0, 0, width, height);
-      }
-
-      // animate dots
-      ctx.save();
-      ctx.fillStyle = resolvedColor;
-
-      const time = (now / 1000) * Math.max(speedScale, 0);
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
-        // Linear triangle wave 0..1..0 for linear glow/dim
-        const mod = (time * d.speed + d.phase) % 2;
-        const lin = mod < 1 ? mod : 2 - mod; // 0..1..0
-        const a = 0.25 + 0.55 * lin; // 0.25..0.8 linearly
-
-        // draw glow when bright
-        if (a > 0.6) {
-          const glow = (a - 0.6) / 0.4; // 0..1
-          ctx.shadowColor = resolvedGlowColor;
-          ctx.shadowBlur = 6 * glow;
-        } else {
-          ctx.shadowColor = "transparent";
-          ctx.shadowBlur = 0;
-        }
-
-        ctx.globalAlpha = a * opacity;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-
-      raf = requestAnimationFrame(draw);
-    };
-
-    const handleResize = () => {
-      resize();
-      regenThrottled();
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-      },
-      { threshold: 0.1 },
-    );
-    observer.observe(container);
-
-    window.addEventListener("resize", handleResize);
-    raf = requestAnimationFrame(draw);
-
-    return () => {
-      stopped = true;
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", handleResize);
-      observer.disconnect();
-      ro.disconnect();
-    };
-  }, [
-    gap,
-    radius,
-    resolvedColor,
-    resolvedGlowColor,
-    opacity,
-    backgroundOpacity,
-    speedMin,
-    speedMax,
-    speedScale,
-  ]);
-
-  return (
-    <div
-      ref={containerRef}
-      className={className}
-      style={{ position: "absolute", inset: 0 }}
-    >
-      <canvas
-        ref={canvasRef}
-        style={{ display: "block", width: "100%", height: "100%" }}
-      />
-    </div>
-  );
+ 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z M4 9l16 0 M10 16l4 0 M12 14l0 4"),IconOutline:mk("IconOutline","M19 7c0 3.866 -3.134 7 -7 7c-3.866 0 -7 -3.134 -7 -7c0 -3.866 3.134 -7 7 -7c3.866 0 7 3.134 7 7z M5 20l14 0"),IconPlayerSkipForward:mk("IconPlayerSkipForward","M4 5v14l9 -7z M15 5v14l9 -7z"),IconPlayerTrackNext:mk("IconPlayerTrackNext","M4 5l7 7l-7 7z M14 5l7 7l-7 7z"),IconPlayerTrackPrev:mk("IconPlayerTrackPrev","M20 5l-7 7l7 7z M10 5l-7 7l7 7z"),IconSearch:mk("IconSearch","M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M21 21l-6 -6"),IconSignature:mk("IconSignature","M3 17c3.333 -3.333 5.833 -5 7.5 -5c2.5 0 2.5 4 4.5 4c1.5 0 3 -1.5 5.5 -4"),IconSquareRoundedX:mk("IconSquareRoundedX","M9 9l6 6 M15 9l-6 6 M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z"),IconTable:mk("IconTable","M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z M4 10l16 0 M10 10l0 10"),IconTableColumn:mk("IconTableColumn","M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z M10 4l0 16"),IconTerminal:mk("IconTerminal","M8 9l3 3l-3 3 M13 15l3 0 M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"),IconTerminal2:mk("IconTerminal2","M8 9l3 3l-3 3 M13 15l3 0 M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"),IconUpload:mk("IconUpload","M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2 M7 9l5 -5l5 5 M12 4l0 12"),IconVolume:mk("IconVolume","M15 8a5 5 0 0 1 0 8 M17.7 5a9 9 0 0 1 0 14 M6 15l-4 0l0 -6l4 0l5 -5l0 16l-5 -5"),IconVolume2:mk("IconVolume2","M15 8a5 5 0 0 1 0 8 M6 15l-4 0l0 -6l4 0l5 -5l0 16l-5 -5"),IconVolume3:mk("IconVolume3","M15 8a5 5 0 0 1 0 8 M17.7 5a9 9 0 0 1 0 14 M6 15l-4 0l0 -6l4 0l5 -5l0 16l-5 -5"),GoCopilot:mk("GoCopilot","M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0 -20z M8 12a4 4 0 1 1 8 0a4 4 0 0 1 -8 0z"),IconWorld:mk("IconWorld","M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M3.6 9l16.8 0 M3.6 15l16.8 0 M11.5 3a17 17 0 0 0 0 18 M12.5 3a17 17 0 0 1 0 18"),IconX:mk("IconX","M18 6l-12 12 M6 6l12 12"),Icon:mk("Icon","M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0")};window.TablerIcons=Icons})();
+</script><script id="akx-src" type="text/plain">
+const { useState, useEffect, useRef, useCallback, useMemo, useContext, createContext, Fragment, forwardRef, useId } = React;
+const { motion, AnimatePresence, useScroll, useTransform, useMotionValue, useSpring, useAnimation, useMotionTemplate, useVelocity, animate, stagger } = Motion;
+const {
+  IconArrowLeft, IconArrowRight, IconArrowNarrowLeft, IconArrowNarrowRight, IconBoxAlignRightFilled,
+  IconBrandGithub, IconBrandGoogle, IconBrandOnlyfans, IconBrandX, IconBrandYoutubeFilled,
+  IconBrightnessDown, IconBrightnessUp, IconCaretDownFilled, IconCaretLeftFilled, IconCaretRightFilled, IconCaretUpFilled,
+  IconChevronUp, IconClipboardCopy, IconCommand, IconExchange, IconFileBroken, IconHome,
+  IconLayoutNavbarCollapse, IconMicrophone, IconMoon, IconNewSection, IconOutline, IconPlayerSkipForward,
+  IconPlayerTrackNext, IconPlayerTrackPrev, IconSearch, IconSignature, IconSquareRoundedX, IconTable, IconTableColumn,
+  IconTerminal, IconTerminal2, IconUpload, IconVolume, IconVolume2, IconVolume3, IconWorld, IconX, GoCopilot
+} = window.TablerIcons;
+const IconContainer_Tabler = window.TablerIcons.IconContainer;
+const Icon_Tabler = window.TablerIcons.Icon;
+function Toaster(props) { return null; }
+function toast(msg) { try { console.log("[toast]", msg); } catch(e){} }
+toast.success = function(msg) { try { console.log("[toast:success]", msg); } catch(e){} };
+toast.error = function(msg) { try { console.log("[toast:error]", msg); } catch(e){} };
+function reactElementToJSXString(el) { return "<Component />"; }
+const LabelPrimitive = {
+  Root: forwardRef(function(props, ref) {
+    return React.createElement("label", Object.assign({ref: ref}, props));
+  })
 };
-
-
-
-function DottedGlowBackgroundDemo() {
-  return (
-    <div className="relative flex size-60 items-end justify-end overflow-hidden rounded-md rounded-tl-3xl rounded-br-3xl rounded-bl-3xl border border-transparent px-4 shadow ring-1 shadow-black/10 ring-black/5 md:size-100 dark:shadow-white/10 dark:ring-white/5">
-      <img
-        src="https://assets.aceternity.com/logos/calcom.png"
-        alt="Cal.com logo"
-        className="absolute inset-0 z-20 m-auto size-10 md:size-20 dark:invert dark:filter"
-      />
-      <div className="relative z-20 flex w-full justify-between px-2 py-3 backdrop-blur-[2px] md:px-4">
-        <p className="text-xs font-normal text-neutral-600 md:text-sm dark:text-neutral-400">
-          The modern call scheduling app
-        </p>
-        <p className="text-xs font-normal text-neutral-600 md:text-sm dark:text-neutral-400">
-          &rarr;
-        </p>
-      </div>
-      <DottedGlowBackground
-        className="pointer-events-none mask-radial-to-90% mask-radial-at-center"
-        opacity={1}
-        gap={10}
-        radius={1.6}
-        colorLightVar="--color-neutral-500"
-        glowColorLightVar="--color-neutral-600"
-        colorDarkVar="--color-neutral-500"
-        glowColorDarkVar="--color-sky-800"
-        backgroundOpacity={0}
-        speedMin={0.3}
-        speedMax={1.6}
-        speedScale={1}
-      />
-    </div>
-  );
-}
-
-const __DemoDefault__ = DottedGlowBackgroundDemo;
-
-
-const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
-const root = ReactDOM.createRoot(document.getElementById("root"));
-try {
-  root.render(React.createElement(RootComp));
-  setTimeout(function() {
-    var r = document.getElementById("root");
-    if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
-      var first = r.firstElementChild;
-      var cls = (first && first.className) || "";
-      var isFull = /min-h-screen|h-screen|w-screen|fixed|absolute/.test(String(cls));
-      if (!isFull) {
-        r.style.display = "flex";
-        r.style.alignItems = "center";
-        r.style.justifyContent = "center";
-        r.style.minHeight = "100vh";
-        r.style.padding = "2rem";
-      }
-    }
-  }, 50);
-} catch (e) {
-  document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
-  console.error(e);
-}
-</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
+LabelPrimitive.Root.displayName = "LabelPrimitive.Root";
+function ButtonsCard({ children, onClick }) {
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-dotted-glow-background-demo-p4.txt

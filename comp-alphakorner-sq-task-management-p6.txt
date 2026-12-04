@@ -1,8 +1,43 @@
-# AK DESIGN — COMPOSANT Task Management — PARTIE 6/6 (suite directe de comp-alphakorner-sq-task-management-p5.txt)
+# AK DESIGN — COMPOSANT Task Management — PARTIE 6/13 (suite directe de comp-alphakorner-sq-task-management-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-sq-task-management-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-),g.style.width=r.width+"px",g.style.left=x-drag.dx+"px",g.style.top=y-drag.dy+"px",document.body.appendChild(g),drag.ghost=g;var ph=document.createElement("div");if(ph.className="ph",ph.style.height=r.height+"px",c.parentNode.insertBefore(ph,c),drag.ph=ph,c.classList.add("src"),document.body.classList.add("dragging"),navigator.vibrate&&drag.touch)try{navigator.vibrate(10)}catch{}closeMenu()}function moveDrag(x,y){drag.ghost.style.left=x-drag.dx+"px",drag.ghost.style.top=y-drag.dy+"px",drag.lx=x,drag.ly=y;var el=document.elementFromPoint(x,y),col=el&&el.closest(".col");if(document.querySelectorAll(".col-in.over").forEach(function(c){c.classList.remove("over")}),!!col){col.firstChild.classList.add("over");for(var list=col.querySelector(".cards"),cards=[].slice.call(list.querySelectorAll(".card:not(.src)")),before=list.querySelector(".addt"),i=0;i<cards.length;i++){var r=cards[i].getBoundingClientRect();if(y<r.top+r.height/2){before=cards[i];break}}drag.ph.nextSibling!==before&&list.insertBefore(drag.ph,before),drag.list=list}}function autoScroll(){if(!(!drag||!drag.active)){var x=drag.lx,y=drag.ly;if(x!=null){var mr=mainEl.getBoundingClientRect(),e=48;x<mr.left+e?mainEl.scrollLeft-=12:x>mr.right-e&&(mainEl.scrollLeft+=12);var l=drag.list;if(l){var lr=l.getBoundingClientRect();y<lr.top+e&&y>lr.top-e?l.scrollTop-=10:y>lr.bottom-e&&y<lr.bottom+e&&(l.scrollTop+=10)}moveDrag(x,y)}requestAnimationFrame(autoScroll)}}addEventListener("pointermove",function(e){if(!(!drag||e.pointerId!==drag.pid)){if(drag.active)drag.touch&&!drag.loop&&(drag.loop=1,requestAnimationFrame(autoScroll));else{var d=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);if(drag.touch){d>8&&(clearTimeout(drag.timer),drag=null);return}if(d<5)return;startDrag(drag.x,drag.y),requestAnimationFrame(autoScroll)}e.preventDefault(),moveDrag(e.clientX,e.clientY)}}),addEventListener("touchmove",function(e){drag&&drag.active&&e.preventDefault()},{passive:!1});function endDrag(ok){if(drag){clearTimeout(drag.timer);var d=drag;if(drag=null,!!d.active){document.body.classList.remove("dragging"),d.ghost.remove(),document.querySelectorAll(".col-in.over").forEach(function(c){c.classList.remove("over")});var col=d.ph.closest(".col");if(ok&&col){for(var t=tasks.filter(function(x){return x.id===d.id})[0],nx=d.ph.nextElementSibling;nx&&nx.classList.contains("src");)nx=nx.nextElementSibling;if(tasks.splice(tasks.indexOf(t),1),t.status=col.getAttribute("data-st"),nx&&nx.classList.contains("card")){var bt=tasks.filter(function(x){return x.id===nx.getAttribute("data-id")})[0];tasks.splice(tasks.indexOf(bt),0,t)}else{var last=-1;tasks.forEach(function(x,i){x.status===t.status&&(last=i)}),tasks.splice(last+1,0,t)}}var sc=[].map.call(board.querySelectorAll(".cards"),function(l){return l.scrollTop});render(),[].forEach.call(board.querySelectorAll(".cards"),function(l,i){l.scrollTop=sc[i]})}}}addEventListener("pointerup",function(e){drag&&e.pointerId===drag.pid&&endDrag(!0)}),addEventListener("pointercancel",function(e){drag&&e.pointerId===drag.pid&&endDrag(!1)}),board.addEventListener("contextmenu",function(e){drag&&e.preventDefault()}),board.addEventListener("dragstart",function(e){e.preventDefault()}),document.querySelectorAll("i[data-i]").forEach(function(e){e.outerHTML=ic(e.getAttribute("data-i"),e.className)})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<div class="hrow">
+<div class="row" style="gap:8px;flex-shrink:0">
+<button class="btn b-sec bs g2" data-menu="pFilter"><i data-i="sliders"></i><span class="hs">Filter</span></button>
+<button class="btn b-sec bs g2" data-menu="mSort"><i data-i="lfilter"></i><span class="hs">Sort</span></button>
+<button class="btn b-sec bs g2" data-menu="pAuto"><i data-i="sparkle"></i><span class="hs">Automate</span><span class="xs" style="color:var(--purple);font-weight:500">Pro</span></button>
+</div>
+<div class="row" style="gap:8px;flex-shrink:0">
+<button class="btn b-out bs hl" style="gap:8px;font-weight:400" data-menu="pCal" id="dateBtn"><i data-i="cal"></i><span>Sep 7, 2024</span></button>
+<button class="btn b-out bs hl" style="gap:8px" data-menu="mIE">Import / Export<i data-i="chevdown"></i></button>
+<button class="btn b-def bs g2"><i data-i="plus"></i><span class="hs">Request task</span></button>
+</div>
+</div>
+</div>
+<main><div class="board" id="board"></div></main>
+</div>
+</div>
+<!-- Menus / popovers -->
+<div class="menu w56" id="mTeam" data-align="start">
+<button class="mi"><div class="row" style="gap:12px;width:100%"><span class="tlogo g-su">SU</span><span style="font-weight:600">Square UI</span><i data-i="check" style="margin-left:auto"></i></div></button>
+<button class="mi"><div class="row" style="gap:12px;width:100%"><span class="tlogo g-ci">CI</span><span>Circle</span></div></button>
+<button class="mi"><div class="row" style="gap:12px;width:100%"><span class="tlogo g-ln">LN</span><span>lndev-ui</span></div></button>
+<div class="msep"></div>
+<button class="mi"><i data-i="plus"></i><span>Add new team</span></button>
+</div>
+<div class="menu pop w72" id="pFilter" data-align="start"></div>
+<div class="menu w56" id="mSort" data-align="start"></div>
+<div class="menu pop w80" id="pAuto" data-align="start"></div>
+<div class="menu p0" id="pCal" data-align="end"></div>
+<div class="menu w56" id="mIE" data-align="end">
+<div class="ml"><i data-i="download" class="keep"></i>Export</div>
+<button class="mi"><i data-i="fjson"></i>Export as JSON</button>
+<button class="mi"><i data-i="fsheet"></i>Export as CSV</button>
+<button class="mi"><i data-i="ftext"></i>Export as Markdown</button>
+<div class="msep"></div>
+<div class="ml"><i data-i="upload" class="keep"></i>Import</div>
+<button class="mi"><i data-i="fjson"></i>Import from JSON</button>
+<button class="mi"><i data-i="fsheet"></i>Import from CSV</button>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-sq-task-management-p7.txt

@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Zone de dépôt de fichiers — PARTIE 1/2
+# AK DESIGN — COMPOSANT Zone de dépôt de fichiers — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-dropzone-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,38 +21,5 @@ Je veux un composant de zone de dépôt de fichiers autonome (HTML/CSS/JS vanill
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dropzone — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kib-dropzone{position:relative;width:100%;border:1.5px dashed var(--border);border-radius:12px;background:var(--background);padding:32px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;text-align:center}.kib-dropzone:hover{background:var(--muted)}.kib-dropzone.kib-drag-active{border-color:var(--ring);background:color-mix(in srgb,var(--ring) 6%,var(--background));box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 18%,transparent)}.kib-dropzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.kib-dropzone-icon{width:36px;height:36px;border-radius:10px;background:var(--muted);color:var(--muted-foreground);display:flex;align-items:center;justify-content:center;margin-bottom:8px}.kib-dropzone-icon svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;fill:none}.kib-dropzone-title{font-weight:600;font-size:13.5px;margin:0 0 2px}.kib-dropzone-sub{color:var(--muted-foreground);font-size:12px;margin:0}.kib-dropzone-caption{color:var(--muted-foreground);font-size:11.5px;margin-top:4px}.kib-file-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}.kib-file-row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--card)}.kib-file-icon{width:30px;height:30px;border-radius:8px;background:var(--muted);color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}.kib-file-icon svg{width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none}.kib-file-meta{flex:1;min-width:0}.kib-file-name{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kib-file-size{font-size:11px;color:var(--muted-foreground)}.kib-file-remove{border:none;background:transparent;color:var(--muted-foreground);cursor:pointer;width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.kib-file-remove:hover{background:color-mix(in srgb,var(--destructive) 12%,transparent);color:var(--destructive)}.kib-file-remove svg{width:12px;height:12px;stroke:currentColor;stroke-width:2.4;fill:none}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Dropzone</h1>
-<p>Port HTML/CSS/JS autonome de <code>dropzone/index.tsx</code> — zone de dépôt avec dragover/drop, sélecteur de fichier en repli, liste des fichiers déposés et suppression individuelle.</p>
-</div>
-<div class="reui-section">
-<h2>Zone de dépôt</h2>
-<div class="reui-panel">
-<div class="kib-dropzone" id="dz">
-<input type="file" id="dz-input" multiple>
-<div class="kib-dropzone-icon"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 12 4-4m-4 4-4-4M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/></svg></div>
-<p class="kib-dropzone-title" id="dz-title">Glissez vos fichiers ici</p>
-<p class="kib-dropzone-sub">ou cliquez pour parcourir</p>
-<p class="kib-dropzone-caption">Accepte images, PDF · jusqu'à 10 Mo par fichier</p>
-</div>
-<div class="kib-file-list" id="dz-list"></div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Fichier unique (avatar de profil)</h2>
-<div class="reui-panel" style="max-width:320px;">
-<div class="kib-dropzone" id="dz2">
-<input type="file" id="dz2-input" accept="image/*">
-<div class="kib-dropzone-icon"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 12 4-4m-4 4-4-4M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/></svg></div>
-<p class="kib-dropzone-title">Photo de profil</p>
-<p class="kib-dropzone-sub">Drag and drop ou cliquez pour remplacer</p>
-</div>
-<div class="kib-file-list" id="dz2-list"></div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-dropzone-p2.txt

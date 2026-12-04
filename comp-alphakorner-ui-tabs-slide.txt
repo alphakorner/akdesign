@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Onglets à indicateur glissant — PARTIE 1/2
+# AK DESIGN — COMPOSANT Onglets à indicateur glissant — PARTIE 1/3
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-ui-tabs-slide-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -22,34 +22,5 @@ Crée des onglets accessibles (role tablist/tab/tabpanel, roving tabindex, flèc
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onglets à indicateur glissant</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"><style>:root{--ak-tab-bg:#0a0a0b;--ak-tab-card:#111113;--ak-tab-line:#27272a;--ak-tab-text:#fafafa;--ak-tab-muted:#a1a1aa;--ak-tab-accent:#8b7cff;--ak-tab-pill:#232329;--ak-tab-ease:cubic-bezier(.65,0,.35,1);--ak-tab-out:cubic-bezier(.22,1,.36,1)}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;font-family:Geist,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ak-tab-text);background:radial-gradient(900px 500px at 50% -10%,rgba(139,124,255,.15),transparent 60%),var(--ak-tab-bg)}.ak-tab{width:min(540px,100%)}.ak-tab-list{position:relative;display:flex;gap:2px;padding:4px;border-radius:12px;background:#111113;border:1px solid var(--ak-tab-line);overflow-x:auto;scrollbar-width:none}.ak-tab-list::-webkit-scrollbar{display:none}.ak-tab-ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:8px;background:var(--ak-tab-pill);box-shadow:0 0 0 1px #ffffff0f inset,0 4px 14px -6px #000c;transition:transform .45s var(--ak-tab-ease),width .45s var(--ak-tab-ease)}.ak-tab-ind:after{content:"";position:absolute;left:22%;right:22%;bottom:-3px;height:2px;border-radius:2px;background:var(--ak-tab-accent);box-shadow:0 0 10px 1px var(--ak-tab-accent)}.ak-tab-btn{position:relative;z-index:1;flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--ak-tab-muted);font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:color .25s}.ak-tab-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ak-tab-btn:hover{color:#e4e4e7}.ak-tab-btn[aria-selected=true]{color:#fff}.ak-tab-btn:focus-visible{outline:2px solid var(--ak-tab-accent);outline-offset:-2px}.ak-tab-btn .n{font-size:11px;padding:1px 6px;border-radius:99px;background:#8b7cff2e;color:#c4bcff}.ak-tab-panels{margin-top:14px;border:1px solid var(--ak-tab-line);border-radius:16px;background:linear-gradient(180deg,#141417,var(--ak-tab-card));padding:22px;min-height:210px;box-shadow:0 30px 80px -30px #000c;overflow:hidden}.ak-tab-panel{animation:ak-tab-in .45s var(--ak-tab-out)}.ak-tab-panel[hidden]{display:none}.ak-tab-panel:focus-visible{outline:2px solid var(--ak-tab-accent);outline-offset:6px;border-radius:6px}.ak-tab-panel h2{margin:0 0 6px;font-size:17px;font-weight:600}.ak-tab-panel p{margin:0 0 16px;color:var(--ak-tab-muted);font-size:14px;line-height:1.55}.ak-tab-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ak-tab-stats div{padding:12px;border-radius:12px;background:#0c0c0e;border:1px solid var(--ak-tab-line)}.ak-tab-stats b{display:block;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.ak-tab-stats span{font-size:12px;color:var(--ak-tab-muted)}.ak-tab-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ak-tab-line);font-size:14px}.ak-tab-row:last-child{border:0}.ak-tab-row span{color:var(--ak-tab-muted)}@keyframes ak-tab-in{0%{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media(max-width:420px){.ak-tab-btn{padding:0 10px}.ak-tab-btn svg{display:none}.ak-tab-stats{grid-template-columns:1fr 1fr}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation:none!important}}
-</style></head>
-<body>
-<div class="ak-tab">
-<div class="ak-tab-list" role="tablist" aria-label="Espace projet">
-<span class="ak-tab-ind" aria-hidden="true"></span>
-<button class="ak-tab-btn" role="tab" id="ak-tab-1" aria-controls="ak-tab-p1" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Aperçu</button>
-<button class="ak-tab-btn" role="tab" id="ak-tab-2" aria-controls="ak-tab-p2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Tâches<span class="n">12</span></button>
-<button class="ak-tab-btn" role="tab" id="ak-tab-3" aria-controls="ak-tab-p3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.5-5 6.5-5s5.7 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .5 3.2 2 3.5 5"/></svg>Équipe</button>
-<button class="ak-tab-btn" role="tab" id="ak-tab-4" aria-controls="ak-tab-p4" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Réglages</button>
-</div>
-<div class="ak-tab-panels">
-<section class="ak-tab-panel" role="tabpanel" id="ak-tab-p1" aria-labelledby="ak-tab-1" tabindex="0">
-<h2>Aperçu du sprint</h2><p>Vue d'ensemble de l'avancement sur les 14 derniers jours.</p>
-<div class="ak-tab-stats"><div><b>86 %</b><span>Complété</span></div><div><b>24</b><span>Livrables</span></div><div><b>3,2 j</b><span>Cycle moyen</span></div></div>
-</section>
-<section class="ak-tab-panel" role="tabpanel" id="ak-tab-p2" aria-labelledby="ak-tab-2" tabindex="0" hidden>
-<h2>Tâches ouvertes</h2>
-<div class="ak-tab-row">Refonte du tunnel<span>Aujourd'hui</span></div><div class="ak-tab-row">Audit accessibilité<span>Demain</span></div><div class="ak-tab-row">Export PDF<span>Vendredi</span></div>
-</section>
-<section class="ak-tab-panel" role="tabpanel" id="ak-tab-p3" aria-labelledby="ak-tab-3" tabindex="0" hidden>
-<h2>Équipe</h2><p>5 membres actifs, 2 invitations en attente.</p>
-<div class="ak-tab-row">Design<span>2 personnes</span></div><div class="ak-tab-row">Développement<span>3 personnes</span></div>
-</section>
-<section class="ak-tab-panel" role="tabpanel" id="ak-tab-p4" aria-labelledby="ak-tab-4" tabindex="0" hidden>
-<h2>Réglages</h2><p>Visibilité, notifications et intégrations du projet.</p>
-<div class="ak-tab-row">Visibilité<span>Privé</span></div><div class="ak-tab-row">Notifications<span>Activées</span></div>
-</section>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-ui-tabs-slide-p2.txt

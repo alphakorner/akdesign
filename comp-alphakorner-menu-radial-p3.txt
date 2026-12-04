@@ -1,0 +1,33 @@
+# AK DESIGN — COMPOSANT Menu radial circulaire — PARTIE 3/4 (suite directe de comp-alphakorner-menu-radial-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-menu-radial-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+r(--i) * 40ms),opacity .3s calc(var(--i) * 40ms),background .2s,border-color .2s,box-shadow .25s}.ak-rd.is-open .ak-rd-item{transform:rotate(var(--ang)) translate(var(--ak-rd-r)) rotate(calc(-1 * var(--ang)));opacity:1;pointer-events:auto}.ak-rd.is-open .ak-rd-item:hover,.ak-rd.is-open .ak-rd-item:focus-visible{transform:rotate(var(--ang)) translate(calc(var(--ak-rd-r) + 6px)) rotate(calc(-1 * var(--ang))) scale(1.12);background:linear-gradient(135deg,var(--ak-rd-a),var(--ak-rd-b));border-color:transparent;color:#1a0b12;outline:none;box-shadow:0 12px 30px -8px #ff5f8fcc;transition-delay:0s}.ak-rd-item svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ak-rd-item:active{filter:brightness(.9)}.ak-rd-status{min-height:20px;font-size:13.5px;color:#c9c9d3}@media(max-width:420px){:root{--ak-rd-r:108px;--ak-rd-item:52px;--ak-rd-fab:68px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}}
+</style></head>
+<body>
+<main class="ak-rd-stage">
+<div><h1>Actions rapides</h1><p>Clic sur le bouton, puis survol ou flèches ← → pour choisir.</p></div>
+<div class="ak-rd" id="ak-rd">
+<svg class="ak-rd-ring" viewBox="0 0 340 340" aria-hidden="true">
+<defs><linearGradient id="ak-rd-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5f8f"/><stop offset="1" stop-color="#ffb86b"/></linearGradient></defs>
+<circle class="ak-rd-track" cx="170" cy="170" r="128"/>
+<circle class="ak-rd-tick" cx="170" cy="170" r="170"/>
+<!-- segment de 60° mis en surbrillance (longueur = 2πr/6) -->
+<circle class="ak-rd-hl" id="ak-rd-hl" cx="170" cy="170" r="128" stroke-dasharray="134 670"/>
+</svg>
+<ul class="ak-rd-list" role="menu" id="ak-rd-menu" aria-label="Actions rapides">
+<li role="none"><button class="ak-rd-item" role="menuitem" style="--i:0" aria-label="Photo" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></li>
+<li role="none"><button class="ak-rd-item" role="menuitem" style="--i:1" aria-label="Note" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></button></li>
+<li role="none"><button class="ak-rd-item" role="menuitem" style="--i:2" aria-label="Tâche" tabindex="-1"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></button></li>
+<li role="none"><button class="ak-rd-item" role="menuitem" style="--i:3" aria-label="Événement" tabindex="-1"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></li>
+<li role="none"><button class="ak-rd-item" role="menuitem" style="--i:4" aria-label="Message vocal" tabindex="-1"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></li>
+<li role="none"><button class="ak-rd-item" role="menuitem" style="--i:5" aria-label="Lien" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></li>
+</ul>
+<button class="ak-rd-fab" id="ak-rd-fab" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="ak-rd-menu" aria-label="Ouvrir les actions rapides">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+<span class="ak-rd-label" id="ak-rd-label" aria-hidden="true"></span>
+</div>
+<p class="ak-rd-status" id="ak-rd-status" role="status" aria-live="polite"></p>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-menu-radial-p4.txt

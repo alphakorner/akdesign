@@ -1,217 +1,197 @@
-# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 7/7 (suite directe de flash-jerora98-zybvvza-p6.txt)
+# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 7/16 (suite directe de flash-jerora98-zybvvza-p6.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-  document.body.style.overflow = "hidden";
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 0.15s;
 }
-function closeCart() {
-  document.getElementById("cart-drawer").classList.remove("open");
-  document.getElementById("cart-backdrop").classList.remove("open");
-  document.body.style.overflow = "";
-}
-
-// ── FILTER / SORT / SEARCH ────────────────────────────────────────
-const CATEGORIES = [
-{ value: "all", label: "All" },
-{ value: "essentials", label: "Essentials" },
-{ value: "outdoors", label: "Outdoors" },
-{ value: "gifting", label: "Gifting" },
-{ value: "limited", label: "Limited Ed." },
-{ value: "personalised", label: "Personalised" },
-{ value: "travel", label: "Travel" },
-{ value: "inspiration", label: "Inspiration" }];
-
-
-let activeFilter = "all";
-let activeSort = "default";
-let searchQuery = "";
-
-function renderFilters() {
-  const wrap = document.getElementById("filters");
-  wrap.innerHTML = CATEGORIES.map(
-  (c) =>
-  `<button class="pill${
-  c.value === activeFilter ? " pill--active" : ""
-  }" data-filter="${c.value}">${c.label}</button>`).
-  join("");
-  wrap.addEventListener("click", e => {
-    const btn = e.target.closest(".pill");
-    if (!btn) return;
-    activeFilter = btn.dataset.filter;
-    wrap.
-    querySelectorAll(".pill").
-    forEach((p) =>
-    p.classList.toggle("pill--active", p.dataset.filter === activeFilter));
-
-    renderGrid();
-  });
+.modal__close:hover {
+	background: var(--red);
 }
 
-function renderGrid() {
-  let products = [...PRODUCTS];
-  if (activeFilter !== "all")
-  products = products.filter(p => p.category === activeFilter);
-  if (searchQuery)
-  products = products.filter(
-  (p) =>
-  p.name.toLowerCase().includes(searchQuery) ||
-  p.description.toLowerCase().includes(searchQuery) ||
-  p.tags.some(t => t.includes(searchQuery)));
-
-  if (activeSort === "price-asc") products.sort((a, b) => a.price - b.price);
-  if (activeSort === "price-desc") products.sort((a, b) => b.price - a.price);
-  if (activeSort === "name")
-  products.sort((a, b) => a.name.localeCompare(b.name));
-
-  const grid = document.getElementById("grid");
-  const count = document.getElementById("results-count");
-  if (count)
-  count.textContent = `${products.length} item${
-  products.length !== 1 ? "s" : ""
-  }`;
-
-  if (products.length === 0) {
-    grid.innerHTML = `<div class="no-results">
-      <span>Nothing found for "<em>${searchQuery || activeFilter}</em>"</span>
-      <button onclick="location.removedByCodePen()">Reset</button>
-    </div>`;
-    return;
-  }
-
-  grid.innerHTML = products.map((p, i) => renderCard(p, i)).join("");
-  bindCardEvents(products);
-
-  // reveal animation
-  const obs = new IntersectionObserver(
-  entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add("revealed");
-        obs.unobserve(e.target);
-      }
-    });
-  },
-  { threshold: 0.06 });
-
-  document.
-  querySelectorAll(".card:not(.revealed)").
-  forEach(el => obs.observe(el));
+.modal__img {
+	aspect-ratio: 1/1;
+	position: relative;
+	overflow: hidden;
+	background: var(--grey);
+}
+.modal__img .badge {
+	position: absolute;
+	top: 14px;
+	left: 14px;
 }
 
-// ── CARD EVENTS ───────────────────────────────────────────────────
-function collectOptions(container, product) {
-  const opts = {};
-  if (!container) return opts;
-  product.options.forEach(o => {
-    const el = container.querySelector(`[data-opt="${o.id}"]`);
-    if (el && el.value) opts[o.label] = el.value;
-  });
-  return opts;
+.modal__body {
+	padding: 36px 32px;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.modal__cat {
+	font-family: var(--mono);
+	font-size: 9.5px;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.modal__name {
+	font-size: clamp(24px, 3vw, 36px);
+	line-height: 1;
+	letter-spacing: -0.02em;
+}
+.modal__desc {
+	font-size: 13.5px;
+	line-height: 1.72;
+	color: var(--muted);
+}
+.modal__tags {
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+.tag {
+	font-family: var(--mono);
+	font-size: 9px;
+	letter-spacing: 0.1em;
+	padding: 3px 10px;
+	border: 1px solid var(--grey2);
+	color: var(--muted);
+}
+.modal__opts {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.modal__footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	margin-top: auto;
+	padding-top: 16px;
+	border-top: 1px solid var(--border);
+}
+.modal__price {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: 30px;
+}
+.btn-atc--modal {
+	flex: 1;
+	padding: 13px 18px;
+	background: var(--black);
+	color: var(--white);
+	border: 1.5px solid var(--black);
+	font-family: var(--mono);
+	font-size: 11px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s;
+}
+.btn-atc--modal:hover {
+	background: var(--lime);
+	color: var(--black);
+	border-color: var(--lime);
+}
+.modal__free {
+	font-family: var(--mono);
+	font-size: 10px;
+	letter-spacing: 0.1em;
+	color: var(--lime-d);
+	font-weight: 500;
 }
 
-function bindCardEvents(products) {
-  document.querySelectorAll(".btn-atc:not(.btn-atc--modal)").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const product = products.find(p => p.id === parseInt(btn.dataset.id));
-      if (!product) return;
-      const opts = collectOptions(btn.closest(".card"), product);
-      Cart.addItem(product, opts);
-      showToast(`${product.name} added to cart`);
-      openCart();
-      const orig = btn.innerHTML;
-      btn.innerHTML = "✓ Added!";
-      btn.disabled = true;
-      setTimeout(() => {
-        btn.innerHTML = orig;
-        btn.disabled = false;
-      }, 1800);
-    });
-  });
-
-  document.querySelectorAll(".btn-zoom").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const product = products.find(p => p.id === parseInt(btn.dataset.id));
-      if (product) openModal(product, products);
-    });
-  });
+/* ── TOAST ───────────────────────────────────────────────────────── */
+.toast {
+	position: fixed;
+	bottom: 24px;
+	left: 50%;
+	transform: translateX(-50%) translateY(12px);
+	background: var(--black);
+	color: var(--lime);
+	padding: 12px 28px;
+	font-family: var(--mono);
+	font-size: 12px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	border: 1.5px solid var(--lime);
+	opacity: 0;
+	transition: opacity 0.3s, transform 0.3s;
+	z-index: 400;
+	white-space: nowrap;
+}
+.toast--in {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
 }
 
-// ── MODAL ─────────────────────────────────────────────────────────
-function openModal(product, products) {
-  const existing = document.getElementById("modal-backdrop");
-  if (existing) existing.remove();
-  document.body.insertAdjacentHTML("beforeend", renderModal(product));
-  document.body.style.overflow = "hidden";
-  const backdrop = document.getElementById("modal-backdrop");
-  requestAnimationFrame(() => backdrop.classList.add("open"));
-
-  function close() {
-    backdrop.classList.remove("open");
-    setTimeout(() => {
-      backdrop.remove();
-      document.body.style.overflow = "";
-    }, 300);
-  }
-  document.getElementById("modal-close").addEventListener("click", close);
-  backdrop.addEventListener("click", e => {
-    if (e.target === backdrop) close();
-  });
-  document.addEventListener("keydown", function esc(e) {
-    if (e.key === "Escape") {
-      close();
-      document.removeEventListener("keydown", esc);
-    }
-  });
-  backdrop.querySelector(".btn-atc--modal").addEventListener("click", () => {
-    const opts = collectOptions(backdrop.querySelector(".modal"), product);
-    Cart.addItem(product, opts);
-    showToast(`${product.name} added to cart`);
-    close();
-    openCart();
-  });
+/* ── INFO STRIP ──────────────────────────────────────────────────── */
+.info-strip {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	border-top: 2px solid var(--black);
+	border-bottom: 2px solid var(--black);
+	background: var(--black);
+	color: var(--white);
+}
+.info-item {
+	padding: 32px 28px;
+	border-right: 1px solid rgba(255, 255, 255, 0.08);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.info-item:last-child {
+	border-right: none;
+}
+.info-item__icon {
+	font-size: 22px;
+}
+.info-item__title {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: 16px;
+	color: var(--lime);
+}
+.info-item__desc {
+	font-family: var(--mono);
+	font-size: 10px;
+	letter-spacing: 0.07em;
+	color: rgba(255, 255, 255, 0.4);
+	line-height: 1.7;
 }
 
-// ── NAV / MOBILE ──────────────────────────────────────────────────
-function bindNav() {
-  document.getElementById("cart-btn").addEventListener("click", openCart);
-  const ham = document.getElementById("hamburger");
-  const mob = document.getElementById("mob-nav");
-  if (ham && mob) {
-    ham.addEventListener("click", () => {
-      const open = mob.classList.toggle("open");
-      ham.classList.toggle("is-open", open);
-      document.body.style.overflow = open ? "hidden" : "";
-    });
-    mob.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => {
-      mob.classList.remove("open");
-      ham.classList.remove("is-open");
-      document.body.style.overflow = "";
-    }));
-
-  }
+/* ── FOOTER ──────────────────────────────────────────────────────── */
+footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 24px 28px;
+	flex-wrap: wrap;
+	gap: 16px;
+	background: var(--black);
+	color: rgba(255, 255, 255, 0.35);
 }
-
-// ── BOOT ──────────────────────────────────────────────────────────
-(function init() {
-  injectCartDrawer();
-  bindNav();
-  Cart.subscribe(syncCartUI);
-
-  document.getElementById("sort-select").addEventListener("change", e => {
-    activeSort = e.target.value;
-    renderGrid();
-  });
-  document.getElementById("search-input").addEventListener("input", e => {
-    searchQuery = e.target.value.toLowerCase().trim();
-    renderGrid();
-  });
-
-  renderFilters();
-  renderGrid();
-})();
-//# sourceURL=pen.js
-</script>
-</body>
-</html>
-===== FIN DU CODE =====
+.foot-logo {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: 18px;
+	color: var(--white);
+}
+.foot-logo em {
+	color: var(--lime);
+	font-style: normal;
+}
+footer p {
+	font-family: var(--mono);
+	font-size: 10px;
+	letter-spacing: 0.08em;
+}
+.foot-links {
+	display: flex;
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p8.txt

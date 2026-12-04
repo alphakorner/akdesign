@@ -1,300 +1,220 @@
-# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 5/7 (suite directe de flash-jerora98-zybvvza-p4.txt)
+# AK DESIGN — SITE FLASH Mugsy's Mugs — PARTIE 5/16 (suite directe de flash-jerora98-zybvvza-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-		<li><a href="#">Care Guide</a></li>
-		<li><a href="#">Contact</a></li>
-	</ul>
-</footer>
-<script>
-//─────────────────────────
-// ── PRODUCT DATA
-//─────────────────────────
-const PRODUCTS = [
-{
-  id: 1,
-  name: "The Classic",
-  slug: "the-classic",
-  category: "essentials",
-  price: 15,
-  shipping: "standard",
-  badge: null,
-  img:
-  "https://images.unsplash.com/photo-1643946404043-178456b0e3f8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80",
-  thumb:
-  "https://images.unsplash.com/photo-1643946404043-178456b0e3f8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=80&q=60",
-  description:
-  "The one that started it all. Caramelization single origin, doppio, extraction macchiato wings. Spoon, et variety at to go, coffee instant barista irish crema latte cinnamon. Saucer shop cultivar aromatic — steamed trifecta bar single shot.",
-  options: [
-  {
-    id: "color",
-    label: "Color",
-    type: "select",
-    choices: [
-    { value: "white", label: "White" },
-    { value: "blue", label: "Blue" },
-    { value: "red", label: "Red" },
-    { value: "orange", label: "Orange", disabled: true },
-    { value: "black", label: "Black" }] }],
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: auto;
+	padding-top: 16px;
+	border-top: 1px solid var(--border);
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.card__price {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: 22px;
+	color: var(--black);
+	white-space: nowrap;
+}
+.card__price small {
+	font-family: var(--mono);
+	font-size: 10px;
+	font-weight: 400;
+	color: var(--muted);
+	letter-spacing: 0.08em;
+}
 
+.btn-atc {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	padding: 10px 14px;
+	background: var(--black);
+	color: var(--white);
+	border: 1.5px solid var(--black);
+	font-family: var(--mono);
+	font-size: 10px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	cursor: pointer;
+	white-space: nowrap;
+	flex-shrink: 0;
+	transition: background 0.15s, color 0.15s;
+}
+.btn-atc svg {
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+}
+.btn-atc:hover {
+	background: var(--lime);
+	color: var(--black);
+	border-color: var(--lime);
+}
+.btn-atc:disabled {
+	background: var(--grey);
+	color: var(--muted);
+	border-color: var(--grey2);
+	cursor: default;
+}
 
+/* no-results */
+.no-results {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	padding: 80px 24px;
+	font-family: var(--mono);
+	font-size: 14px;
+	color: var(--muted);
+	text-align: center;
+}
+.no-results button {
+	padding: 10px 24px;
+	background: var(--black);
+	color: var(--white);
+	border: none;
+	cursor: pointer;
+	font-family: var(--mono);
+	font-size: 12px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+.load-error {
+	grid-column: 1 / -1;
+	padding: 60px;
+	font-family: var(--mono);
+	font-size: 13px;
+	color: var(--red);
+	text-align: center;
+	line-height: 2;
+}
 
-  tags: ["ceramic", "classic", "everyday"] },
+/* ── CART DRAWER ─────────────────────────────────────────────────── */
+#cart-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	background: rgba(10, 10, 10, 0.5);
+	backdrop-filter: blur(4px);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.3s, visibility 0.3s;
+}
+#cart-backdrop.open {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: all;
+}
 
-{
-  id: 2,
-  name: "The Camper",
-  slug: "the-camper",
-  category: "outdoors",
-  price: 18,
-  shipping: "free",
-  badge: "Free Shipping",
-  img:
-  "https://images.unsplash.com/photo-1481973946307-512988dde8b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80",
-  thumb:
-  "https://images.unsplash.com/photo-1481973946307-512988dde8b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=80&q=60",
-  description:
-  "Made for people who believe the best coffee is the one brewed over a campfire. Macchiato medium saucer body mug cream, medium crema galão extra single shot. Ristretto aromatic, kopi-luwak medium affogato half and half.",
-  options: [
-  {
-    id: "design",
-    label: "Design",
-    type: "select",
-    choices: [
-    { value: "trees", label: "Trio of Trees" },
-    { value: "paw", label: "Paw Prints" },
-    { value: "tent", label: "Tent" },
-    { value: "campfire", label: "Campfire" }] }],
+#cart-drawer {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 201;
+	width: 420px;
+	max-width: 95vw;
+	background: var(--white);
+	border-left: 2px solid var(--black);
+	display: flex;
+	flex-direction: column;
+	transform: translateX(110%);
+	pointer-events: none;
+	transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#cart-drawer.open {
+	transform: translateX(0);
+	pointer-events: all;
+}
 
+.drawer__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 20px 24px;
+	border-bottom: 1.5px solid var(--black);
+	background: var(--black);
+	color: var(--white);
+}
+.drawer__title {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: 22px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.drawer__count {
+	font-family: var(--mono);
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--lime);
+}
+#cart-close {
+	background: none;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	color: var(--white);
+	width: 32px;
+	height: 32px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: border-color 0.15s;
+}
+#cart-close:hover {
+	border-color: var(--lime);
+	color: var(--lime);
+}
+#cart-close svg {
+	width: 16px;
+	height: 16px;
+}
 
+.drawer__body {
+	flex: 1;
+	overflow-y: auto;
+}
 
-  tags: ["outdoor", "gift", "camping"] },
+.drawer__empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	height: 100%;
+	padding: 60px 24px;
+	color: var(--muted);
+	font-family: var(--mono);
+	text-align: center;
+}
+.drawer__empty svg {
+	opacity: 0.2;
+}
+.drawer__empty p {
+	font-size: 15px;
+	color: var(--black);
+	font-weight: 500;
+}
+.drawer__empty span {
+	font-size: 12px;
+	letter-spacing: 0.08em;
+}
 
-{
-  id: 3,
-  name: "The Couple",
-  slug: "the-couple",
-  category: "gifting",
-  price: 32,
-  shipping: "standard",
-  badge: "Gift Set",
-  img:
-  "https://images.unsplash.com/photo-1618124436088-0d7e0da9df34?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80",
-  thumb:
-  "https://images.unsplash.com/photo-1618124436088-0d7e0da9df34?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=80&q=60",
-  description:
-  "Two mugs. One love. Sugar macchiato coffee wings sweet iced fair trade saucer. Cortado seasonal mocha, doppio siphon plunger pot blue mountain percolator sweet rich wings.",
-  options: [
-  {
-    id: "mug1",
-    label: "Mug 1 Inscription",
-    type: "select",
-    choices: [
-    { value: "mr", label: "Mr" },
-    { value: "mrs", label: "Mrs" }] },
+.drawer__items {
+	list-style: none;
+	padding: 8px 0;
+}
 
-
-  {
-    id: "mug2",
-    label: "Mug 2 Inscription",
-    type: "select",
-    choices: [
-    { value: "mr", label: "Mr" },
-    { value: "mrs", label: "Mrs" }] }],
-
-
-
-  tags: ["gift", "couple", "personalised"] },
-
-{
-  id: 4,
-  name: "The Ridge",
-  slug: "the-ridge",
-  category: "essentials",
-  price: 15,
-  shipping: "standard",
-  badge: null,
-  img:
-  "https://images.unsplash.com/photo-1711915534479-1528c78e918b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80",
-  thumb:
-  "https://images.unsplash.com/photo-1711915534479-1528c78e918b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=80&q=60",
-  description:
-  "Textured ridges. Seven colors. Zero compromise. Affogato, trifecta organic mocha beans as brewed. Decaffeinated that, aged whipped, sit acerbic skinny flavour sweet turkish black filter.",
-  options: [
-  {
-    id: "color",
-    label: "Color",
-    type: "select",
-    choices: [
-    { value: "ivory", label: "Ivory" },
-    { value: "antique-blue", label: "Antique Blue" },
-    { value: "moss-green", label: "Moss Green" },
-    { value: "purple", label: "Purple" },
-    { value: "burgundy", label: "Burgundy" },
-    { value: "dark-gray", label: "Dark Gray" },
-    { value: "black", label: "Black" }] }],
-
-
-
-  tags: ["ceramic", "texture", "colorful"] },
-
-{
-  id: 5,
-  name: "Dreams",
-  slug: "dreams",
-  category: "inspiration",
-  price: 20,
-  shipping: "free",
-  badge: "Free Shipping",
-  img:
-  "https://images.unsplash.com/photo-1615659412252-25aef364d405?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80",
-  thumb:
-  "https://images.unsplash.com/photo-1615659412252-25aef364d405?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=80&q=60",
-  description:
-  "Dreams are only dreams until you wake up and make them real. Caffeine organic froth extra dark aroma robust in at plunger pot, percolator skinny variety, half and half aromatic, coffee turkish instant.",
-  options: [],
-  tags: ["inspiration", "quote", "gift"] },
-
-{
-  id: 6,
-  name: "Van Life",
-  slug: "van-life",
-  category: "limited",
-  price: 21,
-  shipping: "standard",
-  badge: "Limited — 150 Made",
-  img:
-  "https://images.unsplash.com/photo-1608662160901-f5a2422fc575?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80",
-  thumb:
-  "https://images.unsplash.com/photo-1608662160901-f5a2422fc575?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=80&q=60",
-  description:
-  "150 made. None left behind. Crema, beans irish percolator galão, grinder, spoon macchiato, flavour pumpkin spice caramelization sugar ristretto, filter, cinnamon at sugar, blue mountain organic fair trade robust froth.",
-  options: [],
-  tags: ["limited", "collector", "travel"] },
-
-{
-  id: 7,
-  name: "The Bold",
-  slug: "the-bold",
-  category: "personalised",
-  price: 17,
-  shipping: "standard",
-  badge: null,
-  img:
-  "https://images.unsplash.com/photo-1521304243632-16b1b1d1cb51?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80",
-  thumb:
-  "https://images.unsplash.com/photo-1521304243632-16b1b1d1cb51?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=80&q=60",
-  description:
-  "Your initial. Bold as you. Filter, single shot body strong single origin caffeine grounds wings milk. Aroma in cup white barista espresso medium pumpkin spice macchiato.",
-  options: [
-  {
-    id: "letter",
-    label: "Your Letter",
-    type: "text",
-    placeholder: "A",
-    maxlength: 1 }],
-
-
-  tags: ["personalised", "monogram", "gift"] },
-
-{
-  id: 8,
-  name: "The Traveler",
-  slug: "the-traveler",
-  category: "travel",
-  price: 25,
-  shipping: "standard",
-  badge: null,
-  img:
-  "https://images.unsplash.com/photo-1666779484261-1e171bc19dcd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80",
-  thumb:
-  "https://images.unsplash.com/photo-1666779484261-1e171bc19dcd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=80&q=60",
-  description:
-  "Your coffee. Your road. Your rules. Spoon seasonal cream sit froth cup half and half chicory irish cinnamon shop organic cup body. Mazagran, froth grinder filter a aroma caffeine, cup extraction dark.",
-  options: [
-  {
-    id: "finish",
-    label: "Finish",
-    type: "select",
-    choices: [
-    { value: "coppertone", label: "Coppertone" },
-    { value: "silvertone", label: "Silvertone" },
-    { value: "matte-black", label: "Matte Black" }] }],
-
-
-
-  tags: ["travel", "insulated", "everyday"] }];
-
-
-
-// ── CART STATE ────────────────────────────────────────────────────
-const Cart = (() => {
-  const state = { items: [], listeners: [] };
-
-  const getItems = () => [...state.items];
-  const getTotal = () => state.items.reduce((s, i) => s + i.price * i.qty, 0);
-  const getCount = () => state.items.reduce((s, i) => s + i.qty, 0);
-
-  function addItem(product, selectedOptions = {}) {
-    const optKey = JSON.stringify(selectedOptions);
-    const existing = state.items.find(
-    i => i.id === product.id && JSON.stringify(i.options) === optKey);
-
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      state.items.push({
-        uid: `${product.id}-${Date.now()}`,
-        id: product.id,
-        name: product.name,
-        price: product.price,
-        img: product.thumb,
-        options: selectedOptions,
-        qty: 1 });
-
-    }
-    notify();
-  }
-
-  function removeItem(uid) {
-    state.items = state.items.filter(i => i.uid !== uid);
-    notify();
-  }
-
-  function updateQty(uid, qty) {
-    const item = state.items.find(i => i.uid === uid);
-    if (!item) return;
-    if (qty < 1) removeItem(uid);else
-    {
-      item.qty = qty;
-      notify();
-    }
-  }
-
-  function clearCart() {
-    state.items = [];
-    notify();
-  }
-
-  function subscribe(fn) {
-    state.listeners.push(fn);
-  }
-
-  function notify() {
-    state.listeners.forEach(fn => fn(getItems(), getTotal(), getCount()));
-  }
-
-  return {
-    getItems,
-    getTotal,
-    getCount,
-    addItem,
-    removeItem,
-    updateQty,
-    clearCart,
-    subscribe };
-
-})();
-
+.cart-item {
+	display: flex;
+	gap: 14px;
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-jerora98-zybvvza-p6.txt

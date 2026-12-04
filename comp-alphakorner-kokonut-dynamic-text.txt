@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Dynamic Text — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-dynamic-text-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Dynamic Text
 # id : AlphaKorner/kokonut-dynamic-text
 # catégorie : textes
@@ -17,23 +21,5 @@ Je veux un composant de texte dynamique qui affiche, l'un après l'autre en bouc
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dynamic Text — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kok-dt{display:flex;align-items:center;justify-content:center;min-height:180px;padding:12px}.kok-dt-viewport{position:relative;height:56px;width:260px;display:flex;align-items:center;justify-content:center;overflow:hidden}.kok-dt-word{position:absolute;display:flex;align-items:center;gap:8px;font-weight:600;font-size:26px;color:var(--foreground);opacity:0;transform:translateY(20px);transition:opacity .22s ease,transform .22s ease}.kok-dt-word.is-active{opacity:1;transform:translateY(0)}.kok-dt-word.is-leaving{opacity:0;transform:translateY(-100%);transition:opacity .22s ease,transform .22s ease}.kok-dt-dot{width:8px;height:8px;border-radius:99px;background:var(--foreground);flex-shrink:0}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Dynamic Text</h1>
-<p>Port HTML/CSS/JS autonome de <code>dynamic-text.tsx</code> (kokonutui, MIT) — un mot qui change dans une phrase, avec transition en fondu/glissement vertical entre chaque mot d'une liste, en boucle continue.</p>
-</div>
-<div class="reui-section">
-<h2>Démonstration</h2>
-<div class="reui-panel">
-<div class="kok-dt">
-<div class="kok-dt-viewport" id="kok-dt-viewport" aria-label="Salutations rapides dans différentes langues"></div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var WORDS=[{text:"Bonjour",lang:"Fran\xE7ais"},{text:"Hello",lang:"Anglais"},{text:"\u3053\u3093\u306B\u3061\u306F",lang:"Japonais"},{text:"Hola",lang:"Espagnol"},{text:"\uC548\uB155\uD558\uC138\uC694",lang:"Cor\xE9en"},{text:"Ciao",lang:"Italien"},{text:"Hallo",lang:"Allemand"},{text:"\u4F60\u597D",lang:"Chinois"}],viewport=document.getElementById("kok-dt-viewport"),index=0,reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function makeWord(item){var el=document.createElement("div");return el.className="kok-dt-word",el.innerHTML='<span class="kok-dt-dot" aria-hidden="true"></span><span>'+item.text+"</span>",el}function show(i){var current=makeWord(WORDS[i]);viewport.appendChild(current),requestAnimationFrame(function(){current.classList.add("is-active")});var prev=viewport.querySelectorAll(".kok-dt-word.is-active");prev.forEach(function(el){el!==current&&(el.classList.remove("is-active"),el.classList.add("is-leaving"),setTimeout(function(){el.remove()},240))})}show(index),reduceMotion||setInterval(function(){index=(index+1)%WORDS.length,show(index)},1700)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-dynamic-text-p2.txt

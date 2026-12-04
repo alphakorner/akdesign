@@ -1,8 +1,51 @@
-# AK DESIGN — COMPOSANT Calendar — PARTIE 8/8 (suite directe de comp-alphakorner-sq-calendar-p7.txt)
+# AK DESIGN — COMPOSANT Calendar — PARTIE 8/17 (suite directe de comp-alphakorner-sq-calendar-p7.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-sq-calendar-p9.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-:0">'+MEET+"</span><p>Meeting in Google Meet</p><p>Code: "+mcode(e.meetingLink)+'</p></div><div style="display:flex;gap:8px"><button class="btn btn-f jb" id="jn"><span>Join Google Meet meeting</span><span style="display:flex;gap:2px"><kbd>\u2318</kbd><kbd style="width:18px">J</kbd></span></button><button class="btn btn-o b8" style="font-size:12px" id="cp">'+I("link")+"<span>Copy link</span></button></div></div>"),h2+='<div class="sec">'+[["bell","Reminder: 30min before"],["cal","Organizer: "+esc(pmail(org))],["phone","(US) +1 904-330-1131"],["users",ps.length+' persons<span style="margin:0 4px">\u2022</span>'+yes+" yes"],["fplus","Notes from Organizer"]].map(function(x){return'<div class="li"><div>'+I(x[0])+"</div><span>"+x[1]+"</span></div>"}).join("")+"</div>",h2+='<div class="note">During today&#39;s daily check-in, we had an in-depth discussion about the MVP (Minimum Viable Product). We agreed on the core features that need to be included, focusing on the AI-conducted interviews and the memoir compilation functionality.</div></div></div>',$("sht").innerHTML=h2,$("shx").onclick=closeSheet,$("jn")&&($("jn").onclick=function(){window.open(e.meetingLink,"_blank")}),$("cp")&&($("cp").onclick=function(){try{navigator.clipboard.writeText(e.meetingLink)}catch{}})}$("sht").addEventListener("click",function(ev){var b=ev.target.closest("[data-r]");b&&(rsvp=b.dataset.r,renderSheet())}),$("vw").addEventListener("click",function(ev){var c=ev.target.closest(".ev");c&&(SEV=CUR.filter(function(x){return x.id===c.dataset.id})[0],SEV&&(renderSheet(),$("sOv").classList.add("open"),$("sht").classList.add("open"),$("sht").scrollTop=0))}),showSel(),render();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<div class="flex" style="gap:8px;flex:1;min-width:0">
+<button class="btn btn-g b7" id="sbt"><i data-i="panel"></i><span class="sr">Toggle Sidebar</span></button>
+<div style="flex:1;min-width:0"><h1 id="ttl"></h1><p class="sub" id="sub"></p></div>
+</div>
+<div class="acts">
+<button class="btn btn-g hb bell" data-pop="pNot" data-align="end"><i data-i="bell"></i><i></i></button>
+<button class="btn btn-o hb wide" data-pop="pSch" data-align="end"><i data-i="cal"></i><span>Schedule</span></button>
+<button class="btn btn-f hb wide" id="cbt"><i data-i="plus"></i><span>Create Event</span></button>
+<button class="btn btn-g thm" id="thb"><i data-i="sun" class="sun"></i><i data-i="moon" class="moon"></i><span class="sr">Toggle theme</span></button>
+<a class="btn btn-o hb" href="https://github.com/ln-dev7/square-ui/tree/master/templates/calendar" target="_blank" rel="noopener noreferrer"><i data-i="github"></i></a>
+</div>
+</div></div>
+<div class="ctl"><div class="ctl-r">
+<div class="rel csr"><i data-i="search" class="lic"></i><input class="inp" id="q" placeholder="Search in calendar..."><button class="btn btn-g b6"><i data-i="set" class="s35"></i></button></div>
+<button class="btn btn-o b8" id="tdy">Today</button>
+<button class="btn btn-o b8 dpk" data-pop="pDate" data-align="start"><i data-i="cal" class="muted"></i><span id="rng"></span></button>
+<div style="margin-left:auto"></div>
+<button class="btn btn-o b8 fl" id="flb" data-pop="pFlt" data-align="end"><i data-i="sliders"></i><span class="t">Filter</span></button>
+</div></div>
+</div>
+<div class="vw-o"><div class="vw" id="vw"></div></div>
+</div>
+</div>
+</div>
+<!-- Notifications -->
+<div class="pop dd" id="pNot" style="width:320px">
+<div class="lb">Notifications</div><div class="sp"></div>
+<div class="it"><div><i data-i="cc" style="color:#00c950"></i><b>Meeting confirmed</b><small>2m ago</small></div><p>Daily checkin has been confirmed for tomorrow at 9:00 AM</p></div>
+<div class="it"><div><i data-i="clock" style="color:#2b7fff"></i><b>Reminder</b><small>15m ago</small></div><p>Team Standup starts in 30 minutes</p></div>
+<div class="it"><div><i data-i="alert" style="color:#ff6900"></i><b>Event updated</b><small>1h ago</small></div><p>Design Workshop time has been changed to 2:00 PM</p></div>
+<div class="it"><div><i data-i="cc" style="color:#00c950"></i><b>New participant</b><small>3h ago</small></div><p>Sarah joined the Sprint Planning meeting</p></div>
+<div class="sp"></div><div class="it ctr"><small>View all notifications</small></div>
+</div>
+<!-- Schedule -->
+<div class="pop p4 w80" id="pSch"><div class="vst">
+<div><h4 style="font-size:14px;font-weight:600;margin-bottom:12px">Schedule Meeting</h4><p style="font-size:12px;margin-bottom:16px" class="muted">Quick schedule a meeting or event</p></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:grid;gap:8px"><label class="lbl" style="font-size:12px">Date</label><button class="btn btn-o pick" id="sDate" data-pop="pCal" data-align="start" data-target="s"><i data-i="cal"></i><span></span></button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div style="display:grid;gap:8px"><label class="lbl" style="font-size:12px">Start</label><div class="rel"><i data-i="clock" class="lic s35" style="left:10px"></i><input class="inp" id="sS" type="time" style="padding-left:32px;font-size:12px" placeholder="09:00"></div></div>
+<div style="display:grid;gap:8px"><label class="lbl" style="font-size:12px">End</label><div class="rel"><i data-i="clock" class="lic s35" style="left:10px"></i><input class="inp" id="sE" type="time" style="padding-left:32px;font-size:12px" placeholder="10:00"></div></div>
+</div>
+<div class="sep"></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<button class="btn btn-o b8" style="justify-content:flex-start;font-size:12px"><i data-i="users" class="s35"></i><span>Add participants</span></button>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-sq-calendar-p9.txt

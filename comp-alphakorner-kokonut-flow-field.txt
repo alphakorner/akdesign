@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Flow Field — PARTIE 1/2
+# AK DESIGN — COMPOSANT Flow Field — PARTIE 1/3
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-flow-field-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,42 +21,5 @@ Je veux un fond animé plein écran fait de centaines de particules lumineuses q
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flow Field — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:0;overflow:hidden}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kok-ff{position:relative;width:100%;height:420px;overflow:hidden;display:flex;align-items:center;justify-content:center}.kok-ff canvas{position:absolute;inset:0;pointer-events:none}.kok-ff-vignette{position:absolute;inset:0;pointer-events:none}.kok-ff-content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:520px}.kok-ff-content h1{font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-.02em;color:#fff;margin:0 0 14px}.kok-ff-content h1 span{background:linear-gradient(90deg,#6ee7b7,#5eead4,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}.kok-ff-content p{color:#ffffff8c;font-size:13.5px;line-height:1.55;margin:0}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Flow Field</h1>
-<p>Port HTML/CSS/JS autonome de <code>flow-field.tsx</code> (kokonutui, MIT) — fond animé de particules suivant un champ de flux organique, dessiné en <code>&lt;canvas&gt;</code> et animé via <code>requestAnimationFrame</code>.</p>
-</div>
-<div class="reui-section">
-<h2>Démonstration</h2>
-<div class="reui-controls">
-<div class="reui-control"><label>Thème</label>
-<select id="kok-ff-theme">
-<option value="aurora" selected>aurora</option>
-<option value="ember">ember</option>
-<option value="ocean">ocean</option>
-</select>
-</div>
-<div class="reui-control"><label>Densité</label>
-<select id="kok-ff-density">
-<option value="sparse">sparse</option>
-<option value="medium" selected>medium</option>
-<option value="dense">dense</option>
-</select>
-</div>
-</div>
-<div class="reui-panel">
-<div class="kok-ff" id="kok-ff-root">
-<canvas id="kok-ff-canvas"></canvas>
-<div class="kok-ff-vignette" id="kok-ff-vignette"></div>
-<div class="kok-ff-content">
-<h1>Le chaos trouve<br><span>sa propre beauté</span></h1>
-<p>Des milliers de particules dérivent dans un champ de bruit organique, dessinant des traînées lumineuses qui se transforment sans fin.</p>
-</div>
-</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-flow-field-p2.txt

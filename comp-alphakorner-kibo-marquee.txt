@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Bandeau défilant en boucle — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-marquee-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Bandeau défilant en boucle
 # id : AlphaKorner/kibo-marquee
 # catégorie : fonds
@@ -17,51 +21,5 @@ Je veux un composant bandeau défilant (marquee) autonome (HTML/CSS/JS vanilla, 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marquee — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;overflow:hidden}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kib-marquee{position:relative;width:100%;overflow:hidden}.kib-marquee-track{display:flex;width:max-content;will-change:transform}.kib-marquee-track.kib-h{animation:kib-marquee-x 22s linear infinite}.kib-marquee-track.kib-h.kib-slow{animation-duration:38s}.kib-marquee-track.kib-h.kib-fast{animation-duration:12s}.kib-marquee:hover .kib-marquee-track.kib-pausable{animation-play-state:paused}@keyframes kib-marquee-x{0%{transform:translate(0)}to{transform:translate(-50%)}}.kib-marquee-item{flex-shrink:0;display:flex;align-items:center;justify-content:center;margin:0 20px;white-space:nowrap}.kib-marquee-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--muted-foreground);opacity:.75}.kib-marquee-logo svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none}.kib-marquee-fade{position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}.kib-marquee-fade.kib-left{left:0;background:linear-gradient(to right,var(--card),transparent)}.kib-marquee-fade.kib-right{right:0;background:linear-gradient(to left,var(--card),transparent)}.kib-marquee-vwrap{height:260px;overflow:hidden;position:relative}.kib-marquee-vtrack{display:flex;flex-direction:column;width:100%;will-change:transform;animation:kib-marquee-y 16s linear infinite}.kib-marquee-vwrap:hover .kib-marquee-vtrack{animation-play-state:paused}@keyframes kib-marquee-y{0%{transform:translateY(0)}to{transform:translateY(-50%)}}.kib-marquee-vitem{padding:10px 16px;margin:4px 0;border:1px solid var(--border);border-radius:10px;background:var(--muted);font-size:12.5px}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Marquee</h1>
-<p>Port HTML/CSS/JS autonome de <code>marquee/index.tsx</code> — bandeau défilant en boucle infinie via <code>@keyframes</code>, pause au survol, dégradés de bord, variante verticale.</p>
-</div>
-<div class="reui-section">
-<h2>Logos partenaires (pause au survol)</h2>
-<div class="reui-panel">
-<div class="kib-marquee">
-<div class="kib-marquee-fade kib-left"></div>
-<div class="kib-marquee-fade kib-right"></div>
-<div class="kib-marquee-track kib-h kib-pausable" id="track-logos"></div>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Texte défilant (vitesse rapide, sens inversé)</h2>
-<div class="reui-panel" style="background:var(--secondary);">
-<div class="kib-marquee">
-<div class="kib-marquee-track kib-h kib-fast kib-pausable" id="track-text" style="animation-direction:reverse;"></div>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Défilement lent avec dégradés</h2>
-<div class="reui-panel">
-<div class="kib-marquee">
-<div class="kib-marquee-fade kib-left"></div>
-<div class="kib-marquee-fade kib-right"></div>
-<div class="kib-marquee-track kib-h kib-slow kib-pausable" id="track-slow"></div>
-</div>
-</div>
-</div>
-<div class="reui-section">
-<h2>Variante verticale</h2>
-<div class="reui-panel" style="max-width:280px;">
-<div class="kib-marquee-vwrap">
-<div class="kib-marquee-vtrack" id="track-vertical"></div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var STAR='<svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>';function fillHorizontal(id,items,renderFn){var track=document.getElementById(id),html="";items.concat(items).forEach(function(it){html+=renderFn(it)}),track.innerHTML=html}var logos=["Alpha OS","Alpha Korner","Groupe Alpha Nex","Strass&Go","AURA","ZYRA Protocol","Cin\xE9Go","Volt&Go"];fillHorizontal("track-logos",logos,function(name){return'<div class="kib-marquee-item"><span class="kib-marquee-logo">'+STAR+name+"</span></div>"});var words=["D\xE9veloppement web","\u2022","Applications SaaS","\u2022","Plateformes IA","\u2022","Strasbourg","\u2022"];fillHorizontal("track-text",words,function(w){return'<div class="kib-marquee-item" style="font-weight:700;font-size:20px;">'+w+"</div>"});var brands=["React","Supabase","Cloudflare","Tailwind","Vite","Gemini AI","GitHub Pages"];fillHorizontal("track-slow",brands,function(b){return'<div class="kib-marquee-item"><span class="kib-marquee-logo">'+b+"</span></div>"});var vitems=["Nouvelle commande #245","Paiement re\xE7u \u2014 49\u20AC","Client fid\xE9lit\xE9 +10 pts","Avis 5 \xE9toiles re\xE7u","Nouvelle commande #246","Stock faible : brioche"],vtrack=document.getElementById("track-vertical"),vhtml="";vitems.concat(vitems).forEach(function(t){vhtml+='<div class="kib-marquee-vitem">'+t+"</div>"}),vtrack.innerHTML=vhtml})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-marquee-p2.txt

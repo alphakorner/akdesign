@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Magnified Bento — PARTIE 5/5 (suite directe de comp-alphakorner-uselayouts-magnified-bento-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+d(chip)}),wrap}var base=document.getElementById("usl-mb-base"),reveal=document.getElementById("usl-mb-reveal");ROWS.forEach(function(row,i){var rb=buildRow(row);rb.classList.add(i%2===0?"usl-mb-row-a":"usl-mb-row-b"),base.appendChild(rb);var rr=buildRow(row);rr.classList.add(i%2===0?"usl-mb-row-a":"usl-mb-row-b"),reveal.appendChild(rr)});var viewport=document.getElementById("usl-mb-viewport"),lens=document.getElementById("usl-mb-lens"),lensX=0,lensY=0,dragging=!1,offX=0,offY=0;function clamp(v,min,max){return Math.max(min,Math.min(max,v))}function applyClip(){var rect=viewport.getBoundingClientRect(),cx=rect.width/2+lensX,cy=rect.height/2+lensY,clip="circle(40px at "+cx+"px "+cy+"px)";reveal.style.clipPath=clip,reveal.style.webkitClipPath=clip,lens.style.transform="translate("+lensX+"px,"+lensY+"px)"}function setLensPosition(clientX,clientY){var rect=viewport.getBoundingClientRect(),relX=clientX-rect.left-rect.width/2,relY=clientY-rect.top-rect.height/2,maxX=rect.width/2-20,maxY=rect.height/2-20;lensX=clamp(relX,-maxX,maxX),lensY=clamp(relY,-maxY,maxY),applyClip()}lens.addEventListener("pointerdown",function(e){dragging=!0,lens.setPointerCapture(e.pointerId)}),lens.addEventListener("pointermove",function(e){dragging&&setLensPosition(e.clientX,e.clientY)}),lens.addEventListener("pointerup",function(){dragging=!1}),lens.addEventListener("pointercancel",function(){dragging=!1}),applyClip()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

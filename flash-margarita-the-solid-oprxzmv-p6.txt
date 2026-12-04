@@ -1,122 +1,185 @@
-# AK DESIGN — SITE FLASH It Was Never A Competition — PARTIE 6/6 (suite directe de flash-margarita-the-solid-oprxzmv-p5.txt)
+# AK DESIGN — SITE FLASH It Was Never A Competition — PARTIE 6/13 (suite directe de flash-margarita-the-solid-oprxzmv-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-margarita-the-solid-oprxzmv-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-  const el = document.createElement("div");
-  el.className = "book";
-  el.style.background = b.c;
-  el.innerHTML = `<div class="spine"></div>${b.t}`;
-  stack.appendChild(el);
-});
+  transform: translateY(-6px);
+  box-shadow: 5px 11px 0 var(--yellow);
+}
+.gal-item img {
+  display: block;
+  height: 200px;
+  width: auto;
+  min-width: 150px;
+  object-fit: cover;
+}
+.gal-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--yellow);
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 8px;
+  transform: translateY(100%);
+  transition: transform 0.2s;
+}
+.gal-item:hover .gal-caption {
+  transform: none;
+}
 
-/* ── Mini books ─────────────────────────────────────── */
-const MH = [52, 68, 45, 62, 55, 42, 70, 48];
-const MC = [
-"#FFE600",
-"#00D4FF",
-"#FF2D9E",
-"#9B5DE5",
-"#39FF14",
-"#FF6B35",
-"#FFE600",
-"#00D4FF"];
+/* ══════════════════════════════════════════════════════
+       THREAD
+    ══════════════════════════════════════════════════════ */
+#thread {
+  background: var(--violet);
+  border-bottom: 4px solid var(--ink);
+  position: relative;
+  overflow: hidden;
+}
 
-const mb = document.getElementById("mini-books");
-MH.forEach((h, i) => {
-  const b = document.createElement("div");
-  b.className = "mbook";
-  b.style.height = h + "px";
-  b.style.background = MC[i];
-  mb.appendChild(b);
-});
+#thread-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 80vh;
+}
+@media (max-width: 768px) {
+  #thread-inner {
+    grid-template-columns: 1fr;
+  }
+}
 
-/* ── Gallery strip ──────────────────────────────────── */
-const GALLERY = [
-{
-  src:
-  "https://cdn.cosmos.so/dcec6266-f8c7-4810-ac99-695dc8b9e773?format=jpeg" },
+#thread-text {
+  padding: clamp(3rem, 8vw, 6rem) clamp(2rem, 6vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  border-right: 4px solid rgba(255, 255, 255, 0.2);
+}
+@media (max-width: 768px) {
+  #thread-text {
+    border-right: none;
+    border-bottom: 4px solid rgba(255, 255, 255, 0.2);
+  }
+}
 
-{
-  src:
-  "https://cdn.cosmos.so/b97b4bf8-3ac3-43d9-a99b-2115cf564507?format=jpeg" },
+#thread-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.thread-img {
+  overflow: hidden;
+  position: relative;
+}
+.thread-img:nth-child(2) {
+  border-left: 3px solid rgba(255, 255, 255, 0.2);
+}
+.thread-img:nth-child(3) {
+  border-top: 3px solid rgba(255, 255, 255, 0.2);
+}
+.thread-img:nth-child(4) {
+  border-left: 3px solid rgba(255, 255, 255, 0.2);
+  border-top: 3px solid rgba(255, 255, 255, 0.2);
+}
+.thread-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.7) brightness(0.85);
+  transition: transform 0.4s ease, filter 0.4s;
+}
+.thread-img:hover img {
+  transform: scale(1.04);
+  filter: saturate(1) brightness(1);
+}
 
-{
-  src:
-  "https://cdn.cosmos.so/c1d6e80c-58e2-4166-abf6-af034bcf0e89?format=jpeg" },
+#thread h2 {
+  font-family: var(--display);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 0.95;
+  position: relative;
+  z-index: 1;
+  text-wrap: balance;
+  max-width: 16ch;
+}
+#thread h2 .stroke {
+  -webkit-text-stroke: 3px #fff;
+  color: transparent;
+}
 
-{
-  src:
-  "https://cdn.cosmos.so/1a81f94d-b922-4694-826e-f7088a8ec791?format=jpeg" },
+.thread-quote {
+  font-family: var(--syne);
+  font-size: clamp(0.95rem, 1.8vw, 1.3rem);
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 52ch;
+  line-height: 1.75;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 1;
+}
+.thread-quote strong {
+  color: var(--yellow);
+}
 
-{
-  src:
-  "https://cdn.cosmos.so/6a03af1b-2ba3-4d04-adb7-5d3e04da147d?format=jpeg" },
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 3rem;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+  row-gap: 1.5rem;
+}
+.tnode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.tnode-dot {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: background 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.tnode-dot:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: scale(1.1);
+}
+.tnode-label {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.65);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.tline {
+  flex: 1;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.22);
+  min-width: 1.5rem;
+}
 
-{
-  src:
-  "https://cdn.cosmos.so/ae033a50-d2e2-40af-b60f-efc748cf44a6?format=jpeg" },
-
-{
-  src:
-  "https://cdn.cosmos.so/6f8eeac7-36ad-4b90-b676-5fde27111268?format=jpeg" },
-
-{
-  src:
-  "https://cdn.cosmos.so/7ded77c0-a780-4f28-8a4e-6c5069b60e5a?format=jpeg" },
-
-{
-  src:
-  "https://cdn.cosmos.so/54f55f00-9438-4129-afad-bb2dd12c1904?format=jpeg" }];
-
-
-const row = document.getElementById("gallery-row");
-GALLERY.forEach(g => {
-  const item = document.createElement("div");
-  item.className = "gal-item";
-  item.innerHTML = `<img src="${g.src}" alt="" loading="lazy"><div class="gal-caption">// cosmos.so</div>`;
-  row.appendChild(item);
-});
-
-/* ── Cursor ─────────────────────────────────────────── */
-const cur = document.getElementById("cur");
-document.addEventListener("mousemove", e => {
-  cur.style.left = e.clientX + "px";
-  cur.style.top = e.clientY + "px";
-});
-document.addEventListener("mousedown", () =>
-document.body.classList.add("cur-click"));
-
-document.addEventListener("mouseup", () =>
-document.body.classList.remove("cur-click"));
-
-document.addEventListener("mouseleave", () => cur.style.opacity = "0");
-document.addEventListener("mouseenter", () => cur.style.opacity = "1");
-
-/* ── Scroll reveal ──────────────────────────────────── */
-const io = new IntersectionObserver(
-entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add("visible");
-      io.unobserve(e.target);
-    }
-  });
-},
-{ threshold: 0.1 });
-
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-
-/* ── Ghost parallax ─────────────────────────────────── */
-window.addEventListener(
-"scroll",
-() => {
-  document.querySelectorAll(".ghost").forEach(g => {
-    g.style.transform = `translateY(${window.scrollY * 0.12}px)`;
-  });
-},
-{ passive: true });
-//# sourceURL=pen.js
-</script>
-</body>
-</html>
-===== FIN DU CODE =====
+/* ══════════════════════════════════════════════════════
+       EPILOGUE
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-margarita-the-solid-oprxzmv-p7.txt

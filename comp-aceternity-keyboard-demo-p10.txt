@@ -1,0 +1,146 @@
+# AK DESIGN — COMPOSANT Clavier Mac interactif — PARTIE 10/12 (suite directe de comp-aceternity-keyboard-demo-p9.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-keyboard-demo-p11.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+          className="w-[2.85rem]"
+          childrenClassName="items-end justify-end pr-[4px] pb-[2px]"
+        >
+          <span>return</span>
+        </Key>
+      </Row>
+
+      {/* Bottom Letter Row */}
+      <Row>
+        <Key
+          keyCode="ShiftLeft"
+          className="w-[3.65rem]"
+          childrenClassName="items-start justify-end pb-[2px] pl-[4px]"
+        >
+          <span>shift</span>
+        </Key>
+        {["Z", "X", "C", "V", "B", "N", "M"].map((letter) => (
+          <Key key={letter} keyCode={`Key${letter}`}>
+            {letter}
+          </Key>
+        ))}
+        <Key keyCode="Comma">
+          <span>{`<`}</span>
+          <span>,</span>
+        </Key>
+        <Key keyCode="Period">
+          <span>{`>`}</span>
+          <span>.</span>
+        </Key>
+        <Key keyCode="Slash">
+          <span>?</span>
+          <span>/</span>
+        </Key>
+        <Key
+          keyCode="ShiftRight"
+          className="w-[3.65rem]"
+          childrenClassName="items-end justify-end pr-[4px] pb-[2px]"
+        >
+          <span>shift</span>
+        </Key>
+      </Row>
+
+      {/* Modifier Row */}
+      <Row>
+        <ModifierKey
+          keyCode="Fn"
+          containerClassName="rounded-bl-xl"
+          className="rounded-bl-lg"
+        >
+          <span>fn</span>
+          <IconWorld className="h-[6px] w-[6px]" />
+        </ModifierKey>
+        <ModifierKey keyCode="ControlLeft">
+          <IconChevronUp className="h-[6px] w-[6px]" />
+          <span>control</span>
+        </ModifierKey>
+        <ModifierKey keyCode="AltLeft">
+          <OptionKey className="h-[6px] w-[6px]" />
+          <span>option</span>
+        </ModifierKey>
+        <ModifierKey keyCode="MetaLeft" className="w-8">
+          <IconCommand className="h-[6px] w-[6px]" />
+          <span>command</span>
+        </ModifierKey>
+        <Key keyCode="Space" className="w-[8.2rem]" />
+        <ModifierKey keyCode="MetaRight" className="w-8">
+          <IconCommand className="h-[6px] w-[6px]" />
+          <span>command</span>
+        </ModifierKey>
+        <ModifierKey keyCode="AltRight">
+          <OptionKey className="h-[6px] w-[6px]" />
+          <span>option</span>
+        </ModifierKey>
+        {/* Arrow Keys */}
+        <div className="flex h-6 w-[4.9rem] items-center justify-end rounded-[4px] p-[0.5px]">
+          <Key keyCode="ArrowLeft" className="h-6 w-6">
+            <IconCaretLeftFilled className="h-[6px] w-[6px]" />
+          </Key>
+          <div className="flex flex-col">
+            <Key keyCode="ArrowUp" className="h-3 w-6">
+              <IconCaretUpFilled className="h-[6px] w-[6px]" />
+            </Key>
+            <Key keyCode="ArrowDown" className="h-3 w-6">
+              <IconCaretDownFilled className="h-[6px] w-[6px]" />
+            </Key>
+          </div>
+          <Key
+            keyCode="ArrowRight"
+            containerClassName="rounded-br-xl"
+            className="h-6 w-6 rounded-br-lg"
+          >
+            <IconCaretRightFilled className="h-[6px] w-[6px]" />
+          </Key>
+        </div>
+      </Row>
+    </div>
+  );
+};
+
+const Row = ({ children }: { children: React.ReactNode }) => (
+  <div className="mb-[2px] flex w-full shrink-0 gap-[2px]">{children}</div>
+);
+
+const Key = ({
+  className,
+  childrenClassName,
+  containerClassName,
+  children,
+  keyCode,
+}: {
+  className?: string;
+  childrenClassName?: string;
+  containerClassName?: string;
+  children?: React.ReactNode;
+  keyCode?: string;
+}) => {
+  const { playSoundDown, playSoundUp, pressedKeys, setPressed, setReleased } =
+    useKeyboardSound();
+  const isPressed = keyCode ? pressedKeys.has(keyCode) : false;
+
+  const handleMouseDown = () => {
+    if (keyCode) {
+      playSoundDown(keyCode);
+      setPressed(keyCode);
+    }
+  };
+
+  const handleMouseUp = () => {
+    if (keyCode && isPressed) {
+      playSoundUp(keyCode);
+      setReleased(keyCode);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (keyCode && isPressed) {
+      setReleased(keyCode);
+    }
+  };
+
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-keyboard-demo-p11.txt

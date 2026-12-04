@@ -1,0 +1,49 @@
+# AK DESIGN — COMPOSANT Hover Card — PARTIE 3/5 (suite directe de comp-alphakorner-reui-hover-card-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-hover-card-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+px,1fr));gap:16px}.reui-usecase{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);overflow:hidden;display:flex;flex-direction:column}.reui-usecase-head{padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted-foreground)}.reui-usecase-body{flex:1;padding:36px 20px;display:flex;align-items:center;justify-content:center;background:var(--background);position:relative}.reui-btn{appearance:none;border:1px solid var(--border);border-radius:var(--radius-md);font-size:12.5px;font-weight:500;padding:7px 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:var(--background);color:var(--foreground)}.reui-btn:hover{background:var(--muted)}.reui-btn svg{width:14px;height:14px}.reui-hover-anchor{position:relative;display:inline-block}.reui-hover-card{position:absolute;z-index:50;width:288px;background:var(--popover);color:var(--popover-foreground);border-radius:var(--radius-lg);padding:10px;font-size:12.5px;line-height:1.5;box-shadow:0 6px 24px -4px #0000002e,0 0 0 1px color-mix(in srgb,var(--foreground) 10%,transparent);opacity:0;visibility:hidden;transform:scale(.96);transition:opacity .12s ease,transform .12s ease;pointer-events:none}.reui-hover-card[data-open=true]{opacity:1;visibility:visible;transform:scale(1);pointer-events:auto}.reui-hover-card[data-side=bottom]{top:calc(100% + 8px);left:50%;transform-origin:top center;margin-left:-144px}.reui-hover-card[data-side=top]{bottom:calc(100% + 8px);left:50%;margin-left:-144px;transform-origin:bottom center}.reui-hover-card[data-side=left]{right:calc(100% + 8px);top:50%;margin-top:-40px;transform-origin:right center}.reui-hover-card[data-side=right]{left:calc(100% + 8px);top:50%;margin-top:-40px;transform-origin:left center}.reui-hover-card h4{margin:0 0 2px;font-size:13px;font-weight:600}.reui-hover-card p{margin:0;color:var(--muted-foreground)}@media(prefers-reduced-motion:reduce){.reui-hover-card{transition:none}}
+</style></head>
+<body>
+<div class="reui-page">
+<div class="reui-topbar">
+<div>
+<h1 class="reui-h1">Hover Card</h1>
+<p class="reui-lead">Carte flottante déclenchée au survol, avec délai d'ouverture / fermeture. Port de <code>ui/hover-card.tsx</code> : Radix/Base‑UI <code>PreviewCard</code> remplacé par une implémentation native (mouseenter/leave + timers), positionnement <code>top / right / bottom / left</code>.</p>
+</div>
+<button class="reui-theme-toggle" id="themeToggle" aria-label="Basculer le thème">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+</button>
+</div>
+<div class="reui-section">
+<p class="reui-section-title">Playground — côté & délais</p>
+<div class="reui-panel">
+<div class="reui-controls">
+<div class="reui-field">
+<label>Côté (side)</label>
+<div class="reui-seg" data-group="side">
+<button data-value="top">Top</button>
+<button data-value="right">Right</button>
+<button data-value="bottom" aria-pressed="true">Bottom</button>
+<button data-value="left">Left</button>
+</div>
+</div>
+<div class="reui-field">
+<label>Délai ouverture</label>
+<div class="reui-seg" data-group="delay">
+<button data-value="0">0 ms</button>
+<button data-value="100" aria-pressed="true">100 ms</button>
+<button data-value="500">500 ms</button>
+</div>
+</div>
+</div>
+<div class="reui-preview">
+<span class="reui-hover-anchor" id="hcAnchor">
+<button class="reui-btn" id="hcTrigger">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-4M12 8h.01"/><circle cx="12" cy="12" r="10"/></svg>
+Survolez-moi
+</button>
+<div class="reui-hover-card" id="hcPopup" data-side="bottom" role="dialog">
+<h4>Hover Card</h4>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-hover-card-p4.txt

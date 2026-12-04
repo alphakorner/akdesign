@@ -1,0 +1,129 @@
+# AK DESIGN — COMPOSANT Carte avec icône de marque — PARTIE 6/8 (suite directe de comp-aceternity-cards-demo-3-p5.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-cards-demo-3-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+        "max-w-sm w-full mx-auto p-8 rounded-xl border border-[rgba(255,255,255,0.10)] dark:bg-[rgba(40,40,40,0.70)] bg-gray-100 shadow-[2px_4px_16px_0px_rgba(248,248,248,0.06)_inset] group",
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
+};
+
+const CardTitle = ({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) => {
+  return (
+    <h3
+      className={cn(
+        "text-lg font-semibold text-gray-800 dark:text-white py-2",
+        className
+      )}
+    >
+      {children}
+    </h3>
+  );
+};
+
+const CardDescription = ({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) => {
+  return (
+    <p
+      className={cn(
+        "text-sm font-normal text-neutral-600 dark:text-neutral-400 max-w-sm",
+        className
+      )}
+    >
+      {children}
+    </p>
+  );
+};
+
+const CardSkeletonContainer = ({
+  className,
+  children,
+  showGradient = true,
+}: {
+  className?: string;
+  children: React.ReactNode;
+  showGradient?: boolean;
+}) => {
+  return (
+    <div
+      className={cn(
+        "h-[15rem] md:h-[20rem] rounded-xl z-40",
+        className,
+        showGradient &&
+          "bg-neutral-300 dark:bg-[rgba(40,40,40,0.70)] [mask-image:radial-gradient(50%_50%_at_50%_50%,white_0%,transparent_100%)]"
+      )}
+    >
+      {children}
+    </div>
+  );
+};
+
+const Container = ({
+  className,
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) => {
+  return (
+    <div
+      className={cn(
+        `h-16 w-16 rounded-full flex items-center justify-center bg-[rgba(248,248,248,0.01)]
+    shadow-[0px_0px_8px_0px_rgba(248,248,248,0.25)_inset,0px_32px_24px_-16px_rgba(0,0,0,0.40)]
+    `,
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
+};
+
+const ClaudeLogo = ({ className }: { className?: string }) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      shapeRendering="geometricPrecision"
+      textRendering="geometricPrecision"
+      imageRendering="optimizeQuality"
+      fillRule="evenodd"
+      clipRule="evenodd"
+      viewBox="0 0 512 512"
+      className={className}
+    >
+      <rect fill="#CC9B7A" width="512" height="512" rx="104.187" ry="105.042" />
+      <path
+        fill="#1F1F1E"
+        fillRule="nonzero"
+        d="M318.663 149.787h-43.368l78.952 212.423 43.368.004-78.952-212.427zm-125.326 0l-78.952 212.427h44.255l15.932-44.608 82.846-.004 16.107 44.612h44.255l-79.126-212.427h-45.317zm-4.251 128.341l26.91-74.701 27.083 74.701h-53.993z"
+      />
+    </svg>
+  );
+};
+
+const OpenAILogo = ({ className }: { className?: string }) => {
+  return (
+    <svg
+      className={className}
+      width="28"
+      viewBox="0 0 28 28"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-cards-demo-3-p7.txt

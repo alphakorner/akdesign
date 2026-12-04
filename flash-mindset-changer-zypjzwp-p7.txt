@@ -1,0 +1,127 @@
+# AK DESIGN — SITE FLASH Egg Runner — Game UI — PARTIE 7/8 (suite directe de flash-mindset-changer-zypjzwp-p6.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+window.addEventListener('touchend', (e) => {
+  if (gameState.gameOver) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+
+  if (Math.abs(dx) > Math.abs(dy)) {
+    if (dx > 40 && gameState.currentLane < 2) {
+      gameState.currentLane++;
+      gameState.targetX = gameState.lanes[gameState.currentLane];
+    } else if (dx < -40 && gameState.currentLane > 0) {
+      gameState.currentLane--;
+      gameState.targetX = gameState.lanes[gameState.currentLane];
+    }
+  } else {
+    if (dy < -40 && !gameState.isJumping) {
+      gameState.isJumping = true;
+      gameState.jumpVelocity = 0.25;
+    }
+  }
+});
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  gameState.started = true;
+  startScreen.style.display = 'none';
+});
+
+// ============== COLLISION ==============
+function checkCollisions() {
+  const eggPos = eggCharacter.position;
+  const eggRadius = 0.4;
+
+  // Check obstacles
+  for (const obs of gameState.obstaclePool) {
+    if (!obs.userData.active) continue;
+    const dist = eggPos.distanceTo(obs.position);
+    if (dist < eggRadius + 0.5 && Math.abs(eggPos.z - obs.position.z) < 0.8) {
+      if (gameState.jumpHeight < 0.6) {
+        if (!gameState.invincible) {
+          gameState.gameOver = true;
+          emitParticles(eggPos, 20, 0xFF6B6B);
+          showGameOver();
+        }
+      }
+    }
+  }
+
+  // Check coins
+  for (const coin of gameState.coinPool) {
+    if (!coin.userData.active) continue;
+    const dist = eggPos.distanceTo(coin.position);
+    if (dist < eggRadius + 0.5) {
+      coin.userData.active = false;
+      coin.visible = false;
+      gameState.coinCount++;
+      gameState.score += 10;
+      emitParticles(coin.position.clone(), 8, 0xFFD700);
+    }
+  }
+}
+
+// ============== ANIMATION ==============
+const clock = new THREE.Clock();
+let animTime = 0;
+
+function animate() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  animTime += dt;
+
+  if (gameState.started && !gameState.gameOver) {
+    // Move character forward (actually move world backward)
+    gameState.distance += gameState.speed;
+    gameState.score = Math.floor(gameState.distance * 2);
+
+    // Increase speed over time
+    gameState.speed = 0.15 + gameState.distance * 0.0003;
+    gameState.speed = Math.min(gameState.speed, 0.4);
+
+    // Lane movement
+    eggCharacter.position.x += (gameState.targetX - eggCharacter.position.x) * 0.15;
+
+    // Tilt during lane changes
+    const tiltTarget = (gameState.targetX - eggCharacter.position.x) * 0.5;
+    eggCharacter.rotation.z += (tiltTarget * -0.3 - eggCharacter.rotation.z) * 0.1;
+
+    // Jump
+    if (gameState.isJumping) {
+      gameState.jumpVelocity -= 0.012;
+      gameState.jumpHeight += gameState.jumpVelocity;
+      if (gameState.jumpHeight <= 0) {
+        gameState.jumpHeight = 0;
+        gameState.isJumping = false;
+        gameState.jumpVelocity = 0;
+      }
+    }
+    eggCharacter.position.y = gameState.jumpHeight;
+
+    // Running animation
+    const runSpeed = gameState.speed * 60;
+    const leftLeg = eggCharacter.getObjectByName('leftLeg');
+    const rightLeg = eggCharacter.getObjectByName('rightLeg');
+    const leftFoot = eggCharacter.getObjectByName('leftFoot');
+    const rightFoot = eggCharacter.getObjectByName('rightFoot');
+    if (leftLeg && rightLeg) {
+      const legAngle = Math.sin(animTime * runSpeed) * 0.4;
+      leftLeg.rotation.x = legAngle;
+      rightLeg.rotation.x = -legAngle;
+      leftFoot.position.z = 0.05 + Math.sin(animTime * runSpeed) * 0.15;
+      rightFoot.position.z = 0.05 - Math.sin(animTime * runSpeed) * 0.15;
+    }
+
+    // Bounce animation
+    const body = eggCharacter.getObjectByName('eggBody');
+    if (body && !gameState.isJumping) {
+      body.position.y = 0.7 + Math.abs(Math.sin(animTime * runSpeed)) * 0.08;
+    }
+
+    // Move obstacles toward player
+    for (const obs of gameState.obstaclePool) {
+      obs.position.z += gameState.speed;
+    }
+    for (const coin of gameState.coinPool) {
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-zypjzwp-p8.txt

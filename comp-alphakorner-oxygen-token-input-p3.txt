@@ -1,9 +1,44 @@
-# AK DESIGN — COMPOSANT Champ de saisie de montant token — PARTIE 3/3 (suite directe de comp-alphakorner-oxygen-token-input-p2.txt)
+# AK DESIGN — COMPOSANT Champ de saisie de montant token — PARTIE 3/6 (suite directe de comp-alphakorner-oxygen-token-input-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-token-input-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-on(){var bal=parseFloat(balanceText.textContent.replace(/,/g,""))||0;amountEl.value=(bal*.5).toString(),updateUsd()}),document.getElementById("oxy-ti-max").addEventListener("click",function(){var bal=parseFloat(balanceText.textContent.replace(/,/g,""))||0;amountEl.value=bal.toString(),updateUsd()}),renderList(),updateActive()})();
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</body>
-</html>
-===== FIN DU CODE =====
+pointer;font-family:var(--font);min-width:118px;justify-content:space-between}.oxy-ti-combo-btn:hover{background:var(--muted)}.oxy-ti-token-icon{width:20px;height:20px;border-radius:999px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;background:var(--muted)}.oxy-ti-token-icon svg{width:100%;height:100%;display:block}.oxy-ti-chev{opacity:.5;flex-shrink:0}.oxy-ti-popover{position:absolute;top:calc(100% + 6px);left:0;width:200px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px #00000029;padding:8px;z-index:20;display:none;flex-direction:column;gap:8px}.oxy-ti-popover.open{display:flex}.oxy-ti-search{display:flex;align-items:center;gap:6px;padding:0 4px 8px;border-bottom:1px solid var(--border)}.oxy-ti-search input{border:none;background:transparent;outline:none;font-size:13px;color:var(--foreground);width:100%;font-family:var(--font)}.oxy-ti-list{max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}.oxy-ti-item{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:6px;font-size:13px;border:none;background:transparent;color:var(--foreground);cursor:pointer;text-align:left;font-family:var(--font)}.oxy-ti-item:hover{background:var(--accent)}.oxy-ti-item .sym{flex:1}.oxy-ti-item .check{opacity:0;flex-shrink:0}.oxy-ti-item.active .check{opacity:1}.oxy-ti-empty{font-size:12px;color:var(--muted-foreground);padding:10px;text-align:center}.oxy-ti-amount-col{display:flex;flex-direction:column;flex:1;min-width:0;align-items:flex-end}.oxy-ti-amount{width:100%;border:none;background:transparent;outline:none;text-align:right;font-size:20px;font-weight:600;color:var(--foreground);font-family:var(--font);padding-right:2px}.oxy-ti-amount::placeholder{color:var(--muted-foreground)}.oxy-ti-usd{font-size:12px;color:var(--muted-foreground);padding-right:2px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Token Input</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/token-input.tsx</code> — champ de saisie de montant crypto avec sélecteur de token (popover + recherche), raccourcis Half/Max sur le solde, et formatage numérique en temps réel.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Cliquez sur le sélecteur pour changer de token, tapez un montant, ou utilisez Half/Max.</p>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div class="oxy-ti">
+<div class="oxy-ti-toprow">
+<span class="oxy-ti-balance">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16v-6" /><path d="M16 12h4v-1a1 1 0 0 0-1-1h-3a1 1 0 0 0 0 2Z"/><path d="M3 7V5a2 2 0 0 1 2-2h13"/></svg>
+<span id="oxy-ti-balance-text">128.42</span>
+</span>
+<div class="oxy-ti-quick">
+<button class="oxy-ti-qbtn" id="oxy-ti-half">Half</button>
+<button class="oxy-ti-qbtn" id="oxy-ti-max">Max</button>
+</div>
+</div>
+<div class="oxy-ti-row">
+<div class="oxy-ti-combo">
+<button class="oxy-ti-combo-btn" id="oxy-ti-combo-btn" aria-haspopup="listbox" aria-expanded="false">
+<span style="display:flex;align-items:center;gap:8px;"><span class="oxy-ti-token-icon" id="oxy-ti-active-icon"></span><span id="oxy-ti-active-sym">SOL</span></span>
+<svg class="oxy-ti-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+</button>
+<div class="oxy-ti-popover" id="oxy-ti-popover" role="listbox">
+<div class="oxy-ti-search">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:.5;flex-shrink:0;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+<input type="text" id="oxy-ti-search" placeholder="Search token...">
+</div>
+<div class="oxy-ti-list" id="oxy-ti-list"></div>
+</div>
+</div>
+<div class="oxy-ti-amount-col">
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-token-input-p4.txt

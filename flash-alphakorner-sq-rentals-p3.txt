@@ -1,76 +1,7 @@
-# AK DESIGN — SITE FLASH Rentals — PARTIE 3/8 (suite directe de flash-alphakorner-sq-rentals-p2.txt)
+# AK DESIGN — SITE FLASH Rentals — PARTIE 3/18 (suite directe de flash-alphakorner-sq-rentals-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-alphakorner-sq-rentals-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-ter;column-gap:8px;row-gap:4px;font-size:12px;margin-bottom:8px}.nbd{font-size:10px;padding:2px 6px}.nbd0{font-size:10px;padding:0 6px}.lprice{display:flex;align-items:center;justify-content:space-between;gap:8px}.lprice b{font-size:14px;font-weight:600}.lspec{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted-foreground);flex-shrink:0;white-space:nowrap}.nores{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 0;text-align:center}.fab{position:absolute;left:16px;top:16px;z-index:20;background:var(--background);box-shadow:var(--sh-xl)}.ctrls{position:absolute;right:16px;top:16px;z-index:20;display:flex;flex-direction:column;gap:8px}.cgrp{display:flex;flex-direction:column;gap:8px;border-radius:10px;border:1px solid var(--border);background:var(--background);padding:4px;box-shadow:var(--sh-lg)}.thm .sun{transition:all .15s}.thm .moon{position:absolute;transform:rotate(90deg) scale(0);transition:all .15s}.dark .thm .sun{transform:rotate(-90deg) scale(0)}.dark .thm .moon{transform:none}.dd{position:fixed;z-index:60;min-width:8rem;border-radius:8px;border:1px solid var(--border);background:var(--popover);color:var(--popover-foreground);padding:4px;box-shadow:var(--sh-md);animation:zin .12s ease-out;overflow:hidden}.dd-i{position:relative;display:flex;width:100%;align-items:center;gap:8px;border-radius:6px;padding:6px 8px;font-size:14px;line-height:20px;cursor:default;text-align:left;outline:none}.dd-i:hover,.dd-i:focus-visible,.dd-i.on{background:var(--accent);color:var(--accent-foreground)}.dd-i svg{color:var(--muted-foreground)}.dd-i .ck{color:inherit}.dd-i.dest,.dd-i.dest svg{color:var(--destructive)}.dd-sep{height:1px;margin:4px -4px;background:var(--border)}.tip{position:fixed;z-index:70;pointer-events:none;background:var(--foreground);color:var(--background);border-radius:8px;padding:6px 12px;font-size:12px;line-height:16px;white-space:nowrap;animation:zin .1s ease-out}.tip:after{content:"";position:absolute;left:50%;width:10px;height:10px;background:var(--foreground);border-radius:2px;transform:translate(-50%) rotate(45deg)}.tip.t:after{bottom:-4px}.tip.b:after{top:-4px}@keyframes zin{0%{opacity:0;transform:scale(.95)}}.sheet-ovl{position:fixed;inset:0;z-index:50;background:#00000080;animation:fi .3s}@keyframes fi{0%{opacity:0}}.wrap.mob .sb{left:0;width:18rem;z-index:51;transform:translate(-100%)}.wrap.mob.mopen .sb{transform:none;box-shadow:var(--sh-lg)}.wrap.mob .sb-gap{display:none}@media(max-width:767px){.inp{font-size:16px}}@media(max-width:639px){.panel{width:320px}.lrow{flex-direction:column}.lrow .c-media{width:100%;height:192px}.lrow .c-body{padding:12px}.lrow h3{font-size:14px}.lrow .clamp1{-webkit-line-clamp:2}.lrow .fav{width:28px;height:28px}.lrow .fav svg{width:14px;height:14px}.lprice{padding-top:8px;border-top:1px solid var(--border)}.lprice b{font-size:16px}.dotsm{display:none}}@media(min-width:640px)and (max-width:767px){.lrow .c-media{width:128px;height:128px}}
-</style></head>
-<body>
-<div class="wrap" id="wrap">
-<div class="sb-gap"></div>
-<aside class="sb" id="sb">
-<div class="sb-head">
-<button class="brand" id="brandBtn"><div class="logo"><svg class="i"><use href="#i-home"/></svg></div><div style="display:flex;align-items:center;gap:4px"><span style="font-size:14px;font-weight:500">Square UI - Rentals</span><svg class="i i12 mf"><use href="#i-updown"/></svg></div></button>
-</div>
-<div class="sb-content">
-<ul class="menu" id="nav"></ul>
-<div class="grp">
-<div class="glabel"><span>Search</span></div>
-<div style="padding:0 8px 8px"><div class="rel"><svg class="i in-ic" style="left:8px;width:14px;height:14px"><use href="#i-search"/></svg><input class="inp sq" id="sbSearch" type="text" placeholder="Search destinations..." style="height:32px;padding-left:28px"></div></div>
-</div>
-<div class="grp">
-<div class="glabel"><span>Filters</span><button class="btn b-ghost clr" id="clearBtn" hidden>Clear</button></div>
-<div class="fwrap">
-<div><p class="flbl">Property type</p><div class="types" id="types"></div></div>
-<div class="sep"></div>
-<div><p class="flbl">Price range</p><div style="padding:0 8px"><div class="sl" id="slider"><div class="sl-track"><div class="sl-range" id="slRange"></div></div><span class="sl-th" tabindex="0" role="slider" aria-label="Minimum" data-i="0"></span><span class="sl-th" tabindex="0" role="slider" aria-label="Maximum" data-i="1"></span></div><div style="display:flex;justify-content:space-between;margin-top:8px"><span class="xs mf" id="pMin">$0</span><span class="xs mf" id="pMax">$500</span></div></div></div>
-<div class="sep"></div>
-<div><p class="flbl">Rooms</p><div style="display:flex;flex-direction:column;gap:8px">
-<div class="step"><span class="xs">Bedrooms</span><div><button class="btn b-ghost s6" data-step="beds" data-d="-1" aria-label="Less"><svg class="i i12"><use href="#i-minus"/></svg></button><span class="v" id="vBeds">Any</span><button class="btn b-ghost s6" data-step="beds" data-d="1" aria-label="More"><svg class="i i12"><use href="#i-plus"/></svg></button></div></div>
-<div class="step"><span class="xs">Bathrooms</span><div><button class="btn b-ghost s6" data-step="baths" data-d="-1" aria-label="Less"><svg class="i i12"><use href="#i-minus"/></svg></button><span class="v" id="vBaths">Any</span><button class="btn b-ghost s6" data-step="baths" data-d="1" aria-label="More"><svg class="i i12"><use href="#i-plus"/></svg></button></div></div>
-</div></div>
-</div>
-</div>
-</div>
-<div class="sb-foot">
-<p class="credit">Map powered by <a href="https://mapcn.vercel.app/" target="_blank" rel="noopener noreferrer">mapcn</a> by <a href="https://x.com/sainianmol16" target="_blank" rel="noopener noreferrer">@sainianmol16</a></p>
-<div class="promo">
-<div class="promo-t">Open-source layouts by lndev-ui</div>
-<div class="xs mf">Collection of beautifully crafted open-source layouts UI built with shadcn/ui.</div>
-<a class="promo-a" href="https://square.lndevui.com" target="_blank" rel="noreferrer"><span class="sr">Square by lndev-ui</span></a>
-<a class="btn b-pri" href="https://square.lndevui.com" target="_blank" rel="noopener noreferrer">square.lndevui.com</a>
-</div>
-</div>
-</aside>
-<div class="inset">
-<div class="page">
-<svg id="mapBg" aria-hidden="true"><defs><pattern id="streets" width="192" height="192" patternUnits="userSpaceOnUse">
-<rect width="192" height="192" fill="var(--map-land)"/>
-<g fill="var(--map-block)"><rect x="6" y="6" width="54" height="38" rx="3"/><rect x="70" y="6" width="44" height="38" rx="3"/><rect x="124" y="6" width="62" height="80" rx="3"/><rect x="6" y="54" width="108" height="32" rx="3"/><rect x="6" y="102" width="40" height="84" rx="3"/><rect x="56" y="102" width="58" height="36" rx="3"/><rect x="56" y="148" width="58" height="38" rx="3"/><rect x="130" y="102" width="56" height="84" rx="3"/></g>
-<g stroke="var(--map-road)" stroke-width="2"><path d="M0 49h192M0 143h124M65 0v49M51 96v96M119 96v96"/></g>
-<g stroke="var(--map-major)" stroke-width="6"><path d="M0 94h192M122 0v96"/></g>
-</pattern></defs><rect width="100%" height="100%" fill="url(#streets)"/></svg>
-<div id="map"></div>
-<div id="panelHost"></div>
-<div class="ctrls">
-<div class="cgrp">
-<button class="btn b-ghost s9" id="styleBtn" data-tip="Map style"><svg class="i"><use href="#i-layers"/></svg></button>
-<button class="btn b-ghost s9" id="zIn" data-tip="Zoom in"><svg class="i"><use href="#i-zin"/></svg></button>
-<button class="btn b-ghost s9" id="zOut" data-tip="Zoom out"><svg class="i"><use href="#i-zout"/></svg></button>
-<button class="btn b-ghost s9" id="locBtn" data-tip="Locate me"><svg class="i"><use href="#i-nav"/></svg></button>
-</div>
-<div class="cgrp">
-<button class="btn b-out s9 thm" id="themeBtn"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moon"/></svg><span class="sr">Toggle theme</span></button>
-<a class="btn b-ghost s9" href="https://github.com" target="_blank" rel="noopener noreferrer" data-tip="View on GitHub"><svg class="i"><use href="#i-gh"/></svg></a>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Icônes lucide (licence ISC) -->
-<svg width="0" height="0" style="position:absolute">
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-<symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-<<<FIN
+nput) 30%,transparent);border-color:var(--input)}.dark .b-out:hover{background:color-mix(in oklab,var(--input) 50%,transparent)}.b-pri{background:var(--primary);color:var(--primary-foreground)}.b-pri:hover{background:color-mix(in oklab,var(--primary) 90%,transparent)}.s10{width:40px;height:40px}.s9{width:36px;height:36px}.s8{width:32px;height:32px}.s7{width:28px;height:28px}.s6{width:24px;height:24px}.badge{display:inline-flex;align-items:center;border-radius:8px;border:1px solid transparent;padding:2px 10px;font-size:12px;line-height:16px;font-weight:600}.bd-def{background:var(--primary);color:var(--primary-foreground);box-shadow:var(--sh)}.bd-sec{background:var(--secondary);color:var(--secondary-foreground)}.inp{height:36px;width:100%;min-width:0;border-radius:8px;border:1px solid var(--input);background:transparent;padding:4px 12px;font-size:14px;box-shadow:var(--sh-xs);outline:none;transition:color .15s,box-shadow .15s}.dark .inp{background:color-mix(in oklab,var(--input) 30%,transparent)}.inp::placeholder{color:var(--muted-foreground)}.inp:focus-visible{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent)}.rel{position:relative}.in-ic{position:absolute;top:50%;transform:translateY(-50%);color:var(--muted-foreground);pointer-events:none}.wrap{display:flex;min-height:100svh;width:100%}.sb-gap{position:relative;width:var(--sw);flex-shrink:0;transition:width .2s linear}.sb{position:fixed;inset:0 auto 0 0;z-index:10;width:var(--sw);height:100svh;display:flex;flex-direction:column;background:var(--sidebar);color:var(--sidebar-foreground);border-right:1px solid var(--border);transition:left .2s linear,transform .3s ease-in-out}.wrap.collapsed .sb-gap{width:0}.wrap.collapsed .sb{left:calc(var(--sw)*-1)}.sb-head{padding:12px 10px;display:flex;flex-direction:column;gap:8px}.brand{display:flex;align-items:center;gap:10px;width:calc(100% + 8px);border-radius:8px;padding:4px;margin:-4px;transition:background .15s;text-align:left}.brand:hover{background:var(--sidebar-accent)}.logo{width:28px;height:28px;border-radius:10px;background:var(--primary);color:var(--primary-foreground);display:flex;align-items:center;justify-content:center;flex-shrink:0}.sb-content{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:0 10px}.menu{display:flex;flex-direction:column;gap:4px;list-style:none}.menu li{position:relative}.mbtn{display:flex;width:100%;align-items:center;gap:8px;overflow:hidden;border-radius:8px;padding:8px;height:32px;font-size:14px;line-height:20px}.mbtn:hover{background:var(--sidebar-accent);color:var(--sidebar-accent-foreground)}.mbtn.active{background:var(--sidebar-accent);color:var(--sidebar-accent-foreground);font-weight:500}.mbadge{position:absolute;right:4px;top:6px;height:20px;min-width:20px;display:flex;align-items:center;justify-content:center;border-radius:8px;padding:0 4px;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;pointer-events:none}.grp{margin-top:16px}.glabel{height:24px;display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-foreground)}.clr{height:20px;padding:0 6px;font-size:10px;border-radius:8px}.fwrap{padding:0 8px;display:flex;flex-direction:column;gap:16px}.flbl{font-size:12px;font-weight:500;margin-bottom:8px}.types{display:flex;flex-wrap:wrap;gap:6px}.types .btn{height:28px;padding:0 8px;font-size:12px}.sep{height:1px;width:100%;background:var(--border);flex-shrink:0}.step{display:flex;align-items:center;justify-content:space-between}.step>div{display:flex;align-items:center;gap:4px}.step .v{width:24px;text-align:center;font-size:12px}.sl{position:relative;display:flex;align-items:center;width:100%;height:16px;touch-action:none;user-select:none;cursor:pointer}.sl-track{position:relative;flex:1;height:6px;border-radius:999px;background:var(--muted);overflow:hidden}.sl-range{position:absolute;height:100%;background:v
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-alphakorner-sq-rentals-p4.txt

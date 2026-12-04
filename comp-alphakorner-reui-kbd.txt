@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Touche clavier (Kbd) — PARTIE 1/2
+# AK DESIGN — COMPOSANT Touche clavier (Kbd) — PARTIE 1/6
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-kbd-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,37 +21,5 @@ Je veux un composant "Kbd" autonome (HTML/CSS/JS vanilla, sans dépendance) insp
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ReUI Kbd — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#0a0a0a;--primary:#18181b;--primary-foreground:#fafafa;--accent:#f4f4f5;--kbd-bg:#f4f4f5;--kbd-fg:#3f3f46;--kbd-border:#d4d4d8;--kbd-shadow:0 1px 0 0 rgba(0,0,0,.06);--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--accent:#1f1f23;--kbd-bg:#27272a;--kbd-fg:#d4d4d8;--kbd-border:#3f3f46;--kbd-shadow:0 1px 0 0 rgba(0,0,0,.4)}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#d4d4d8;--primary:#fafafa;--primary-foreground:#18181b;--accent:#1f1f23;--kbd-bg:#27272a;--kbd-fg:#d4d4d8;--kbd-border:#3f3f46;--kbd-shadow:0 1px 0 0 rgba(0,0,0,.4)}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:900px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:22px;display:flex;justify-content:center}.reui-panel.reui-align-start{justify-content:flex-start}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted);align-items:flex-end}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select,.reui-control input[type=text]{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control input[type=checkbox]{width:16px;height:16px}.reui-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;font-size:12.5px;font-weight:500;padding:6px 12px;cursor:pointer;border:1px solid transparent;background:var(--primary);color:var(--primary-foreground)}.reui-btn.outline{background:transparent;border-color:var(--border);color:var(--foreground)}.cn-kbd{pointer-events:none;display:inline-flex;align-items:center;justify-content:center;user-select:none;gap:.3em;height:1.4em;min-width:1.4em;padding:0 .45em;border-radius:5px;background:var(--kbd-bg);color:var(--kbd-fg);border:1px solid var(--kbd-border);box-shadow:var(--kbd-shadow);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78em;font-weight:500;line-height:1;white-space:nowrap}.cn-kbd svg{width:11px;height:11px;flex-shrink:0}.cn-kbd-group{display:inline-flex;align-items:center;gap:4px}.reui-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border)}.reui-row:last-child{border-bottom:none}.reui-row .lbl{color:var(--muted-foreground);font-size:13px}.cn-input-group{display:flex;align-items:center;border:1px solid var(--input);border-radius:8px;background:var(--background);padding:0 8px;gap:8px;height:36px}.cn-input-group input{border:none;outline:none;background:transparent;flex:1;font-size:13px;color:var(--foreground);font-family:var(--font)}.reui-tooltip-demo{position:relative;display:inline-block}.reui-tooltip-bubble{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%);background:var(--foreground);color:var(--background);padding:6px 10px;border-radius:8px;font-size:12px;white-space:nowrap;display:none;align-items:center;gap:8px}.reui-tooltip-bubble.show{display:flex}.reui-tooltip-bubble .cn-kbd{--kbd-bg:rgba(255,255,255,.15);--kbd-fg:var(--background);--kbd-border:rgba(255,255,255,.25);--kbd-shadow:none}:root[data-theme=dark] .reui-tooltip-bubble .cn-kbd{--kbd-bg:rgba(0,0,0,.3);--kbd-fg:var(--background)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .reui-tooltip-bubble .cn-kbd{--kbd-bg:rgba(0,0,0,.3);--kbd-fg:var(--background)}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:22px;margin-bottom:16px}.reui-variant-block:last-child{margin-bottom:0}.reui-variant-demo{display:flex;align-items:flex-start;justify-content:flex-start;min-height:32px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Kbd</h1>
-<p>Étiquette de touche clavier et groupement de touches — port HTML/CSS/JS autonome de <code>registry/bases/base/ui/kbd.tsx</code> (aucune variante CVA : le composant est volontairement minimal, la richesse vient de la composition).</p>
-</div>
-<div class="reui-section">
-<h2>Constructeur de raccourci en direct</h2>
-<p class="reui-section-desc">Compose une combinaison de touches et vois le rendu Kbd correspondant.</p>
-<div class="reui-controls">
-<div class="reui-control">
-<label>Touches (séparées par +)</label>
-<input type="text" id="ctl-keys" value="Ctrl+Shift+P" style="width:220px;">
-</div>
-<div class="reui-control">
-<label>Icône sur la 1ère touche</label>
-<input type="checkbox" id="ctl-icon">
-</div>
-<div class="reui-control">
-<label>Groupées (KbdGroup)</label>
-<input type="checkbox" id="ctl-group" checked>
-</div>
-</div>
-<div class="reui-panel" id="live-kbd-panel"></div>
-</div>
-<div class="reui-section">
-<h2>Kbd seul vs KbdGroup</h2>
-<div class="reui-panel" style="gap:32px;flex-wrap:wrap;">
-<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
-<span style="font-size:11px;color:var(--muted-foreground);">Kbd isolés</span>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-kbd-p2.txt

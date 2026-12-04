@@ -1,0 +1,25 @@
+# AK DESIGN — COMPOSANT Command Button — PARTIE 3/3 (suite directe de comp-alphakorner-kokonut-command-button-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<p>Port HTML/CSS/JS autonome de <code>command-button.tsx</code> (kokonutui, MIT) — bouton avec badge de raccourci clavier qui répond réellement à ce raccourci (<code>⌘K</code> / <code>Ctrl+K</code>) en affichant un toast de confirmation.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<p class="reui-section-desc">Cliquez sur le bouton ou appuyez sur <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>K</kbd> sur Mac) n'importe où sur la page.</p>
+<div class="reui-panel">
+<div class="kok-cb-wrap">
+<button class="kok-cb" type="button" id="kok-cb-btn">
+<span class="kok-cb-sheen"></span>
+<svg class="kok-cb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm10 0h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM9 13H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2Zm10 0h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2Z"/></svg>
+<span class="kok-cb-label" id="kok-cb-label">Ouvrir la commande</span>
+<span class="kok-cb-kbd" id="kok-cb-kbd">Ctrl K</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="kok-cb-toast" id="kok-cb-toast" role="status" aria-live="polite">Palette de commandes ouverte</div><script>(function(){"use strict";var btn=document.getElementById("kok-cb-btn"),toast=document.getElementById("kok-cb-toast"),kbdLabel=document.getElementById("kok-cb-kbd"),toastTimer=null,isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||"");isMac&&(kbdLabel.textContent="\u2318 K");function trigger(){toast.classList.add("is-visible"),clearTimeout(toastTimer),toastTimer=setTimeout(function(){toast.classList.remove("is-visible")},1600)}btn.addEventListener("click",trigger),document.addEventListener("keydown",function(e){var mod=isMac?e.metaKey:e.ctrlKey;mod&&(e.key==="k"||e.key==="K")&&(e.preventDefault(),trigger())})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

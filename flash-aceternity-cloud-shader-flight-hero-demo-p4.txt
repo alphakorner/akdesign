@@ -1,103 +1,104 @@
-# AK DESIGN — SITE FLASH Hero Ciel Nuageux — Compagnie aérienne — PARTIE 4/4 (suite directe de flash-aceternity-cloud-shader-flight-hero-demo-p3.txt)
+# AK DESIGN — SITE FLASH Hero Ciel Nuageux — Compagnie aérienne — PARTIE 4/9 (suite directe de flash-aceternity-cloud-shader-flight-hero-demo-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-flight-hero-demo-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-          Sign in
-        </a>
-      </nav>
-
-      {/* hero content, left aligned with the navbar */}
-      <div className="relative z-20 mx-auto mt-16 w-full max-w-7xl px-4 md:mt-24 md:px-8">
-        <div className="max-w-2xl">
-          <h1 className="text-4xl font-bold tracking-tight text-white [text-shadow:0_2px_12px_rgba(15,42,67,0.35)] md:text-6xl">
-            Your window seat to anywhere on Earth
-          </h1>
-          <p className="mt-4 max-w-xl text-base text-balance text-white/85 md:text-lg">
-            Search 400+ airlines, watch fares drop in real time, and book in
-            under a minute. No hidden fees, no fine print, just you and the
-            clouds.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href="#"
-              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-white/90"
-            >
-              Book a flight
-            </a>
-            <a
-              href="#"
-              className="rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-            >
-              Explore destinations
-            </a>
-          </div>
-
-          {/* social proof */}
-          <div className="mt-8 flex items-center gap-3">
-            <div className="flex -space-x-2.5">
-              {[1, 2, 3, 4, 5].map((i) => (
-                <img
-                  key={i}
-                  src={`https://assets.aceternity.com/avatars/${i}.webp`}
-                  alt={`Traveller ${i}`}
-                  width={32}
-                  height={32}
-                  className="h-8 w-8 rounded-full border-2 border-white/80 object-cover"
-                />
-              ))}
-            </div>
-            <p className="text-sm text-white/85">
-              <span className="font-semibold text-white">Manu</span> and 5
-              others saved 30% on their last trip
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* window-seat wing view with a gentle in-flight bob */}
-      <motion.div
-        className="pointer-events-none absolute -bottom-6 left-0 z-10 w-[85%] md:w-[70%]"
-        animate={{ y: [0, -12, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <img
-          src="https://assets.aceternity.com/components/plane-wing.png"
-          alt="Airplane wing above the clouds"
-          className="h-auto w-full object-cover"
-        />
-      </motion.div>
-    </div>
-  );
+  return React.createElement("div", {
+    onClick: onClick,
+    className: "flex flex-col items-center justify-center gap-4 p-8 rounded-2xl border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-900 transition cursor-pointer"
+  }, children);
 }
-
-const __DemoDefault__ = CloudShaderFlightHeroDemo;
-
-
-const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
-const root = ReactDOM.createRoot(document.getElementById("root"));
-try {
-  root.render(React.createElement(RootComp));
-  setTimeout(function() {
-    var r = document.getElementById("root");
-    if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
-      var first = r.firstElementChild;
-      var cls = (first && first.className) || "";
-      var isFull = /min-h-screen|h-screen|w-screen|fixed|absolute/.test(String(cls));
-      if (!isFull) {
-        r.style.display = "flex";
-        r.style.alignItems = "center";
-        r.style.justifyContent = "center";
-        r.style.minHeight = "100vh";
-        r.style.padding = "2rem";
-      }
+function initParticlesEngine(fn) { return Promise.resolve().then(() => fn && fn({})); }
+function loadSlim() { return Promise.resolve(); }
+function Particles(props) {
+  const canvasRef = useRef(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let raf;
+    function resize() {
+      canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
     }
-  }, 50);
-} catch (e) {
-  document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
-  console.error(e);
+    resize();
+    window.addEventListener("resize", resize);
+    const opts = (props.options && props.options.particles) || {};
+    const countVal = (opts.number && opts.number.value) || 80;
+    const color = (opts.color && opts.color.value) || "#FFFFFF";
+    const minSize = (opts.size && opts.size.value && opts.size.value.min) || 0.5;
+    const maxSize = (opts.size && opts.size.value && opts.size.value.max) || 1.5;
+    const speedVal = (opts.move && opts.move.speed) || 1;
+    const particles = Array.from({length: countVal}, () => ({
+      x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+      r: minSize + Math.random()*(maxSize-minSize),
+      vx: (Math.random()-0.5)*speedVal, vy: (Math.random()-0.5)*speedVal,
+      a: Math.random()
+    }));
+    function tick() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = color;
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x<0) p.x=canvas.width; if (p.x>canvas.width) p.x=0;
+        if (p.y<0) p.y=canvas.height; if (p.y>canvas.height) p.y=0;
+        p.a += (Math.random()-0.5)*0.05; p.a = Math.max(0.1, Math.min(1, p.a));
+        ctx.globalAlpha = p.a;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(tick);
+    }
+    tick();
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); };
+  }, []);
+  return React.createElement("canvas", {
+    ref: canvasRef,
+    id: props.id,
+    className: props.className,
+    style: {width: "100%", height: "100%", display: "block"}
+  });
 }
-</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+
+function cn(...args) {
+  var classes = args.flat(Infinity).filter(Boolean).map(function(a) {
+    if (typeof a === "string") return a;
+    if (typeof a === "object" && a !== null) return Object.keys(a).filter(function(k){return a[k];}).join(" ");
+    return "";
+  }).join(" ").split(" ").filter(Boolean);
+  // Minimal tailwind-merge-like conflict resolution: within mutually-exclusive
+  // utility groups (position, inset/top/right/bottom/left, display, h-/w-/min-h-/
+  // min-w-/max-h-/max-w-, z-index, overflow), the LAST class wins, matching
+  // real tailwind-merge/cn() semantics instead of relying on generated-CSS
+  // source order (which silently breaks absolute-positioned overlays).
+  var groups = [
+    /^(static|fixed|absolute|relative|sticky)$/,
+    /^inset-/, /^inset-(x|y)-/,
+    /^top-/, /^right-/, /^bottom-/, /^left-/,
+    /^(hidden|block|inline|inline-block|flex|inline-flex|grid|inline-grid|table|contents)$/,
+    /^h-/, /^min-h-/, /^max-h-/,
+    /^w-/, /^min-w-/, /^max-w-/,
+    /^z-/,
+    /^overflow-/, /^overflow-x-/, /^overflow-y-/,
+  ];
+  var seen = {};
+  var order = [];
+  for (var ci = 0; ci < classes.length; ci++) {
+    var c = classes[ci];
+    var m = c.match(/^([a-z0-9-]+:)+/i);
+    var prefix = m ? m[0] : "";
+    var base = c.slice(prefix.length);
+    var gi = null;
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].test(base)) { gi = i; break; }
+    }
+    var key = gi !== null ? (prefix + "#g" + gi) : c;
+    if (gi !== null && seen.hasOwnProperty(key)) {
+      order[seen[key]] = c;
+    } else {
+      seen[key] = order.length;
+      order.push(c);
+    }
+  }
+  return order.join(" ");
+}
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-flight-hero-demo-p5.txt

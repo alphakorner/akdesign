@@ -1,0 +1,30 @@
+# AK DESIGN — COMPOSANT Sélecteur de dates calendrier — PARTIE 3/5 (suite directe de comp-alphakorner-form-date-picker-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-form-date-picker-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+ex:1;width:100%;max-width:var(--ak-dp-cell);height:100%;margin:0 auto;display:grid;place-items:center;border-radius:12px;border:0;background:transparent;color:var(--ak-dp-text);font:inherit;font-size:13.5px;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .15s,color .15s,transform .2s var(--ak-dp-ease)}.ak-dp-d:hover{background:#221d2d}.ak-dp-d:active{transform:scale(.92)}.ak-dp-d:focus-visible{outline:2px solid var(--ak-dp-accent-2);outline-offset:1px}.ak-dp-d.out{color:#4b4556}.ak-dp-d:disabled{color:#3d3746;cursor:not-allowed;text-decoration:line-through}.ak-dp-d.today:after{content:"";position:absolute;bottom:6px;width:4px;height:4px;border-radius:50%;background:var(--ak-dp-accent-2)}.ak-dp-d[aria-pressed=true]{background:linear-gradient(135deg,var(--ak-dp-accent),#8b5cf6);color:#130b24;font-weight:700;box-shadow:0 8px 20px -8px #a78bfae6}.ak-dp-d[aria-pressed=true]:after{background:#130b24}.ak-dp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--ak-dp-line)}.ak-dp-sum{font-size:13px;color:var(--ak-dp-muted)}.ak-dp-sum b{color:var(--ak-dp-text)}.ak-dp-btns{display:flex;gap:8px}.ak-dp-btn{height:38px;padding:0 16px;border-radius:10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.2s var(--ak-dp-ease)}.ak-dp-btn:focus-visible{outline:2px solid var(--ak-dp-accent);outline-offset:2px}.ak-dp-ghost{background:transparent;border:1px solid var(--ak-dp-line);color:var(--ak-dp-muted)}.ak-dp-ghost:hover{color:var(--ak-dp-text);border-color:var(--ak-dp-line-hi)}.ak-dp-ok{border:0;background:#f5f3fa;color:#130b24}.ak-dp-ok:hover{background:#fff;transform:translateY(-1px)}.ak-dp-ok:disabled{opacity:.35;cursor:not-allowed;transform:none}.ak-dp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media(max-width:560px){.ak-dp-panel{grid-template-columns:1fr}.ak-dp-presets{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ak-dp-line);padding:10px;scrollbar-width:none}.ak-dp-presets p{display:none}.ak-dp-pre{flex:none;background:#17131f}.ak-dp-cal{padding:14px 12px}:root{--ak-dp-cell:40px}.ak-dp-foot{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head>
+<body>
+<!-- ===== Sélecteur de plage de dates ===== -->
+<div class="ak-dp" role="group" aria-label="Choisir les dates du séjour">
+<div class="ak-dp-fields">
+<div class="ak-dp-field cur" id="ak-dp-f0"><small>Arrivée</small><b class="ph">Ajouter une date</b></div>
+<svg class="ak-dp-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+<div class="ak-dp-field" id="ak-dp-f1"><small>Départ</small><b class="ph">Ajouter une date</b></div>
+</div>
+<div class="ak-dp-panel">
+<div class="ak-dp-presets" aria-label="Raccourcis"><p>Raccourcis</p>
+<button type="button" class="ak-dp-pre" data-p="we" aria-pressed="false">Ce week-end</button>
+<button type="button" class="ak-dp-pre" data-p="7" aria-pressed="false">7 prochains jours</button>
+<button type="button" class="ak-dp-pre" data-p="14" aria-pressed="false">2 semaines</button>
+<button type="button" class="ak-dp-pre" data-p="m" aria-pressed="false">Mois prochain</button>
+</div>
+<div class="ak-dp-cal">
+<div class="ak-dp-nav">
+<button type="button" class="ak-dp-navbtn" data-d="-1" aria-label="Mois précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+<h2 id="ak-dp-month" aria-live="polite"></h2>
+<button type="button" class="ak-dp-navbtn" data-d="1" aria-label="Mois suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div class="ak-dp-wd" aria-hidden="true"><span>lu</span><span>ma</span><span>me</span><span>je</span><span>ve</span><span>sa</span><span>di</span></div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-form-date-picker-p4.txt

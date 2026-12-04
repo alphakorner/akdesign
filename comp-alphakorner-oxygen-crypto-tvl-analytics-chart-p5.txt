@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Graphique analytique TVL — PARTIE 5/5 (suite directe de comp-alphakorner-oxygen-crypto-tvl-analytics-chart-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+g><polygon class="oxy-tvl-area" points="'+areaPoints+'"></polygon><polyline class="oxy-tvl-line" points="'+linePoints+'"></polyline>'+dots+ticks+hitAreas+'</svg><div class="oxy-tvl-tooltip" id="tvl-tooltip"></div>';var svg=container.querySelector("svg"),tooltip=container.querySelector("#tvl-tooltip"),dotEls=container.querySelectorAll(".oxy-tvl-dot");function showTooltip(i,evt){dotEls.forEach(function(d2){d2.classList.remove("visible")});var dot=container.querySelector('.oxy-tvl-dot[data-idx="'+i+'"]');dot&&dot.classList.add("visible");var d=data[i];tooltip.textContent=fmtTickDate(d.date)+" \u2014 $"+d.tvl.toFixed(2)+"B";var rect=container.getBoundingClientRect(),svgRect=svg.getBoundingClientRect(),relX=xAt(i)/W*svgRect.width,relY=yAt(d.tvl)/H*svgRect.height;tooltip.style.left=relX+"px",tooltip.style.top=relY+"px",tooltip.classList.add("visible")}function hideTooltip(){dotEls.forEach(function(d){d.classList.remove("visible")}),tooltip.classList.remove("visible")}container.querySelectorAll("[data-hit]").forEach(function(hit){var idx=parseInt(hit.getAttribute("data-hit"),10);hit.addEventListener("mouseenter",function(e){showTooltip(idx)}),hit.addEventListener("touchstart",function(e){showTooltip(idx)},{passive:!0})}),container.addEventListener("mouseleave",hideTooltip)},new TvlChart(document.getElementById("tvl-card"))})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

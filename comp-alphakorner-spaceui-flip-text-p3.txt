@@ -1,0 +1,36 @@
+# AK DESIGN — COMPOSANT Texte à bascule 3D — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-flip-text-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+p-char:before{opacity:0;transform:translate(-50%,-50%) rotateX(-90deg) translateZ(.6em)}@keyframes spaceui-flip{0%{transform:rotateX(0)}25%,to{transform:rotateX(90deg)}}@keyframes spaceui-flip-fade{0%{opacity:1}30%,to{opacity:0}}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Flip Text</h1>
+<p>Port HTML/CSS/JS autonome de <code>su__flip-text.tsx</code> — animation de bascule 3D caractère par caractère, en cascade ou synchronisée, en boucle ou à durée limitée.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control" style="min-width:200px;"><label>Texte</label><input type="text" id="ctl-text" value="Alpha Korner"></div>
+<div class="reui-control"><label>Durée (s)</label><select id="ctl-duration"><option value="1.4">1.4</option><option value="2.2" selected>2.2</option><option value="3.2">3.2</option></select></div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-together"> Synchronisé (sans cascade)</label>
+<label class="reui-control chk"><input type="checkbox" id="ctl-loop" checked> Boucle infinie</label>
+</div>
+<div class="reui-panel">
+<div class="su-ft-demo" id="ft-root"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Exemples</h2>
+<div class="reui-grid-3">
+<div class="reui-panel" style="text-align:center;font-size:24px;font-weight:700;" id="ft-ex1"></div>
+<div class="reui-panel" style="text-align:center;font-size:24px;font-weight:700;color:var(--primary);" id="ft-ex2"></div>
+<div class="reui-panel" style="text-align:center;font-size:24px;font-weight:700;" id="ft-ex3"></div>
+</div>
+</div>
+</div><script>(function(){"use strict";function renderFlipText(container,text,opts){opts=opts||{};var duration=opts.duration||2.2,delay=opts.delay||0,loop=opts.loop!==!1,together=!!opts.together,separator=" ",words=text.split(separator),totalChars=text.length;function charIndex(wordIdx,charIdx){for(var idx=0,i=0;i<wordIdx;i++)idx+=words[i].length+1;return idx+charIdx}var html="";words.forEach(function(word,wordIndex){var chars=Array.from(word);html+='<span style="display:inline-block;white-space:nowrap;transform-style:preserve-3d;">',chars.forEach(function(char,charIdx){var globalIdx=charIndex(wordIndex,charIdx),calcDelay=delay;if(!together){var normalized=globalIdx/totalChars,sineValue=Math.sin(normalized*(Math.PI/2));calcDelay=sineValue*(duration*.25)+delay}html+='<span class="flip-char" data-char="'+char.replace(/"/g,"&quot;")+'" style="--flip-duration:'+duration+"s;--flip-delay:"+calcDelay+"s;--flip-iteration:"+(loop?"infinite":"1")+';transform-style:preserve-3d;">'+char+"</span>"}),wordIndex<words.length-1&&(html+='<span style="display:inline-block;">&nbsp;</span>'),html+="</span>"}),container.innerHTML=html}var root=document.getElementById("ft-root"),textCtl=document.getElementById("ctl-text"),durationCtl=document.getElementById("ctl-duration"),togetherCtl=document.getElementById("ctl-together"),loopCtl=document.getElementById("ctl-loop");function update(){renderFlipText(root,textCtl.value||"Space UI",{duration:parseFloat(durationCtl.value),together:togetherCtl.checked,loop:loopCtl.checked})}[textCtl,durationCtl,togetherCtl,loopCtl].forEach(function(el){el.addEventListener("input",update),el.addEventListener("change",update)}),update(),renderFlipText(document.getElementById("ft-ex1"),"Bienvenue",{duration:2.2}),renderFlipText(document.getElementById("ft-ex2"),"Alpha OS",{duration:1.6,together:!0}),renderFlipText(document.getElementById("ft-ex3"),"Strasbourg",{duration:2.8})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

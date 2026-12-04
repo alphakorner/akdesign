@@ -1,0 +1,33 @@
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 34/34 (suite directe de flash-mindset-changer-ypwejrm-p33.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+                    case 'home': default: content = <HomePage products={products} onProductSelect={handleProductSelect} onNavigate={handleNavigate} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} />; break;
+                }
+                const showContainer = currentPage !== 'account' && currentPage !== 'login' && currentPage !== 'orders' && currentPage !== 'home';
+                return (
+                    <>
+                        <Header onNavigate={handleNavigate} cartItemsCount={cart.reduce((sum, item) => sum + item.quantity, 0)} user={user} onSignOut={handleSignOut} toggleTheme={toggleTheme} isDarkMode={theme === 'dark'} />
+                        {currentPage !== 'home' && showContainer && <div className="max-w-screen-xl mx-auto px-4 pt-8"><BackButton /></div>}
+                        {content}
+                    </>
+                );
+            };
+
+            if (loading) return <div className="flex justify-center items-center h-screen bg-gray-50 dark:bg-gray-900"><SpinnerIcon c="w-12 h-12" /></div>;
+
+            return (
+                <div className="bg-gray-50 dark:bg-gray-950 min-h-screen transition-colors duration-200">
+                    {renderPage()}
+                    {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
+                    {showGoToTop && <button onClick={goToTop} className="fixed bottom-8 right-8 bg-orange-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg" aria-label="Scroll to top"><ChevronUpIcon /></button>}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<React.StrictMode><App /></React.StrictMode>);
+</script>
+</body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

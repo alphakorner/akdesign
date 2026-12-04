@@ -1,0 +1,28 @@
+# AK DESIGN — COMPOSANT Dialog modale accessible — PARTIE 3/3 (suite directe de comp-alphakorner-ui-dialog-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+ill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}@media(max-width:420px){.ak-dlg-actions .ak-dlg-btn{flex:1}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}}
+</style></head>
+<body>
+<main class="ak-dlg-page" id="ak-dlg-main">
+<div><b>Projet « Vitrine 2026 »</b><small aria-live="polite">Suppression définitive du projet</small></div>
+<button class="ak-dlg-btn danger" type="button" id="ak-dlg-open" aria-haspopup="dialog">Supprimer</button>
+</main>
+<div class="ak-dlg-overlay" id="ak-dlg-ov">
+<div class="ak-dlg" role="alertdialog" aria-modal="true" aria-labelledby="ak-dlg-t" aria-describedby="ak-dlg-d" tabindex="-1">
+<button class="ak-dlg-close" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+<div class="ak-dlg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></div>
+<h2 id="ak-dlg-t">Supprimer ce projet ?</h2>
+<p id="ak-dlg-d">Cette action est irréversible. Les fichiers, l'historique et les accès des membres seront définitivement effacés.</p>
+<label for="ak-dlg-in">Tapez <code>SUPPRIMER</code> pour confirmer</label>
+<input id="ak-dlg-in" autocomplete="off" spellcheck="false">
+<div class="ak-dlg-actions">
+<button class="ak-dlg-btn" type="button" data-close>Annuler</button>
+<button class="ak-dlg-btn danger" type="button" id="ak-dlg-ok" disabled>Supprimer le projet</button>
+</div>
+</div>
+</div><script>(function(){var ov=document.getElementById("ak-dlg-ov"),box=ov.querySelector(".ak-dlg"),main=document.getElementById("ak-dlg-main"),opener=document.getElementById("ak-dlg-open"),input=document.getElementById("ak-dlg-in"),ok=document.getElementById("ak-dlg-ok"),last=null,SEL='button:not([disabled]),input:not([disabled]),[href],select,textarea,[tabindex]:not([tabindex="-1"])';function focusables(){return[].slice.call(box.querySelectorAll(SEL))}function open(){var a=document.activeElement;last=a&&a!==document.body&&!box.contains(a)?a:opener,ov.classList.add("open"),main.setAttribute("inert",""),document.body.classList.add("ak-dlg-lock"),input.value="",ok.disabled=!0,setTimeout(function(){input.focus()},60)}function close(){ov.classList.remove("open"),main.removeAttribute("inert"),document.body.classList.remove("ak-dlg-lock"),(last||opener).focus()}document.addEventListener("keydown",function(e){if(ov.classList.contains("open")){if(e.key==="Escape"){e.preventDefault(),close();return}if(e.key==="Tab"){var f=focusables(),first=f[0],end=f[f.length-1];e.shiftKey&&(document.activeElement===first||document.activeElement===box)?(e.preventDefault(),end.focus()):!e.shiftKey&&document.activeElement===end&&(e.preventDefault(),first.focus())}}}),ov.addEventListener("mousedown",function(e){e.target===ov&&close()}),box.querySelectorAll("[data-close],.ak-dlg-close").forEach(function(b){b.addEventListener("click",close)}),input.addEventListener("input",function(){ok.disabled=input.value.trim().toUpperCase()!=="SUPPRIMER"}),ok.addEventListener("click",function(){main.querySelector("small").textContent="Projet supprim\xE9 (d\xE9mo) \u2014 rouvrez pour tester.",close()}),opener.addEventListener("click",open),setTimeout(open,350)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

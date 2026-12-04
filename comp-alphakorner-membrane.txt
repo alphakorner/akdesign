@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Membrane — PARTIE 1/2
+# AK DESIGN — COMPOSANT Membrane — PARTIE 1/5
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-membrane-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -24,39 +24,5 @@ Intègre dans mon projet un hero « Membrane » : un canvas plein écran dessine
 <title>Membrane — Hero interactif</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Playfair+Display:wght@500;700&display=swap"><style>:root{--bg: #08080a;--btn-dark: #18181b;--serif: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;--sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--ease-out4: cubic-bezier(.25, 1, .5, 1);--ease-inout2: cubic-bezier(.455, .03, .515, .955)}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:#fff;overflow:hidden;-webkit-text-size-adjust:100%}body{font-family:var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.hero{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--bg);touch-action:none;cursor:crosshair;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}#mesh{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;animation:canvas-in 2s var(--ease-inout2) forwards}@keyframes canvas-in{0%{opacity:0}to{opacity:1}}.content{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px;text-align:center;pointer-events:none}[data-reveal]{opacity:0;animation:reveal 1s var(--ease-out4) both;animation-delay:calc(.5s + var(--i, 0) * .13s);will-change:opacity,transform,filter}@keyframes reveal{0%{opacity:0;transform:translateY(30px) scale(.94);filter:blur(6px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}.badge{display:flex;align-items:center;justify-content:center}.laurel{display:block;width:36px;height:56px;flex:none;color:#fff;opacity:.4}.laurel--l{margin-right:-15px}.laurel--r{margin-left:-15px;transform:scaleX(-1)}.badge__center{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;padding:0 7px}.badge__label{font-family:var(--serif);font-weight:700;font-size:11px;letter-spacing:.025em;color:#ffffff8c;white-space:nowrap}.stars{display:flex;gap:2px}.stars svg{width:13px;height:13px;fill:#ffffff4d;display:block}.title{margin:28px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(3.2rem,8vw,6.5rem);line-height:1;letter-spacing:-.02em;color:#fff;text-wrap:balance}.title__hl{color:#fff6;transition:color .5s ease;pointer-events:auto;cursor:crosshair}.title__hl:hover{color:#fff}.subtitle{margin:20px 0 0;max-width:24rem;font-size:14px;line-height:1.625;color:#ffffff40}.actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;justify-content:center}.btn{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;padding:10px 28px;border-radius:9999px;font-family:var(--sans);font-size:13px;font-weight:500;line-height:1.5;text-decoration:none;cursor:pointer;transition:transform .2s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease}.btn:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:3px}.btn--primary{background:#fff;color:var(--bg)}.btn--primary:hover{box-shadow:0 0 40px #ffffff1a;transform:scale(1.02)}.btn--primary:active{transform:scale(.98)}.btn--secondary{background:var(--btn-dark);border:1px solid rgba(255,255,255,.1);color:#ffffff80}.btn--secondary:hover{border-color:#fff3;color:#ffffffb3}.btn--secondary:active{transform:scale(.98)}.proof{display:flex;align-items:center;gap:12px;margin-top:36px;font-size:12px;color:#ffffff59}.avatars{display:flex}.avatars img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--bg);margin-left:-8px;display:block;background:var(--fallback, linear-gradient(135deg, #3a3a44, #1c1c22))}.avatars img:first-child{margin-left:0}.proof strong{font-weight:500;color:#ffffff80}@media(min-width:768px){.laurel{width:44px;height:68px}.badge__label{font-size:13px}}@media(max-height:560px){.title{margin-top:14px;font-size:clamp(2.2rem,8vw,3.4rem)}.subtitle{margin-top:10px}.actions,.proof{margin-top:16px}.laurel{width:28px;height:44px}}@media(prefers-reduced-motion:reduce){[data-reveal]{animation-name:reveal-calm;animation-duration:1.2s;will-change:auto}@keyframes reveal-calm{0%{opacity:0}to{opacity:1}}.btn,.title__hl{transition-duration:.01s}}
-</style></head>
-<body>
-<!-- ============ SECTION HERO ============ -->
-<main class="hero" id="hero" aria-label="Membrane — surface interactive">
-<!-- Canvas décoratif : la membrane (aria-hidden, le contenu porte le sens) -->
-<canvas id="mesh" aria-hidden="true"></canvas>
-<div class="content">
-<!-- Badge : laurier gauche + texte + étoiles + laurier droit (miroir) -->
-<div class="badge" data-reveal style="--i:0" role="img" aria-label="Numéro 1, section interactive, cinq étoiles">
-<svg class="laurel laurel--l" viewBox="0 0 44 68" fill="currentColor" aria-hidden="true">
-<!-- Branche de laurier : tige courbe + feuilles -->
-<path d="M30 64C14 56 6 42 6 26C6 18 8 11 12 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-<ellipse cx="9"  cy="12" rx="3.2" ry="7"   transform="rotate(-20 9 12)"/>
-<ellipse cx="16" cy="9"  rx="2.8" ry="6"   transform="rotate(35 16 9)"/>
-<ellipse cx="6"  cy="24" rx="3.4" ry="7.2" transform="rotate(-38 6 24)"/>
-<ellipse cx="14" cy="21" rx="3"   ry="6.4" transform="rotate(28 14 21)"/>
-<ellipse cx="8"  cy="36" rx="3.4" ry="7.2" transform="rotate(-52 8 36)"/>
-<ellipse cx="16" cy="33" rx="3"   ry="6.4" transform="rotate(20 16 33)"/>
-<ellipse cx="13" cy="47" rx="3.2" ry="7"   transform="rotate(-62 13 47)"/>
-<ellipse cx="21" cy="44" rx="2.8" ry="6"   transform="rotate(12 21 44)"/>
-<ellipse cx="22" cy="57" rx="3"   ry="6.4" transform="rotate(-72 22 57)"/>
-<ellipse cx="29" cy="53" rx="2.6" ry="5.6" transform="rotate(4 29 53)"/>
-</svg>
-<div class="badge__center">
-<span class="badge__label">#1 Interactive Section</span>
-<span class="stars" aria-hidden="true">
-<svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
-<svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
-<svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
-<svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
-<svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
-</span>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-membrane-p2.txt

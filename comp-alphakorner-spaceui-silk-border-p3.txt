@@ -1,0 +1,43 @@
+# AK DESIGN — COMPOSANT Bordure satinée animée — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-silk-border-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.su-silk-thin:before{inset:-25%}.su-silk-thin{padding:2px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Silk Border</h1>
+<p>Composant <strong>original</strong> inspiré de l'intention d'une bordure animée façon soie (dégradé conique tournant, effet satiné) — implémentation CSS pure, sans dépendance ni shader, sans reprendre le code source « PRO ».</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Thème</label>
+<select id="ctl-preset">
+<option value="aurora" selected>aurora</option><option value="ember">ember</option>
+<option value="twilight">twilight</option><option value="ocean">ocean</option>
+<option value="sunset">sunset</option><option value="emerald">emerald</option>
+<option value="amber">amber</option><option value="violet">violet</option>
+</select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-grain"> Grain</label>
+<label class="reui-control chk"><input type="checkbox" id="ctl-animate" checked> Animer</label>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div class="su-silk" id="silk-demo" style="max-width:360px;width:100%;">
+<div class="su-silk-inner">
+<h3>Offre premium</h3>
+<p>Bordure satinée animée, 100% CSS, zéro requête réseau.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Les 8 thèmes</h2>
+<div class="reui-grid-3" id="silk-grid" style="grid-template-columns:repeat(4,1fr);"></div>
+</div>
+</div><script>(function(){"use strict";var PRESETS={aurora:["#a855f7","#ec4899","#3b82f6"],ember:["#fbbf24","#f97316","#e11d48"],twilight:["#6366f1","#8b5cf6","#ec4899"],ocean:["#06b6d4","#3b82f6","#1e3a8a"],sunset:["#f43f5e","#fb923c","#fde047"],emerald:["#34d399","#10b981","#064e3b"],amber:["#fef08a","#f59e0b","#78350f"],violet:["#c084fc","#7c3aed","#2e1065"]};function applyPreset(el,name){var c=PRESETS[name]||PRESETS.aurora;el.style.setProperty("--su-c1",c[0]),el.style.setProperty("--su-c2",c[1]),el.style.setProperty("--su-c3",c[2])}var demo=document.getElementById("silk-demo"),presetCtl=document.getElementById("ctl-preset"),grainCtl=document.getElementById("ctl-grain"),animateCtl=document.getElementById("ctl-animate");function update(){applyPreset(demo,presetCtl.value),demo.classList.toggle("su-silk-grain",grainCtl.checked),demo.classList.toggle("no-anim",!animateCtl.checked)}[presetCtl,grainCtl,animateCtl].forEach(function(el){el.addEventListener("change",update)}),update();var grid=document.getElementById("silk-grid");Object.keys(PRESETS).forEach(function(name){var wrap=document.createElement("div");wrap.className="su-silk su-silk-thin",applyPreset(wrap,name),wrap.innerHTML='<div class="su-silk-inner" style="padding:16px;"><h3 style="font-size:13px;">'+name+"</h3></div>",grid.appendChild(wrap)})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

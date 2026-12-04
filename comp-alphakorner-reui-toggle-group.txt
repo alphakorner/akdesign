@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Toggle Group reui — groupe de bascules complet — PARTIE 1/3
+# AK DESIGN — COMPOSANT Toggle Group reui — groupe de bascules complet — PARTIE 1/6
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-toggle-group-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,30 +21,5 @@ Crée un groupe de boutons bascule (toggle group) façon reui.io/shadcn, en HTML
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>reui — Toggle Group</title><style>:root{--radius-sm:4px;--radius-md:6px;--radius-lg:8px;--background:#ffffff;--foreground:#252525;--card:#ffffff;--secondary:#f7f7f7;--muted:#f7f7f7;--muted-foreground:#8a8a8a;--accent:#f2f2f2;--primary:#343434;--primary-foreground:#fafafa;--destructive:#e0393f;--border:#e5e5e5;--input:#e0e0e0;--ring:#b5b5b5;--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#212121;--foreground:#f7f7f7;--card:#2a2a2a;--secondary:#3a3a3a;--muted:#383838;--muted-foreground:#a8a8a8;--accent:#454545;--primary:#e5e5e5;--primary-foreground:#2a2a2a;--destructive:#f47b7b;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.16);--ring:#707070}}:root[data-theme=dark]{--background:#212121;--foreground:#f7f7f7;--card:#2a2a2a;--secondary:#3a3a3a;--muted:#383838;--muted-foreground:#a8a8a8;--accent:#454545;--primary:#e5e5e5;--primary-foreground:#2a2a2a;--destructive:#f47b7b;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.16);--ring:#707070}*{box-sizing:border-box}html,body{margin:0}body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:14px;line-height:1.5;padding:24px 16px 64px;-webkit-font-smoothing:antialiased}.wrap{max-width:1040px;margin:0 auto}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}h1{font-size:22px;font-weight:600;margin:0 0 4px}.sub{color:var(--muted-foreground);margin:0;font-size:13.5px;max-width:620px}.theme-btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:var(--radius-md);padding:7px 12px;font-size:13px;cursor:pointer}.theme-btn:hover{background:var(--accent)}section{margin-bottom:36px}h2.h{font-size:16px;margin:0 0 14px}.panel{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:22px}.panel .desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 18px}.controls{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:18px;border-bottom:1px dashed var(--border)}.ctrl-group{display:flex;flex-direction:column;gap:6px}.ctrl-group label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground)}.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-md);padding:2px;background:var(--secondary)}.seg button{border:none;background:transparent;color:var(--muted-foreground);font-size:12.5px;font-weight:500;padding:5px 11px;border-radius:calc(var(--radius-md) - 2px);cursor:pointer}.seg button[aria-pressed=true]{background:var(--card);color:var(--foreground);box-shadow:0 1px 2px #00000014}.preview{display:flex;align-items:center;justify-content:center;padding:26px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:18px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}.card-title{font-size:12px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.04em;margin:0}.reui-toggle-group{display:inline-flex;align-items:center;border-radius:var(--radius-lg);gap:2px}.reui-toggle-group[data-orientation=vertical]{flex-direction:column;align-items:stretch;width:fit-content}.reui-toggle-group[data-spacing="0"]{gap:0;border:1px solid var(--input);border-radius:var(--radius-lg);overflow:hidden}.reui-toggle-group[data-spacing="0"] .reui-tg-item{border-radius:0;border-left:1px solid var(--input);margin-left:-1px}.reui-toggle-group[data-spacing="0"][data-orientation=vertical] .reui-tg-item{border-left:none;border-top:1px solid var(--input);margin-left:0;margin-top:-1px;width:100%}.reui-toggle-group[data-spacing="0"] .reui-tg-item:first-child{border-left:none;margin-left:0}.reui-toggle-group[data-spacing="0"][data-orientation=vertical] .reui-tg-item:first-child{border-top:none;margin-top:0}.reui-tg-item{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;min-width:32px;padding:0 10px;border-radius:var(--radius-md);font-size:13px;font-weight:500;color:var(--muted-foreground);background:transparent;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}.reui-tg-item:hover{color:var(--foreground);background:var(--muted)}.reui-tg-item[aria-pressed=true]{background:var(--muted);color:var(--foreground)}.reui-tg-item:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 40%,transparent);z-index:1}.reui-tg-item svg{width:15px;height:15px;flex-shrink:0}.reui-toggle-group[data-variant=outline] .reui-tg-item{border:1px solid var(--input)}.reui-toggle-group[data-variant=outline][data-spacing="0"] .reui-tg-item{border:none}.reui-toggle-group[data-size=sm] .reui-tg-item{height:28px;min-width:28px;padding:0 9px;font-size:12.5px}.reui-toggle-group[data-size=lg] .reui-tg-item{height:36px;min-width:36px;padding:0 12px}.save-pill{background:var(--primary);color:var(--primary-foreground);border-radius:99px;padding:1px 7px;font-size:10.5px;font-weight:600}footer{text-align:center;color:var(--muted-foreground);font-size:11.5px;margin-top:40px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head>
-<body>
-<div class="wrap">
-<div class="top">
-<div>
-<h1>Toggle Group</h1>
-<p class="sub">Port HTML/CSS/JS autonome du composant Toggle Group de reui.io — sélection simple ou multiple, orientation, espacement et compositions notables.</p>
-</div>
-<button class="theme-btn" id="themeBtn" type="button">Thème</button>
-</div>
-<section>
-<h2 class="h">Playground</h2>
-<div class="panel">
-<p class="desc">Groupe à sélection unique : variante, taille et espacement ajustables en direct.</p>
-<div class="controls">
-<div class="ctrl-group">
-<label>Variante</label>
-<div class="seg" id="variantSeg">
-<button type="button" aria-pressed="false" data-v="default">Default</button>
-<button type="button" aria-pressed="true" data-v="outline">Outline</button>
-</div>
-</div>
-<div class="ctrl-group">
-<label>Taille</label>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-toggle-group-p2.txt

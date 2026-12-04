@@ -1,0 +1,39 @@
+# AK DESIGN — COMPOSANT Login with Email and Password — PARTIE 3/3 (suite directe de comp-alphakorner-blocks-login-03-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="reui-section">
+<h2>Aperçu</h2>
+<p class="reui-section-desc">Bascule afficher/masquer sur le mot de passe et validation au submit.</p>
+<div class="reui-panel">
+<div class="blk-stage">
+<div class="blk-card-frame">
+<h3 class="blk-h">Bienvenue</h3>
+<p class="blk-sub">Entrez vos identifiants pour accéder à votre compte.</p>
+<form id="l03-form" novalidate>
+<div class="blk-field">
+<label class="blk-label" for="l03-email">Email</label>
+<input class="blk-input" id="l03-email" type="email" placeholder="brice@alpha-korner.com" autocomplete="email">
+<p class="blk-err" id="l03-err-email">Merci de saisir une adresse email valide.</p>
+</div>
+<div class="blk-field">
+<label class="blk-label" for="l03-password">Mot de passe</label>
+<div class="blk-relative">
+<input class="blk-input" id="l03-password" type="password" placeholder="**************" autocomplete="current-password">
+<button class="blk-pw-toggle" type="button" id="l03-toggle" aria-label="Afficher le mot de passe">
+<svg id="l03-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+</div>
+<p class="blk-err" id="l03-err-pw">Le mot de passe est requis.</p>
+</div>
+<button class="blk-btn" type="submit">Se connecter</button>
+</form>
+<p class="blk-foot">Mot de passe oublié ? <a href="#">Réinitialiser le mot de passe</a></p>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";function isValidEmail(v){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}var form=document.getElementById("l03-form"),email=document.getElementById("l03-email"),pw=document.getElementById("l03-password"),errEmail=document.getElementById("l03-err-email"),errPw=document.getElementById("l03-err-pw");form.addEventListener("submit",function(e){e.preventDefault();var okEmail=isValidEmail(email.value.trim()),okPw=pw.value.length>0;email.setAttribute("aria-invalid",okEmail?"false":"true"),pw.setAttribute("aria-invalid",okPw?"false":"true"),errEmail.setAttribute("data-show",okEmail?"false":"true"),errPw.setAttribute("data-show",okPw?"false":"true")});var toggle=document.getElementById("l03-toggle"),eye=document.getElementById("l03-eye");toggle.addEventListener("click",function(){var show=pw.type==="password";pw.type=show?"text":"password",toggle.setAttribute("aria-label",show?"Masquer le mot de passe":"Afficher le mot de passe"),eye.innerHTML=show?'<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.6 21.6 0 0 1 5.06-6.06M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.6 21.6 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>':'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/>'})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

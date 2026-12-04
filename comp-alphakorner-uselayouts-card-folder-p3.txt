@@ -1,0 +1,40 @@
+# AK DESIGN — COMPOSANT Card Folder — PARTIE 3/3 (suite directe de comp-alphakorner-uselayouts-card-folder-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+-cf-card:hover .usl-cf-arrow{transform:translate(4px) scale(1.15)}.usl-cf-caption{position:absolute;left:0;right:0;bottom:0;padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;z-index:5}.usl-cf-caption h3{margin:0;font-size:16px;font-weight:600}.usl-cf-caption p{margin:0;font-size:13px;opacity:.82;line-height:1.5}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Card Folder</h1>
+<p>Carte de dossier animée avec image de fond, objet 3D flottant, effets au survol, et couleurs/textes personnalisables.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Survolez la carte : la photo de fond zoome, l'objet flottant remonte et grossit, le "dossier" coloré glisse vers le bas pour révéler la scène. Changez la couleur du dossier avec les pastilles ci-dessous.</p>
+<div class="usl-cf-controls" id="usl-cf-swatches"></div>
+<div class="reui-panel">
+<div class="usl-cf-wrap">
+<div class="usl-cf-card" id="usl-cf-card">
+<div class="usl-cf-bg" style="background-image:linear-gradient(150deg,#b98cf0,#5a3d8c)"></div>
+<div class="usl-cf-object"><span class="usl-cf-emoji">🎨</span></div>
+<div class="usl-cf-flap">
+<div class="usl-cf-flap-shape" id="usl-cf-flap-shape"></div>
+<div class="usl-cf-num" id="usl-cf-num" style="color:#3B2F63">01</div>
+<div class="usl-cf-arrow">
+<svg viewBox="0 0 24 24" fill="none" stroke="#3B2F63" stroke-width="2.2" id="usl-cf-arrow-svg"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+</div>
+<div class="usl-cf-caption" id="usl-cf-caption" style="color:#3B2F63">
+<h3>Palette Lab</h3>
+<p>Systèmes de couleurs doux pour équipes produit.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var THEMES=[{folder:"#E8DFFB",text:"#3B2F63",emoji:"\u{1F3A8}",bg:"linear-gradient(150deg,#b98cf0,#5a3d8c)",title:"Palette Lab",desc:"Syst\xE8mes de couleurs doux pour \xE9quipes produit."},{folder:"#FFE8D6",text:"#5C3D2E",emoji:"\u{1F4F7}",bg:"linear-gradient(150deg,#f5b27a,#8a4a24)",title:"Shot List",desc:"Photos de campagne, pr\xEAtes \xE0 \xEAtre class\xE9es."},{folder:"#D8F5E4",text:"#1F4D38",emoji:"\u{1FAB4}",bg:"linear-gradient(150deg,#7fd6a3,#1f5e3f)",title:"Garden UI",desc:"Des composants qui \xE9voluent avec votre feuille de route."},{folder:"#FDE7EC",text:"#7A2E42",emoji:"\u{1F48C}",bg:"linear-gradient(150deg,#f19bb0,#7a2e42)",title:"Love Notes",desc:"Messages clients archiv\xE9s, tri\xE9s par campagne."}],current=0,swatchWrap=document.getElementById("usl-cf-swatches");THEMES.forEach(function(t,i){var s=document.createElement("div");s.className="usl-cf-swatch"+(i===0?" active":""),s.style.background=t.folder,s.addEventListener("click",function(){setTheme(i)}),swatchWrap.appendChild(s)});var card=document.getElementById("usl-cf-card"),flapShape=document.getElementById("usl-cf-flap-shape"),num=document.getElementById("usl-cf-num"),arrowSvg=document.getElementById("usl-cf-arrow-svg"),caption=document.getElementById("usl-cf-caption"),bgEl=card.querySelector(".usl-cf-bg"),emoji=card.querySelector(".usl-cf-emoji");function setTheme(i){current=i;var t=THEMES[i];swatchWrap.querySelectorAll(".usl-cf-swatch").forEach(function(s,idx){s.classList.toggle("active",idx===i)}),card.style.borderColor=t.folder,flapShape.style.background=t.folder,num.style.color=t.text,caption.style.color=t.text,arrowSvg.setAttribute("stroke",t.text),bgEl.style.backgroundImage=t.bg,emoji.textContent=t.emoji,num.textContent=String(i+1).padStart(2,"0"),caption.querySelector("h3").textContent=t.title,caption.querySelector("p").textContent=t.desc}setTheme(0)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

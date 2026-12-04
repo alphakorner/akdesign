@@ -1,34 +1,7 @@
-# AK DESIGN — COMPOSANT Tiroir fluide — PARTIE 2/2 (suite directe de comp-alphakorner-kokonut-smooth-drawer.txt)
+# AK DESIGN — COMPOSANT Tiroir fluide — PARTIE 2/4 (suite directe de comp-alphakorner-kokonut-smooth-drawer.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-smooth-drawer-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-<div class="reui-panel" style="display:flex;justify-content:center;">
-<button class="kok-dr-trigger" id="dr-open">Ouvrir le tiroir</button>
-</div>
-</div>
-</div>
-<div class="kok-dr-overlay" id="dr-overlay"></div>
-<div class="kok-dr-panel kok-dr-pos-bottom" id="dr-panel" role="dialog" aria-modal="true" aria-labelledby="dr-title" tabindex="-1">
-<div class="kok-dr-handle"></div>
-<button class="kok-dr-close" id="dr-close" aria-label="Fermer">×</button>
-<div class="kok-dr-content">
-<div class="kok-dr-head">
-<div class="kok-dr-logo">AK</div>
-<h3 id="dr-title">Bibliothèque Pro</h3>
-</div>
-<p class="kok-dr-desc">Plus de 100 composants d'interface et modèles prêts pour React, Next.js et Tailwind CSS. Ne perdez plus de temps sur le design, concentrez-vous sur la livraison.</p>
-<div class="kok-dr-price">
-<div><span class="kok-dr-price-now">99€</span><span class="kok-dr-price-old">169€</span></div>
-<div class="kok-dr-price-meta"><span>Accès à vie</span><span>Paiement unique</span></div>
-</div>
-<a class="kok-dr-cta" href="#" id="dr-cta">
-<span class="kok-dr-cta-sheen"></span>
-<span>Acheter maintenant</span>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a5 5 0 015 5v1a5 5 0 01-10 0V7a5 5 0 015-5z"/><path d="M8 11v2a4 4 0 008 0v-2M12 17v4M9 21h6"/></svg>
-</a>
-<button class="kok-dr-secondary" id="dr-later">Plus tard</button>
-</div>
-</div><script>(function(){"use strict";var overlay=document.getElementById("dr-overlay"),panel=document.getElementById("dr-panel"),openBtn=document.getElementById("dr-open"),closeBtn=document.getElementById("dr-close"),laterBtn=document.getElementById("dr-later"),ctaBtn=document.getElementById("dr-cta"),posSelect=document.getElementById("dr-position"),isOpen=!1;function applyPosition(){var pos=posSelect.value;panel.classList.remove("kok-dr-pos-bottom","kok-dr-pos-right"),panel.classList.add(pos==="right"?"kok-dr-pos-right":"kok-dr-pos-bottom")}applyPosition(),posSelect.addEventListener("change",function(){isOpen&&close(),applyPosition()});function open(){isOpen=!0,overlay.classList.add("kok-dr-open"),panel.classList.add("kok-dr-open"),document.body.style.overflow="hidden",panel.focus(),document.addEventListener("keydown",onKeydown)}function close(){isOpen=!1,overlay.classList.remove("kok-dr-open"),panel.classList.remove("kok-dr-open"),document.body.style.overflow="",document.removeEventListener("keydown",onKeydown),openBtn.focus()}function onKeydown(e){e.key==="Escape"&&close()}openBtn.addEventListener("click",open),closeBtn.addEventListener("click",close),laterBtn.addEventListener("click",close),overlay.addEventListener("click",close),ctaBtn.addEventListener("click",function(e){e.preventDefault(),ctaBtn.querySelector("span:nth-child(2)").textContent="Merci pour votre achat !",setTimeout(close,900)})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-<<<FIN
+<title>Tiroir fluide — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kok-dr-trigger{height:38px;padding:0 18px;border-radius:9px;border:1px solid var(--border);background:var(--background);color:var(--foreground);font-weight:600;font-size:13px;cursor:pointer}.kok-dr-trigger:hover{background:var(--muted)}.kok-dr-overlay{position:fixed;inset:0;background:#0000;pointer-events:none;transition:background .35s ease;z-index:100}.kok-dr-overlay.kok-dr-open{background:#00000080;pointer-events:auto}.kok-dr-panel{position:fixed;z-index:101;background:var(--card);color:var(--card-foreground);box-shadow:0 -10px 40px #00000040;border:1px solid var(--border);transition:transform .45s cubic-bezier(.32,.72,0,1)}.kok-dr-panel.kok-dr-pos-bottom{left:0;right:0;bottom:0;border-radius:20px 20px 0 0;transform:translateY(100%);padding:10px 22px 26px;max-width:420px;margin:0 auto}.kok-dr-panel.kok-dr-pos-bottom.kok-dr-open{transform:translateY(0)}.kok-dr-panel.kok-dr-pos-right{top:0;right:0;bottom:0;width:min(360px,88vw);border-radius:20px 0 0 20px;transform:translate(100%);padding:20px 22px 26px;display:flex;flex-direction:column;justify-content:center}.kok-dr-panel.kok-dr-pos-right.kok-dr-open{transform:translate(0)}.kok-dr-handle{width:40px;height:4px;border-radius:99px;background:var(--border);margin:6px auto 14px}.kok-dr-pos-right .kok-dr-handle{display:none}.kok-dr-close{position:absolute;top:14px;right:16px;width:28px;height:28px;border-radius:50%;bor
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-smooth-drawer-p3.txt

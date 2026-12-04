@@ -1,0 +1,32 @@
+# AK DESIGN — COMPOSANT Compteur à rouleaux animé — PARTIE 3/3 (suite directe de comp-alphakorner-oxygen-spinning-counter-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+x;align-items:center;gap:8px}.oxy-sc-btn{border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;border:none;cursor:pointer;font-family:var(--font)}.oxy-sc-btn.minus{background:var(--muted);color:var(--foreground)}.oxy-sc-btn.minus:hover{background:var(--accent)}.oxy-sc-btn.plus{background:var(--foreground);color:var(--background)}.oxy-sc-btn.plus:hover{opacity:.88}.oxy-sc-btn.random{background:#2563eb;color:#fff}.oxy-sc-btn.random:hover{background:#1d4ed8}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Spinning Counter</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/spinning-counter.tsx</code> — compteur à rouleaux (odomètre) façon TPS réseau Solana : chaque chiffre tourne indépendamment vers sa nouvelle valeur avec un dégradé de masquage en haut/bas.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">+1, -1 ou valeur aléatoire — chaque chiffre s'anime indépendamment.</p>
+<div class="reui-panel">
+<div class="oxy-sc">
+<div class="oxy-sc-caption">Live Solana Network TPS</div>
+<div class="oxy-sc-reel" id="oxy-sc-reel"></div>
+<div class="oxy-sc-controls">
+<button class="oxy-sc-btn minus" id="oxy-sc-minus">- 1</button>
+<button class="oxy-sc-btn plus" id="oxy-sc-plus">+ 1</button>
+<button class="oxy-sc-btn random" id="oxy-sc-random">Random</button>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var count=1284,reel=document.getElementById("oxy-sc-reel");function buildReel(){reel.innerHTML="";var digits=String(count).padStart(4,"0").split("");digits.forEach(function(d){var col=document.createElement("div");col.className="oxy-sc-col";var strip=document.createElement("div");strip.className="oxy-sc-strip";for(var n=0;n<10;n++){var dg=document.createElement("div");dg.className="oxy-sc-digit",dg.textContent=n,strip.appendChild(dg)}col.appendChild(strip),reel.appendChild(col),requestAnimationFrame(function(){strip.style.transform="translateY(-"+parseInt(d,10)*36+"px)"})})}buildReel();function updateReel(){var digits=String(count).padStart(4,"0").split(""),cols=reel.querySelectorAll(".oxy-sc-col");if(cols.length!==digits.length){buildReel();return}cols.forEach(function(col,i){var strip=col.querySelector(".oxy-sc-strip");strip.style.transform="translateY(-"+parseInt(digits[i],10)*36+"px)"})}document.getElementById("oxy-sc-plus").addEventListener("click",function(){count=count+1,updateReel()}),document.getElementById("oxy-sc-minus").addEventListener("click",function(){count=Math.max(0,count-1),updateReel()}),document.getElementById("oxy-sc-random").addEventListener("click",function(){count=Math.floor(1e3+Math.random()*9e3),updateReel()})})();
+</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

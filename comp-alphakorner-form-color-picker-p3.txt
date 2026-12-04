@@ -1,0 +1,29 @@
+# AK DESIGN — COMPOSANT Sélecteur de couleur — PARTIE 3/5 (suite directe de comp-alphakorner-form-color-picker-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-form-color-picker-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+:var(--ak-cp-text);font:inherit;font-size:13.5px;font-variant-numeric:tabular-nums;outline:none;transition:.2s}.ak-cp-out:focus{border-color:var(--ak-cp-c);box-shadow:0 0 0 3px color-mix(in srgb,var(--ak-cp-c) 25%,transparent)}.ak-cp-out[aria-invalid=true]{border-color:#fb7185}.ak-cp-copy{position:relative;width:38px;height:38px;border-radius:10px;border:1px solid var(--ak-cp-line);background:#0d0d0f;color:var(--ak-cp-text);cursor:pointer;display:grid;place-items:center;transition:.2s}.ak-cp-copy:hover{border-color:var(--ak-cp-line-hi);background:#17171a}.ak-cp-copy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .3s var(--ak-cp-ease),opacity .2s}.ak-cp-copy .ok{position:absolute;opacity:0;transform:scale(.4);stroke:#4ade80}.ak-cp-copy.done .cp{opacity:0;transform:scale(.4)}.ak-cp-copy.done .ok{opacity:1;transform:none}.ak-cp-mode:focus-visible,.ak-cp-copy:focus-visible,.ak-cp-sw:focus-visible,.ak-cp-eye:focus-visible{outline:2px solid var(--ak-cp-c);outline-offset:2px}.ak-cp-head{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 8px;font-size:12px;color:var(--ak-cp-muted)}.ak-cp-eye{border:0;background:none;color:var(--ak-cp-muted);font:inherit;font-size:12px;cursor:pointer;padding:2px 4px;border-radius:6px}.ak-cp-eye:hover{color:var(--ak-cp-text)}.ak-cp-sws{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}.ak-cp-sw{aspect-ratio:1;border-radius:9px;border:0;cursor:pointer;background:var(--s);box-shadow:inset 0 0 0 1px #ffffff1f;transition:transform .25s var(--ak-cp-ease),box-shadow .2s}.ak-cp-sw:hover{transform:translateY(-2px) scale(1.08)}.ak-cp-sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ak-cp-card),0 0 0 4px var(--s)}.ak-cp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}}
+</style></head>
+<body>
+<!-- ===== Sélecteur de couleur ===== -->
+<div class="ak-cp" role="group" aria-label="Sélecteur de couleur">
+<div class="ak-cp-area" tabindex="0" role="slider" aria-label="Saturation et luminosité" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="">
+<span class="ak-cp-thumb" aria-hidden="true"></span>
+</div>
+<div class="ak-cp-row">
+<span class="ak-cp-swatch" aria-hidden="true"></span>
+<div class="ak-cp-sliders">
+<div class="ak-cp-range hue"><input type="range" min="0" max="360" step="1" aria-label="Teinte" id="ak-cp-h"></div>
+<div class="ak-cp-range alpha"><input type="range" min="0" max="100" step="1" aria-label="Opacité" id="ak-cp-a"></div>
+</div>
+</div>
+<div class="ak-cp-vals">
+<button type="button" class="ak-cp-mode" aria-label="Changer de format, actuel : HEX"><span>HEX</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3-3 3 3M3 7.5l3 3 3-3"/></svg></button>
+<input class="ak-cp-out" type="text" spellcheck="false" aria-label="Valeur de la couleur">
+<button type="button" class="ak-cp-copy" aria-label="Copier la valeur"><svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+</div>
+<div class="ak-cp-head"><span>Palette de la marque</span><button type="button" class="ak-cp-eye" id="ak-cp-rand">Aléatoire</button></div>
+<div class="ak-cp-sws" role="group" aria-label="Couleurs prédéfinies"></div>
+<p class="ak-cp-sr" role="status" id="ak-cp-live"></p>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-form-color-picker-p4.txt

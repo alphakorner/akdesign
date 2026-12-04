@@ -1,0 +1,22 @@
+# AK DESIGN — COMPOSANT Particules connectées — PARTIE 3/3 (suite directe de comp-alphakorner-bg-particules-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<canvas class="ak-plex__canvas" data-ak-plex></canvas>
+<div class="ak-plex__vignette"></div>
+<div class="ak-plex__grain"></div>
+</div>
+<!-- Contenu hero -->
+<section class="ak-plex__hero">
+<span class="ak-plex__badge"><span class="ak-plex__dot"></span>Réseau · temps réel</span>
+<h1 class="ak-plex__title">Tout est <span class="ak-plex__grad">connecté</span></h1>
+<p class="ak-plex__lead">Un réseau de particules qui se relient au gré de leur dérive — et de votre curseur. Canvas léger, net sur écrans Retina.</p>
+<div class="ak-plex__cta">
+<button type="button" class="ak-plex__btn ak-plex__btn--primary" aria-label="Rejoindre le réseau">Rejoindre le réseau</button>
+<button type="button" class="ak-plex__btn ak-plex__btn--ghost" aria-label="Architecture">Architecture</button>
+</div>
+</section>
+</main><script>(function(){var cv=document.querySelector("[data-ak-plex]");if(!cv||!cv.getContext)return;var ctx=cv.getContext("2d"),reduce=window.matchMedia("(prefers-reduced-motion: reduce)"),W=0,H=0,dpr=1,pts=[],raf=0,LINK=140,mouse={x:-9999,y:-9999};function resize(){dpr=Math.min(window.devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight,cv.width=Math.round(W*dpr),cv.height=Math.round(H*dpr),ctx.setTransform(dpr,0,0,dpr,0,0),LINK=Math.max(90,Math.min(150,W/9));var n=Math.round(Math.min(130,W*H/11e3));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.4+.6});reduce.matches&&draw(!1)}function draw(move){ctx.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];move&&(p.x+=p.vx,p.y+=p.vy,(p.x<0||p.x>W)&&(p.vx*=-1),(p.y<0||p.y>H)&&(p.vy*=-1));for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;d<LINK*LINK&&(ctx.strokeStyle="rgba(56,189,248,"+(1-Math.sqrt(d)/LINK)*.35+")",ctx.lineWidth=1,ctx.beginPath(),ctx.moveTo(p.x,p.y),ctx.lineTo(q.x,q.y),ctx.stroke())}var mx=p.x-mouse.x,my=p.y-mouse.y,md=Math.sqrt(mx*mx+my*my);md<LINK*1.4&&(ctx.strokeStyle="rgba(52,211,153,"+(1-md/(LINK*1.4))*.6+")",ctx.beginPath(),ctx.moveTo(p.x,p.y),ctx.lineTo(mouse.x,mouse.y),ctx.stroke()),ctx.fillStyle="rgba(186,230,253,.9)",ctx.beginPath(),ctx.arc(p.x,p.y,p.r,0,6.2832),ctx.fill()}}function loop(){draw(!0),raf=requestAnimationFrame(loop)}function start(){!raf&&!reduce.matches&&!document.hidden&&(raf=requestAnimationFrame(loop))}function stop(){cancelAnimationFrame(raf),raf=0}window.addEventListener("resize",function(){resize()}),window.addEventListener("pointermove",function(e){var b=cv.getBoundingClientRect();mouse.x=e.clientX-b.left,mouse.y=e.clientY-b.top},{passive:!0}),window.addEventListener("pointerleave",function(){mouse.x=mouse.y=-9999}),document.addEventListener("visibilitychange",function(){document.hidden?stop():start()}),reduce.addEventListener("change",function(){stop(),reduce.matches?draw(!1):start()}),resize(),draw(!1),start()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

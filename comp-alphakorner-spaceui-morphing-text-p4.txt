@@ -1,0 +1,27 @@
+# AK DESIGN — COMPOSANT Texte qui se métamorphose — PARTIE 4/4 (suite directe de comp-alphakorner-spaceui-morphing-text-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+</script><script>(function(){"use strict";var MorphingText=window.MorphingText,liveInstance=MorphingText(document.getElementById("mt-live-text"),["Alpha OS","Alpha Korner","Groupe Alpha Nex","Sites sur-mesure"],2400,!0);function applyLive(){var interval=parseInt(document.getElementById("ctl-interval").value,10),texts=document.getElementById("ctl-texts").value.split(";").map(function(t){return t.trim()}).filter(Boolean);texts.length===0&&(texts=["SpaceUI"]),liveInstance.setTexts(texts,interval)}document.getElementById("ctl-interval").addEventListener("change",applyLive),document.getElementById("ctl-texts").addEventListener("change",applyLive);var VARIANT_ARGS={"Accroche produit":{texts:["Plus rapide","Plus simple","Sans code"],interval:2200,pauseOnHover:!0},"Statuts de chargement":{texts:["Chargement\u2026","Presque pr\xEAt\u2026","Finalisation\u2026"],interval:1800,pauseOnHover:!0},Multilingue:{texts:["Bonjour","Hello","Hallo","Ciao"],interval:2e3,pauseOnHover:!0}};MorphingText(document.getElementById("mt-demo-1"),VARIANT_ARGS["Accroche produit"].texts,VARIANT_ARGS["Accroche produit"].interval,!0),MorphingText(document.getElementById("mt-demo-2"),VARIANT_ARGS["Statuts de chargement"].texts,VARIANT_ARGS["Statuts de chargement"].interval,!0),MorphingText(document.getElementById("mt-demo-3"),VARIANT_ARGS.Multilingue.texts,VARIANT_ARGS.Multilingue.interval,!0);var engineSrc=document.getElementById("mt-engine").textContent;function standaloneVariantDoc(name){var fullCss=document.querySelector("style").textContent,args=VARIANT_ARGS[name];return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+<div class="su-mt" style="min-height:70px;"><span class="su-mt-text su-mt-mini" id="mt-mount"></span></div>
+<script>
+`+engineSrc+`
+<\/script>
+<script>
+window.MorphingText(document.getElementById("mt-mount"), `+JSON.stringify(args.texts)+", "+args.interval+", "+args.pauseOnHover+`);
+<\/script>
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name)});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

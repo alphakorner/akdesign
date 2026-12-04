@@ -1,30 +1,66 @@
-# AK DESIGN — COMPOSANT Bento Grid — PARTIE 2/2 (suite directe de comp-alphakorner-kokonut-bento-grid.txt)
+# AK DESIGN — COMPOSANT Bento Grid — PARTIE 2/5 (suite directe de comp-alphakorner-kokonut-bento-grid.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-bento-grid-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-.kok-counter span{font-size:17px;color:var(--muted-foreground);font-weight:500;}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Bento Grid</h1>
-<p>Port HTML/CSS/JS autonome de <code>bento-grid.tsx</code> — grille responsive à cellules de tailles variées, contenu riche par cellule, animation d'entrée au scroll et léger tilt 3D au survol.</p>
-</div>
-<div class="reui-section">
-<h2>Démonstration</h2>
-<p class="reui-section-desc">Chaque carte s'anime à l'apparition (fondu + translation en cascade) et réagit à la position du curseur (tilt 3D léger). Survolez une carte pour révéler la flèche.</p>
-<div class="kok-grid" id="kok-bento"></div>
-</div>
-</div><script>(function(){"use strict";var ICONS={check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>',arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',zap:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg>',sparkles:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>'};function tile(letter,label){return'<div class="kok-icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><text x="12" y="16" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" stroke="none" fill="currentColor">'+letter+"</text></svg><span>"+label+"</span></div>"}var CODE=`const createAgent = async () => {
-  const agent = new AIAgent({
-    model: 'claude-4',
-    tools: [codeAnalysis, dataProcessing],
-    memory: new ConversationalMemory()
-  });
+.reui-wrap{max-width:1200px;margin:0 auto;}
+.reui-page-header{margin-bottom:28px;}
+.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px;}
+.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px;}
+.reui-section{margin-bottom:40px;}
+.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px;}
+.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px;}
+.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
 
-  await agent.learn(domainData);
-  return agent;
-};`,cards=[{span:"kok-c2 kok-r2",title:"Construire la technologie de demain",desc:"Nous concevons des applications de niveau entreprise qui \xE9voluent avec des architectures cloud-native et micro-services.",body:'<ul class="kok-spot-list">'+["Architecture micro-services","Calcul serverless","Orchestration de conteneurs","Conception API-first","Syst\xE8mes \xE9v\xE9nementiels"].map(function(t){return"<li>"+ICONS.check+"<span>"+t+"</span></li>"}).join("")+"</ul>"},{span:"kok-c2",title:"Agents IA & automatisation",desc:"Des agents intelligents qui apprennent, s'adaptent et automatisent des flux complexes.",body:'<div class="kok-term"><div class="kok-term-label">server.ts</div><pre id="kok-typed"></pre></div>'},{span:"",title:"Partenaires de confiance",desc:"Nous travaillons avec les principaux fournisseurs IA et cloud.",body:'<div class="kok-icons-grid">'+tile("O","OpenAI")+tile("A","Anthropic")+tile("G","Google")+tile("M","Mistral")+tile("D","DeepSeek")+'<div class="kok-icon-tile">'+ICONS.sparkles.replace('width="2"','width="2" style="width:20px;height:20px"')+"<span>Plus</span></div></div>"},{span:"kok-r2",title:"Chronologie d'innovation",desc:"\xC0 la pointe de l'IA et du cloud computing.",body:'<div class="kok-timeline">'+[["2021","Int\xE9gration IA avanc\xE9e & API LLM"],["2022","Syst\xE8mes multi-agents & RAG"],["2023","Agents autonomes & r\xE9seaux neuronaux"],["2024","Infrastructure pr\xEAte pour l'AGI"]].map(function(x){return'<div class="kok-t-item"><b>'+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("")+"</div>"},{span:"",title:"Fiabilit\xE9 de la plateforme",desc:"Indicateurs cl\xE9s de performance en temps r\xE9el.",body:'<div id="kok-metrics"></div>'},{span:"",title:"R\xE9duction des co\xFBts",desc:"\xC9conomies moyennes constat\xE9es chez nos clients apr\xE8s migration.",body:'<div class="kok-counter"><b id="kok-counter-val">0</b><span>%</span></div>'}],grid=document.getElementById("kok-bento");cards.forEach(function(c,i){var el=document.createElement("div");el.className="kok-card "+c.span,el.innerHTML='<div class="kok-card-inner"><div class="kok-card-top"><h3>'+c.title+'</h3><span class="kok-arrow">'+ICONS.arrow+"</span></div><p>"+c.desc+"</p>"+c.body+"</div>",el.addEventListener("mousemove",function(e){var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.transform="translateY(-4px) rotateX("+-py*4+"deg) rotateY("+px*4+"deg)"}),el.addEventListener("mouseleave",function(){el.style.transform=""}),grid.appendChild(el)});var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,allCards=grid.querySelectorAll(".kok-card");if("IntersectionObserver"in window&&!reduced){var io=new IntersectionObserver(function(entries){entries.forEach(function(entry,idx){entry.isIntersecting&&(setTimeout(function(){entry.target.classList.add("kok-in"),startTyping(),startMetrics(),startCounter()},idx*90),io.unobserve(entry.target))})},{threshold:.2});allCards.forEach(function(c){io.observe(c)})}else allCards.forEach(function(c){c.classList.add("kok-in")}),startTyping(),startMetrics(),startCounter();var typedStarted=!1;function startTyping(){if(typedStarted)return;typedStarted=!0;var el=document.getElementById("kok-typed");if(!el)return;var i=0;function step(){i<=CODE.length&&(el.textContent=CODE.slice(0,i),i++,setTimeout(step,reduced?0:12+Math.random()*22))}step()}var metricsStarted=!1;function startMetrics(){if(!metricsStarted){metricsStarted=!0;var el=document.getElementById("kok-metrics");if(el){var metrics=[{label:"Disponibilit\xE9",value:99,suffix:"%",color:"#10b981"},{label:"Temps de r\xE9ponse",value:85,suffix:"ms",color:"#3b82f6"},{label:"R\xE9duction des co\xFBts",value:42,suffix:"%",color:"#8b5cf6"}];el.innerHTML=metrics.map(function(m,i){return'<div class="kok-metric" style="transition-delay:'+i*.12+'s"><div class="kok-metric-head"><span>'+m.label+"</span><span>"+m.value+m.suffix+'</span></div><div class="kok-metric-track"><div class="kok-metric-fill" style="background:'+m.color+'" data-w="'+Math.min(100,m.value)+'"></div></div></div>'}).join(""),requestAnimationFrame(function(){el.querySelectorAll(".kok-metric-fill").forEach(function(f){f.style.width=f.getAttribute("data-w")+"%"})})}}}var counterStarted=!1;function startCounter(){if(!counterStarted){counterStarted=!0;var elVal=document.getElementById("kok-counter-val");if(elVal){var start=0,end=38,duration=1400,frameRate=1e3/60,totalFrames=Math.round(duration/frameRate),frame=0;if(reduced){elVal.textContent=end;return}var t=setInterval(function(){frame++;var progress=frame/totalFrames,eased=1-Math.pow(1-progress,3),val=start+(end-start)*eased;elVal.textContent=Math.min(val,end).toFixed(0),frame>=totalFrames&&clearInterval(t)},frameRate)}}}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+/* ===== Bento Grid ===== */
+.kok-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(140px,auto);gap:16px;}
+@media (max-width:900px){.kok-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.kok-grid{grid-template-columns:1fr;}}
+.kok-c2{grid-column:span 2;}
+.kok-c4{grid-column:span 4;}
+@media (max-width:900px){.kok-c4{grid-column:span 2;}}
+@media (max-width:560px){.kok-c2,.kok-c4{grid-column:span 1;}}
+.kok-r2{grid-row:span 2;}
+
+.kok-card{
+  position:relative;display:flex;flex-direction:column;gap:10px;height:100%;
+  border-radius:16px;padding:20px;overflow:hidden;
+  border:1px solid var(--border);
+  background:linear-gradient(to bottom, color-mix(in srgb, var(--card) 92%, var(--foreground) 2%), var(--card));
+  box-shadow:0 4px 20px rgba(0,0,0,.04);
+  transition:transform .12s ease-out, border-color .3s, box-shadow .3s;
+  transform-style:preserve-3d;
+  will-change:transform;
+  opacity:0;transform:translateY(20px);
+}
+.kok-card.kok-in{opacity:1;transform:translateY(0);transition:opacity .5s ease-out,transform .5s ease-out;}
+.kok-card:hover{border-color:color-mix(in srgb, var(--foreground) 20%, var(--border));box-shadow:0 8px 30px rgba(0,0,0,.08);}
+.kok-card-inner{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;gap:8px;}
+.kok-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.kok-card h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;}
+.kok-card p{margin:0;font-size:12.5px;color:var(--muted-foreground);}
+.kok-arrow{color:var(--muted-foreground);opacity:0;transition:opacity .2s;flex-shrink:0;}
+.kok-card:hover .kok-arrow{opacity:1;}
+.kok-arrow svg{width:18px;height:18px;}
+
+.kok-spot-list{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;}
+.kok-spot-list li{display:flex;align-items:center;gap:8px;font-size:12.5px;opacity:0;transform:translateX(-10px);transition:opacity .4s,transform .4s;}
+.kok-card.kok-in .kok-spot-list li{opacity:1;transform:translateX(0);}
+.kok-spot-list li svg{width:15px;height:15px;color:#10b981;flex-shrink:0;}
+
+.kok-term{margin-top:auto;background:#0a0a0a;border-radius:8px;padding:10px 12px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#e4e4e7;height:130px;overflow:hidden;}
+.kok-term-label{color:#71717a;font-size:10.5px;margin-bottom:6px;}
+.kok-term pre{margin:0;white-space:pre-wrap;word-break:break-word;}
+.kok-cursor{display:inline-block;width:6px;background:#e4e4e7;animation:kok-blink 1s step-end infinite;margin-left:1px;}
+@keyframes kok-blink{50%{opacity:0;}}
+
+.kok-icons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto;}
+.kok-icon-tile{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:10px;border:1px solid var(--border);background:var(--muted);transition:transform .25s,border-color .25s;}
+.kok-card:hover .kok-icon-tile{transform:scale(1.04);}
+.kok-icon-tile svg{width:20px;height:20px;color:var(--foreground);}
+.kok-icon-tile span{font-size:10px;color:var(--muted-foreground);}
+
+.kok-timeline{position:relative;margin-top:6px;padding-left:20px;}
+.kok-timeline:before{content:"";position:absolute;left:5px;top:2px;bottom:2px;width:2px;background:var(--border);}
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-bento-grid-p3.txt

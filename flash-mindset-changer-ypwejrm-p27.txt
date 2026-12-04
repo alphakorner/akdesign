@@ -1,0 +1,38 @@
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 27/34 (suite directe de flash-mindset-changer-ypwejrm-p26.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p28.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+                                            <div className="flex items-center justify-between md:justify-center mt-4 md:mt-0 pt-4 md:pt-0 border-t md:border-none border-gray-100"><span className="md:hidden text-sm text-gray-500 font-medium">Quantity</span><div className="flex items-center border border-gray-300 rounded-lg bg-white"><button onClick={() => onUpdateQuantity(product.id, quantity - 1)} className="px-3 py-1.5 hover:bg-gray-50 text-gray-600 rounded-l-lg disabled:opacity-50" aria-label="Decrease quantity"><MinusIcon c="w-4 h-4" /></button><span className="w-10 text-center font-medium text-gray-900" aria-label={`Quantity: ${quantity}`}>{quantity}</span><button onClick={() => onUpdateQuantity(product.id, quantity + 1)} className="px-3 py-1.5 hover:bg-gray-50 text-gray-600 rounded-r-lg" aria-label="Increase quantity"><PlusIcon c="w-4 h-4" /></button></div></div>
+                                            <div className="flex items-center justify-between md:justify-end md:gap-4 mt-2 md:mt-0"><span className="md:hidden text-sm text-gray-500 font-medium">Subtotal</span><div className="text-right"><span className="font-bold text-gray-900 md:text-base">₹{(product.price * quantity).toLocaleString('en-IN')}</span><button onClick={() => onRemoveItem(product.id)} className="hidden md:flex items-center gap-1 text-red-500 text-sm mt-1 hover:text-red-700 ml-auto transition-colors" aria-label={`Remove ${product.name} from cart`}><TrashIcon c="w-4 h-4" /> Remove</button></div></div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                            {cartItems.length > 0 && <button onClick={() => onNavigate('shop')} className="text-orange-600 font-medium mt-8 flex items-center hover:text-orange-700 transition-colors"><span className="mr-2">←</span> Continue Shopping</button>}
+                        </div>
+                        <div className="bg-gray-50 rounded-2xl p-6 h-fit border border-gray-100">
+                            <h2 className="text-xl font-bold text-gray-900 mb-6 border-b pb-4">Order Summary</h2>
+                            <div className="space-y-3 border-t border-gray-200 pt-4"><div className="flex justify-between text-gray-600"><span>Subtotal</span><span>₹{subtotal.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div><div className="flex justify-between text-gray-600"><span>Shipping</span><span className="text-green-600 font-medium">Free</span></div><div className="flex justify-between text-gray-600"><span>Tax (2%)</span><span>₹{tax.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div><div className="flex justify-between text-xl font-bold text-gray-900 border-t border-gray-200 pt-4 mt-2"><span>Total</span><span>₹{total.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span></div></div>
+                            <div className="mt-8 flex justify-center"><OrderButton onClick={handleCheckout} disabled={cartItems.length === 0} /></div>
+                        </div>
+                    </div>
+                </main>
+            );
+        };
+
+        const LoginPage = ({ onLogin, onNavigate, errorMsg }) => {
+            const [isLogin, setIsLogin] = useState(true);
+            const [email, setEmail] = useState('');
+            const [password, setPassword] = useState('');
+            const [name, setName] = useState('');
+            const handleSubmit = (e) => { 
+                e.preventDefault(); 
+                const userData = { email, password, name }; 
+                onLogin(userData, isLogin); // Trigger Firebase auth flow in parent
+            };
+
+            return (
+                <main className="max-w-screen-xl mx-auto px-4 my-12 flex items-center justify-center min-h-[60vh]">
+                    <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p28.txt

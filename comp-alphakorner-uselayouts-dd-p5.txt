@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Scène de témoignage animée — PARTIE 5/5 (suite directe de comp-alphakorner-uselayouts-dd-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+tProgress()}function advance(){active=(active+1)%COUNT,render(),restartProgress()}function restartProgress(){rafId&&cancelAnimationFrame(rafId),segStart=0;var pausedAt=0,totalPaused=0;function tick(now){if(segStart||(segStart=now),hovered){pausedAt||(pausedAt=now),rafId=requestAnimationFrame(tick);return}pausedAt&&(totalPaused+=now-pausedAt,pausedAt=0);var elapsed=now-segStart-totalPaused,p=Math.min(elapsed/AUTO_MS,1);if(fillEl.style.height=p*CONTAINER_H+"px",p>=1){advance();return}rafId=requestAnimationFrame(tick)}rafId=requestAnimationFrame(tick)}document.querySelector(".usl-scene").addEventListener("mouseenter",function(){hovered=!0}),document.querySelector(".usl-scene").addEventListener("mouseleave",function(){hovered=!1}),render(),restartProgress()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

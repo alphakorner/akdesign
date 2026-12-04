@@ -1,9 +1,53 @@
-# AK DESIGN — COMPOSANT Interrupteur à pastille (3 styles) — PARTIE 3/3 (suite directe de comp-alphakorner-oxygen-toggle-pill-p2.txt)
+# AK DESIGN — COMPOSANT Interrupteur à pastille (3 styles) — PARTIE 3/6 (suite directe de comp-alphakorner-oxygen-toggle-pill-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-toggle-pill-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</div><script>function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}function akxCopyVariant(btn){var block=btn.closest(".reui-variant-block"),src=block.querySelector(".reui-variant-source"),code=src.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}(function(){"use strict";function wireToggle(el,activeTrack,inactiveTrack,activeThumb,inactiveThumb){var thumb=el.querySelector(".oxy-toggle-thumb");function toggle(){if(el.getAttribute("aria-disabled")!=="true"){var checked=el.getAttribute("data-checked")==="true",next=!checked;el.setAttribute("data-checked",String(next)),el.setAttribute("aria-checked",String(next)),el.style.backgroundColor=next?activeTrack:inactiveTrack,thumb.style.backgroundColor=next?activeThumb:inactiveThumb}}el.addEventListener("click",toggle),el.addEventListener("keydown",function(e){(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),toggle())})}document.querySelectorAll('.reui-variant-demo [data-variant="apple-ios"]').forEach(function(el){wireToggle(el,"#34c759","#e9e9ea","#ffffff","#ffffff")}),document.querySelectorAll('.reui-variant-demo [data-variant="monochrome-dark"]').forEach(function(el){wireToggle(el,"#ffffff","#27272a","#18181b","#71717a")}),document.querySelectorAll('.reui-variant-demo [data-variant="linear-indigo"]').forEach(function(el){wireToggle(el,"#6366f1","#27272a","#ffffff","#a1a1aa")}),wireToggle(document.getElementById("row-pill"),"#ffffff","#27272a","#18181b","#71717a"),wireToggle(document.getElementById("t-inactive"),"#34c759","#e9e9ea","#ffffff","#ffffff"),wireToggle(document.getElementById("t-css"),"#6366f1","#27272a","#ffffff","#a1a1aa")})();
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</body>
-</html>
-===== FIN DU CODE =====
+er-select:none}.oxy-toggle:focus-visible{outline:2px solid #0ea5e9;outline-offset:2px}.oxy-toggle[aria-disabled=true]{opacity:.5;pointer-events:none}.oxy-toggle-thumb{position:absolute;top:2.5px;left:3px;height:22px;width:44px;border-radius:11px;box-shadow:0 1px 2px #0000001f;transition:transform .32s cubic-bezier(.34,1.56,.64,1),background-color .24s ease-out;touch-action:none}.oxy-toggle[data-checked=true] .oxy-toggle-thumb{transform:translate(24px)}@media(prefers-reduced-motion:reduce){.oxy-toggle-thumb{transition:background-color .1s}}.oxy-toggle-row{display:flex;width:100%;max-width:340px;align-items:center;justify-content:space-between;gap:16px;border-radius:16px;border:1px solid var(--border);background:var(--card);padding:16px;box-shadow:0 1px 2px #0000000a}.oxy-toggle-row[aria-disabled=true]{opacity:.5;pointer-events:none}.oxy-toggle-row-left{display:flex;align-items:center;gap:12px}.oxy-toggle-row-icon{display:flex;height:32px;width:32px;flex-shrink:0;align-items:center;justify-content:center;border-radius:10px;background:#f3e8ff;color:#9333ea}:root[data-theme=dark] .oxy-toggle-row-icon{background:#9333ea33;color:#c084fc}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .oxy-toggle-row-icon{background:#9333ea33;color:#c084fc}}.oxy-toggle-row-icon svg{width:16px;height:16px}.oxy-toggle-row-text{display:flex;flex-direction:column}.oxy-toggle-row-label{font-size:13px;font-weight:700}.oxy-toggle-row-desc{font-size:11px;color:var(--muted-foreground);margin-top:2px;line-height:1.4}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Toggle Pill</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/toggle-pill.tsx</code> — interrupteur à pastille avec 3 profils de couleur distincts (<code>apple-ios</code>, <code>monochrome-dark</code>, <code>linear-indigo</code>), thumb animé par ressort.</p>
+</div>
+<div class="reui-section">
+<h2>Les 3 variantes de style</h2>
+<p class="reui-section-desc">Chaque profil définit ses propres couleurs de piste et de curseur, actives et inactives. Cliquez sur chaque interrupteur pour tester.</p>
+<div class="reui-variant-block" data-variant-name="Apple iOS Standard">
+<div class="reui-variant-demo">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+<div class="oxy-toggle" role="switch" tabindex="0" aria-checked="true" data-checked="true" data-variant="apple-ios" style="background:#34c759;">
+<div class="oxy-toggle-thumb" style="background:#ffffff;"></div>
+</div>
+<span style="font-size:11px;color:var(--muted-foreground);">Mobile System</span>
+</div>
+</div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Apple iOS Standard</span>
+<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source">
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+.oxy-toggle{position:relative;height:28px;width:74px;flex-shrink:0;cursor:pointer;border-radius:14px;transition:background-color .2s ease-out;outline:none;user-select:none;}
+.oxy-toggle:focus-visible{outline:2px solid #0ea5e9;outline-offset:2px;}
+.oxy-toggle-thumb{position:absolute;top:2.5px;left:3px;height:22px;width:44px;border-radius:11px;box-shadow:0 1px 2px rgba(0,0,0,.12);transition:transform .32s cubic-bezier(.34,1.56,.64,1);touch-action:none;}
+.oxy-toggle[data-checked="true"] .oxy-toggle-thumb{transform:translateX(24px);}
+@media (prefers-reduced-motion: reduce){.oxy-toggle-thumb{transition:none;}}
+</style>
+</head>
+<body>
+<div class="oxy-toggle" role="switch" tabindex="0" aria-checked="true" data-checked="true" style="background:#34c759;" id="t1">
+  <div class="oxy-toggle-thumb" style="background:#ffffff;"></div>
+</div>
+<script>
+(function(){
+  var ACTIVE="#34c759", INACTIVE="#e9e9ea";
+  var el=document.getElementById("t1");
+  function toggle(){
+    var checked=el.getAttribute("data-checked")==="true";
+    var next=!checked;
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-toggle-pill-p4.txt

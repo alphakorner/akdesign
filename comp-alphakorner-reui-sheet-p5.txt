@@ -1,0 +1,28 @@
+# AK DESIGN — COMPOSANT Sheet — PARTIE 5/6 (suite directe de comp-alphakorner-reui-sheet-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-sheet-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+</script><script>(function(){"use strict";var buildSheet=window.buildSheet,formBody='<label class="field-label">Nom</label><input class="field-input" value="Jean Dupont"><label class="field-label">Identifiant</label><input class="field-input" value="@jean-dupont">',formFooter='<button type="button" class="btn primary">Enregistrer</button><button type="button" class="btn" data-close-sheet-action>Annuler</button>',loremBody='<p class="lorem">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>'.repeat(4),scrollBody='<div style="display:flex;flex-direction:column;gap:14px;">'+Array.from({length:20}).map(function(_,i){return'<p class="lorem" style="margin:0;">Ligne '+(i+1)+" \u2014 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>"}).join("")+"</div>",VARIANT_ARGS={Standard:{id:"sheetStandard",opts:{side:"right",title:"Modifier le profil",description:"Apportez des modifications \xE0 votre profil. Cliquez sur enregistrer une fois termin\xE9.",body:formBody,footer:formFooter}},"Sans bouton de fermeture":{id:"sheetNoClose",opts:{side:"right",title:"Modifier le profil",description:"Ce panneau n'a pas de bouton de fermeture visible \u2014 utilisez Annuler ou \xC9chap.",body:formBody,footer:formFooter,showCloseButton:!1}},"C\xF4t\xE9 : top":{id:"sheetTop",opts:{side:"top",title:"Panneau c\xF4t\xE9 : top",description:"Ce panneau s'ouvre depuis le c\xF4t\xE9 top de l'\xE9cran.",body:loremBody,footer:'<button type="button" class="btn" data-close-sheet-action>Fermer</button>'}},"C\xF4t\xE9 : right":{id:"sheetRight",opts:{side:"right",title:"Panneau c\xF4t\xE9 : right",description:"Ce panneau s'ouvre depuis le c\xF4t\xE9 right de l'\xE9cran.",body:loremBody,footer:'<button type="button" class="btn" data-close-sheet-action>Fermer</button>'}},"C\xF4t\xE9 : bottom":{id:"sheetBottom",opts:{side:"bottom",title:"Panneau c\xF4t\xE9 : bottom",description:"Ce panneau s'ouvre depuis le c\xF4t\xE9 bottom de l'\xE9cran.",body:loremBody,footer:'<button type="button" class="btn" data-close-sheet-action>Fermer</button>'}},"C\xF4t\xE9 : left":{id:"sheetLeft",opts:{side:"left",title:"Panneau c\xF4t\xE9 : left",description:"Ce panneau s'ouvre depuis le c\xF4t\xE9 left de l'\xE9cran.",body:loremBody,footer:'<button type="button" class="btn" data-close-sheet-action>Fermer</button>'}},"Contenu d\xE9filant":{id:"sheetScroll",opts:{side:"right",title:"Contenu d\xE9filant",description:"Description du contenu d\xE9filant.",body:scrollBody,footer:formFooter}}};Object.keys(VARIANT_ARGS).forEach(function(name){var v=VARIANT_ARGS[name];buildSheet(v.id,v.opts)});var engineSrc=document.getElementById("sheet-engine").textContent;function standaloneVariantDoc(name){var fullCss=document.querySelector("style").textContent,v=VARIANT_ARGS[name],triggerLabel=document.querySelector('#cas-usage-grid [data-variant-name="'+name+'"] [data-open-sheet]').textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif);">
+<button class="btn primary" type="button" data-open-sheet="`+v.id+'">'+triggerLabel+`</button>
+<div class="reui-sheet-overlay" id="sheetOverlay"></div>
+<div id="sheetsRoot"></div>
+<script>
+`+engineSrc+`
+<\/script>
+<script>
+window.buildSheet(`+JSON.stringify(v.id)+", "+JSON.stringify(v.opts)+`);
+document.querySelectorAll("[data-open-sheet]").forEach(function(btn){btn.addEventListener("click",function(){window.openSheet(btn.getAttribute("data-open-sheet"));});});
+<\/script>
+</body>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-sheet-p6.txt

@@ -1,120 +1,51 @@
-# AK DESIGN — COMPOSANT Code Block — PARTIE 2/4 (suite directe de comp-alphakorner-reui-code-block.txt)
+# AK DESIGN — COMPOSANT Code Block — PARTIE 2/9 (suite directe de comp-alphakorner-reui-code-block.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-code-block-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-.reui-cb-line[data-diff=del] .reui-cb-gutter::before{content:'−';color:var(--diff-del-fg)}
-.reui-cb-line[data-hl=true]{background:color-mix(in oklch,var(--warning) 16%,transparent)}
-.reui-cb-line.selected{background:color-mix(in oklch,var(--info) 16%,transparent)}
-.tok-comment{color:var(--tok-comment);font-style:italic}
-.tok-string{color:var(--tok-string)}
-.tok-keyword{color:var(--tok-keyword);font-weight:600}
-.tok-number{color:var(--tok-number)}
-.tok-tag{color:var(--tok-tag)}
-.tok-attr{color:var(--tok-attr)}
-.tok-func{color:var(--tok-func)}
-mark.match{background:color-mix(in oklch,var(--warning) 55%,transparent);color:var(--code-fg);border-radius:2px}
-mark.match.current{background:var(--warning);color:#1a1a1a}
-.reui-cb-search{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid color-mix(in oklch,var(--code-fg) 12%,transparent)}
-.reui-cb-search input{flex:1;background:transparent;border:0;outline:none;color:var(--code-fg);font-size:12px;font-family:inherit}
-.reui-cb-search .count{font-size:10.5px;color:color-mix(in oklch,var(--code-fg) 60%,transparent)}
-.reui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px}
-.reui-card h3{font-size:12.5px;font-weight:600;margin:0 0 4px}
-.reui-card p.desc{margin:0 0 8px;color:var(--muted-foreground);font-size:11.5px}
-.caret{display:inline-block;width:6px;height:13px;background:var(--code-fg);margin-left:1px;vertical-align:-2px;animation:blink 1s step-end infinite}
-@keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}.caret{animation:none}}
+    --border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0);
+    --code-bg:oklch(.19 0 0);--code-fg:oklch(.92 0 0);
+    --tok-comment:#8b949e;--tok-string:#7ee787;--tok-keyword:#ff7b72;--tok-number:#79c0ff;--tok-tag:#ff7b72;--tok-attr:#79c0ff;--tok-func:#d2a8ff;
+  }
+}
+:root[data-theme="dark"]{
+  --background:oklch(.145 0 0);--foreground:oklch(.985 0 0);
+  --card:oklch(.205 0 0);--card-foreground:oklch(.985 0 0);
+  --popover:oklch(.269 0 0);--popover-foreground:oklch(.985 0 0);
+  --primary:oklch(.922 0 0);--primary-foreground:oklch(.205 0 0);
+  --secondary:oklch(.269 0 0);--secondary-foreground:oklch(.985 0 0);
+  --muted:oklch(.269 0 0);--muted-foreground:oklch(.708 0 0);
+  --accent:oklch(.371 0 0);--accent-foreground:oklch(.985 0 0);
+  --destructive:oklch(.704 .191 22.216);--destructive-foreground:#fca5a5;
+  --success:#34d399;--success-foreground:#a7f3d0;
+  --info:#a78bfa;--info-foreground:#ddd6fe;
+  --warning:#facc15;--warning-foreground:#fef08a;
+  --border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0);
+  --code-bg:oklch(.19 0 0);--code-fg:oklch(.92 0 0);
+  --tok-comment:#8b949e;--tok-string:#7ee787;--tok-keyword:#ff7b72;--tok-number:#79c0ff;--tok-tag:#ff7b72;--tok-attr:#79c0ff;--tok-func:#d2a8ff;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.reui-shell{max-width:1080px;margin:0 auto;padding:36px 20px 100px}
+.reui-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.reui-header h1{font-size:22px;font-weight:600;margin:0 0 6px}
+.reui-header p{margin:0;color:var(--muted-foreground);font-size:13px;max-width:660px}
+.reui-theme-btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:var(--radius-md);height:32px;padding:0 12px;font-size:12.5px;font-weight:500;cursor:pointer}
+.reui-theme-btn:hover{background:var(--accent)}
+h2.reui-h2{font-size:14px;font-weight:600;margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.reui-panel{display:flex;flex-wrap:wrap;gap:20px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);margin-bottom:16px;align-items:flex-end}
+.reui-field{display:flex;flex-direction:column;gap:6px;min-width:110px}
+.reui-field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}
+.reui-seg{display:inline-flex;border:1px solid var(--input);border-radius:var(--radius-sm);overflow:hidden}
+.reui-seg button{border:0;background:var(--background);color:var(--foreground);font-size:12px;padding:5px 10px;cursor:pointer;border-right:1px solid var(--input)}
+.reui-seg button:last-child{border-right:0}
+.reui-seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}
 
-/* ===== Copie par variante (convention akdesign) ===== */
-.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;}
-.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px;}
-.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);}
-.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;}
-.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0;}
-.reui-variant-copy-btn:hover{background:var(--muted);}
-.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a;}
-</style></head>
-<body>
-<div class="reui-shell">
-<div class="reui-header">
-<div>
-<h1>Code Block</h1>
-<p>Port du Code Block ReUI : coloration syntaxique par regex (JS/HTML/CSS/JSON/Bash), numéros de ligne, retour à la ligne, copier, diff, recherche avec compteur, streaming.</p>
-</div>
-<button class="reui-theme-btn" id="themeBtn" type="button">🌙 Thème</button>
-</div>
-<h2 class="reui-h2">Configurateur</h2>
-<div class="reui-panel">
-<div class="reui-field"><label>Langage</label>
-<div class="reui-seg" id="segLang"><button aria-pressed="true" data-v="js">JS</button><button data-v="html">HTML</button><button data-v="css">CSS</button><button data-v="json">JSON</button><button data-v="bash">Bash</button></div>
-</div>
-<div class="reui-field"><label>Numéros de ligne</label>
-<div class="reui-seg" id="segNum"><button aria-pressed="true" data-v="true">Oui</button><button data-v="false">Non</button></div>
-</div>
-<div class="reui-field"><label>Retour à la ligne</label>
-<div class="reui-seg" id="segWrap"><button aria-pressed="true" data-v="false">Non</button><button data-v="true">Oui</button></div>
-</div>
-<div class="reui-field"><label>Thème</label>
-<div class="reui-seg" id="segTheme"><button aria-pressed="true" data-v="auto">Auto</button><button data-v="always-dark">Toujours sombre</button></div>
-</div>
-</div>
-<div class="reui-cb" id="liveCB" data-numbers="true" data-wrap="false" data-theme="auto">
-<div class="reui-cb-header"><span class="fname">exemple.js</span><span class="lang" id="liveLangTag">js</span><button class="reui-cb-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copier</button></div>
-<div class="reui-cb-scroll"><pre class="reui-cb-pre" id="liveCode"></pre></div>
-</div>
-<h2 class="reui-h2">Cas d'usage notables</h2>
-<p style="color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px;">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
-<div class="reui-grid" id="cas-usage-grid">
-<div class="reui-variant-block" data-variant-name="Diff avec résumé">
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
-<h3>Diff avec résumé</h3>
-<p class="desc">c-code-block-5</p>
-<div class="reui-cb" data-numbers="true">
-<div class="reui-cb-header"><span class="fname">api.ts</span><span class="lang">diff</span></div>
-<div class="reui-cb-scroll"><pre class="reui-cb-pre" id="diffCode"></pre></div>
-</div>
-<p style="font-size:11px;color:var(--muted-foreground);margin:6px 0 0">+2 / −1 ligne</p>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Diff avec résumé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Lignes et mots surlignés">
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
-<h3>Lignes &amp; mots surlignés</h3>
-<p class="desc">c-code-block-7</p>
-<div class="reui-cb" data-numbers="true">
-<div class="reui-cb-header"><span class="fname">config.js</span><span class="lang">js</span></div>
-<div class="reui-cb-scroll"><pre class="reui-cb-pre" id="hlCode"></pre></div>
-</div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Lignes surlignées</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Sortie terminal">
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
-<h3>Sortie terminal</h3>
-<p class="desc">c-code-block-9 · sans coloration</p>
-<div class="reui-cb" data-numbers="false" data-theme="always-dark">
-<div class="reui-cb-header"><span class="fname">~/alpha-korner $</span><button class="reui-cb-copy" data-copy>Copier</button></div>
-<div class="reui-cb-scroll"><pre class="reui-cb-pre" id="termCode" style="color:#c9d1d9"></pre></div>
-</div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Sortie terminal</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Sélection de lignes">
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
-<h3>Sélection de lignes</h3>
-<p class="desc">c-code-block-12 · cliquez sur des lignes</p>
-<div class="reui-cb" data-numbers="true">
-<div class="reui-cb-header"><span class="fname">selection.js</span><span class="lang">js</span></div>
-<div class="reui-cb-scroll"><pre class="reui-cb-pre" id="selCode"></pre></div>
-</div>
-<p style="font-size:11px;color:var(--muted-foreground);margin:6px 0 0"><span id="selCount">0</span> ligne(s) sélectionnée(s)</p>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Sélection de lignes</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Recherche dans le fichier">
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
-<h3>Recherche dans le fichier</h3>
-<p class="desc">c-code-block-13</p>
-<div class="reui-cb" data-numbers="true">
-<div class="reui-cb-header"><span class="fname">search.js</span><span class="lang">js</span></div>
-<div class="reui-cb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg><input id="searchInput" placeholder="Rechercher…"><span class="count" id="searchCount">0/0</span></div>
-<div class="reui-cb-scroll"><pre class="reui-cb-pre" id="searchCode"></pre></div>
-</div>
-</div>
+/* code block */
+.reui-cb{border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 0 0 1px color-mix(in oklch,var(--foreground) 8%,transparent);background:var(--code-bg);color:var(--code-fg)}
+.reui-cb[data-theme=always-dark]{--code-bg:#161b22;--code-fg:#e6edf3;--tok-comment:#8b949e;--tok-string:#7ee787;--tok-keyword:#ff7b72;--tok-number:#79c0ff;--tok-tag:#ff7b72;--tok-attr:#79c0ff;--tok-func:#d2a8ff;}
+.reui-cb-header{display:flex;align-items:center;gap:8px;padding:8px 10px;background:color-mix(in oklch,var(--code-fg) 6%,transparent);font-size:11.5px;color:color-mix(in oklch,var(--code-fg) 65%,transparent)}
+.reui-cb-header .fname{font-weight:600;color:var(--code-fg)}
+.reui-cb-header .lang{margin-left:auto;text-transform:uppercase;font-size:10px;letter-spacing:.05em;opacity:.7}
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-code-block-p3.txt

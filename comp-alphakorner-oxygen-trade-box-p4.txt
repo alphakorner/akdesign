@@ -1,29 +1,29 @@
-# AK DESIGN — COMPOSANT Boîte de trading Long/Short — PARTIE 4/4 (suite directe de comp-alphakorner-oxygen-trade-box-p3.txt)
+# AK DESIGN — COMPOSANT Boîte de trading Long/Short — PARTIE 4/9 (suite directe de comp-alphakorner-oxygen-trade-box-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-trade-box-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-comboOpen=v,comboPop.classList.toggle("oxy-tb-open",v),v&&(comboSearch.value="",state.search="",renderComboList(),setTimeout(function(){comboSearch.focus()},0))}comboTrigger.addEventListener("click",function(e){e.stopPropagation(),setComboOpen(!state.comboOpen)}),comboSearch.addEventListener("input",function(){state.search=this.value,renderComboList()}),document.addEventListener("click",function(e){el.contains(e.target)||setComboOpen(!1)});var amountInput=el.querySelector('[data-role="amount"]'),usdval=el.querySelector('[data-role="usdval"]');amountInput.addEventListener("input",function(){var clean=this.value.replace(/[^0-9.]/g,"");this.value=clean,state.amount=clean;var n=parseFloat(clean);usdval.textContent=!isNaN(n)&&n>0?"\u2248 $"+(n*(opts.priceUsd||142.35)).toLocaleString(void 0,{maximumFractionDigits:2}):""}),el.querySelectorAll("[data-quick]").forEach(function(b){b.addEventListener("click",function(){if(balance){var frac=parseFloat(b.getAttribute("data-quick")),numericBalance=parseFloat(String(balance).replace(/,/g,"").replace(/[^0-9.]/g,""));if(!isNaN(numericBalance)){var val=(numericBalance*frac).toString();amountInput.value=val,amountInput.dispatchEvent(new Event("input"))}}})});var slider=el.querySelector('[data-role="slider"]'),sliderTrack=slider.querySelector(".oxy-tb-slider-track"),sliderRange=el.querySelector('[data-role="slider-range"]'),sliderThumb=el.querySelector('[data-role="slider-thumb"]'),leverageVal=el.querySelector('[data-role="leverage-val"]');function renderLeverage(){var pct=(state.leverage-leverageMin)/(leverageMax-leverageMin)*100;pct=Math.max(0,Math.min(100,pct)),sliderRange.style.width=pct+"%",sliderThumb.style.left=pct+"%",leverageVal.textContent=state.leverage+"x",slider.setAttribute("aria-valuenow",state.leverage)}function setLeverageFromClientX(clientX){var rect=sliderTrack.getBoundingClientRect(),pct=(clientX-rect.left)/rect.width;pct=Math.max(0,Math.min(1,pct));var raw=leverageMin+pct*(leverageMax-leverageMin),stepped=Math.round(raw/leverageStep)*leverageStep;stepped=Math.max(leverageMin,Math.min(leverageMax,stepped)),state.leverage=stepped,renderLeverage()}var dragging=!1;return slider.addEventListener("pointerdown",function(e){dragging=!0,setLeverageFromClientX(e.clientX),slider.setPointerCapture(e.pointerId)}),slider.addEventListener("pointermove",function(e){dragging&&setLeverageFromClientX(e.clientX)}),slider.addEventListener("pointerup",function(){dragging=!1}),slider.addEventListener("keydown",function(e){(e.key==="ArrowRight"||e.key==="ArrowUp")&&(state.leverage=Math.min(leverageMax,state.leverage+leverageStep),renderLeverage(),e.preventDefault()),(e.key==="ArrowLeft"||e.key==="ArrowDown")&&(state.leverage=Math.max(leverageMin,state.leverage-leverageStep),renderLeverage(),e.preventDefault())}),el.querySelector('[data-role="lev-min"]').addEventListener("click",function(){state.leverage=leverageMin,renderLeverage()}),el.querySelector('[data-role="lev-max"]').addEventListener("click",function(){state.leverage=leverageMax,renderLeverage()}),renderSide(),renderToken(),renderLeverage(),el.querySelector('[data-role="submit"]').addEventListener("click",function(){opts.onSubmit&&opts.onSubmit(state)}),el}window.buildTradeBox=buildTradeBox})();
-</script><script>(function(){"use strict";var buildTradeBox=window.buildTradeBox;buildTradeBox(document.getElementById("tb-demo"),{balance:"24.91076 SOL",details:[{label:"Entry Price",value:"$142.35"},{label:"Liquidation Price",value:"$118.60",style:"color:#f87171;"},{label:"Fees",value:"$0.42"}]});var VARIANT_OPTS={"Short (levier haut)":{defaultSide:"short",defaultToken:"BTC",balance:"0.842 BTC",leverageDefault:10,leverageMax:100,details:[{label:"Entry Price",value:"$64,210.00"},{label:"Liquidation Price",value:"$70,510.00",style:"color:#f87171;"}]},"Sans d\xE9tails d'ordre":{defaultToken:"ETH",balance:"3.2 ETH",leverageDefault:2,leverageMax:20},"Libell\xE9s personnalis\xE9s (Buy/Sell)":{labels:["Buy","Sell"],defaultToken:"BONK",balance:"12,400,000 BONK",leverageDefault:1,leverageMax:5,submitLabel:"Place Order"}};buildTradeBox(document.getElementById("tb-short"),VARIANT_OPTS["Short (levier haut)"]),buildTradeBox(document.getElementById("tb-nodetails"),VARIANT_OPTS["Sans d\xE9tails d'ordre"]),buildTradeBox(document.getElementById("tb-customlabels"),VARIANT_OPTS["Libell\xE9s personnalis\xE9s (Buy/Sell)"]);var engineSrc=document.getElementById("tb-engine").textContent;function standaloneVariantDoc(name,opts){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-<div id="tb-mount"></div>
-<script>
-`+engineSrc+`
-<\/script>
-<script>
-window.buildTradeBox(document.getElementById("tb-mount"), `+JSON.stringify(opts)+`);
-<\/script>
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,VARIANT_OPTS[name])});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</body>
-</html>
-===== FIN DU CODE =====
+9px;border:2px solid #0ea5e9;background:#fff;box-shadow:0 2px 6px #0003;transform:translate(-50%,-50%);cursor:grab;transition:transform .1s}:root[data-theme=dark] .oxy-tb-slider-thumb{background:#0a0a0a}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .oxy-tb-slider-thumb{background:#0a0a0a}}.oxy-tb-slider-thumb:active{cursor:grabbing;transform:translate(-50%,-50%) scale(1.1)}.oxy-tb-leverage-minmax{display:flex;margin-top:2px;font-size:11px;color:var(--muted-foreground)}.oxy-tb-leverage-minmax button{background:none;border:none;cursor:pointer;color:inherit;padding:0;font-family:var(--font);font-size:11px}.oxy-tb-leverage-minmax button:hover{color:var(--foreground)}.oxy-tb-leverage-minmax button.max{margin-left:auto}.oxy-tb-details{display:flex;flex-direction:column;gap:6px;font-size:13px}.oxy-tb-detail-row{display:flex;justify-content:space-between}.oxy-tb-detail-row span:first-child{color:var(--muted-foreground)}.oxy-tb-submit{width:100%;height:36px;border-radius:8px;border:none;font-size:14.5px;font-weight:600;cursor:pointer;transition:background-color .15s,transform .1s}.oxy-tb-submit.long{background:#10b981;color:#fff}.oxy-tb-submit.long:hover{background:#0ea975}.oxy-tb-submit.short{background:#ef4444;color:#fff}.oxy-tb-submit.short:hover{background:#dc3737}.oxy-tb-submit:active{transform:scale(.98)}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Trade Box</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/trade-box.tsx</code> (584 lignes) — boîte de trading complète : bascule Long/Short, sélecteur de token avec recherche, saisie de montant avec raccourcis Half/Max, slider de levier avec clics min/max, résumé des détails d'ordre et bouton de soumission dont le libellé/couleur suit le sens choisi.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div id="tb-demo"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Short (levier haut)"><div class="reui-mini-label">Short (levier haut)</div>
+<div class="reui-variant-demo" style="justify-content:center;"><div id="tb-short"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Short</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Sans détails d'ordre"><div class="reui-mini-label">Sans détails d'ordre</div>
+<div class="reui-variant-demo" style="justify-content:center;"><div id="tb-nodetails"></div></div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-trade-box-p5.txt

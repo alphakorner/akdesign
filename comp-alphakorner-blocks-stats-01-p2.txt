@@ -1,44 +1,7 @@
-# AK DESIGN — COMPOSANT Stats with Trending — PARTIE 2/2 (suite directe de comp-alphakorner-blocks-stats-01.txt)
+# AK DESIGN — COMPOSANT Stats with Trending — PARTIE 2/4 (suite directe de comp-alphakorner-blocks-stats-01.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-stats-01-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-foreground)}.blk-donut-meta .name{font-size:13px;font-weight:600;color:var(--foreground)}.blk-donut-meta .sub{font-size:12px;color:var(--muted-foreground);margin-top:2px}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header"><h1>Stats with Trending</h1><p>Grille de 4 cartes statistiques affichant une valeur clé et un indicateur de tendance chiffré (flèche haut/bas colorée en vert ou rouge selon le sens de variation).</p></div>
-<div class="reui-section">
-<h2>Démonstration</h2>
-<p class="reui-section-desc">Grille de statistiques avec valeur principale et indicateur de tendance (flèche + pourcentage, vert en hausse / rouge en baisse).</p>
-<div class="reui-panel">
-<div class="blk-stat-grid"><div class="blk-stat-card">
-<div class="blk-stat-row">
-<span class="blk-stat-label">Profit</span>
-<span class="blk-trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>+8,32 %</span>
-</div>
-<div class="blk-stat-value">287 654,00 €</div>
-</div><div class="blk-stat-card">
-<div class="blk-stat-row">
-<span class="blk-stat-label">Retards de paiement</span>
-<span class="blk-trend down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>-12,64 %</span>
-</div>
-<div class="blk-stat-value">9 435,00 €</div>
-</div><div class="blk-stat-card">
-<div class="blk-stat-row">
-<span class="blk-stat-label">Commandes en attente</span>
-<span class="blk-trend up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>+2,87 %</span>
-</div>
-<div class="blk-stat-value">173 229,00 €</div>
-</div><div class="blk-stat-card">
-<div class="blk-stat-row">
-<span class="blk-stat-label">Coûts d'exploitation</span>
-<span class="blk-trend down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>-5,73 %</span>
-</div>
-<div class="blk-stat-value">52 891,00 €</div>
-</div></div>
-</div>
-</div>
-</div>
-</body>
-</html>
-===== FIN DU CODE =====
-<<<FIN
+<title>Stats with Trending — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f4f4f5;--secondary-foreground:#18181b;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--destructive-foreground:#ffffff;--success:#16a34a;--warning:#d97706;--danger:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171;--destructive-foreground:#450a0a;--success:#4ade80;--warning:#fbbf24;--danger:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171;--destructive-foreground:#450a0a;--success:#4ade80;--warning:#fbbf24;--danger:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:24px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px;max-width:720px}.reui-section{margin-bottom:28px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-panel.blk-flush{padding:0;overflow:hidden}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.blk-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.blk-stat-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){.blk-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.blk-stat-grid{grid-template-columns:1fr}}.blk-stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px}.blk-stat-label{font-size:12.5px;color:var(--muted-foreground);font-weight:500}.blk-stat-value{font-size:26px;font-weight:600;letter-spacing:-.02em;margin-top:6px;color:var(--foreground)}.blk-stat-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.blk-trend{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;white-space:nowrap}.blk-trend.up{color:var(--success)}.blk-trend.down{color:var(--danger)}.blk-trend svg{width:14px;height:14px;flex:none}.blk-stat-grid.bordered{gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}.blk-stat-grid.bordered .blk-stat-card{border:none;border-radius:0;box-shadow:none}.blk-stat-sub{margin-top:6px;font-size:12px;color:var(--muted-foreground)}.blk-badge-trend{display:inline-flex;align-items:center;gap:4px;border-radius:999px;font-size:11.5px;font-weight:600;padding:2px 9px 2px 6px}.blk-badge-trend.up{background:#16a34a24;color:var(--success)}.blk-badge-trend.down{background:#dc262624;color:var(--danger)}.blk-badge-trend svg{width:13px;height:13px}.blk-stat-card.with-icon{box-shadow:0 1px 3px #0000000f}.blk-stat-icon{
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-stats-01-p3.txt

@@ -1,0 +1,43 @@
+# AK DESIGN — COMPOSANT Discover Button — PARTIE 3/3 (suite directe de comp-alphakorner-uselayouts-discover-button-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+-db-tab.active .usl-db-bubble{opacity:1}.usl-db-tab[data-tab=favorites] .usl-db-bubble{background:var(--muted)}.usl-db-tab svg{width:17px;height:17px}.usl-db-close-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s ease,filter .2s ease;filter:blur(4px)}.usl-db-tabs.collapsed .usl-db-close-wrap{opacity:1;pointer-events:auto;filter:blur(0)}.usl-db-close-wrap button{border:none;background:none;cursor:pointer;display:flex;color:var(--foreground)}.usl-db-close-wrap svg{width:20px;height:20px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Discover Button</h1>
+<p>Contrôle de recherche rond qui s'étire en un champ, avec des puces Popular et Favorites à côté.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Cliquez sur la loupe : elle s'étire en champ de recherche pendant que le groupe d'onglets se réduit à un simple bouton de fermeture. Cliquez sur la croix (ou en dehors) pour revenir à l'état initial.</p>
+<div class="reui-panel">
+<div class="usl-db">
+<div class="usl-db-search" id="usl-db-search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+<div class="usl-db-input-wrap"><input type="text" placeholder="Rechercher" id="usl-db-input"></div>
+</div>
+<div class="usl-db-tabs" id="usl-db-tabs">
+<div class="usl-db-tabs-inner">
+<button class="usl-db-tab active" data-tab="popular" type="button">
+<span class="usl-db-bubble"></span>
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-1 4.5-1 4.5C13 8 15 6 15 6c2 3 1 6-1 8-1 1-2 1.5-2 1.5s3-.5 4-3c1.5 2 1 5-1 6.5-3 2-8 1-9.5-2-1.2-2.4-.3-5 1.5-6 0 1.5.7 2.3.7 2.3-.7-2.5.3-5.5 2.8-6.8 0 1.5-.5 2.5-.5 2.5C10.5 6 10 3.5 12 2Z"/></svg>
+<span>Populaire</span>
+</button>
+<button class="usl-db-tab" data-tab="favorites" type="button">
+<span class="usl-db-bubble"></span>
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 2.5 5 6 5c2 0 3.5 1.2 4 2.4C10.5 6.2 12 5 14 5c3.5 0 5.5 3.5 3.5 7.5C19 16.65 12 21 12 21Z"/></svg>
+<span>Favoris</span>
+</button>
+</div>
+<div class="usl-db-close-wrap"><button type="button" id="usl-db-close" aria-label="Fermer la recherche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var search=document.getElementById("usl-db-search"),tabs=document.getElementById("usl-db-tabs"),input=document.getElementById("usl-db-input"),closeBtn=document.getElementById("usl-db-close");function expand(){search.classList.add("expanded"),tabs.classList.add("collapsed"),tabs.style.width="56px",setTimeout(function(){input.focus()},200)}function collapse(){search.classList.remove("expanded"),tabs.classList.remove("collapsed"),tabs.style.width="auto",input.value=""}search.addEventListener("click",function(){search.classList.contains("expanded")||expand()}),input.addEventListener("click",function(e){e.stopPropagation()}),closeBtn.addEventListener("click",function(e){e.stopPropagation(),collapse()}),document.querySelectorAll(".usl-db-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".usl-db-tab").forEach(function(t){t.classList.remove("active")}),tab.classList.add("active")})})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

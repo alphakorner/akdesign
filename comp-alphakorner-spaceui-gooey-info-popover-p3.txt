@@ -1,0 +1,40 @@
+# AK DESIGN — COMPOSANT Popover d'info gluant (gooey) — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-gooey-info-popover-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+.open .su-gp-panel{opacity:1;transform:scale(1);transition-delay:.12s}.su-gp-panel h4{margin:0 0 4px;font-size:13px;font-weight:700}.su-gp-panel p{margin:0;font-size:11.5px;opacity:.85}.su-gp-btn{position:relative;z-index:4;width:40px;height:40px;border-radius:999px;border:0;background:transparent;color:var(--background);display:flex;align-items:center;justify-content:center;cursor:pointer}.su-gp-btn svg{width:18px;height:18px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Gooey Info Popover</h1>
+<p>Port HTML/CSS/JS autonome de <code>su__gooey-info-popover.tsx</code> — un bouton rond se déforme (effet gluant via filtre SVG blur+contraste) en un panneau d'information au survol.</p>
+</div>
+<div class="reui-section">
+<h2>Démo</h2>
+<div class="reui-panel" style="min-height:220px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:60px;">
+<svg class="su-gp-filter-def" width="0" height="0" style="position:absolute;">
+<filter id="su-gp-goo">
+<feGaussianBlur in="SourceGraphic" stdDeviation="4.4" result="blur"/>
+<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -7"/>
+</filter>
+</svg>
+<div class="su-gp" id="gp-root">
+<div class="su-gp-goo" style="filter:url(#su-gp-goo);">
+<div class="su-gp-dot"></div>
+<div class="su-gp-shape"></div>
+</div>
+<div class="su-gp-panel" id="gp-panel">
+<h4>Le saviez-vous ?</h4>
+<p>Ce composant utilise un filtre SVG (flou + matrice de couleur) pour fusionner deux formes en une seule, façon goutte gluante.</p>
+</div>
+<button type="button" class="su-gp-btn" aria-haspopup="dialog" aria-expanded="false" id="gp-btn">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+</button>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var root=document.getElementById("gp-root"),btn=document.getElementById("gp-btn");function open(){root.classList.add("open"),btn.setAttribute("aria-expanded","true")}function close(){root.classList.remove("open"),btn.setAttribute("aria-expanded","false")}root.addEventListener("mouseenter",open),root.addEventListener("mouseleave",close),btn.addEventListener("focus",open),btn.addEventListener("blur",close),btn.addEventListener("click",function(){root.classList.contains("open")?close():open()})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

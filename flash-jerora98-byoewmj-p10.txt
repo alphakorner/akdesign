@@ -1,0 +1,41 @@
+# AK DESIGN — SITE FLASH Product Slider — PARTIE 10/10 (suite directe de flash-jerora98-byoewmj-p9.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+  if (index >= totalItems + 2) {
+    setTimeout(() => {
+      sliderContainer.style.transition = 'none';
+      currentIndex = index - totalItems;
+      sliderContainer.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+      updateFocusClass();
+    }, 500);
+  } else if (index <= 2) {
+    setTimeout(() => {
+      sliderContainer.style.transition = 'none';
+      currentIndex = index + totalItems;
+      sliderContainer.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+      updateFocusClass();
+    }, 500);
+  } else {
+    currentIndex = index;
+    updateFocusClass();
+  }
+}
+
+nextBtn.addEventListener('click', () => {
+  slideTo(currentIndex + 1);
+});
+
+prevBtn.addEventListener('click', () => {
+  slideTo(currentIndex - 1);
+});
+
+function toggleMobileNav() {
+  const mobileNav = document.querySelector('.mobile-nav');
+  mobileNav.classList.toggle('active');
+}
+//# sourceURL=pen.js
+</script>
+</body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

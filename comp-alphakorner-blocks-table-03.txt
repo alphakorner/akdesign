@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Table with Filters — PARTIE 1/2
+# AK DESIGN — COMPOSANT Table with Filters — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-table-03-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,36 +21,5 @@ Je veux un tableau HTML fonctionnel autonome (HTML/CSS/JS vanilla, sans dépenda
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Table with Filters — Bibliothèque de composants</title><style>:root{--radius:.65rem;--radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--popover:#ffffff;--popover-foreground:#0a0a0a;--primary:#18181b;--primary-foreground:#fafafa;--secondary:#f4f4f5;--secondary-foreground:#18181b;--muted:#f4f4f5;--muted-foreground:#71717a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#e7000b;--destructive-foreground:#ffffff;--success:#16a34a;--success-foreground:#0f5c30;--warning:#d97706;--warning-foreground:#8a5209;--info:#2563eb;--info-foreground:#1e40af;--border:#e4e4e7;--input:#e4e4e7;--ring:#a1a1aa;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#141416;--card-foreground:#fafafa;--popover:#1c1c1f;--popover-foreground:#fafafa;--primary:#fafafa;--primary-foreground:#18181b;--secondary:#27272a;--secondary-foreground:#fafafa;--muted:#27272a;--muted-foreground:#a1a1aa;--accent:#3f3f46;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#450a0a;--success:#4ade80;--success-foreground:#052e16;--warning:#fbbf24;--warning-foreground:#451a03;--info:#60a5fa;--info-foreground:#1e3a8a;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.16);--ring:#71717a}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#141416;--card-foreground:#fafafa;--popover:#1c1c1f;--popover-foreground:#fafafa;--primary:#fafafa;--primary-foreground:#18181b;--secondary:#27272a;--secondary-foreground:#fafafa;--muted:#27272a;--muted-foreground:#a1a1aa;--accent:#3f3f46;--accent-foreground:#fafafa;--destructive:#ff6467;--destructive-foreground:#450a0a;--success:#4ade80;--success-foreground:#052e16;--warning:#fbbf24;--warning-foreground:#451a03;--info:#60a5fa;--info-foreground:#1e3a8a;--border:rgba(255,255,255,.1);--input:rgba(255,255,255,.16);--ring:#71717a}*{box-sizing:border-box}html,body{margin:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px;-webkit-font-smoothing:antialiased}.reui-wrap{max-width:1180px;margin:0 auto}.reui-page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px;max-width:640px}.reui-theme-btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:var(--radius-md);height:32px;padding:0 12px;font-size:12.5px;font-weight:500;cursor:pointer}.reui-theme-btn:hover{background:var(--accent)}.reui-section{margin-bottom:36px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);overflow:hidden}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.blk-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px}.blk-search{position:relative;flex:1;min-width:200px;max-width:280px}.blk-search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted-foreground)}.blk-search input{width:100%;height:34px;padding:0 10px 0 32px;border-radius:var(--radius-md);border:1px solid var(--input);background:var(--background);color:inherit;font:inherit;outline:none}.blk-search input:focus-visible{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 30%,transparent)}.blk-select{position:relative}.blk-select select{height:34px;padding:0 30px 0 12px;border-radius:var(--radius-md);border:1px solid var(--input);background:var(--background);color:inherit;font:inherit;cursor:pointer;appearance:none}.blk-select svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:12px;height:12px;color:var(--muted-foreground);pointer-events:none}.blk-count{margin-left:auto;font-size:12.5px;color:var(--muted-foreground);white-space:nowrap}.blk-count b{color:var(--foreground)}.blk-scroll{overflow-x:auto;border-top:1px solid var(--border)}table.blk-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}table.blk-table thead th{text-align:left;font-weight:600;color:var(--foreground);padding:12px;background:color-mix(in srgb,var(--muted) 55%,transparent);border-bottom:1px solid var(--border);white-space:nowrap}table.blk-table th.num,table.blk-table td.num{text-align:right}table.blk-table td{padding:12px;border-bottom:1px solid var(--border)}table.blk-table tbody tr:last-child td{border-bottom:0}table.blk-table tbody tr:hover{background:color-mix(in srgb,var(--muted) 35%,transparent)}.blk-sku{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--muted-foreground)}.blk-name{font-weight:500}.blk-muted{color:var(--muted-foreground)}.badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap}.badge.active{background:color-mix(in srgb,var(--success) 15%,transparent);color:var(--success-foreground)}.badge.pending{background:color-mix(in srgb,var(--warning) 15%,transparent);color:var(--warning-foreground)}.badge.discontinued{background:color-mix(in srgb,var(--destructive) 15%,transparent);color:var(--destructive)}.badge.onhold{background:color-mix(in srgb,var(--info) 15%,transparent);color:var(--info-foreground)}.blk-empty{padding:36px;text-align:center;color:var(--muted-foreground)}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<div>
-<h1>Table with Filters</h1>
-<p>Tableau d'inventaire avec recherche instantanée et filtre par statut, tous deux combinés, plus un compteur de résultats — port HTML/CSS/JS autonome, sans dépendance.</p>
-</div>
-<button class="reui-theme-btn" id="themeBtn" type="button">Thème</button>
-</div>
-<div class="reui-section">
-<h2>Inventaire produits</h2>
-<p class="reui-section-desc">Suivez et gérez les niveaux de stock sur l'ensemble des entrepôts.</p>
-<div class="reui-panel">
-<div class="blk-toolbar">
-<div class="blk-search">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-<input type="text" id="blkSearch" placeholder="Rechercher un produit ou un SKU…">
-</div>
-<div class="blk-select">
-<select id="blkStatusFilter">
-<option value="all">Tous les statuts</option>
-<option value="active">Actif</option>
-<option value="pending">En attente</option>
-<option value="onhold">En pause</option>
-<option value="discontinued">Discontinué</option>
-</select>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-</div>
-<div class="blk-select">
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-table-03-p2.txt

@@ -1,9 +1,30 @@
-# AK DESIGN — COMPOSANT Tiroir du bas (Family Drawer) — PARTIE 3/3 (suite directe de comp-alphakorner-rareui-family-drawer-p2.txt)
+# AK DESIGN — COMPOSANT Tiroir du bas (Family Drawer) — PARTIE 3/6 (suite directe de comp-alphakorner-rareui-family-drawer-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-family-drawer-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://rareui.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Rare UI</a></p>
+on:none}.rui-fd-grip{width:36px;height:4px;border-radius:99px;background:var(--border);margin:10px auto 0}.rui-fd-close{position:absolute;top:18px;right:20px;z-index:2;width:30px;height:30px;border-radius:999px;background:var(--muted);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted-foreground);transition:transform .15s}.rui-fd-close:active{transform:scale(.85)}.rui-fd-body{overflow:hidden;transition:height .2s cubic-bezier(.26,.08,.25,1)}.rui-fd-view{padding:22px 22px 30px}.rui-fd-view-anim{transition:opacity .18s ease,transform .18s ease}.rui-fd-view-anim.rui-enter{opacity:0;transform:scale(.96)}.rui-fd-view-anim.rui-enter-active{opacity:1;transform:scale(1)}.rui-fd-icon-wrap{margin-top:4px}.rui-fd-icon-wrap svg{width:44px;height:44px}.rui-fd-h2{margin:12px 0 0;font-size:20px;font-weight:700}.rui-fd-desc{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--muted-foreground)}.rui-fd-list{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:12px}.rui-fd-list li{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--muted-foreground)}.rui-fd-list li svg{width:18px;height:18px;flex-shrink:0}.rui-fd-actions{margin-top:22px;display:flex;gap:12px}.rui-fd-btn{flex:1;height:48px;border-radius:16px;border:none;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s;background:var(--muted);color:var(--foreground)}.rui-fd-btn:active{transform:scale(.96)}.rui-fd-btn.rui-fd-primary{background:#4dafff;color:#fff}.rui-fd-btn.rui-fd-danger{background:var(--destructive);color:#fff}.rui-fd-menu-header{padding:20px 22px 12px;border-bottom:1px solid var(--border);font-weight:700;font-size:16px}.rui-fd-menu{display:flex;flex-direction:column;gap:10px;padding:16px 22px 26px}.rui-fd-menu-item{display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;border-radius:16px;background:var(--muted);border:none;font-weight:600;font-size:14.5px;color:var(--foreground);cursor:pointer;text-align:left;transition:transform .12s}.rui-fd-menu-item:active{transform:scale(.97)}.rui-fd-menu-item svg{width:18px;height:18px;flex-shrink:0}.rui-fd-menu-item.rui-fd-warn{background:color-mix(in srgb,var(--destructive) 12%,transparent);color:var(--destructive)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Family Drawer</h1>
+<p>Port HTML/CSS/JS autonome d'un tiroir du bas (bottom sheet) à transitions fluides — morphing de hauteur animé et crossfade entre vues empilées (menu, révélation, confirmation), glisser pour fermer.</p>
 </div>
-</body>
-</html>
-===== FIN DU CODE =====
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Ouvre le tiroir, navigue entre les vues, essaie de le fermer en le glissant vers le bas.</p>
+<div class="rui-fd-stage">
+<button class="rui-fd-launch" id="fd-open">Essayer</button>
+<div class="rui-fd-overlay" id="fd-overlay"></div>
+<div class="rui-fd-drawer" id="fd-drawer" role="dialog" aria-modal="true" aria-label="Options du portefeuille">
+<div class="rui-fd-grip" id="fd-grip"></div>
+<button class="rui-fd-close" id="fd-close" aria-label="Fermer">
+<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M10.5 1.5 1.5 10.5M10.5 10.5 1.5 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+<div class="rui-fd-body" id="fd-body">
+<div class="rui-fd-view-anim" id="fd-view"></div>
+</div>
+</div>
+</div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-family-drawer-p4.txt

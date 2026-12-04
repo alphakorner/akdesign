@@ -1,0 +1,87 @@
+# AK DESIGN — COMPOSANT Interrupteur à pastille (3 styles) — PARTIE 4/6 (suite directe de comp-alphakorner-oxygen-toggle-pill-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-toggle-pill-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+    el.setAttribute("data-checked",String(next));
+    el.setAttribute("aria-checked",String(next));
+    el.style.backgroundColor=next?ACTIVE:INACTIVE;
+  }
+  el.addEventListener("click",toggle);
+  el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+})();
+</script></body>
+</html>
+</script>
+</div>
+<div class="reui-variant-block" data-variant-name="Monochrome Dark">
+<div class="reui-variant-demo">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+<div class="oxy-toggle" role="switch" tabindex="0" aria-checked="true" data-checked="true" data-variant="monochrome-dark" style="background:#ffffff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);">
+<div class="oxy-toggle-thumb" style="background:#18181b;"></div>
+</div>
+<span style="font-size:11px;color:var(--muted-foreground);">Minimalist Luxe</span>
+</div>
+</div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Monochrome Dark</span>
+<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source">
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+.oxy-toggle{position:relative;height:28px;width:74px;flex-shrink:0;cursor:pointer;border-radius:14px;transition:background-color .2s ease-out;outline:none;user-select:none;}
+.oxy-toggle:focus-visible{outline:2px solid #0ea5e9;outline-offset:2px;}
+.oxy-toggle-thumb{position:absolute;top:2.5px;left:3px;height:22px;width:44px;border-radius:11px;box-shadow:0 1px 2px rgba(0,0,0,.12);transition:transform .32s cubic-bezier(.34,1.56,.64,1),background-color .24s ease-out;touch-action:none;}
+.oxy-toggle[data-checked="true"] .oxy-toggle-thumb{transform:translateX(24px);}
+@media (prefers-reduced-motion: reduce){.oxy-toggle-thumb{transition:background-color .1s;}}
+</style>
+</head>
+<body>
+<div class="oxy-toggle" role="switch" tabindex="0" aria-checked="true" data-checked="true" style="background:#ffffff;" id="t2">
+  <div class="oxy-toggle-thumb" style="background:#18181b;"></div>
+</div>
+<script>
+(function(){
+  var ACTIVE_TRACK="#ffffff", INACTIVE_TRACK="#27272a";
+  var ACTIVE_THUMB="#18181b", INACTIVE_THUMB="#71717a";
+  var el=document.getElementById("t2");
+  var thumb=el.querySelector(".oxy-toggle-thumb");
+  function toggle(){
+    var checked=el.getAttribute("data-checked")==="true";
+    var next=!checked;
+    el.setAttribute("data-checked",String(next));
+    el.setAttribute("aria-checked",String(next));
+    el.style.backgroundColor=next?ACTIVE_TRACK:INACTIVE_TRACK;
+    thumb.style.backgroundColor=next?ACTIVE_THUMB:INACTIVE_THUMB;
+  }
+  el.addEventListener("click",toggle);
+  el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+})();
+</script></body>
+</html>
+</script>
+</div>
+<div class="reui-variant-block" data-variant-name="Linear App Indigo">
+<div class="reui-variant-demo">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+<div class="oxy-toggle" role="switch" tabindex="0" aria-checked="true" data-checked="true" data-variant="linear-indigo" style="background:#6366f1;">
+<div class="oxy-toggle-thumb" style="background:#ffffff;"></div>
+</div>
+<span style="font-size:11px;color:var(--muted-foreground);">Modern SaaS</span>
+</div>
+</div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Linear App Indigo</span>
+<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source">
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+.oxy-toggle{position:relative;height:28px;width:74px;flex-shrink:0;cursor:pointer;border-radius:14px;transition:background-color .2s ease-out;outline:none;user-select:none;}
+.oxy-toggle:focus-visible{outline:2px solid #0ea5e9;outline-offset:2px;}
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-toggle-pill-p5.txt

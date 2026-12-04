@@ -1,0 +1,52 @@
+# AK DESIGN — COMPOSANT Corner Video — PARTIE 3/5 (suite directe de comp-alphakorner-uselayouts-corner-video-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-corner-video-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+ute;left:0;right:0;bottom:0;z-index:10;display:flex;height:32px;flex-direction:column;justify-content:flex-end;cursor:pointer;touch-action:none}.usl-cv-times{position:absolute;left:10px;right:10px;bottom:16px;display:flex;justify-content:space-between;font-size:10px;color:#fff;opacity:0;transition:opacity .2s ease;font-variant-numeric:tabular-nums}.usl-cv-bar.usl-bar-hover .usl-cv-times{opacity:1}.usl-cv-track{overflow:hidden;background:#fff6;height:2px;transition:all .15s ease}.usl-cv-bar.usl-bar-hover .usl-cv-track{margin:0 8px 8px;height:6px;border-radius:999px}.usl-cv-fill{height:100%;background:#fff;width:0%}.usl-cv-closed{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;white-space:nowrap;font-size:13px;font-weight:500;color:#0c4a6e;cursor:pointer;border:none;background:transparent;width:100%}.usl-cv-shell.usl-open .usl-cv-closed{display:none}.usl-cv-closed svg{width:14px;height:14px;flex-shrink:0}.usl-cv-controls-demo{padding:16px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--border)}.usl-cv-mini-btn{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer}.usl-cv-mini-btn:hover{background:var(--muted)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Corner Video</h1>
+<p>Port HTML/CSS/JS autonome de <code>corner-video.tsx</code> (uselayouts) — lecteur vidéo compact en coin d'écran, avec morphing fluide d'ouverture/fermeture, lecture automatique simulée, contrôles au survol (muet, agrandir, fermer) et défilement de la barre de progression. La vidéo réelle est remplacée par un dégradé animé (aucune requête réseau).</p>
+</div>
+<div class="reui-section">
+<h2>Lecteur en coin</h2>
+<p class="reui-section-desc">Le lecteur reste ancré en bas à droite de son conteneur. Cliquez sur « Fermer » pour le réduire en pastille, puis recliquez dessus pour le rouvrir.</p>
+<div class="reui-panel">
+<div class="usl-cv-stage">
+<div class="usl-cv-anchor">
+<div class="usl-cv-shell usl-open" id="usl-cv-shell">
+<div class="usl-cv-panel" id="usl-cv-panel">
+<div class="usl-cv-media-wrap" style="position:absolute;inset:0;">
+<div class="usl-cv-media" id="usl-cv-media"></div>
+<div class="usl-cv-topbar" id="usl-cv-topbar">
+<div class="usl-cv-btns">
+<button type="button" class="usl-cv-icon-btn" id="usl-cv-mute" aria-label="Muet"></button>
+<button type="button" class="usl-cv-icon-btn" id="usl-cv-enlarge" aria-label="Agrandir"></button>
+</div>
+<button type="button" class="usl-cv-icon-btn" id="usl-cv-close" aria-label="Fermer">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</button>
+</div>
+<div class="usl-cv-bar" id="usl-cv-bar">
+<div class="usl-cv-times"><span id="usl-cv-time-current">0:00</span><span id="usl-cv-time-duration">0:32</span></div>
+<div class="usl-cv-track" id="usl-cv-track"><div class="usl-cv-fill" id="usl-cv-fill"></div></div>
+</div>
+</div>
+</div>
+<button type="button" class="usl-cv-closed" id="usl-cv-open-btn">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 4.5c-.4-.2-.9.1-.9.6v13.9c0 .5.5.8.9.5l11.7-6.9c.4-.2.4-.8 0-1L6.9 4.5Z"/></svg>
+<span id="usl-cv-title">Visite du studio</span>
+</button>
+</div>
+</div>
+</div>
+<div class="usl-cv-controls-demo">
+<button type="button" class="usl-cv-mini-btn" id="usl-cv-demo-toggleplay">Lecture / Pause</button>
+<span style="font-size:11.5px;color:var(--muted-foreground);">La barre de progression avance seule tant que la lecture est active ; cliquez ou glissez dessus pour la déplacer.</span>
+</div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-corner-video-p4.txt

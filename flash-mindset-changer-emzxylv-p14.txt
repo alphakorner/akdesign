@@ -1,0 +1,87 @@
+# AK DESIGN — SITE FLASH Thumbnails That Convert — PARTIE 14/30 (suite directe de flash-mindset-changer-emzxylv-p13.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p15.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+              <img src="https://yt3.googleusercontent.com/ODv9KAc6AK-1c75FI98WV8ifgoOAikYdZ4tyUhLYY0VGe-t4lHUTz-5S4tl1BuBJZcuJKIPhSNc=s160-c-k-c0x00ffffff-no-rj" alt="Logo" className="h-8 w-8 rounded-full border border-white/10" />
+              <span className="font-bold text-white text-sm tracking-tight font-serif italic">
+                Blessing Boy <span className="text-brand-green not-italic font-sans">Visual</span>
+              </span>
+            </div>
+            <button onClick={() => setIsMobileMenuOpen(false)} className="text-zinc-500 hover:text-white transition-colors">
+               <span className="material-symbols-outlined">close</span>
+            </button>
+          </div>
+
+          <div className="flex-1 overflow-y-auto py-8 px-6 space-y-2">
+            {NAV_LINKS.map((item, idx) => (
+              <a 
+                key={item.label}
+                href={item.href}
+                onClick={(e) => handleLinkClick(e, item.href)}
+                style={{ transitionDelay: `${idx * 50}ms` }}
+                className={`flex items-center justify-between px-6 py-5 rounded-2xl text-sm font-bold uppercase tracking-[0.2em] transition-all duration-300 ${
+                  isMobileMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-12 opacity-0'
+                } hover:bg-white/5 text-zinc-400 hover:text-brand-green`}
+              >
+                {item.label}
+                <span className="material-symbols-outlined text-[16px] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all">north_east</span>
+              </a>
+            ))}
+          </div>
+
+          <div className="p-8 border-t border-white/5 mt-auto">
+            <button 
+              onClick={() => { setIsMobileMenuOpen(false); onBookClick(); }}
+              className="w-full flex items-center justify-center gap-3 py-5 bg-brand-green text-black font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white transition-all duration-300"
+            >
+              Start Project
+              <span className="material-symbols-outlined text-[18px]">north_east</span>
+            </button>
+            <div className="mt-8 flex justify-center gap-6">
+               <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+                  <span className="material-symbols-outlined text-zinc-400 text-lg">share</span>
+               </div>
+               <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+                  <span className="material-symbols-outlined text-zinc-400 text-lg">mail</span>
+               </div>
+            </div>
+            <p className="mt-8 text-center text-[9px] text-zinc-700 uppercase tracking-widest font-black">
+               © 2024 Blessing Boy Visual
+            </p>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+// --- Hero.tsx ---
+const useCountUp = (end, duration = 2000, suffix = '') => {
+  const [count, setCount] = useState(0);
+  const nodeRef = useRef(null);
+  
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+          if (!startTimestamp) startTimestamp = timestamp;
+          const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+          const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+          setCount(Math.floor(easeProgress * end));
+          if (progress < 1) window.requestAnimationFrame(step);
+        };
+        window.requestAnimationFrame(step);
+        observer.disconnect();
+      }
+    }, { threshold: 0.1 });
+    
+    if (nodeRef.current) observer.observe(nodeRef.current);
+    return () => observer.disconnect();
+  }, [end, duration]);
+  
+  return { count, nodeRef, display: `${count.toLocaleString()}${suffix}` };
+};
+
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-emzxylv-p15.txt

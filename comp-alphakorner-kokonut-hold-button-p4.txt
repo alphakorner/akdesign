@@ -1,0 +1,22 @@
+# AK DESIGN — COMPOSANT Bouton à maintenir — PARTIE 4/4 (suite directe de comp-alphakorner-kokonut-hold-button-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<span class="kok-hold-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span class="kok-hold-label">Maintenir pour annuler</span></span>
+<span class="kok-hold-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Annulé</span>
+</button>
+</div>
+<div class="reui-panel" style="display:flex;flex-direction:column;padding:24px;">
+<div class="kok-mini-label">Orange · 2,5 s</div>
+<button class="kok-hold kok-v-orange" data-variant="orange" data-duration="2500" type="button">
+<div class="kok-hold-fill"></div>
+<span class="kok-hold-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span class="kok-hold-label">Maintenir pour signaler</span></span>
+<span class="kok-hold-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Signalé</span>
+</button>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var buttons=document.querySelectorAll(".kok-hold");Array.prototype.forEach.call(buttons,function(btn){var fill=btn.querySelector(".kok-hold-fill"),duration=parseInt(btn.getAttribute("data-duration"),10)||1500,holding=!1,startTime=0,raf=null,doneTimer=null;function frame(){if(holding){var elapsed=Date.now()-startTime,pct=Math.min(100,elapsed/duration*100);if(fill.style.width=pct+"%",pct>=100){complete();return}raf=requestAnimationFrame(frame)}}function start(){btn.classList.contains("kok-show-done")||(holding=!0,startTime=Date.now(),fill.style.transition="none",fill.style.width="0%",raf=requestAnimationFrame(frame))}function cancel(){holding&&(holding=!1,cancelAnimationFrame(raf),fill.style.transition="width .18s ease-out",fill.style.width="0%")}function complete(){holding=!1,cancelAnimationFrame(raf),btn.classList.add("kok-show-done"),setTimeout(function(){btn.classList.remove("kok-show-done"),fill.style.transition="width .18s ease-out",fill.style.width="0%"},1400)}btn.addEventListener("mousedown",start),btn.addEventListener("mouseup",cancel),btn.addEventListener("mouseleave",cancel),btn.addEventListener("touchstart",function(e){e.preventDefault(),start()},{passive:!1}),btn.addEventListener("touchend",cancel),btn.addEventListener("touchcancel",cancel),btn.addEventListener("contextmenu",function(e){e.preventDefault()})})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

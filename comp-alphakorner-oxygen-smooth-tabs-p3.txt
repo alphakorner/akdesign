@@ -1,8 +1,52 @@
-# AK DESIGN — COMPOSANT Onglets à transition fluide — PARTIE 3/3 (suite directe de comp-alphakorner-oxygen-smooth-tabs-p2.txt)
+# AK DESIGN — COMPOSANT Onglets à transition fluide — PARTIE 3/6 (suite directe de comp-alphakorner-oxygen-smooth-tabs-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-smooth-tabs-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</div><script>(function(){"use strict";function initTabs(root,contentOffset){var tabs=Array.prototype.slice.call(root.querySelectorAll(".oxy-tabs-tab")),panelsWrap=root.querySelector(".oxy-tabs-panels"),panels=Array.prototype.slice.call(root.querySelectorAll(".oxy-tabs-panel")),order=tabs.map(function(t){return t.dataset.value});function activate(value){var currentIndex=order.indexOf(getActiveValue()),nextIndex=order.indexOf(value);if(nextIndex!==currentIndex){var direction=nextIndex>currentIndex?1:-1;tabs.forEach(function(t){var active=t.dataset.value===value;t.classList.toggle("active",active),t.setAttribute("aria-selected",active?"true":"false")}),panels.forEach(function(p){var isTarget=p.dataset.value===value;isTarget?(p.style.transform="translateX("+direction*contentOffset+"px)",p.style.filter="blur(4px)",p.style.opacity="0",p.classList.remove("active"),p.offsetWidth,requestAnimationFrame(function(){p.classList.add("active"),p.style.transform="translateX(0)",p.style.filter="blur(0)",p.style.opacity="1"})):p.classList.remove("active")})}}function getActiveValue(){var activeTab=tabs.filter(function(t){return t.classList.contains("active")})[0];return activeTab?activeTab.dataset.value:order[0]}tabs.forEach(function(tab){tab.addEventListener("click",function(){activate(tab.dataset.value)}),tab.addEventListener("keydown",function(e){var idx=tabs.indexOf(tab);if(e.key==="ArrowRight"){e.preventDefault();var n=tabs[(idx+1)%tabs.length];n.focus(),activate(n.dataset.value)}if(e.key==="ArrowLeft"){e.preventDefault();var p2=tabs[(idx-1+tabs.length)%tabs.length];p2.focus(),activate(p2.dataset.value)}})})}document.querySelectorAll(".oxy-tabs").forEach(function(root){initTabs(root,50)});var ctlOffset=document.getElementById("ctl-offset"),liveRoot=document.getElementById("live-tabs");ctlOffset.addEventListener("change",function(){liveRoot.querySelectorAll(".oxy-tabs-tab").forEach(function(t){t.replaceWith(t.cloneNode(!0))}),initTabs(liveRoot,parseInt(ctlOffset.value,10))})})();function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}function akxCopyVariant(btn){var block=btn.closest(".reui-variant-block"),src=block.querySelector(".reui-variant-source"),code=src.textContent.trim().replace(/&lt;(\/?)([a-zA-Z][a-zA-Z0-9-]*)/g,"<$1$2").replace(/&gt;/g,">");akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}
-</script></body>
-</html>
-===== FIN DU CODE =====
+der:1px solid var(--border);background:var(--muted);padding:6px;box-shadow:0 1px 2px #00000008;width:fit-content}.oxy-tabs-tab{position:relative;border-radius:12px;padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--muted-foreground);transition:color .2s ease;outline:none;font-family:var(--font)}.oxy-tabs-tab:hover:not(.active){color:var(--foreground)}.oxy-tabs-tab:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--ring) 45%,transparent)}.oxy-tabs-tab.active{color:var(--foreground)}.oxy-tabs-pill{position:absolute;inset:0;border-radius:12px;background:var(--background);box-shadow:0 1px 2px #00000014;z-index:0;transition:transform .32s cubic-bezier(.22,1,.36,1)}.oxy-tabs-tab-label{position:relative;z-index:1}.oxy-tabs-panels{position:relative;overflow:hidden;margin-top:16px;width:100%;min-height:120px}.oxy-tabs-panel{width:100%;opacity:0;transform:translate(24px);filter:blur(4px);transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),filter .3s cubic-bezier(.22,1,.36,1);position:absolute;inset:0;pointer-events:none}.oxy-tabs-panel.active{opacity:1;transform:translate(0);filter:blur(0);position:relative;pointer-events:auto}.oxy-tabs-panel.leaving-left{transform:translate(-24px)}.oxy-tabs-panel.leaving-right{transform:translate(24px)}.oxy-demo-card{background:var(--muted);border-radius:16px;padding:24px}.oxy-tabs-demo-body{font-size:13px;color:var(--foreground);background:var(--background);border:1px solid var(--border);border-radius:12px;padding:16px}.oxy-tabs-demo-body h4{margin:0 0 6px;font-size:13px}.oxy-tabs-demo-body p{margin:0;color:var(--muted-foreground);font-size:12.5px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Smooth Tabs</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/smooth-tabs.tsx</code> — onglets avec pastille active qui glisse (layout animation), et contenu de panneau qui transitionne avec fondu + décalage horizontal + flou selon la direction de navigation.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Décalage du contenu (px)</label>
+<select id="ctl-offset">
+<option value="20">20</option>
+<option value="50" selected>50</option>
+<option value="90">90</option>
+</select>
+</div>
+</div>
+<div class="reui-panel oxy-demo-card">
+<div class="oxy-tabs" id="live-tabs">
+<div class="oxy-tabs-list" role="tablist" aria-label="Sections du compte">
+<button class="oxy-tabs-tab active" role="tab" data-value="overview" aria-selected="true"><span class="oxy-tabs-pill"></span><span class="oxy-tabs-tab-label">Aperçu</span></button>
+<button class="oxy-tabs-tab" role="tab" data-value="activity" aria-selected="false"><span class="oxy-tabs-tab-label">Activité</span></button>
+<button class="oxy-tabs-tab" role="tab" data-value="settings" aria-selected="false"><span class="oxy-tabs-tab-label">Réglages</span></button>
+</div>
+<div class="oxy-tabs-panels">
+<div class="oxy-tabs-panel active" data-value="overview" role="tabpanel">
+<div class="oxy-tabs-demo-body"><h4>Aperçu du portefeuille</h4><p>Solde total, répartition des actifs et performance sur 30 jours.</p></div>
+</div>
+<div class="oxy-tabs-panel" data-value="activity" role="tabpanel">
+<div class="oxy-tabs-demo-body"><h4>Activité récente</h4><p>Historique des transferts, swaps et transactions de staking.</p></div>
+</div>
+<div class="oxy-tabs-panel" data-value="settings" role="tabpanel">
+<div class="oxy-tabs-demo-body"><h4>Réglages du compte</h4><p>Sécurité, notifications et préférences d'affichage.</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Variantes</h2>
+<p class="reui-section-desc">Chaque exemple ci-dessous est copiable indépendamment.</p>
+<div class="reui-variant-block" data-variant-name="2 onglets, contenu simple">
+<div class="reui-variant-demo">
+<div class="oxy-tabs oxy-demo-tabs" style="width:100%;max-width:360px;">
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-smooth-tabs-p4.txt

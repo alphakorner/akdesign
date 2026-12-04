@@ -1,0 +1,33 @@
+# AK DESIGN — COMPOSANT Soulignement élastique — PARTIE 3/3 (suite directe de comp-alphakorner-menu-underline-follow-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+t:1}.ak-uf-view p{margin:0;max-width:520px;color:#a3a7b1;line-height:1.55}.ak-uf-view .is-swap{animation:ak-uf-swap .5s var(--ak-uf-ease)}@keyframes ak-uf-swap{0%{opacity:0;transform:translateY(12px)}}.ak-uf-view:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:conic-gradient(from 90deg,var(--ak-uf-a),var(--ak-uf-b),transparent 70%);opacity:.25;filter:blur(30px)}@media(max-width:760px){.ak-uf-bar{flex-direction:column;align-items:stretch;padding:16px 10px 8px}.ak-uf-logo{justify-content:center}.ak-uf-btn{display:none}.ak-uf-list{justify-content:space-between}.ak-uf-link{padding:12px 7px 14px;font-size:14px}}@media(max-width:370px){.ak-uf-link{padding:12px 5px 14px;font-size:13px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style></head>
+<body>
+<main class="ak-uf-stage">
+<div class="ak-uf-wrap">
+<header class="ak-uf-bar">
+<a class="ak-uf-logo" href="#" aria-label="Nordlys Studio, accueil"><i aria-hidden="true"></i>Nordlys</a>
+<nav class="ak-uf-nav" id="ak-uf-nav" aria-label="Navigation principale">
+<ul class="ak-uf-list">
+<li><a class="ak-uf-link" href="#" aria-current="page" data-k="Accueil" data-t="Design produit, sans bruit.">Accueil</a></li>
+<li><a class="ak-uf-link" href="#" data-k="Projets" data-t="42 produits lancés.">Projets</a></li>
+<li><a class="ak-uf-link" href="#" data-k="Studio" data-t="Huit personnes, un seul cap.">Studio</a></li>
+<li><a class="ak-uf-link" href="#" data-k="Journal" data-t="Notes de fabrication.">Journal</a></li>
+<li><a class="ak-uf-link" href="#" data-k="Contact" data-t="Parlons de votre idée.">Contact</a></li>
+</ul>
+<span class="ak-uf-glow" aria-hidden="true"></span>
+<span class="ak-uf-line" id="ak-uf-line" aria-hidden="true"></span>
+</nav>
+<button class="ak-uf-btn" type="button">Démarrer un projet</button>
+</header>
+<section class="ak-uf-view" aria-live="polite">
+<div id="ak-uf-content"><small>Accueil</small><h1>Design produit, sans bruit.</h1></div>
+<p>Survolez les liens : le soulignement s'étire vers la cible puis se rétracte, comme un élastique. Il revient sur la page active quand la souris quitte le menu.</p>
+</section>
+</div>
+</main><script>(function(){var nav=document.getElementById("ak-uf-nav"),line=document.getElementById("ak-uf-line"),links=[].slice.call(nav.querySelectorAll(".ak-uf-link")),content=document.getElementById("ak-uf-content"),cur=0,lastL=null;function moveTo(el){var n=nav.getBoundingClientRect(),r=el.getBoundingClientRect(),pad=Math.min(14,r.width*.18),l=r.left-n.left+pad,rr=n.right-r.right+pad;lastL!==null&&line.classList.toggle("to-left",l<lastL),lastL=l,nav.style.setProperty("--ak-uf-l",l+"px"),nav.style.setProperty("--ak-uf-r",rr+"px"),links.forEach(function(a){a.classList.toggle("is-hot",a===el)})}function home(){moveTo(links[cur]),links.forEach(function(a){a.classList.remove("is-hot")})}function setActive(i){links.forEach(function(a2,k){k===i?a2.setAttribute("aria-current","page"):a2.removeAttribute("aria-current")}),cur=i;var a=links[i];content.innerHTML="<small>"+a.dataset.k+'</small><h1 class="is-swap">'+a.dataset.t+"</h1>"}links.forEach(function(a,i){a.addEventListener("mouseenter",function(){moveTo(a)}),a.addEventListener("focus",function(){moveTo(a)}),a.addEventListener("click",function(e){e.preventDefault(),setActive(i),moveTo(a)})}),nav.addEventListener("mouseleave",home),nav.addEventListener("focusout",function(e){nav.contains(e.relatedTarget)||home()}),addEventListener("resize",home),line.style.transition="none",home(),line.offsetWidth,line.style.transition="",document.fonts&&document.fonts.ready&&document.fonts.ready.then(home),setTimeout(function(){nav.matches(":hover")||(setActive(2),moveTo(links[2]),links[2].classList.remove("is-hot"))},900)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

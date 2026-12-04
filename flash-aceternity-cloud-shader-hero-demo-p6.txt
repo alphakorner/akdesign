@@ -1,0 +1,141 @@
+# AK DESIGN — SITE FLASH Hero Ciel Nuageux — Fintech — PARTIE 6/9 (suite directe de flash-aceternity-cloud-shader-hero-demo-p5.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-hero-demo-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+// one drifting cloud: horizontal wrap + gentle vertical bob
+vec3 cloudPass(vec3 color, vec3 sky, vec2 p, float aspect, float t,
+               float spd, float phase, float y, vec2 r, float seed, float dist) {
+  float cx = mix(-r.x - 0.25, aspect + r.x + 0.25, fract(t * spd + phase));
+  float cy = y + sin(t * 0.05 + phase * 6.2831) * 0.012;
+  return shadeCloud(color, sky, p, vec2(cx, cy), r, seed, t, dist);
+}
+
+void main() {
+  float aspect = u_res.x / u_res.y;
+  vec2 p = vec2(v_uv.x * aspect, v_uv.y);
+  float t = u_time;
+
+  vec3 sky = mix(u_skyBottom, u_skyTop, v_uv.y);
+  vec3 color = sky;
+
+  // faint haze band near the horizon
+  color = mix(color, u_skyBottom * 1.06, smoothstep(0.35, 0.0, v_uv.y) * 0.5);
+
+  // soft sun glow, upper area
+  vec2 sunPos = vec2(aspect * 0.78, 0.92);
+  float sunDist = length(p - sunPos);
+  color += vec3(1.0, 0.95, 0.82) * exp(-sunDist * sunDist * 5.0) * 0.28;
+
+  // thin cirrus streaks, stretched horizontally, high in the sky
+  float cirrusBand = smoothstep(0.55, 0.8, v_uv.y) * (1.0 - smoothstep(0.9, 1.0, v_uv.y));
+  if (cirrusBand > 0.01) {
+    float streak = fbm(vec2(p.x * 1.6 - t * 0.006, p.y * 12.0));
+    float wisp = smoothstep(0.52, 0.78, streak) * cirrusBand;
+    color = mix(color, u_cloud * 0.98, wisp * 0.35);
+  }
+
+  // far layer: small, high, slow
+  if (u_count > 5.5) {
+    color = cloudPass(color, sky, p, aspect, t, 0.006, 0.10, 0.84, vec2(0.20, 0.10), 43.7, 1.0);
+  }
+  if (u_count > 4.5) {
+    color = cloudPass(color, sky, p, aspect, t, 0.008, 0.62, 0.73, vec2(0.24, 0.12), 71.3, 0.85);
+  }
+
+  // middle layer
+  if (u_count > 3.5) {
+    color = cloudPass(color, sky, p, aspect, t, 0.011, 0.33, 0.60, vec2(0.34, 0.16), 17.3, 0.55);
+  }
+  if (u_count > 2.5) {
+    color = cloudPass(color, sky, p, aspect, t, 0.013, 0.80, 0.47, vec2(0.30, 0.15), 29.9, 0.45);
+  }
+
+  // near layer: big, low, fast
+  if (u_count > 1.5) {
+    color = cloudPass(color, sky, p, aspect, t, 0.016, 0.05, 0.35, vec2(0.46, 0.20), 91.1, 0.15);
+  }
+  color = cloudPass(color, sky, p, aspect, t, 0.020, 0.48, 0.20, vec2(0.56, 0.24), 57.2, 0.0);
+
+  gl_FragColor = vec4(color, 1.0);
+}
+`;
+
+function parseHex(color: string): [number, number, number] {
+  const value = color.trim();
+  if (value.startsWith("#")) {
+    const hex = value.slice(1);
+    if (hex.length === 3) {
+      return [
+        parseInt(hex[0] + hex[0], 16) / 255,
+        parseInt(hex[1] + hex[1], 16) / 255,
+        parseInt(hex[2] + hex[2], 16) / 255,
+      ];
+    }
+    return [
+      parseInt(hex.slice(0, 2), 16) / 255,
+      parseInt(hex.slice(2, 4), 16) / 255,
+      parseInt(hex.slice(4, 6), 16) / 255,
+    ];
+  }
+  const rgb = value.match(/[\d.]+/g);
+  if (rgb && rgb.length >= 3) {
+    return [Number(rgb[0]) / 255, Number(rgb[1]) / 255, Number(rgb[2]) / 255];
+  }
+  return [0.95, 0.95, 0.95];
+}
+
+function compile(gl: WebGLRenderingContext, type: number, source: string) {
+  const shader = gl.createShader(type);
+  if (!shader) return null;
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    gl.deleteShader(shader);
+    return null;
+  }
+  return shader;
+}
+
+const CloudShader = ({
+  className,
+  children,
+  speed = 1,
+  count = 6,
+  cloudColor = "#fbf8f2",
+  skyTopColor = "#3876ba",
+  skyBottomColor = "#8cbfe8",
+}: CloudShaderProps) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const paramsRef = useRef({
+    speed,
+    count,
+    cloudColor,
+    skyTopColor,
+    skyBottomColor,
+  });
+
+  paramsRef.current = {
+    speed,
+    count,
+    cloudColor,
+    skyTopColor,
+    skyBottomColor,
+  };
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const gl = canvas.getContext("webgl", {
+      alpha: false,
+      antialias: false,
+      premultipliedAlpha: false,
+    });
+    if (!gl) return;
+
+    const vert = compile(gl, gl.VERTEX_SHADER, VERT);
+    const frag = compile(gl, gl.FRAGMENT_SHADER, FRAG);
+    if (!vert || !frag) return;
+
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-hero-demo-p7.txt

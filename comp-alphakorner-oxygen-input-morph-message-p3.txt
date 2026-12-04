@@ -1,0 +1,32 @@
+# AK DESIGN — COMPOSANT Champ de message qui se transforme en bulle — PARTIE 3/3 (suite directe de comp-alphakorner-oxygen-input-morph-message-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+5%,transparent)}.oxy-imm-input::placeholder{color:var(--muted-foreground)}.oxy-imm-ghost{pointer-events:none;position:absolute;left:0;top:0;z-index:5;display:flex;height:36px;width:250px;align-items:center;overflow:hidden;border-radius:999px;background:var(--muted);opacity:.6;transition:opacity .2s ease}.oxy-imm-ghost-inner{padding:8px 12px;font-size:15px;line-height:15px;color:var(--foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oxy-imm-send{margin-left:8px;display:flex;height:36px;width:36px;flex-shrink:0;align-items:center;justify-content:center;border-radius:999px;background:var(--muted);border:none;color:var(--muted-foreground);cursor:pointer;transition:background .12s,transform .1s}.oxy-imm-send:hover{background:var(--accent);color:var(--foreground)}.oxy-imm-send:active{transform:scale(.92)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Input Morph Message</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/input-morph-message.tsx</code> — champ de mémo on-chain dont le contenu « morphe » visuellement en bulle de message lors de l'envoi (animation de transformation de forme façon iMessage).</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Tapez un mémo et appuyez sur Entrée ou cliquez sur le bouton d'envoi. Un aperçu fantôme accompagne la frappe.</p>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div class="oxy-imm-stage" id="oxy-imm-stage">
+<form class="oxy-imm-formrow" id="oxy-imm-form">
+<input type="text" id="oxy-imm-input" class="oxy-imm-input" placeholder="Send on-chain memo..." autocomplete="off">
+<div class="oxy-imm-ghost" id="oxy-imm-ghost" style="opacity:0;"><div class="oxy-imm-ghost-inner" id="oxy-imm-ghost-text"></div></div>
+<button type="submit" class="oxy-imm-send" aria-label="Envoyer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+</form>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var stage=document.getElementById("oxy-imm-stage"),form=document.getElementById("oxy-imm-form"),input=document.getElementById("oxy-imm-input"),ghost=document.getElementById("oxy-imm-ghost"),ghostText=document.getElementById("oxy-imm-ghost-text"),messages=[{id:1,text:"Swapped 5.4 SOL for 1,200 USDC on Jupiter"}];function renderMessages(){var existing=stage.querySelectorAll(".oxy-imm-msg");existing.forEach(function(n){n.remove()}),messages.forEach(function(m){var div=document.createElement("div");div.className="oxy-imm-msg",div.innerHTML='<div class="oxy-imm-msg-inner"></div>',div.querySelector(".oxy-imm-msg-inner").textContent=m.text,stage.insertBefore(div,form)}),stage.scrollTop=stage.scrollHeight}renderMessages(),input.addEventListener("input",function(){ghostText.textContent=input.value,ghost.style.opacity=input.value?".6":"0"}),form.addEventListener("submit",function(e){e.preventDefault();var val=input.value.trim();val&&(messages.push({id:Date.now(),text:val}),input.value="",ghostText.textContent="",ghost.style.opacity="0",renderMessages())})})();
+</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

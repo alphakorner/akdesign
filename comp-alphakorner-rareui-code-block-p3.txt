@@ -1,0 +1,63 @@
+# AK DESIGN — COMPOSANT Bloc de code thématisé — PARTIE 3/5 (suite directe de comp-alphakorner-rareui-code-block-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-code-block-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<div class="reui-control"><label>Langage</label>
+<select id="cb-lang">
+<option value="js" selected>JavaScript</option>
+<option value="css">CSS</option>
+<option value="json">JSON</option>
+<option value="html">HTML</option>
+</select>
+</div>
+<div class="reui-control"><label>Mode</label>
+<select id="cb-mode">
+<option value="dark" selected>Sombre</option>
+<option value="light">Clair</option>
+</select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="cb-lines" checked> Numéros de ligne</label>
+<label class="reui-control chk"><input type="checkbox" id="cb-header" checked> En-tête</label>
+</div>
+<div id="cb-mount"></div>
+</div>
+<div class="reui-section">
+<h2>Sans cadre, bouton flottant</h2>
+<p class="reui-section-desc">Avec <code>showFrame=false</code>, seul le code s'affiche, avec un bouton de copie flottant.</p>
+<div id="cb-mount-2"></div>
+</div><script>(function(){"use strict";var SAMPLES={js:`// Alpha Korner \u2014 gestion des tickets
+function createTicket(client, priority = "normal") {
+  const id = crypto.randomUUID();
+  const ticket = { id, client, priority, createdAt: Date.now() };
+  if (priority === "urgent") notifyTeam(ticket);
+  return ticket;
+}
+
+const t = createTicket("Boulangerie Muller", "urgent");
+console.log(\`Ticket \${t.id} cr\xE9\xE9 pour \${t.client}\`);`,css:`/* Alpha Korner \u2014 bouton principal */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
+  transition: transform .15s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+}`,json:`{
+  "nom": "Alpha Korner",
+  "ville": "Strasbourg",
+  "services": ["SaaS", "IA", "Sites web"],
+  "actif": true,
+  "clients": 42
+}`,html:`<section class="hero">
+  <h1>Alpha Korner</h1>
+  <!-- Agence web bas\xE9e \xE0 Strasbourg -->
+  <p data-role="tagline">SaaS &amp; IA pour commerces locaux</p>
+  <a href="#contact" class="cta">Nous contacter</a>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-code-block-p4.txt

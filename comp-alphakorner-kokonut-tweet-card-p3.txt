@@ -1,0 +1,51 @@
+# AK DESIGN — COMPOSANT Carte façon post X — PARTIE 3/4 (suite directe de comp-alphakorner-kokonut-tweet-card-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-tweet-card-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+gap:26px;margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--foreground) 8%,transparent)}.kok-t-action{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted-foreground);font-size:12.5px;cursor:pointer;padding:4px 6px;border-radius:8px;transition:color .15s,background .15s}.kok-t-action svg{width:16px;height:16px;transition:transform .2s}.kok-t-action:hover{background:color-mix(in srgb,var(--foreground) 6%,transparent)}.kok-t-action.kok-like.kok-active{color:#f43f5e}.kok-t-action.kok-rt.kok-active{color:#10b981}.kok-t-action.kok-liked-anim svg{transform:scale(1.3)}.kok-t-reply{margin-top:16px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--foreground) 8%,transparent);display:flex;gap:12px}.kok-t-reply .kok-t-avatar{width:34px;height:34px;font-size:13px;background:linear-gradient(135deg,#0ea5e9,#22c55e)}.kok-t-reply-body{flex:1}.kok-t-reply-name-row{display:flex;align-items:center;gap:5px;font-size:13px}.kok-t-reply-name-row b{font-weight:600}.kok-t-reply-name-row span{color:var(--muted-foreground)}.kok-t-reply p{margin:3px 0 0;font-size:13.5px;color:color-mix(in srgb,var(--foreground) 85%,transparent)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Tweet Card</h1>
+<p>Port HTML/CSS/JS autonome de <code>tweet-card.tsx</code> — carte façon post X avec avatar en initiales colorées, badge vérifié, horodatage, réponse imbriquée, et icônes d'interaction (j'aime / retweet / réponse) avec compteur qui s'incrémente au clic.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<p class="reui-section-desc">Cliquez sur j'aime ou retweet pour incrémenter le compteur avec une petite animation de rebond ; la croix masque la carte.</p>
+<div class="reui-panel">
+<div class="kok-tweet-outer" id="kok-tweet">
+<div class="kok-tweet-inner">
+<div class="kok-t-head">
+<div class="kok-t-avatar">BJ</div>
+<div class="kok-t-who">
+<div>
+<div class="kok-t-name-row"><span class="kok-t-name">Brice Jacotet</span>
+<svg class="kok-t-verified" viewBox="0 0 24 24" fill="currentColor"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m16 9-5.5 5.5L8 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<span class="kok-t-handle">@alphakorner</span>
+</div>
+<button class="kok-t-close" id="kok-t-close" type="button" aria-label="Fermer">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+</button>
+</div>
+</div>
+<div class="kok-t-content">
+<p>Tous les composants d'akdesign peuvent maintenant être ouverts en HTML/CSS/JS pur 🎉</p>
+<p>1. Copiez le fichier</p>
+<p>2. Adaptez les couleurs</p>
+<p>3. Déployez sur votre app</p>
+<span class="kok-t-time">29 sept. 2026</span>
+</div>
+<div class="kok-t-actions">
+<button class="kok-t-action kok-reply" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+<span id="kok-reply-count">3</span>
+</button>
+<button class="kok-t-action kok-rt" type="button" id="kok-rt-btn">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+<span id="kok-rt-count">12</span>
+</button>
+<button class="kok-t-action kok-like" type="button" id="kok-like-btn">
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-tweet-card-p4.txt

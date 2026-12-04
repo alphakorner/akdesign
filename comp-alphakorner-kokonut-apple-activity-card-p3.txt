@@ -1,0 +1,28 @@
+# AK DESIGN — COMPOSANT Carte anneaux d'activité — PARTIE 3/4 (suite directe de comp-alphakorner-kokonut-apple-activity-card-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-apple-activity-card-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<p>Port HTML/CSS/JS autonome de <code>apple-activity-card.tsx</code> — 3 anneaux de progression concentriques façon Apple Watch (Bouger / Exercice / Debout), remplissage animé en SVG au chargement, avec légendes de valeurs.</p>
+</div>
+<div class="reui-section">
+<h2>Réglages</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Bouger (%)</label><input type="range" id="kok-r-move" min="0" max="100" value="85"></div>
+<div class="reui-control"><label>Exercice (%)</label><input type="range" id="kok-r-ex" min="0" max="100" value="60"></div>
+<div class="reui-control"><label>Debout (%)</label><input type="range" id="kok-r-stand" min="0" max="100" value="30"></div>
+<div class="reui-control" style="align-self:center;"><button id="kok-replay" type="button" style="border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:7px 12px;font-size:12.5px;cursor:pointer;">Rejouer l'animation</button></div>
+</div>
+<div class="reui-panel">
+<div class="kok-card">
+<h2>Anneaux d'activité</h2>
+<div class="kok-rings-row">
+<div class="kok-rings" id="kok-rings"></div>
+<div class="kok-detail" id="kok-detail"></div>
+</div>
+<div class="kok-legend" id="kok-legend"></div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var ACTIVITIES=[{label:"MOVE",labelFr:"Bouger",value:85,color:"#FF2D55",colorTo:"#FF6B8B",size:180,current:479,target:800,unit:"CAL"},{label:"EXERCISE",labelFr:"Exercice",value:60,color:"#A3F900",colorTo:"#C5FF4D",size:144,current:24,target:30,unit:"MIN"},{label:"STAND",labelFr:"Debout",value:30,color:"#04C7DD",colorTo:"#4DDFED",size:108,current:6,target:12,unit:"HR"}],ringsBox=document.getElementById("kok-rings"),detailBox=document.getElementById("kok-detail"),legendBox=document.getElementById("kok-legend"),ns="http://www.w3.org/2000/svg";function buildRing(data,index){var strokeWidth=14,radius=(data.size-strokeWidth)/2,circumference=radius*2*Math.PI,svgEl=document.createElementNS(ns,"svg");svgEl.setAttribute("width",data.size),svgEl.setAttribute("height",data.size),svgEl.setAttribute("viewBox","0 0 "+data.size+" "+data.size),svgEl.classList.add("kok-ring-circle"),svgEl.style.position="absolute",svgEl.style.left=(180-data.size)/2+"px",svgEl.style.top=(180-data.size)/2+"px";var defs=document.createElementNS(ns,"defs"),grad=document.createElementNS(ns,"linearGradient"),gid="kokGrad-"+data.label;grad.setAttribute("id",gid),grad.setAttribute("x1","0%"),grad.setAttribute("y1","0%"),grad.setAttribute("x2","100%"),grad.setAttribute("y2","100%");var s1=document.createElementNS(ns,"stop");s1.setAttribute("offset","0%"),s1.setAttribute("stop-color",data.color);var s2=document.createElementNS(ns,"stop");s2.setAttribute("offset","100%"),s2.setAttribute("stop-color",data.colorTo),grad.appendChild(s1),grad.appendChild(s2),defs.appendChild(grad),svgEl.appendChild(defs);var track=document.createElementNS(ns,"circle");track.setAttribute("cx",data.size/2),track.setAttribute("cy",data.size/2),track.setAttribute("r",radius),track.setAttribute("fill","none"),track.setAttribute("stroke-width",strokeWidth),track.classList.add("kok-track"),svgEl.appendChild(track);var progress=document.createElementNS(ns,"circle");return progress.setAttribute("cx",data.size/2),progress.setAttribute("cy",data.size/2),progress.setAttribute("r",radius),progress.setAttribute("fill","none"),progress.setAttribute("stroke-width",strokeWidth),progress.setAttribute("stroke","url(#"+gid+")"),progress.setAttribute("stroke-dasharray",circumference),progress.setAttribute("stroke-dashoffset",circumference),progress.classList.add("kok-progress"),svgEl.appendChild(progress),ringsBox.appendChild(svgEl),{progress,circumference}}var rings=[];function build(){ringsBox.innerHTML="",rings=ACTIVITIES.map(buildRing),detailBox.innerHTML=ACTIVITIES.map(function(a){return'<div class="kok-detail-row"><span class="kok-label">'+a.labelFr+'</span><span class="kok-value" style="color:'+a.color+'">'+a.current+"/"+a.target+'<span class="
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-apple-activity-card-p4.txt

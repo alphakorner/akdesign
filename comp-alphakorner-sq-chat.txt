@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Chat IA Square — PARTIE 1/6
+# AK DESIGN — COMPOSANT Chat IA Square — PARTIE 1/13
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-sq-chat-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -27,64 +27,5 @@ Interface de chat IA shadcn/ui, thème clair par défaut + sombre (fond #ffffff 
 .dark{--background:oklch(.145 0 0);--foreground:oklch(.985 0 0);--card:oklch(.205 0 0);--card-foreground:oklch(.985 0 0);--popover:oklch(.205 0 0);--popover-foreground:oklch(.985 0 0);--primary:oklch(.922 0 0);--primary-foreground:oklch(.205 0 0);--secondary:oklch(.269 0 0);--secondary-foreground:oklch(.985 0 0);--muted:oklch(.269 0 0);--muted-foreground:oklch(.708 0 0);--accent:oklch(.269 0 0);--accent-foreground:oklch(.985 0 0);--destructive:oklch(.704 .191 22.216);--border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0);--sidebar:oklch(.205 0 0);--sidebar-foreground:oklch(.985 0 0);--sidebar-accent:oklch(.269 0 0);--sidebar-border:oklch(1 0 0/10%);--grid:#1f1f23;--logo-bg:#18181B;--logo-fg:#fff}
 *,:after,:before{box-sizing:border-box;margin:0;padding:0;border:0 solid var(--border);outline-color:color-mix(in oklab,var(--ring) 50%,transparent)}
 html,body{height:100%}
-body{font-family:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";line-height:1.5;background:var(--background);color:var(--foreground);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden}
-button,input,textarea{font:inherit;color:inherit;background:none}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-svg.i{width:16px;height:16px;flex-shrink:0;pointer-events:none}
-[hidden]{display:none!important}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-.muted{color:var(--muted-foreground)}
-/* Logo (symbole SVG réutilisé) */
-.logo{flex-shrink:0;margin-top:4px}
-.lg-bg{fill:var(--logo-bg)}.lg-fg{fill:var(--logo-fg)}.lg-st{stroke:var(--logo-bg)}
-/* Boutons (variants shadcn) */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;border-radius:calc(var(--radius) - 2px);font-size:14px;line-height:20px;font-weight:500;transition:all .15s cubic-bezier(.4,0,.2,1);flex-shrink:0;outline:none}
-.btn:focus-visible{box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent)}
-.ghost:hover{background:var(--accent);color:var(--accent-foreground)}
-.sec{background:var(--secondary);color:var(--secondary-foreground)}
-.sec:hover{background:color-mix(in oklab,var(--secondary) 80%,transparent)}
-.pri{background:var(--primary);color:var(--primary-foreground)}
-.pri:hover{background:color-mix(in oklab,var(--primary) 90%,transparent)}
-.ic8{width:32px;height:32px}
-.h9{height:36px;padding:8px 12px}
-/* Mise en page */
-.app{display:flex;height:100vh;height:100dvh;overflow:hidden;background:var(--background)}
-.sbw{width:256px;border-right:1px solid var(--border);flex-shrink:0}
-.sb{display:flex;height:100%;width:100%;flex-direction:column;background:var(--sidebar);color:var(--sidebar-foreground);border-right:1px solid var(--sidebar-border)}
-.sb-h{display:flex;align-items:center;padding:12px;border-bottom:1px solid var(--sidebar-border)}
-.team{width:100%;justify-content:flex-start;gap:10px;padding:0 8px;height:40px}
-.team b{font-weight:600;font-size:14px}
-.team .r{margin-left:auto;display:flex;align-items:center;gap:6px}
-.av20{width:20px;height:20px;border-radius:50%;object-fit:cover}
-.srch{padding:12px}
-.srch>div{position:relative;display:flex;align-items:center}
-.srch svg{position:absolute;left:12px;color:var(--muted-foreground)}
-.inp{display:flex;height:34px;width:100%;border-radius:calc(var(--radius) - 2px);border:1px solid var(--input);background:color-mix(in oklab,var(--muted) 50%,transparent);padding:4px 40px 4px 36px;font-size:14px;box-shadow:0 1px 2px 0 rgb(0 0 0/.05);transition:all .15s;outline:none}
-.inp::placeholder{color:var(--muted-foreground)}
-.inp:focus-visible{box-shadow:0 0 0 1px var(--ring)}
-.kbd{position:absolute;right:8px;display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;background:var(--muted);font-size:12px;color:var(--muted-foreground)}
-.nav{padding:12px;display:flex;flex-direction:column;gap:4px}
-.nav .btn{width:100%;justify-content:flex-start;padding:8px;height:36px}
-.nav .btn.on{background:var(--accent)}
-.sep{height:1px;background:var(--border);flex-shrink:0}
-.list{flex:1;overflow-y:auto;scrollbar-width:none}
-.list::-webkit-scrollbar{display:none}
-.list>div{padding:12px;display:flex;flex-direction:column;gap:16px}
-.grp{display:flex;flex-direction:column;gap:4px}
-.grp p{padding:6px 8px;font-size:12px;line-height:16px;font-weight:500;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.05em}
-.it{position:relative;display:flex;align-items:center;border-radius:calc(var(--radius) - 2px);overflow:hidden}
-.it.on{background:var(--sidebar-accent)}
-.it>.btn{flex:1;justify-content:flex-start;gap:8px;padding:6px 32px 6px 8px;text-align:left;min-width:0}
-.it>.btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.it.on>.btn:hover{background:var(--sidebar-accent)}
-.it .more{position:absolute;right:4px;width:28px;height:28px;opacity:0;transition:opacity .15s}
-.it:hover .more,.it .more.open{opacity:1}
-.empty{padding:6px 8px;font-size:12px;color:var(--muted-foreground)}
-.sb-f{padding:20px;border-top:1px solid var(--sidebar-border)}
-.promo{border-radius:var(--radius);background:linear-gradient(to bottom right in oklab,oklch(62.7% .265 303.9/.1),oklch(62.3% .214 259.815/.1),oklch(65.6% .241 354.308/.1));padding:14px;display:flex;flex-direction:column;gap:12px}
-.promo .t{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:4px}
-.promo p{font-size:12px;line-height:1.25;color:var(--muted-foreground)}
-.shine{position:relative;width:fit-content;height:30px;padding:0 12px;overflow:hidden;background:#fff;color:#000;font-size:12px;box-shadow:0 1px 2px 0 rgba(8,8,8,.2),0 4px 4px 0 rgba(8,8,8,.08),inset 0 1px 1px 0 rgba(255,255,255,.2),inset 0 6px 12px 0 rgba(255,255,255,.12)}
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-sq-chat-p2.txt

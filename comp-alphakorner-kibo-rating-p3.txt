@@ -1,0 +1,49 @@
+# AK DESIGN — COMPOSANT Notation par étoiles — PARTIE 3/5 (suite directe de comp-alphakorner-kibo-rating-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-rating-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+half-hit{position:absolute;inset:0;display:flex}.kib-rating-half-hit span{flex:1;cursor:pointer}.kib-rating-num{margin-left:8px;font-size:12.5px;color:var(--muted-foreground);font-weight:600}.kib-rating-row{display:flex;align-items:center;gap:10px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Rating</h1>
+<p>Port HTML/CSS/JS autonome de <code>rating/index.tsx</code> — étoiles cliquables, survol de prévisualisation, demi-étoiles, variante lecture seule et texte numérique.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Nombre d'étoiles</label>
+<select id="ctl-count">
+<option value="5" selected>5</option><option value="10">10</option><option value="3">3</option>
+</select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-half"> Demi-étoiles</label>
+<label class="reui-control chk"><input type="checkbox" id="ctl-readonly"> Lecture seule</label>
+<label class="reui-control chk"><input type="checkbox" id="ctl-numeric" checked> Texte numérique</label>
+</div>
+<div class="reui-panel">
+<div class="kib-rating-row" id="live-rating-holder"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Notation classique (entière)</h2>
+<div class="reui-panel" style="display:flex;flex-direction:column;gap:14px;">
+<div class="kib-rating-row"><div class="kib-rating" data-rating data-value="3" data-count="5"></div><span class="kib-rating-num">3/5</span></div>
+<div class="kib-rating-row"><div class="kib-rating" data-rating data-value="5" data-count="5"></div><span class="kib-rating-num">5/5</span></div>
+<div class="kib-rating-row"><div class="kib-rating" data-rating data-value="0" data-count="5"></div><span class="kib-rating-num">0/5</span></div>
+</div>
+</div>
+<div class="reui-grid-3">
+<div class="reui-panel"><div class="reui-mini-label">Demi-étoiles (4,5/5)</div>
+<div class="kib-rating-row"><div class="kib-rating" data-rating data-value="4.5" data-count="5" data-half="true"></div><span class="kib-rating-num">4,5/5</span></div>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Lecture seule (avis client)</div>
+<div class="kib-rating-row"><div class="kib-rating" data-rating data-value="3.5" data-count="5" data-half="true" data-readonly="true"></div><span class="kib-rating-num">3,5/5 · 128 avis</span></div>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Notation sur 10</div>
+<div class="kib-rating-row"><div class="kib-rating" data-rating data-value="7" data-count="10"></div><span class="kib-rating-num">7/10</span></div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-rating-p4.txt

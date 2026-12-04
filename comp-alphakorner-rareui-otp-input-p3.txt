@@ -1,10 +1,43 @@
-# AK DESIGN — COMPOSANT Saisie de code OTP — PARTIE 3/3 (suite directe de comp-alphakorner-rareui-otp-input-p2.txt)
+# AK DESIGN — COMPOSANT Saisie de code OTP — PARTIE 3/6 (suite directe de comp-alphakorner-rareui-otp-input-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-otp-input-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://rareui.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Rare UI</a></p>
+x;height:56px;border-radius:16px;font-size:20px}.rui-otp-char{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--foreground);pointer-events:none;overflow:hidden}.rui-otp-char span{display:inline-block;transform:translateY(110%);transition:transform .22s cubic-bezier(.34,1.56,.64,1)}.rui-otp-char.is-filled span{transform:translateY(0)}.rui-otp-ring{position:absolute;inset:0;pointer-events:none}.rui-otp-ring path{stroke-dasharray:1;stroke-dashoffset:1;pathLength:1;transition:stroke-dashoffset .45s ease}.rui-otp-ring.is-visible path{stroke-dashoffset:0}.rui-otp-caret{position:absolute;top:50%;left:0;width:2px;border-radius:2px;background:var(--foreground);transform:translateY(-50%);transition:left .18s cubic-bezier(.2,.8,.2,1);animation:rui-otp-blink 1.1s step-end infinite;pointer-events:none}@keyframes rui-otp-blink{0%,50%{opacity:1}50.01%,to{opacity:0}}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>OTP Input</h1>
+<p>Port HTML/CSS/JS autonome d'un champ de saisie de code OTP — les caractères "roulent" en place derrière un curseur glissant, avec collage/autofill SMS, navigation clavier, état de succès (anneau tracé) et d'erreur (secousse).</p>
 </div>
-</body>
-</html>
-===== FIN DU CODE =====
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Longueur</label>
+<select id="otp-length"><option value="4">4</option><option value="6" selected>6</option></select>
+</div>
+<div class="reui-control"><label>Type</label>
+<select id="otp-type"><option value="numbers" selected>Chiffres</option><option value="letters">Lettres</option><option value="both">Les deux</option></select>
+</div>
+<div class="reui-control"><label>Taille</label>
+<select id="otp-size"><option value="sm">sm</option><option value="md" selected>md</option><option value="lg">lg</option></select>
+</div>
+<div class="reui-control"><label>Statut</label>
+<select id="otp-status"><option value="idle" selected>idle</option><option value="success">success</option><option value="error">error</option></select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="otp-mask"> Masquer (mot de passe)</label>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div id="otp-mount"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Succès (anneau tracé)"><div class="reui-mini-label">Succès (anneau tracé)</div>
+<div class="reui-variant-demo"><div id="otp-mount-success"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Succès</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Erreur (secousse)"><div class="reui-mini-label">Erreur (secousse)</div>
+<div class="reui-variant-demo"><div id="otp-mount-error"></div></div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-otp-input-p4.txt

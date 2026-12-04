@@ -1,0 +1,31 @@
+# AK DESIGN — COMPOSANT Reel — PARTIE 3/5 (suite directe de comp-alphakorner-kibo-reel-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-reel-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+:1px solid rgba(255,255,255,.7);padding:4px 10px;border-radius:999px;background:transparent;color:#fff;cursor:pointer}.kib-reel-bottom{position:absolute;left:14px;right:76px;bottom:22px;z-index:5;color:#fff}.kib-reel-desc{font-size:13px;line-height:1.4;text-shadow:0 1px 3px rgba(0,0,0,.4)}.kib-reel-tag{font-weight:600;margin-right:5px}.kib-reel-actions{position:absolute;right:10px;bottom:24px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:18px}.kib-reel-action{background:none;border:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-family:var(--font)}.kib-reel-action svg{width:26px;height:26px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5));transition:transform .18s ease}.kib-reel-action:active svg{transform:scale(.85)}.kib-reel-action.liked svg{color:#f43f5e;fill:#f43f5e}.kib-reel-action.kib-bump svg{animation:kib-heart-bump .35s ease}@keyframes kib-heart-bump{0%{transform:scale(1)}35%{transform:scale(1.35)}to{transform:scale(1)}}.kib-reel-count{font-size:11px;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.5)}.kib-reel-hint{position:absolute;top:10px;right:12px;z-index:5;font-size:10.5px;color:#ffffffa6}.kib-reel-side{display:flex;flex-direction:column;gap:14px;min-width:220px;max-width:280px}.kib-reel-side h3{font-size:12.5px;font-weight:700;margin:0 0 2px}.kib-reel-side p{font-size:12px;color:var(--muted-foreground);margin:0;line-height:1.5}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Reel</h1>
+<p>Port HTML/CSS/JS autonome de <code>reel/index.tsx</code> — scroller vertical plein cadre façon TikTok/Reels avec snap-scroll, overlay d'actions, avatar et barre de progression simulant la lecture.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Molette, tactile ou flèches ↑/↓ (après clic dans le cadre) pour naviguer entre les reels. La barre du haut simule la progression de lecture ; le cœur s'anime et incrémente le compteur.</p>
+<div class="kib-reel-shell">
+<div class="kib-reel-frame">
+<div class="kib-reel-scroller" id="kib-reel-scroller" tabindex="0"></div>
+</div>
+<div class="kib-reel-side">
+<h3>Comportement reproduit</h3>
+<p>• Snap-scroll vertical (<code>scroll-snap-type:y mandatory</code>), un reel = un écran.</p>
+<p>• Détection du reel actif via <code>IntersectionObserver</code> sur le conteneur de scroll.</p>
+<p>• Barre de progression segmentée en haut (une par reel), remplie en continu pour le reel actif, pleine pour les précédents.</p>
+<p>• Colonne d'actions à droite : j'aime (cliquable, anime et incrémente), commenter, partager.</p>
+<p>• Fond animé en dégradé CSS qui pulse doucement — aucune vidéo réseau.</p>
+</div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-reel-p4.txt

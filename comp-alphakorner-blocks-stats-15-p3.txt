@@ -1,0 +1,27 @@
+# AK DESIGN — COMPOSANT Stats with Value Breakdown — PARTIE 3/3 (suite directe de comp-alphakorner-blocks-stats-15-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+t-size:11.5px;background:color-mix(in srgb,var(--success) 12%,transparent);color:var(--success-foreground)}.blk-minibar{height:4px;border-radius:999px;background:var(--muted);overflow:hidden}.blk-minibar span{display:block;height:100%;width:0%;background:var(--success);border-radius:999px;transition:width .8s cubic-bezier(.22,1,.36,1)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<div>
+<h1>Stats with Value Breakdown</h1>
+<p>Liste de valeurs projetées avec badge de pourcentage et mini-barre par ligne — port HTML/CSS/JS autonome, sans dépendance.</p>
+</div>
+<button class="reui-theme-btn" id="themeBtn" type="button">Thème</button>
+</div>
+<div class="reui-section">
+<h2>Projection de croissance d'investissement</h2>
+<p class="reui-section-desc">Chaque ligne affiche le montant projeté, son évolution en pourcentage et une mini-barre relative.</p>
+<div class="blk-card">
+<h3>Projection de croissance de l'investissement</h3>
+<ul class="blk-list" id="blkList" role="list"></ul>
+</div>
+</div>
+</div><script>(function(){"use strict";var root=document.documentElement,themeBtn=document.getElementById("themeBtn");try{var saved=localStorage.getItem("blk-theme");saved&&root.setAttribute("data-theme",saved)}catch{}themeBtn.addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current?current==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("blk-theme",next)}catch{}});var data=[{label:"Apr\xE8s 1 an",value:"2 400 \u20AC",pct:"+8,2%",bar:22},{label:"Apr\xE8s 5 ans",value:"14 800 \u20AC",pct:"+24,6%",bar:58},{label:"Apr\xE8s 10 ans",value:"38 500 \u20AC",pct:"+52,1%",bar:100}],list=document.getElementById("blkList");list.innerHTML=data.map(function(item,i){return'<li><div class="blk-row1"><span class="blk-label">'+item.label+'</span><span class="blk-vals"><span class="blk-value">'+item.value+'</span><span class="blk-sep"></span><span class="blk-pct">'+item.pct+'</span></span></div><div class="blk-minibar"><span id="bar-'+i+'" data-w="'+item.bar+'"></span></div></li>'}).join("");var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;data.forEach(function(item,i){var el=document.getElementById("bar-"+i),w=el.getAttribute("data-w");if(reduceMotion){el.style.width=w+"%";return}setTimeout(function(){el.style.width=w+"%"},80+i*90)})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

@@ -1,0 +1,18 @@
+# AK DESIGN — COMPOSANT Smooth Tab — PARTIE 3/3 (suite directe de comp-alphakorner-kokonut-smooth-tab-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<p class="reui-section-desc">Cliquez sur un onglet : l'indicateur de fond glisse et le contenu se fond.</p>
+<div class="reui-panel">
+<div class="kok-st" id="kok-st-root">
+<div class="kok-st-card" id="kok-st-card"></div>
+<div class="kok-st-bar" id="kok-st-bar" role="tablist" aria-label="Onglets">
+<div class="kok-st-slider" id="kok-st-slider"></div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var ITEMS=[{id:"models",title:"Mod\xE8les",desc:"Choisissez le mod\xE8le que vous voulez utiliser",color:"#3b82f6"},{id:"mcps",title:"MCP",desc:"Choisissez le MCP que vous voulez utiliser",color:"#a855f7"},{id:"agents",title:"Agents",desc:"Choisissez l'agent que vous voulez utiliser",color:"#10b981"},{id:"users",title:"Utilisateurs",desc:"Choisissez l'utilisateur que vous voulez utiliser",color:"#f59e0b"}],card=document.getElementById("kok-st-card"),bar=document.getElementById("kok-st-bar"),slider=document.getElementById("kok-st-slider"),selected=ITEMS[0].id,tabRefs={};ITEMS.forEach(function(item){var panel=document.createElement("div");panel.className="kok-st-panel"+(item.id===selected?" is-active":""),panel.id="panel-"+item.id,panel.innerHTML='<svg class="kok-st-wave" viewBox="0 0 420 100" preserveAspectRatio="none"><path fill="'+item.color+'" d="M0 50 C 20 40,40 30,60 50 C 80 70,100 60,120 50 C 140 40,160 30,180 50 C 200 70,220 60,240 50 C 260 40,280 30,300 50 C 320 70,340 60,360 50 C 380 40,400 30,420 50 L 420 100 L 0 100 Z"/></svg><h3>'+item.title+"</h3><p>"+item.desc+"</p>",card.appendChild(panel);var tab=document.createElement("button");tab.className="kok-st-tab"+(item.id===selected?" is-active":""),tab.type="button",tab.textContent=item.title,tab.setAttribute("role","tab"),tab.setAttribute("aria-selected",item.id===selected?"true":"false"),tab.addEventListener("click",function(){select(item.id)}),bar.appendChild(tab),tabRefs[item.id]=tab});function select(id){id!==selected&&(selected=id,ITEMS.forEach(function(item){var panel=document.getElementById("panel-"+item.id);panel.classList.toggle("is-active",item.id===id),tabRefs[item.id].classList.toggle("is-active",item.id===id),tabRefs[item.id].setAttribute("aria-selected",item.id===id?"true":"false")}),updateSlider())}function updateSlider(){var tab=tabRefs[selected],item=ITEMS.filter(function(it){return it.id===selected})[0],barRect=bar.getBoundingClientRect(),tabRect=tab.getBoundingClientRect();slider.style.width=tabRect.width+"px",slider.style.transform="translateX("+(tabRect.left-barRect.left-4)+"px)",slider.style.background=item.color}window.addEventListener("resize",updateSlider),requestAnimationFrame(updateSlider)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

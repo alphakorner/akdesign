@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Carte client CRM à anneaux — PARTIE 1/2
+# AK DESIGN — COMPOSANT Carte client CRM à anneaux — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-client-card-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,55 +21,5 @@ Je veux un composant de carte client CRM autonome (HTML/CSS/JS vanilla, sans dé
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Client Card — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:32px;display:flex;justify-content:center}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-outer{position:relative;display:grid;grid-template-columns:64px 320px;gap:10px;align-items:stretch}.usl-stack-slot{position:relative;width:64px}.usl-stack{position:relative;z-index:10;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:4px;box-shadow:0 1px 2px #0000000d;transition:opacity .2s}.usl-stack-thumb{aspect-ratio:1/1;width:56px;border-radius:11px;overflow:hidden;flex-shrink:0}.usl-stack-thumb .usl-ph{width:100%;height:100%;display:block}.usl-stack-more{display:flex;aspect-ratio:1/1;width:100%;border-radius:11px;align-items:center;justify-content:center;background:var(--muted);color:var(--muted-foreground);font-size:13px;cursor:pointer;border:none}.usl-expanded{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;box-shadow:0 12px 30px #00000026}.usl-outer.is-expanded .usl-expanded{display:flex}.usl-back-btn{all:unset;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted-foreground);cursor:pointer}.usl-back-btn:hover{color:var(--foreground)}.usl-back-btn svg{width:13px;height:13px}.usl-expanded-grid{display:flex;flex-wrap:wrap;gap:6px;overflow-y:auto}.usl-expanded-grid .usl-stack-thumb{width:52px}.usl-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:320px;border-radius:16px;background:var(--card);border:1px solid var(--border);box-shadow:0 1px 2px #0000000a;overflow:hidden}.usl-card-top{padding:16px;display:flex;flex-direction:column;gap:14px}.usl-card-head{display:flex;align-items:center;gap:10px}.usl-avatar{width:40px;height:40px;border-radius:999px;overflow:hidden;flex-shrink:0;border:1px solid var(--border)}.usl-avatar .usl-ph{width:100%;height:100%;display:block}.usl-name{font-size:14px;font-weight:600;letter-spacing:-.01em}.usl-loc{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted-foreground);margin-top:1px}.usl-loc svg{width:11px;height:11px}.usl-service{font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--muted-foreground) 90%,var(--foreground) 10%);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin:0}.usl-card-bottom{display:flex;align-items:center;gap:16px;background:color-mix(in srgb,var(--muted) 50%,transparent);padding:16px}.usl-metric{flex:1;display:flex;align-items:center;justify-content:center;gap:10px}.usl-metric-divider{width:1px;height:32px;background:var(--border)}.usl-ring{position:relative;width:34px;height:34px;flex-shrink:0}.usl-ring svg{transform:rotate(-90deg)}.usl-ring circle{fill:none}.usl-ring .usl-ring-bg{stroke:var(--border)}.usl-metric-label{font-size:11px;line-height:1;color:var(--muted-foreground)}.usl-metric-value{font-size:13.5px;margin-top:2px}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Client Card</h1>
-<p>Port HTML/CSS/JS autonome de <code>client-card.tsx</code> — carte CRM client avec anneaux de progression (paiement, échéance) et pile d'avatars qui se transforme en grille au clic.</p>
-</div>
-<div class="reui-section">
-<h2>Démo</h2>
-<p class="reui-section-desc">Cliquez le « +5 » de la pile pour l'étendre en grille de projets ; « Retour » pour la refermer.</p>
-<div class="reui-panel">
-<div class="usl-outer" id="usl-outer">
-<div class="usl-stack-slot">
-<div class="usl-stack" id="usl-stack"></div>
-</div>
-<div class="usl-expanded" id="usl-expanded">
-<button type="button" class="usl-back-btn" id="usl-back">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-Retour
-</button>
-<div class="usl-expanded-grid" id="usl-expanded-grid"></div>
-</div>
-<div class="usl-card">
-<div class="usl-card-top">
-<div class="usl-card-head">
-<div class="usl-avatar"><div class="usl-ph" style="background:linear-gradient(135deg,#cfd6e0,#5c7290)"></div></div>
-<div>
-<div class="usl-name">Sarah Jenkins</div>
-<div class="usl-loc">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-<span>Royaume-Uni</span>
-</div>
-</div>
-</div>
-<p class="usl-service">Gestion des réseaux sociaux &amp; stratégie de contenu</p>
-</div>
-<div class="usl-card-bottom">
-<div class="usl-metric">
-<div class="usl-ring">
-<svg width="34" height="34" viewBox="0 0 34 34">
-<circle class="usl-ring-bg" cx="17" cy="17" r="15" stroke-width="3"/>
-<circle id="usl-ring-paid" cx="17" cy="17" r="15" stroke-width="3" stroke="#3b82f6" stroke-linecap="round"/>
-</svg>
-</div>
-<div>
-<div class="usl-metric-label">Montant payé</div>
-<div class="usl-metric-value" id="usl-paid-pct">75%</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-client-card-p2.txt

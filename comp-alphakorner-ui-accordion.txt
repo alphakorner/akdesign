@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Accordéon animé — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-ui-accordion-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Accordéon animé
 # id : AlphaKorner/ui-accordion
 # catégorie : onglets
@@ -18,29 +22,5 @@ Crée un accordéon FAQ sombre : éléments en cartes séparées (rayon 14px, fo
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Accordéon animé</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"><style>:root{--ak-acc-bg:#0a0a0b;--ak-acc-card:#111113;--ak-acc-line:#27272a;--ak-acc-text:#fafafa;--ak-acc-muted:#a1a1aa;--ak-acc-accent:#8b7cff;--ak-acc-ease:cubic-bezier(.22,1,.36,1);--ak-acc-dur:.45s}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;font-family:Geist,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ak-acc-text);background:radial-gradient(900px 500px at 50% -10%,rgba(139,124,255,.15),transparent 60%),var(--ak-acc-bg)}.ak-acc{width:min(560px,100%)}.ak-acc>h1{margin:0 0 4px;font-size:22px;font-weight:600;letter-spacing:-.01em}.ak-acc>p{margin:0 0 18px;color:var(--ak-acc-muted);font-size:14px}.ak-acc-item{border:1px solid var(--ak-acc-line);border-radius:14px;background:linear-gradient(180deg,#141417,var(--ak-acc-card));margin-bottom:10px;transition:border-color .3s,box-shadow .3s}.ak-acc-item:hover{border-color:#3f3f46}.ak-acc-item.open{border-color:#8b7cff73;box-shadow:0 20px 50px -30px #8b7cff8c}.ak-acc-item h2{margin:0;font:inherit}.ak-acc-btn{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:500;text-align:left;cursor:pointer;border-radius:14px}.ak-acc-btn:focus-visible{outline:2px solid var(--ak-acc-accent);outline-offset:-2px}.ak-acc-num{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;font-size:12px;color:var(--ak-acc-muted);background:#1c1c21;border:1px solid #2a2a30;font-variant-numeric:tabular-nums;transition:background .3s,color .3s,border-color .3s}.ak-acc-item.open .ak-acc-num{background:var(--ak-acc-accent);color:#fff;border-color:transparent}.ak-acc-ico{position:relative;margin-left:auto;flex:none;width:16px;height:16px}.ak-acc-ico:before,.ak-acc-ico:after{content:"";position:absolute;left:0;right:0;top:50%;height:1.8px;margin-top:-.9px;border-radius:2px;background:var(--ak-acc-muted);transition:transform var(--ak-acc-dur) var(--ak-acc-ease),background .3s}.ak-acc-ico:after{transform:rotate(90deg)}.ak-acc-item.open .ak-acc-ico:before{transform:rotate(180deg);background:var(--ak-acc-text)}.ak-acc-item.open .ak-acc-ico:after{transform:rotate(180deg);background:var(--ak-acc-text)}.ak-acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--ak-acc-dur) var(--ak-acc-ease)}.ak-acc-item.open .ak-acc-panel{grid-template-rows:1fr}.ak-acc-inner{overflow:hidden;min-height:0}.ak-acc-inner p{margin:0;padding:0 18px 18px 58px;color:var(--ak-acc-muted);font-size:14px;line-height:1.6;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform var(--ak-acc-dur) var(--ak-acc-ease)}.ak-acc-item.open .ak-acc-inner p{opacity:1;transform:none;transition-delay:.08s}.ak-acc-panel[inert] .ak-acc-inner{visibility:hidden;transition:visibility 0s var(--ak-acc-dur)}@media(max-width:420px){.ak-acc-inner p{padding-left:18px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;transition-delay:0s!important}}
-</style></head>
-<body>
-<section class="ak-acc" aria-labelledby="ak-acc-t">
-<h1 id="ak-acc-t">Questions fréquentes</h1>
-<p>Tout ce qu'il faut savoir avant de démarrer.</p>
-<div class="ak-acc-item open">
-<h2><button class="ak-acc-btn" aria-expanded="true" aria-controls="ak-acc-p1" id="ak-acc-b1"><span class="ak-acc-num">01</span>Combien de temps pour livrer un site ?<span class="ak-acc-ico" aria-hidden="true"></span></button></h2>
-<div class="ak-acc-panel" id="ak-acc-p1" role="region" aria-labelledby="ak-acc-b1"><div class="ak-acc-inner"><p>Comptez deux à quatre semaines selon le périmètre : maquette validée la première semaine, intégration et tests ensuite, mise en ligne accompagnée.</p></div></div>
-</div>
-<div class="ak-acc-item">
-<h2><button class="ak-acc-btn" aria-expanded="false" aria-controls="ak-acc-p2" id="ak-acc-b2"><span class="ak-acc-num">02</span>Puis-je modifier le contenu moi-même ?<span class="ak-acc-ico" aria-hidden="true"></span></button></h2>
-<div class="ak-acc-panel" id="ak-acc-p2" role="region" aria-labelledby="ak-acc-b2" inert><div class="ak-acc-inner"><p>Oui. Une interface d'administration simple vous permet de changer textes, images et tarifs sans toucher au code.</p></div></div>
-</div>
-<div class="ak-acc-item">
-<h2><button class="ak-acc-btn" aria-expanded="false" aria-controls="ak-acc-p3" id="ak-acc-b3"><span class="ak-acc-num">03</span>L'hébergement est-il inclus ?<span class="ak-acc-ico" aria-hidden="true"></span></button></h2>
-<div class="ak-acc-panel" id="ak-acc-p3" role="region" aria-labelledby="ak-acc-b3" inert><div class="ak-acc-inner"><p>La première année est offerte, certificat HTTPS et sauvegardes quotidiennes compris. Ensuite, un forfait annuel transparent.</p></div></div>
-</div>
-<div class="ak-acc-item">
-<h2><button class="ak-acc-btn" aria-expanded="false" aria-controls="ak-acc-p4" id="ak-acc-b4"><span class="ak-acc-num">04</span>Proposez-vous un suivi après la mise en ligne ?<span class="ak-acc-ico" aria-hidden="true"></span></button></h2>
-<div class="ak-acc-panel" id="ak-acc-p4" role="region" aria-labelledby="ak-acc-b4" inert><div class="ak-acc-inner"><p>Un mois de support prioritaire est inclus, puis une maintenance mensuelle optionnelle : mises à jour, sécurité et petites évolutions.</p></div></div>
-</div>
-</section><script>(function(){var items=[].slice.call(document.querySelectorAll(".ak-acc-item"));function set(item,open){item.classList.toggle("open",open),item.querySelector(".ak-acc-btn").setAttribute("aria-expanded",open);var p=item.querySelector(".ak-acc-panel");open?p.removeAttribute("inert"):p.setAttribute("inert","")}items.forEach(function(item){item.querySelector(".ak-acc-btn").addEventListener("click",function(){var willOpen=!item.classList.contains("open");items.forEach(function(o){o!==item&&set(o,!1)}),set(item,willOpen)})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-ui-accordion-p2.txt

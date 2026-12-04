@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Scan Document — PARTIE 1/2
+# AK DESIGN — COMPOSANT Scan Document — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-scan-document-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,39 +21,5 @@ Crée un bouton "Scanner" avec icône. Au clic, une petite page de document (ave
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scan Document — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;display:flex;justify-content:center}@media(prefers-reduced-motion:reduce){*{transition-duration:.001ms!important;animation-duration:.001ms!important}}.usl-sd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;min-height:320px;width:100%;max-width:340px}.usl-sd-stage{height:170px;display:flex;align-items:flex-end}.usl-sd-doc{width:110px;height:150px;perspective:900px;opacity:0;transform:scaleY(.12) translateY(30px);transform-origin:bottom center;transition:opacity .5s cubic-bezier(.215,.61,.355,1),transform .5s cubic-bezier(.215,.61,.355,1)}.usl-sd-doc.show{opacity:1;transform:scaleY(1) translateY(0)}.usl-sd-flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 4.5s cubic-bezier(.645,.045,.355,1)}.usl-sd-flip.spin{transform:rotateY(360deg)}.usl-sd-face{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;box-shadow:0 8px 24px #0000002e}.usl-sd-front{background:#fff;overflow:hidden;padding:0}.usl-sd-front .ln{background:#d4d4d8;border-radius:2px;margin:0 0 0 16px}.usl-sd-front .ln1{width:10px;height:10px;border-radius:50%;margin-top:16px}.usl-sd-front .ln2{width:48px;height:3px;margin-top:16px}.usl-sd-front .ln3{width:64px;height:3px;margin-top:8px;background:#e4e4e7}.usl-sd-front .ln4{width:56px;height:3px;margin-top:6px;background:#e4e4e7}.usl-sd-front .ln5{width:64px;height:3px;margin-top:6px;background:#e4e4e7}.usl-sd-front .ln6{width:40px;height:3px;margin-top:6px;background:#e4e4e7}.usl-sd-signature{width:48px;height:16px;margin-top:32px;margin-left:20px;border-bottom:2px solid #d4d4d8;border-radius:0 0 0 40%;transform:rotate(-6deg)}.usl-sd-back{background:#d4d4d8;transform:rotateY(180deg)}.usl-sd-spine{position:absolute;top:0;left:50%;width:7px;height:100%;transform:translate(-50%);border-radius:3px;background:linear-gradient(to right,#d4d4d8,#71717a,#d4d4d8);box-shadow:0 8px 24px #0000002e}.usl-sd-bar{position:absolute;top:0;left:50%;transform:translate(-50%) translateY(0);width:124px;height:7px;border-radius:999px;background:linear-gradient(to bottom,#fb923c,#f97316,#ea580c);box-shadow:0 0 16px 3px #fdba7499,0 5px 9px -1px #ffedd599;z-index:5;opacity:0}.usl-sd-bar.animate{animation:usl-sd-scan 4.5s cubic-bezier(.645,.045,.355,1) 1;opacity:1}@keyframes usl-sd-scan{0%{transform:translate(-50%) translateY(0);opacity:1}10%{transform:translate(-50%) translateY(0)}45%{transform:translate(-50%) translateY(132px)}55%{transform:translate(-50%) translateY(132px)}90%{transform:translate(-50%) translateY(0)}to{transform:translate(-50%) translateY(0);opacity:1}}.usl-sd-btn{display:inline-flex;align-items:center;gap:8px;border-radius:8px;border:1px solid #84cc16;border-bottom-width:4px;background:var(--primary);color:var(--primary-foreground);padding:8px 22px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font);transition:transform .2s ease,opacity .2s ease}.usl-sd-btn:active{transform:scale(.97)}.usl-sd-btn:disabled{opacity:.7;cursor:not-allowed}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Scan Document</h1>
-<p>Cliquez sur Scanner et une page se déplie, se retourne, et une barre lumineuse la lit. Terminé reste affiché, puis ça se réinitialise.</p>
-</div>
-<div class="reui-section">
-<h2>Démo interactive</h2>
-<p class="reui-section-desc">Au clic, la page se déplie depuis le bas (scaleY), puis pivote en 3D (rotateY) pendant qu'une barre lumineuse orange balaie de haut en bas. L'état "Terminé" reste affiché un instant avant réinitialisation automatique.</p>
-<div class="reui-panel">
-<div class="usl-sd">
-<div class="usl-sd-stage">
-<div class="usl-sd-doc" id="usl-sd-doc">
-<div class="usl-sd-spine"></div>
-<div class="usl-sd-flip" id="usl-sd-flip">
-<div class="usl-sd-face usl-sd-front">
-<div class="ln ln1"></div><div class="ln ln2"></div><div class="ln ln3"></div><div class="ln ln4"></div><div class="ln ln5"></div><div class="ln ln6"></div>
-<div class="usl-sd-signature"></div>
-</div>
-<div class="usl-sd-face usl-sd-back"></div>
-<div class="usl-sd-bar" id="usl-sd-bar" style="z-index:6"></div>
-<div class="usl-sd-bar" id="usl-sd-bar2" style="z-index:4"></div>
-</div>
-</div>
-</div>
-<button class="usl-sd-btn" id="usl-sd-btn" type="button">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.77 10a1 1 0 0 1-1-1V6.92A4.92 4.92 0 0 1 6.69 2h2.31a1 1 0 1 1 0 1.77H6.69A3.15 3.15 0 0 0 3.54 6.92v2.31a1 1 0 0 1-.77.77Z"/><path d="M21.23 10a1 1 0 0 1-.77-.77V6.92a3.15 3.15 0 0 0-3.15-3.15h-2.31a1 1 0 1 1 0-1.77h2.31A4.92 4.92 0 0 1 22.23 6.92v2.31a1 1 0 0 1-1 .77Z"/></svg>
-<span id="usl-sd-label">Scanner</span>
-</button>
-</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-scan-document-p2.txt

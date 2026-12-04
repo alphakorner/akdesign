@@ -1,0 +1,46 @@
+# AK DESIGN — COMPOSANT Carrousel tramé (dither) — PARTIE 3/5 (suite directe de comp-alphakorner-spaceui-dither-carousel-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-dither-carousel-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+--font)}.su-dither-brand{position:absolute;top:6%;left:5%;color:#fff;font-size:13px;font-weight:600;letter-spacing:-.01em;text-shadow:0 1px 3px rgba(0,0,0,.5)}.su-dither-title{position:absolute;bottom:7%;left:5%;color:#fff;font-size:22px;font-weight:600;letter-spacing:-.01em;text-shadow:0 2px 6px rgba(0,0,0,.55)}.su-dither-count{position:absolute;bottom:7%;right:5%;color:#ffffffbf;font-size:13px;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.5)}.su-dither-count span{opacity:.5}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Dither Carousel</h1>
+<p>Port HTML/CSS/JS autonome du carrousel 3D <code>block/dither-carousel.tsx</code> — anneau de cartes en perspective CSS 3D (le rendu WebGL2 d'origine est remplacé), molette/glisser pour tourner, tramage (dithering) en post-effet via un canvas superposé, aucune dépendance, aucune requête réseau.</p>
+</div>
+<div class="reui-section">
+<h2>Carrousel</h2>
+<p class="reui-section-desc">Molette ou glisser-déposer vertical pour faire défiler. Flèches ↑ / ↓ au clavier. Cliquer une carte pour la centrer.</p>
+<div class="reui-controls">
+<div class="reui-control"><label>Motif de tramage</label>
+<select id="dc-shape">
+<option value="dots" selected>points</option>
+<option value="cross">croix</option>
+<option value="diamond">diamant</option>
+<option value="bayer">bayer</option>
+</select>
+</div>
+<div class="reui-control"><label>Taille de cellule</label>
+<select id="dc-cell">
+<option value="4">fin</option>
+<option value="7" selected>moyen</option>
+<option value="12">grossier</option>
+</select>
+</div>
+</div>
+<div class="reui-panel" style="padding:0;">
+<div class="su-dither-stage" id="dc-stage" tabindex="0">
+<div class="su-dither-ring" id="dc-ring"></div>
+<canvas class="su-dither-canvas" id="dc-canvas"></canvas>
+<div class="su-dither-hud">
+<div class="su-dither-brand">Alpha Korner — Galerie</div>
+<div class="su-dither-title" id="dc-title"></div>
+<div class="su-dither-count" id="dc-count"></div>
+</div>
+</div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-dither-carousel-p4.txt

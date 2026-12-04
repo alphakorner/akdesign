@@ -1,0 +1,25 @@
+# AK DESIGN — COMPOSANT Navigation gooey fusionnante — PARTIE 3/3 (suite directe de comp-alphakorner-uselayouts-gooey-navbar-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -11" result="goo" />
+</filter>
+</svg>
+<div class="usl-goo-layer">
+<div class="usl-blob usl-blob-active" id="usl-blob-active"></div>
+<div class="usl-blob usl-blob-hover" id="usl-blob-hover"></div>
+</div>
+<nav class="usl-links" id="usl-links" aria-label="Navigation principale">
+<a href="#home" data-idx="0">Accueil<span class="usl-dot"></span></a>
+<a href="#work" data-idx="1">Projets<span class="usl-dot"></span></a>
+<a href="#about" data-idx="2">À propos<span class="usl-dot"></span></a>
+<a href="#lab" data-idx="3">Labo<span class="usl-dot"></span></a>
+<a href="#contact" data-idx="4">Contact<span class="usl-dot"></span></a>
+</nav>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var wrap=document.getElementById("usl-nav"),links=document.getElementById("usl-links"),items=Array.prototype.slice.call(links.querySelectorAll("a")),blobActive=document.getElementById("usl-blob-active"),blobHover=document.getElementById("usl-blob-hover"),activeIdx=0,hoveredIdx=null;function positionBlob(el,link){el.style.width=link.offsetWidth+"px",el.style.transform="translateX("+link.offsetLeft+"px)"}function render(){items.forEach(function(a,idx){var isActive=idx===activeIdx,isHovered=idx===hoveredIdx;a.classList.toggle("is-active",isActive),a.classList.toggle("is-covered",isActive||isHovered)}),positionBlob(blobActive,items[activeIdx]),hoveredIdx!==null&&hoveredIdx!==activeIdx?(blobHover.style.opacity="1",positionBlob(blobHover,items[hoveredIdx])):blobHover.style.opacity="0"}items.forEach(function(a,idx){a.addEventListener("mouseenter",function(){hoveredIdx=idx,render()}),a.addEventListener("click",function(e){e.preventDefault(),activeIdx=idx,render()})}),wrap.addEventListener("mouseleave",function(){hoveredIdx=null,render()}),window.addEventListener("resize",render),render(),setTimeout(render,60)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

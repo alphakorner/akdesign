@@ -1,0 +1,18 @@
+# AK DESIGN — COMPOSANT Dégradé de maillage animé — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-mesh-gradient-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<select id="mg-speed"><option value="0.5">lente</option><option value="1" selected>normale</option><option value="2">rapide</option></select>
+</div>
+<div class="reui-control"><label>Tourbillon</label>
+<select id="mg-swirl"><option value="0.2">faible</option><option value="0.57" selected>moyen</option><option value="1.1">fort</option></select>
+</div>
+</div>
+<div class="reui-panel" style="padding:0;">
+<div class="su-mesh-box"><canvas id="mg-canvas"></canvas></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var PALETTES=[["#4c9bff","#1f4fd8","#0a1a4a"],["#ff9d5c","#ff5c7a","#3a1030"],["#5cffb0","#12a884","#083a2e"],["#e5e5e5","#8a8a8a","#151515"]],reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function hexToRgb(hex){var h=hex.replace("#","");return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}var canvas=document.getElementById("mg-canvas"),ctx=canvas.getContext("2d"),paletteSel=document.getElementById("mg-palette"),speedSel=document.getElementById("mg-speed"),swirlSel=document.getElementById("mg-swirl"),RES_W=96,RES_H=64;canvas.width=RES_W,canvas.height=RES_H;var start=performance.now();function frame(now){requestAnimationFrame(frame);for(var t=reduced?0:(now-start)/1e3*parseFloat(speedSel.value),swirl=parseFloat(swirlSel.value),colors=PALETTES[parseInt(paletteSel.value,10)].map(hexToRgb),pts=[{x:.3+.25*Math.sin(t*.6),y:.3+.2*Math.cos(t*.5),c:colors[0]},{x:.7+.22*Math.cos(t*.45),y:.65+.22*Math.sin(t*.7),c:colors[1]},{x:.5+.3*Math.sin(t*.35+2),y:.4+.3*Math.cos(t*.4+1),c:colors[2]}],img=ctx.createImageData(RES_W,RES_H),y=0;y<RES_H;y++)for(var x=0;x<RES_W;x++){for(var u=x/RES_W,v=y/RES_H,su=u+Math.sin(v*6.28*swirl+t)*.06*swirl,sv=v+Math.cos(u*6.28*swirl-t)*.06*swirl,wsum=0,r=0,g=0,b=0,i=0;i<pts.length;i++){var dx=su-pts[i].x,dy=sv-pts[i].y,d=Math.sqrt(dx*dx+dy*dy)+.001,w=1/(d*d*10+.15);wsum+=w,r+=pts[i].c[0]*w,g+=pts[i].c[1]*w,b+=pts[i].c[2]*w}r/=wsum,g/=wsum,b/=wsum;var idx=(y*RES_W+x)*4;img.data[idx]=r,img.data[idx+1]=g,img.data[idx+2]=b,img.data[idx+3]=255}ctx.putImageData(img,0,0)}requestAnimationFrame(frame)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

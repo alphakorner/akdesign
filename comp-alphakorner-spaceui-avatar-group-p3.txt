@@ -1,0 +1,30 @@
+# AK DESIGN — COMPOSANT Groupe d'avatars empilés — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-avatar-group-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+su-ag-item{margin-left:-10px}.su-ag-group .su-ag-item:first-child{margin-left:0}.su-ag-item{width:38px;height:38px;border-radius:999px;box-shadow:0 0 0 2px var(--background);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;position:relative}.su-ag-action{width:38px;height:38px;border-radius:999px;box-shadow:0 0 0 2px var(--background);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:var(--muted);color:var(--foreground)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Groupe d'avatars empilés</h1>
+<p>Port fidèle de <code>su/avatar-group.tsx</code> — avatars en dégradé superposés avec anneau, empilement gauche/droite réglable et badge de débordement « +N ».</p>
+</div>
+<div class="reui-section">
+<h2>Groupe d'avatars empilés</h2>
+<p class="reui-section-desc">Port fidèle de <code>su/avatar-group.tsx</code> — avatars superposés avec anneau, empilement à gauche ou à droite (ordre de z-index), et action de débordement « +N ».</p>
+<div class="reui-controls">
+<div class="reui-control"><label>Empilement</label>
+<select id="ag-stacking"><option value="right" selected>droite (dernier au-dessus)</option><option value="left">gauche (premier au-dessus)</option></select>
+</div>
+<div class="reui-control"><label>Taille (px)</label><input type="range" id="ag-size" min="28" max="52" step="2" value="38"></div>
+<div class="reui-control"><label>Nombre visible</label><input type="range" id="ag-count" min="2" max="8" step="1" value="5"></div>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div class="su-ag-group" id="ag-group"></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var GRADIENTS=["#0ea5e9,#6366f1","#f97316,#ef4444","#22c55e,#0ea5e9","#a855f7,#ec4899","#eab308,#f97316","#06b6d4,#3b82f6","#f43f5e,#a855f7","#84cc16,#22c55e"],INITIALS=["AB","MC","JD","SL","RK","TN","EV","PQ"],group=document.getElementById("ag-group"),stackingSel=document.getElementById("ag-stacking"),sizeRange=document.getElementById("ag-size"),countRange=document.getElementById("ag-count");function build(){var count=parseInt(countRange.value,10),size=parseInt(sizeRange.value,10),stacking=stackingSel.value;group.innerHTML="";for(var overlap=Math.round(size*.26),i=0;i<count;i++){var el=document.createElement("div");el.className="su-ag-item",el.style.width=size+"px",el.style.height=size+"px",el.style.marginLeft=i===0?"0":-overlap+"px",el.style.fontSize=Math.round(size*.34)+"px",el.style.background="linear-gradient(135deg,"+GRADIENTS[i%GRADIENTS.length]+")",el.textContent=INITIALS[i%INITIALS.length],el.style.zIndex=stacking==="left"?count-i:i+1,group.appendChild(el)}var extra=document.createElement("div");extra.className="su-ag-action",extra.style.width=size+"px",extra.style.height=size+"px",extra.style.marginLeft=-overlap+"px",extra.style.fontSize=Math.round(size*.3)+"px",extra.style.zIndex=stacking==="left"?0:count+1,extra.textContent="+"+(12-count>0?12-count:3),group.appendChild(extra)}[stackingSel,sizeRange,countRange].forEach(function(el){el.addEventListener("input",build),el.addEventListener("change",build)}),build()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

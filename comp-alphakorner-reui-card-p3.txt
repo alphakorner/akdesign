@@ -1,8 +1,37 @@
-# AK DESIGN — COMPOSANT Carte polyvalente — PARTIE 3/3 (suite directe de comp-alphakorner-reui-card-p2.txt)
+# AK DESIGN — COMPOSANT Carte polyvalente — PARTIE 3/6 (suite directe de comp-alphakorner-reui-card-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-card-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+border);background:var(--background);color:var(--foreground)}.reui-btn.solid{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}.reui-btn.icon{padding:6px;width:28px;height:28px;justify-content:center}.reui-btn.icon svg{width:15px;height:15px}.avatar-mini{width:18px;height:18px;border-radius:999px;object-fit:cover;margin-left:-5px;border:2px solid var(--card)}.avatar-mini:first-child{margin-left:0}.progress-track{position:relative;height:6px;border-radius:999px;background:var(--muted);flex:1;overflow:hidden}.progress-fill{position:absolute;inset:0;background:var(--primary);border-radius:999px}.pill{display:inline-flex;align-items:center;border-radius:999px;font-size:10.5px;font-weight:600;padding:2px 8px}.pill.info{background:var(--info-light);color:var(--info-light-fg)}.pill.success{background:var(--success-light);color:var(--success-light-fg)}.dd{position:relative;display:inline-block}.dd-menu{position:absolute;top:calc(100%+4px);right:0;min-width:170px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px -8px #00000040;padding:4px;display:none;z-index:20}.dd.open .dd-menu{display:block}.dd-item{padding:7px 10px;border-radius:6px;font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:8px}.dd-item:hover{background:var(--accent)}.dd-sep{height:1px;background:var(--border);margin:4px 0}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Card</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/card.tsx</code> — 2 tailles (default, sm), en-tête avec ou sans bordure, action, et compositions notables.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Taille</label>
+<select id="ctl-size"><option value="default" selected>default</option><option value="sm">sm</option></select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-border"> Bordure sous l'en-tête</label>
+<label class="reui-control chk"><input type="checkbox" id="ctl-action" checked> Action dans l'en-tête</label>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div class="cn-card" id="live-card" data-size="default" style="width:320px;">
+<div class="cn-card-header" id="live-header">
+<div><div class="cn-card-title">Titre de la carte</div><div class="cn-card-description">Description courte sous le titre.</div></div>
+<div class="cn-card-action" id="live-action"><button class="reui-btn icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div>
+</div>
+<div class="cn-card-content"><p>Contenu principal de la carte, avec du texte explicatif sur plusieurs lignes si nécessaire.</p></div>
+<div class="cn-card-footer"><button class="reui-btn solid">Action</button></div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables</h2>
+<div class="reui-grid-3" id="cas-usage-grid">
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-card-p4.txt

@@ -1,0 +1,36 @@
+# AK DESIGN — COMPOSANT Item polyvalent — PARTIE 10/11 (suite directe de comp-alphakorner-reui-item-p9.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-item-p11.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+e,a=document.getElementById("ctl-actions").value;liveItem.setAttribute("data-variant",v),liveItem.setAttribute("data-size",s),m==="none"?liveMedia.style.display="none":m==="icon"?(liveMedia.style.display="flex",liveMedia.setAttribute("data-variant","icon"),liveMedia.innerHTML=svgBell(),liveMedia.style.borderRadius="",liveMedia.style.width="",liveMedia.style.height=""):m==="image"&&(liveMedia.style.display="flex",liveMedia.setAttribute("data-variant","image"),liveMedia.innerHTML="",liveMedia.style.width="40px",liveMedia.style.height="40px",liveMedia.style.borderRadius="999px",liveMedia.style.background="linear-gradient(135deg,#818cf8,#f472b6)",liveMedia.style.color="#fff",liveMedia.style.fontSize="12px",liveMedia.style.fontWeight="700",liveMedia.textContent="AJ"),a==="button"?liveActions.innerHTML='<button class="reui-btn outline sm">Configurer</button>':a==="badge"?liveActions.innerHTML='<span class="reui-badge success-light">Actif</span>':a==="chevron"?liveActions.innerHTML=svgChevron():liveActions.innerHTML=""}["ctl-variant","ctl-size","ctl-media","ctl-actions"].forEach(function(id){document.getElementById(id).addEventListener("change",render)}),render();var variants=["default","outline","muted"],sizes=["default","sm","xs"],matrix=document.getElementById("matrix");variants.forEach(function(v){sizes.forEach(function(s){var el=document.createElement("div");el.className="cn-item",el.setAttribute("data-variant",v),el.setAttribute("data-size",s),el.innerHTML='<div class="cn-item-media" data-variant="icon">'+svgBell()+'</div><div class="cn-item-content"><div class="cn-item-title">variant="'+v+'" size="'+s+'"</div><div class="cn-item-description">Exemple de rendu pour cette combinaison.</div></div><div class="cn-item-actions"><span class="reui-badge outline">'+v+" / "+s+"</span></div>",matrix.appendChild(el)})}),document.querySelectorAll("[data-dropdown]").forEach(function(dd){var trigger=dd.querySelector("[data-dropdown-trigger]");trigger.addEventListener("click",function(e){e.stopPropagation();var isOpen=dd.classList.contains("open");document.querySelectorAll(".reui-dropdown.open").forEach(function(o){o.classList.remove("open")}),isOpen||dd.classList.add("open")})}),document.addEventListener("click",function(){document.querySelectorAll(".reui-dropdown.open").forEach(function(o){o.classList.remove("open")})});var DROPDOWN_ENGINE_JS=`document.querySelectorAll('[data-dropdown]').forEach(function(dd){
+  var trigger=dd.querySelector('[data-dropdown-trigger]');
+  trigger.addEventListener('click', function(e){
+    e.stopPropagation();
+    var isOpen=dd.classList.contains('open');
+    document.querySelectorAll('.reui-dropdown.open').forEach(function(o){o.classList.remove('open');});
+    if(!isOpen) dd.classList.add('open');
+  });
+});
+document.addEventListener('click', function(){
+  document.querySelectorAll('.reui-dropdown.open').forEach(function(o){o.classList.remove('open');});
+});`;function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+<script>
+(function(){
+"use strict";
+`+DROPDOWN_ENGINE_JS+`
+})();
+<\/script>
+</body>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-item-p11.txt

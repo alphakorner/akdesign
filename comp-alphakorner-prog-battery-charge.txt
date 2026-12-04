@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Batterie en charge — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-prog-battery-charge-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Batterie en charge
 # id : AlphaKorner/prog-battery-charge
 # catégorie : progression
@@ -17,28 +21,5 @@ Crée un indicateur de batterie en charge : corps horizontal (min(420px,80vw), r
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Batterie en charge</title><style>:root{--ak-bat-bg:#070809;--ak-bat-text:#eef6f1;--ak-bat-muted:#7f8a85;--ak-bat-c1:#34d399;--ak-bat-c2:#059669;--ak-bat-w:min(420px,80vw);--ak-bat-lvl:0;--ak-bat-ease:cubic-bezier(.22,1,.36,1)}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px 16px;box-sizing:border-box;background:radial-gradient(520px 340px at 50% 45%,color-mix(in srgb,var(--ak-bat-c1) 14%,transparent) 0%,transparent 70%),var(--ak-bat-bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ak-bat-text);overflow-x:hidden;transition:background .6s}.ak-bat{display:flex;flex-direction:column;align-items:center;gap:26px}.ak-bat,.ak-bat *,.ak-bat *:before,.ak-bat *:after{box-sizing:border-box}.ak-bat__body{position:relative;width:var(--ak-bat-w);aspect-ratio:2.1/1;padding:8px;box-sizing:border-box;border-radius:26px;cursor:pointer;border:3px solid rgba(255,255,255,.22);background:#ffffff08;color:inherit;font:inherit;box-shadow:inset 0 0 0 1px #0009,0 30px 70px -30px #000000e6;transition:transform .3s var(--ak-bat-ease),border-color .3s}.ak-bat__body:after{content:"";position:absolute;right:-16px;top:50%;width:10px;height:34%;transform:translateY(-50%);border-radius:0 8px 8px 0;background:#ffffff38}.ak-bat__body:hover{transform:translateY(-3px);border-color:#ffffff57}.ak-bat__body:active{transform:scale(.98)}.ak-bat__body:focus-visible{outline:2px solid var(--ak-bat-c1);outline-offset:8px}.ak-bat__cell{display:block;position:relative;height:100%;border-radius:17px;overflow:hidden;background:#ffffff08}.ak-bat__liquid{position:absolute;left:0;top:0;bottom:0;width:calc(var(--ak-bat-lvl)*100%);background:linear-gradient(180deg,var(--ak-bat-c1),var(--ak-bat-c2));box-shadow:0 0 30px color-mix(in srgb,var(--ak-bat-c1) 60%,transparent);transition:width .5s var(--ak-bat-ease),background .6s}.ak-bat__wave{position:absolute;right:-14px;top:0;height:200%;width:28px;color:var(--ak-bat-c1);animation:ak-bat-wave 2.2s linear infinite;transition:color .6s}@keyframes ak-bat-wave{0%{transform:translateY(0)}to{transform:translateY(-50%)}}.ak-bat__bub{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#ffffff8c;animation:ak-bat-bub 2.6s ease-in infinite}.ak-bat__bub:nth-child(3){left:18%;animation-delay:.4s;width:4px;height:4px}.ak-bat__bub:nth-child(4){left:42%;animation-delay:1.1s}.ak-bat__bub:nth-child(5){left:66%;animation-delay:1.8s;width:5px;height:5px}.ak-bat__bub:nth-child(6){left:30%;animation-delay:2.2s;width:3px;height:3px}@keyframes ak-bat-bub{0%{transform:translateY(0);opacity:0}20%{opacity:1}to{transform:translateY(-160px);opacity:0}}.ak-bat__cell:after{content:"";position:absolute;inset:6px 10px auto;height:28%;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent)}.ak-bat__center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.5)}.ak-bat__bolt{width:30px;height:30px;filter:drop-shadow(0 0 8px rgba(255,255,255,.6));animation:ak-bat-pulse 1.6s ease-in-out infinite;transition:opacity .3s,transform .4s var(--ak-bat-ease)}@keyframes ak-bat-pulse{50%{opacity:.55;transform:scale(.9)}}.ak-bat__pct{font-size:clamp(34px,9vw,52px);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.ak-bat__pct small{font-size:.45em;font-weight:700;opacity:.8}.ak-bat.is-off .ak-bat__bolt{opacity:0;transform:scale(.4);width:0}.ak-bat.is-off .ak-bat__bub{animation-play-state:paused;opacity:0}.ak-bat__info{text-align:center}.ak-bat__status{margin:0;font-size:17px;font-weight:650}.ak-bat__eta{margin:4px 0 0;font-size:13.5px;color:var(--ak-bat-muted);font-variant-numeric:tabular-nums}.ak-bat__chip{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--ak-bat-c1) 14%,transparent);color:var(--ak-bat-c1);transition:background .6s,color .6s}.ak-bat__chip i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;animation:ak-bat-pulse 1.2s infinite}@media(prefers-reduced-motion:reduce){.ak-bat__wave,.ak-bat__bub,.ak-bat__bolt,.ak-bat__chip i{animation:none}.ak-bat__bub{display:none}.ak-bat__liquid,.ak-bat__body{transition:none}}
-</style></head>
-<body>
-<div class="ak-bat">
-<button class="ak-bat__body" type="button" role="meter" aria-label="Niveau de batterie — cliquer pour brancher ou débrancher" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-<span class="ak-bat__cell">
-<span class="ak-bat__liquid">
-<svg class="ak-bat__wave" viewBox="0 0 28 200" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0h14c8 12 8 13 0 25s-8 13 0 25 8 13 0 25-8 13 0 25 8 13 0 25-8 13 0 25 8 13 0 25-8 13 0 25H0z"/></svg>
-<span class="ak-bat__bub"></span><span class="ak-bat__bub"></span><span class="ak-bat__bub"></span><span class="ak-bat__bub"></span>
-</span>
-</span>
-<span class="ak-bat__center">
-<svg class="ak-bat__bolt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6z"/></svg>
-<span class="ak-bat__pct"><span class="ak-bat__n">0</span><small>%</small></span>
-</span>
-</button>
-<div class="ak-bat__info" aria-live="polite">
-<p class="ak-bat__status">Charge rapide</p>
-<p class="ak-bat__eta">Calcul du temps restant…</p>
-<span class="ak-bat__chip"><i></i><span class="ak-bat__src">Secteur · 65 W</span></span>
-</div>
-</div><script>(function(){var root=document.querySelector(".ak-bat"),body=root.querySelector(".ak-bat__body"),n=root.querySelector(".ak-bat__n"),st=root.querySelector(".ak-bat__status"),eta=root.querySelector(".ak-bat__eta"),src=root.querySelector(".ak-bat__src"),css=document.documentElement.style,lvl=30,on=!0,shown=0;function colors(v){return v<20?["#f87171","#dc2626"]:v<50?["#fbbf24","#d97706"]:["#34d399","#059669"]}function render(){var c=colors(lvl);if(css.setProperty("--ak-bat-c1",c[0]),css.setProperty("--ak-bat-c2",c[1]),css.setProperty("--ak-bat-lvl",(lvl/100).toFixed(3)),n.textContent=Math.round(lvl),body.setAttribute("aria-valuenow",Math.round(lvl)),on){var m=Math.round((100-lvl)*(lvl<80?.9:2.2));st.textContent=lvl>=100?"Charg\xE9e":lvl<80?"Charge rapide":"Charge optimis\xE9e",eta.textContent=lvl>=100?"Vous pouvez d\xE9brancher":"Pleine dans "+(m>=60?Math.floor(m/60)+" h "+m%60+" min":m+" min"),src.textContent="Secteur \xB7 65 W"}else{var h=Math.round(lvl*.11*10)/10;st.textContent="Sur batterie",eta.textContent="Autonomie estim\xE9e : "+String(h).replace(".",",")+" h",src.textContent="D\xE9branch\xE9e"}}setInterval(function(){on&&lvl<100?lvl=Math.min(100,lvl+(lvl<80?.9:.35)):!on&&lvl>1&&(lvl=Math.max(1,lvl-.25)),render()},120),body.addEventListener("click",function(){on=!on,root.classList.toggle("is-off",!on),render()}),render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-prog-battery-charge-p2.txt

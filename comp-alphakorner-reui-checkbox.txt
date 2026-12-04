@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Checkbox — PARTIE 1/5
+# AK DESIGN — COMPOSANT Checkbox — PARTIE 1/10
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-checkbox-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -60,57 +60,5 @@ Composant Checkbox : case à cocher stylée inspirée de reui.io, avec configura
   --popover:oklch(.269 0 0);--popover-foreground:oklch(.985 0 0);
   --primary:oklch(.922 0 0);--primary-foreground:oklch(.205 0 0);
   --secondary:oklch(.269 0 0);--secondary-foreground:oklch(.985 0 0);
-  --muted:oklch(.269 0 0);--muted-foreground:oklch(.708 0 0);
-  --accent:oklch(.371 0 0);--accent-foreground:oklch(.985 0 0);
-  --destructive:oklch(.704 .191 22.216);--destructive-foreground:#fca5a5;
-  --success:#34d399;--success-foreground:#a7f3d0;
-  --info:#a78bfa;--info-foreground:#ddd6fe;
-  --warning:#facc15;--warning-foreground:#fef08a;
-  --border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0);
-}
-*,*::before,*::after{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
-.reui-shell{max-width:1080px;margin:0 auto;padding:36px 20px 90px}
-.reui-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px;flex-wrap:wrap}
-.reui-header h1{font-size:22px;font-weight:600;margin:0 0 6px}
-.reui-header p{margin:0;color:var(--muted-foreground);font-size:13px;max-width:560px}
-.reui-theme-btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:var(--radius-md);height:32px;padding:0 12px;font-size:12.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.reui-theme-btn:hover{background:var(--accent)}
-h2.reui-h2{font-size:14px;font-weight:600;margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border);letter-spacing:.01em}
-.reui-panel{display:flex;flex-wrap:wrap;gap:20px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);margin-bottom:16px}
-.reui-field{display:flex;flex-direction:column;gap:6px;min-width:120px}
-.reui-field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}
-.reui-field select,.reui-field input[type=text]{height:28px;border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:var(--radius-sm);padding:0 8px;font-size:12.5px;font-family:inherit}
-.reui-seg{display:inline-flex;border:1px solid var(--input);border-radius:var(--radius-sm);overflow:hidden}
-.reui-seg button{border:0;background:var(--background);color:var(--foreground);font-size:12px;padding:5px 10px;cursor:pointer;border-right:1px solid var(--input)}
-.reui-seg button:last-child{border-right:0}
-.reui-seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}
-.reui-stage{min-height:140px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--border);border-radius:var(--radius-lg);background:repeating-linear-gradient(45deg,transparent,transparent 10px,color-mix(in oklch,var(--foreground) 3%,transparent) 10px,color-mix(in oklch,var(--foreground) 3%,transparent) 20px);padding:30px}
-.reui-code{margin-top:14px;background:var(--popover);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted-foreground);overflow-x:auto;white-space:pre}
-.reui-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.reui-card{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:16px;display:flex;flex-direction:column;gap:10px}
-.reui-card h3{font-size:12.5px;font-weight:600;margin:0}
-.reui-card p.desc{margin:0;color:var(--muted-foreground);font-size:11.5px}
-.reui-card .body{flex:1;display:flex;flex-direction:column;gap:8px;justify-content:center}
-
-/* === Checkbox base === */
-.reui-checkbox-row{display:flex;align-items:flex-start;gap:8px}
-.reui-checkbox-wrap{position:relative;display:inline-flex;flex:none}
-.reui-checkbox-wrap input[type=checkbox]{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
-.reui-checkbox{
-  --size:16px;width:var(--size);height:var(--size);border-radius:4px;border:1px solid var(--input);
-  background:color-mix(in oklch,var(--input) 30%,transparent);display:flex;align-items:center;justify-content:center;
-  transition:background-color .12s,border-color .12s,box-shadow .12s;flex:none;
-}
-.reui-checkbox svg{width:11px;height:11px;color:var(--primary-foreground);opacity:0;transform:scale(.6);transition:opacity .1s,transform .12s}
-.reui-checkbox-wrap input:checked + .reui-checkbox,
-.reui-checkbox-wrap input:indeterminate + .reui-checkbox{background:var(--cb-color,var(--primary));border-color:var(--cb-color,var(--primary))}
-.reui-checkbox-wrap input:checked + .reui-checkbox svg.i-check,
-.reui-checkbox-wrap input:indeterminate + .reui-checkbox svg.i-indeterminate{opacity:1;transform:scale(1)}
-.reui-checkbox-wrap input:not(:checked) + .reui-checkbox svg.i-check,
-.reui-checkbox-wrap input:not(:indeterminate) + .reui-checkbox svg.i-indeterminate{opacity:0}
-.reui-checkbox-wrap input:focus-visible + .reui-checkbox{border-color:var(--ring);box-shadow:0 0 0 2px color-mix(in oklch,var(--ring) 30%,transparent)}
-.reui-checkbox-wrap input:disabled + .reui-checkbox{opacity:.5;cursor:not-allowed}
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-checkbox-p2.txt

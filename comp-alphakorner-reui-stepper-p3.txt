@@ -1,49 +1,54 @@
-# AK DESIGN — COMPOSANT Stepper — PARTIE 3/3 (suite directe de comp-alphakorner-reui-stepper-p2.txt)
+# AK DESIGN — COMPOSANT Stepper — PARTIE 3/7 (suite directe de comp-alphakorner-reui-stepper-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-stepper-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</script><script>(function(){"use strict";var buildStepper=window.reuiBuildStepper,liveEl=document.getElementById("liveStepper"),ctrlOrientation=document.getElementById("ctrlOrientation"),ctrlLoading=document.getElementById("ctrlLoading"),liveSteps=[{title:"Compte"},{title:"Profil"},{title:"\xC9quipe"},{title:"Confirmation"}],live;function rebuildLive(){var cur=live?live.getCurrent():1;live=buildStepper(liveEl,{steps:liveSteps,orientation:ctrlOrientation.value,defaultStep:cur}),ctrlLoading.checked&&live.setLoading(cur)}ctrlOrientation.addEventListener("change",rebuildLive),ctrlLoading.addEventListener("change",rebuildLive),rebuildLive(),document.getElementById("livePrev").addEventListener("click",function(){live.prev(),ctrlLoading.checked&&live.setLoading(live.getCurrent())}),document.getElementById("liveNext").addEventListener("click",function(){live.next(),ctrlLoading.checked&&live.setLoading(live.getCurrent())}),buildStepper(document.getElementById("d1"),{steps:[{},{},{},{}],defaultStep:2}),buildStepper(document.getElementById("d2"),{steps:[{title:"Informations"},{title:"Adresse"},{title:"Paiement"},{title:"R\xE9vision"}],defaultStep:2}),buildStepper(document.getElementById("d3"),{steps:[{title:"D\xE9tails utilisateur",description:"Nom et coordonn\xE9es"},{title:"V\xE9rification",description:"Confirmer l'identit\xE9"},{title:"Termin\xE9",description:"Tout est pr\xEAt"}],defaultStep:2,orientation:"horizontal"});var ICON_USER='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',ICON_CARD='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',ICON_CHECKBOX='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg>';buildStepper(document.getElementById("d4"),{steps:[{title:"Compte",icon:ICON_USER},{title:"Paiement",icon:ICON_CARD},{title:"Validation",icon:ICON_CHECKBOX}],defaultStep:2}),buildStepper(document.getElementById("d5"),{steps:[{title:"Panier",description:"3 articles"},{title:"Livraison",description:"Choisir une adresse"},{title:"Paiement",description:"Carte ou virement"}],defaultStep:2,orientation:"vertical"});var d6steps=[{title:"Compte"},{title:"Profil"},{title:"\xC9quipe"},{title:"Termin\xE9"}],d6=buildStepper(document.getElementById("d6"),{steps:d6steps,defaultStep:1}),d6content=document.getElementById("d6content");function refreshD6Content(){d6content.textContent="Contenu de l'\xE9tape "+d6.getCurrent()+" : "+d6steps[d6.getCurrent()-1].title}refreshD6Content(),document.getElementById("d6prev").addEventListener("click",function(){d6.prev(),refreshD6Content()}),document.getElementById("d6next").addEventListener("click",function(){d6.next(),refreshD6Content()}),document.getElementById("d6").addEventListener("click",function(){setTimeout(refreshD6Content,0)});var engineSrc=document.getElementById("reui-stepper-engine").textContent,VARIANT_SCRIPTS={d1:'window.reuiBuildStepper(document.getElementById("root"), {steps:[{},{},{},{}], defaultStep:2});',d2:`window.reuiBuildStepper(document.getElementById("root"), {steps:[
-  {title:"Informations"},{title:"Adresse"},{title:"Paiement"},{title:"R\xE9vision"}
-], defaultStep:2});`,d3:`window.reuiBuildStepper(document.getElementById("root"), {steps:[
-  {title:"D\xE9tails utilisateur", description:"Nom et coordonn\xE9es"},
-  {title:"V\xE9rification", description:"Confirmer l'identit\xE9"},
-  {title:"Termin\xE9", description:"Tout est pr\xEAt"}
-], defaultStep:2, orientation:"horizontal"});`,d4:`var ICON_USER='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
-var ICON_CARD='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>';
-var ICON_CHECKBOX='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg>';
-window.reuiBuildStepper(document.getElementById("root"), {steps:[
-  {title:"Compte", icon:ICON_USER},{title:"Paiement", icon:ICON_CARD},{title:"Validation", icon:ICON_CHECKBOX}
-], defaultStep:2});`,d5:`window.reuiBuildStepper(document.getElementById("root"), {steps:[
-  {title:"Panier", description:"3 articles"},
-  {title:"Livraison", description:"Choisir une adresse"},
-  {title:"Paiement", description:"Carte ou virement"}
-], defaultStep:2, orientation:"vertical"});`,d6:`var steps=[{title:"Compte"},{title:"Profil"},{title:"\xC9quipe"},{title:"Termin\xE9"}];
-var sp=window.reuiBuildStepper(document.getElementById("root"), {steps:steps, defaultStep:1});
-var content=document.getElementById("content");
-function refresh(){ content.textContent="Contenu de l'\xE9tape "+sp.getCurrent()+" : "+steps[sp.getCurrent()-1].title; }
-refresh();
-document.getElementById("prev").addEventListener("click", function(){ sp.prev(); refresh(); });
-document.getElementById("next").addEventListener("click", function(){ sp.next(); refresh(); });
-document.getElementById("root").addEventListener("click", function(){ setTimeout(refresh, 0); });`},VARIANT_BODY={d1:'<div id="root"></div>',d2:'<div id="root"></div>',d3:'<div id="root"></div>',d4:'<div id="root"></div>',d5:'<div id="root"></div>',d6:'<div id="root"></div><div class="reui-stepper-panel"><div class="reui-stepper-content" id="content"></div></div><div class="stepper-nav-buttons"><button class="btn" id="prev">Pr\xE9c\xE9dent</button><button class="btn primary" id="next">Suivant</button></div>'};function standaloneStepperDoc(name,key){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;">
-`+VARIANT_BODY[key]+`
-<script>
-`+engineSrc+`
-<\/script>
-<script>
-`+VARIANT_SCRIPTS[key]+`
-<\/script>
-</body>
-</html>`}var keys=["d1","d2","d3","d4","d5","d6"];document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block,idx){var name=block.getAttribute("data-variant-name"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneStepperDoc(name,keys[idx])});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn2){var block=btn2.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn2.textContent;btn2.textContent="\u2713 Copi\xE9 !",btn2.classList.add("copied"),setTimeout(function(){btn2.textContent=old,btn2.classList.remove("copied")},1600)})};var root=document.documentElement,btn=document.getElementById("themeToggle");try{var saved=localStorage.getItem("reui-theme");saved&&root.setAttribute("data-theme",saved)}catch{}btn.addEventListener("click",function(){var next=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("reui-theme",next)}catch{}})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<button class="btn primary" id="liveNext">Suivant</button>
+</div>
+<div class="controls">
+<div class="control">
+<label for="ctrlOrientation">orientation</label>
+<select id="ctrlOrientation"><option value="horizontal" selected>horizontal</option><option value="vertical">vertical</option></select>
+</div>
+<div class="control">
+<label class="checkbox-row"><input type="checkbox" id="ctrlLoading"> simuler chargement à l'étape active</label>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2 class="section-title">Cas d'usage notables</h2>
+<p class="section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="demo-grid" id="cas-usage-grid">
+<div class="demo-card reui-variant-block" data-variant-name="Numéroté simple">
+<h3>Numéroté simple</h3>
+<div class="reui-variant-demo"><div id="d1"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Numéroté simple</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Avec titres">
+<h3>Avec titres</h3>
+<div class="reui-variant-demo"><div id="d2"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Avec titres</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Titre + description">
+<h3>Titre + description</h3>
+<div class="reui-variant-demo"><div id="d3"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Titre + description</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Icônes personnalisées">
+<h3>Icônes personnalisées</h3>
+<div class="reui-variant-demo"><div id="d4"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Icônes personnalisées</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Vertical avec description">
+<h3>Vertical avec description</h3>
+<div class="reui-variant-demo"><div id="d5"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Vertical</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="demo-card reui-variant-block" data-variant-name="Formulaire piloté par bouton">
+<h3>Formulaire piloté par bouton</h3>
+<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
+<div id="d6"></div>
+<div class="reui-stepper-panel"><div class="reui-stepper-content" id="d6content"></div></div>
+<div class="stepper-nav-buttons"><button class="btn" id="d6prev">Précédent</button><button class="btn primary" id="d6next">Suivant</button></div>
+</div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Formulaire piloté</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+</section>
+<footer class="note">@ By Brice Jct · Alpha OS · Groupe Alpha Nex Strasbourg</footer>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-stepper-p4.txt

@@ -1,0 +1,27 @@
+# AK DESIGN — COMPOSANT Fond de faisceaux animés — PARTIE 3/3 (suite directe de comp-alphakorner-kokonut-beams-background-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="reui-controls">
+<div class="reui-control"><label>Intensité</label>
+<select id="bb-ctl-intensity">
+<option value="subtle">subtle</option>
+<option value="medium" selected>medium</option>
+<option value="strong">strong</option>
+</select>
+</div>
+</div>
+<div class="reui-panel" style="padding:0;">
+<div class="kok-bb-stage" id="kok-bb-stage">
+<div class="kok-bb-beams" id="kok-bb-beams"></div>
+<div class="kok-bb-veil"></div>
+<div class="kok-bb-content">
+<h2>Beams<br>Background</h2>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var beamsEl=document.getElementById("kok-bb-beams"),stage=document.getElementById("kok-bb-stage"),ctlIntensity=document.getElementById("bb-ctl-intensity"),OPACITY_MAP={subtle:.55,medium:.8,strong:1},COUNT=16;function isDark(){var theme=document.documentElement.getAttribute("data-theme");return theme==="dark"?!0:theme==="light"?!1:window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches}function buildBeams(){beamsEl.innerHTML="";for(var dark=isDark(),hueBase=dark?190:210,hueRange=dark?70:50,sat=dark?"85%":"75%",light=dark?"65%":"45%",i=0;i<COUNT;i++){var beam=document.createElement("div");beam.className="kok-bb-beam";var hue=hueBase+i*hueRange/COUNT+Math.random()*10,width=60+Math.random()*90,left=i/COUNT*120-10+(Math.random()*8-4),duration=7+Math.random()*6,delay=-Math.random()*duration,op=(.22+Math.random()*.16)*OPACITY_MAP[ctlIntensity.value];beam.style.left=left+"%",beam.style.width=width+"px",beam.style.animationDuration=duration.toFixed(2)+"s",beam.style.animationDelay=delay.toFixed(2)+"s",beam.style.background="linear-gradient(to bottom, transparent 0%, hsla("+hue+","+sat+","+light+","+(op*.5).toFixed(3)+") 10%, hsla("+hue+","+sat+","+light+","+op.toFixed(3)+") 40%, hsla("+hue+","+sat+","+light+","+op.toFixed(3)+") 60%, hsla("+hue+","+sat+","+light+","+(op*.5).toFixed(3)+") 90%, transparent 100%)",beamsEl.appendChild(beam)}}ctlIntensity.addEventListener("change",buildBeams),buildBeams(),window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",buildBeams)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

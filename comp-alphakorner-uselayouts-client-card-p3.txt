@@ -1,0 +1,74 @@
+# AK DESIGN — COMPOSANT Carte client CRM à anneaux — PARTIE 3/4 (suite directe de comp-alphakorner-uselayouts-client-card-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-client-card-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+t-size:14px;font-weight:600;letter-spacing:-.01em}.usl-loc{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted-foreground);margin-top:1px}.usl-loc svg{width:11px;height:11px}.usl-service{font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--muted-foreground) 90%,var(--foreground) 10%);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin:0}.usl-card-bottom{display:flex;align-items:center;gap:16px;background:color-mix(in srgb,var(--muted) 50%,transparent);padding:16px}.usl-metric{flex:1;display:flex;align-items:center;justify-content:center;gap:10px}.usl-metric-divider{width:1px;height:32px;background:var(--border)}.usl-ring{position:relative;width:34px;height:34px;flex-shrink:0}.usl-ring svg{transform:rotate(-90deg)}.usl-ring circle{fill:none}.usl-ring .usl-ring-bg{stroke:var(--border)}.usl-metric-label{font-size:11px;line-height:1;color:var(--muted-foreground)}.usl-metric-value{font-size:13.5px;margin-top:2px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Client Card</h1>
+<p>Port HTML/CSS/JS autonome de <code>client-card.tsx</code> — carte CRM client avec anneaux de progression (paiement, échéance) et pile d'avatars qui se transforme en grille au clic.</p>
+</div>
+<div class="reui-section">
+<h2>Démo</h2>
+<p class="reui-section-desc">Cliquez le « +5 » de la pile pour l'étendre en grille de projets ; « Retour » pour la refermer.</p>
+<div class="reui-panel">
+<div class="usl-outer" id="usl-outer">
+<div class="usl-stack-slot">
+<div class="usl-stack" id="usl-stack"></div>
+</div>
+<div class="usl-expanded" id="usl-expanded">
+<button type="button" class="usl-back-btn" id="usl-back">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+Retour
+</button>
+<div class="usl-expanded-grid" id="usl-expanded-grid"></div>
+</div>
+<div class="usl-card">
+<div class="usl-card-top">
+<div class="usl-card-head">
+<div class="usl-avatar"><div class="usl-ph" style="background:linear-gradient(135deg,#cfd6e0,#5c7290)"></div></div>
+<div>
+<div class="usl-name">Sarah Jenkins</div>
+<div class="usl-loc">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+<span>Royaume-Uni</span>
+</div>
+</div>
+</div>
+<p class="usl-service">Gestion des réseaux sociaux &amp; stratégie de contenu</p>
+</div>
+<div class="usl-card-bottom">
+<div class="usl-metric">
+<div class="usl-ring">
+<svg width="34" height="34" viewBox="0 0 34 34">
+<circle class="usl-ring-bg" cx="17" cy="17" r="15" stroke-width="3"/>
+<circle id="usl-ring-paid" cx="17" cy="17" r="15" stroke-width="3" stroke="#3b82f6" stroke-linecap="round"/>
+</svg>
+</div>
+<div>
+<div class="usl-metric-label">Montant payé</div>
+<div class="usl-metric-value" id="usl-paid-pct">75%</div>
+</div>
+</div>
+<div class="usl-metric-divider"></div>
+<div class="usl-metric">
+<div class="usl-ring">
+<svg width="34" height="34" viewBox="0 0 34 34">
+<circle class="usl-ring-bg" cx="17" cy="17" r="15" stroke-width="3"/>
+<circle id="usl-ring-deadline" cx="17" cy="17" r="15" stroke-width="3" stroke="#f97316" stroke-linecap="round"/>
+</svg>
+</div>
+<div>
+<div class="usl-metric-label">Échéance</div>
+<div class="usl-metric-value" id="usl-deadline-label">2mo left</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-client-card-p4.txt

@@ -1,0 +1,48 @@
+# AK DESIGN — COMPOSANT Zoom d'image — PARTIE 3/4 (suite directe de comp-alphakorner-kibo-image-zoom-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-image-zoom-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+:40px;height:40px;border-radius:999px;border:none;background:#ffffff26;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}.kib-iz-lightbox-close:hover{background:#ffffff47}.kib-iz-lightbox-close svg{width:18px;height:18px}.kib-iz-lightbox-toolbar{position:absolute;bottom:16px;left:50%;transform:translate(-50%);display:flex;gap:8px;background:#ffffff1f;padding:6px;border-radius:999px}.kib-iz-lightbox-toolbar button{width:32px;height:32px;border-radius:999px;border:none;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}.kib-iz-lightbox-toolbar button:hover{background:#fff3}.kib-iz-lightbox-toolbar svg{width:16px;height:16px}.kib-iz-lightbox-zoomlabel{color:#fff;font-size:11.5px;display:flex;align-items:center;padding:0 6px;font-family:ui-monospace,monospace}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Image Zoom</h1>
+<p>Port HTML/CSS/JS autonome de <code>kibo-ui/image-zoom</code> — loupe de zoom qui suit le curseur au survol, et clic pour ouvrir en lightbox plein écran avec zoom à la molette + panoramique au glisser. Placeholders CSS, aucune requête réseau.</p>
+</div>
+<div class="reui-section">
+<h2>Loupe au survol</h2>
+<p class="reui-section-desc">Déplacez le curseur sur l'image pour voir la zone agrandie. Cliquez pour ouvrir la vue plein écran.</p>
+<div class="reui-grid-2">
+<div class="reui-panel">
+<div class="kib-iz-frame" id="kib-iz-frame">
+<div class="kib-iz-photo-bg"></div>
+<span class="kib-iz-caption">Aperçu produit — placeholder</span>
+<span class="kib-iz-hint">Cliquer pour agrandir</span>
+<div class="kib-iz-lens kib-iz-photo-bg" id="kib-iz-lens"></div>
+</div>
+</div>
+<div class="reui-panel">
+<div class="reui-mini-label">Comportement</div>
+<p style="color:var(--muted-foreground);font-size:13px;margin:0 0 10px;">La loupe circulaire affiche la même texture à une échelle 2,5×, recentrée sous le curseur — technique classique de « magnifier glass » en pur CSS/JS, sans dépendance.</p>
+<div class="reui-mini-label" style="margin-top:14px;">Lightbox</div>
+<p style="color:var(--muted-foreground);font-size:13px;margin:0;">Un clic ouvre une vue plein écran : molette pour zoomer (1×–4×), glisser pour déplacer une fois zoomé, <kbd>Échap</kbd> ou clic hors image pour fermer.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="kib-iz-lightbox" id="kib-iz-lightbox">
+<div class="kib-iz-lightbox-stage" id="kib-iz-lightbox-stage">
+<div class="kib-iz-lightbox-img kib-iz-photo-bg" id="kib-iz-lightbox-img"></div>
+</div>
+<button class="kib-iz-lightbox-close" id="kib-iz-lightbox-close" aria-label="Fermer">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+</button>
+<div class="kib-iz-lightbox-toolbar">
+<button id="kib-iz-zoom-out" aria-label="Réduire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg></button>
+<span class="kib-iz-lightbox-zoomlabel" id="kib-iz-zoom-label">100%</span>
+<button id="kib-iz-zoom-in" aria-label="Agrandir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></button>
+<button id="kib-iz-zoom-reset" aria-label="Réinitialiser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></button>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-image-zoom-p4.txt

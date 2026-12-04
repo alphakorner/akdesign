@@ -1,0 +1,117 @@
+# AK DESIGN — COMPOSANT Badge avec pile d'images — PARTIE 6/7 (suite directe de comp-aceternity-images-badge-demo-p5.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-images-badge-demo-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+            totalImages === 1
+              ? 0
+              : totalImages === 2
+                ? (index - 0.5) * 3
+                : (index - 1) * 3;
+
+          return (
+            <motion.div
+              key={index}
+              className="absolute top-0.5 left-1/2 origin-bottom overflow-hidden rounded-[3px] bg-white shadow-sm ring-1 shadow-black/10 ring-black/10 dark:bg-neutral-800 dark:shadow-white/10 dark:ring-white/10"
+              animate={{
+                x: `calc(-50% + ${isHovered ? hoverX : 0}px)`,
+                y: isHovered ? hoverY : teaseY,
+                rotate: isHovered ? baseRotation : teaseRotation,
+                width: isHovered ? hoverImageSize.width : teaserImageSize.width,
+                height: isHovered
+                  ? hoverImageSize.height
+                  : teaserImageSize.height,
+              }}
+              transition={{
+                type: "spring",
+                stiffness: 400,
+                damping: 25,
+                delay: index * 0.03,
+              }}
+              style={{
+                zIndex: 10 + index,
+              }}
+            >
+              <img
+                src={image}
+                alt={`Preview ${index + 1}`}
+                className="h-full w-full object-cover"
+              />
+            </motion.div>
+          );
+        })}
+
+        {/* Folder Front (flattens on hover) */}
+        <motion.div
+          className="absolute inset-x-0 bottom-0 h-[85%] origin-bottom rounded-[4px] bg-gradient-to-b from-amber-300 to-amber-400 shadow-sm dark:from-amber-400 dark:to-amber-500"
+          animate={{
+            rotateX: isHovered ? -45 : -25,
+            scaleY: isHovered ? 0.8 : 1,
+          }}
+          transition={{
+            type: "spring",
+            stiffness: 400,
+            damping: 25,
+          }}
+          style={{
+            transformStyle: "preserve-3d",
+            zIndex: 20,
+          }}
+        >
+          {/* Folder line detail */}
+          <div className="absolute top-1 right-1 left-1 h-px bg-amber-200/50 dark:bg-amber-300/50" />
+        </motion.div>
+      </motion.div>
+
+      {/* Text */}
+      <span className="text-sm font-medium text-neutral-700 dark:text-neutral-200">
+        {text}
+      </span>
+    </Component>
+  );
+}
+
+
+
+function ImagesBadgeDemo() {
+  return (
+    <div className="flex h-[10rem] w-full items-center justify-center">
+      <ImagesBadge
+        text="Introducing Agenforce Marketing Template"
+        images={[
+          "https://assets.aceternity.com/pro/agenforce-1.webp",
+          "https://assets.aceternity.com/pro/agenforce-2.webp",
+          "https://assets.aceternity.com/pro/agenforce-3.webp",
+        ]}
+      />
+    </div>
+  );
+}
+
+const __DemoDefault__ = ImagesBadgeDemo;
+
+
+const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
+const root = ReactDOM.createRoot(document.getElementById("root"));
+try {
+  root.render(React.createElement(RootComp));
+  setTimeout(function() {
+    var r = document.getElementById("root");
+    if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
+      var first = r.firstElementChild;
+      var cls = (first && first.className) || "";
+      var isFull = /min-h-screen|h-screen|w-screen|fixed|absolute/.test(String(cls));
+      if (!isFull) {
+        r.style.display = "flex";
+        r.style.alignItems = "center";
+        r.style.justifyContent = "center";
+        r.style.minHeight = "100vh";
+        r.style.padding = "2rem";
+      }
+    }
+  }, 50);
+} catch (e) {
+  document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
+  console.error(e);
+}
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-images-badge-demo-p7.txt

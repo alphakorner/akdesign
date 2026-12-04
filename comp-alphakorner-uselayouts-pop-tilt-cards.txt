@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Pop Tilt Cards — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-pop-tilt-cards-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Pop Tilt Cards
 # id : AlphaKorner/uselayouts-pop-tilt-cards
 # catégorie : cartes
@@ -17,24 +21,5 @@ Je veux un composant autonome (HTML/CSS/JS vanilla, sans dépendance) inspiré d
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pop Tilt Cards — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:8px;overflow:hidden}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-ptc-stage{display:flex;justify-content:center;align-items:center;overflow-x:auto;padding:32px 16px;background:color-mix(in srgb,var(--muted) 55%,var(--background));border-radius:10px}.usl-ptc-wrap{position:relative;display:flex;align-items:flex-end;justify-content:center;perspective:1200px}.usl-ptc-slot{position:absolute;top:0;left:0}.usl-ptc-card{position:absolute;top:0;left:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:14px;padding:16px;cursor:pointer;transform-origin:50% 90%;will-change:transform;transition:transform .32s cubic-bezier(.22,.85,.3,1.1),box-shadow .2s ease;border:1px solid rgba(255,255,255,.35)}.usl-ptc-card.usl-hover{border-color:#ffffff8c;box-shadow:0 6px 16px -8px #0000002e}.usl-ptc-card span{writing-mode:vertical-rl;text-orientation:mixed;font-size:26px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Pop Tilt Cards</h1>
-<p>Port HTML/CSS/JS autonome de <code>pop-tilt-cards.tsx</code> (uselayouts) — éventail de cartes pastel superposées : survoler une carte la fait bondir en avant pendant que ses voisines s'inclinent de part et d'autre.</p>
-</div>
-<div class="reui-section">
-<h2>Éventail de cartes</h2>
-<p class="reui-section-desc">Survolez une carte de l'éventail (ou touchez-la sur mobile) pour la faire ressortir.</p>
-<div class="reui-panel">
-<div class="usl-ptc-stage">
-<div class="usl-ptc-wrap" id="usl-ptc-wrap"></div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var CARDS=[{id:"bloom",title:"Bloom",bg:"#C9DFF5",fg:"#3B5B8C"},{id:"mist",title:"Mist",bg:"#D4E8F2",fg:"#3D6480"},{id:"meadow",title:"Meadow",bg:"#C8EBD8",fg:"#2F6B4A"},{id:"coral",title:"Coral",bg:"#F7D4C8",fg:"#A04A38"},{id:"haze",title:"Haze",bg:"#F2D4E4",fg:"#8A4A72"},{id:"dawn",title:"Dawn",bg:"#F7E0C8",fg:"#9A6430"},{id:"lilac",title:"Lilac",bg:"#DDD4F2",fg:"#5C4890"},{id:"studio",title:"Studio",bg:"#D8E8F8",fg:"#3A5A8A"}],CARD_W=170,CARD_H=250,OFFSET=42,SPREAD=60,TILT=22,POP=64,wrap=document.getElementById("usl-ptc-wrap"),containerW=CARD_W+(CARDS.length-1)*OFFSET+SPREAD,containerH=CARD_H+POP+24;wrap.style.width=containerW+"px",wrap.style.height=containerH+"px";var hovered=null,cardEls=[];CARDS.forEach(function(card,index){var slot=document.createElement("div");slot.className="usl-ptc-slot",slot.style.width=CARD_W+"px",slot.style.height=CARD_H+"px",slot.style.transform="translateX("+index*OFFSET+"px)",slot.style.zIndex=String(index+1);var el=document.createElement("div");el.className="usl-ptc-card",el.style.width=CARD_W+"px",el.style.height=CARD_H+"px",el.style.background=card.bg,el.innerHTML="<span style='color:"+card.fg+"'>"+card.title+"</span>",el.addEventListener("mouseenter",function(){setHover(index)}),el.addEventListener("click",function(){setHover(index)}),slot.appendChild(el),wrap.appendChild(slot),cardEls.push({slot,el,index})}),wrap.addEventListener("mouseleave",function(){setHover(null)});function setHover(idx){hovered=idx,cardEls.forEach(function(item){var index=item.index,targetX=index*OFFSET,targetY=0,targetRotate=0,targetScale=1,z=index+1;hovered!==null&&(index<hovered?(targetRotate=TILT,targetX=index*OFFSET):index===hovered?(targetRotate=0,targetY=-POP,targetScale=1.03,targetX=index*OFFSET,z=50):(targetRotate=-TILT,targetX=index*OFFSET+SPREAD));var relX=targetX-index*OFFSET;item.el.style.transform="translate("+relX+"px,"+targetY+"px) rotate("+targetRotate+"deg) scale("+targetScale+")",item.el.classList.toggle("usl-hover",hovered===index),item.slot.style.zIndex=String(z)})}setHover(null)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-pop-tilt-cards-p2.txt

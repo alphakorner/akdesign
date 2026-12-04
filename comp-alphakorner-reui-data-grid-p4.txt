@@ -1,0 +1,41 @@
+# AK DESIGN — COMPOSANT Data Grid — PARTIE 4/7 (suite directe de comp-alphakorner-reui-data-grid-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-data-grid-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+}tfoot.reui-dg-totals td{font-weight:700;padding:8px 10px;border-top:2px solid var(--border);font-size:12px}@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style></head>
+<body>
+<div class="reui-shell">
+<div class="reui-header">
+<div>
+<h1>Data Grid</h1>
+<p>Port du Data Grid ReUI : tri par colonne, recherche globale, pagination, sélection de lignes, visibilité des colonnes, densité, colonnes redimensionnables et réordonnables par glisser-déposer, pied de page avec totaux.</p>
+</div>
+<button class="reui-theme-btn" id="themeBtn" type="button">🌙 Thème</button>
+</div>
+<div class="reui-toolbar">
+<div class="reui-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3" stroke-linecap="round"/></svg><input id="dgSearch" placeholder="Rechercher un client, une ville…"></div>
+<div class="reui-seg" id="segDensity"><button aria-pressed="true" data-v="comfortable">Confort</button><button data-v="dense">Dense</button></div>
+<div class="reui-seg" id="segStriped"><button data-v="true">Rayé</button><button aria-pressed="true" data-v="false">Uni</button></div>
+<div class="reui-seg" id="segBorder"><button data-v="true">Bordures cellules</button><button aria-pressed="true" data-v="false">Sans bordures</button></div>
+<div style="position:relative">
+<button class="reui-btn" id="colVisBtn">Colonnes ▾</button>
+<div class="reui-menu" id="colVisMenu"></div>
+</div>
+<span style="margin-left:auto;font-size:11.5px;color:var(--muted-foreground)"><span id="selCountLabel">0</span> sélectionnée(s) · glissez les en-têtes pour réordonner, tirez leur bord droit pour redimensionner</span>
+</div>
+<div class="reui-dg-wrap" id="gridWrap" data-bordered="true">
+<div class="reui-dg-scroll">
+<table class="reui-dg" id="grid" data-density="comfortable" data-striped="false" data-cellborder="false">
+<thead><tr id="headRow"></tr></thead>
+<tbody id="bodyRows"></tbody>
+<tfoot class="reui-dg-totals"><tr id="totalsRow"></tr></tfoot>
+</table>
+</div>
+<div class="reui-dg-footer">
+<span id="rangeLabel">—</span>
+<div class="reui-dg-pagi" id="pagiControls"></div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-data-grid-p5.txt

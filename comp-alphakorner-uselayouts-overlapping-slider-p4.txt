@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Overlapping Slider — PARTIE 4/4 (suite directe de comp-alphakorner-uselayouts-overlapping-slider-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+ctive===0,nextBtn.disabled=active===total-1}function goTo(index){var next=Math.max(0,Math.min(index,total-1));apply(-next*step,!0)}prevBtn.addEventListener("click",function(){goTo(activeIndex-1)}),nextBtn.addEventListener("click",function(){goTo(activeIndex+1)}),viewport.addEventListener("pointerdown",function(e){dragging=!0,viewport.classList.add("dragging"),startX=e.clientX,origin=offset,lastX=e.clientX,lastT=performance.now(),velocity=0,moved=0;try{viewport.setPointerCapture(e.pointerId)}catch{}}),viewport.addEventListener("pointermove",function(e){if(dragging){var now=performance.now(),dt=Math.max(1,now-lastT);velocity=(e.clientX-lastX)/dt*1e3,lastX=e.clientX,lastT=now,moved=Math.max(moved,Math.abs(e.clientX-startX)),apply(origin+(e.clientX-startX),!1)}});function endDrag(e){if(dragging){dragging=!1,viewport.classList.remove("dragging");try{viewport.releasePointerCapture(e.pointerId)}catch{}var index=-offset/step;velocity<-350?index=Math.ceil(index):velocity>350?index=Math.floor(index):index=Math.round(index),goTo(index)}}viewport.addEventListener("pointerup",endDrag),viewport.addEventListener("pointercancel",endDrag),apply(0,!1)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

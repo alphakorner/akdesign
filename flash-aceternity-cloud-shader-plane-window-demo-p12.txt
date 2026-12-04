@@ -1,0 +1,113 @@
+# AK DESIGN — SITE FLASH Hero Hublot d'avion — PARTIE 12/13 (suite directe de flash-aceternity-cloud-shader-plane-window-demo-p11.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-plane-window-demo-p13.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+  <feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"${frost > 0 ? ` result="disp"` : ""}/>${blur}
+</filter>`;
+  } else {
+    const sR = scale + aberration;
+    const sG = scale;
+    const sB = Math.max(0, scale - aberration);
+    filter = `<filter id="${id}" color-interpolation-filters="sRGB" x="-${px}%" y="-${py}%" width="${w}%" height="${h}%">
+  ${map}
+  <feDisplacementMap in="SourceGraphic" in2="map" scale="${sR}" xChannelSelector="R" yChannelSelector="G" result="dispR"/>
+  <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+  <feDisplacementMap in="SourceGraphic" in2="map" scale="${sG}" xChannelSelector="R" yChannelSelector="G" result="dispG"/>
+  <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
+  <feDisplacementMap in="SourceGraphic" in2="map" scale="${sB}" xChannelSelector="R" yChannelSelector="G" result="dispB"/>
+  <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
+  <feBlend in="red" in2="green" mode="screen" result="rg"/>
+  <feBlend in="rg" in2="blue" mode="screen" result="rgb"/>
+  <feGaussianBlur in="rgb" stdDeviation="${frost}"/>
+</filter>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">${filter}</svg>`;
+}
+
+/** Full-bleed liquid glass pane. It refracts what is painted below it. */
+const LiquidGlassLayer = ({
+  className,
+  radius = 0,
+  bevelDepth = 56,
+  scale = 90,
+  aberration = 5,
+  frost = 0.2,
+  tint = 0.04,
+}: LiquidGlassLayerProps) => {
+  const reactId = useId().replace(/:/g, "");
+  const rootRef = useRef<HTMLDivElement>(null);
+  const blobRef = useRef<string | null>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  const [filterSvg, setFilterSvg] = useState("");
+  const [filterId, setFilterId] = useState("");
+  const [refract, setRefract] = useState(false);
+  // Safari's backdrop-filter:url(#svg) path is unreliable — use frosted glass.
+  const [simpleGlass, setSimpleGlass] = useState(false);
+
+  useEffect(() => {
+    setSimpleGlass(isSafariLike() || prefersReducedTransparency());
+  }, []);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || simpleGlass) return;
+
+    const ro = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      const box = entry.borderBoxSize?.[0];
+      const width = box?.inlineSize ?? entry.contentRect.width;
+      const height = box?.blockSize ?? entry.contentRect.height;
+      setSize({
+        w: Math.max(1, Math.round(width)),
+        h: Math.max(1, Math.round(height)),
+      });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [simpleGlass]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function build() {
+      if (
+        simpleGlass ||
+        size.w <= 0 ||
+        size.h <= 0 ||
+        !supportsUrlBackdropFilter() ||
+        prefersReducedTransparency()
+      ) {
+        if (blobRef.current) {
+          URL.revokeObjectURL(blobRef.current);
+          blobRef.current = null;
+        }
+        if (!cancelled) {
+          setFilterSvg("");
+          setFilterId("");
+          setRefract(false);
+        }
+        return;
+      }
+
+      const r = Math.min(radius, size.w / 2, size.h / 2);
+      // dpr capped at 1 — the pane covers the whole page and the map is O(w*h).
+      const mapUrl = await generateDisplacementBlobUrl({
+        width: size.w,
+        height: size.h,
+        radius: r,
+        bevelDepth: Math.min(bevelDepth, Math.min(size.w, size.h) / 2),
+        dpr: 1,
+      });
+
+      if (cancelled) {
+        URL.revokeObjectURL(mapUrl);
+        return;
+      }
+
+      if (blobRef.current) URL.revokeObjectURL(blobRef.current);
+      blobRef.current = mapUrl;
+
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-aceternity-cloud-shader-plane-window-demo-p13.txt

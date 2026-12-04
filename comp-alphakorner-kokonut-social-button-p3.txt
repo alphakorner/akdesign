@@ -1,0 +1,32 @@
+# AK DESIGN — COMPOSANT Bouton de partage social — PARTIE 3/3 (suite directe de comp-alphakorner-kokonut-social-button-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+e-in-out}.kok-share-item.kok-active svg{transform:scale(.85)}.kok-share-item .kok-ripple{position:absolute;inset:0;background:currentColor;opacity:0;transition:opacity .2s}.kok-share-item.kok-active .kok-ripple{opacity:.15}.kok-caption{margin-top:14px;font-size:12px;color:var(--muted-foreground);text-align:center}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Social Button</h1>
+<p>Port HTML/CSS/JS autonome de <code>social-button.tsx</code> — bouton « Partager » qui se transforme, au survol, en rangée de boutons de partage social (X, Instagram, LinkedIn, copier le lien), avec petit retour visuel au clic.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<p class="reui-section-desc">Survolez ou touchez le bouton pour révéler les icônes de partage ; chaque icône a un léger effet d'enfoncement au clic.</p>
+<div class="reui-panel">
+<div>
+<div class="kok-share-wrap" id="kok-share-1">
+<button class="kok-share-main" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+Partager
+</button>
+<div class="kok-share-flyout" id="kok-flyout-1"></div>
+</div>
+<div class="kok-caption">Survol souris</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var ICON_X='<path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>',ICON_INSTAGRAM='<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',ICON_LINKEDIN='<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',ICON_LINK='<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',ICON_CHECK='<path d="M20 6 9 17l-5-5"/>',ITEMS=[{icon:ICON_X,label:"Partager sur X"},{icon:ICON_INSTAGRAM,label:"Partager sur Instagram"},{icon:ICON_LINKEDIN,label:"Partager sur LinkedIn"},{icon:ICON_LINK,label:"Copier le lien"}];function svg(path){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+"</svg>"}function buildShare(wrapId,flyoutId){var wrap=document.getElementById(wrapId),flyout=document.getElementById(flyoutId);flyout.innerHTML=ITEMS.map(function(item,i){return'<button type="button" class="kok-share-item" data-i="'+i+'" aria-label="'+item.label+'" style="transition-delay:'+i*.04+'s"><span class="kok-ripple"></span>'+svg(item.icon)+"</button>"}).join("");var linkBtn=flyout.querySelectorAll(".kok-share-item")[3],linkIcon=linkBtn.querySelector("svg");wrap.addEventListener("mouseenter",function(){wrap.classList.add("kok-open")}),wrap.addEventListener("mouseleave",function(){wrap.classList.remove("kok-open")}),wrap.addEventListener("touchstart",function(){wrap.classList.toggle("kok-open")},{passive:!0}),Array.prototype.forEach.call(flyout.querySelectorAll(".kok-share-item"),function(btn){btn.addEventListener("click",function(){btn.classList.add("kok-active"),setTimeout(function(){btn.classList.remove("kok-active")},300);var i=parseInt(btn.getAttribute("data-i"),10);i===3&&(linkIcon.innerHTML=ICON_CHECK,setTimeout(function(){linkIcon.innerHTML=ICON_LINK},1200))})})}buildShare("kok-share-1","kok-flyout-1")})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

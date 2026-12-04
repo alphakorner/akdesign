@@ -1,0 +1,30 @@
+# AK DESIGN — COMPOSANT Stats with Segmented Progress — PARTIE 3/3 (suite directe de comp-alphakorner-blocks-stats-13-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+d-item .val{color:var(--muted-foreground);font-size:13px;font-variant-numeric:tabular-nums}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<div>
+<h1>Stats with Segmented Progress</h1>
+<p>Barre de progression segmentée par catégorie, avec légende couleur et totaux — port HTML/CSS/JS autonome, sans dépendance.</p>
+</div>
+<button class="reui-theme-btn" id="themeBtn" type="button">Thème</button>
+</div>
+<div class="reui-section">
+<h2>Espace de stockage utilisé</h2>
+<p class="reui-section-desc">Chaque segment représente la part d'un type de fichier dans l'espace total.</p>
+<div class="reui-panel">
+<div class="blk-wrap">
+<p class="blk-summary">Stockage utilisé <b id="blkUsed">8 300 Mo</b> sur 15 Go</p>
+<div class="blk-track" id="blkTrack"></div>
+<div class="blk-legend" id="blkLegend"></div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var root=document.documentElement,themeBtn=document.getElementById("themeBtn");try{var saved=localStorage.getItem("blk-theme");saved&&root.setAttribute("data-theme",saved)}catch{}themeBtn.addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current?current==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("blk-theme",next)}catch{}});var total=15*1e3,used=8300,free=total-used,segments=[{label:"Documents",value:2400,color:"#3b82f6"},{label:"Photos",value:1800,color:"#10b981"},{label:"Vid\xE9os",value:3200,color:"#f59e0b"},{label:"Musique",value:900,color:"#a855f7"}],track=document.getElementById("blkTrack"),reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;track.innerHTML=segments.map(function(seg,i){var pct=(seg.value/total*100).toFixed(3);return'<div class="blk-seg" id="seg-'+i+'" style="background:'+seg.color+'" data-pct="'+pct+'"></div>'}).join(""),segments.forEach(function(seg,i){var el=document.getElementById("seg-"+i),pct=el.getAttribute("data-pct");if(reduceMotion){el.style.width=pct+"%";return}setTimeout(function(){el.style.width=pct+"%"},80+i*80)});var legend=document.getElementById("blkLegend"),html=segments.map(function(seg){return'<div class="blk-legend-item"><span class="sw" style="background:'+seg.color+'"></span><span class="lbl">'+seg.label+'</span><span class="val">'+Math.round(seg.value)+" Mo</span></div>"}).join("");html+='<div class="blk-legend-item"><span class="sw" style="background:var(--muted);border:1px solid var(--border)"></span><span class="lbl">Libre</span><span class="val">'+Math.round(free)+" Mo</span></div>",legend.innerHTML=html})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

@@ -1,0 +1,46 @@
+# AK DESIGN — COMPOSANT Bandeau défilant en boucle — PARTIE 3/3 (suite directe de comp-alphakorner-kibo-marquee-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<p>Port HTML/CSS/JS autonome de <code>marquee/index.tsx</code> — bandeau défilant en boucle infinie via <code>@keyframes</code>, pause au survol, dégradés de bord, variante verticale.</p>
+</div>
+<div class="reui-section">
+<h2>Logos partenaires (pause au survol)</h2>
+<div class="reui-panel">
+<div class="kib-marquee">
+<div class="kib-marquee-fade kib-left"></div>
+<div class="kib-marquee-fade kib-right"></div>
+<div class="kib-marquee-track kib-h kib-pausable" id="track-logos"></div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Texte défilant (vitesse rapide, sens inversé)</h2>
+<div class="reui-panel" style="background:var(--secondary);">
+<div class="kib-marquee">
+<div class="kib-marquee-track kib-h kib-fast kib-pausable" id="track-text" style="animation-direction:reverse;"></div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Défilement lent avec dégradés</h2>
+<div class="reui-panel">
+<div class="kib-marquee">
+<div class="kib-marquee-fade kib-left"></div>
+<div class="kib-marquee-fade kib-right"></div>
+<div class="kib-marquee-track kib-h kib-slow kib-pausable" id="track-slow"></div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Variante verticale</h2>
+<div class="reui-panel" style="max-width:280px;">
+<div class="kib-marquee-vwrap">
+<div class="kib-marquee-vtrack" id="track-vertical"></div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var STAR='<svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>';function fillHorizontal(id,items,renderFn){var track=document.getElementById(id),html="";items.concat(items).forEach(function(it){html+=renderFn(it)}),track.innerHTML=html}var logos=["Alpha OS","Alpha Korner","Groupe Alpha Nex","Strass&Go","AURA","ZYRA Protocol","Cin\xE9Go","Volt&Go"];fillHorizontal("track-logos",logos,function(name){return'<div class="kib-marquee-item"><span class="kib-marquee-logo">'+STAR+name+"</span></div>"});var words=["D\xE9veloppement web","\u2022","Applications SaaS","\u2022","Plateformes IA","\u2022","Strasbourg","\u2022"];fillHorizontal("track-text",words,function(w){return'<div class="kib-marquee-item" style="font-weight:700;font-size:20px;">'+w+"</div>"});var brands=["React","Supabase","Cloudflare","Tailwind","Vite","Gemini AI","GitHub Pages"];fillHorizontal("track-slow",brands,function(b){return'<div class="kib-marquee-item"><span class="kib-marquee-logo">'+b+"</span></div>"});var vitems=["Nouvelle commande #245","Paiement re\xE7u \u2014 49\u20AC","Client fid\xE9lit\xE9 +10 pts","Avis 5 \xE9toiles re\xE7u","Nouvelle commande #246","Stock faible : brioche"],vtrack=document.getElementById("track-vertical"),vhtml="";vitems.concat(vitems).forEach(function(t){vhtml+='<div class="kib-marquee-vitem">'+t+"</div>"}),vtrack.innerHTML=vhtml})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

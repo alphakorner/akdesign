@@ -1,0 +1,27 @@
+# AK DESIGN — COMPOSANT Navbar à morphing liquide — PARTIE 2/3 (suite directe de comp-alphakorner-kokonut-morphic-navbar.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-morphic-navbar-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<title>Morphic Navbar — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:60px 20px;display:flex;justify-content:center}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kok-nav{position:relative;display:inline-flex;padding:5px;border-radius:16px;border:1px solid var(--border);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(10px)}.kok-nav-pill{position:absolute;top:5px;left:5px;height:calc(100% - 10px);border-radius:12px;background:var(--foreground);transition:transform .45s cubic-bezier(.65,0,.35,1),width .45s cubic-bezier(.65,0,.35,1);z-index:1}.kok-nav-item{position:relative;z-index:2;padding:9px 20px;border-radius:12px;border:0;background:transparent;font-family:var(--font);font-weight:600;font-size:13.5px;color:var(--muted-foreground);cursor:pointer;transition:color .3s;white-space:nowrap}.kok-nav-item.kok-active{color:var(--background)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Morphic Navbar</h1>
+<p>Port HTML/CSS/JS autonome de <code>morphic-navbar.tsx</code> — barre de navigation dont l'indicateur actif (fond arrondi) glisse en fondu liquide d'un item à l'autre au clic, en calculant sa position/largeur réelles.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<p class="reui-section-desc">Cliquez sur un item : l'indicateur sombre se déplace et s'adapte à la largeur du libellé avec une transition fluide façon "liquid".</p>
+<div class="reui-panel">
+<nav class="kok-nav" id="kok-nav">
+<div class="kok-nav-pill" id="kok-nav-pill"></div>
+<button class="kok-nav-item kok-active" data-path="/" type="button">accueil</button>
+<button class="kok-nav-item" data-path="/works" type="button">réalisations</button>
+<button class="kok-nav-item" data-path="/blog" type="button">blog</button>
+<button class="kok-nav-item" data-path="/about" type="button">à propos</button>
+</nav>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kokonut-morphic-navbar-p3.txt

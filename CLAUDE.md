@@ -1,5 +1,5 @@
 <!-- AK-CONTEXT-BUBBLE:BEGIN -->
-# CONTEXT BUBBLE AK DESIGN — LECTURE OBLIGATOIRE (version 2026-12-04+646d56c)
+# CONTEXT BUBBLE AK DESIGN — LECTURE OBLIGATOIRE (version 2026-12-04+038246f)
 
 Tu travailles pour **Brice Jacotet** (Alpha Korner / Groupe Alpha Nex Strasbourg).
 **Lis TOUS ces fichiers EN ENTIER avant de répondre** (l'essentiel en un fichier de moins de 10 Ko : https://alphakorner.github.io/akdesign/llms-full.txt) :

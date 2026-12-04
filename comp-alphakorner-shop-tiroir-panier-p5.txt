@@ -1,0 +1,21 @@
+# AK DESIGN — COMPOSANT Tiroir panier — PARTIE 5/5 (suite directe de comp-alphakorner-shop-tiroir-panier-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="ak-cart__qty"><button type="button" data-d="-1" aria-label="Retirer un"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 12h12"/></svg></button><output aria-live="polite">1</output><button type="button" data-d="1" aria-label="Ajouter un"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></button></div></div>
+<div class="ak-cart__side"><span class="ak-cart__price" data-line>61,00 €</span><button class="ak-cart__rm" type="button">Supprimer</button></div>
+</li>
+<li class="ak-cart__empty">Votre panier est vide pour le moment.</li>
+</ul>
+<div class="ak-cart__foot">
+<div class="ak-cart__row"><span>Sous-total</span><span data-sub>147,00 €</span></div>
+<div class="ak-cart__row"><span>Livraison</span><span data-ship-cost>4,90 €</span></div>
+<div class="ak-cart__row ak-cart__row--total"><span>Total<small>TVA incluse</small></span><span data-total>151,90 €</span></div>
+<button class="ak-cart__cta" type="button">Passer commande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="ak-cart__secure">Paiement sécurisé · Retours gratuits sous 30 jours</p>
+</div>
+</aside>
+</div><script>(function(){var root=document.querySelector(".ak-cart"),drawer=root.querySelector(".ak-cart__drawer"),opener=root.querySelector(".ak-cart-open"),FREE=150,SHIP=4.9,eur=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"});function setOpen(o){root.classList.toggle("is-open",o),opener.setAttribute("aria-expanded",String(o)),o?drawer.querySelector(".ak-cart__x").focus({preventScroll:!0}):opener.focus({preventScroll:!0})}function recalc(){var items=root.querySelectorAll(".ak-cart__item"),sub=0,n=0;items.forEach(function(li){var q=+li.querySelector("output").value;sub+=q*li.dataset.price,n+=q,li.querySelector("[data-line]").textContent=eur.format(q*li.dataset.price),li.querySelector('[data-d="-1"]').disabled=q<=1});var ship=sub>=FREE||!sub?0:SHIP;root.querySelector("[data-sub]").textContent=eur.format(sub),root.querySelector("[data-ship-cost]").textContent=ship?eur.format(ship):"Offerte",root.querySelector("[data-total]").textContent=eur.format(sub+ship),root.querySelector("[data-ship]").innerHTML=sub>=FREE?"<b>Livraison offerte</b> d\xE9bloqu\xE9e \u2713":"Plus que <b>"+eur.format(FREE-sub)+"</b> pour la livraison offerte",root.style.setProperty("--ak-cart-p",Math.min(100,sub/FREE*100)+"%");var c=root.querySelector("[data-count]");c.textContent=n,c.classList.remove("ak-cart__bump"),c.offsetWidth,c.classList.add("ak-cart__bump"),root.querySelector("[data-count-t]").textContent="("+n+")",root.classList.toggle("is-empty",!items.length),root.querySelector(".ak-cart__cta").disabled=!items.length}root.addEventListener("click",function(e){var t=e.target;if(t.closest("[data-close]"))return setOpen(!1);if(t.closest(".ak-cart-open"))return setOpen(!root.classList.contains("is-open"));var d=t.closest("[data-d]");if(d){var o=d.parentNode.querySelector("output");return o.value=Math.max(1,Math.min(9,+o.value+ +d.dataset.d)),recalc()}var rm=t.closest(".ak-cart__rm");if(rm){var li=rm.closest(".ak-cart__item");li.classList.add("is-out"),setTimeout(function(){li.remove(),recalc()},380)}}),document.addEventListener("keydown",function(e){e.key==="Escape"&&root.classList.contains("is-open")&&setOpen(!1)}),recalc(),requestAnimationFrame(function(){drawer.classList.add("is-ready")})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

@@ -1,0 +1,27 @@
+# AK DESIGN — COMPOSANT Image à distorsion fluide — PARTIE 3/4 (suite directe de comp-alphakorner-spaceui-fluid-distortion-image-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-fluid-distortion-image-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<p class="reui-section-desc">Déplacez le curseur sur l'image : chaque mouvement injecte une impulsion dans une grille de déplacement qui se relâche progressivement, provoquant un effet de fluide.</p>
+<div class="reui-controls">
+<div class="reui-control"><label>Intensité</label><input type="range" id="ctl-intensity" min="4" max="40" value="16"></div>
+<div class="reui-control"><label>Rayon</label><input type="range" id="ctl-radius" min="2" max="10" value="5"></div>
+<div class="reui-control"><label>Relaxation</label><input type="range" id="ctl-relax" min="80" max="98" value="92"></div>
+</div>
+<div class="reui-panel" style="padding:0;overflow:hidden;">
+<div class="su-fdi" id="fdi-root">
+<canvas id="fdi-canvas"></canvas>
+<div class="su-fdi-hint">Survolez ou glissez le doigt</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Comment ça marche</h2>
+<div class="reui-grid-3">
+<div class="reui-panel"><div class="reui-mini-label">Grille de déplacement</div>Une grille basse résolution stocke un vecteur (dx, dy) par cellule, qui décroît à chaque image (relaxation).</div>
+<div class="reui-panel"><div class="reui-mini-label">Impulsion locale</div>Le déplacement du curseur ajoute une force aux cellules proches, proportionnelle à la vitesse et inversement à la distance.</div>
+<div class="reui-panel"><div class="reui-mini-label">Rendu par tuiles</div>L'image source est redessinée tuile par tuile, chaque tuile étant décalée selon le vecteur de sa cellule — simulant une surface liquide.</div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-fluid-distortion-image-p4.txt

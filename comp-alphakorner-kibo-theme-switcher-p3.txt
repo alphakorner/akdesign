@@ -1,0 +1,48 @@
+# AK DESIGN — COMPOSANT Sélecteur de thème — PARTIE 3/3 (suite directe de comp-alphakorner-kibo-theme-switcher-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<p class="reui-section-desc">Cliquez une icône : toute la page bascule entre les jeux de variables clair/sombre définis dans <code>:root</code>. Le choix est mémorisé pour votre prochaine visite de cette page.</p>
+<div class="reui-panel">
+<div class="kib-demo-topbar">
+<div>
+<strong>Alpha Korner — Bibliothèque</strong>
+<div style="color:var(--muted-foreground);font-size:12px;">Thème actif : <span id="theme-label">système</span></div>
+</div>
+<div class="kib-tswitch" id="theme-switcher" role="radiogroup" aria-label="Choix du thème">
+<div class="kib-thumb" id="ts-thumb"></div>
+<button type="button" data-theme-choice="system" aria-label="Thème système" title="Système">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+</button>
+<button type="button" data-theme-choice="light" aria-label="Thème clair" title="Clair">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+</button>
+<button type="button" data-theme-choice="dark" aria-label="Thème sombre" title="Sombre">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+</div>
+</div>
+<p style="margin:0;color:var(--muted-foreground);font-size:12.5px;">« Système » suit la préférence <code>prefers-color-scheme</code> de votre navigateur/OS ; « Clair » et « Sombre » forcent l'un ou l'autre quel que soit ce réglage.</p>
+</div>
+</div>
+<div class="reui-section">
+<h2>Utilisation dans une interface</h2>
+<div class="reui-grid-3">
+<div class="kib-demo-card">
+<h3>Barre supérieure</h3>
+<p>Placé à droite d'une barre de navigation, à côté de l'avatar utilisateur.</p>
+</div>
+<div class="kib-demo-card">
+<h3>Paramètres</h3>
+<p>Dans une page de préférences, avec un libellé « Apparence » à gauche.</p>
+</div>
+<div class="kib-demo-card">
+<h3>Pied de page</h3>
+<p>Discret, en fin de page, près des liens légaux.</p>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var STORAGE_KEY="akdesign-theme-switcher-demo",root=document.documentElement,switcherEl=document.getElementById("theme-switcher"),thumb=document.getElementById("ts-thumb"),label=document.getElementById("theme-label"),buttons=Array.prototype.slice.call(switcherEl.querySelectorAll("button")),order=["system","light","dark"],labels={system:"syst\xE8me",light:"clair",dark:"sombre"};function apply(theme){theme==="system"?root.removeAttribute("data-theme"):root.setAttribute("data-theme",theme),buttons.forEach(function(b){b.classList.toggle("kib-active",b.getAttribute("data-theme-choice")===theme)});var idx=order.indexOf(theme);thumb.style.transform="translateX("+idx*30+"px)",label.textContent=labels[theme];try{localStorage.setItem(STORAGE_KEY,theme)}catch{}}buttons.forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-theme-choice"))})});var initial="system";try{var saved=localStorage.getItem(STORAGE_KEY);saved&&order.indexOf(saved)>-1&&(initial=saved)}catch{}apply(initial)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

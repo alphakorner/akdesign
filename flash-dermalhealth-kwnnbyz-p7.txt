@@ -1,0 +1,141 @@
+# AK DESIGN — SITE FLASH Landing page: GSAP Carousel / gallery — PARTIE 7/9 (suite directe de flash-dermalhealth-kwnnbyz-p6.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-dermalhealth-kwnnbyz-p8.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+      <div class="num" data-count="14"><span>0</span><small>yrs</small></div>
+      <div class="lbl">Combined craft</div>
+    </div>
+    <div class="stat-block">
+      <div class="num" data-count="9"><span>0</span><small>.4</small></div>
+      <div class="lbl">Avg NPS</div>
+    </div>
+  </div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// ============================================================
+// INITIAL STATES + APPLY DATA-ROT
+// ============================================================
+gsap.set("#nav", { opacity: 0, y: -20 });
+gsap.set(".small-team .word > span", { y: "105%" });
+gsap.set(".big-results .letter", { y: 80, opacity: 0 });
+gsap.set("#subline", { opacity: 0, y: 20 });
+gsap.set(".t-card", { opacity: 0 });
+gsap.set(".stats-inner", { opacity: 0 });
+
+// Apply each card's natural rotation as the rest-state, but start them off-screen above + rotated
+document.querySelectorAll(".card").forEach(card => {
+  const rot = parseFloat(card.dataset.rot) || 0;
+  card.dataset.restRot = rot;
+  gsap.set(card, { y: -800, rotation: rot + 25, opacity: 0, scale: 0.7 });
+});
+
+// ============================================================
+// INTRO TIMELINE
+// ============================================================
+const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+intro.
+to("#nav", { opacity: 1, y: 0, duration: 0.8 }, 0.1).
+to(
+".small-team .word > span",
+{
+  y: "0%",
+  duration: 0.9,
+  stagger: 0.08,
+  ease: "power3.out" },
+
+0.3).
+
+to(
+".big-results .letter",
+{
+  y: 0,
+  opacity: 1,
+  duration: 0.9,
+  stagger: 0.05,
+  ease: "back.out(1.6)" },
+
+0.55).
+
+to(
+".card",
+{
+  y: 0,
+  opacity: 1,
+  scale: 1,
+  rotation: (i, el) => parseFloat(el.dataset.restRot) || 0,
+  duration: 1.1,
+  stagger: { each: 0.08, from: "center" },
+  ease: "back.out(1.4)" },
+
+0.8).
+
+to("#subline", { opacity: 1, y: 0, duration: 0.8 }, 1.6);
+
+// ============================================================
+// CONTINUOUS FLOAT ON CARDS
+// ============================================================
+document.querySelectorAll(".card").forEach((card, i) => {
+  const rot = parseFloat(card.dataset.restRot) || 0;
+  gsap.to(card, {
+    y: `+=${8 + i % 3 * 5}`,
+    rotation: rot + (i % 2 === 0 ? 1.5 : -1.5),
+    duration: 3 + i % 4 * 0.5,
+    delay: 1.8 + i * 0.1,
+    ease: "sine.inOut",
+    yoyo: true,
+    repeat: -1 });
+
+});
+
+// ============================================================
+// MOUSE PARALLAX ON CARDS
+// ============================================================
+const hero = document.querySelector(".hero");
+let mx = 0,
+my = 0,
+tx = 0,
+ty = 0;
+hero.addEventListener("mousemove", e => {
+  const r = hero.getBoundingClientRect();
+  mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+  my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+});
+hero.addEventListener("mouseleave", () => {
+  mx = 0;
+  my = 0;
+});
+
+function parallax() {
+  tx += (mx - tx) * 0.05;
+  ty += (my - ty) * 0.05;
+  document.querySelectorAll(".card").forEach(card => {
+    const d = parseFloat(card.dataset.depth) || 8;
+    card.style.translate = `${tx * d}px ${ty * d * 0.5}px`;
+  });
+  requestAnimationFrame(parallax);
+}
+parallax();
+
+// ============================================================
+// CARD HOVER 3D LIFT
+// ============================================================
+document.querySelectorAll(".card").forEach(card => {
+  const restRot = parseFloat(card.dataset.restRot) || 0;
+  card.addEventListener("mousemove", e => {
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    gsap.to(card, {
+      rotateX: -py * 16,
+      rotateY: px * 16,
+      scale: 1.12,
+      zIndex: 20,
+      duration: 0.4,
+      ease: "power2.out",
+      transformPerspective: 700,
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-dermalhealth-kwnnbyz-p8.txt

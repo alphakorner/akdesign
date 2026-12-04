@@ -1,0 +1,41 @@
+# AK DESIGN — COMPOSANT Lecteur par étapes — PARTIE 3/5 (suite directe de comp-alphakorner-rareui-step-player-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-step-player-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+sition:relative;flex-shrink:0;border-radius:999px;background:#868593;transition:width .42s cubic-bezier(.22,1,.36,1)}.rui-sp-step[data-state=past]{background:#3c3c43}:root[data-theme=dark] .rui-sp-step[data-state=past]{background:#ebebf5}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rui-sp-step[data-state=past]{background:#ebebf5}}.rui-sp-fill{position:absolute;inset-block:0;left:0;background:#3c3c43;border-radius:999px}:root[data-theme=dark] .rui-sp-fill{background:#ebebf5}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rui-sp-fill{background:#ebebf5}}.rui-sp-hit{position:absolute;inset-inline:0;cursor:pointer;touch-action:manipulation;background:transparent;border:none;padding:0}.rui-sp-btnrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.rui-sp-btn{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:8px;padding:8px 14px;font-size:13px;font-family:var(--font);cursor:pointer}.rui-sp-btn:hover{background:var(--muted)}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Step Player</h1>
+<p>Port HTML/CSS/JS autonome de <code>step-player.tsx</code> — barre de progression par étapes façon Stories iOS : lecture automatique avec un bouton play/pause/replay, l'étape active s'étire en barre de remplissage qui se vide en temps réel, navigation directe au clic quand <code>seekable</code> est activé.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur en direct</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Étapes</label>
+<select id="sp-steps"><option value="3">3</option><option value="4" selected>4</option><option value="6">6</option></select>
+</div>
+<div class="reui-control"><label>Contrôle</label>
+<select id="sp-control-pos"><option value="left">Gauche</option><option value="right" selected>Droite</option></select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="sp-seekable" checked> Cliquable (seekable)</label>
+<label class="reui-control chk"><input type="checkbox" id="sp-loop"> Boucle</label>
+</div>
+<div class="reui-panel">
+<div id="sp-live"></div>
+<div class="rui-sp-btnrow">
+<button class="rui-sp-btn" id="sp-rebuild">Recréer le lecteur</button>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage : Stories</h2>
+<div class="reui-panel" style="max-width:340px;">
+<div id="sp-stories" style="margin-bottom:10px;"></div>
+<div style="height:180px;border-radius:14px;background:linear-gradient(135deg,#FF5F2E,#7C3AED);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;">Contenu de la story</div>
+</div>
+</div>
+<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://rareui.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Rare UI</a></p>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-step-player-p4.txt

@@ -1,29 +1,52 @@
-# AK DESIGN — COMPOSANT Label de formulaire — PARTIE 3/3 (suite directe de comp-alphakorner-reui-label-p2.txt)
+# AK DESIGN — COMPOSANT Label de formulaire — PARTIE 3/7 (suite directe de comp-alphakorner-reui-label-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-label-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-<label class="cn-label" for="l-status" style="gap:6px;">État du serveur <span class="reui-ping"><span class="dot-ping"></span><span class="dot-solid"></span></span></label>
-<input class="cn-input" id="l-status" value="En ligne" disabled>
+.reui-badge{display:inline-flex;align-items:center;border-radius:999px;font-size:10.5px;font-weight:600;padding:1px 8px;background:var(--success-light);color:var(--success-light-fg)}.reui-icon-btn{border:none;background:transparent;cursor:pointer;display:inline-flex;align-items:center;padding:2px;color:var(--muted-foreground);border-radius:4px}.reui-icon-btn:hover{background:var(--accent);color:var(--foreground)}.reui-tooltip-wrap{position:relative;display:inline-flex}.reui-tooltip-bubble{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%);background:var(--foreground);color:var(--background);padding:6px 10px;border-radius:8px;font-size:11.5px;white-space:nowrap;display:none;max-width:220px;white-space:normal;text-align:center}.reui-tooltip-wrap:hover .reui-tooltip-bubble,.reui-tooltip-wrap:focus-within .reui-tooltip-bubble{display:block}.reui-ping{position:relative;display:inline-flex;width:8px;height:8px}.reui-ping .dot-ping{position:absolute;inset:0;border-radius:999px;background:#4ade80;opacity:.75;animation:reui-ping 1.6s cubic-bezier(0,0,.2,1) infinite}.reui-ping .dot-solid{position:relative;width:8px;height:8px;border-radius:999px;background:#22c55e}@keyframes reui-ping{75%,to{transform:scale(2.2);opacity:0}}@media(prefers-reduced-motion:reduce){.reui-ping .dot-ping{animation:none;opacity:.4}*{transition:none!important}}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:40px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Label</h1>
+<p>Étiquette de champ de formulaire — port HTML/CSS/JS autonome de <code>registry/bases/base/ui/label.tsx</code>, illustré via ses compositions notables avec <code>Field</code>.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur d'états de champ</h2>
+<p class="reui-section-desc">Le composant Label lui-même n'a pas de variantes CVA ; les états visibles viennent du champ associé.</p>
+<div class="reui-controls">
+<div class="reui-control">
+<label>État du champ</label>
+<select id="ctl-state">
+<option value="default">default</option>
+<option value="disabled">disabled</option>
+<option value="required">required (*)</option>
+<option value="optional">optional</option>
+<option value="error">error</option>
+</select>
+</div>
+<div class="reui-control">
+<label>Contrôle</label>
+<select id="ctl-control">
+<option value="input">input</option>
+<option value="textarea">textarea</option>
+<option value="checkbox">checkbox (horizontal)</option>
+</select>
 </div>
 </div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Ping</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div id="live-field" style="width:100%;max-width:280px;"></div>
 </div>
 </div>
-</div><script>(function(){"use strict";function svg(path){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+"</svg>"}var ICONS={info:svg('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'),pencil:svg('<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>'),check:svg('<path d="M20 6 9 17l-5-5"/>')};document.querySelectorAll("[data-icon]").forEach(function(el){el.innerHTML=ICONS[el.getAttribute("data-icon")]||""});var stateSel=document.getElementById("ctl-state"),controlSel=document.getElementById("ctl-control"),liveField=document.getElementById("live-field");function renderLive(){var state=stateSel.value,control=controlSel.value,labelExtra="",disabled=state==="disabled",invalid=state==="error",reqMark=state==="required"?' <span style="color:var(--destructive);">*</span>':"",optMark=state==="optional"?' <span style="color:var(--muted-foreground);font-weight:400;">(optionnel)</span>':"",controlHtml="";control==="checkbox"?controlHtml='<input type="checkbox" class="cn-checkbox" id="live-input" '+(disabled?"disabled":"")+">":control==="textarea"?controlHtml='<textarea class="cn-input cn-textarea" id="live-input" placeholder="Texte\u2026" '+(disabled?"disabled":"")+(invalid?' aria-invalid="true"':"")+"></textarea>":controlHtml='<input class="cn-input" id="live-input" placeholder="Valeur\u2026" '+(disabled?"disabled":"")+(invalid?' aria-invalid="true"':"")+">";var errorHtml=invalid?'<p class="cn-field-error">Ce champ contient une erreur de validation</p>':"";control==="checkbox"?liveField.innerHTML='<div class="cn-field" data-orientation="horizontal" '+(disabled?'data-disabled="true"':"")+">"+controlHtml+'<label class="cn-label" for="live-input">Libell\xE9 du champ'+reqMark+optMark+"</label></div>":liveField.innerHTML='<div class="cn-field" '+(disabled?'data-disabled="true"':"")+(invalid?' data-invalid="true"':"")+'><label class="cn-label" for="live-input">Libell\xE9 du champ'+reqMark+optMark+"</label>"+controlHtml+errorHtml+"</div>"}stateSel.addEventListener("change",renderLive),controlSel.addEventListener("change",renderLive),renderLive();var bioInput=document.getElementById("l-count"),bioCount=document.getElementById("bio-count");bioInput.addEventListener("input",function(){bioCount.textContent=bioInput.value.length+"/200"});var editToggle=document.getElementById("edit-toggle"),editDisplay=document.getElementById("edit-display"),editInput=document.getElementById("l-edit"),editing=!1;editToggle.addEventListener("click",function(){editing=!editing,editToggle.innerHTML=editing?ICONS.check:ICONS.pencil,editing?(editDisplay.style.display="none",editInput.style.display="block",editInput.focus()):(editDisplay.textContent=editInput.value,editDisplay.style.display="block",editInput.style.display="none")});var VARIANT_WIRING_JS='(function(){"use strict";function svg(p){return "<svg viewBox=\\"0 0 24 24\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2\\" stroke-linecap=\\"round\\" stroke-linejoin=\\"round\\">"+p+"</svg>";}var ICONS={info:svg("<circle cx=\\"12\\" cy=\\"12\\" r=\\"10\\"/><path d=\\"M12 16v-4M12 8h.01\\"/>"),pencil:svg("<path d=\\"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z\\"/>"),check:svg("<path d=\\"M20 6 9 17l-5-5\\"/>")};document.querySelectorAll("[data-icon]").forEach(function(el){el.innerHTML=ICONS[el.getAttribute("data-icon")]||"";});var bioInput=document.getElementById("l-count"),bioCount=document.getElementById("bio-count");if(bioInput&&bioCount){bioInput.addEventListener("input",function(){bioCount.textContent=bioInput.value.length+"/200";});}var editToggle=document.getElementById("edit-toggle"),editDisplay=document.getElementById("edit-display"),editInput=document.getElementById("l-edit");if(editToggle&&editDisplay&&editInput){var editing=false;editToggle.addEventListener("click",function(){editing=!editing;editToggle.innerHTML=editing?ICONS.check:ICONS.pencil;if(editing){editDisplay.style.display="none";editInput.style.display="block";editInput.focus();}else{editDisplay.textContent=editInput.value;editDisplay.style.display="block";editInput.style.display="none";}});}})();';function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-<script>`+VARIANT_WIRING_JS+`<\/script>
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<div class="reui-section">
+<h2>Cas d'usage notables (composés depuis les demos)</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Champ simple">
+<div class="reui-variant-demo">
+<div class="cn-field">
+<label class="cn-label" for="l-basic">Nom d'utilisateur</label>
+<input class="cn-input" id="l-basic" placeholder="Entrez votre nom…">
+</div>
+</div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-label-p4.txt

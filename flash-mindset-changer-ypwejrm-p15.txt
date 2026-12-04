@@ -1,52 +1,69 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 15/15 (suite directe de flash-mindset-changer-ypwejrm-p14.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 15/34 (suite directe de flash-mindset-changer-ypwejrm-p14.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p16.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-            const handleUpdateQuantity = (productId, quantity) => setCart(prev => quantity <= 0 ? prev.filter(i => i.product.id !== productId) : prev.map(i => i.product.id === productId ? { ...i, quantity } : i));
-            const handleRemoveItem = (productId) => setCart(prev => prev.filter(i => i.product.id !== productId));
-            const handleToggleWishlist = (product) => setWishlist(prev => { const exist = prev.some(i => i.id === product.id); if (exist) { showToast(`${product.name} removed from wishlist!`); return prev.filter(i => i.id !== product.id); } else { showToast(`${product.name} added to wishlist!`); return [...prev, product]; } });
+                        swipeBtn.style.transition = 'transform 0.3s ease';
+                        swipeBtn.style.transform = `translateX(${maxX}px)`;
+                        button.style.setProperty("--swiped", "1");
+                        setSwiped(true);
+                        onClick();
+                        setTimeout(() => {
+                            setSwiped(false);
+                            button.style.setProperty("--swiped", "0");
+                            button.style.setProperty("--swiped-blur", "0");
+                            swipeBtn.style.transform = `translateX(0)`;
+                            swipeBtn.style.transition = ''; 
+                        }, 3000);
+                    } else {
+                        swipeBtn.style.transition = 'transform 0.3s ease';
+                        swipeBtn.style.transform = `translateX(0)`;
+                        button.style.setProperty("--swiped-blur", "0");
+                        setTimeout(() => { if (swipeBtnRef.current) swipeBtnRef.current.style.transition = ''; }, 300);
+                    }
+                };
+                window.addEventListener('mousemove', handleMouseMove);
+                window.addEventListener('mouseup', handleUp);
+                window.addEventListener('touchmove', handleTouchMove);
+                window.addEventListener('touchend', handleUp);
+                return () => {
+                    window.removeEventListener('mousemove', handleMouseMove);
+                    window.removeEventListener('mouseup', handleUp);
+                    window.removeEventListener('touchmove', handleTouchMove);
+                    window.removeEventListener('touchend', handleUp);
+                };
+            }, [isDragging, onClick]);
 
-
-            const renderPage = () => {
-                const BackButton = () => (navigationHistory.length > 0 && <button onClick={handleBack} className="mb-8 flex items-center text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white" aria-label="Go back"><ArrowLeftIcon c="w-4 h-4 mr-2" />Back</button>);
-                let content;
-                switch (currentPage) {
-                    case 'product': content = selectedProduct && <ProductDetail product={selectedProduct} onAddToCart={handleAddToCart} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} onProductSelect={handleProductSelect} onPlaceOrder={handlePlaceOrder} />; break;
-                    case 'shop': content = <ShopPage products={products} onProductSelect={handleProductSelect} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} />; break;
-                    case 'about': content = <AboutPage seedDatabase={seedDatabase} />; break;
-                    case 'contact': content = <ContactPage />; break;
-                    case 'cart': content = <CartPage cartItems={cart} onUpdateQuantity={handleUpdateQuantity} onRemoveItem={handleRemoveItem} onNavigate={handleNavigate} onPlaceOrder={handlePlaceOrder} />; break;
-                    case 'wishlist': content = <WishlistPage wishlist={wishlist} onToggleWishlist={handleToggleWishlist} onProductSelect={handleProductSelect} />; break;
-                    case 'account': content = (deviceInfo && user) ? <AccountPage onNavigate={handleNavigate} user={user} onUpdateUser={updateUserProfile} showToast={showToast} deviceInfo={deviceInfo} onDeleteAccount={handleDeleteAccount} /> : <LoginPage onLogin={handleAuthAction} onNavigate={handleNavigate} errorMsg={authError} />; break;
-                    case 'orders': content = (deviceInfo && user) ? <AccountPage onNavigate={handleNavigate} user={user} onUpdateUser={updateUserProfile} showToast={showToast} deviceInfo={deviceInfo} onDeleteAccount={handleDeleteAccount} initialTab="orders" /> : <LoginPage onLogin={handleAuthAction} onNavigate={handleNavigate} errorMsg={authError} />; break;
-                    case 'search': content = <SearchPage products={products} onProductSelect={handleProductSelect} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} />; break;
-                    case 'login': content = <LoginPage onLogin={handleAuthAction} onNavigate={handleNavigate} errorMsg={authError} />; break;
-                    case 'home': default: content = <HomePage products={products} onProductSelect={handleProductSelect} onNavigate={handleNavigate} onToggleWishlist={handleToggleWishlist} wishlist={wishlist} />; break;
-                }
-                const showContainer = currentPage !== 'account' && currentPage !== 'login' && currentPage !== 'orders' && currentPage !== 'home';
-                return (
-                    <>
-                        <Header onNavigate={handleNavigate} cartItemsCount={cart.reduce((sum, item) => sum + item.quantity, 0)} user={user} onSignOut={handleSignOut} toggleTheme={toggleTheme} isDarkMode={theme === 'dark'} />
-                        {currentPage !== 'home' && showContainer && <div className="max-w-screen-xl mx-auto px-4 pt-8"><BackButton /></div>}
-                        {content}
-                    </>
-                );
+            const handleDown = (clientX) => {
+                if (swiped) return;
+                setIsDragging(true);
+                dragStartX.current = clientX;
+                if (swipeBtnRef.current) swipeBtnRef.current.style.transition = 'none';
             };
 
-            if (loading) return <div className="flex justify-center items-center h-screen bg-gray-50 dark:bg-gray-900"><SpinnerIcon c="w-12 h-12" /></div>;
-
             return (
-                <div className="bg-gray-50 dark:bg-gray-950 min-h-screen transition-colors duration-200">
-                    {renderPage()}
-                    {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
-                    {showGoToTop && <button onClick={goToTop} className="fixed bottom-8 right-8 bg-orange-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg" aria-label="Scroll to top"><ChevronUpIcon /></button>}
+                <div className="w-full">
+                    <div className="slide-btn-container">
+                        <button ref={buttonRef} className="slide-btn" data-label={initialLabel} data-success={successLabel}>
+                            <div className="inner">
+                                <span ref={swipeBtnRef} className="knob" onMouseDown={(e) => handleDown(e.clientX)} onTouchStart={(e) => handleDown(e.touches[0].clientX)}>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6L15 12L9 18"></path></svg>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: '-8px' }}><path d="M9 6L15 12L9 18"></path></svg>
+                                </span>
+                            </div>
+                        </button>
+                    </div>
                 </div>
             );
         };
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<React.StrictMode><App /></React.StrictMode>);
-</script>
-</body>
-</html>
-===== FIN DU CODE =====
+        const OrderButton = ({ onClick, disabled }) => {
+            const [animate, setAnimate] = useState(false);
+            const handleClick = () => { if (!animate && !disabled) { setAnimate(true); onClick(); setTimeout(() => { setAnimate(false); }, 10000); } };
+            return (
+                <div className="flex justify-center w-full">
+                    <button className={`order-btn ${animate ? 'animate' : ''}`} onClick={handleClick} disabled={disabled}>
+                        <span className="default">Complete Order</span>
+                        <span className="success">Order Placed <svg viewBox="0 0 12 10"><polyline points="1.5 6 4.5 9 10.5 1"></polyline></svg></span>
+                        <div className="box"></div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p16.txt

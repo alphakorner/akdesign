@@ -1,73 +1,7 @@
-# AK DESIGN — COMPOSANT Éditeur de texte riche — PARTIE 2/4 (suite directe de comp-alphakorner-kibo-editor.txt)
+# AK DESIGN — COMPOSANT Éditeur de texte riche — PARTIE 2/7 (suite directe de comp-alphakorner-kibo-editor.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-editor-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-eight:6px;border-radius:999px;background:var(--primary);animation:kib-ai-pulse 1s ease-in-out infinite}.kib-ai-dot:nth-child(2){animation-delay:.15s}.kib-ai-dot:nth-child(3){animation-delay:.3s}@keyframes kib-ai-pulse{0%,80%,to{opacity:.25}40%{opacity:1}}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Éditeur de texte riche</h1>
-<p>Port HTML/CSS/JS autonome de <code>editor/index.tsx</code> — sous-ensemble fidèle d'un éditeur riche type Notion/Tiptap : barre d'outils fonctionnelle (gras, italique, souligné, barré, titres, listes, citation, bloc de code, lien, alignement), menu « / » de commandes rapides, compteur de mots en direct et bouton « Demander à l'IA » simulé.</p>
-</div>
-<div class="reui-section">
-<h2>Éditeur</h2>
-<p class="reui-section-desc">Sélectionnez du texte puis utilisez la barre d'outils, ou tapez <code>/</code> en début de ligne pour ouvrir le menu de commandes.</p>
-<div class="reui-panel">
-<div class="kib-ed-toolbar" id="ed-toolbar">
-<select class="kib-ed-select" id="ed-block-select" title="Type de bloc">
-<option value="p">Paragraphe</option>
-<option value="h1">Titre 1</option>
-<option value="h2">Titre 2</option>
-<option value="h3">Titre 3</option>
-<option value="blockquote">Citation</option>
-<option value="pre">Bloc de code</option>
-</select>
-<div class="kib-ed-sep"></div>
-<button class="kib-ed-btn" data-cmd="bold" title="Gras (Ctrl+B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 12h8a4 4 0 0 1 0 8H6zM6 4h7a4 4 0 0 1 0 8H6z"/></svg></button>
-<button class="kib-ed-btn" data-cmd="italic" title="Italique (Ctrl+I)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 4h-9M14 20H5M15 4 9 20"/></svg></button>
-<button class="kib-ed-btn" data-cmd="underline" title="Souligné (Ctrl+U)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16"/></svg></button>
-<button class="kib-ed-btn" data-cmd="strikeThrough" title="Barré"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h16M8 6.5a4 3 0 0 1 4-2.5c2.5 0 4 1.2 4 2.7 0 1-.6 1.8-1.6 2.3M7.5 17c.4 1.6 2 2.5 4.2 2.5 2.5 0 4.3-1.1 4.3-3"/></svg></button>
-<div class="kib-ed-sep"></div>
-<button class="kib-ed-btn" data-cmd="insertUnorderedList" title="Liste à puces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/><path d="M9 6h11M9 12h11M9 18h11"/></svg></button>
-<button class="kib-ed-btn" data-cmd="insertOrderedList" title="Liste numérotée"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1v3M4.5 6H5.5M4 14a1 1 0 0 1 2 0c0 .6-.4 1-1 1.4l-1 .9V17h2"/></svg></button>
-<div class="kib-ed-sep"></div>
-<button class="kib-ed-btn" data-cmd="justifyLeft" title="Aligner à gauche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h10M4 18h14"/></svg></button>
-<button class="kib-ed-btn" data-cmd="justifyCenter" title="Centrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M7 12h10M5 18h14"/></svg></button>
-<button class="kib-ed-btn" data-cmd="justifyRight" title="Aligner à droite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M10 12h10M6 18h14"/></svg></button>
-<div class="kib-ed-sep"></div>
-<button class="kib-ed-btn" id="ed-link-btn" title="Insérer un lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg></button>
-<button class="kib-ed-ai-btn" id="ed-ai-btn" type="button">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
-Demander à l'IA
-</button>
-</div>
-<div class="kib-ed-body-wrap">
-<div class="kib-ed-body" id="ed-body" contenteditable="true" data-placeholder="Écrivez quelque chose, ou tapez / pour les commandes…">
-<h1>Bienvenue dans l'éditeur Alpha Korner</h1>
-<p>Ceci est un <strong>éditeur de texte riche</strong> entièrement fonctionnel, construit en <em>JavaScript vanilla</em> — sans React, sans Tiptap, sans dépendance. Sélectionnez ce texte pour voir la barre d'outils réagir.</p>
-<h2>Fonctionnalités</h2>
-<ul>
-<li>Mise en forme : gras, italique, souligné, barré</li>
-<li>Titres, listes, citations, blocs de code</li>
-<li>Liens et alignement de paragraphe</li>
-</ul>
-<blockquote>Tapez « / » en début de ligne pour ouvrir le menu de commandes rapides.</blockquote><pre><code>function alphaKorner() {
-  return "prêt à écrire";
-}</code></pre><p>Bon écriture ✍️</p>
-</div>
-<div class="kib-link-pop" id="ed-link-pop">
-<input type="text" id="ed-link-input" placeholder="https://exemple.com">
-<button id="ed-link-apply">Appliquer</button>
-</div>
-<div class="kib-slash-menu" id="ed-slash-menu"></div>
-<div class="kib-ai-menu" id="ed-ai-menu"></div>
-</div>
-<div class="kib-ed-footer">
-<span id="ed-wordcount">0 mot · 0 caractère</span>
-<span>Alpha Korner · éditeur autonome</span>
-</div>
-</div>
-</div>
-<<<FIN
+<title>Éditeur de texte riche — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1200px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:0;overflow:hidden}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kib-ed-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:8px;border-bottom:1px solid var(--border);background:var(--muted);position:sticky;top:0;z-index:5}.kib-ed-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--foreground);cursor:pointer}.kib-ed-btn svg{width:15px;height:15px}.kib-ed-btn:hover{background:var(--accent)}.kib-ed-btn.kib-active{background:var(--secondary);border-color:var(--border);color:var(--primary)}.kib-ed-sep{width:1px;align-self:stretch;background:var(--border);margin:4px}.kib-ed-select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:7px;padding:5px 6px;font-size:12.5px;font-family:var(--font);height:30px}.kib-ed-ai-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:7px;padding:0 10px;height:30px;font-size:12.5px;font-weight:600;cursor:pointer;margin-left:auto}.kib-ed-ai-btn svg{width:14px;height:14px;color:var(--primary)}.kib-ed-ai-btn:hover{background:var(--accent)}.kib-ed-body-wrap{position:relative}.kib-ed-body{min-height:340px;max-height:560px;overflow-y:auto;padding:26px 30px;font-size:15px;line-height:1.7;outline:none}.kib-ed-body:empty:before,.kib-ed-body .kib-empty-line:empty:before{content:attr(data-placeholder);color:var(--muted-foreground);pointer-events:none}.kib-ed-body h1{font-size:1.7em;font-weight:700;margin:.6em 0 .3em}.kib-ed-body h2{font-size:1.35em;font-weight:700;margin:.6em 0 .3em}.kib-ed-body h3{font-size:1.12em;font-weight:700;margin:.6em 0 .3em}.kib-ed-body p{margin:0 0 .8em}.kib-ed-body ul,.kib-ed-body ol{margin:0 0 .8em;padding-left:1.4em}.kib-ed-body li{margin:.2em 0}.kib-ed-body blockquote{margin:0 0 .8em;padding:2px 0 2px 14px;border-le
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-editor-p3.txt

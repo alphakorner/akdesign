@@ -1,0 +1,26 @@
+# AK DESIGN — COMPOSANT Révélation de texte au scroll — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-scroll-text-reveal-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<select id="rv-splitby"><option value="character" selected>caractère</option><option value="word">mot</option></select>
+</div>
+</div>
+<p class="reui-section-desc">Faites défiler la zone : le texte se révèle progressivement.</p>
+<div class="reui-panel" style="padding:0;">
+<div class="su-reveal-demo" id="rv-container">
+<div class="spacer"></div>
+<div class="su-reveal-block">
+<p class="su-reveal-text" id="rv-text-1" data-reveal>Alpha Korner conçoit des produits web sur mesure pour les commerces de Strasbourg.</p>
+</div>
+<div class="spacer"></div>
+<div class="su-reveal-block">
+<p class="su-reveal-text" id="rv-text-2" data-reveal>Chaque plateforme est pensée sans dépendance lourde, rapide à charger et facile à maintenir.</p>
+</div>
+<div class="spacer" style="height:200px;"></div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var container=document.getElementById("rv-container"),splitSel=document.getElementById("rv-splitby"),INACTIVE=.18,ACTIVE=1,REVEAL_RATIO=.85,blocks=[];function buildTokens(el,splitBy){var text=el.getAttribute("data-original")||el.textContent;el.setAttribute("data-original",text),el.innerHTML="";var tokens=splitBy==="word"?text.trim().split(/\s+/):text.split(""),spans=[];return tokens.forEach(function(tok,i){var span=document.createElement("span");span.className="tok",span.textContent=splitBy==="word"?tok:tok===" "?"\xA0":tok,el.appendChild(span),splitBy==="word"&&i<tokens.length-1&&el.appendChild(document.createTextNode(" ")),spans.push(span)}),spans}function setup(){blocks=[];var splitBy=splitSel.value;Array.prototype.forEach.call(container.querySelectorAll("[data-reveal]"),function(el){var spans=buildTokens(el,splitBy);blocks.push({el,spans})}),update()}function progressFor(el){var rect=el.getBoundingClientRect(),cRect=container.getBoundingClientRect(),start=cRect.bottom,end=cRect.top+cRect.height*.4,raw=(start-rect.top)/(start-end);return Math.max(0,Math.min(1,raw))}function update(){blocks.forEach(function(block){var progress=progressFor(block.el),total=block.spans.length;block.spans.forEach(function(span,i){var step=REVEAL_RATIO/Math.max(total,1),start=i*step,end=Math.min(REVEAL_RATIO,start+step*1.5),t=end>start?(progress-start)/(end-start):progress>=start?1:0;t=Math.max(0,Math.min(1,t)),span.style.opacity=String(INACTIVE+(ACTIVE-INACTIVE)*t)})})}var ticking=!1;container.addEventListener("scroll",function(){ticking||(ticking=!0,requestAnimationFrame(function(){update(),ticking=!1}))},{passive:!0}),window.addEventListener("resize",update),splitSel.addEventListener("change",setup),setup()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

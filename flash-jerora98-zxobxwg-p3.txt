@@ -1,493 +1,212 @@
-# AK DESIGN — SITE FLASH Smart Lighting Landing Page — PARTIE 3/5 (suite directe de flash-jerora98-zxobxwg-p2.txt)
+# AK DESIGN — SITE FLASH Smart Lighting Landing Page — PARTIE 3/11 (suite directe de flash-jerora98-zxobxwg-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jerora98-zxobxwg-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-	transition: background 0.2s;
-}
-.cta-form button[type="submit"]:hover {
-	background: #ffd98a;
-}
-.cta-note {
 	font-size: 11px;
-	color: var(--text-dim);
-	letter-spacing: 0.06em;
-}
-.counter-badge {
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	padding: 10px 22px;
-	border: 1px solid var(--border);
-	border-radius: 24px;
-	font-size: 12px;
-	color: var(--text-dim);
-	margin-bottom: 48px;
-}
-.counter-dot {
-	width: 6px;
-	height: 6px;
-	background: #4caf50;
-	border-radius: 50%;
-	animation: blink 2s infinite;
-}
-@keyframes blink {
-	0%,
-	100% {
-		opacity: 1;
-	}
-	50% {
-		opacity: 0.3;
-	}
-}
-.counter-badge strong {
-	color: var(--amber);
-	font-family: "Syne", sans-serif;
-	font-size: 15px;
-}
-
-/* ─── FOOTER ─── */
-footer {
-	border-top: 1px solid var(--border);
-	padding: 48px;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 24px;
-	background: var(--bg2);
-}
-.footer-logo {
-	font-family: "Syne", sans-serif;
-	font-weight: 800;
-	font-size: 18px;
-	color: var(--warm);
-	letter-spacing: 0.15em;
-}
-.footer-logo sup {
-	color: var(--amber);
-	font-size: 9px;
-	vertical-align: super;
-}
-footer p {
-	font-size: 11px;
-	color: var(--text-dim);
-	letter-spacing: 0.06em;
-}
-.footer-links {
-	display: flex;
-	gap: 28px;
-	list-style: none;
-}
-.footer-links a {
-	font-size: 11px;
-	color: var(--text-dim);
-	text-decoration: none;
-	letter-spacing: 0.08em;
-	transition: color 0.2s;
-}
-.footer-links a:hover {
-	color: var(--amber);
-}
-
-/* ─── IMAGE PLACEHOLDER ─── */
-.img-placeholder {
-	background: var(--bg3);
-	border: 1px dashed rgba(245, 201, 122, 0.2);
-	border-radius: var(--radius);
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 10px;
-	color: var(--amber-dim);
-	font-size: 11px;
-	letter-spacing: 0.15em;
-	text-transform: uppercase;
-	text-align: center;
-	padding: 20px;
-}
-.img-placeholder .ph-icon {
-	font-size: 28px;
-	opacity: 0.5;
-}
-
-/* ─── VISUAL DEMO STRIP ─── */
-.demo-strip {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 2px;
-	margin-bottom: 80px;
-}
-.demo-card {
-	aspect-ratio: 4/3;
-	border: 1px solid var(--border);
-	overflow: hidden;
-	position: relative;
-}
-.demo-card img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	object-position: center;
-	display: block;
-}
-.demo-card .img-placeholder {
-	height: 100%;
-	border: none;
-	border-radius: 0;
-}
-
-/* warm scene mock */
-.scene-warm {
-	background: radial-gradient(
-		ellipse at 50% 80%,
-		rgba(245, 150, 50, 0.25) 0%,
-		rgba(6, 6, 8, 0.9) 60%
-	);
-}
-.scene-cool {
-	background: radial-gradient(
-		ellipse at 50% 80%,
-		rgba(100, 150, 255, 0.2) 0%,
-		rgba(6, 6, 8, 0.9) 60%
-	);
-}
-.scene-focus {
-	background: radial-gradient(
-		ellipse at 50% 80%,
-		rgba(220, 220, 180, 0.18) 0%,
-		rgba(6, 6, 8, 0.9) 60%
-	);
-}
-.scene-label {
-	position: absolute;
-	bottom: 16px;
-	left: 16px;
-	font-size: 10px;
-	letter-spacing: 0.15em;
-	text-transform: uppercase;
-	color: var(--amber);
-	padding: 4px 10px;
-	border: 1px solid rgba(245, 201, 122, 0.3);
-	border-radius: 2px;
-	background: rgba(6, 6, 8, 0.7);
-}
-
-/* App mockup lines */
-.app-lines {
-	position: absolute;
-	inset: 0;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
-	padding: 24px;
-	gap: 8px;
-	pointer-events: none;
-}
-.app-line {
-	height: 3px;
-	border-radius: 2px;
-	background: rgba(245, 201, 122, 0.2);
-	transform-origin: left;
-	animation: line-grow 1.8s 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-.app-line:nth-child(1) {
-	width: 60%;
-}
-.app-line:nth-child(2) {
-	width: 40%;
-	animation-delay: 0.65s;
-}
-.app-line:nth-child(3) {
-	width: 75%;
-	animation-delay: 0.8s;
-}
-@keyframes line-grow {
-	from {
-		transform: scaleX(0);
-	}
-	to {
-		transform: scaleX(1);
-	}
-}
-
-/* ─── HORIZONTAL SCROLL LOGOS (fake partners) ─── */
-.logos-section {
-	padding: 60px 24px;
-	border-bottom: 1px solid var(--border);
-}
-.logos-label {
-	text-align: center;
-	font-size: 10px;
 	letter-spacing: 0.25em;
 	text-transform: uppercase;
-	color: var(--text-dim);
-	margin-bottom: 36px;
-}
-.logos-row {
+	color: var(--amber);
+	margin-bottom: 28px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 56px;
-	flex-wrap: wrap;
+	gap: 14px;
+	position: relative;
+	z-index: 2;
+	opacity: 0;
+	animation: fade-up 0.8s 0.2s forwards;
 }
-.logo-item {
-	font-family: "Syne", sans-serif;
-	font-size: 14px;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
-	color: rgba(255, 255, 255, 0.15);
-	font-weight: 700;
-	white-space: nowrap;
+.eyebrow::before,
+.eyebrow::after {
+	content: "";
+	width: 28px;
+	height: 1px;
+	background: var(--amber-dim);
 }
 
-/* ─── TIMELINE / HOW IT WORKS ─── */
-.how-section {
-	background: var(--bg2);
-}
-.timeline {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: 0;
-	border: 1px solid var(--border);
-	margin-top: 0;
-}
-.timeline-step {
-	padding: 40px 32px;
-	border-right: 1px solid var(--border);
-	position: relative;
-	transition: background 0.3s;
-}
-.timeline-step:last-child {
-	border-right: none;
-}
-.timeline-step:hover {
-	background: rgba(245, 201, 122, 0.02);
-}
-.step-num {
-	font-size: 10px;
-	letter-spacing: 0.2em;
-	color: var(--amber);
-	margin-bottom: 20px;
-	font-family: "DM Mono", monospace;
-}
-.timeline-step h3 {
-	font-family: "Syne", sans-serif;
-	font-size: 15px;
-	font-weight: 600;
+main h1 {
+	font-family: "Cormorant Garamond", serif;
+	font-size: clamp(56px, 8vw, 130px);
+	font-weight: 300;
+	line-height: 0.92;
 	color: var(--warm);
-	margin-bottom: 10px;
+	letter-spacing: -0.02em;
+	margin-bottom: 28px;
+	position: relative;
+	z-index: 2;
+	opacity: 0;
+	animation: fade-up 0.9s 0.35s forwards;
 }
-.timeline-step p {
-	font-size: 12px;
+main h1 em {
+	font-style: italic;
+	color: var(--amber);
+}
+
+main p {
+	max-width: 480px;
+	font-size: 15px;
 	line-height: 1.7;
 	color: var(--text-dim);
-}
-.step-line {
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	height: 2px;
-	background: transparent;
-	overflow: hidden;
-}
-.step-line::after {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: -100%;
-	width: 100%;
-	height: 100%;
-	background: linear-gradient(90deg, transparent, var(--amber), transparent);
-	animation: slide-line 3s linear infinite;
-}
-@keyframes slide-line {
-	to {
-		left: 100%;
-	}
-}
-.timeline-step:nth-child(2) .step-line::after {
-	animation-delay: -0.75s;
-}
-.timeline-step:nth-child(3) .step-line::after {
-	animation-delay: -1.5s;
-}
-.timeline-step:nth-child(4) .step-line::after {
-	animation-delay: -2.25s;
+	margin: 0 auto 48px;
+	position: relative;
+	z-index: 2;
+	opacity: 0;
+	animation: fade-up 0.9s 0.5s forwards;
 }
 
-/* ─── SUCCESS STATE ─── */
-.success-msg {
-	display: none;
+/* signup form — THE challenge HTML */
+.signup {
+	display: flex;
+	flex-direction: column;
 	align-items: center;
-	gap: 10px;
+	gap: 16px;
+	width: 100%;
+	max-width: 440px;
+	margin: 0 auto;
+	position: relative;
+	z-index: 2;
+	opacity: 0;
+	animation: fade-up 0.9s 0.65s forwards;
+}
+.signup-row {
+	display: flex;
+	width: 100%;
+	gap: 0;
+}
+.signup input[type="email"] {
+	flex: 1;
+	padding: 14px 20px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-right: none;
+	border-radius: var(--radius) 0 0 var(--radius);
+	color: var(--warm);
+	font-family: "DM Mono", monospace;
 	font-size: 13px;
-	color: #7ecfa0;
+	outline: none;
+	transition: border-color 0.25s, background 0.25s;
+}
+.signup input[type="email"]::placeholder {
+	color: var(--text-dim);
+}
+.signup input[type="email"]:focus {
+	border-color: rgba(245, 201, 122, 0.5);
+	background: rgba(245, 201, 122, 0.04);
+}
+.signup button[type="submit"] {
+	padding: 14px 28px;
+	background: var(--amber);
+	border: 1px solid var(--amber);
+	color: var(--bg);
+	font-family: "DM Mono", monospace;
+	font-size: 12px;
+	font-weight: 400;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	cursor: none;
+	border-radius: 0 var(--radius) var(--radius) 0;
+	white-space: nowrap;
+	transition: background 0.2s, opacity 0.2s;
+}
+.signup button[type="submit"]:hover {
+	background: #ffd98a;
+	border-color: #ffd98a;
+}
+.email-note {
+	font-size: 11px;
+	color: var(--text-dim);
 	letter-spacing: 0.06em;
 }
-.success-msg.show {
+
+/* scroll hint */
+.scroll-hint {
+	position: absolute;
+	bottom: 36px;
+	left: 50%;
+	transform: translateX(-50%);
 	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	color: var(--text-dim);
+	font-size: 10px;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	opacity: 0;
+	animation: fade-up 0.6s 1.2s forwards;
+	z-index: 2;
 }
-.success-msg::before {
-	content: "✓";
-	font-size: 16px;
+.scroll-line {
+	width: 1px;
+	height: 48px;
+	background: linear-gradient(to bottom, var(--amber-dim), transparent);
+	animation: scroll-line 2s ease-in-out infinite;
 }
-
-/* ─── RESPONSIVE ─── */
-@media (max-width: 900px) {
-	nav {
-		padding: 18px 24px;
+@keyframes scroll-line {
+	0%,
+	100% {
+		opacity: 0.4;
+		transform: scaleY(1);
 	}
-	.nav-links,
-	.nav-cta {
-		display: none;
-	}
-	.hamburger {
-		display: flex;
-	}
-
-	section {
-		padding: 80px 20px;
-	}
-	.hero {
-		padding: 140px 20px 80px;
-	}
-	.hero-glow {
-		width: 400px;
-		height: 400px;
-	}
-	.hero-ring {
-		width: 280px;
-		height: 280px;
-	}
-	.hero-ring-2 {
-		width: 420px;
-		height: 420px;
-	}
-
-	.preview-grid {
-		grid-template-columns: 1fr;
-	}
-	.preview-card {
-		border-right: none;
-		border-bottom: 1px solid var(--border);
-	}
-	.preview-card:last-child {
-		border-bottom: none;
-	}
-
-	.features-list {
-		grid-template-columns: 1fr;
-	}
-	.feat {
-		border-right: none;
-		border-bottom: 1px solid var(--border);
-	}
-	.feat:last-child {
-		border-bottom: none;
-	}
-
-	.specs-layout {
-		grid-template-columns: 1fr;
-		gap: 48px;
-	}
-
-	.timeline {
-		grid-template-columns: 1fr 1fr;
-	}
-	.timeline-step:nth-child(2n) {
-		border-right: none;
-	}
-	.timeline-step {
-		border-bottom: 1px solid var(--border);
-	}
-
-	.demo-strip {
-		grid-template-columns: 1fr;
-	}
-
-	footer {
-		flex-direction: column;
-		text-align: center;
-		padding: 36px 24px;
-	}
-	.footer-links {
-		flex-wrap: wrap;
-		justify-content: center;
-	}
-
-	.logos-row {
-		gap: 32px;
+	50% {
+		opacity: 1;
+		transform: scaleY(0.6);
 	}
 }
-@media (max-width: 560px) {
-	main h1 {
-		font-size: clamp(44px, 12vw, 72px);
-	}
-	.signup-row {
-		flex-direction: column;
-		gap: 10px;
-	}
-	.signup input[type="email"] {
-		border-right: 1px solid rgba(255, 255, 255, 0.1);
-		border-radius: var(--radius);
-	}
-	.signup button[type="submit"] {
-		border-radius: var(--radius);
-		padding: 14px;
-	}
-	.cta-form .signup-row {
-		flex-direction: column;
-		gap: 10px;
-	}
-	.cta-form input[type="email"] {
-		border-right: 1px solid rgba(255, 255, 255, 0.1);
-		border-radius: var(--radius);
-	}
-	.cta-form button[type="submit"] {
-		border-radius: var(--radius);
-	}
-	.timeline {
-		grid-template-columns: 1fr;
-	}
-	.timeline-step {
-		border-right: none;
-	}
-	.preview-card {
-		padding: 32px 24px;
+
+/* ─── MARQUEE STRIP ─── */
+.marquee-strip {
+	overflow: hidden;
+	border-top: 1px solid var(--border);
+	border-bottom: 1px solid var(--border);
+	padding: 14px 0;
+	background: var(--bg2);
+}
+.marquee-inner {
+	display: flex;
+	gap: 0;
+	white-space: nowrap;
+	animation: marquee 22s linear infinite;
+}
+.marquee-inner span {
+	font-size: 11px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--text-dim);
+	padding: 0 40px;
+}
+.marquee-inner span.accent {
+	color: var(--amber);
+}
+@keyframes marquee {
+	to {
+		transform: translateX(-50%);
 	}
 }
-</style>
-</head>
-<body>
-<div id="cur"></div>
-<div id="cur-ring"></div>
 
-<!-- NAV -->
-<nav>
-	<a href="#" class="nav-logo">LUMEN<sup>®</sup></a>
-	<ul class="nav-links">
-		<li><a href="#features">Features</a></li>
-		<li><a href="#how">How it Works</a></li>
-		<li><a href="#specs">Specs</a></li>
-		<li><a href="#waitlist" class="nav-cta">Join Waitlist</a></li>
-	</ul>
-	<button class="hamburger" aria-label="Menu" onclick="toggleMenu(this)">
-		<span></span><span></span><span></span>
-	</button>
-</nav>
-
-<!-- MOBILE NAV OVERLAY -->
-<div class="mobile-nav" id="mobileNav">
-	<a href="#features" onclick="closeMobileNav()">Features</a>
-	<a href="#how" onclick="closeMobileNav()">How it Works</a>
-	<a href="#specs" onclick="closeMobileNav()">Specs</a>
-	<a href="#waitlist" class="mobile-cta" onclick="closeMobileNav()">Join Waitlist</a>
-</div>
-
-<!-- ─── HERO (using required starter HTML inside <main>) ─── -->
-<main class="hero">
-	<div class="particles" id="particles"></div>
-	<div class="hero-glow"></div>
+/* ─── SECTION COMMONS ─── */
+section {
+	padding: 120px 24px;
+}
+.container {
+	max-width: 1100px;
+	margin: 0 auto;
+}
+.section-label {
+	font-size: 10px;
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+	color: var(--amber);
+	margin-bottom: 16px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.section-label::before {
+	content: "";
+	width: 20px;
+	height: 1px;
+	background: var(--amber-dim);
+}
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-jerora98-zxobxwg-p4.txt

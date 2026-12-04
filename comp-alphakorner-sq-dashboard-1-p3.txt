@@ -1,73 +1,7 @@
-# AK DESIGN — COMPOSANT Dashboard — PARTIE 3/7 (suite directe de comp-alphakorner-sq-dashboard-1-p2.txt)
+# AK DESIGN — COMPOSANT Dashboard — PARTIE 3/15 (suite directe de comp-alphakorner-sq-dashboard-1-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-sq-dashboard-1-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-var(--border);background:var(--muted);padding:2px 8px;font-size:12px;line-height:16px}.c-green{color:var(--green)}.c-yellow{color:var(--yellow)}.tfoot{display:flex;align-items:center;justify-content:flex-end;gap:8px;border-top:1px solid var(--border);padding:16px}.tfoot .n{flex:1;font-size:14px;line-height:20px;color:var(--muted-foreground)}.tfoot .p{display:flex;gap:8px}.nores{height:96px;text-align:center}.dd{position:fixed;z-index:60;min-width:8rem;overflow-x:hidden;overflow-y:auto;border-radius:calc(var(--radius) - 2px);border:1px solid var(--border);background:var(--popover);color:var(--popover-foreground);padding:4px;box-shadow:var(--sh-md);animation:ddin .15s ease-out}@keyframes ddin{0%{opacity:0;transform:scale(.95) translateY(-8px)}}.di{position:relative;display:flex;cursor:default;align-items:center;gap:8px;border-radius:4px;padding:6px 8px;font-size:14px;line-height:20px;outline:none;user-select:none;width:100%;text-align:left}.di:hover,.di:focus{background:var(--accent);color:var(--accent-foreground)}.di svg{width:16px;height:16px}.di>svg:not([class*=c-]){color:var(--muted-foreground)}.di.cbi{padding-left:32px}.di .chk{position:absolute;left:8px;width:14px;height:14px;display:flex;align-items:center;justify-content:center}.di .chk svg{color:currentColor}.dlab{padding:6px 8px;font-size:14px;line-height:20px;font-weight:500}.dsep{height:1px;margin:4px -4px;background:var(--border)}.dest{color:var(--destructive)!important}.cap{text-transform:capitalize}.cal{padding:12px;background:var(--background);border-radius:calc(var(--radius) - 2px);width:fit-content}.cal-top{position:relative;display:flex;align-items:center;justify-content:center;height:32px;padding:0 32px}.cal-nav{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between}.cal-nav .btn{width:32px;height:32px;padding:0}.cal-dd{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500}.cal-sel{position:relative;border:1px solid var(--input);box-shadow:var(--sh-xs);border-radius:calc(var(--radius) - 2px)}.cal-sel select{position:absolute;inset:0;opacity:0;background:var(--popover);cursor:pointer}.cal-sel span{display:flex;align-items:center;gap:4px;height:32px;padding:0 4px 0 8px;font-size:14px;border-radius:calc(var(--radius) - 2px)}.cal-sel span svg{width:14px;height:14px;color:var(--muted-foreground)}.cal-w{display:flex;margin-top:16px}.cal-w span{flex:1;width:32px;text-align:center;font-size:.8rem;color:var(--muted-foreground)}.cal-g{display:flex;margin-top:8px}.cal-g button{width:32px;height:32px;border-radius:calc(var(--radius) - 2px);font-size:14px;display:flex;align-items:center;justify-content:center}.cal-g button:hover{background:var(--accent)}.cal-g button.o{color:var(--muted-foreground)}.cal-g button.td{background:var(--accent);color:var(--accent-foreground)}.cal-g button.sl{background:var(--primary);color:var(--primary-foreground)}
-</style></head>
-<body>
-<div class="wrap">
-<div class="sb-gap"></div>
-<aside class="sb" id="sb"><div class="sb-in">
-<div class="sb-h"><div style="padding:12px 8px">
-<div style="display:flex;align-items:center;justify-content:space-between">
-<button class="btn b-gh team" id="teamBtn">
-<div style="display:flex;align-items:center;gap:8px"><div class="logo g-pp">SU</div><span style="font-weight:600">Square UI</span></div>
-<div style="display:flex;align-items:center;gap:8px"><img src="data:image/jpeg;base64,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" alt="lndev.me" width="20" height="20" style="width:20px;height:20px;object-fit:cover;border-radius:50%"><i data-i="ChevronDown" data-c="i3 muted"></i></div>
-</button>
-</div>
-<div class="srch" style="margin-top:16px"><i data-i="Search" data-c="i4" data-s="left:10px"></i>
-<input class="inp" type="search" placeholder="Search..." style="height:32px;padding-left:32px;padding-right:32px;color:var(--muted-foreground);letter-spacing:-.42px;background:var(--background)">
-<div class="kbdw"><span>⌘</span><span>K</span></div>
-</div>
-</div></div>
-<div class="sb-c">
-<div class="grp"><ul class="menu">
-<li><button class="mb"><i data-i="Bell"></i><span>Notifications</span></button></li>
-<li><button class="mb"><i data-i="Sparkles"></i><span>AI Assistant</span></button></li>
-</ul></div>
-<div class="sep"></div>
-<div class="grp"><ul class="menu" id="navm">
-<li><button class="mb act"><i data-i="LayoutDashboard"></i><span>Dashboard</span></button></li>
-<li><button class="mb"><i data-i="Calendar"></i><span>Schedule</span></button></li>
-<li><button class="mb"><i data-i="Library"></i><span>Resources</span></button></li>
-<li><button class="mb"><i data-i="Users"></i><span>Clients</span></button></li>
-<li><button class="mb"><i data-i="Link"></i><span>Integrations</span></button></li>
-</ul></div>
-<div class="sep"></div>
-<div class="grp">
-<button class="fav" id="favBtn" aria-expanded="true"><span>Favorites</span><i data-i="ChevronDown" data-c="i3"></i></button>
-<ul class="menu" id="favList">
-<li><button class="mb"><i data-i="Folder"></i><span>Contracts</span></button></li>
-<li><button class="mb"><i data-i="Folder"></i><span>Content</span></button></li>
-<li><button class="mb"><i data-i="Folder"></i><span>Summaries</span></button></li>
-</ul>
-</div>
-</div>
-<div class="sb-f">
-<div style="margin-bottom:16px"><ul class="menu">
-<li><button class="mb"><i data-i="MessageSquare"></i><span>Feedback</span></button></li>
-<li><button class="mb"><i data-i="Settings"></i><span>Settings</span></button></li>
-<li><button class="mb"><i data-i="HelpCircle"></i><span>Help Center</span></button></li>
-</ul></div>
-<div class="upg">
-<div style="display:flex;align-items:center;gap:8px"><i data-i="AlertCircle" data-c="i35"></i><span style="font-size:12px;line-height:16px;font-weight:500">Square UI</span></div>
-<p style="font-size:12px;line-height:1.625;color:var(--muted-foreground)">Collection of beautifully crafted open-source layouts UI built with shadcn/ui.</p>
-<a class="btn b-out s-sm" href="https://square.lndevui.com" target="_blank" rel="noopener noreferrer" style="height:28px;width:100%;gap:6px;font-size:12px;line-height:16px">square.lndevui.com<i data-i="ArrowRight" data-c="i35"></i></a>
-</div>
-</div>
-</div></aside>
-<div class="ovl" id="ovl"></div>
-<div class="main"><div class="panel">
-<div class="hdr">
-<div class="hl">
-<button class="btn b-gh s-i7" id="sbTrig" title="Toggle Sidebar"><i data-i="PanelLeft"></i><span class="sr">Toggle Sidebar</span></button>
-<h1>Welcome back, LN 👋</h1>
-</div>
-<div class="hr">
-<div class="hbtns">
-<button class="btn b-out s-sm hs g8"><i data-i="Download" data-c="i4"></i><span class="xl-t">Export</span></button>
-<button class="btn b-def s-sm hs g8"><i data-i="Plus" data-c="i4"></i><span class="xl-t">New Project</span></button>
-</div>
-<a class="btn b-gh s-ic" href="https://github.com/ln-dev7/square-ui/tree/master/templates/dashboard-1" target="_blank" rel="noopener noreferrer"><i data-i="Github" data-c="i4"></i></a>
-<<<FIN
+transparent;padding:4px 12px;font-size:14px;box-shadow:var(--sh-xs);outline:none;transition:color .15s,box-shadow .15s}.inp::placeholder{color:var(--muted-foreground)}.inp:focus-visible{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent)}.dark .inp{background:color-mix(in oklab,var(--input) 30%,transparent)}.inp::-webkit-search-cancel-button{-webkit-appearance:none}.srch{position:relative}.srch>svg{position:absolute;top:50%;transform:translateY(-50%);color:var(--muted-foreground);z-index:1;pointer-events:none}.cb{display:inline-grid;place-content:center;width:16px;height:16px;flex-shrink:0;border-radius:4px;border:1px solid var(--input);box-shadow:var(--sh-xs);color:var(--primary-foreground);transition:box-shadow .15s;outline:none;vertical-align:middle;transform:translateY(2px)}.dark .cb{background:color-mix(in oklab,var(--input) 30%,transparent)}.cb svg{width:14px;height:14px;visibility:hidden}.cb[data-s=checked]{background:var(--primary);border-color:var(--primary)}.cb[data-s=checked] svg{visibility:visible}.cb[data-s=ind] svg{visibility:visible;color:var(--foreground)}.cb:focus-visible{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent)}.wrap{display:flex;min-height:100svh;width:100%;background:var(--sidebar)}.sb-gap{position:relative;width:16rem;flex-shrink:0;transition:width .2s linear}.sb{position:fixed;inset:0 auto 0 0;z-index:10;height:100svh;width:16rem;display:flex;transition:left .2s linear;background:var(--sidebar);color:var(--sidebar-foreground)}.sb-in{display:flex;flex-direction:column;width:100%;height:100%}body.collapsed .sb-gap{width:0}body.collapsed .sb{left:-16rem}.ovl{position:fixed;inset:0;z-index:50;background:#00000080;display:none}@media(min-width:768px)and (max-width:1023.98px){.sb{border-right:1px solid var(--sidebar-border)}}@media(max-width:767.98px){.sb-gap{display:none}.sb{z-index:51;width:18rem;left:0;transform:translate(-100%);transition:transform .3s ease-in-out;border-right:1px solid var(--border)}body.mopen .sb{transform:none;transition-duration:.5s}body.mopen .ovl{display:block}}.sb-h{display:flex;flex-direction:column;gap:8px;padding:8px 8px 0}.sb-c{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto}.sb-f{display:flex;flex-direction:column;gap:8px;padding:16px}.grp{position:relative;display:flex;flex-direction:column;width:100%;min-width:0;padding:8px}.sep{height:1px;margin:0 8px;background:var(--sidebar-border);flex-shrink:0}.menu{display:flex;flex-direction:column;gap:4px;width:100%;min-width:0;list-style:none}.mb{display:flex;width:100%;align-items:center;gap:8px;overflow:hidden;border-radius:calc(var(--radius) - 2px);padding:8px;height:28px;text-align:left;font-size:14px;line-height:20px;color:var(--muted-foreground);outline:none;transition:width .15s,height .15s,padding .15s}.mb:hover{background:var(--sidebar-accent);color:var(--sidebar-accent-foreground)}.mb.act{background:var(--sidebar-accent);font-weight:500;color:var(--sidebar-accent-foreground)}.mb>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mb svg{width:16px;height:16px}.team{width:100%;justify-content:space-between;gap:12px;height:auto;padding:0}.team:hover{background:transparent!important}.logo{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:4px;box-shadow:0 1px 3px #0000001a,0 1px 2px -1px #0000001a;color:#fff;font-size:12px;line-height:16px;font-weight:600}.g-pp{background:linear-gradient(to bottom right in oklab,oklch(62.7% .265 303.9),oklch(59.2% .249 .584))}.g-bc{background:linear-gradient(to bottom right in oklab,oklch(62.3% .214 259.815),oklch(60.9% .126 221.723))}.g-or{background:linear-gradient(to bottom right in oklab,oklch(70.5% .213 47.604),oklch(57.7% .245 27.325))}.kbdw{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:2px;border-radius:4px;border:1px solid var(--border);background:va
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-sq-dashboard-1-p4.txt

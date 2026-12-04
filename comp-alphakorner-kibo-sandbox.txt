@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Bac à sable de code — PARTIE 1/2
+# AK DESIGN — COMPOSANT Bac à sable de code — PARTIE 1/3
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-sandbox-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,74 +21,5 @@ Je veux un composant bac à sable de code autonome (HTML/CSS/JS vanilla, sans d�
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kibo Sandbox — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}.kib-sb{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--card)}.kib-sb-split{display:grid;grid-template-columns:1fr 1fr;height:480px}@media(max-width:760px){.kib-sb-split{grid-template-columns:1fr;height:auto}}.kib-sb-pane{display:flex;flex-direction:column;min-height:0}.kib-sb-pane+.kib-sb-pane{border-left:1px solid var(--border)}@media(max-width:760px){.kib-sb-pane{height:340px}.kib-sb-pane+.kib-sb-pane{border-left:none;border-top:1px solid var(--border)}}.kib-sb-tabs{display:flex;gap:2px;background:var(--secondary);padding:6px;border-bottom:1px solid var(--border);flex-shrink:0}.kib-sb-tab{border:none;background:transparent;color:var(--muted-foreground);font-size:11.5px;font-weight:500;padding:5px 11px;border-radius:6px;cursor:pointer;font-family:ui-monospace,monospace}.kib-sb-tab[data-active=true]{background:var(--background);color:var(--foreground);box-shadow:0 1px 2px #00000014}.kib-sb-editor-wrap{flex:1;min-height:0;position:relative}.kib-sb-editor{position:absolute;inset:0;display:none;width:100%;height:100%;border:none;resize:none;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.6;background:var(--card);color:var(--foreground);outline:none;tab-size:2}.kib-sb-editor[data-active=true]{display:block}.kib-sb-preview-bar{display:flex;align-items:center;justify-content:space-between;background:var(--secondary);padding:6px 12px;border-bottom:1px solid var(--border);flex-shrink:0;font-size:11px;color:var(--muted-foreground);font-family:ui-monospace,monospace}.kib-sb-dot{display:inline-flex;gap:5px;margin-right:8px}.kib-sb-dot span{width:8px;height:8px;border-radius:999px;background:var(--border);display:inline-block}.kib-sb-preview{flex:1;border:none;width:100%;background:#fff}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Sandbox</h1>
-<p>Port HTML/CSS/JS autonome de <code>kibo-ui/sandbox</code> (Sandpack) — éditeur multi-fichiers (HTML/CSS/JS) à gauche, aperçu live dans une iframe à droite, mise à jour avec un léger debounce.</p>
-</div>
-<div class="reui-section">
-<div class="kib-sb">
-<div class="kib-sb-split">
-<div class="kib-sb-pane">
-<div class="kib-sb-tabs" id="sb-tabs">
-<button class="kib-sb-tab" data-tab="html" data-active="true">index.html</button>
-<button class="kib-sb-tab" data-tab="css">style.css</button>
-<button class="kib-sb-tab" data-tab="js">script.js</button>
-</div>
-<div class="kib-sb-editor-wrap"><textarea class="kib-sb-editor" id="ed-html" data-active="true" spellcheck="false"></textarea><textarea class="kib-sb-editor" id="ed-css" spellcheck="false"></textarea><textarea class="kib-sb-editor" id="ed-js" spellcheck="false"></textarea></div>
-</div>
-<div class="kib-sb-pane">
-<div class="kib-sb-preview-bar">
-<span><span class="kib-sb-dot"><span></span><span></span><span></span></span>Aperçu</span>
-<span id="sb-status">à jour</span>
-</div>
-<iframe class="kib-sb-preview" id="sb-preview" title="Aperçu en direct" sandbox="allow-scripts"></iframe>
-</div>
-</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var DEFAULT_HTML=`<div class="card">
-  <h1>Bonjour \u{1F44B}</h1>
-  <p>Modifiez le code \xE0 gauche, l'aper\xE7u se met \xE0 jour automatiquement.</p>
-  <button id="btn">Cliquez-moi</button>
-  <p id="count">0 clic(s)</p>
-</div>`,DEFAULT_CSS=`body{
-  margin:0;
-  font-family:-apple-system,sans-serif;
-  background:#f4f4f5;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-height:100vh;
-}
-.card{
-  background:#fff;
-  border-radius:14px;
-  padding:28px 32px;
-  box-shadow:0 12px 32px -8px rgba(0,0,0,.15);
-  text-align:center;
-  max-width:280px;
-}
-h1{ margin:0 0 8px; font-size:20px; }
-p{ color:#52525b; font-size:13.5px; }
-button{
-  background:#2563eb;
-  color:#fff;
-  border:none;
-  border-radius:8px;
-  padding:8px 16px;
-  font-size:13px;
-  cursor:pointer;
-}
-button:hover{ background:#1d4ed8; }`,DEFAULT_JS=`let count = 0;
-const btn = document.getElementById("btn");
-const out = document.getElementById("count");
-
-btn.addEventListener("click", () => {
-  count++;
-  out.textContent = count + " clic(s)";
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-sandbox-p2.txt

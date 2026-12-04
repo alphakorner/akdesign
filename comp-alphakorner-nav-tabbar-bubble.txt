@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Tab bar à bulle active — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-nav-tabbar-bubble-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Tab bar à bulle active
 # id : AlphaKorner/nav-tabbar-bubble
 # catégorie : navigation
@@ -17,28 +21,5 @@ Crée une tab bar mobile de 5 onglets (70px de haut, fond #18181d, rayon 24px) e
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tab bar mobile à bulle active</title><style>:root{--ak-tb-bar:#18181d;--ak-tb-icon:#7d808c;--ak-tb-accent:#8b5cf6;--ak-tb-accent-2:#ec4899;--ak-tb-bubble:56px;--ak-tb-ease:cubic-bezier(.5,-.35,.25,1.35)}@property --ak-tb-x{syntax:"<percentage>";inherits:true;initial-value:10%}*,*:before,*:after{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;overflow:hidden;display:grid;place-items:center;color:#f4f4f6;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;background:radial-gradient(700px 500px at 50% 60%,rgba(139,92,246,.14),transparent 70%),#0a0a0b}.ak-tb-phone{position:relative;overflow:hidden;display:flex;flex-direction:column;width:min(390px,100vw);height:min(780px,calc(100dvh - 48px));border-radius:44px;border:10px solid #1c1c21;background:radial-gradient(400px 300px at 100% 0%,rgba(236,72,153,.16),transparent 70%),#0e0e12;box-shadow:0 0 0 1px #2a2a31,0 40px 80px -30px #000000e6}.ak-tb-screen{flex:1;padding:44px 22px 0;overflow:hidden}.ak-tb-screen small{color:#7d808c;font-size:13px}.ak-tb-screen h1{margin:4px 0 20px;font-size:34px;letter-spacing:-.035em;transition:opacity .25s,transform .35s cubic-bezier(.22,1,.36,1)}.ak-tb-screen.is-swap h1{opacity:0;transform:translateY(8px)}.ak-tb-tile{height:150px;border-radius:24px;margin-bottom:14px;background:linear-gradient(135deg,#8b5cf68c,#ec489966);border:1px solid rgba(255,255,255,.08)}.ak-tb-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ak-tb-row i{height:110px;border-radius:20px;background:#ffffff0b;border:1px solid rgba(255,255,255,.06)}.ak-tb{--ak-tb-x:10%;position:relative;margin:0 12px 14px;height:70px;transition:--ak-tb-x .6s var(--ak-tb-ease)}.ak-tb:before{content:"";position:absolute;inset:0;border-radius:24px;background:var(--ak-tb-bar);box-shadow:inset 0 1px #ffffff0f;-webkit-mask:radial-gradient(circle at var(--ak-tb-x) -2px,transparent 36px,#000 37px);mask:radial-gradient(circle at var(--ak-tb-x) -2px,transparent 36px,#000 37px)}.ak-tb-bubble{position:absolute;top:calc(var(--ak-tb-bubble) / -2 + 2px);left:var(--ak-tb-x);width:var(--ak-tb-bubble);height:var(--ak-tb-bubble);margin-left:calc(var(--ak-tb-bubble) / -2);border-radius:50%;pointer-events:none;background:linear-gradient(135deg,var(--ak-tb-accent),var(--ak-tb-accent-2));box-shadow:0 10px 24px -6px #ec4899b3,inset 0 1px #ffffff59}.ak-tb-list{position:relative;display:grid;grid-template-columns:repeat(5,1fr);height:100%;margin:0;padding:0;list-style:none}.ak-tb-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;border:0;background:none;cursor:pointer;color:var(--ak-tb-icon);font:inherit;font-size:11px;font-weight:600;-webkit-tap-highlight-color:transparent;border-radius:18px}.ak-tb-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--ak-tb-ease),color .3s}.ak-tb-btn span{position:absolute;bottom:9px;transition:opacity .3s,transform .45s cubic-bezier(.22,1,.36,1)}.ak-tb-btn:hover{color:#c9cbd3}.ak-tb-btn:active svg{transform:scale(.88)}.ak-tb-btn:focus-visible{outline:2px solid var(--ak-tb-accent-2);outline-offset:-4px}.ak-tb-btn[aria-current=page]{color:#fff}.ak-tb-btn[aria-current=page] svg{transform:translateY(-33px)}.ak-tb-btn[aria-current=page] span{transform:translateY(-6px)}.ak-tb-btn:not([aria-current=page]) span{opacity:0;transform:translateY(6px)}.ak-tb-dot{position:absolute;bottom:8px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ak-tb-accent-2);opacity:0}.ak-tb-btn[data-badge] .ak-tb-dot{opacity:1;bottom:auto;top:20px;margin-left:7px;width:8px;height:8px;box-shadow:0 0 0 2px var(--ak-tb-bar)}.ak-tb-btn[aria-current=page] .ak-tb-dot{opacity:0}@media(max-width:520px){.ak-tb-phone{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.ak-tb{transition:none}}
-</style></head>
-<body>
-<div class="ak-tb-phone">
-<div class="ak-tb-screen" id="ak-tb-screen" aria-live="polite">
-<small>Bonjour Léa</small>
-<h1 id="ak-tb-title">Accueil</h1>
-<div class="ak-tb-tile"></div>
-<div class="ak-tb-row"><i></i><i></i><i></i><i></i></div>
-</div>
-<!-- ===== Tab bar ===== -->
-<nav class="ak-tb" id="ak-tb" aria-label="Navigation de l'application">
-<span class="ak-tb-bubble" aria-hidden="true"></span>
-<ul class="ak-tb-list">
-<li><button class="ak-tb-btn" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span><i class="ak-tb-dot"></i></button></li>
-<li><button class="ak-tb-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Explorer</span><i class="ak-tb-dot"></i></button></li>
-<li><button class="ak-tb-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="M12 8v8M8 12h8"/></svg><span>Créer</span><i class="ak-tb-dot"></i></button></li>
-<li><button class="ak-tb-btn" type="button" data-badge><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Messages</span><i class="ak-tb-dot"></i></button></li>
-<li><button class="ak-tb-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Profil</span><i class="ak-tb-dot"></i></button></li>
-</ul>
-</nav>
-</div><script>(function(){var bar=document.getElementById("ak-tb"),btns=[].slice.call(bar.querySelectorAll(".ak-tb-btn")),screen=document.getElementById("ak-tb-screen"),title=document.getElementById("ak-tb-title"),n=btns.length;function select(i,focus){btns.forEach(function(b,k){k===i?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")}),bar.style.setProperty("--ak-tb-x",(i+.5)/n*100+"%"),btns[i].hasAttribute("data-badge")&&btns[i].removeAttribute("data-badge"),screen.classList.add("is-swap"),setTimeout(function(){title.textContent=btns[i].textContent.trim(),screen.classList.remove("is-swap")},200),focus&&btns[i].focus()}btns.forEach(function(b,i){b.addEventListener("click",function(){select(i)}),b.addEventListener("keydown",function(e){e.key==="ArrowRight"&&select((i+1)%n,!0),e.key==="ArrowLeft"&&select((i-1+n)%n,!0)})}),setTimeout(function(){select(1)},900)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-nav-tabbar-bubble-p2.txt

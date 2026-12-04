@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Compteur de nombres — PARTIE 3/3 (suite directe de comp-alphakorner-txt-number-ticker-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+</main><script>(function(){var els=[].slice.call(document.querySelectorAll(".ak-tick")),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,DUR=2e3;function fmt(v,d){return v.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d})}function run(el,delay){var to=parseFloat(el.dataset.to),d=parseInt(el.dataset.decimals||"0",10),suf=el.dataset.suffix||"";if(el.setAttribute("aria-label",fmt(to,d)+suf),reduce){el.textContent=fmt(to,d)+suf;return}var start=null;function step(t){start===null&&(start=t+delay);var p=Math.min(Math.max((t-start)/DUR,0),1),e=p===1?1:1-Math.pow(2,-10*p);el.textContent=fmt(to*e,d)+suf,p<1&&requestAnimationFrame(step)}requestAnimationFrame(step)}function all(){els.forEach(function(el,i){run(el,i*120)})}if("IntersectionObserver"in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){x.isIntersecting&&(run(x.target,els.indexOf(x.target)*120),io.unobserve(x.target))})},{threshold:.4});els.forEach(function(el){io.observe(el)})}else all();document.querySelector(".ak-tick-replay").addEventListener("click",all)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

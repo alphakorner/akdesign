@@ -1,0 +1,16 @@
+# AK DESIGN — COMPOSANT Bouton magnétique — PARTIE 3/3 (suite directe de comp-alphakorner-kokonut-attract-button-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<button class="kok-atb-btn" id="kok-atb-btn" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 15v-3a6 6 0 0 1 12 0v3M6 15a2 2 0 1 0 0 4v-4zm12 0a2 2 0 1 1 0 4v-4z"/></svg>
+<span id="kok-atb-label">Survolez-moi</span>
+</button>
+</div>
+<p class="kok-atb-hint">Zone d'attraction : environ 90px autour du bouton — fonctionne aussi au toucher.</p>
+</div>
+</div>
+</div><script>(function(){"use strict";for(var zone=document.getElementById("kok-atb-zone"),btn=document.getElementById("kok-atb-btn"),label=document.getElementById("kok-atb-label"),PARTICLE_COUNT=14,ATTRACT_RADIUS=90,particles=[],i=0;i<PARTICLE_COUNT;i++){var angle=i/PARTICLE_COUNT*Math.PI*2,dist=55+Math.random()*35,baseX=Math.cos(angle)*dist,baseY=Math.sin(angle)*dist,el=document.createElement("div");el.className="kok-atb-particle",el.style.transform="translate("+baseX.toFixed(1)+"px,"+baseY.toFixed(1)+"px)",btn.appendChild(el),particles.push({el,baseX,baseY})}function reset(){btn.classList.remove("is-attracting"),label.textContent="Survolez-moi",particles.forEach(function(p){p.el.style.transform="translate("+p.baseX.toFixed(1)+"px,"+p.baseY.toFixed(1)+"px)"})}function handleMove(clientX,clientY){var rect=btn.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2,dx=clientX-cx,dy=clientY-cy,dist2=Math.sqrt(dx*dx+dy*dy);if(dist2>ATTRACT_RADIUS+120){reset();return}var attracting=dist2<ATTRACT_RADIUS+40;btn.classList.toggle("is-attracting",attracting),label.textContent=attracting?"Attraction\u2026":"Survolez-moi",particles.forEach(function(p){var px=cx+p.baseX,py=cy+p.baseY,pdx=clientX-px,pdy=clientY-py,pdist=Math.sqrt(pdx*pdx+pdy*pdy);if(pdist<ATTRACT_RADIUS){var factor=1-pdist/ATTRACT_RADIUS,nx=p.baseX+pdx*factor*.8,ny=p.baseY+pdy*factor*.8;p.el.style.transform="translate("+nx.toFixed(1)+"px,"+ny.toFixed(1)+"px)",p.el.style.opacity=(.4+factor*.6).toFixed(2)}else p.el.style.transform="translate("+p.baseX.toFixed(1)+"px,"+p.baseY.toFixed(1)+"px)",p.el.style.opacity="0.4"})}zone.addEventListener("mousemove",function(e){handleMove(e.clientX,e.clientY)}),zone.addEventListener("mouseleave",reset),zone.addEventListener("touchmove",function(e){!e.touches||!e.touches[0]||handleMove(e.touches[0].clientX,e.touches[0].clientY)},{passive:!0}),zone.addEventListener("touchend",reset)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

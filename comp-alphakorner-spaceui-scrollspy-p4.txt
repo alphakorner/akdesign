@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Scrollspy — PARTIE 4/4 (suite directe de comp-alphakorner-spaceui-scrollspy-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+</div><script>(function(){"use strict";var root=document.getElementById("spy-root"),viewport=document.getElementById("spy-viewport"),anchors=Array.prototype.slice.call(root.querySelectorAll("[data-scrollspy-anchor]")),reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;function setActive(id){anchors.forEach(function(a){a.getAttribute("data-scrollspy-anchor")===id?a.setAttribute("data-active","true"):a.removeAttribute("data-active")}),id&&history.replaceState(null,"","#"+id)}function handleScroll(){var scrollTop=viewport.scrollTop,activeId=null,minDelta=1/0;anchors.forEach(function(a){var id=a.getAttribute("data-scrollspy-anchor"),el=document.getElementById(id);if(el){var offsetTop=el.offsetTop-8,delta=Math.abs(offsetTop-scrollTop);offsetTop<=scrollTop+1&&delta<minDelta&&(minDelta=delta,activeId=id)}}),activeId||(activeId=anchors[0]&&anchors[0].getAttribute("data-scrollspy-anchor")),scrollTop+viewport.clientHeight>=viewport.scrollHeight-2&&(activeId=anchors[anchors.length-1].getAttribute("data-scrollspy-anchor")),setActive(activeId)}anchors.forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var id=a.getAttribute("data-scrollspy-anchor"),el=document.getElementById(id);el&&(viewport.scrollTo({top:el.offsetTop-8,behavior:reduceMotion?"auto":"smooth"}),setActive(id))})}),viewport.addEventListener("scroll",handleScroll),handleScroll()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

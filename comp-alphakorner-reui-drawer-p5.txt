@@ -1,0 +1,26 @@
+# AK DESIGN — COMPOSANT Drawer — PARTIE 5/7 (suite directe de comp-alphakorner-reui-drawer-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-drawer-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<p>Article 1 — Prestation web · 450 €</p><p>Article 2 — Maintenance mensuelle · 90 €</p><p>Article 3 — Nom de domaine · 12 €</p>
+<p>Article 4 — Certificat SSL · 0 €</p><p>Article 5 — Hébergement annuel · 60 €</p>
+</div>
+<div class="reui-drawer-footer"><button class="reui-btn outline" data-close>Fermer</button></div>
+</div>
+<div class="reui-drawer" id="drawer-right" data-side="right" role="dialog" aria-modal="true">
+<div class="reui-drawer-header"><h3 class="reui-drawer-title">Panier</h3></div>
+<div class="reui-drawer-body"><p>3 articles · Total 240 €</p></div>
+<div class="reui-drawer-footer"><button class="reui-btn" data-close>Commander</button></div>
+</div>
+<div class="reui-drawer" id="drawer-left" data-side="left" role="dialog" aria-modal="true">
+<div class="reui-drawer-header"><h3 class="reui-drawer-title">Navigation</h3></div>
+<div class="reui-drawer-body"><p>Tableau de bord</p><p>Projets</p><p>Facturation</p><p>Paramètres</p></div>
+<div class="reui-drawer-footer"><button class="reui-btn outline" data-close>Fermer</button></div>
+</div>
+<div class="reui-drawer" id="drawer-top" data-side="top" role="dialog" aria-modal="true">
+<div class="reui-drawer-header"><h3 class="reui-drawer-title">Notification</h3></div>
+<div class="reui-drawer-body"><p>Votre sauvegarde a été effectuée avec succès.</p></div>
+<div class="reui-drawer-footer"><button class="reui-btn" data-close>OK</button></div>
+</div><script id="rui-drawer-engine">(function(){"use strict";var overlay=document.getElementById("overlay"),stack=[];function focusables(root){return Array.prototype.slice.call(root.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(function(el){return!el.disabled&&el.offsetParent!==null})}function open(el){var prev=document.activeElement;overlay.classList.add("show"),requestAnimationFrame(function(){el.classList.add("show")}),stack.push({el,prev});var f=focusables(el);f.length&&f[0].focus()}function closeTop(){var top=stack.pop();top&&(top.el.classList.remove("show"),stack.length||overlay.classList.remove("show"),top.prev&&top.prev.focus&&top.prev.focus())}document.querySelectorAll("[data-open]").forEach(function(btn){btn.addEventListener("click",function(){open(document.getElementById("drawer-"+btn.dataset.open))})}),document.querySelectorAll("[data-close]").forEach(function(btn){btn.addEventListener("click",closeTop)}),overlay.addEventListener("click",closeTop),document.addEventListener("keydown",function(e){if(e.key==="Escape"&&stack.length&&closeTop(),e.key==="Tab"&&stack.length){var top=stack[stack.length-1].el,f=focusables(top);if(!f.length)return;var first=f[0],last=f[f.length-1];e.shiftKey&&document.activeElement===first?(e.preventDefault(),last.focus()):!e.shiftKey&&document.activeElement===last&&(e.preventDefault(),first.focus())}}),window.reuiDrawer={open,closeTop,focusables}})();
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-drawer-p6.txt

@@ -1,27 +1,42 @@
-# AK DESIGN — COMPOSANT Champ autocomplétion — PARTIE 3/3 (suite directe de comp-alphakorner-reui-autocomplete-p2.txt)
+# AK DESIGN — COMPOSANT Champ autocomplétion — PARTIE 3/7 (suite directe de comp-alphakorner-reui-autocomplete-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-autocomplete-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</script><script>(function(){"use strict";var FRAMEWORKS=window.AC_FRAMEWORKS,CITIES=window.AC_CITIES;Autocomplete(document.getElementById("live-ac"),{items:FRAMEWORKS}),document.getElementById("ctl-size").addEventListener("change",function(){var el=document.getElementById("live-ac");el.className="cn-ac ac-sz-"+this.value}),Autocomplete(document.getElementById("group-ac"),{items:CITIES}),mountChipsPicker(document.getElementById("chips-wrap"),document.getElementById("chips-input"),document.getElementById("chips-ac"),FRAMEWORKS,["React","Next.js"]);var engineSrc=document.getElementById("rui-ac-engine").textContent;function standaloneVariantDoc(name,innerHtml,bootScript){var fullCss=document.querySelector("style").textContent,scriptsHtml=bootScript?`
-<script>
-`+engineSrc+`
-<\/script>
-<script>
-`+bootScript+`
-<\/script>`:"";return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+scriptsHtml+`
-</body>
-</html>`}var BOOT={"Avec groupes":'Autocomplete(document.getElementById("group-ac"), {items: window.AC_CITIES});',"\xC9tat vide":null,"Multi-s\xE9lection avec chips":'mountChipsPicker(document.getElementById("chips-wrap"), document.getElementById("chips-input"), document.getElementById("chips-ac"), window.AC_FRAMEWORKS, ["React","Next.js"]);',"3 tailles c\xF4te \xE0 c\xF4te":null};document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim(),BOOT[name])});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+dius:7px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}.cn-ac-item:hover,.cn-ac-item.hl{background:var(--accent)}.cn-ac-item.selected{font-weight:600}.cn-ac-item .check{width:14px;height:14px;color:var(--primary);visibility:hidden}.cn-ac-item.selected .check{visibility:visible}.cn-ac-empty{padding:14px;text-align:center;font-size:12.5px;color:var(--muted-foreground)}.cn-ac-chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;border:1px solid var(--input);border-radius:8px;padding:5px 6px;min-height:36px;background:var(--background)}.cn-ac-chip{display:inline-flex;align-items:center;gap:4px;background:var(--muted);border-radius:6px;padding:2px 4px 2px 8px;font-size:12px}.cn-ac-chip button{border:none;background:none;cursor:pointer;color:var(--muted-foreground);display:flex;align-items:center;padding:2px}.cn-ac-chips input{border:none;outline:none;flex:1;min-width:60px;font-size:13px;background:transparent;color:var(--foreground);font-family:var(--font)}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:flex-start;justify-content:center;min-height:60px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Autocomplete</h1>
+<p>Port HTML/CSS/JS autonome de <code>reui/autocomplete.tsx</code> — filtrage en direct, navigation clavier (↑ ↓ Entrée Échap), groupes, état vide, effacement, 3 tailles, et variante multi-sélection (chips).</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur (sélection unique)</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Taille</label>
+<select id="ctl-size"><option value="sm">sm</option><option value="default" selected>default</option><option value="lg">lg</option></select>
+</div>
+</div>
+<div class="reui-panel">
+<div class="cn-ac ac-sz-default" id="live-ac">
+<div class="cn-ac-input-wrap">
+<input class="cn-ac-input" placeholder="Rechercher un framework…" autocomplete="off">
+<span class="cn-ac-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg></span>
+<span class="cn-ac-clear" style="display:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+</div>
+<div class="cn-ac-popup"></div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables</h2>
+<div class="reui-grid-2" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Avec groupes"><div class="reui-mini-label">Avec groupes (villes d'Alsace / hors région)</div>
+<div class="reui-variant-demo"><div class="cn-ac ac-sz-default" id="group-ac">
+<div class="cn-ac-input-wrap"><input class="cn-ac-input" placeholder="Choisir une ville…" autocomplete="off"></div>
+<div class="cn-ac-popup"></div>
+</div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Avec groupes</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="État vide"><div class="reui-mini-label">État vide (aucun résultat)</div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-autocomplete-p4.txt

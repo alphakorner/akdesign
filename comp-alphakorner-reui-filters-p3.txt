@@ -1,8 +1,49 @@
-# AK DESIGN — COMPOSANT Filters — PARTIE 3/3 (suite directe de comp-alphakorner-reui-filters-p2.txt)
+# AK DESIGN — COMPOSANT Filters — PARTIE 3/7 (suite directe de comp-alphakorner-reui-filters-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-filters-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-<path d="M9 12h6M12 9v6"/></svg>Groupe',addGroup.addEventListener("click",function(){addGroupTo(group.id)}),wrap.appendChild(addGroup)}return wrap}function renderChip(rule){var field=FIELDS[rule.field],incomplete=(rule.value===void 0||rule.value==="")&&arityOf(field,rule.operator)!=="none",chip=document.createElement("span");chip.className="reui-chip",chip.setAttribute("data-incomplete",incomplete?"true":"false");var removeBtn=document.createElement("button");removeBtn.className="reui-chip-remove",removeBtn.type="button",removeBtn.setAttribute("aria-label","Supprimer la condition"),removeBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',removeBtn.addEventListener("click",function(e){e.stopPropagation(),removeNode(rule.id)}),chip.appendChild(removeBtn);var fieldSeg=document.createElement("span");fieldSeg.className="reui-chip-seg reui-chip-field",fieldSeg.textContent=field.label,chip.appendChild(fieldSeg);var opSeg=document.createElement("span");if(opSeg.className="reui-chip-seg reui-chip-op",opSeg.textContent=opLabel(field,rule.operator),chip.appendChild(opSeg),arityOf(field,rule.operator)!=="none"){var valSeg=document.createElement("span");valSeg.className="reui-chip-seg reui-chip-value",valSeg.textContent=valueSummary(rule),chip.appendChild(valSeg)}return[fieldSeg,opSeg].forEach(function(seg){seg.addEventListener("click",function(e){e.stopPropagation(),toggleEditor(rule.id,chip)})}),chip.querySelector(".reui-chip-value")&&chip.querySelector(".reui-chip-value").addEventListener("click",function(e){e.stopPropagation(),toggleEditor(rule.id,chip)}),openEditorId===rule.id&&chip.appendChild(renderEditor(rule)),chip}function toggleEditor(ruleId,chipEl){openEditorId=openEditorId===ruleId?null:ruleId,render()}function renderEditor(rule){var field=FIELDS[rule.field],editor=document.createElement("div");editor.className="reui-editor",editor.setAttribute("data-open","true"),editor.addEventListener("click",function(e){e.stopPropagation()});var fieldRow=document.createElement("div");fieldRow.className="reui-editor-row",fieldRow.innerHTML="<label>Champ</label>";var fieldSelect=document.createElement("select");FIELD_ORDER.forEach(function(fid){var opt=document.createElement("option");opt.value=fid,opt.textContent=FIELDS[fid].label,fid===rule.field&&(opt.selected=!0),fieldSelect.appendChild(opt)}),fieldSelect.addEventListener("change",function(){rule.field=fieldSelect.value;var newField=FIELDS[rule.field],ops=OPERATORS[newField.type];rule.operator=ops[0].value,rule.value=void 0,render()}),fieldRow.appendChild(fieldSelect),editor.appendChild(fieldRow);var opRow=document.createElement("div");opRow.className="reui-editor-row",opRow.innerHTML="<label>Op\xE9rateur</label>";var opSelect=document.createElement("select");(OPERATORS[field.type]||OPERATORS.text).forEach(function(op){var opt=document.createElement("option");opt.value=op.value,opt.textContent=op.label,op.value===rule.operator&&(opt.selected=!0),opSelect.appendChild(opt)}),opSelect.addEventListener("change",function(){var prevArity=arityOf(field,rule.operator);rule.operator=opSelect.value;var nextArity=arityOf(field,rule.operator);prevArity!==nextArity&&(rule.value=nextArity==="many"?[]:void 0),render()}),opRow.appendChild(opSelect),editor.appendChild(opRow);var arity=arityOf(field,rule.operator);if(arity!=="none"){var valRow=document.createElement("div");if(valRow.className="reui-editor-row",valRow.innerHTML="<label>Valeur</label>",field.type==="select"&&arity==="many"){var current=Array.isArray(rule.value)?rule.value.slice():[];(field.options||[]).forEach(function(o){var lbl=document.createElement("label");lbl.className="reui-editor-check";var cb=document.createElement("input");cb.type="checkbox",cb.checked=current.indexOf(o.value)>-1,cb.addEventListener("change",function(){var idx=current.indexOf(o.value);cb.checked&&idx===-1&&current.push(o.value),!cb.checked&&idx>-1&&current.splice(idx,1),rule.value=current.slice(),render()}),lbl.appendChild(cb),lbl.appendChild(document.createTextNode(o.label)),valRow.appendChild(lbl)})}else if(field.type==="select"){var sel=document.createElement("select"),placeholder=document.createElement("option");placeholder.value="",placeholder.textContent="Choisir\u2026",sel.appendChild(placeholder),(field.options||[]).forEach(function(o){var opt=document.createElement("option");opt.value=o.value,opt.textContent=o.label,rule.value===o.value&&(opt.selected=!0),sel.appendChild(opt)}),sel.addEventListener("change",function(){rule.value=sel.value||void 0,render()}),valRow.appendChild(sel)}else if(field.type==="number"&&arity==="range"){let commitRange=function(){rule.value=[from.value!==""?Number(from.value):void 0,to.value!==""?Number(to.value):void 0],render()};var rangeWrap=document.createElement("div");rangeWrap.className="reui-editor-range";var from=document.createElement("input");from.type="number",from.placeholder="Min";var to=document.createElement("input");to.type="number",to.placeholder="Max";var rv=Array.isArray(rule.value)?rule.value:[void 0,void 0];rv[0]!==void 0&&(from.value=rv[0]),rv[1]!==void 0&&(to.value=rv[1]),from.addEventListener("change",commitRange),to.addEventListener("change",commitRange),rangeWrap.appendChild(from),rangeWrap.appendChild(to),valRow.appendChild(rangeWrap)}else{var input=document.createElement("input");input.type=field.type==="number"?"number":field.type==="date"?"date":"text",input.placeholder=field.type==="text"?"Saisir une valeur\u2026":"",rule.value!==void 0&&(input.value=rule.value),input.addEventListener("change",function(){rule.value=field.type==="number"?input.value===""?void 0:Number(input.value):input.value||void 0,render()}),input.addEventListener("keydown",function(e){e.key==="Enter"&&(e.preventDefault(),openEditorId=null,render())}),valRow.appendChild(input)}editor.appendChild(valRow)}var actions=document.createElement("div");actions.className="reui-editor-actions";var closeBtn=document.createElement("button");closeBtn.className="reui-editor-btn",closeBtn.type="button",closeBtn.textContent="Fermer",closeBtn.addEventListener("click",function(){openEditorId=null,render()});var applyBtn=document.createElement("button");applyBtn.className="reui-editor-btn",applyBtn.type="button",applyBtn.setAttribute("data-variant","primary"),applyBtn.textContent="Appliquer",applyBtn.addEventListener("click",function(){openEditorId=null,render()}),actions.appendChild(closeBtn),actions.appendChild(applyBtn),editor.appendChild(actions);function valSegUpdate(){}return editor}function renderJsonOnly(){fqJson.textContent=JSON.stringify(query,null,2)}function render(){fqRoot.innerHTML="",fqRoot.appendChild(renderGroup(query,!0)),renderJsonOnly()}document.addEventListener("click",function(e){!e.target.closest(".reui-chip")&&!e.target.closest(".reui-editor")&&openEditorId!==null&&(openEditorId=null,render())}),render()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+.reui-fq-add:hover{border-color:var(--primary);color:var(--primary);background:color-mix(in srgb, var(--primary) 6%, transparent);}
+.reui-fq-add svg{width:13px;height:13px;}
+
+/* editor popover */
+.reui-editor{
+  position:absolute;top:calc(100% + 6px);left:0;min-width:260px;background:var(--popover);color:var(--popover-foreground);
+  border-radius:var(--radius-lg);box-shadow:0 10px 28px -6px rgba(0,0,0,.22),0 0 0 1px color-mix(in srgb, var(--foreground) 8%, transparent);
+  padding:12px;z-index:30;display:none;
+}
+.reui-editor[data-open="true"]{display:block;}
+.reui-editor-row{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
+.reui-editor-row label{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);}
+.reui-editor select,.reui-editor input{
+  width:100%;height:28px;border:1px solid var(--input);background:color-mix(in srgb, var(--input) 18%, transparent);
+  border-radius:var(--radius-sm);padding:0 8px;font-size:12.5px;color:var(--foreground);outline:none;
+}
+.reui-editor select:focus-visible,.reui-editor input:focus-visible{border-color:var(--ring);box-shadow:0 0 0 2px color-mix(in srgb, var(--ring) 30%, transparent);}
+.reui-editor-range{display:flex;gap:6px;align-items:center;}
+.reui-editor-check{display:flex;align-items:center;gap:6px;font-size:12px;padding:3px 0;}
+.reui-editor-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:4px;}
+.reui-editor-btn{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:var(--radius-sm);font-size:11.5px;font-weight:500;padding:5px 10px;cursor:pointer;}
+.reui-editor-btn[data-variant="primary"]{background:var(--primary);color:var(--primary-foreground);border-color:transparent;}
+.reui-editor-btn:hover{opacity:.9;}
+.reui-editor-backdrop{position:fixed;inset:0;z-index:20;}
+</style></head>
+<body>
+<div class="reui-page">
+<div class="reui-topbar">
+<div>
+<h1 class="reui-h1">Filters</h1>
+<p class="reui-lead">Générateur de filtres combinables — champ / opérateur / valeur, combinateurs <code>ET / OU</code>, groupes imbriqués, ajout et suppression de règles. Port fonctionnel simplifié de <code>reui/filters</code> (le module d'origine gère en plus le drag & drop, la recherche en cascade et les chargeurs async).</p>
+</div>
+<button class="reui-theme-toggle" id="themeToggle" aria-label="Basculer le thème">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+</button>
+</div>
+<div class="reui-section">
+<p class="reui-section-title">Générateur — champs : Nom (texte), Statut (sélection), Priorité (sélection), Montant (nombre), Échéance (date)</p>
+<div class="reui-panel">
+<p class="reui-hint">Cliquez sur une puce pour modifier champ / opérateur / valeur. Le bouton <strong>ET</strong>/<strong>OU</strong> change le combinateur de tout le groupe.</p>
+<div id="fqRoot"></div>
+<p class="reui-hint" style="margin:14px 0 4px;">Arbre de requête généré (<code>FilterQuery</code>) :</p><pre class="reui-json" id="fqJson"></pre></div>
+</div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-filters-p4.txt

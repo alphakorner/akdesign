@@ -1,8 +1,41 @@
-# AK DESIGN — COMPOSANT Widget de chat IA complet — PARTIE 4/4 (suite directe de comp-alphakorner-blocks-ai-05-p3.txt)
+# AK DESIGN — COMPOSANT Widget de chat IA complet — PARTIE 4/8 (suite directe de comp-alphakorner-blocks-ai-05-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-ai-05-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-x="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'+(cls?' class="'+cls+'"':"")+">"+(ICONS[name]||ICONS.circle)+"</svg>"}function blkStream(el,text,wordDelay,cb){var words=text.split(" "),shown=0;el.textContent="";var timer=setInterval(function(){shown++,el.textContent=words.slice(0,shown).join(" "),shown>=words.length&&(clearInterval(timer),cb&&cb())},wordDelay||40)}function blkTypingDots(){var s=document.createElement("span");return s.className="blk-typing",s.innerHTML="<span></span><span></span><span></span>",s}function blkSetupDropdown(root){var btn=root.querySelector("button"),menu=root.querySelector(".blk-dropdown-menu");function close(){root.classList.remove("open")}function open(){document.querySelectorAll(".blk-dropdown.open").forEach(function(d){d!==root&&d.classList.remove("open")}),root.classList.add("open")}return btn.addEventListener("click",function(e){e.stopPropagation(),root.classList.contains("open")?close():open()}),document.addEventListener("click",function(e){root.contains(e.target)||close()}),menu.querySelectorAll(".blk-dropdown-item").forEach(function(it){it.addEventListener("click",function(){close()})}),{close,open}}function blkAutosize(ta){ta.style.height="auto",ta.style.height=Math.min(ta.scrollHeight,200)+"px"}function blkFormatSize(bytes){return bytes<1024?bytes+" o":bytes<1024*1024?(bytes/1024).toFixed(1)+" Ko":(bytes/(1024*1024)).toFixed(1)+" Mo"}(function(){"use strict";var body=document.getElementById("ai05Body"),form=document.getElementById("ai05Form"),input=document.getElementById("ai05Input"),sendBtn=document.getElementById("ai05Send"),INITIAL=[{role:"assistant",text:"Bonjour, je suis votre assistant d'espace de travail. Je peux rediger, resumer des documents et transformer des notes en taches. Sur quoi travaillez-vous ?"},{role:"user",text:"Resume le plan de lancement du T3 en trois puces."},{role:"assistant",text:"- Lancer le nouvel onboarding le 18 septembre avec un test A/B sur les prix.\\n- Ouvrir l'Europe et l'Asie-Pacifique avec un paiement localise.\\n- Lancer l'API partenaire en beta privee avec 12 partenaires."}],REPLIES=["Voici un plan reutilisable : remplacer la reponse simulee par un vrai appel API, diffuser les jetons progressivement, et garder la mise en page telle quelle.","Pour un support multi-modeles, ajoutez un petit selecteur dans le pied du champ de saisie et transmettez le choix a votre backend.","Vous pouvez aussi ajouter des outils comme l'upload de fichiers ou la saisie vocale via des boutons dans le pied du champ."],replyIdx=0,busy=!1;function addBubble(role,text){var row=document.createElement("div");row.className="blk-msg "+role;var b=document.createElement("div");return b.className="blk-bubble",b.textContent=text,row.appendChild(b),body.appendChild(row),body.scrollTop=body.scrollHeight,b}INITIAL.forEach(function(m){addBubble(m.role,m.text)});function send(text){if(text=text.trim(),!(!text||busy)){addBubble("user",text),input.value="",sendBtn.disabled=!0,busy=!0,document.querySelectorAll("#ai05Suggestions .blk-suggest").forEach(function(s){s.disabled=!0});var row=document.createElement("div");row.className="blk-msg assistant";var b=document.createElement("div");b.className="blk-bubble",b.appendChild(blkTypingDots()),row.appendChild(b),body.appendChild(row),body.scrollTop=body.scrollHeight,setTimeout(function(){b.innerHTML="",blkStream(b,REPLIES[replyIdx%REPLIES.length],32,function(){busy=!1,document.querySelectorAll("#ai05Suggestions .blk-suggest").forEach(function(s){s.disabled=!1})}),replyIdx++,body.scrollTop=body.scrollHeight},900)}}form.addEventListener("submit",function(e){e.preventDefault(),send(input.value)}),input.addEventListener("input",function(){blkAutosize(input),sendBtn.disabled=!input.value.trim()||busy}),input.addEventListener("keydown",function(e){e.key==="Enter"&&!e.shiftKey&&(e.preventDefault(),form.requestSubmit())}),document.querySelectorAll("#ai05Suggestions .blk-suggest").forEach(function(s){s.addEventListener("click",function(){send(s.getAttribute("data-s"))})}),document.getElementById("ai05New").addEventListener("click",function(){body.innerHTML="",addBubble("assistant",INITIAL[0].text),input.value="",sendBtn.disabled=!0})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<button class="blk-btn blk-btn-outline" id="themeToggle" type="button" style="position:absolute;top:24px;right:16px;" title="Basculer le theme">🌙</button>
+<div class="reui-wrap">
+<div class="reui-page-header"><h1>AI Elements Chat</h1><p>Widget de chat complet : en-tete avec statut en ligne et nouvelle conversation, fil de messages avec indicateur de frappe anime, suggestions rapides, et champ de saisie avec pieces jointes et prompt rapide.</p></div>
+<div class="reui-section">
+<h2>Assistant complet</h2>
+<p class="reui-section-desc">Un fil de conversation type, une reponse simulee qui apparait mot par mot, et un champ de saisie avec pieces jointes et prompt rapide.</p>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div class="blk-ai05-widget">
+<div class="blk-ai05-head">
+<div class="who">
+<span class="name">Assistant</span>
+<span class="status"><span class="dot"></span>En ligne</span>
+</div>
+<div class="blk-ai05-head-actions">
+<button type="button" class="blk-btn blk-btn-ghost" id="ai05New" style="height:30px;padding:0 10px;font-size:12px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Nouvelle discussion</button>
+<button type="button" class="blk-btn blk-btn-ghost blk-icon-btn sm" aria-label="Reglages" title="Reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button>
+</div>
+</div>
+<div class="blk-ai05-body" id="ai05Body"></div>
+<div class="blk-ai05-foot">
+<div class="blk-suggest-row" id="ai05Suggestions" style="margin:0;">
+<button type="button" class="blk-suggest" data-s="Redige une annonce de lancement">Rediger une annonce de lancement</button>
+<button type="button" class="blk-suggest" data-s="Liste les risques ouverts">Lister les risques ouverts</button>
+<button type="button" class="blk-suggest" data-s="Transforme cela en taches">Transformer en taches</button>
+</div>
+<form id="ai05Form">
+<div class="blk-ai05-input-row"><textarea id="ai05Input" rows="1" placeholder="Message a l'assistant..."></textarea><button type="button" class="blk-btn blk-btn-ghost blk-icon-btn sm" aria-label="Joindre un fichier" title="Joindre un fichier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+<button type="button" class="blk-btn blk-btn-ghost blk-icon-btn sm" aria-label="Prompt rapide" title="Prompt rapide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></button>
+<button type="submit" class="blk-btn blk-btn-primary blk-icon-btn sm" id="ai05Send" aria-label="Envoyer" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-ai-05-p5.txt

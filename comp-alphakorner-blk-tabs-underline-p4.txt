@@ -1,0 +1,22 @@
+# AK DESIGN — COMPOSANT Onglets soulignement fluide — PARTIE 4/5 (suite directe de comp-alphakorner-blk-tabs-underline-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blk-tabs-underline-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<h2>Équipe</h2><p>5 membres, 2 invitations en attente.</p>
+<ul class="ak-tbu__rows">
+<li class="ak-tbu__row"><span class="ak-tbu__av" style="--g:linear-gradient(135deg,#f97316,#ef4444)">LM</span><div><b>Léa Martin</b><small>Direction artistique</small></div><span class="ak-tbu__pill" style="--c:#a78bfa">Admin</span></li>
+<li class="ak-tbu__row"><span class="ak-tbu__av" style="--g:linear-gradient(135deg,#22c55e,#14b8a6)">TR</span><div><b>Théo Roussel</b><small>Développement</small></div><span class="ak-tbu__pill" style="--c:#38bdf8">Éditeur</span></li>
+<li class="ak-tbu__row"><span class="ak-tbu__av" style="--g:linear-gradient(135deg,#8b5cf6,#ec4899)">SN</span><div><b>Sara Nguyen</b><small>Rédaction</small></div><span class="ak-tbu__pill" style="--c:#38bdf8">Éditeur</span></li>
+</ul>
+</div>
+<div class="ak-tbu__panel" role="tabpanel" id="ak-tbu-p4" aria-labelledby="ak-tbu-t4" tabindex="0">
+<h2>Paramètres</h2><p>Préférences de l'espace de travail.</p>
+<div class="ak-tbu__set"><span id="ak-tbu-s1">Notifications par e-mail<small>Résumé quotidien à 9 h</small></span><button class="ak-tbu__sw" role="switch" aria-checked="true" aria-labelledby="ak-tbu-s1"></button></div>
+<div class="ak-tbu__set"><span id="ak-tbu-s2">Mode compact<small>Densité d'affichage réduite</small></span><button class="ak-tbu__sw" role="switch" aria-checked="false" aria-labelledby="ak-tbu-s2"></button></div>
+<div class="ak-tbu__set"><span id="ak-tbu-s3">Accès invité<small>Liens publics en lecture seule</small></span><button class="ak-tbu__sw" role="switch" aria-checked="false" aria-labelledby="ak-tbu-s3"></button></div>
+</div>
+</div>
+</section><script>(function(){var bar=document.querySelector(".ak-tbu__bar"),line=bar.querySelector(".ak-tbu__line i"),ghost=bar.querySelector(".ak-tbu__ghost"),tabs=[].slice.call(bar.querySelectorAll(".ak-tbu__tab")),cs=getComputedStyle(document.documentElement),fast=cs.getPropertyValue("--ak-tbu-fast").trim(),slow=cs.getPropertyValue("--ak-tbu-slow").trim(),cur=tabs[0],lastL=null;function place(t,instant){var l=t.offsetLeft+10,r=t.offsetLeft+t.offsetWidth-10,full=bar.scrollWidth;if(line.parentNode.style.width=full+"px",!instant&&lastL!==null){var right=l>lastL;line.style.transition="clip-path "+fast+" cubic-bezier(.65,0,.35,1)",right?line.style.setProperty("--r",r+"px"):line.style.setProperty("--l",l+"px"),clearTimeout(place.t),place.t=setTimeout(function(){line.style.transition="clip-path "+slow+" cubic-bezier(.22,1,.36,1)",line.style.setProperty("--l",l+"px"),line.style.setProperty("--r",r+"px")},parseFloat(fast)*1e3*.55)}else line.style.transition="none",line.style.setProperty("--l",l+"px"),line.style.setProperty("--r",r+"px");lastL=l}function select(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute("aria-selected",on),x.tabIndex=on?0:-1,document.getElementById(x.getAttribute("aria-controls")).classList.toggle("is-on",on),document.getElementById(x.getAttribute("aria-controls")).inert=!on}),t!==cur&&place(t),cur=t,focus&&t.focus(),t.scrollIntoView({block:"nearest",inline:"nearest"})}tabs.forEach(function(t,i){t.addEventListener("click",function(){select(t)}),t.addEventListener("pointerenter",function(){ghost.style.setProperty("--gx",t.offsetLeft+10+"px"),ghost.style.setProperty("--gw",t.offsetWidth-20+"px")}),t.addEventListener("keydown",function(e){var n=null;e.key==="ArrowRight"?n=tabs[(i+1)%tabs.length]:e.key==="ArrowLeft"?n=tabs[(i-1+tabs.length)%tabs.length]:e.key==="Home"?n=tabs[0]:e.key==="End"&&(n=tabs[tabs.length-1]),n&&(e.preventDefault(),select(n,!0))})}),[].forEach.call(document.querySelectorAll(".ak-tbu__sw"),function(s){s.addEventListener("click",function(){s.setAttribute("aria-checked",s.getAttribute("aria-checked")!=="true")})}),document.querySelectorAll(".ak-tbu__panel:not(.is-on)").forEach(function(p){p.inert=!0});function sync(){place(cur,!0)}window.addEventListener("resize",sync),document.fonts&&document.fonts.ready&&document.fonts.ready.then(sync),sync()})();
+</script></body>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blk-tabs-underline-p5.txt

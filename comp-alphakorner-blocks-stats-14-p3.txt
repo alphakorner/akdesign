@@ -1,0 +1,37 @@
+# AK DESIGN — COMPOSANT Stats with Usage Breakdown — PARTIE 3/3 (suite directe de comp-alphakorner-blocks-stats-14-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+lign-items:center;gap:2px;margin-top:8px;height:6px}.blk-mixbar span{height:100%;border-radius:2px;width:0%;transition:width .8s cubic-bezier(.22,1,.36,1)}.blk-list{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}.blk-list li{display:flex;align-items:center;gap:8px;font-size:12.5px}.blk-list .dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}.blk-list .amt{color:var(--muted-foreground)}.blk-footnote{margin:20px 0 0;font-size:12px;color:var(--muted-foreground)}.blk-footnote a{color:var(--success-foreground);text-decoration:none}.blk-footnote a:hover{text-decoration:underline}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<div>
+<h1>Stats with Usage Breakdown</h1>
+<p>Carte de coût mensuel avec répartition par ressource (barre mixte + liste détaillée) — port HTML/CSS/JS autonome, sans dépendance.</p>
+</div>
+<button class="reui-theme-btn" id="themeBtn" type="button">Thème</button>
+</div>
+<div class="reui-section">
+<h2>Coût mensuel et répartition</h2>
+<p class="reui-section-desc">La barre mixte cumule les proportions de chaque ressource ; la liste détaille montant et pourcentage.</p>
+<div class="blk-card">
+<div class="blk-top">
+<h3>Usage</h3>
+<span class="blk-delta-badge">+12,5&#37;</span>
+</div>
+<div class="blk-amount">
+<span class="big">860 €</span>
+<span class="small">ce mois-ci</span>
+</div>
+<div class="blk-breakdown-title">Répartition des ressources</div>
+<div class="blk-mixbar" id="blkMixbar"></div>
+<ul class="blk-list" id="blkList" role="list"></ul>
+<p class="blk-footnote">Configurez les limites dans les <a href="#">paramètres de ressources</a>.</p>
+</div>
+</div>
+</div><script>(function(){"use strict";var root=document.documentElement,themeBtn=document.getElementById("themeBtn");try{var saved=localStorage.getItem("blk-theme");saved&&root.setAttribute("data-theme",saved)}catch{}themeBtn.addEventListener("click",function(){var current=root.getAttribute("data-theme"),isDark=current?current==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches,next=isDark?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("blk-theme",next)}catch{}});var data=[{label:"Calcul",amount:450,pct:52.3,color:"#10b981"},{label:"Stockage",amount:285,pct:33.1,color:"#f59e0b"},{label:"Bande passante",amount:125,pct:14.6,color:"#f43f5e"}],mix=document.getElementById("blkMixbar"),reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;mix.innerHTML=data.map(function(item,i){return'<span id="mix-'+i+'" style="background:'+item.color+'" data-pct="'+item.pct+'"></span>'}).join(""),data.forEach(function(item,i){var el=document.getElementById("mix-"+i);if(reduceMotion){el.style.width=item.pct+"%";return}setTimeout(function(){el.style.width=item.pct+"%"},80+i*70)});var list=document.getElementById("blkList");list.innerHTML=data.map(function(item){return'<li><span class="dot" style="background:'+item.color+'"></span><span>'+item.label+'</span><span class="amt">('+item.amount+" \u20AC / "+item.pct+"&#37;)</span></li>"}).join("")})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

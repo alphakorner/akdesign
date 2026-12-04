@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Wheel Carousel — PARTIE 5/5 (suite directe de comp-alphakorner-uselayouts-wheel-carousel-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+,scheduleLoop()}listWrap.addEventListener("wheel",function(e){e.preventDefault(),targetIndex=null,rot+=e.deltaY*.012,velocity=e.deltaY*.012*.3,scheduleLoop()},{passive:!1}),listWrap.addEventListener("pointerdown",function(e){dragging=!0,targetIndex=null,velocity=0,dragStartY=e.clientY,dragStartRot=rot;try{listWrap.setPointerCapture(e.pointerId)}catch{}scheduleLoop()}),listWrap.addEventListener("pointermove",function(e){if(dragging){var delta=e.clientY-dragStartY,next=dragStartRot-delta*.018;velocity=(next-rot)*1.1,rot=next,scheduleLoop()}});function endDrag(e){if(dragging){dragging=!1;try{listWrap.releasePointerCapture(e.pointerId)}catch{}scheduleLoop()}}listWrap.addEventListener("pointerup",endDrag),listWrap.addEventListener("pointercancel",endDrag),listWrap.addEventListener("keydown",function(e){e.key==="ArrowDown"||e.key==="ArrowRight"?(e.preventDefault(),scrollToIndex(Math.round(rot)+1)):(e.key==="ArrowUp"||e.key==="ArrowLeft")&&(e.preventDefault(),scrollToIndex(Math.round(rot)-1))}),window.addEventListener("resize",function(){applyTransforms(rot)}),applyTransforms(0)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

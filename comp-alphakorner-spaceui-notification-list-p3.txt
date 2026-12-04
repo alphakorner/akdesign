@@ -1,0 +1,26 @@
+# AK DESIGN — COMPOSANT Pile de notifications — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-notification-list-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<p>Port HTML/CSS/JS autonome d'une pile de notifications compactée qui se déplie au survol, avec un texte de pied de liste qui bascule entre « Notifications » et « Tout voir ».</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Survolez la pile pour la déplier.</p>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div class="su-nl" id="nl">
+<div class="su-nl-stack" id="nl-stack"></div>
+<div class="su-nl-footer">
+<div class="su-nl-badge" id="nl-badge">3</div>
+<div class="su-nl-footer-text">
+<span class="collapsed-txt">Notifications</span>
+<span class="expanded-txt">Tout voir<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var NOTIFS=[{title:"D\xE9ploiement termin\xE9",sub:"Publi\xE9 en 8,2 s",time:"\xE0 l'instant",count:2},{title:"Paiement re\xE7u",sub:"Facture #0231 r\xE9gl\xE9e",time:"il y a 2 min"},{title:"Sauvegarde effectu\xE9e",sub:"Aucune erreur d\xE9tect\xE9e",time:"il y a 6 min"}],nl=document.getElementById("nl"),stack=document.getElementById("nl-stack"),badge=document.getElementById("nl-badge");badge.textContent=String(NOTIFS.length);var cardEls=[];NOTIFS.forEach(function(n,i){var card=document.createElement("div");card.className="su-nl-card",card.style.zIndex=String(NOTIFS.length-i),card.innerHTML='<div class="su-nl-card-head"><h6>'+n.title+"</h6>"+(n.count?'<div class="su-nl-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 1 3 6.7L3 21l2.3-3A8.96 8.96 0 0 1 3 12z"/></svg><span>'+n.count+"</span></div>":"")+'</div><div class="su-nl-sub">'+n.time+" \u2022 "+n.sub+"</div>",stack.appendChild(card),cardEls.push(card)});function layout(expanded){cardEls.forEach(function(card,i){card.style.marginTop=(i===0?0:expanded?4:-44)+"px",card.style.transform="scaleX("+(expanded?1:1-i*.05)+")"})}layout(!1),nl.addEventListener("mouseenter",function(){nl.classList.add("expanded"),layout(!0)}),nl.addEventListener("mouseleave",function(){nl.classList.remove("expanded"),layout(!1)}),nl.addEventListener("focusin",function(){nl.classList.add("expanded"),layout(!0)}),nl.addEventListener("focusout",function(){nl.classList.remove("expanded"),layout(!1)})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

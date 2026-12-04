@@ -1,8 +1,44 @@
-# AK DESIGN — COMPOSANT Réaction emoji — PARTIE 3/3 (suite directe de comp-alphakorner-rareui-emoji-reaction-p2.txt)
+# AK DESIGN — COMPOSANT Réaction emoji — PARTIE 3/6 (suite directe de comp-alphakorner-rareui-emoji-reaction-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-emoji-reaction-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-{document.getElementById(id).addEventListener("change",buildLive)}),buildLive();var msgHost=document.getElementById("er-messages");["Salut, \xE7a avance sur la maquette ?","On se cale demain 14h ?"].forEach(function(msg){var bubble=document.createElement("div");bubble.style.display="flex",bubble.style.alignItems="center",bubble.style.gap="10px",bubble.innerHTML='<div style="background:var(--muted);border-radius:16px;padding:10px 14px;font-size:13px;max-width:220px;">'+msg+"</div>";var inst=createEmojiReaction({size:"sm"});bubble.appendChild(inst.el),msgHost.appendChild(bubble)}),document.getElementById("er-edge-left").appendChild(createEmojiReaction({size:"md",align:"left"}).el),document.getElementById("er-edge-right").appendChild(createEmojiReaction({size:"md",align:"right"}).el)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+{width:24px;height:24px}.rui-er-emoji-last{font-size:1.3em;line-height:1}.rui-er-bar{position:absolute;z-index:30;display:flex;align-items:center;border-radius:9999px;background:#f4f4f9;transform-origin:bottom center;opacity:0;transform:scale(.85) translateY(10px);transition:opacity .18s cubic-bezier(.34,1.56,.64,1),transform .18s cubic-bezier(.34,1.56,.64,1);pointer-events:none}:root[data-theme=dark] .rui-er-bar{background:#262626}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rui-er-bar{background:#262626}}.rui-er-bar.rui-er-open{opacity:1;transform:scale(1) translateY(0);pointer-events:auto}.rui-er-bar.rui-er-top{bottom:calc(100% + 16px)}.rui-er-bar.rui-er-bottom{top:calc(100% + 16px)}.rui-er-item{position:relative;z-index:10;display:grid;place-items:center;border-radius:9999px;border:none;background:none;cursor:pointer;outline:none;transition:transform .15s;padding:0}.rui-er-item:hover{transform:scale(1.28) translateY(-4px)}.rui-er-item:active{transform:scale(.92)}.rui-er-item:focus-visible{box-shadow:0 0 0 2px var(--ring);border-radius:9999px}.rui-er-item span{font-size:1.6em;line-height:1;display:block}.rui-er-tail{position:absolute;border-radius:9999px;background:#f4f4f9}:root[data-theme=dark] .rui-er-tail{background:#262626}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rui-er-tail{background:#262626}}.rui-er-particle{position:absolute;left:0;top:0;pointer-events:none;font-size:1.4em;will-change:transform,opacity;z-index:5}.rui-er-demo-row{display:flex;align-items:center;gap:40px;flex-wrap:wrap;min-height:120px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Emoji Reaction</h1>
+<p>Port HTML/CSS/JS autonome de <code>emoji-reaction.tsx</code> — bouton de réaction façon « tapback » iMessage : ouvre une barre d'emoji qui se positionne automatiquement au-dessus ou en-dessous selon la place disponible, avec envol de particules à chaque réaction (clic, appui long qui répète, ou navigation clavier).</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur en direct</h2>
+<p class="reui-section-desc">Clique sur le bouton souriant pour ouvrir la barre. Maintiens un emoji appuyé pour enchaîner les envols. Flèches ← → pour naviguer au clavier.</p>
+<div class="reui-controls">
+<div class="reui-control"><label>Taille</label>
+<select id="er-size"><option value="sm">sm</option><option value="md" selected>md</option><option value="lg">lg</option></select>
+</div>
+<div class="reui-control"><label>Alignement</label>
+<select id="er-align"><option value="left">left</option><option value="center" selected>center</option><option value="right">right</option></select>
+</div>
+</div>
+<div class="reui-panel">
+<div class="rui-er-demo-row" id="er-live"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage : messages</h2>
+<div class="reui-panel">
+<div class="rui-er-demo-row" id="er-messages"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Près du bord de l'écran</h2>
+<p class="reui-section-desc">La barre se recale automatiquement pour rester visible et bascule au-dessus/en-dessous du déclencheur selon la place disponible.</p>
+<div class="reui-panel" style="display:flex;justify-content:space-between;">
+<div id="er-edge-left"></div>
+<div id="er-edge-right"></div>
+</div>
+</div>
+<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://rareui.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Rare UI</a></p>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-emoji-reaction-p4.txt

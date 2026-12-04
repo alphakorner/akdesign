@@ -1,0 +1,17 @@
+# AK DESIGN — COMPOSANT Slider de plage + bulle — PARTIE 3/3 (suite directe de comp-alphakorner-ui-range-slider-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="ak-rg-head"><h2 id="ak-rg-t">Budget par nuit</h2><output id="ak-rg-out" aria-live="polite">120 € – 680 €</output></div>
+<div class="ak-rg-hist" aria-hidden="true"></div>
+<div class="ak-rg-track">
+<div class="ak-rg-rail"></div><div class="ak-rg-fill"></div>
+<input type="range" min="0" max="1000" step="10" value="120" aria-label="Prix minimum">
+<input type="range" min="0" max="1000" step="10" value="680" aria-label="Prix maximum">
+<span class="ak-rg-bub" aria-hidden="true"></span><span class="ak-rg-bub hot" aria-hidden="true"></span>
+</div>
+<div class="ak-rg-scale"><span>0 €</span><span>250 €</span><span>500 €</span><span>750 €</span><span>1 000 €</span></div>
+</section><script>(function(){for(var root=document.querySelector(".ak-rg"),ins=root.querySelectorAll("input"),bub=root.querySelectorAll(".ak-rg-bub"),fill=root.querySelector(".ak-rg-fill"),out=root.querySelector("#ak-rg-out"),hist=root.querySelector(".ak-rg-hist"),max=+ins[0].max,T=22,GAP=50,bars=[],N=32,i=0;i<N;i++){var b=document.createElement("i");b.style.height=18+Math.round(78*Math.abs(Math.sin(i*1.7)*Math.cos(i*.33)))+"%",hist.appendChild(b),bars.push(b)}function eur(v){return v.toLocaleString("fr-FR")+" \u20AC"}function pos(v){return"calc("+v/max*100+"% + "+(T/2-v/max*T)+"px)"}function render(){var a=+ins[0].value,b2=+ins[1].value;fill.style.left=pos(a),fill.style.width="calc("+(b2-a)/max*100+"% - "+(b2-a)/max*T+"px)",bub[0].style.left=pos(a),bub[1].style.left=pos(b2),bub[0].textContent=eur(a),bub[1].textContent=eur(b2),out.textContent=eur(a)+" \u2013 "+eur(b2),ins[0].setAttribute("aria-valuetext",eur(a)),ins[1].setAttribute("aria-valuetext",eur(b2)),bars.forEach(function(el,k){var v=(k+.5)/N*max;el.classList.toggle("on",v>=a&&v<=b2)})}ins.forEach(function(inp,k){inp.addEventListener("input",function(){var a=+ins[0].value,b2=+ins[1].value;b2-a<GAP&&(k===0?ins[0].value=b2-GAP:ins[1].value=a+GAP),inp.style.zIndex=2,ins[1-k].style.zIndex=1,render()});function hot(){bub[k].classList.add("hot"),bub[1-k].classList.remove("hot")}inp.addEventListener("pointerdown",hot),inp.addEventListener("focus",hot)}),render()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

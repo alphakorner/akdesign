@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Filters — PARTIE 1/3
+# AK DESIGN — COMPOSANT Filters — PARTIE 1/7
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-filters-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -52,70 +52,5 @@ Voici le code de référence HTML + CSS (+ JS) à reproduire à l'identique en l
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
-body{background:var(--background);color:var(--foreground);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;}
-.reui-page{max-width:1080px;margin:0 auto;padding:32px 20px 100px;}
-.reui-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px;}
-.reui-h1{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px;}
-.reui-lead{color:var(--muted-foreground);font-size:13px;max-width:700px;margin:0;}
-.reui-theme-toggle{border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:var(--radius-md);width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;}
-.reui-theme-toggle:hover{background:var(--muted);}
-.reui-theme-toggle svg{width:16px;height:16px;}
-.reui-section{margin-top:32px;}
-.reui-section-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);margin:0 0 14px;}
-.reui-panel{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:22px;}
-.reui-hint{font-size:12px;color:var(--muted-foreground);margin:0 0 16px;}
-.reui-json{margin-top:16px;background:var(--muted);border-radius:var(--radius-md);padding:10px 12px;font-size:11px;font-family:ui-monospace,Menlo,monospace;color:var(--muted-foreground);white-space:pre-wrap;word-break:break-word;max-height:160px;overflow:auto;}
-
-/* ===== Filters builder (simplified functional port of reui/filters) ===== */
-.reui-fq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
-.reui-fq-where{font-size:12.5px;font-weight:600;color:var(--muted-foreground);}
-.reui-combinator{
-  appearance:none;border:1px solid var(--border);background:var(--muted);color:var(--foreground);border-radius:999px;
-  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:3px 10px;cursor:pointer;flex:none;
-}
-.reui-combinator:hover{background:color-mix(in srgb, var(--primary) 8%, var(--muted));}
-.reui-group{
-  position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px dashed var(--border);
-  border-radius:var(--radius-lg);padding:10px;background:color-mix(in srgb, var(--muted) 35%, transparent);
-}
-.reui-group[data-root="true"]{border:0;background:transparent;padding:0;}
-.reui-group-remove{border:0;background:transparent;color:var(--muted-foreground);cursor:pointer;border-radius:999px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex:none;}
-.reui-group-remove:hover{background:var(--muted);color:var(--destructive);}
-.reui-group-remove svg{width:11px;height:11px;}
-
-.reui-chip{
-  position:relative;display:inline-flex;align-items:center;gap:0;border:1px solid var(--border);border-radius:999px;
-  background:var(--card);font-size:12px;overflow:visible;
-}
-.reui-chip-seg{padding:5px 10px;cursor:pointer;white-space:nowrap;}
-.reui-chip-seg:hover{background:var(--muted);}
-.reui-chip-field{font-weight:600;border-radius:999px 0 0 999px;}
-.reui-chip-op{color:var(--muted-foreground);border-left:1px solid var(--border);border-right:1px solid var(--border);}
-.reui-chip-value{font-weight:500;max-width:160px;overflow:hidden;text-overflow:ellipsis;}
-.reui-chip[data-incomplete="true"]{border-style:dashed;color:var(--muted-foreground);}
-.reui-chip-remove{border:0;background:transparent;color:var(--muted-foreground);cursor:pointer;border-radius:999px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;margin-right:2px;flex:none;}
-.reui-chip-remove:hover{background:var(--muted);color:var(--destructive);}
-.reui-chip-remove svg{width:11px;height:11px;}
-
-.reui-fq-add{
-  appearance:none;border:1px dashed var(--border);background:transparent;color:var(--muted-foreground);border-radius:999px;
-  font-size:12px;font-weight:500;padding:5px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
-}
-.reui-fq-add:hover{border-color:var(--primary);color:var(--primary);background:color-mix(in srgb, var(--primary) 6%, transparent);}
-.reui-fq-add svg{width:13px;height:13px;}
-
-/* editor popover */
-.reui-editor{
-  position:absolute;top:calc(100% + 6px);left:0;min-width:260px;background:var(--popover);color:var(--popover-foreground);
-  border-radius:var(--radius-lg);box-shadow:0 10px 28px -6px rgba(0,0,0,.22),0 0 0 1px color-mix(in srgb, var(--foreground) 8%, transparent);
-  padding:12px;z-index:30;display:none;
-}
-.reui-editor[data-open="true"]{display:block;}
-.reui-editor-row{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
-.reui-editor-row label{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);}
-.reui-editor select,.reui-editor input{
-  width:100%;height:28px;border:1px solid var(--input);background:color-mix(in srgb, var(--input) 18%, transparent);
-  border-radius:var(--radius-sm);padding:0 8px;font-size:12.5px;color:var(--foreground);outline:none;
-}
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-filters-p2.txt

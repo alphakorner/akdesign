@@ -1,0 +1,28 @@
+# AK DESIGN — COMPOSANT Infinite Grid — PARTIE 3/4 (suite directe de comp-alphakorner-uselayouts-infinite-grid-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-infinite-grid-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+gin-top:2px}.usl-ig-hint{position:absolute;bottom:14px;left:50%;transform:translate(-50%);font-size:11px;color:#a3a3a3;background:#ffffffd9;padding:5px 12px;border-radius:999px;pointer-events:none}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Infinite Grid</h1>
+<p>Port HTML/CSS/JS autonome de <code>infinite-grid.tsx</code> (uselayouts) — canevas produit à panoramique libre qui se répète à l'infini dans les deux axes : glissez, faites défiler, ou utilisez la molette pour parcourir une grille infinie d'images et de légendes. Les photos produit sont remplacées par des aplats de couleur (aucune requête réseau).</p>
+</div>
+<div class="reui-section">
+<h2>Grille infinie</h2>
+<p class="reui-section-desc">Glissez avec la souris ou le doigt, ou utilisez la molette de la souris. Le déplacement s'accompagne d'une légère inertie et boucle sans fin dans les deux directions.</p>
+<div class="reui-panel">
+<div class="usl-ig-root">
+<section class="usl-ig-section" id="usl-ig-section" tabindex="0">
+<div class="usl-ig-blob"><div class="usl-ig-b1"></div><div class="usl-ig-b2"></div></div>
+<div class="usl-ig-matrix" id="usl-ig-matrix"></div>
+<span class="usl-ig-hint">Glisser pour explorer</span>
+</section>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";for(var ITEMS=[{id:"a-01",title:"A-01 CASQUE STUDIO",sub:"540,00 \u20AC",color:"linear-gradient(135deg,#1f2937,#374151)"},{id:"w-02",title:"W-02 CHRONO AUTO",sub:"2 100,00 \u20AC",color:"linear-gradient(135deg,#78350f,#b45309)"},{id:"c-03",title:"C-03 OPTIQUE MONO",sub:"3 450,00 \u20AC",color:"linear-gradient(135deg,#111827,#1f2937)"},{id:"s-04",title:"S-04 ENCEINTE TRANSLUCIDE",sub:"680,00 \u20AC",color:"linear-gradient(135deg,#0c4a6e,#0284c7)"},{id:"k-05",title:"K-05 CLAVIER USIN\xC9",sub:"320,00 \u20AC",color:"linear-gradient(135deg,#3f3f46,#71717a)"},{id:"m-06",title:"M-06 SOURIS ERGO",sub:"160,00 \u20AC",color:"linear-gradient(135deg,#4c1d95,#7c3aed)"},{id:"e-07",title:"E-07 LUNETTES TITANE",sub:"410,00 \u20AC",color:"linear-gradient(135deg,#78716c,#a8a29e)"},{id:"l-08",title:"L-08 LAMPE ARCHITECTE",sub:"750,00 \u20AC",color:"linear-gradient(135deg,#7c2d12,#c2410c)"}],COLUMNS=4,GAP_VW=2.5,CARD_VW=22,section=document.getElementById("usl-ig-section"),matrix=document.getElementById("usl-ig-matrix"),blockRefs=[],r=0;r<3;r++)for(var c=0;c<3;c++){var block=document.createElement("div");block.className="usl-ig-block",block.style.gridTemplateColumns="repeat("+COLUMNS+",1fr)",block.style.gap=GAP_VW+"vw",ITEMS.forEach(function(item){var wrap=document.createElement("div");wrap.className="usl-ig-item",wrap.style.width=CARD_VW+"vw",wrap.innerHTML='<div class="usl-ig-card"><div class="usl-ig-swatch" style="background-image:'+item.color+';"></div><div class="usl-ig-label"><p>'+item.title+"</p><span>"+item.sub+"</span></div></div>",block.appendChild(wrap)}),matrix.appendChild(block),r===1&&c===1&&blockRefs.push(block)}var singleBlock=blockRefs[0],current={x:0,y:0},target={x:0,y:0},velocity={vx:0,vy:0},blockDim={w:0,h:0},dragging=!1,dragStart={x:0,y:0},dragStartTarget={x:0,y:0},lastPointer={x:0,y:0,time:0},initialized=!1;function measureAndCenter(){var rect=singleBlock.getBoundingClientRect(),cw=section.clientWidth,ch=section.clientHeight;if(rect.width>0&&rect.height>0&&cw>0&&ch>0&&(blockDim={w:rect.width,h:rect.height},!initialized)){var initX=-rect.width+(cw-rect.width)/2,initY=-rect.height+(ch-rect.height)/2;current={x:initX,y:initY},target={x:initX,y:initY},matrix.style.transform="translate3d("+initX.toFixed(2)+"px,"+initY.toFixed(2)+"px,0)",initialized=!0}}measureAndCenter(),window.addEventListener("resize",measureAndCenter);var raf;function loop(){var w=blockDim.w,h=blockDim.h;dragging||(Math.abs(velocity.vx)>.01||Math.abs(velocity.vy)>.01)&&(velocity.vx*=.95,velocity.vy*=.95,target.x+=velocity.vx,target.y+=velocity.vy);var lerp=dragging?.16:.09;if(current.x+=(target.x-current.x)*lerp,current.y+=(target.y-current.y)*lerp,w>0&&h>0){for(;current.
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-infinite-grid-p4.txt

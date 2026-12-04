@@ -1,0 +1,28 @@
+# AK DESIGN — COMPOSANT Albums photo empilés — PARTIE 3/3 (suite directe de comp-alphakorner-uselayouts-photo-albums-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="reui-page-header">
+<h1>Photo Albums</h1>
+<p>Port HTML/CSS/JS autonome de <code>photo-albums.tsx</code> — piles d'albums inclinées qui s'ouvrent en transition fluide vers une grille de photos.</p>
+</div>
+<div class="reui-section">
+<h2>Démo</h2>
+<p class="reui-section-desc">Cliquez une pile d'albums pour l'ouvrir en grille ; flèche retour pour revenir.</p>
+<div class="reui-panel">
+<div class="usl-scene">
+<div class="usl-grid-collections" id="usl-collections"></div>
+<div class="usl-expanded-album" id="usl-expanded-album">
+<button type="button" class="usl-back-round" id="usl-back">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+</button>
+<h2 class="usl-album-title" id="usl-album-title"></h2>
+<div class="usl-photo-grid" id="usl-photo-grid"></div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";function g(a,b){return"linear-gradient(135deg,"+a+","+b+")"}var COLLECTIONS=[{id:"c1",title:"Voyages & Exploration",photos:[g("#a0c8e0","#2f5f8c"),g("#e0c8a0","#8c6a2f"),g("#c8e0b0","#4f8c2f"),g("#e0b0c8","#8c2f6a"),g("#b0d0e0","#2f708c"),g("#e0d0a0","#8c7a2f")]},{id:"c2",title:"Design Industriel",photos:[g("#c0c0c8","#4a4a55"),g("#d0c0a8","#7a5f3f"),g("#b8c8d0","#3f5f70"),g("#c8b8c0","#6a4a5f"),g("#c0d0b8","#4a6a3f"),g("#d0c8b0","#7a6a3f")]},{id:"c3",title:"Architecture Moderne",photos:[g("#b8c0c8","#3a4a55"),g("#c8c0b0","#6a5a3f"),g("#a8c0d0","#2f5a7a"),g("#d0c8c0","#7a6a5f"),g("#b0c8c0","#3f6a5f"),g("#c0b8c8","#5a4a6a")]},{id:"c4",title:"Art Abstrait",photos:[g("#e0a0c0","#8c2f6a"),g("#a0c0e0","#2f5f8c"),g("#e0c0a0","#8c6a2f"),g("#c0e0a0","#5f8c2f"),g("#d0a0e0","#7a2f8c")]}],collectionsEl=document.getElementById("usl-collections"),expandedAlbum=document.getElementById("usl-expanded-album"),albumTitle=document.getElementById("usl-album-title"),photoGrid=document.getElementById("usl-photo-grid");COLLECTIONS.forEach(function(col){var rotations=[-12,12,0],btn=document.createElement("button");btn.type="button",btn.className="usl-collection";var stack=document.createElement("div");stack.className="usl-stack-wrap",col.photos.slice(0,3).forEach(function(grad,i){var d=document.createElement("div");d.className="usl-stack-photo",d.style.setProperty("--r",rotations[i]+"deg"),d.style.transform="rotate("+rotations[i]+"deg)"+(i===2?"":" translate("+(i===0?"-14%":"14%")+",-4%)"),d.style.zIndex=String(i===2?3:2-i),d.innerHTML='<div class="usl-ph" style="background:'+grad+'"></div>',stack.appendChild(d)}),btn.appendChild(stack);var title=document.createElement("div");title.className="usl-collection-title",title.textContent=col.title,btn.appendChild(title),btn.addEventListener("click",function(){openAlbum(col)}),collectionsEl.appendChild(btn)});function openAlbum(col){document.getElementById("usl-collections").classList.add("is-hidden"),expandedAlbum.classList.add("is-open"),albumTitle.textContent=col.title,photoGrid.innerHTML="",col.photos.forEach(function(grad,i){var d=document.createElement("div");d.className="usl-photo-tile",d.style.animationDelay=i*.05+"s",d.innerHTML='<div class="usl-ph" style="background:'+grad+'"></div>',photoGrid.appendChild(d)})}document.getElementById("usl-back").addEventListener("click",function(){expandedAlbum.classList.remove("is-open"),document.getElementById("usl-collections").classList.remove("is-hidden")})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

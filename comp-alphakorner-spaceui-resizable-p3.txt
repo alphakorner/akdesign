@@ -1,0 +1,30 @@
+# AK DESIGN — COMPOSANT Panneaux redimensionnables — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-resizable-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<p>Port HTML/CSS/JS autonome de panneaux redimensionnables par glisser-déposer sur une poignée, en orientation horizontale ou verticale, sans dépendance (remplace <code>react-resizable-panels</code>).</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Orientation</label>
+<select id="rz-orientation">
+<option value="horizontal" selected>horizontal</option>
+<option value="vertical">vertical</option>
+</select>
+</div>
+</div>
+<div class="reui-panel" style="padding:0;">
+<div class="su-rz-group" id="rz-group" data-orientation="horizontal">
+<div class="su-rz-panel" id="rz-p1" style="flex:0 0 30%;">Panneau 1 (30%)</div>
+<div class="su-rz-handle" id="rz-h1" tabindex="0" role="separator" aria-label="Redimensionner"><span class="su-rz-handle-grip"><span></span><span></span></span></div>
+<div class="su-rz-panel" id="rz-p2" style="flex:1 1 40%;background:var(--card);">Panneau 2 (40%)</div>
+<div class="su-rz-handle" id="rz-h2" tabindex="0" role="separator" aria-label="Redimensionner"><span class="su-rz-handle-grip"><span></span><span></span></span></div>
+<div class="su-rz-panel" id="rz-p3" style="flex:0 0 30%;">Panneau 3 (30%)</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var group=document.getElementById("rz-group"),orientationCtl=document.getElementById("rz-orientation"),p1=document.getElementById("rz-p1"),p2=document.getElementById("rz-p2"),p3=document.getElementById("rz-p3"),panels=[p1,p2,p3];function getSizes(){return panels.map(function(p){return parseFloat(p.style.flexBasis||p.style.flexGrow||"33.33")})}function setupHandle(handle,leftPanel,rightPanel){var dragging=!1,startPos=0,startLeftPct=0,startRightPct=0,containerSize=1;function isVertical(){return group.getAttribute("data-orientation")==="vertical"}function pct(el){var basis=el.style.flexBasis||"";return parseFloat(basis)||el.getBoundingClientRect()[isVertical()?"height":"width"]/containerSize*100}handle.addEventListener("pointerdown",function(e){dragging=!0,handle.setPointerCapture(e.pointerId);var rect=group.getBoundingClientRect();containerSize=isVertical()?rect.height:rect.width,startPos=isVertical()?e.clientY:e.clientX,startLeftPct=pct(leftPanel),startRightPct=pct(rightPanel)}),handle.addEventListener("pointermove",function(e){if(dragging){var pos=isVertical()?e.clientY:e.clientX,deltaPct=(pos-startPos)/containerSize*100,newLeft=Math.max(8,Math.min(startLeftPct+startRightPct-8,startLeftPct+deltaPct)),newRight=startLeftPct+startRightPct-newLeft;leftPanel.style.flex="0 0 "+newLeft+"%",rightPanel.style.flex="0 0 "+newRight+"%"}});function up(e){if(dragging){dragging=!1;try{handle.releasePointerCapture(e.pointerId)}catch{}}}handle.addEventListener("pointerup",up),handle.addEventListener("pointercancel",up),handle.addEventListener("keydown",function(e){var step=2,rect=group.getBoundingClientRect();containerSize=isVertical()?rect.height:rect.width;var leftPct=pct(leftPanel),rightPct=pct(rightPanel),forwardKey=isVertical()?"ArrowDown":"ArrowRight",backwardKey=isVertical()?"ArrowUp":"ArrowLeft";if(e.key===forwardKey){e.preventDefault();var nl=Math.min(leftPct+rightPct-8,leftPct+step);leftPanel.style.flex="0 0 "+nl+"%",rightPanel.style.flex="0 0 "+(leftPct+rightPct-nl)+"%"}else if(e.key===backwardKey){e.preventDefault();var nl2=Math.max(8,leftPct-step);leftPanel.style.flex="0 0 "+nl2+"%",rightPanel.style.flex="0 0 "+(leftPct+rightPct-nl2)+"%"}})}setupHandle(document.getElementById("rz-h1"),p1,p2),setupHandle(document.getElementById("rz-h2"),p2,p3),orientationCtl.addEventListener("change",function(){group.setAttribute("data-orientation",orientationCtl.value),panels.forEach(function(p){p.style.flex=""}),p1.style.flex="0 0 30%",p2.style.flex="1 1 40%",p3.style.flex="0 0 30%"})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

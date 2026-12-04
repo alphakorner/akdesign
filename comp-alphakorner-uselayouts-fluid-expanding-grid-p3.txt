@@ -1,0 +1,13 @@
+# AK DESIGN — COMPOSANT Grille photo fluide extensible — PARTIE 3/3 (suite directe de comp-alphakorner-uselayouts-fluid-expanding-grid-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="usl-grid-wrap">
+<div class="usl-grid" id="usl-grid"></div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var ITEMS=[{id:"grassy",title:"Highlands",subtitle:"Champs dor\xE9s sous le g\xE9ant",grad:"linear-gradient(150deg,#a8c85a,#4a7a2f)"},{id:"misty",title:"Crimson",subtitle:"Une flamme \xE9carlate dans les montagnes",grad:"linear-gradient(150deg,#e08a6a,#8a2f3a)"},{id:"desert",title:"Deep Sea",subtitle:"Flottant gracieusement dans l'abysse",grad:"linear-gradient(150deg,#4a8ac8,#0a3a6a)"}],grid=document.getElementById("usl-grid"),layout={row1:["grassy","misty"],row2:["desert"]},els={};ITEMS.forEach(function(item){var tile=document.createElement("div");tile.className="usl-tile",tile.innerHTML='<div class="usl-ph" style="background:'+item.grad+'"></div><div class="usl-tile-mask"></div><div class="usl-tile-overlay"></div><div class="usl-tile-border"></div><div class="usl-tile-text"><h3>'+item.title+"</h3><p>"+item.subtitle+"</p></div>",tile.addEventListener("click",function(){expand(item.id)}),grid.appendChild(tile),els[item.id]=tile});function expand(id){var inRow1=layout.row1.indexOf(id)>-1,inRow2=layout.row2.indexOf(id)>-1;if(!(inRow1&&layout.row1.length===1||inRow2&&layout.row2.length===1)){if(inRow1){var neighbor=layout.row1.filter(function(i){return i!==id})[0];layout={row1:[id],row2:[neighbor].concat(layout.row2.filter(function(i){return i!==neighbor})).slice(0,2)}}else{var neighbor2=layout.row2.filter(function(i){return i!==id})[0];layout={row1:[neighbor2].concat(layout.row1.filter(function(i){return i!==neighbor2})).slice(0,2),row2:[id]}}render()}}function render(){ITEMS.forEach(function(item){var isRow1=layout.row1.indexOf(item.id)>-1,rowArr=isRow1?layout.row1:layout.row2,isSelected=rowArr.length===1&&rowArr[0]===item.id,gridRow=isRow1?1:2,gridColumn;isSelected?gridColumn="1 / span 2":gridColumn=String((isRow1?layout.row1:layout.row2).indexOf(item.id)+1);var el=els[item.id];el.style.gridRow=gridRow,el.style.gridColumn=gridColumn,el.classList.toggle("is-selected",isSelected),el.style.zIndex=isSelected?"3":"1"})}render()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

@@ -1,0 +1,11 @@
+# AK DESIGN — COMPOSANT Bandeaux d'alerte — PARTIE 4/4 (suite directe de comp-alphakorner-ovl-alert-banners-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<button class="ak-alr-x" type="button" aria-label="Fermer l'alerte « Échec de la synchronisation »"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div></div></div>
+<button class="ak-alr-reset" type="button">Réafficher les alertes</button>
+</main><script>(function(){var wrap=document.querySelector(".ak-alr-wrap"),snapshot=wrap.innerHTML;function all(){return[].slice.call(wrap.querySelectorAll(".ak-alr"))}function dismiss(a){var list=all().filter(function(x){return!x.classList.contains("gone")}),i=list.indexOf(a),reset=wrap.querySelector(".ak-alr-reset");a.classList.add("gone"),a.setAttribute("aria-hidden","true"),a.querySelectorAll("button").forEach(function(b){b.tabIndex=-1});var next=list[i+1]||list[i-1];all().every(function(x){return x.classList.contains("gone")})&&reset.classList.add("show"),a.contains(document.activeElement)&&(next?next.querySelector(".ak-alr-x"):reset).focus()}function bind(){var prog=wrap.querySelector(".ak-alr-prog");prog.addEventListener("animationend",function(){dismiss(prog.closest(".ak-alr"))});var retry=wrap.querySelector("[data-retry]");retry.addEventListener("click",function(){var a=retry.closest(".ak-alr");retry.setAttribute("aria-busy","true"),retry.textContent="Connexion\u2026",setTimeout(function(){a.classList.replace("err","ok"),a.setAttribute("role","status"),a.querySelector("b").textContent="Synchronisation r\xE9tablie",a.querySelector("p").textContent="Les 3 modifications en attente ont \xE9t\xE9 envoy\xE9es.",a.querySelector(".ak-alr-x").focus(),retry.parentNode.remove()},1200)})}wrap.addEventListener("click",function(e){var x=e.target.closest(".ak-alr-x");x&&dismiss(x.closest(".ak-alr")),e.target.closest(".ak-alr-reset")&&(wrap.innerHTML=snapshot,bind(),wrap.querySelector(".ak-alr-x").focus())}),bind()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

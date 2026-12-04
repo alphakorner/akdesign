@@ -1,8 +1,36 @@
-# AK DESIGN — COMPOSANT Groupe de boutons — PARTIE 3/3 (suite directe de comp-alphakorner-reui-button-group-p2.txt)
+# AK DESIGN — COMPOSANT Groupe de boutons — PARTIE 3/6 (suite directe de comp-alphakorner-reui-button-group-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-button-group-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+n-group[data-orientation=horizontal]>*:last-child{border-top-right-radius:8px;border-bottom-right-radius:8px}.cn-btn-group[data-orientation=vertical]>*{border-radius:0;margin-top:-1px;width:100%;justify-content:flex-start}.cn-btn-group[data-orientation=vertical]>*:first-child{margin-top:0;border-top-left-radius:8px;border-top-right-radius:8px}.cn-btn-group[data-orientation=vertical]>*:last-child{border-bottom-left-radius:8px;border-bottom-right-radius:8px}.cn-btn-group-text{display:flex;align-items:center;padding:0 10px;font-size:12.5px;color:var(--muted-foreground);background:var(--muted);border:1px solid var(--border);gap:6px}.cn-btn-group-sep{align-self:stretch;width:1px;background:var(--border);margin:6px 0}.cn-btn-group[data-orientation=vertical] .cn-btn-group-sep{width:auto;height:1px;margin:0 6px}.cn-btn-group input.cn-input{border:1px solid var(--border);background:var(--background);color:var(--foreground);height:32px;padding:0 10px;font-size:13px;flex:1;min-width:0;font-family:var(--font);outline:none}.cn-btn-group input.cn-input:focus{z-index:1;border-color:var(--ring)}.avatar-mini{width:20px;height:20px;border-radius:999px;object-fit:cover;margin-left:-6px;border:2px solid var(--card)}.avatar-mini:first-child{margin-left:0}.dot{width:6px;height:6px;border-radius:999px;background:var(--success);display:inline-block}.dd{position:relative;display:inline-block}.dd-menu{position:absolute;top:calc(100%+4px);right:0;min-width:150px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px -8px #00000040;padding:4px;display:none;z-index:20}.dd.open .dd-menu{display:block}.dd-item{padding:7px 10px;border-radius:6px;font-size:12.5px;cursor:pointer}.dd-item:hover{background:var(--accent)}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:40px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Button Group</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/button-group.tsx</code> — orientation horizontale/verticale, avec texte, séparateur, champ de saisie et menu, composés depuis les demos.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur d'orientation</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Orientation</label>
+<select id="ctl-orient"><option value="horizontal" selected>horizontal</option><option value="vertical">vertical</option></select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-sep"> Séparateur central</label>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div class="cn-btn-group" id="live-group" data-orientation="horizontal">
+<button class="cn-btn">Un</button>
+<button class="cn-btn">Deux</button>
+<span class="cn-btn-group-sep" id="live-sep" style="display:none;"></span>
+<button class="cn-btn">Trois</button>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Toolbar d'alignement"><div class="reui-mini-label">Toolbar d'alignement (icônes)</div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-button-group-p4.txt

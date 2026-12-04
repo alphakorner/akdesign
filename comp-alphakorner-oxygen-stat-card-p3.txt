@@ -1,0 +1,34 @@
+# AK DESIGN — COMPOSANT Carte de métrique avec tendance — PARTIE 3/4 (suite directe de comp-alphakorner-oxygen-stat-card-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-stat-card-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+y-stat-icon svg{width:16px;height:16px}.oxy-stat-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}.oxy-stat-value{font-size:24px;font-weight:600;letter-spacing:-.01em}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Stat Card</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/stat-card.tsx</code> — carte de métrique avec label, valeur, icône optionnelle et badge de tendance.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Label</label><input type="text" id="ctl-label" value="Total Value Locked"></div>
+<div class="reui-control"><label>Valeur</label><input type="text" id="ctl-value" value="$4.82M"></div>
+<div class="reui-control"><label>Variation</label><input type="text" id="ctl-change" value="+6.1%"></div>
+<div class="reui-control"><label>Tendance</label>
+<select id="ctl-trend"><option value="up" selected>up</option><option value="down">down</option></select>
+</div>
+<label class="reui-control chk"><input type="checkbox" id="ctl-icon" checked> Icône</label>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div class="oxy-stat-card" id="live-card" style="width:240px;"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Grille de métriques</h2>
+<div class="reui-grid-3" id="grid-cards"></div>
+</div>
+</div><script>(function(){"use strict";var UP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',DOWN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>',ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>';function trendBadge(trend,text){var isUp=trend==="up";return'<span class="oxy-trend '+(isUp?"oxy-trend-up":"oxy-trend-down")+'">'+(isUp?UP:DOWN)+"<span>"+text+"</span></span>"}function statCard(opts){var html='<div class="oxy-stat-top"><span class="oxy-stat-label">'+opts.label+"</span>";return opts.icon&&(html+='<span class="oxy-stat-icon">'+ICON+"</span>"),html+='</div><div class="oxy-stat-bottom"><span class="oxy-stat-value">'+opts.value+"</span>",opts.change&&(html+=trendBadge(opts.trend||"up",opts.change)),html+="</div>",html}function render(){var label=document.getElementById("ctl-label").value,value=document.getElementById("ctl-value").value,change=document.getElementById("ctl-change").value,trend=document.getElementById("ctl-trend").value,icon=document.getElementById("ctl-icon").checked;document.getElementById("live-card").innerHTML=statCard({label,value,change,trend,icon})}["ctl-label","ctl-value","ctl-change"].forEach(function(id){document.getElementById(id).addEventListener("input",render)}),["ctl-trend","ctl-icon"].forEach(function(id){document.getElementById(id).addEventListener("change",render)}),render();var demoCards=[{label:"Portfolio Value",value:"$18,204.55",change:"+2.4%",trend:"up",icon:!0},{label:"24h Volume",value:"$942.1K",change:"-1.8%",trend:"down",icon:!0},{label:"Active Positions",value:"7",icon:!1},{label:"Total Staked",value:"312.5 SOL",change:"+0.6%",trend:"up",icon:!0},{label:"Unrealized PnL",value:"-$412.90",change:"-3.2%",trend:"down",icon:!0},{label:"Liquidity Pools",value:"3",icon:!1}],grid=document.getElementById("grid-cards");demoCards.forEach(function(c){var el=document.createElement("div");el.className="oxy-stat-card",el.innerHTML=statCard(c),grid.appendChild(el)})})();
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-stat-card-p4.txt

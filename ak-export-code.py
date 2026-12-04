@@ -23,7 +23,7 @@ ak = importlib.util.module_from_spec(spec); spec.loader.exec_module(ak)
 
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()).strip("-")
 
-LIMIT = 9000  # octets par fichier : les outils web des IA (Gemini…) tronquent vers 14 Ko
+LIMIT = 4000  # octets par fichier : certains outils web des IA coupent vers 5 Ko (Exa), Gemini vers 14 Ko
 
 def emit(fn, text, title):
     """Écrit text dans fn ; s'il dépasse LIMIT, le découpe en parties chaînées fn, fn-p2, fn-p3…"""
@@ -153,7 +153,7 @@ I = [f"# AK DESIGN — CATALOGUE GÉNÉRAL\n# Bibliothèque de Brice Jacotet · 
      "# 2. Pour enrichir ou construire section par section : les COMPOSANTS, à ajouter dans le site.\n"
      "# 3. Lis le catalogue concerné EN ENTIER (toutes les lignes), applique PROTOCOLE.md (short-list, notation /100, n°1 + réserves).\n"
      "# 4. Ouvre le fichier « code » choisi : prompt qui décrit le rendu visuel + code HTML+CSS+JS complet. Copie à l'identique.\n"
-     "# 5bis. Fichiers longs : découpés en parties de 9 Ko (…-p2.txt, -p3…), chaque partie donne le lien de la suivante. Lis-les TOUTES et recolle le code bout à bout.\n"
+     "# 5bis. Fichiers longs : découpés en parties de 4,5 Ko (…-p2.txt, -p3…), chaque partie donne le lien de la suivante. Lis-les TOUTES et recolle le code bout à bout.\n"
      "# 5. Jamais index.html (21 Mo compressé), jamais un effet recréé de mémoire, jamais une source externe.\n\n",
      f"## A. SITES FLASH — sites complets prêts à l'emploi, à reprendre à l'identique et personnaliser ({len(flash)})\n",
      f"- Tous les sites flash, par catégorie : {SITE}catalogue-flash.txt\n"]

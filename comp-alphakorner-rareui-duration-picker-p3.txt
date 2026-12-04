@@ -1,0 +1,39 @@
+# AK DESIGN — COMPOSANT Sélecteur de durée gooey — PARTIE 3/5 (suite directe de comp-alphakorner-rareui-duration-picker-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-duration-picker-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+ld{width:22px;background:transparent;border:none;outline:none;text-align:center;font-weight:600;color:var(--foreground);font-size:15px;font-family:var(--font);transition:width .28s cubic-bezier(.34,1.56,.64,1);-moz-appearance:textfield}.rui-dp[data-editing=true] .rui-dp-field{width:34px}.rui-dp-field::-webkit-inner-spin-button,.rui-dp-field::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.rui-dp-unit{font-size:14px;font-weight:600;color:#868593}.rui-dp[data-disabled=true]{opacity:.5;pointer-events:none}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:50px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Duration Picker</h1>
+<p>Port HTML/CSS/JS autonome d'un sélecteur de durée (heures/minutes) façon "gooey" — les segments s'écartent avec un ressort visuel à l'édition, l'icône bascule crayon → coche, et les champs valident leurs bornes en direct.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Max heures</label>
+<select id="dp-maxh"><option value="12">12</option><option value="24" selected>24</option></select>
+</div>
+<div class="reui-control"><label>État initial</label>
+<select id="dp-editing"><option value="false" selected>Fermé</option><option value="true">Ouvert</option></select>
+</div>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div id="dp-mount"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
+<div class="reui-grid-2" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Valeur pré-remplie"><div class="reui-mini-label">Valeur pré-remplie</div>
+<div class="reui-variant-demo"><div id="dp-mount-preset"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Valeur pré-remplie</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Désactivé"><div class="reui-mini-label">Désactivé</div>
+<div class="reui-variant-demo"><div id="dp-mount-disabled"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Désactivé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-duration-picker-p4.txt

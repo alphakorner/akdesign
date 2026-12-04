@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Scroll Split Cards — PARTIE 1/2
+# AK DESIGN — COMPOSANT Scroll Split Cards — PARTIE 1/3
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-scroll-split-cards-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,25 +21,5 @@ Crée une zone défilable haute (piste de 400% de la hauteur du cadre visible) c
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scroll Split Cards — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:0;overflow:hidden}@media(prefers-reduced-motion:reduce){*{transition-duration:.001ms!important;animation-duration:.001ms!important}}.usl-ssc-hint{padding:14px 20px;font-size:12px;color:var(--muted-foreground);border-bottom:1px solid var(--border);background:var(--muted)}.usl-ssc-scroller{position:relative;height:70vh;max-height:560px;overflow-y:auto;overflow-x:hidden;background:#0a0a0b;-webkit-overflow-scrolling:touch}.usl-ssc-track{position:relative;height:400vh;width:100%}.usl-ssc-sticky{position:sticky;top:0;height:70vh;max-height:560px;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:1400px}.usl-ssc-row{display:flex;height:min(420px,56vh);width:100%;max-width:760px;padding:0 16px;transform-style:preserve-3d;will-change:transform}.usl-ssc-panel{position:relative;flex:1 1 0;min-width:0;height:100%;transform-style:preserve-3d;will-change:transform}.usl-ssc-panel:not(:first-child){margin-left:-1px}.usl-ssc-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;border-radius:16px}.usl-ssc-img{position:absolute;inset:0;width:300%;background-size:100% 100%;background-position:center}.usl-ssc-back{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:space-between;padding:22px;box-shadow:inset 0 1px #ffffff29}.usl-ssc-kicker{display:flex;justify-content:space-between;font:600 10px/1 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.16em;opacity:.55}.usl-ssc-back h3{margin:14px 0 0;font-size:22px;font-weight:600;line-height:1.15}.usl-ssc-back p{margin:8px 0 0;font-size:13px;line-height:1.5;opacity:.8}.usl-ssc-rule{width:28px;height:1px;background:currentColor;opacity:.5;margin-bottom:12px}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Scroll Split Cards</h1>
-<p>Une photographie qui se divise en trois panneaux au défilement, puis se retourne pour révéler du texte.</p>
-</div>
-<div class="reui-section">
-<h2>Démo interactive</h2>
-<p class="reui-section-desc">Faites défiler la zone ci-dessous : les trois panneaux de l'image s'écartent légèrement (translation + coins arrondis), puis pivotent en 3D (rotateY) pour révéler une carte de texte au dos, le tout synchronisé avec la position de défilement.</p>
-<div class="usl-ssc-hint">Faites défiler à l'intérieur du cadre ↓</div>
-<div class="usl-ssc-scroller" id="usl-ssc-scroller">
-<div class="usl-ssc-track" id="usl-ssc-track">
-<div class="usl-ssc-sticky">
-<div class="usl-ssc-row" id="usl-ssc-row"></div>
-</div>
-</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-scroll-split-cards-p2.txt

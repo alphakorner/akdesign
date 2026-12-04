@@ -1,0 +1,44 @@
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 22/34 (suite directe de flash-mindset-changer-ypwejrm-p21.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p23.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+                                                <button className="w-full sm:w-auto px-8 py-3 bg-orange-600 rounded-full text-white font-medium hover:bg-orange-700 transition-colors shadow-sm">{slide.cta1}</button>
+                                                <button className="w-full sm:w-auto group flex items-center justify-center gap-2 font-medium text-gray-700 dark:text-gray-200 hover:text-orange-600 dark:hover:text-orange-500 transition-colors py-3">{slide.cta2} <span className="group-hover:translate-x-1 transition-transform">→</span></button>
+                                            </div>
+                                        </div>
+                                        <div className="flex-1 flex justify-center items-center h-48 md:h-auto"><img src={slide.imageUrl} alt={slide.title} className="max-h-full md:max-h-[350px] object-contain drop-shadow-xl" /></div>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                    <div className="flex items-center justify-center gap-2 mt-6">
+                        {oldHeroSlidesData.map((_, index) => <button key={index} aria-label={`Go to slide ${index + 1}`} aria-current={currentSlide === index} onClick={() => handleDotClick(index)} className={`h-2.5 w-2.5 rounded-full transition-colors ${currentSlide === index ? 'bg-orange-600' : 'bg-gray-300 dark:bg-gray-600 hover:bg-gray-400'}`} />)}
+                    </div>
+                </section>
+            );
+        };
+        
+        // PopularProducts, FeaturedProducts, GamingExperience, Subscribe (UI-only) can reuse props or stay static
+        const PopularProducts = ({ products, onProductSelect, onNavigate, onToggleWishlist, wishlist }) => (
+            <section className="pt-12 md:pt-20">
+                <h2 className="text-2xl md:text-3xl font-bold text-left text-gray-900 dark:text-white">Popular products</h2>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6 mt-6 md:mt-8 pb-10">
+                    {products.slice(0, 5).map((p) => <ProductCard key={p.id} product={p} onProductSelect={onProductSelect} onToggleWishlist={onToggleWishlist} wishlist={wishlist} />)}
+                </div>
+                <div className="text-center"><button onClick={() => onNavigate('shop')} className="px-10 py-3 border border-gray-300 dark:border-gray-600 rounded-full text-gray-600 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-gray-400 transition-all">See more products</button></div>
+            </section>
+        );
+
+        const FeaturedProducts = () => (
+             <section className="mt-16 md:mt-24">
+                <div className="flex flex-col items-center mb-10"><p className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Featured Products</p><div className="w-20 h-1 bg-orange-600 mt-3 rounded-full" /></div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    {oldFeaturedProductsData.map((p, i) => (
+                        <div key={i} className="relative group overflow-hidden rounded-2xl shadow-sm">
+                            <img src={p.imageUrl} alt={p.title} className="w-full h-64 sm:h-80 object-cover transform group-hover:scale-105 transition duration-500" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-6 md:p-8 text-white">
+                                <p className="font-bold text-xl md:text-2xl mb-2">{p.title}</p>
+                                <p className="text-sm md:text-base text-gray-200 mb-4 line-clamp-2">{p.description}</p>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p23.txt

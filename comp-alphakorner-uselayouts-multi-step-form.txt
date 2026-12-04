@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Multi-Step Form — PARTIE 1/2
+# AK DESIGN — COMPOSANT Multi-Step Form — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-multi-step-form-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,42 +21,5 @@ Crée un formulaire assistant en 3 étapes dans une carte : étape 1 (nom du pro
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Multi-Step Form — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;display:flex;justify-content:center}@media(prefers-reduced-motion:reduce){*{transition-duration:.001ms!important;animation-duration:.001ms!important}}.usl-msf{width:100%;max-width:560px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--background)}.usl-msf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 20px}.usl-msf-head h3{margin:0 0 3px;font-size:18px;font-weight:600}.usl-msf-head p{margin:0;font-size:12.5px;color:var(--muted-foreground)}.usl-msf-dots{display:flex;gap:6px;padding-top:4px;flex-shrink:0}.usl-msf-dot{height:8px;width:8px;border-radius:999px;background:color-mix(in srgb,var(--primary) 20%,transparent);transition:all .3s ease}.usl-msf-dot.active{width:32px;background:var(--primary)}.usl-msf-body-wrap{position:relative;overflow:hidden;transition:height .4s cubic-bezier(.32,.72,0,1)}.usl-msf-body{padding:8px 20px 16px}.usl-msf-step{transition:transform .4s cubic-bezier(.32,.72,0,1),opacity .4s cubic-bezier(.32,.72,0,1)}.usl-msf-field{margin-bottom:16px}.usl-msf-field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}.usl-input,.usl-select,.usl-textarea{width:100%;border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:9px 11px;font-size:13.5px;font-family:var(--font)}.usl-textarea{resize:vertical;min-height:96px}.usl-msf-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.usl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.usl-tag{display:inline-flex;align-items:center;gap:5px;background:var(--secondary);color:var(--secondary-foreground);border-radius:999px;padding:3px 8px 3px 10px;font-size:12px}.usl-tag button{border:none;background:none;cursor:pointer;color:inherit;font-size:13px;line-height:1;padding:0}.usl-mood-box{border:1px solid var(--border);border-radius:12px;overflow:hidden}.usl-mood-row{display:flex;border-bottom:1px solid var(--border)}.usl-mood-btn{flex:1;padding:12px 4px;font-size:26px;background:none;border:none;cursor:pointer;filter:grayscale(1);transition:all .15s ease;border-right:1px solid var(--border)}.usl-mood-btn:last-child{border-right:none}.usl-mood-btn:hover{filter:grayscale(0);background:var(--muted)}.usl-mood-btn.selected{filter:grayscale(0);background:color-mix(in srgb,var(--primary) 10%,transparent)}.usl-mood-comment{border:none;width:100%;min-height:120px;resize:none;padding:12px;font-size:13px;background:transparent;color:var(--foreground);font-family:var(--font)}.usl-msf-hint{margin-top:8px;font-size:12px;color:var(--muted-foreground)}.usl-msf-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding:14px 20px}.usl-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 16px;border-radius:8px;border:1px solid transparent;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font)}.usl-btn-primary{background:var(--primary);color:var(--primary-foreground)}.usl-btn-secondary{background:var(--secondary);color:var(--secondary-foreground)}.usl-btn:disabled{opacity:.45;cursor:not-allowed}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Multi-Step Form</h1>
-<p>Assistant de configuration de projet qui avance par étapes (détails, équipe, extras) avec une hauteur qui suit les champs.</p>
-</div>
-<div class="reui-section">
-<h2>Démo interactive</h2>
-<p class="reui-section-desc">Chaque étape glisse horizontalement (droite → gauche en avançant), et le conteneur anime sa hauteur pour épouser le contenu de l'étape affichée.</p>
-<div class="reui-panel">
-<div class="usl-msf">
-<div class="usl-msf-head">
-<div>
-<h3 id="usl-msf-title">Nouveau projet</h3>
-<p id="usl-msf-desc">Commencez par les informations essentielles de votre espace de travail.</p>
-</div>
-<div class="usl-msf-dots">
-<span class="usl-msf-dot active" data-dot="0"></span>
-<span class="usl-msf-dot" data-dot="1"></span>
-<span class="usl-msf-dot" data-dot="2"></span>
-</div>
-</div>
-<div class="usl-msf-body-wrap" id="usl-msf-body-wrap">
-<div class="usl-msf-body">
-<div class="usl-msf-step" data-step="0">
-<div class="usl-msf-field"><label>Nom du projet</label><input class="usl-input" placeholder="ex. Refonte du site"></div>
-<div class="usl-msf-field"><label>Date d'échéance</label><input class="usl-input" type="date"></div>
-<div class="usl-msf-field"><label>Description</label><textarea class="usl-textarea" placeholder="Décrivez les objectifs et le périmètre du projet..."></textarea></div>
-</div>
-<div class="usl-msf-step" data-step="1" style="display:none">
-<div class="usl-msf-grid2">
-<div class="usl-msf-field"><label>Taille de l'équipe</label>
-<select class="usl-select"><option>Sélectionner</option><option>1-5 membres</option><option>5-10 membres</option><option>10+ membres</option></select>
-</div>
-<div class="usl-msf-field"><label>Priorité</label>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-multi-step-form-p2.txt

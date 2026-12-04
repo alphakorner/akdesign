@@ -1,0 +1,29 @@
+# AK DESIGN — COMPOSANT Carte d'événement Solana — PARTIE 4/5 (suite directe de comp-alphakorner-oxygen-solana-event-card-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-solana-event-card-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<div class="reui-control"><label>Jour</label>
+<input type="text" id="ctl-day" value="08" style="width:60px;">
+</div>
+<div class="reui-control"><label>Jour sem.</label>
+<input type="text" id="ctl-weekday" value="Fri" style="width:60px;">
+</div>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div id="live-event"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Variante</h2>
+<div class="reui-section-desc">Présentation unique de la carte, prête à copier.</div>
+<div class="reui-variant-block" data-variant-name="Carte d'événement Solana">
+<div class="reui-variant-demo" id="variant-demo"></div>
+<div class="reui-variant-footer">
+<span class="reui-variant-label">Carte d'événement Solana</span>
+<button class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button>
+</div><script type="text/plain" class="reui-variant-source" id="variant-source"></script></div>
+</div>
+<p class="oxy-attr">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</div><script>(function(){"use strict";var SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>',CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>';function buildCardHTML(opts,uid){var title=opts.title,desc=opts.description,date=opts.date,imageUrl=opts.imageUrl,html='<div class="oxy-event" data-slot="solana-event-card" data-uid="'+uid+'">';return html+='<div class="oxy-event-bg"><img src="'+imageUrl+'" alt="'+title+'">',html+='<div class="oxy-event-grad1"></div><div class="oxy-event-grad2"></div></div>',html+='<div class="oxy-event-content">',html+='<div class="oxy-event-top">',html+='<div class="oxy-event-datebadge"><div class="m">'+date.month+'</div><div class="d">'+date.day+'</div><div class="w">'+date.weekday+"</div></div>",html+=`<button type="button" class="oxy-event-sharebtn" aria-label="Partager l'\xE9v\xE9nement" data-share-icon onclick="oxyEventShare(this)">`+SHARE_SVG+"</button>",html+="</div>",html+='<div class="oxy-event-bottom">',html+='<h3 class="oxy-event-title">'+title+"</h3>",desc&&(html+='<p class="oxy-event-desc">'+desc+"</p>"),html+='<button type="button" class="oxy-event-cta not-joined" data-join-btn onclick="oxyEventJoin(this)"><span data-join-label>RSVP for '+date.month.charAt(0)+date.month.slice(1).toLowerCase()+"</span></button>",html+="</div></div></div>",html}window.oxyEventShare=function(btn){navigator.clipboard.writeText(window.location.href).then(function(){showCopied(btn)}).catch(function(){showCopied(btn)});function showCopied(btn2){btn2.innerHTML='<span style="color:#34d399;display:flex;">'+CHECK_SVG+"</span>",setTimeout(function(){btn2.innerHTML=SHARE_SVG},1600)}},window.oxyEventJoin=function(btn){var joined=btn.classList.contains("joined");joined?(btn.classList.remove("joined"),btn.classList.add("not-joined"),btn.innerHTML="<span data-join-label>"+btn.getAttribute("data-action-text")+"</span>"):(btn.setAttribute("data-action-text",btn.querySelector("[data-join-label]").textContent),btn.classList.remove("not-joined"),btn.classList.add("joined"),btn.innerHTML='<span style="display:flex;align-items:center;gap:8px;">'+CHECK_SVG+"<span>Attending</span></span>")};function renderLive(){var title=document.getElementById("ctl-title").value||"Event",month=document.getElementById("ctl-month").value||"AUG",day=document.getElementById("ctl-day").value||"08",weekday=document.getElementById("ctl-weekday").value||"Fri",html=buildCardHTML({title,description:"New month, new mindset. Building high-throughput dApps & connecting the Solana community.",date:{month,day,weekday},imageUrl:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=60"},"l
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-solana-event-card-p5.txt

@@ -1,0 +1,22 @@
+# AK DESIGN — COMPOSANT Touche clavier (Kbd) — PARTIE 5/6 (suite directe de comp-alphakorner-reui-kbd-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-kbd-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+</div><script>(function(){"use strict";function svg(path){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+"</svg>"}var ICONS={arrowleft:svg('<path d="M19 12H5M12 19l-7-7 7-7"/>'),voice:svg('<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/>'),search:svg('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),save:svg('<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>')};document.querySelectorAll("[data-icon]").forEach(function(el){el.innerHTML=ICONS[el.getAttribute("data-icon")]||""});var keysInput=document.getElementById("ctl-keys"),iconChk=document.getElementById("ctl-icon"),groupChk=document.getElementById("ctl-group"),panel=document.getElementById("live-kbd-panel");function renderLive(){var raw=keysInput.value.trim(),keys=raw.length?raw.split("+").map(function(s){return s.trim()}).filter(Boolean):["Ctrl"],html="";keys.forEach(function(k,i){var icon=i===0&&iconChk.checked?ICONS.arrowleft:"";html+='<kbd class="cn-kbd">'+icon+escapeHtml(k)+"</kbd>"}),groupChk.checked?panel.innerHTML='<span class="cn-kbd-group">'+html+"</span>":panel.innerHTML='<div style="display:flex;gap:8px;">'+html+"</div>"}function escapeHtml(s){var d=document.createElement("div");return d.textContent=s,d.innerHTML}[keysInput,iconChk,groupChk].forEach(function(el){el.addEventListener("input",renderLive),el.addEventListener("change",renderLive)}),renderLive();var trigger=document.getElementById("tooltip-trigger"),bubble=document.getElementById("tooltip-bubble");function show(){bubble.classList.add("show")}function hide(){bubble.classList.remove("show")}trigger.addEventListener("mouseenter",show),trigger.addEventListener("mouseleave",hide),trigger.addEventListener("focus",show),trigger.addEventListener("blur",hide);var shortcuts=[{label:"Rechercher",keys:["\u2318","K"]},{label:"Nouveau fichier",keys:["\u2318","N"]},{label:"Enregistrer",keys:["\u2318","S"]},{label:"Annuler",keys:["\u2318","Z"]},{label:"R\xE9tablir",keys:["\u2318","\u21E7","Z"]}],list=document.getElementById("shortcut-list");shortcuts.forEach(function(s){var row=document.createElement("div");row.className="reui-row";var keyHtml=s.keys.map(function(k){return'<kbd class="cn-kbd">'+k+"</kbd>"}).join("");row.innerHTML='<span class="lbl">'+s.label+'</span><span class="cn-kbd-group">'+keyHtml+"</span>",list.appendChild(row)});var TOOLTIP_ENGINE="(function(){var t=document.getElementById('tooltip-trigger'),b=document.getElementById('tooltip-bubble');if(!t||!b)return;function show(){b.classList.add('show');}function hide(){b.classList.remove('show');}t.addEventListener('mouseenter',show);t.addEventListener('mouseleave',hide);t.addEventListener('focus',show);t.addEventListener('blur',hide);})();";function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+<script>
+`+TOOLTIP_ENGINE+`
+<\/script>
+</body>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-kbd-p6.txt

@@ -1,82 +1,24 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 8/15 (suite directe de flash-mindset-changer-ypwejrm-p7.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 8/34 (suite directe de flash-mindset-changer-ypwejrm-p7.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p9.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-40 transition-colors duration-200">
-                    <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="flex items-center justify-between h-20">
-                            <button onClick={() => onNavigate('home')} className="flex-shrink-0" aria-label="Go to Home"><img src="https://quickcart.greatstack.in/_next/static/media/logo.83ad3901.svg" alt="QuickCart Logo" className="w-32" /></button>
-                            <nav className="hidden md:flex items-center space-x-8" aria-label="Main Navigation">
-                                <NavLink page="home" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Home</NavLink>
-                                <NavLink page="shop" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Shop</NavLink>
-                                <NavLink page="about" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>About Us</NavLink>
-                                <NavLink page="contact" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Contact</NavLink>
-                            </nav>
-                            <div className="flex items-center space-x-4">
-                                <button onClick={toggleTheme} className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white" aria-label="Toggle Dark Mode">{isDarkMode ? <SunIcon /> : <MoonIcon />}</button>
-                                <button onClick={() => onNavigate('search')} className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white" aria-label="Search"><SearchIcon /></button>
-                                {user ? (
-                                    <div className="relative" ref={profileRef}>
-                                        <button onClick={() => setIsProfileOpen(p => !p)} aria-expanded={isProfileOpen} aria-haspopup="true" className="flex items-center gap-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"><AccountIcon /><span className="hidden sm:block">Account</span></button>
-                                        {isProfileOpen && (
-                                            <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-gray-800 rounded-lg shadow-xl z-50 border border-gray-100 dark:border-gray-700" role="menu">
-                                                <div className="flex items-center gap-3 px-4 py-3 border-b dark:border-gray-700"><ProfileIcon c="w-10 h-10" src={user.profilePicture} /><p className="text-sm font-medium text-gray-800 dark:text-white truncate">{user.email}</p></div>
-                                                <div className="py-1">
-                                                    <button onClick={() => handleDropdownClick('account')} className="w-full text-left flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700" role="menuitem"><GearIcon c="w-5 h-5 mr-3 text-gray-500" />Manage account</button>
-                                                    <button onClick={() => handleDropdownClick('orders')} className="w-full text-left flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700" role="menuitem"><ShoppingBagIcon c="w-5 h-5 mr-3 text-gray-500" />My Orders</button>
-                                                </div>
-                                                <div className="border-t dark:border-gray-700"></div>
-                                                <div className="py-1"><button onClick={() => { onSignOut(); setIsProfileOpen(false); }} className="w-full text-left flex items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700" role="menuitem"><SignOutIcon c="w-5 h-5 mr-3 text-gray-500" />Sign out</button></div>
-                                            </div>
-                                        )}
-                                    </div>
-                                ) : (
-                                    <button onClick={() => onNavigate('login')} className="px-6 py-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full font-medium hover:bg-black dark:hover:bg-gray-200 transition-colors text-sm shadow-sm">Sign In</button>
-                                )}
-                            </div>
-                            <button onClick={() => onNavigate('cart')} className="relative text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white" aria-label="Cart"><CartIcon c="w-6 h-6" />{cartItemsCount > 0 && <span className="absolute -top-2 -right-2 bg-orange-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">{cartItemsCount}</span>}</button>
-                            <button onClick={() => setDrawerOpen(true)} className="md:hidden text-gray-600 dark:text-gray-300" aria-label="Open menu"><MenuIcon /></button>
-                        </div>
-                    </div>
-                    {isDrawerOpen && (
-                        <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-                            <div className="fixed inset-0 bg-black bg-opacity-50" onClick={() => setDrawerOpen(false)} aria-hidden="true"></div>
-                            <div className="fixed top-0 left-0 h-full w-64 bg-white dark:bg-gray-900 shadow-lg p-6">
-                                <div className="flex flex-col space-y-4">
-                                    <NavLink page="home" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Home</NavLink>
-                                    <NavLink page="shop" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Shop</NavLink>
-                                    <NavLink page="about" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>About Us</NavLink>
-                                    <NavLink page="contact" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Contact</NavLink>
-                                    <div className="border-t dark:border-gray-700 my-2"></div>
-                                    {user ? (
-                                        <>
-                                            <NavLink page="account" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>My Account</NavLink>
-                                            <NavLink page="orders" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>My Orders</NavLink>
-                                            <NavLink page="wishlist" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>My Wishlist</NavLink>
-                                            <button onClick={() => { onSignOut(); setDrawerOpen(false); }} className="text-left text-red-600 py-2">Sign Out</button>
-                                        </>
-                                    ) : (
-                                        <NavLink page="login" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>Sign In</NavLink>
-                                    )}
-                                    <NavLink page="cart" onNavigate={onNavigate} setDrawerOpen={setDrawerOpen}>My Cart</NavLink>
-                                </div>
-                            </div>
-                        </div>
-                    )}
-                </header>
-            );
-        };
+           gallery: ['https://m.media-amazon.com/images/I/71RnJXDexML._SX569_.jpg','https://m.media-amazon.com/images/I/61JW7tAxBML._SX569_.jpg','https://m.media-amazon.com/images/I/71Tas55dVKL._SX569_.jpg','https://m.media-amazon.com/images/I/6168dvBwOdL._SX569_.jpg'], specs: { brand: 'Samsung', color: 'Phantom Black', category: 'Smartphone' },
+           reviews: []
+          },
+          { id: '5', name: 'ASUS ROG Zephyrus G16', description: 'The ASUS ROG Zephyrus G16 gamin...', longDescription: 'The ASUS ROG Zephyrus G16 is a powerhouse gaming laptop that blends performance and portability, featuring the latest Intel Core processor and NVIDIA GeForce RTX graphics.', price: 189990, rating: 4.7, imageUrl: 'https://m.media-amazon.com/images/I/41m4ehdXGAL._SY300_SX300_QL70_FMwebp_.jpg', 
+           gallery: ['https://m.media-amazon.com/images/I/81Kh0zzEQtL._SX569_.jpg','https://m.media-amazon.com/images/I/81n7juJr-rL._SX569_.jpg','https://m.media-amazon.com/images/I/81jsPeTd+rL._SX569_.jpg','https://m.media-amazon.com/images/I/81tOcArigOL._SL1500_.jpg','https://m.media-amazon.com/images/I/81sxOXZAF6L._SL1500_.jpg','https://m.media-amazon.com/images/I/81cBLzpF8jL._SL1500_.jpg'], specs: { brand: 'ASUS', color: 'Eclipse Gray', category: 'Laptop' },
+           reviews: []
+          },
+          { id: '6', name: 'Garmin Venu 2', description: 'Garmin Venu 2 smartwatch ble...', longDescription: 'The Garmin Venu 2 is a GPS smartwatch designed to help you live healthier. It features advanced health monitoring and fitness features on a bright AMOLED display.', price: 34990, rating: 4.5, imageUrl: 'https://m.media-amazon.com/images/I/61r9rN086yS._SX679_.jpg', 
+           gallery: ['https://m.media-amazon.com/images/I/61r9rN086yS._SX679_.jpg','https://m.media-amazon.com/images/I/61pnIeZEoSS._SY879_.jpg','https://m.media-amazon.com/images/I/61EmkCJ05dS._SX679_.jpg','https://m.media-amazon.com/images/I/71seDeiM9bS._SX679_.jpg'], specs: { brand: 'Garmin', color: 'Black', category: 'Smartwatch' },
+           reviews: []
+          },
+          { id: '7', name: 'Sony WF-1000XM5', description: 'Sony WF-1000XM5 true wireless ea...', longDescription: 'The Sony WF-1000XM5 earbuds offer industry-leading noise cancellation and breathtaking sound quality in a compact, comfortable design.', price: 24990, rating: 4.8, imageUrl: 'https://m.media-amazon.com/images/I/61GJAFdM9pL._SX450_.jpg', 
+           gallery: ['https://m.media-amazon.com/images/I/61BbQ-2SsmL._SL1500_.jpg','https://m.media-amazon.com/images/I/61GJAFdM9pL._SX450_.jpg','https://m.media-amazon.com/images/I/51lgV-3qMLL._SY450_.jpg'], specs: { brand: 'Sony', color: 'Black', category: 'Earphone' },
+           reviews: []
+          }
+        ];
 
-        // --- PAGES ---
-        const AboutPage = ({ seedDatabase }) => (
-            <main className="max-w-screen-xl mx-auto px-4 my-12">
-                <div className="text-center"><h1 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white">About QuickCart</h1></div>
-                <div className="max-w-3xl mx-auto mt-8 md:mt-12 space-y-6 text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-                    <p>Welcome to QuickCart, your number one source for all things electronics. We're dedicated to giving you the very best of gadgets, with a focus on quality, customer service, and uniqueness.</p>
-                    <p>Founded in 2025 by the passionate team at GreatStack.dev, QuickCart has come a long way from its beginnings. When we first started out, our passion for providing the best equipment for fellow tech enthusiasts drove us to do intense research, and gave us the impetus to turn hard work and inspiration into a booming online store. We now serve customers all over the world, and are thrilled to be a part of the fair-trade wing of the electronics industry.</p>
-                    
-                    <div className="mt-12 p-6 bg-orange-100 rounded-xl text-center">
-                        <h3 className="font-bold text-gray-900 mb-2">Development Mode</h3>
-                        <p className="mb-4 text-sm text-gray-700">If your Admin Panel is connected to the same Firebase but is empty, use this to fill products:</p>
+        const oldFeaturedProductsData = [ { title: "Unparalleled Sound", description: "Experience crystal-clear audio with premium headphones.", imageUrl: "https://quickcart.greatstack.in/_next/static/media/girl_with_headphone_image.8cdb8255.png" }, { title: "Stay Connected", description: "Compact and stylish earphones for every occasion.", imageUrl: "https://quickcart.greatstack.in/_next/static/media/girl_with_earphone_image.604badd7.png" }, { title: "Power in Every Pixel", description: "Shop the latest laptops for work, gaming, and more.", imageUrl: "https://quickcart.greatstack.in/_next/static/media/boy_with_laptop_image.19edbd3e.png" } ];
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p9.txt

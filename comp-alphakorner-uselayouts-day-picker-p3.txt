@@ -1,0 +1,39 @@
+# AK DESIGN — COMPOSANT Day Picker — PARTIE 3/4 (suite directe de comp-alphakorner-uselayouts-day-picker-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-day-picker-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+-dp-confirm{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:38px;border-radius:24px;background:var(--primary);color:var(--primary-foreground);cursor:pointer}.usl-dp-confirm svg{width:16px;height:16px}.usl-dp-days{display:flex;justify-content:space-between;padding:4px 8px;background:var(--background);border-radius:999px;color:var(--muted-foreground);overflow:hidden;max-height:0;opacity:0;transform:translateY(-6px) scale(.98);filter:blur(6px);transition:max-height .32s cubic-bezier(.34,1.3,.64,1),opacity .28s ease,transform .28s cubic-bezier(.34,1.3,.64,1),filter .28s ease,padding .32s ease}.usl-dp-days.usl-shown{max-height:44px;opacity:1;transform:translateY(0) scale(1);filter:blur(0);padding:6px 8px}.usl-dp-day{position:relative;padding:4px 8px;border-radius:24px;cursor:pointer;font-size:12.5px;transition:color .2s ease}.usl-dp-day.usl-selected{color:var(--foreground)}.usl-dp-day-hl{position:absolute;inset:0;background:var(--secondary);border-radius:24px;z-index:-1;opacity:0;transition:opacity .15s ease}.usl-dp-day.usl-selected .usl-dp-day-hl{opacity:1}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Day Picker</h1>
+<p>Port HTML/CSS/JS autonome de <code>day-picker.tsx</code> (uselayouts) — puce de fréquence qui se déploie en Quotidien / Hebdomadaire / Mensuel / Annuel, avec un fond glissant animé et, en mode Hebdomadaire, un sélecteur de jours de la semaine qui se déploie en cascade.</p>
+</div>
+<div class="reui-section">
+<h2>Sélecteur de fréquence</h2>
+<p class="reui-section-desc">Cliquez sur la puce pour ouvrir les options. Choisissez « Hebdomadaire » pour révéler les jours, puis validez avec la coche.</p>
+<div class="reui-panel">
+<div class="usl-dp" id="usl-dp">
+<div class="usl-dp-row" id="usl-dp-row">
+<div class="usl-dp-label">Fréquence</div>
+<div class="usl-dp-closed" id="usl-dp-closed">
+<div class="usl-dp-closed-bg"></div>
+<span class="usl-dp-closed-text" id="usl-dp-closed-text">Quotidien</span>
+<span class="usl-dp-closed-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</div>
+<div class="usl-dp-open" id="usl-dp-open" style="display:none;">
+<div class="usl-dp-options" id="usl-dp-options">
+<div class="usl-dp-options-bg" id="usl-dp-options-bg"></div>
+</div>
+<div class="usl-dp-confirm" id="usl-dp-confirm" role="button" tabindex="0" aria-label="Valider">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+</div>
+</div>
+<div class="usl-dp-days" id="usl-dp-days"></div>
+</div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-day-picker-p4.txt

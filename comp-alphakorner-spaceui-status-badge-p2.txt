@@ -1,58 +1,7 @@
-# AK DESIGN — COMPOSANT Badge de statut avec pastille pulsante — PARTIE 2/2 (suite directe de comp-alphakorner-spaceui-status-badge.txt)
+# AK DESIGN — COMPOSANT Badge de statut avec pastille pulsante — PARTIE 2/6 (suite directe de comp-alphakorner-spaceui-status-badge.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-status-badge-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-<div class="reui-control"><label>Taille</label>
-<select id="ctl-size"><option value="xs">xs</option><option value="sm">sm</option><option value="default" selected>default</option><option value="md">md</option><option value="lg">lg</option></select>
-</div>
-<div class="reui-control"><label>Mode</label>
-<select id="ctl-mode"><option value="inline" selected>inline</option><option value="stack">stack</option><option value="indicator">stack + pastille encadrée</option></select>
-</div>
-<label class="reui-control chk"><input type="checkbox" id="ctl-animated" checked> Animation ping</label>
-</div>
-<div class="reui-panel" style="display:flex;align-items:center;">
-<span id="sb-live"></span>
-</div>
-</div>
-<div class="reui-section">
-<h2>Tous les statuts (mode inline)</h2>
-<div class="reui-panel" style="display:flex;gap:10px;flex-wrap:wrap;" id="sb-matrix"></div>
-</div>
-<div class="reui-section">
-<h2>Cas d'usage</h2>
-<p class="reui-section-desc">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
-<div class="reui-grid-3" id="cas-usage-grid">
-<div class="reui-variant-block" data-variant-name="Liste de contacts"><div class="reui-mini-label">Liste de contacts</div>
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
-<div style="display:flex;flex-direction:column;gap:8px;" id="sb-contacts"></div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Contacts</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Empilé avec sous-texte"><div class="reui-mini-label">Empilé avec sous-texte</div>
-<div class="reui-variant-demo">
-<span class="su-sb v-default sz-md stack status-online"><span class="su-sb-dot-wrap"><span class="su-sb-ping"></span><span class="su-sb-dot"></span></span><span class="su-sb-primary">En ligne</span><span class="su-sb-secondary">Vu il y a 2 min</span></span>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Empilé</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-variant-block" data-variant-name="Pastille encadrée"><div class="reui-mini-label">Pastille encadrée</div>
-<div class="reui-variant-demo">
-<span class="su-sb v-outline sz-md stack indicator-badge status-warning"><span class="su-sb-badgebox"><span class="su-sb-dot-wrap"><span class="su-sb-ping"></span><span class="su-sb-dot"></span></span></span><span style="display:flex;flex-direction:column;"><span class="su-sb-primary">File d'attente</span><span class="su-sb-secondary">3 tickets en cours</span></span></span>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Pastille encadrée</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
-</div><script>(function(){"use strict";var STATUSES=[{v:"online",label:"En ligne"},{v:"available",label:"Disponible"},{v:"offline",label:"Hors ligne"},{v:"busy",label:"Occup\xE9"},{v:"away",label:"Absent"},{v:"error",label:"Erreur"},{v:"warning",label:"Alerte"},{v:"info",label:"Info"}];function dot(status,animated){return'<span class="su-sb-dot-wrap">'+(animated?'<span class="su-sb-ping"></span>':"")+'<span class="su-sb-dot"></span></span>'}function badge(status,variant,size,animated,text){return'<span class="su-sb v-'+variant+" sz-"+size+" status-"+status+'">'+dot(status,animated)+(text?"<span>"+text+"</span>":"")+"</span>"}var statusCtl=document.getElementById("ctl-status"),variantCtl=document.getElementById("ctl-variant"),sizeCtl=document.getElementById("ctl-size"),modeCtl=document.getElementById("ctl-mode"),animatedCtl=document.getElementById("ctl-animated"),live=document.getElementById("sb-live");function renderLive(){var s=statusCtl.value,v=variantCtl.value,sz=sizeCtl.value,mode=modeCtl.value,animated=animatedCtl.checked,label=STATUSES.filter(function(x){return x.v===s})[0].label;mode==="inline"?live.innerHTML=badge(s,v,sz,animated,label):mode==="stack"?live.innerHTML='<span class="su-sb v-'+v+" sz-"+sz+" stack status-"+s+'">'+dot(s,animated)+'<span class="su-sb-primary">'+label+`</span><span class="su-sb-secondary">Mis \xE0 jour \xE0 l'instant</span></span>`:live.innerHTML='<span class="su-sb v-'+v+" sz-"+sz+" stack indicator-badge status-"+s+'"><span class="su-sb-badgebox">'+dot(s,animated)+'</span><span style="display:flex;flex-direction:column;"><span class="su-sb-primary">'+label+'</span><span class="su-sb-secondary">Statut syst\xE8me</span></span></span>'}[statusCtl,variantCtl,sizeCtl,modeCtl,animatedCtl].forEach(function(el){el.addEventListener("change",renderLive)}),renderLive();var matrix=document.getElementById("sb-matrix");matrix.innerHTML=STATUSES.map(function(s){return badge(s.v,"default","default",!0,s.label)}).join("");var contacts=[{name:"Camille D.",status:"online"},{name:"Th\xE9o R.",status:"busy"},{name:"Sana K.",status:"away"},{name:"Marco V.",status:"offline"}];document.getElementById("sb-contacts").innerHTML=contacts.map(function(c){return'<div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;"><span>'+c.name+"</span>"+badge(c.status,"outline","sm",!0,null)+"</div>"}).join("");function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>`+name+`</title>
-<style>
-`+fullCss+`
-</style>
-</head>
-<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
-`+innerHtml+`
-</body>
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-<<<FIN
+<title>Status Badge — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.reui-grid-3{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.su-sb{display:inline-flex;align-items:center;gap:8px;border-radius:14px;font-weight:500;transition:background-color .15s}.su-sb.v-default{background:var(--muted);color:var(--foreground)}.su-sb.v-outline{border:1px solid var(--border);background:transparent;color:var(--foreground)}.su-sb.v-inverted{background:var(--foreground);color:var(--background)}.su-sb.sz-xs{font-size:11px;padding:3px 8px;gap:5px}.su-sb.sz-sm{font-size:12px;padding:5px 10px;gap:6px}.su-sb.sz-default{font-size:12.5px;padding:6px 12px;gap:6px}.su-sb.sz-md{font-size:13.5px;padding:7px 14px;gap:7px}.su-sb.sz-lg{font-size:15px;padding:8px 16px;gap:8px}.su-sb-dot-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center}.su-sb-dot{position:relative;border-radius:999px;display:inline-block}.su-sb.sz-xs .su-sb-dot{width:6px;height:6px}.su-sb.sz-sm .su-sb-dot{width:7px;height:7px}.su-sb.sz-default .su-sb-dot{width:8px;height:8px}.su-sb.sz-md .su-sb-dot{width:9px
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-status-badge-p3.txt

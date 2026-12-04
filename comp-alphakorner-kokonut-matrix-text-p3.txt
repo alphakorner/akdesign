@@ -1,0 +1,17 @@
+# AK DESIGN — COMPOSANT Texte Matrix — PARTIE 3/3 (suite directe de comp-alphakorner-kokonut-matrix-text-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<div class="reui-control" style="flex:1;min-width:220px;"><label>Texte</label>
+<input type="text" id="mx-input" value="HelloWorld!" maxlength="24">
+</div>
+<button class="kok-mx-btn" id="mx-replay">Rejouer</button>
+</div>
+<div class="reui-panel kok-mx-stage">
+<div class="kok-mx-text" id="mx-text" aria-label="Animation de texte façon Matrix"></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,input=document.getElementById("mx-input"),replayBtn=document.getElementById("mx-replay"),textEl=document.getElementById("mx-text"),LETTER_ANIM_DURATION=500,LETTER_INTERVAL=90,INITIAL_DELAY=250,running=!1,timers=[];function clearTimers(){timers.forEach(function(t){clearTimeout(t)}),timers=[]}function randChar(){return Math.random()>.5?"1":"0"}function build(text){textEl.innerHTML="",text.split("").forEach(function(ch){var span=document.createElement("span");span.className="kok-mx-letter",span.textContent=ch===" "?"\xA0":ch,textEl.appendChild(span)})}function animate(text){clearTimers(),running=!0;var spans=Array.prototype.slice.call(textEl.querySelectorAll(".kok-mx-letter"));if(reduceMotion){spans.forEach(function(span,i){span.textContent=text[i]===" "?"\xA0":text[i],span.classList.remove("kok-mx-on")}),running=!1;return}text.split("").forEach(function(ch,index){if(ch!==" "){var t1=setTimeout(function(){var span=spans[index];span.textContent=randChar(),span.classList.add("kok-mx-on");var t2=setTimeout(function(){span.textContent=ch,span.classList.remove("kok-mx-on")},LETTER_ANIM_DURATION);timers.push(t2)},index*LETTER_INTERVAL);timers.push(t1)}});var totalTime=text.length*LETTER_INTERVAL+LETTER_ANIM_DURATION,t3=setTimeout(function(){running=!1},totalTime);timers.push(t3)}function replay(){var text=input.value||"HelloWorld!";build(text),animate(text)}replayBtn.addEventListener("click",replay),input.addEventListener("keydown",function(e){e.key==="Enter"&&replay()}),input.addEventListener("blur",function(){build(input.value||"HelloWorld!")}),build(input.value),setTimeout(function(){animate(input.value||"HelloWorld!")},INITIAL_DELAY)})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

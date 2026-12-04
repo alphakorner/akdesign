@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Histogramme animé — PARTIE 1/2
+# AK DESIGN — COMPOSANT Histogramme animé — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-data-histogramme-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -22,24 +22,5 @@ Crée un histogramme en SVG fait main (aucune librairie) dans une carte sombre #
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Histogramme animé</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>:root{--ak-dhist-bg:#0a0a0b;--ak-dhist-panel:#121215;--ak-dhist-line:rgba(255,255,255,.07);--ak-dhist-text:#f4f4f5;--ak-dhist-sub:#a1a1aa;--ak-dhist-muted:#71717a;--ak-dhist-bar:#3987e5;--ak-dhist-bar-dim:#2a4e7c;--ak-dhist-ease:cubic-bezier(.22,1,.36,1)}*{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 14px;background:radial-gradient(800px 500px at 50% -20%,rgba(57,135,229,.16),transparent 65%),var(--ak-dhist-bg);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ak-dhist-text)}.ak-dhist{width:min(860px,100%);padding:22px 22px 16px;border-radius:20px;border:1px solid var(--ak-dhist-line);background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 140px),var(--ak-dhist-panel);box-shadow:0 30px 80px -30px #000c}.ak-dhist__head{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}.ak-dhist__label{margin:0;font-size:13px;font-weight:500;color:var(--ak-dhist-sub)}.ak-dhist__value{margin:4px 0 0;font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.ak-dhist__delta{display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:3px 8px;border-radius:99px;font-size:12.5px;font-weight:600;vertical-align:middle;color:#34d399;background:#34d3991a;letter-spacing:0}.ak-dhist__seg{display:inline-flex;padding:3px;border-radius:11px;background:#ffffff0a;border:1px solid var(--ak-dhist-line)}.ak-dhist__seg button{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;color:var(--ak-dhist-sub);transition:background .25s var(--ak-dhist-ease),color .2s}.ak-dhist__seg button:hover{color:var(--ak-dhist-text)}.ak-dhist__seg button[aria-pressed=true]{background:var(--ak-dhist-text);color:#0a0a0b}.ak-dhist__seg button:focus-visible{outline:2px solid var(--ak-dhist-bar);outline-offset:2px}.ak-dhist__plot{position:relative;height:clamp(240px,40vw,320px)}.ak-dhist__plot svg{display:block;width:100%;height:100%;overflow:visible}.ak-dhist__grid line{stroke:var(--ak-dhist-line)}.ak-dhist__axis text{fill:var(--ak-dhist-muted);font-size:11.5px;font-variant-numeric:tabular-nums}.ak-dhist__bar{fill:var(--ak-dhist-bar);transform-box:fill-box;transform-origin:50% 100%;transition:fill .2s,opacity .2s}.ak-dhist.is-anim .ak-dhist__bar{animation:ak-dhist-grow .9s var(--ak-dhist-ease) both;animation-delay:calc(var(--i)*55ms)}@keyframes ak-dhist-grow{0%{transform:scaleY(0)}}.ak-dhist__plot.is-hover .ak-dhist__bar{opacity:.35}.ak-dhist__plot.is-hover .ak-dhist__bar.is-on{opacity:1}.ak-dhist__hit{fill:transparent;cursor:pointer;outline:none}.ak-dhist__hit:focus-visible{fill:#ffffff0a;stroke:var(--ak-dhist-bar);stroke-width:1.5}.ak-dhist__avg{stroke:#c3c2b7;stroke-dasharray:4 4;opacity:.55}.ak-dhist__avgtxt{fill:var(--ak-dhist-sub);font-size:11px}.ak-dhist__tip{position:absolute;left:0;top:0;pointer-events:none;padding:9px 12px;border-radius:10px;background:#18181cf7;border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 30px -10px #000c;font-size:12.5px;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 10px));transition:opacity .15s}.ak-dhist__tip.is-on{opacity:1}.ak-dhist__tip b{display:block;font-size:15px;font-variant-numeric:tabular-nums}.ak-dhist__tip span{color:var(--ak-dhist-sub)}.ak-dhist__foot{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--ak-dhist-muted)}.ak-dhist__foot i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ak-dhist-bar);margin-right:6px;vertical-align:-1px}.ak-dhist__foot i.ak-dhist--dash{height:0;border-top:2px dashed #c3c2b7;border-radius:0;background:none;vertical-align:3px;width:14px}@media(prefers-reduced-motion:reduce){.ak-dhist *{animation:none!important;transition:none!important}}
-</style></head>
-<body>
-<section class="ak-dhist is-anim" aria-labelledby="ak-dhist-l">
-<div class="ak-dhist__head">
-<div>
-<p class="ak-dhist__label" id="ak-dhist-l">Chiffre d'affaires mensuel · Atelier Lumen</p>
-<p class="ak-dhist__value"><span class="ak-dhist__total">—</span><span class="ak-dhist__delta">▲ <span class="ak-dhist__pct"></span></span></p>
-</div>
-<div class="ak-dhist__seg" role="group" aria-label="Année">
-<button type="button" data-y="2025" aria-pressed="false">2025</button>
-<button type="button" data-y="2026" aria-pressed="true">2026</button>
-</div>
-</div>
-<div class="ak-dhist__plot">
-<svg role="img" aria-label="Histogramme du chiffre d'affaires par mois"></svg>
-<div class="ak-dhist__tip" role="tooltip"></div>
-</div>
-<div class="ak-dhist__foot"><span><i></i>CA mensuel (k€)</span><span><i class="ak-dhist--dash"></i>Moyenne annuelle</span></div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-data-histogramme-p2.txt

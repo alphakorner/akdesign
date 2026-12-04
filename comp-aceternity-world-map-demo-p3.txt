@@ -1,157 +1,33 @@
-# AK DESIGN — COMPOSANT Carte du monde connectée — PARTIE 3/3 (suite directe de comp-aceternity-world-map-demo-p2.txt)
+# AK DESIGN — COMPOSANT Carte du monde connectée — PARTIE 3/7 (suite directe de comp-aceternity-world-map-demo-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-world-map-demo-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                  attributeName="r"
-                  from="2"
-                  to="8"
-                  dur="1.5s"
-                  begin="0s"
-                  repeatCount="indefinite"
-                />
-                <animate
-                  attributeName="opacity"
-                  from="0.5"
-                  to="0"
-                  dur="1.5s"
-                  begin="0s"
-                  repeatCount="indefinite"
-                />
-              </circle>
-            </g>
-            <g key={`end-${i}`}>
-              <circle
-                cx={projectPoint(dot.end.lat, dot.end.lng).x}
-                cy={projectPoint(dot.end.lat, dot.end.lng).y}
-                r="2"
-                fill={lineColor}
-              />
-              <circle
-                cx={projectPoint(dot.end.lat, dot.end.lng).x}
-                cy={projectPoint(dot.end.lat, dot.end.lng).y}
-                r="2"
-                fill={lineColor}
-                opacity="0.5"
-              >
-                <animate
-                  attributeName="r"
-                  from="2"
-                  to="8"
-                  dur="1.5s"
-                  begin="0s"
-                  repeatCount="indefinite"
-                />
-                <animate
-                  attributeName="opacity"
-                  from="0.5"
-                  to="0"
-                  dur="1.5s"
-                  begin="0s"
-                  repeatCount="indefinite"
-                />
-              </circle>
-            </g>
-          </g>
-        ))}
-      </svg>
-    </div>
-  );
-}
-
-
-
-function WorldMapDemo() {
-  return (
-    <div className=" py-40 dark:bg-black bg-white w-full">
-      <div className="max-w-7xl mx-auto text-center">
-        <p className="font-bold text-xl md:text-4xl dark:text-white text-black">
-          Remote{" "}
-          <span className="text-neutral-400">
-            {"Connectivity".split("").map((word, idx) => (
-              <motion.span
-                key={idx}
-                className="inline-block"
-                initial={{ x: -10, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: idx * 0.04 }}
-              >
-                {word}
-              </motion.span>
-            ))}
-          </span>
-        </p>
-        <p className="text-sm md:text-lg text-neutral-500 max-w-2xl mx-auto py-4">
-          Break free from traditional boundaries. Work from anywhere, at the
-          comfort of your own studio apartment. Perfect for Nomads and
-          Travellers.
-        </p>
-      </div>
-      <WorldMap
-        dots={[
-          {
-            start: {
-              lat: 64.2008,
-              lng: -149.4937,
-            }, // Alaska (Fairbanks)
-            end: {
-              lat: 34.0522,
-              lng: -118.2437,
-            }, // Los Angeles
-          },
-          {
-            start: { lat: 64.2008, lng: -149.4937 }, // Alaska (Fairbanks)
-            end: { lat: -15.7975, lng: -47.8919 }, // Brazil (Brasília)
-          },
-          {
-            start: { lat: -15.7975, lng: -47.8919 }, // Brazil (Brasília)
-            end: { lat: 38.7223, lng: -9.1393 }, // Lisbon
-          },
-          {
-            start: { lat: 51.5074, lng: -0.1278 }, // London
-            end: { lat: 28.6139, lng: 77.209 }, // New Delhi
-          },
-          {
-            start: { lat: 28.6139, lng: 77.209 }, // New Delhi
-            end: { lat: 43.1332, lng: 131.9113 }, // Vladivostok
-          },
-          {
-            start: { lat: 28.6139, lng: 77.209 }, // New Delhi
-            end: { lat: -1.2921, lng: 36.8219 }, // Nairobi
-          },
-        ]}
-      />
-    </div>
-  );
-}
-
-const __DemoDefault__ = WorldMapDemo;
-
-
-const RootComp = (typeof __DemoDefault__ !== "undefined") ? __DemoDefault__ : null;
-const root = ReactDOM.createRoot(document.getElementById("root"));
-try {
-  root.render(React.createElement(RootComp));
-  setTimeout(function() {
-    var r = document.getElementById("root");
-    if (r && r.children.length && !r.querySelector("[data-akx-fullbleed]")) {
-      var first = r.firstElementChild;
-      var cls = (first && first.className) || "";
-      var isFull = /min-h-screen|h-screen|w-screen|fixed|absolute/.test(String(cls));
-      if (!isFull) {
-        r.style.display = "flex";
-        r.style.alignItems = "center";
-        r.style.justifyContent = "center";
-        r.style.minHeight = "100vh";
-        r.style.padding = "2rem";
-      }
-    }
-  }, 50);
-} catch (e) {
-  document.getElementById("root").innerHTML = '<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">' + (e && e.stack || e) + '</pre>';
-  console.error(e);
-}
-</script><script>function __akxWaitShims(){return new Promise(function(resolve){if(window.__shimsPromise){resolve();return}var tries=0,iv=setInterval(function(){tries++,(window.__shimsPromise||tries>300)&&(clearInterval(iv),resolve())},10)})}(async function(){try{await __akxWaitShims(),window.__shimsPromise&&await window.__shimsPromise;var src=document.getElementById("akx-src").textContent,out=Babel.transform(src,{presets:[["react",{runtime:"classic"}]],plugins:[["transform-typescript",{isTSX:!0,allExtensions:!0}]],filename:"demo.tsx"}).code,s=document.createElement("script");s.textContent=out,document.body.appendChild(s)}catch(e){document.getElementById("root").innerHTML=`<pre style="color:#f87171;padding:2rem;white-space:pre-wrap;">BABEL COMPILE ERROR
-`+(e&&e.stack||e)+"</pre>",console.error(e)}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+ 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z M4 9l16 0 M10 16l4 0 M12 14l0 4"),IconOutline:mk("IconOutline","M19 7c0 3.866 -3.134 7 -7 7c-3.866 0 -7 -3.134 -7 -7c0 -3.866 3.134 -7 7 -7c3.866 0 7 3.134 7 7z M5 20l14 0"),IconPlayerSkipForward:mk("IconPlayerSkipForward","M4 5v14l9 -7z M15 5v14l9 -7z"),IconPlayerTrackNext:mk("IconPlayerTrackNext","M4 5l7 7l-7 7z M14 5l7 7l-7 7z"),IconPlayerTrackPrev:mk("IconPlayerTrackPrev","M20 5l-7 7l7 7z M10 5l-7 7l7 7z"),IconSearch:mk("IconSearch","M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0 M21 21l-6 -6"),IconSignature:mk("IconSignature","M3 17c3.333 -3.333 5.833 -5 7.5 -5c2.5 0 2.5 4 4.5 4c1.5 0 3 -1.5 5.5 -4"),IconSquareRoundedX:mk("IconSquareRoundedX","M9 9l6 6 M15 9l-6 6 M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z"),IconTable:mk("IconTable","M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z M4 10l16 0 M10 10l0 10"),IconTableColumn:mk("IconTableColumn","M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z M10 4l0 16"),IconTerminal:mk("IconTerminal","M8 9l3 3l-3 3 M13 15l3 0 M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"),IconTerminal2:mk("IconTerminal2","M8 9l3 3l-3 3 M13 15l3 0 M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"),IconUpload:mk("IconUpload","M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2 M7 9l5 -5l5 5 M12 4l0 12"),IconVolume:mk("IconVolume","M15 8a5 5 0 0 1 0 8 M17.7 5a9 9 0 0 1 0 14 M6 15l-4 0l0 -6l4 0l5 -5l0 16l-5 -5"),IconVolume2:mk("IconVolume2","M15 8a5 5 0 0 1 0 8 M6 15l-4 0l0 -6l4 0l5 -5l0 16l-5 -5"),IconVolume3:mk("IconVolume3","M15 8a5 5 0 0 1 0 8 M17.7 5a9 9 0 0 1 0 14 M6 15l-4 0l0 -6l4 0l5 -5l0 16l-5 -5"),GoCopilot:mk("GoCopilot","M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0 -20z M8 12a4 4 0 1 1 8 0a4 4 0 0 1 -8 0z"),IconWorld:mk("IconWorld","M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M3.6 9l16.8 0 M3.6 15l16.8 0 M11.5 3a17 17 0 0 0 0 18 M12.5 3a17 17 0 0 1 0 18"),IconX:mk("IconX","M18 6l-12 12 M6 6l12 12"),Icon:mk("Icon","M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0")};window.TablerIcons=Icons})();
+</script><script id="akx-src" type="text/plain">
+const { useState, useEffect, useRef, useCallback, useMemo, useContext, createContext, Fragment, forwardRef, useId } = React;
+const { motion, AnimatePresence, useScroll, useTransform, useMotionValue, useSpring, useAnimation, useMotionTemplate, useVelocity, animate, stagger } = Motion;
+const {
+  IconArrowLeft, IconArrowRight, IconArrowNarrowLeft, IconArrowNarrowRight, IconBoxAlignRightFilled,
+  IconBrandGithub, IconBrandGoogle, IconBrandOnlyfans, IconBrandX, IconBrandYoutubeFilled,
+  IconBrightnessDown, IconBrightnessUp, IconCaretDownFilled, IconCaretLeftFilled, IconCaretRightFilled, IconCaretUpFilled,
+  IconChevronUp, IconClipboardCopy, IconCommand, IconExchange, IconFileBroken, IconHome,
+  IconLayoutNavbarCollapse, IconMicrophone, IconMoon, IconNewSection, IconOutline, IconPlayerSkipForward,
+  IconPlayerTrackNext, IconPlayerTrackPrev, IconSearch, IconSignature, IconSquareRoundedX, IconTable, IconTableColumn,
+  IconTerminal, IconTerminal2, IconUpload, IconVolume, IconVolume2, IconVolume3, IconWorld, IconX, GoCopilot
+} = window.TablerIcons;
+const IconContainer_Tabler = window.TablerIcons.IconContainer;
+const Icon_Tabler = window.TablerIcons.Icon;
+function Toaster(props) { return null; }
+function toast(msg) { try { console.log("[toast]", msg); } catch(e){} }
+toast.success = function(msg) { try { console.log("[toast:success]", msg); } catch(e){} };
+toast.error = function(msg) { try { console.log("[toast:error]", msg); } catch(e){} };
+function reactElementToJSXString(el) { return "<Component />"; }
+const LabelPrimitive = {
+  Root: forwardRef(function(props, ref) {
+    return React.createElement("label", Object.assign({ref: ref}, props));
+  })
+};
+LabelPrimitive.Root.displayName = "LabelPrimitive.Root";
+function ButtonsCard({ children, onClick }) {
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-world-map-demo-p4.txt

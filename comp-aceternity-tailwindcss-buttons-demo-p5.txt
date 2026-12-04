@@ -1,0 +1,113 @@
+# AK DESIGN — COMPOSANT Galerie de boutons Tailwind — PARTIE 5/8 (suite directe de comp-aceternity-tailwindcss-buttons-demo-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-aceternity-tailwindcss-buttons-demo-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+const createGlobe = (window.__shims && window.__shims.createGlobe) || null;
+const createNoise3D = (window.__shims && window.__shims.createNoise3D) || null;
+const DottedMap = (window.__shims && window.__shims.DottedMap) || null;
+const THREE = (window.__shims && window.__shims.THREE) || null;
+const useDropzone = window.__useDropzoneShim || function() { return { getRootProps: () => ({}), getInputProps: () => ({}), isDragActive: false }; };
+const useTheme = function() { return { theme: "dark", setTheme: function(){} }; };
+
+
+
+
+
+
+function TailwindcssButtons() {
+  const copy = (button: any) => {
+    if (button.code) {
+      copyToClipboard(button.code);
+      return;
+    }
+    let buttonString = reactElementToJSXString(button.component);
+
+    if (buttonString) {
+      const textToCopy = buttonString;
+      copyToClipboard(textToCopy);
+    }
+  };
+
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        console.log("Text copied to clipboard:", text);
+        toast.success("Copied to clipboard");
+      })
+      .catch((err) => {
+        console.error("Error copying text to clipboard:", err);
+        toast.error("Error copying to clipboard");
+      });
+  };
+  return (
+    <div className="pb-40 px-4 w-full">
+      <Toaster position="top-center" />
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full  max-w-7xl mx-auto gap-10">
+        {buttons.map((button, idx) => (
+          <ButtonsCard key={idx} onClick={() => copy(button)}>
+            {button.component}
+          </ButtonsCard>
+        ))}
+      </div>
+    </div>
+  );
+}
+const buttons = [
+  {
+    name: "Sketch",
+    description: "Sketch button for your website",
+
+    component: (
+      <button className="px-4 py-2 rounded-md border border-black bg-white text-black text-sm hover:shadow-[4px_4px_0px_0px_rgba(0,0,0)] transition duration-200">
+        Sketch
+      </button>
+    ),
+  },
+  {
+    name: "Simple",
+    description: "Elegant button for your website",
+    component: (
+      <button className="px-4 py-2 rounded-md border border-neutral-300 bg-neutral-100 text-neutral-500 text-sm hover:-translate-y-1 transform transition duration-200 hover:shadow-md">
+        Simple
+      </button>
+    ),
+  },
+  {
+    name: "Invert",
+    description: "Simple button that inverts on hover",
+    component: (
+      <button className="px-8 py-2 rounded-md bg-teal-500 text-white font-bold transition duration-200 hover:bg-white hover:text-black border-2 border-transparent hover:border-teal-500">
+        Invert it
+      </button>
+    ),
+  },
+  {
+    name: "Tailwindcss Connect",
+    description: "Button featured on Tailwindcss Connect website",
+    showDot: false,
+    component: (
+      <button className="bg-slate-800 no-underline group cursor-pointer relative shadow-2xl shadow-zinc-900 rounded-full p-px text-xs font-semibold leading-6  text-white inline-block">
+        <span className="absolute inset-0 overflow-hidden rounded-full">
+          <span className="absolute inset-0 rounded-full bg-[image:radial-gradient(75%_100%_at_50%_0%,rgba(56,189,248,0.6)_0%,rgba(56,189,248,0)_75%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"></span>
+        </span>
+        <div className="relative flex space-x-2 items-center z-10 rounded-full bg-zinc-950 py-0.5 px-4 ring-1 ring-white/10 ">
+          <span>{`Tailwind Connect`}</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="1.5"
+              d="M10.75 8.75L14.25 12L10.75 15.25"
+            ></path>
+          </svg>
+        </div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-aceternity-tailwindcss-buttons-demo-p6.txt

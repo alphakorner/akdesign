@@ -1,104 +1,57 @@
-# AK DESIGN — SITE FLASH Chat IA Square — PARTIE 2/6 (suite directe de flash-alphakorner-sq-chat.txt)
+# AK DESIGN — SITE FLASH Chat IA Square — PARTIE 2/13 (suite directe de flash-alphakorner-sq-chat.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-alphakorner-sq-chat-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-.shine:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at top right,rgba(205,175,250,1),transparent 50%),radial-gradient(ellipse at bottom right,rgba(129,169,248,1),transparent 50%),radial-gradient(ellipse at top left,rgba(247,203,191,1),transparent 50%),radial-gradient(ellipse at bottom left,rgba(164,252,245,1),transparent 50%)}
-.shine span{position:relative;z-index:10;font-weight:500}
-.main{display:flex;flex:1;flex-direction:column;overflow:hidden;min-width:0}
-.mbar{display:none;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding:0 16px;height:56px;background:var(--background);z-index:20;flex-shrink:0}
-.tools{display:flex;gap:8px}
-.dtools{position:absolute;top:16px;right:16px;z-index:20}
-.tt{position:relative}
-.tt svg{transition:all .15s cubic-bezier(.4,0,.2,1)}
-.tt .mo{position:absolute;transform:rotate(90deg) scale(0)}
-.dark .tt .su{transform:rotate(-90deg) scale(0)}
-.dark .tt .mo{transform:rotate(0) scale(1)}
-.stage{flex:1;overflow:hidden;position:relative}
-/* Motif de grille (GridPattern) */
-.gridp{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:20px 20px;-webkit-mask-image:repeating-linear-gradient(to right,#000 0,#000 3px,transparent 3px,transparent 8px),repeating-linear-gradient(to bottom,#000 0,#000 3px,transparent 3px,transparent 8px),radial-gradient(ellipse 70% 60% at 50% 0%,#000 60%,transparent 100%);mask-image:repeating-linear-gradient(to right,#000 0,#000 3px,transparent 3px,transparent 8px),repeating-linear-gradient(to bottom,#000 0,#000 3px,transparent 3px,transparent 8px),radial-gradient(ellipse 70% 60% at 50% 0%,#000 60%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
-.inner{position:relative;z-index:10;height:100%}
-/* Écran d'accueil */
-.welcome{display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;padding:0 32px}
-.wbox{width:100%;max-width:640px;margin-top:-48px;display:flex;flex-direction:column;gap:36px}
-.wlogo{display:flex;justify-content:center}
-.wlogo>div{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%}
-.hello{text-align:center;display:flex;flex-direction:column;gap:16px}
-.hello h1{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.025em}
-.hello p{font-size:24px;line-height:32px}
-.ibox{border-radius:16px;border:1px solid var(--border);background:var(--secondary);padding:4px}
-.dark .ibox{background:var(--card)}
-.ibox>div{border-radius:calc(var(--radius) + 4px);border:1px solid var(--border);background:var(--card)}
-.dark .ibox>div{border-color:transparent;background:var(--secondary)}
-.ta{display:flex;width:100%;min-height:120px;resize:none;border:0;background:transparent;padding:12px 16px;font-size:16px;line-height:24px;box-shadow:0 1px 2px 0 rgb(0 0 0/.05);outline:none}
-.ta.sm{min-height:80px}
-.ta::placeholder{color:color-mix(in oklab,var(--muted-foreground) 60%,transparent)}
-.ibar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid color-mix(in oklab,var(--border) 50%,transparent)}
-.ibar .l{display:flex;align-items:center;gap:8px}
-.pill{height:28px;border-radius:9999px;border:1px solid var(--border);background:var(--card);gap:6px;padding:0 12px}
-.pill.o{width:28px;padding:0}
-.dark .pill{border-color:var(--input);background:var(--secondary)}
-.pill:hover,.dark .pill:hover{background:var(--accent)}
-.pill svg{color:var(--muted-foreground)}
-.pill span{font-size:14px;color:color-mix(in oklab,var(--muted-foreground) 70%,transparent)}
-.pill.on{border-color:var(--ring)}
-.pill.on svg,.pill.on span{color:var(--foreground)}
-.model{height:20px;padding:0;gap:8px}
-.model span,.model svg.i{color:var(--foreground);font-weight:500}
-.dark .model span,.dark .model svg.i{color:var(--muted-foreground)}
-.send{height:28px;padding:0 16px;border-radius:calc(var(--radius) - 2px);gap:6px}
-.modes{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
-.modes .btn.on{background:var(--accent);color:var(--secondary-foreground)}
-.pro{border-radius:4px;background:color-mix(in oklab,var(--primary) 10%,transparent);padding:2px 6px;font-size:12px;line-height:16px;font-weight:500}
-.disc{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:14px;color:var(--muted-foreground);padding:0 16px}
-/* Vue conversation */
-.conv{display:flex;height:100%;flex-direction:column}
-.scroll{flex:1;overflow-y:auto;padding:32px}
-.msgs{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
-.close{display:flex;justify-content:flex-end;margin-bottom:8px}
-.close .btn{border-radius:9999px;border:1px solid var(--border)}
-.m{display:flex;gap:16px}
-.m.u{justify-content:flex-end}
-.m .a{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--secondary);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.m .a img{width:100%;height:100%;object-fit:cover}
-.bub{border-radius:16px;padding:12px 16px;max-width:80%;background:var(--secondary);font-size:14px;line-height:1.625;white-space:pre-wrap;overflow-wrap:anywhere}
-.m.u .bub{background:var(--primary);color:var(--primary-foreground)}
-.cur:after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:currentColor;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
-.dots{display:inline-flex;gap:4px;padding:6px 0}
-.dots i{width:6px;height:6px;border-radius:50%;background:var(--muted-foreground);animation:bob 1.2s infinite ease-in-out}
-.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
-@keyframes bob{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-.foot{border-top:1px solid var(--border);padding:17px 32px}
-.foot>div{max-width:640px;margin:0 auto}
-/* Menus déroulants (Radix DropdownMenu) */
-.dd{position:fixed;z-index:60;min-width:8rem;overflow:hidden;border-radius:calc(var(--radius) - 2px);border:1px solid var(--border);background:var(--popover);color:var(--popover-foreground);padding:4px;box-shadow:0 4px 6px -1px rgb(0 0 0/.1),0 2px 4px -2px rgb(0 0 0/.1);animation:ddin .15s ease}
-@keyframes ddin{from{opacity:0;transform:scale(.95) translate(var(--dx,0),var(--dy,-8px))}}
-.dd .mi{position:relative;display:flex;width:100%;cursor:default;align-items:center;gap:8px;border-radius:calc(var(--radius) - 4px);padding:6px 8px;font-size:14px;line-height:20px;user-select:none;text-align:left;outline:none}
-.dd .mi:hover,.dd .mi:focus{background:var(--accent);color:var(--accent-foreground)}
-.dd .mi svg{color:var(--muted-foreground)}
-.dd .mi.fg svg{color:currentColor}
-.dd .mi.del:hover,.dd .mi.del:focus{background:color-mix(in oklab,var(--destructive) 10%,transparent);color:inherit}
-.dark .dd .mi.del:hover,.dark .dd .mi.del:focus{background:color-mix(in oklab,var(--destructive) 40%,transparent)}
-.dd .mi .f1{flex:1}
-.dd hr{height:1px;background:var(--border);margin:4px -4px;border:0}
-.dd img{width:16px;height:16px;border-radius:50%;object-fit:cover}
-/* Feuille latérale mobile (Sheet) */
-.ov{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.8);opacity:0;pointer-events:none;transition:opacity .3s}
-.ov.open{opacity:1;pointer-events:auto;transition-duration:.5s}
-@media (max-width:767px){
-.sbw{position:fixed;top:0;bottom:0;left:0;z-index:51;border:0;transform:translateX(-100%);transition:transform .3s ease-in-out;box-shadow:0 10px 15px -3px rgb(0 0 0/.1)}
-.sbw.open{transform:none;transition-duration:.5s}
-.mbar{display:flex}
-.dtools{display:none}
-.welcome{padding:0 16px}
-.scroll{padding:32px 16px}
-.foot{padding:17px 16px}
-}
-@media (max-width:639px){.pill:not(.o) span,.model span{display:none}.pill:not(.o){padding:0 8px}}
-</style></head>
-<body>
-<!-- Symbole du logo Square AI (logo.tsx) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
+body{font-family:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";line-height:1.5;background:var(--background);color:var(--foreground);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit;background:none}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+svg.i{width:16px;height:16px;flex-shrink:0;pointer-events:none}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.muted{color:var(--muted-foreground)}
+/* Logo (symbole SVG réutilisé) */
+.logo{flex-shrink:0;margin-top:4px}
+.lg-bg{fill:var(--logo-bg)}.lg-fg{fill:var(--logo-fg)}.lg-st{stroke:var(--logo-bg)}
+/* Boutons (variants shadcn) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;border-radius:calc(var(--radius) - 2px);font-size:14px;line-height:20px;font-weight:500;transition:all .15s cubic-bezier(.4,0,.2,1);flex-shrink:0;outline:none}
+.btn:focus-visible{box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent)}
+.ghost:hover{background:var(--accent);color:var(--accent-foreground)}
+.sec{background:var(--secondary);color:var(--secondary-foreground)}
+.sec:hover{background:color-mix(in oklab,var(--secondary) 80%,transparent)}
+.pri{background:var(--primary);color:var(--primary-foreground)}
+.pri:hover{background:color-mix(in oklab,var(--primary) 90%,transparent)}
+.ic8{width:32px;height:32px}
+.h9{height:36px;padding:8px 12px}
+/* Mise en page */
+.app{display:flex;height:100vh;height:100dvh;overflow:hidden;background:var(--background)}
+.sbw{width:256px;border-right:1px solid var(--border);flex-shrink:0}
+.sb{display:flex;height:100%;width:100%;flex-direction:column;background:var(--sidebar);color:var(--sidebar-foreground);border-right:1px solid var(--sidebar-border)}
+.sb-h{display:flex;align-items:center;padding:12px;border-bottom:1px solid var(--sidebar-border)}
+.team{width:100%;justify-content:flex-start;gap:10px;padding:0 8px;height:40px}
+.team b{font-weight:600;font-size:14px}
+.team .r{margin-left:auto;display:flex;align-items:center;gap:6px}
+.av20{width:20px;height:20px;border-radius:50%;object-fit:cover}
+.srch{padding:12px}
+.srch>div{position:relative;display:flex;align-items:center}
+.srch svg{position:absolute;left:12px;color:var(--muted-foreground)}
+.inp{display:flex;height:34px;width:100%;border-radius:calc(var(--radius) - 2px);border:1px solid var(--input);background:color-mix(in oklab,var(--muted) 50%,transparent);padding:4px 40px 4px 36px;font-size:14px;box-shadow:0 1px 2px 0 rgb(0 0 0/.05);transition:all .15s;outline:none}
+.inp::placeholder{color:var(--muted-foreground)}
+.inp:focus-visible{box-shadow:0 0 0 1px var(--ring)}
+.kbd{position:absolute;right:8px;display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;background:var(--muted);font-size:12px;color:var(--muted-foreground)}
+.nav{padding:12px;display:flex;flex-direction:column;gap:4px}
+.nav .btn{width:100%;justify-content:flex-start;padding:8px;height:36px}
+.nav .btn.on{background:var(--accent)}
+.sep{height:1px;background:var(--border);flex-shrink:0}
+.list{flex:1;overflow-y:auto;scrollbar-width:none}
+.list::-webkit-scrollbar{display:none}
+.list>div{padding:12px;display:flex;flex-direction:column;gap:16px}
+.grp{display:flex;flex-direction:column;gap:4px}
+.grp p{padding:6px 8px;font-size:12px;line-height:16px;font-weight:500;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.05em}
+.it{position:relative;display:flex;align-items:center;border-radius:calc(var(--radius) - 2px);overflow:hidden}
+.it.on{background:var(--sidebar-accent)}
+.it>.btn{flex:1;justify-content:flex-start;gap:8px;padding:6px 32px 6px 8px;text-align:left;min-width:0}
+.it>.btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.it.on>.btn:hover{background:var(--sidebar-accent)}
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-alphakorner-sq-chat-p3.txt

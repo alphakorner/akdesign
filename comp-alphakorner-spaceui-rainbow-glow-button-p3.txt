@@ -1,0 +1,32 @@
+# AK DESIGN — COMPOSANT Bouton lueur arc-en-ciel — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-rainbow-glow-button-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+width:64px;height:64px;border-radius:999px;filter:blur(18px);animation:su-rainbow-float 4.5s ease-in-out infinite}@keyframes su-rainbow-float{0%{transform:translate(0)}33%{transform:translate(18px,-16px)}66%{transform:translate(-14px,14px)}to{transform:translate(0)}}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Rainbow Glow Button</h1>
+<p>Port HTML/CSS/JS autonome du bouton <code>btn/rainbow-glow-button.tsx</code> — orbes colorées flottantes révélées au survol (masque qui se dissout), animations CSS pures, sans dépendance (remplace <code>motion/react</code>).</p>
+</div>
+<div class="reui-section">
+<h2>Aperçu</h2>
+<p class="reui-section-desc">Survolez le bouton : le masque sombre se dissout et révèle les orbes colorées animées en continu.</p>
+<div class="reui-panel" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+<button type="button" class="su-rainbow-btn" id="rb-live">
+<span class="su-rainbow-label">Découvrir Alpha Korner</span>
+<span class="su-rainbow-mask"></span>
+<span class="su-rainbow-orbs" id="rb-orbs"></span>
+</button>
+<a href="#" class="su-rainbow-btn" onclick="return false;">
+<span class="su-rainbow-label">Demander un devis →</span>
+<span class="su-rainbow-mask"></span>
+<span class="su-rainbow-orbs orbs-alt"></span>
+</a>
+</div>
+</div>
+</div><script>(function(){"use strict";var COLORS=["#fc0197","#fe9efb","#fdf301","#f66315","#02defc","#7ffe00"],OFFSETS=[[-10,-6],[14,10],[-16,4],[6,-14],[18,-2],[-4,16]];Array.prototype.forEach.call(document.querySelectorAll(".su-rainbow-orbs"),function(container,ci){COLORS.forEach(function(color,i){var orb=document.createElement("span");orb.className="su-rainbow-orb",orb.style.background=color;var off=OFFSETS[(i+ci)%OFFSETS.length];orb.style.left="calc(50% + "+off[0]+"px)",orb.style.top="calc(50% + "+off[1]+"px)",orb.style.animationDelay=i*.35+"s",orb.style.animationDuration=3.6+i*.5+"s",container.appendChild(orb)})})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

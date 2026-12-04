@@ -1,3 +1,7 @@
+# AK DESIGN — COMPOSANT Polaroid Stack — PARTIE 1/3
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-polaroid-stack-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
 # AK DESIGN — COMPOSANT : Polaroid Stack
 # id : AlphaKorner/uselayouts-polaroid-stack
 # catégorie : galeries
@@ -17,25 +21,5 @@ Crée une pile de 7 cartes façon Polaroid (bordure blanche épaisse avec bande 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Polaroid Stack — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1200px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;overflow:hidden}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.usl-ps-stage{position:relative;height:440px;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:manipulation}.usl-ps-group{position:relative;height:100%;width:100%}.usl-ps-card{position:absolute;top:50%;left:50%;height:226px;width:152px;margin:-113px 0 0 -76px;z-index:100;transform-origin:bottom left;overflow:hidden;border-radius:8%;border:5px solid #fff;border-bottom-width:34px;background:#ebebeb;box-shadow:-2px 2px 4px #c7c7c7;transition:transform .22s ease,scale .22s ease;transform:rotate(0) translateY(-8px);will-change:transform}.usl-ps-card img,.usl-ps-card .ph{display:block;height:100%;width:100%;object-fit:cover}.usl-ps-card .ph{background-size:cover;background-position:center}.usl-ps-group:hover .usl-ps-card{z-index:110}.usl-ps-group:hover .usl-ps-card:hover{scale:1.12;z-index:120}.usl-ps-hint{margin-top:6px;font-size:11.5px;color:var(--muted-foreground);text-align:center}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Polaroid Stack</h1>
-<p>Port HTML/CSS/JS autonome de <code>polaroid-stack.tsx</code> — sept Polaroids en pile. Survolez une carte et elles s'éventent en arc depuis un coin, comme un jeu de cartes en main.</p>
-</div>
-<div class="reui-section">
-<h2>Démo interactive</h2>
-<p class="reui-section-desc">Survolez la pile de photos pour la faire s'éventer en éventail.</p>
-<div class="reui-panel">
-<section class="usl-ps-stage" aria-label="Cartes photo en éventail">
-<div class="usl-ps-group" id="ps-group"></div>
-</section>
-<div class="usl-ps-hint">Sur tactile : la carte touchée reste devant, sans effet d'éventail au survol.</div>
-</div>
-</div>
-</div><script>(function(){"use strict";var CARDS=[{alt:"Portrait rapproch\xE9",g:"linear-gradient(155deg,#7a5a4a,#3a2418)",rot:-54},{alt:"Portrait \xE9ditorial",g:"linear-gradient(155deg,#5a6a7a,#26313a)",rot:-36},{alt:"Portrait lifestyle",g:"linear-gradient(155deg,#8a6a5a,#4a2e1e)",rot:-18},{alt:"Portrait centr\xE9",g:"linear-gradient(155deg,#6a7a5a,#2e3a1e)",rot:0},{alt:"Portrait ext\xE9rieur",g:"linear-gradient(155deg,#5a7a8a,#1e3a4a)",rot:18},{alt:"Portrait mode",g:"linear-gradient(155deg,#8a5a7a,#4a1e3a)",rot:36},{alt:"Portrait studio",g:"linear-gradient(155deg,#7a7a5a,#3a3a1e)",rot:54}],group=document.getElementById("ps-group"),cardEls=[];CARDS.forEach(function(c){var el=document.createElement("div");el.className="usl-ps-card",el.title=c.alt;var ph=document.createElement("div");ph.className="ph",ph.style.backgroundImage=c.g,el.appendChild(ph),group.appendChild(el),cardEls.push(el)});function fanOut(){cardEls.forEach(function(el,i){el.style.transform="rotate("+CARDS[i].rot+"deg) translate(0,-8px)"})}function fanIn(){cardEls.forEach(function(el){el.style.transform="rotate(0deg) translate(0,-8px)"})}var supportsHover=window.matchMedia("(hover:hover) and (pointer:fine)").matches;supportsHover&&(group.addEventListener("mouseenter",fanOut),group.addEventListener("mouseleave",fanIn))})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-polaroid-stack-p2.txt

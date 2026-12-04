@@ -1,8 +1,41 @@
-# AK DESIGN — COMPOSANT Champ numérique — PARTIE 3/3 (suite directe de comp-alphakorner-reui-number-field-p2.txt)
+# AK DESIGN — COMPOSANT Champ numérique — PARTIE 3/6 (suite directe de comp-alphakorner-reui-number-field-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-number-field-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo");bakeFormState(demo);var srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+ily:var(--font);font-size:13px;-moz-appearance:textfield}.cn-nf-input::-webkit-outer-spin-button,.cn-nf-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.cn-field-error{color:var(--destructive);font-size:12px;margin:4px 0 0}.cn-field-desc{color:var(--muted-foreground);font-size:12px;margin:4px 0 0}.reui-toast{position:fixed;bottom:20px;right:20px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:12.5px;box-shadow:0 12px 28px -8px #0000004d;display:none;max-width:260px;z-index:200}.reui-toast.show{display:block}@media(prefers-reduced-motion:reduce){*{transition:none!important}}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-variant-demo{display:flex;align-items:flex-start;justify-content:center;min-height:60px;flex-direction:column;gap:6px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);width:100%}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Number Field</h1>
+<p>Champ numérique avec boutons +/-, validation min/max/step, et zone de « scrub » — port HTML/CSS/JS autonome de <code>registry-reui/bases/base/reui/number-field.tsx</code>.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur en direct</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Taille</label><select id="ctl-size"><option value="sm">sm</option><option value="default" selected>default</option><option value="lg">lg</option></select></div>
+<div class="reui-control"><label>Min</label><input type="number" id="ctl-min" value="0"></div>
+<div class="reui-control"><label>Max</label><input type="number" id="ctl-max" value="100"></div>
+<div class="reui-control"><label>Pas (step)</label><input type="number" id="ctl-step" value="1"></div>
+</div>
+<div class="reui-panel">
+<div style="width:192px;" id="live-mount"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage notables</h2>
+<div class="reui-grid-3" id="cas-usage-grid">
+<div class="reui-variant-block" data-variant-name="Disposition inversée">
+<div class="reui-mini-label">Disposition inversée (input à gauche)</div>
+<div class="reui-variant-demo"><div id="mount-reversed" style="width:190px;"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Inversée</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Boutons empilés à droite">
+<div class="reui-mini-label">Boutons empilés à droite</div>
+<div class="reui-variant-demo"><div id="mount-stacked" style="width:190px;"></div></div>
+<div class="reui-variant-footer"><span class="reui-variant-label">Empilée</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
+<div class="reui-variant-block" data-variant-name="Formulaire avec validation">
+<div class="reui-mini-label">Formulaire avec validation</div>
+<div class="reui-variant-demo"><form id="validate-form" style="width:220px;display:flex;flex-direction:column;gap:4px;">
+<label style="font-size:13px;font-weight:500;" for="amount-input">Montant</label>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-number-field-p4.txt

@@ -1,0 +1,67 @@
+# AK DESIGN — COMPOSANT Graphique en chandeliers crypto — PARTIE 3/4 (suite directe de comp-alphakorner-oxygen-crypto-sales-candlestick-chart-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-crypto-sales-candlestick-chart-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+-weight:600;color:#fff;margin-top:4px}.oxy-candle-sub{font-size:10px;color:#71717a;font-family:ui-monospace,monospace;margin-top:2px}.oxy-candle-icon{display:flex;height:32px;width:32px;align-items:center;justify-content:center;border-radius:12px;background:#064e3b99;border:1px solid rgba(6,95,70,.5);color:#6ee7b7;flex-shrink:0}.oxy-candle-icon svg{width:16px;height:16px}.oxy-candle-chart{height:128px;width:100%;border-radius:16px;background:#ffffff08;padding:12px;border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center}.oxy-candle-bars{display:flex;align-items:flex-end;gap:10px;height:100%;width:100%;justify-content:space-between;padding-top:8px}.oxy-candle-col{position:relative;display:flex;flex:1;height:100%;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer}.oxy-candle-wick{position:absolute;width:1.5px;background:#52525b;transition:background-color .15s ease}.oxy-candle-col:hover .oxy-candle-wick{background:#d4d4d8}.oxy-candle-body{position:absolute;width:11px;border-radius:1.5px;opacity:.9;transform-origin:bottom;transition:height .15s ease}.oxy-candle-body.up{background:#10b981}.oxy-candle-body.down{background:#f43f5e}@media(prefers-reduced-motion:reduce){.oxy-candle-root{animation:none;opacity:1;transform:none}}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Crypto Sales Candlestick Chart</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/crypto-sales-candlestick-chart.tsx</code> — mini graphique en chandeliers japonais réimplémenté en CSS/JS vanilla (pas de canvas/SVG externe), avec survol interactif qui met à jour le volume, la tendance et l'animation d'entrée des mèches/corps.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Montant des ventes</label>
+<select id="ctl-amount">
+<option value="$9,134 SOL" selected>$9,134 SOL</option>
+<option value="$24,850 SOL">$24,850 SOL</option>
+<option value="$1,204 SOL">$1,204 SOL</option>
+</select>
+</div>
+<div class="reui-control"><label>Croissance (%)</label>
+<select id="ctl-growth">
+<option value="2.5" selected>+2.5%</option>
+<option value="-4.8">-4.8%</option>
+<option value="0">0%</option>
+</select>
+</div>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;background:var(--muted);">
+<div class="oxy-candle-root" id="live-candle">
+<div class="oxy-candle-head">
+<div>
+<div class="oxy-candle-metric-label">
+Volume Candlesticks
+<span class="oxy-candle-change up" id="live-candle-change">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:12px;height:12px;"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+2.5%
+</span>
+</div>
+<div class="oxy-candle-value" id="live-candle-amount">$9,134 SOL</div>
+<div class="oxy-candle-sub" id="live-candle-sub">Vol: $2.1M · Bullish</div>
+</div>
+<div class="oxy-candle-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+</div>
+</div>
+<div class="oxy-candle-chart">
+<div class="oxy-candle-bars" id="live-candle-bars"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Cas d'usage</h2>
+<div class="reui-grid-3">
+<div class="reui-panel"><div class="reui-mini-label">Survol pour changer le résumé</div>
+<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Survolez une bougie dans le graphique ci-dessus : le volume et la mention Bullish/Bearish affichés sous le montant principal se mettent à jour en direct, comme <code>hoverIndex</code> dans le composant source.</p>
+</div>
+<div class="reui-panel"><div class="reui-mini-label">Croissance négative</div>
+<div class="oxy-candle-root" style="max-width:100%;transform:none;opacity:1;animation:none;">
+<div class="oxy-candle-head">
+<div>
+<div class="oxy-candle-metric-label">Volume Candlesticks
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-crypto-sales-candlestick-chart-p4.txt

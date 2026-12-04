@@ -1,8 +1,50 @@
-# AK DESIGN — COMPOSANT Composeur de prompt IA — PARTIE 4/4 (suite directe de comp-alphakorner-uselayouts-prompt-box-p3.txt)
+# AK DESIGN — COMPOSANT Composeur de prompt IA — PARTIE 4/8 (suite directe de comp-alphakorner-uselayouts-prompt-box-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-prompt-box-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-lEl.textContent=MODEL_LABELS[model],setModelIcon(MODEL_ICON_KEY[model]),updatePlaceholder(),closeAllMenus()})}),plusMenu.querySelectorAll(".usl-pb-menu-item[data-submenu]").forEach(function(item){item.addEventListener("click",function(){var target=item.getAttribute("data-submenu");target==="tools"&&openMenuEl(toolsMenu,plusBtn,plusBtn)})}),plusMenu.querySelectorAll(".usl-pb-menu-item[data-action]").forEach(function(item){item.addEventListener("click",function(){closeAllMenus()})}),toolsMenu.querySelectorAll(".usl-pb-submenu-back").forEach(function(btn){btn.addEventListener("click",function(){openMenuEl(plusMenu,plusBtn,plusBtn)})}),toolsMenu.querySelectorAll(".usl-pb-menu-item[data-tool]").forEach(function(item){item.addEventListener("click",function(){toolsMenu.querySelectorAll(".usl-pb-menu-item[data-tool]").forEach(function(i){i.classList.remove("usl-pb-selected")}),item.classList.add("usl-pb-selected"),closeAllMenus()})}),document.addEventListener("click",function(e){openMenu&&!openMenu.contains(e.target)&&e.target!==modelBtn&&e.target!==plusBtn&&!modelBtn.contains(e.target)&&!plusBtn.contains(e.target)&&closeAllMenus(),shell.classList.contains("usl-pb-open")&&!shell.contains(e.target)&&!(openMenu&&openMenu.contains(e.target))&&collapseComposer()}),document.addEventListener("keydown",function(e){e.key==="Escape"&&(openMenu?closeAllMenus():shell.classList.contains("usl-pb-open")&&collapseComposer())}),window.addEventListener("resize",function(){openMenu&&closeAllMenus()}),window.addEventListener("scroll",function(){openMenu&&closeAllMenus()},!0)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+<p class="reui-section-desc">Cliquez sur la barre repliée pour l'ouvrir en plein composeur (textarea auto-extensible, hauteur bornée entre 1 ligne et ~10 lignes). Le sélecteur de modèle (à gauche du pied de page) ouvre un menu listant Claude, Cursor et Codex avec leur icône, une coche sur le modèle actif, et met à jour le texte d'espace réservé (« Send to Claude », etc). Le bouton « + » ouvre un menu d'options avec un sous-menu imbriqué. Le bouton rond à droite est un micro tant que le champ est vide, et devient une flèche d'envoi dès qu'un texte est saisi.</p>
+<div class="usl-pb-stage">
+<div class="usl-pb-shell" id="usl-pb-shell">
+<div class="usl-pb-collapsed-row" id="usl-pb-collapsed-row">
+<input type="text" id="usl-pb-collapsed-input" placeholder="Ask Anything" readonly>
+<button class="usl-pb-collapsed-mic" type="button" aria-label="Ouvrir le composeur">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M8 22h8"/><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0"/></svg>
+</button>
+</div>
+<div class="usl-pb-expanded" id="usl-pb-expanded">
+<div class="usl-pb-textarea-wrap"><textarea class="usl-pb-textarea" id="usl-pb-textarea" rows="1" placeholder="Send to Claude"></textarea></div>
+<div class="usl-pb-footer">
+<div class="usl-pb-footer-left">
+<button class="usl-pb-model-btn" id="usl-pb-model-btn" type="button" aria-haspopup="true" aria-expanded="false">
+<span class="usl-pb-model-icon-slot" id="usl-pb-model-icon-slot"></span>
+<span id="usl-pb-model-label">Claude</span>
+<svg class="usl-pb-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<button class="usl-pb-plus-btn" id="usl-pb-plus-btn" type="button" aria-label="Ajouter une pièce jointe" aria-haspopup="true" aria-expanded="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+</div>
+<button class="usl-pb-send-btn" id="usl-pb-send-btn" type="button" aria-label="Utiliser la saisie vocale">
+<svg id="usl-pb-send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M8 22h8"/><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0"/></svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="usl-pb-menu" id="usl-pb-model-menu" role="menu">
+<div class="usl-pb-menu-label">Modèle</div>
+<div class="usl-pb-menu-item usl-pb-selected" data-model="fable-5" role="menuitemradio">
+<span class="usl-pb-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span class="usl-pb-item-icon" data-icon="claude"></span>
+<span class="usl-pb-menu-item-text"><span class="usl-pb-item-title">Claude</span><span class="usl-pb-item-desc">Idéal pour l'écriture et le raisonnement</span></span>
+</div>
+<div class="usl-pb-menu-item" data-model="composer-2.5" role="menuitemradio">
+<span class="usl-pb-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span class="usl-pb-item-icon" data-icon="cursor"></span>
+<span class="usl-pb-menu-item-text"><span class="usl-pb-item-title">Cursor</span><span class="usl-pb-item-desc">Optimisé pour le code d'application</span></span>
+</div>
+<div class="usl-pb-menu-item" data-model="gpt-5.5" role="menuitemradio">
+<span class="usl-pb-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span class="usl-pb-item-icon" data-icon="openai"></span>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-uselayouts-prompt-box-p5.txt

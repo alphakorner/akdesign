@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Code Block — PARTIE 1/4
+# AK DESIGN — COMPOSANT Code Block — PARTIE 1/9
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-code-block-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -55,63 +55,5 @@ Composant Code Block : bloc de code avec coloration syntaxique maison (tokenizer
     --success:#34d399;--success-foreground:#a7f3d0;
     --info:#a78bfa;--info-foreground:#ddd6fe;
     --warning:#facc15;--warning-foreground:#fef08a;
-    --border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0);
-    --code-bg:oklch(.19 0 0);--code-fg:oklch(.92 0 0);
-    --tok-comment:#8b949e;--tok-string:#7ee787;--tok-keyword:#ff7b72;--tok-number:#79c0ff;--tok-tag:#ff7b72;--tok-attr:#79c0ff;--tok-func:#d2a8ff;
-  }
-}
-:root[data-theme="dark"]{
-  --background:oklch(.145 0 0);--foreground:oklch(.985 0 0);
-  --card:oklch(.205 0 0);--card-foreground:oklch(.985 0 0);
-  --popover:oklch(.269 0 0);--popover-foreground:oklch(.985 0 0);
-  --primary:oklch(.922 0 0);--primary-foreground:oklch(.205 0 0);
-  --secondary:oklch(.269 0 0);--secondary-foreground:oklch(.985 0 0);
-  --muted:oklch(.269 0 0);--muted-foreground:oklch(.708 0 0);
-  --accent:oklch(.371 0 0);--accent-foreground:oklch(.985 0 0);
-  --destructive:oklch(.704 .191 22.216);--destructive-foreground:#fca5a5;
-  --success:#34d399;--success-foreground:#a7f3d0;
-  --info:#a78bfa;--info-foreground:#ddd6fe;
-  --warning:#facc15;--warning-foreground:#fef08a;
-  --border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0);
-  --code-bg:oklch(.19 0 0);--code-fg:oklch(.92 0 0);
-  --tok-comment:#8b949e;--tok-string:#7ee787;--tok-keyword:#ff7b72;--tok-number:#79c0ff;--tok-tag:#ff7b72;--tok-attr:#79c0ff;--tok-func:#d2a8ff;
-}
-*,*::before,*::after{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
-.reui-shell{max-width:1080px;margin:0 auto;padding:36px 20px 100px}
-.reui-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px;flex-wrap:wrap}
-.reui-header h1{font-size:22px;font-weight:600;margin:0 0 6px}
-.reui-header p{margin:0;color:var(--muted-foreground);font-size:13px;max-width:660px}
-.reui-theme-btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:var(--radius-md);height:32px;padding:0 12px;font-size:12.5px;font-weight:500;cursor:pointer}
-.reui-theme-btn:hover{background:var(--accent)}
-h2.reui-h2{font-size:14px;font-weight:600;margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
-.reui-panel{display:flex;flex-wrap:wrap;gap:20px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);margin-bottom:16px;align-items:flex-end}
-.reui-field{display:flex;flex-direction:column;gap:6px;min-width:110px}
-.reui-field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}
-.reui-seg{display:inline-flex;border:1px solid var(--input);border-radius:var(--radius-sm);overflow:hidden}
-.reui-seg button{border:0;background:var(--background);color:var(--foreground);font-size:12px;padding:5px 10px;cursor:pointer;border-right:1px solid var(--input)}
-.reui-seg button:last-child{border-right:0}
-.reui-seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}
-
-/* code block */
-.reui-cb{border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 0 0 1px color-mix(in oklch,var(--foreground) 8%,transparent);background:var(--code-bg);color:var(--code-fg)}
-.reui-cb[data-theme=always-dark]{--code-bg:#161b22;--code-fg:#e6edf3;--tok-comment:#8b949e;--tok-string:#7ee787;--tok-keyword:#ff7b72;--tok-number:#79c0ff;--tok-tag:#ff7b72;--tok-attr:#79c0ff;--tok-func:#d2a8ff;}
-.reui-cb-header{display:flex;align-items:center;gap:8px;padding:8px 10px;background:color-mix(in oklch,var(--code-fg) 6%,transparent);font-size:11.5px;color:color-mix(in oklch,var(--code-fg) 65%,transparent)}
-.reui-cb-header .fname{font-weight:600;color:var(--code-fg)}
-.reui-cb-header .lang{margin-left:auto;text-transform:uppercase;font-size:10px;letter-spacing:.05em;opacity:.7}
-.reui-cb-copy{border:1px solid color-mix(in oklch,var(--code-fg) 20%,transparent);background:transparent;color:var(--code-fg);border-radius:6px;height:22px;padding:0 8px;font-size:10.5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-.reui-cb-copy:hover{background:color-mix(in oklch,var(--code-fg) 10%,transparent)}
-.reui-cb-copy svg{width:11px;height:11px}
-.reui-cb-scroll{overflow:auto;max-height:340px}
-.reui-cb-pre{margin:0;padding:10px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.65;white-space:pre}
-.reui-cb[data-wrap=true] .reui-cb-pre{white-space:pre-wrap;word-break:break-word}
-.reui-cb-line{display:flex}
-.reui-cb-gutter{width:34px;flex:none;text-align:right;padding-right:10px;color:color-mix(in oklch,var(--code-fg) 40%,transparent);user-select:none;font-size:11px}
-.reui-cb-code{flex:1;padding-right:14px;white-space:pre}
-.reui-cb[data-wrap=true] .reui-cb-code{white-space:pre-wrap;word-break:break-word}
-.reui-cb-line[data-diff=add]{background:var(--diff-add-bg)}
-.reui-cb-line[data-diff=add] .reui-cb-gutter::before{content:'+';color:var(--diff-add-fg)}
-.reui-cb-line[data-diff=del]{background:var(--diff-del-bg)}
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-code-block-p2.txt

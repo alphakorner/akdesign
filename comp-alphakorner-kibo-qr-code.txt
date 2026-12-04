@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Générateur de QR code — PARTIE 1/3
+# AK DESIGN — COMPOSANT Générateur de QR code — PARTIE 1/6
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-qr-code-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,41 +21,5 @@ Je veux un composant générateur de QR code autonome (HTML/CSS/JS vanilla, sans
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QR Code — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select,.reui-control input[type=text]{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kib-qr-layout{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}@media(max-width:760px){.kib-qr-layout{grid-template-columns:1fr}}.kib-qr-field{display:flex;flex-direction:column;gap:6px}.kib-qr-field label{font-size:12px;font-weight:600;color:var(--muted-foreground)}.kib-qr-field textarea{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:10px 12px;font-size:13.5px;font-family:var(--font);resize:vertical;min-height:64px}.kib-qr-field textarea:focus,.kib-qr-field input:focus,.kib-qr-field select:focus{outline:none;border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 25%,transparent)}.kib-qr-row{display:flex;gap:14px;flex-wrap:wrap}.kib-qr-color{display:flex;align-items:center;gap:8px}.kib-qr-color input[type=color]{width:36px;height:32px;padding:0;border:1px solid var(--input);border-radius:7px;background:var(--background);cursor:pointer}.kib-qr-color span{font-size:12.5px;color:var(--foreground)}.kib-qr-preview{display:flex;flex-direction:column;align-items:center;gap:12px;border:1px solid var(--border);border-radius:14px;background:var(--card);padding:22px}.kib-qr-svg-wrap{border-radius:10px;overflow:hidden;line-height:0}.kib-qr-svg-wrap svg{display:block;shape-rendering:crispEdges}.kib-qr-meta{font-size:11.5px;color:var(--muted-foreground);text-align:center;line-height:1.5}.kib-qr-meta b{color:var(--foreground);font-weight:600}.kib-qr-warn{font-size:11.5px;color:var(--destructive);text-align:center}.kib-qr-presets{display:flex;flex-direction:column;gap:8px;margin-top:6px}.kib-qr-preset-btn{text-align:left;border:1px solid var(--border);background:var(--background);color:var(--foreground);border-radius:8px;padding:8px 10px;font-size:12.5px;cursor:pointer;font-family:var(--font)}.kib-qr-preset-btn:hover{background:var(--muted)}.kib-qr-grid-examples{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:760px){.kib-qr-grid-examples{grid-template-columns:1fr 1fr}}@media(max-width:480px){.kib-qr-grid-examples{grid-template-columns:1fr}}.kib-qr-ex{display:flex;flex-direction:column;align-items:center;gap:8px}.kib-qr-ex .kib-qr-svg-wrap svg{width:100%;height:auto}.kib-qr-ex-label{font-size:11.5px;color:var(--muted-foreground);text-align:center}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>QR Code</h1>
-<p>Port HTML/CSS/JS autonome de <code>qr-code/index.tsx</code> — générateur de QR code avec un véritable encodeur QR (ISO/IEC 18004) écrit en JavaScript vanilla : correction d'erreur Reed-Solomon, gabarits de masque évalués par pénalité, versions 1 à 10.</p>
-</div>
-<div class="reui-section">
-<h2>Générateur en direct</h2>
-<p class="reui-section-desc">Tapez un texte ou une URL : le QR code se régénère à chaque frappe. Couleurs et taille du rendu réglables.</p>
-<div class="kib-qr-layout">
-<div class="reui-panel">
-<div class="kib-qr-field">
-<label for="qr-input">Contenu du QR code</label><textarea id="qr-input" spellcheck="false">https://alpha-korner.com/akdesign</textarea></div>
-<div class="kib-qr-row" style="margin-top:14px;">
-<div class="kib-qr-color">
-<input type="color" id="qr-fg" value="#0a0a0a">
-<span>Couleur des modules</span>
-</div>
-<div class="kib-qr-color">
-<input type="color" id="qr-bg" value="#ffffff">
-<span>Couleur de fond</span>
-</div>
-</div>
-<div class="reui-control" style="margin-top:14px;max-width:220px;">
-<label for="qr-size">Taille du rendu</label>
-<select id="qr-size">
-<option value="128">128 px</option>
-<option value="192" selected>192 px</option>
-<option value="256">256 px</option>
-<option value="320">320 px</option>
-</select>
-</div>
-<div class="kib-qr-presets">
-<div class="reui-mini-label" style="margin:14px 0 0;">Exemples rapides</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-qr-code-p2.txt

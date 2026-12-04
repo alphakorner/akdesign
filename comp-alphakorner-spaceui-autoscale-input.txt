@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Champ de saisie à taille automatique — PARTIE 1/2
+# AK DESIGN — COMPOSANT Champ de saisie à taille automatique — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-autoscale-input-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -21,33 +21,5 @@ Je veux un champ de saisie de montant autonome (HTML/CSS/JS vanilla, sans dépen
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Champ à taille automatique — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px}.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted)}.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px}.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px}.reui-control select,.reui-control input[type=text],.reui-control input[type=number]{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font)}.reui-control input[type=range]{width:120px}.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500}.reui-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.reui-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}@media(max-width:820px){.reui-grid-3,.reui-grid-2{grid-template-columns:1fr}}.reui-mini-label{font-size:11px;font-weight:600;color:var(--muted-foreground);margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}.su-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--background);color:var(--foreground);font-size:13px;font-family:var(--font);cursor:pointer;white-space:nowrap}.su-btn:hover{background:var(--muted)}.su-btn.primary{background:var(--primary);color:var(--primary-foreground);border-color:transparent}.su-btn.primary:hover{background:color-mix(in srgb,var(--primary) 85%,transparent)}.su-btn:disabled{opacity:.5;cursor:not-allowed}.su-btn svg{width:14px;height:14px;flex-shrink:0}@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}.su-asi-box{max-width:360px;margin:0 auto;border:1px solid var(--border);border-radius:16px;padding:28px 18px;background:var(--card)}.su-asi-row{display:flex;align-items:baseline;justify-content:center;overflow:hidden;white-space:nowrap;font-weight:700;letter-spacing:-.02em;color:var(--foreground)}.su-asi-row .su-asi-affix{color:var(--foreground);opacity:.35;flex-shrink:0}.su-asi-row input{border:0;background:transparent;outline:none;color:inherit;font:inherit;text-align:center;min-width:2px;padding:0;caret-color:var(--primary)}.su-asi-row input::placeholder{color:var(--foreground);opacity:.25}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Champ de saisie à taille automatique</h1>
-<p>Composant ORIGINAL inspiré de l'intention de <code>su/autoscale-input.tsx</code> (marqué PRO, non copié) — la taille de police s'ajuste pour occuper la largeur disponible, préfixe/suffixe et formatage numérique inclus.</p>
-</div>
-<div class="reui-section">
-<h2>Champ de saisie à taille automatique</h2>
-<p class="reui-section-desc">Composant original (inspiré de l'intention de <code>su/autoscale-input.tsx</code>, marqué PRO — code non copié) : la taille de police est recalculée pour occuper toute la largeur disponible via une mesure <code>canvas.measureText</code>, préfixe/suffixe compris.</p>
-<div class="reui-controls">
-<div class="reui-control"><label>Préfixe</label><input type="text" id="asi-prefix" value="€" style="width:60px;"></div>
-<div class="reui-control"><label>Suffixe</label><input type="text" id="asi-suffix" value="" style="width:60px;"></div>
-<div class="reui-control"><label>Format</label>
-<select id="asi-format"><option value="fr" selected>1 234,56 (fr)</option><option value="us">1,234.56 (us)</option><option value="none">brut</option></select>
-</div>
-</div>
-<div class="reui-panel">
-<div class="su-asi-box">
-<div class="su-asi-row" id="asi-row">
-<span class="su-asi-affix" id="asi-prefix-span">€</span>
-<input id="asi-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Montant">
-<span class="su-asi-affix" id="asi-suffix-span"></span>
-</div>
-</div>
-</div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-autoscale-input-p2.txt

@@ -1,8 +1,94 @@
-# AK DESIGN — COMPOSANT Emails — PARTIE 10/10 (suite directe de comp-alphakorner-sq-emails-p9.txt)
+# AK DESIGN — COMPOSANT Emails — PARTIE 10/23 (suite directe de comp-alphakorner-sq-emails-p9.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-sq-emails-p11.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</button><button class="btn gh ic8" data-menu="fmore">'+I("ellipsis-vertical","mute")+"</button></div>",h+='<div class="drm">'+star+'<button class="btn gh ic8" data-menu="fmore-m">'+I("ellipsis-vertical","mute")+"</button></div></div></div>",h+='<div class="dbody"><p class="subj">'+esc(e.subject)+'</p><div class="txt">'+esc(e.body)+"</div>",e.attachments.length&&(h+='<div class="att"><div class="ah"><b>Attachment</b><div style="display:flex;align-items:center;gap:2px"><span class="mute">Secure by</span><span>data.ai</span>'+I("shield","s3","color:#38bdf8")+'</div></div><div class="chips">',e.attachments.forEach(function(a){h+='<div class="chip"><div class="ico" style="background:'+attGrad(a[2])+'">'+I(attIcon(a[2]))+'</div><div><p class="n1 trunc">'+esc(a[0])+'</p><p class="n2">'+a[1]+"</p></div></div>"}),h+="</div></div>"),h+"</div></div>"}function renderList(){var sc=$("scr"),t=sc?sc.scrollTop:0;$("list").innerHTML=listHTML(),$("scr").scrollTop=t}function renderDetail(){S.drawer?($("ddet").innerHTML=detHTML(),$("det").innerHTML='<div class="empty"><p>Select an email to read</p></div>'):$("det").innerHTML=detHTML()}function renderNav(){$("nav").innerHTML=navHTML()}function renderAll(){renderNav(),renderList(),renderDetail()}function applyTheme(t){var d=t==="dark"||t==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}function setTheme(t){try{localStorage.setItem("theme",t)}catch{}applyTheme(t)}(function(){var t=null;try{t=localStorage.getItem("theme")}catch{}applyTheme(t||"light")})();function folderItems(list,counts){return list.map(function(f){return[f[2],f[1],0,function(){S.folder=f[0],renderNav()},S.folder===f[0],counts&&f[3]&&S.folder===f[0]?emails.length:null]})}var MENUS={theme:{align:"end",items:function(){return[[null,"Light",0,function(){setTheme("light")}],[null,"Dark",0,function(){setTheme("dark")}],[null,"System",0,function(){setTheme("system")}]]}},hmore:{align:"end",w:192,items:function(){return[["link-2","Share"],0,["wand-sparkles","Upgrade to Pro"],0,{html:'<div class="pinfo"><p>'+emails.length+" emails</p><p>Last update 3 days ago</p></div>"}]}},"more-xl":{align:"start",w:192,items:function(){return folderItems(addF)}},"more-lg":{align:"start",w:192,items:function(){return folderItems(mainF.slice(3)).concat([0],folderItems(addF))}},"more-md":{align:"start",w:192,items:function(){return folderItems(mainF.slice(2),1).concat([0],folderItems(addF))}},dmore:{align:"start",w:256,mr:1,items:[["clock","Snooze"],["check-check","Add to Tasks"],["calendar","Create event"],0,{sub:["tag","Label as"],items:[[null,"Work"],[null,"Personal"],[null,"Important"],[null,"Travel"]]},["funnel","Filter messages like these"],["volume-2","Mute"],0,["settings-2","Switch to advanced toolbar"]]},"dmore-m":{align:"start",w:192,items:[["archive","Archive"],["settings-2","Settings"],["trash-2","Delete",1],0,["mail-plus","Mark as unread"],["folder-open","Move to folder"]]},fmore:{align:"end",w:192,items:function(){var r=innerWidth<1024?[["circle-arrow-out-up-right","Reply"],["receipt-text","Forward"],0]:[];return r.concat([["archive","Archive"],["trash-2","Delete",1]])}},"fmore-m":{align:"end",w:192,items:[["circle-arrow-out-up-right","Reply"],["receipt-text","Forward"],0,["archive","Archive"],["trash-2","Delete",1]]}},pops=[],popTrig=null;function closeMenu(){pops.forEach(function(p){p.remove()}),pops=[],popTrig&&(popTrig.removeAttribute("data-state"),popTrig=null)}function place(pop,r,align,side){var pw=pop.offsetWidth,ph=pop.offsetHeight,vw=innerWidth,vh=innerHeight,x,y;side==="right"?(x=r.right+4,x+pw>vw-8&&(x=r.left-pw-4),y=r.top-5):(x=align==="end"?r.right-pw:r.left,y=r.bottom+4,y+ph>vh-8&&r.top-4-ph>8&&(y=r.top-4-ph)),x=Math.max(8,Math.min(x,vw-pw-8)),y=Math.max(8,Math.min(y,vh-ph-8)),pop.style.left=x+"px",pop.style.top=y+"px"}function buildMenu(items,M,level){var pop=document.createElement("div");return pop.className="pop"+(level?" subp":""),pop.setAttribute("role","menu"),M.w&&!level&&(pop.style.width=M.w+"px"),items.forEach(function(it){if(!it){var s=document.createElement("div");s.className="sep",pop.appendChild(s);return}if(it.html){var d=document.createElement("div");d.innerHTML=it.html,pop.appendChild(d.firstChild);return}var b=document.createElement("div");b.tabIndex=-1,b.setAttribute("role","menuitem"),it.sub?(b.className="mi"+(M.mr?" mr":""),b.innerHTML=I(it.sub[0])+esc(it.sub[1])+I("chevron-right","chev"),b.addEventListener("mouseenter",function(){pops.length>1&&pops.pop().remove(),b.classList.add("op");var sp=buildMenu(it.items,M,1);document.body.appendChild(sp),pops.push(sp),place(sp,b.getBoundingClientRect(),"start","right")}),b.addEventListener("click",function(e){e.stopPropagation(),b.dispatchEvent(new Event("mouseenter"))})):(b.className="mi"+(M.mr?" mr":"")+(it[2]?" dg":"")+(it[4]?" ac":""),b.innerHTML=(it[0]?I(it[0]):"")+"<span>"+esc(it[1])+"</span>"+(it[5]!=null?'<span class="ct">'+it[5]+"</span>":""),b.addEventListener("click",function(){closeMenu(),it[3]&&it[3]()}),level||b.addEventListener("mouseenter",function(){pops.length>1&&(pops.pop().remove(),[].forEach.call(pop.querySelectorAll(".op"),function(o){o.classList.remove("op")}))})),pop.appendChild(b)}),pop}function openMenu(trig,key){closeMenu(),hideTip();var M=MENUS[key],items=typeof M.items=="function"?M.items():M.items,pop=buildMenu(items,M,0);document.body.appendChild(pop),pops.push(pop),popTrig=trig,trig.setAttribute("data-state","open"),place(pop,trig.getBoundingClientRect(),M.align)}var tip=null;function hideTip(){tip&&(tip.remove(),tip=null)}function showTip(el){hideTip(),tip=document.createElement("div"),tip.className="tip",tip.innerHTML=esc(el.getAttribute("data-tip"))+"<i></i>",document.body.appendChild(tip);var side=el.getAttribute("data-side")||"top",r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,a=tip.lastChild,x,y;side==="right"?(x=r.right+6,y=r.top+r.height/2-h/2,a.style.left="-4px",a.style.top=h/2-5+"px"):(x=Math.max(6,Math.min(r.left+r.width/2-w/2,innerWidth-w-6)),y=r.top-h-6,a.style.bottom="-4px",a.style.left=r.left+r.width/2-x-5+"px"),tip.style.left=x+"px",tip.style.top=y+"px",tip._el=el}document.addEventListener("mouseover",function(e){var t=e.target.closest&&e.target.closest("[data-tip]");t?(!tip||tip._el!==t)&&showTip(t):hideTip()});function setSheet(o){S.sheet=o,$("sheet").classList.toggle("show",o),syncOv()}function setDrawer(o){S.drawer=o,$("drawer").classList.toggle("show",o),$("drawer").style.transform="",syncOv(),o||(S.sel=null,renderList(),setTimeout(function(){$("ddet").innerHTML=""},350)),renderDetail()}function syncOv(){var ov=$("ov");ov.classList.toggle("show",S.sheet||S.drawer),ov.classList.toggle("d",S.drawer)}(function(){var y0=null,dy=0,dr=$("drawer");$("handle").addEventListener("pointerdown",function(e){y0=e.clientY,dy=0,dr.style.transition="none",this.setPointerCapture(e.pointerId)}),$("handle").addEventListener("pointermove",function(e){y0!==null&&(dy=Math.max(0,e.clientY-y0),dr.style.transform="translateY("+dy+"px)")}),$("handle").addEventListener("pointerup",function(){y0!==null&&(y0=null,dr.style.transition="",dy>120?setDrawer(!1):dr.style.transform="")})})(),document.addEventListener("click",function(e){var t=e.target;pops.length&&!pops.some(function(p){return p.contains(t)})&&!(popTrig&&popTrig.contains(t))&&closeMenu();var m=t.closest("[data-menu]");if(m){e.preventDefault(),popTrig===m?closeMenu():openMenu(m,m.getAttribute("data-menu"));return}var em=t.closest("[data-email]");if(em){selectEmail(em.getAttribute("data-email")),renderList(),isMobile()?setDrawer(!0):renderDetail();return}var f=t.closest("[data-folder]");if(f){S.folder=f.getAttribute("data-folder"),renderNav();return}if(t.closest("[data-close]")){setSheet(!1);return}if(t.closest("#ov")){S.drawer&&setDrawer(!1),S.sheet&&setSheet(!1);return}var a=t.closest("[data-act]");if(a){var k=a.getAttribute("data-act"),idx=-1;emails.forEach(function(x,i){x.id===S.sel&&(idx=i)}),k==="sheet"?setSheet(!0):k==="clear"?(S.sel=null,renderList(),renderDetail()):k==="prev"&&idx>0?(selectEmail(emails[idx-1].id),renderList(),renderDetail()):k==="next"&&idx<emails.length-1?(selectEmail(emails[idx+1].id),renderList(),renderDetail()):k==="star"&&(emails[idx].starred=!emails[idx].starred,renderDetail())}}),document.addEventListener("keydown",function(e){e.key==="Escape"&&(pops.length?closeMenu():S.drawer?setDrawer(!1):S.sheet&&setSheet(!1))}),window.addEventListener("resize",function(){closeMenu(),hideTip(),isMobile()||(S.sheet&&setSheet(!1),S.drawer&&(S.drawer=!1,$("drawer").classList.remove("show"),syncOv(),renderDetail()))}),document.addEventListener("scroll",function(){closeMenu(),hideTip()},!0),$("vs").innerHTML=vsHTML(),$("sheet").innerHTML=msHTML(),$("hd").innerHTML=hdHTML(),isMobile()||selectEmail(emails[0].id),renderAll()})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+We've implemented a systematic approach to collecting and acting on customer feedback. This has led to several product improvements that customers specifically requested.
+
+Customer Testimonials Highlight:
+
+"The support team is incredible. They don't just solve problems; they anticipate them. This is the best vendor relationship we have." - CTO, Enterprise Client
+
+"The onboarding process was smooth and professional. We were up and running in record time, and the team was there every step of the way." - Director of Operations, Mid-Market Client
+
+Challenges and Improvements:
+
+While these results are outstanding, we've identified areas for continued improvement:
+
+1. International Support: We need better coverage for APAC time zones
+2. Technical Documentation: Some advanced features need better documentation
+3. Integration Support: More resources needed for complex integrations
+4. Self-Service Tools: Opportunity to develop more automated solutions
+
+Action Plan for Next Quarter:
+
+1. Hire two additional CSMs focused on APAC region
+2. Create comprehensive video tutorials for all features
+3. Develop integration partnership program
+4. Build customer self-service portal with AI-powered assistance
+5. Implement customer health scoring system
+6. Launch customer advisory board
+7. Expand quarterly business review program
+
+Budget Considerations:
+To maintain and improve these metrics, I'm proposing a 15% budget increase for the customer success department. This will primarily go toward:
+- Additional team members
+- Enhanced tools and technology
+- Customer events and engagement programs
+- Training and professional development
+
+ROI Justification:
+Our customer success initiatives have directly contributed to:
+- $3.5M in expansion revenue
+- $1.2M in saved churn
+- 40% reduction in support costs per customer
+- Significant increases in customer referrals
+
+The ROI on our customer success investments is approximately 8:1, making this one of our highest-performing departments from a business impact perspective.
+
+Recognition:
+I want to specifically recognize the following team members for going above and beyond:
+- Jessica for managing our largest enterprise client renewal
+- David for creating our customer education program
+- Maria for implementing the health scoring system
+- The entire support team for their dedication to customer happiness
+
+Next Steps:
+I'll be scheduling individual meetings with department heads to discuss how we can collaborate even more effectively to serve our customers. I'd also love to present these results at the next all-hands meeting.
+
+Thank you all for your support and commitment to customer success. These results are a team effort, and I'm excited about what we'll accomplish in the coming months!
+
+Please find the detailed metrics dashboard and analysis attached.
+
+Best regards,
+Jennifer`,"2024-06-28T16:45",1,0,[["customer-success-report.pdf","4.1 MB","application/pdf"]]],["5","Product Roadmap Update - Q4 2024",`Hi Everyone,
+
+I wanted to share an exciting update on our product roadmap for Q4 2024 and get your feedback on our proposed direction.
+
+Executive Summary:
+We're focusing on three key themes this quarter: Performance, Intelligence, and Integration. These themes emerged from extensive customer research, competitive analysis, and strategic business objectives.
+
+Detailed Roadmap:
+
+Phase 1: Performance Optimization (Weeks 1-4)
+Our users have told us that speed matters, and we're listening.
+
+Initiatives:
+- Reduce page load times by 50%
+- Optimize database queries for faster data retrieval
+- Implement advanced caching strategies
+- Improve mobile app performance
+- Reduce bundle sizes through code splitting
+
+Expected Impact:
+- Better user experience
+- Higher engagement rates
+- Reduced churn
+- Improved conversion rates
+
+Phase 2: AI-Powered Intelligence (Weeks 5-9)
+Artificial intelligence is transforming our industry, and we need to lead the way.
+
+Features:
+- Smart recommendations based on user behavior
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-sq-emails-p11.txt

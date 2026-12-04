@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Bloc de code thématisé — PARTIE 1/2
+# AK DESIGN — COMPOSANT Bloc de code thématisé — PARTIE 1/5
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-code-block-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -63,78 +63,5 @@ body{background:var(--background);color:var(--foreground);font-family:var(--font
 .reui-page-header{margin-bottom:28px;}
 .reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px;}
 .reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px;}
-.reui-section{margin-bottom:40px;}
-.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px;}
-.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px;}
-.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;}
-.reui-controls{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--muted);}
-.reui-control{display:flex;flex-direction:column;gap:6px;font-size:12px;}
-.reui-control label{font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px;}
-.reui-control select{border:1px solid var(--input);background:var(--background);color:var(--foreground);border-radius:8px;padding:6px 10px;font-size:13px;font-family:var(--font);}
-.reui-control input[type="color"]{border:1px solid var(--input);border-radius:8px;padding:2px;width:42px;height:30px;background:var(--background);}
-.reui-control label.chk{flex-direction:row;align-items:center;gap:6px;text-transform:none;font-size:12.5px;color:var(--foreground);font-weight:500;}
-@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
-
-/* ===== Code Block (thème généré depuis une couleur d'accent) ===== */
-.rui-cb{position:relative;display:flex;flex-direction:column;overflow:hidden;text-align:left;border-radius:16px;border:1px solid var(--cb-border);background:var(--cb-bg);}
-.rui-cb-header{display:flex;height:40px;flex-shrink:0;align-items:center;gap:12px;border-bottom:1px solid var(--cb-border);background:var(--cb-header-bg);padding:0 14px;backdrop-filter:blur(6px);}
-.rui-cb-header .rui-cb-filename{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--cb-muted);}
-.rui-cb-copy{position:relative;display:grid;place-items:center;width:28px;height:28px;flex-shrink:0;border-radius:8px;border:none;background:transparent;color:var(--cb-gutter);cursor:pointer;transition:background-color .15s,color .15s;}
-.rui-cb-copy:hover{background:var(--cb-hover-wash);color:var(--cb-plain);}
-.rui-cb-copy.is-copied{background:color-mix(in srgb, var(--cb-accent) 12%, transparent);color:var(--cb-accent);}
-.rui-cb-copy svg{width:14px;height:14px;}
-.rui-cb-viewport{min-height:0;flex:1;overflow:auto;padding:12px 0;}
-.rui-cb-pre{margin:0;width:max-content;min-width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:24px;tab-size:4;}
-.rui-cb-line{position:relative;display:flex;min-width:100%;padding:0 14px;}
-.rui-cb-line.is-highlighted{background:var(--cb-line-wash);}
-.rui-cb-gutter{margin-right:16px;flex-shrink:0;text-align:right;color:var(--cb-gutter);user-select:none;}
-.rui-cb-code{padding-right:14px;white-space:pre;}
-.rui-tok-comment{color:var(--cb-comment);font-style:italic;}
-.rui-tok-keyword{color:var(--cb-accent);}
-.rui-tok-string{color:var(--cb-string);}
-.rui-tok-number{color:var(--cb-number);}
-.rui-tok-function{color:var(--cb-function);}
-.rui-tok-punct{color:var(--cb-punct);}
-.rui-tok-tag{color:var(--cb-accent);}
-.rui-tok-attr{color:var(--cb-attr);font-style:italic;}
-.rui-cb-frameless .rui-cb-copy{position:absolute;top:10px;right:10px;z-index:2;border:1px solid var(--cb-border);background:var(--cb-float-bg);backdrop-filter:blur(8px);}
-</style></head>
-<body>
-<div class="reui-wrap">
-<div class="reui-page-header">
-<h1>Code Block</h1>
-<p>Port HTML/CSS/JS autonome d'un bloc de code dont tout le thème (syntaxe, gouttière, en-tête) se construit à partir d'une seule couleur d'accent hexadécimale — coloration syntaxique légère en JS vanilla, numéros de ligne, lignes surlignées et bouton de copie avec retour visuel.</p>
-</div>
-<div class="reui-section">
-<h2>Explorateur</h2>
-<div class="reui-controls">
-<div class="reui-control"><label>Couleur d'accent</label>
-<input type="color" id="cb-accent" value="#F75001">
-</div>
-<div class="reui-control"><label>Langage</label>
-<select id="cb-lang">
-<option value="js" selected>JavaScript</option>
-<option value="css">CSS</option>
-<option value="json">JSON</option>
-<option value="html">HTML</option>
-</select>
-</div>
-<div class="reui-control"><label>Mode</label>
-<select id="cb-mode">
-<option value="dark" selected>Sombre</option>
-<option value="light">Clair</option>
-</select>
-</div>
-<label class="reui-control chk"><input type="checkbox" id="cb-lines" checked> Numéros de ligne</label>
-<label class="reui-control chk"><input type="checkbox" id="cb-header" checked> En-tête</label>
-</div>
-<div id="cb-mount"></div>
-</div>
-<div class="reui-section">
-<h2>Sans cadre, bouton flottant</h2>
-<p class="reui-section-desc">Avec <code>showFrame=false</code>, seul le code s'affiche, avec un bouton de copie flottant.</p>
-<div id="cb-mount-2"></div>
-</div><script>(function(){"use strict";var SAMPLES={js:`// Alpha Korner \u2014 gestion des tickets
-function createTicket(client, priority = "normal") {
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-rareui-code-block-p2.txt

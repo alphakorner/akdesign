@@ -1,9 +1,73 @@
-# AK DESIGN — COMPOSANT Extrait de code — PARTIE 2/2 (suite directe de comp-alphakorner-kibo-snippet.txt)
+# AK DESIGN — COMPOSANT Extrait de code — PARTIE 2/3 (suite directe de comp-alphakorner-kibo-snippet.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-snippet-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-`);codeEl.innerHTML='<div class="kib-snip-lines">'+lineNumbers+'</div><div class="kib-snip-tokens">'+lines.join(`
-`)+"</div>"}document.querySelectorAll(".kib-snip-tab").forEach(function(tab){tab.addEventListener("click",function(){document.querySelectorAll(".kib-snip-tab").forEach(function(t){t.classList.remove("is-active")}),tab.classList.add("is-active"),render(tab.getAttribute("data-lang"))})});var copyBtn=document.getElementById("kib-snip-copy"),copyLabel=document.getElementById("kib-snip-copy-label"),copyIcon=document.getElementById("kib-snip-copy-icon"),CHECK='<path d="M20 6 9 17l-5-5"/>',CLIP='<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>';copyBtn.addEventListener("click",function(){var text=SNIPPETS[currentLang];function done(){copyLabel.textContent="Copi\xE9 !",copyIcon.innerHTML=CHECK,setTimeout(function(){copyLabel.textContent="Copier",copyIcon.innerHTML=CLIP},1600)}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(done,done):done()}),render("js")})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+/* ===== Snippet (port de kibo-ui snippet) ===== */
+.kib-snip{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--card);}
+.kib-snip-header{display:flex;align-items:center;justify-content:space-between;background:var(--secondary);border-bottom:1px solid var(--border);padding:6px 6px 6px 4px;}
+.kib-snip-tabs{display:flex;gap:2px;}
+.kib-snip-tab{border:none;background:transparent;color:var(--muted-foreground);font-family:ui-monospace,monospace;font-size:12px;padding:6px 12px;border-radius:7px;cursor:pointer;font-family:var(--font);}
+.kib-snip-tab.is-active{background:var(--background);color:var(--foreground);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06);}
+.kib-snip-copy{display:inline-flex;align-items:center;gap:6px;border:none;background:transparent;color:var(--muted-foreground);cursor:pointer;padding:6px 10px;border-radius:7px;font-size:12px;font-family:var(--font);}
+.kib-snip-copy:hover{background:var(--background);color:var(--foreground);}
+.kib-snip-copy svg{width:14px;height:14px;}
+.kib-snip-body{position:relative;background:#0d1117;color:#c9d1d9;overflow-x:auto;}
+.kib-snip-code{display:grid;grid-template-columns:auto 1fr;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;padding:14px 0;}
+.kib-snip-lines{color:#525a64;text-align:right;padding:0 14px 0 16px;user-select:none;white-space:pre;}
+.kib-snip-tokens{padding:0 16px 0 8px;white-space:pre;}
+.kib-tok-kw{color:#ff7b72;}
+.kib-tok-str{color:#a5d6ff;}
+.kib-tok-com{color:#8b949e;font-style:italic;}
+.kib-tok-num{color:#79c0ff;}
+.kib-tok-fn{color:#d2a8ff;}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Snippet</h1>
+<p>Port HTML/CSS/JS autonome de <code>kibo-ui/snippet</code> — bloc de code à onglets (JS / CSS / Bash), numéros de ligne, coloration syntaxique via tokenizer regex léger, bouton copier avec confirmation.</p>
+</div>
+<div class="reui-section">
+<h2>Extrait multi-langage</h2>
+<p class="reui-section-desc">Changez d'onglet pour voir un autre langage ; le bouton copie le contenu de l'onglet actif.</p>
+<div class="kib-snip">
+<div class="kib-snip-header">
+<div class="kib-snip-tabs" id="kib-snip-tabs">
+<button class="kib-snip-tab is-active" data-lang="js">install.js</button>
+<button class="kib-snip-tab" data-lang="css">theme.css</button>
+<button class="kib-snip-tab" data-lang="bash">deploy.sh</button>
+</div>
+<button class="kib-snip-copy" id="kib-snip-copy">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="kib-snip-copy-icon"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+<span id="kib-snip-copy-label">Copier</span>
+</button>
+</div>
+<div class="kib-snip-body"><div class="kib-snip-code" id="kib-snip-code"></div></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var SNIPPETS={js:`function greet(name) {
+  // Salutation simple
+  const message = \`Bonjour, \${name} !\`;
+  console.log(message);
+  return message.length;
+}
+
+const total = greet("Brice") + 42;
+export default total;`,css:`:root {
+  --primary: #2563eb; /* bleu Alpha OS */
+  --radius: 0.65rem;
+}
+
+.btn {
+  background: var(--primary);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+}`,bash:`#!/usr/bin/env bash
+# D\xE9ploiement GitHub Pages
+set -e
+npm run build
+git add -A
+git commit -m "deploy: v1.0.3"
+git push origin main`},KEYWORDS=["function","const","let","var","return","export","default","import","from","if","else","for","while","class","new","this","typeof","null","true","false","set","echo"];function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function tokenize(code,lang){var lines=code.split(`
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-snippet-p3.txt

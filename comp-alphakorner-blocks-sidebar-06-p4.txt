@@ -1,8 +1,50 @@
-# AK DESIGN — COMPOSANT Sidebar Replacement — PARTIE 4/4 (suite directe de comp-alphakorner-blocks-sidebar-06-p3.txt)
+# AK DESIGN — COMPOSANT Sidebar Replacement — PARTIE 4/8 (suite directe de comp-alphakorner-blocks-sidebar-06-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-sidebar-06-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</div><script>(function(){"use strict";document.querySelectorAll("[data-blk-toggle]").forEach(function(btn){btn.addEventListener("click",function(){var sel=btn.getAttribute("data-blk-toggle"),target=document.querySelector(sel);target&&target.classList.toggle("is-collapsed")})}),document.querySelectorAll("[data-blk-user-menu-btn]").forEach(function(btn){btn.addEventListener("click",function(e){e.stopPropagation();var dd=btn.closest(".blk-user").querySelector(".blk-user-dropdown");document.querySelectorAll(".blk-user-dropdown.is-open").forEach(function(o){o!==dd&&o.classList.remove("is-open")}),dd&&dd.classList.toggle("is-open")})}),document.addEventListener("click",function(){document.querySelectorAll(".blk-user-dropdown.is-open").forEach(function(o){o.classList.remove("is-open")})});function setSection(section,open){section.setAttribute("data-open",open?"true":"false");var links=section.querySelector(".blk-section-links");links&&(links.style.height=open?links.scrollHeight+"px":"0px")}document.querySelectorAll(".blk-section-trigger").forEach(function(btn){btn.addEventListener("click",function(){var section=btn.closest(".blk-section"),open=section.getAttribute("data-open")==="true";setSection(section,!open)})}),document.querySelectorAll(".blk-section").forEach(function(section){setSection(section,section.getAttribute("data-open")==="true")}),window.addEventListener("resize",function(){document.querySelectorAll('.blk-section[data-open="true"] .blk-section-links').forEach(function(l){l.style.height=l.scrollHeight+"px"})})})(),(function(){"use strict";document.querySelectorAll("[data-blk-swap]").forEach(function(btn){btn.addEventListener("click",function(){var side=document.querySelector(btn.getAttribute("data-blk-swap"));if(side){var showingSettings=side.querySelector('.blk-view[data-view="settings"]').classList.contains("is-active");side.querySelector('.blk-view[data-view="nav"]').classList.toggle("is-active",showingSettings),side.querySelector('.blk-view[data-view="settings"]').classList.toggle("is-active",!showingSettings)}})}),document.querySelectorAll("[data-blk-switch]").forEach(function(sw){sw.addEventListener("click",function(){var on=sw.classList.toggle("is-on");sw.setAttribute("aria-pressed",on?"true":"false")})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+.blk-side-right .bd{padding:14px;overflow-y:auto;flex:1;}
+.blk-detail-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px;}
+.blk-detail-row:last-child{border-bottom:none;}
+.blk-detail-row .k{color:var(--muted-foreground);}
+.blk-detail-row .v{font-weight:500;text-align:right;}
+.blk-activity-item{display:flex;gap:10px;padding:8px 0;font-size:12px;}
+.blk-activity-dot{width:6px;height:6px;border-radius:50%;background:var(--primary);margin-top:5px;flex:none;}
+.blk-activity-item .txt{color:var(--foreground);}
+.blk-activity-item .t{color:var(--muted-foreground);font-size:11px;}
+
+/* mail (double-sided mail) */
+.blk-mail-list{width:280px;flex:none;border-right:1px solid var(--border);overflow-y:auto;background:var(--card);}
+.blk-mail-list-head{padding:12px 14px;border-bottom:1px solid var(--border);font-weight:600;font-size:13px;position:sticky;top:0;background:var(--card);}
+.blk-mail-item{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border);cursor:pointer;}
+.blk-mail-item:hover{background:var(--accent);}
+.blk-mail-item.is-active{background:var(--accent);box-shadow:inset 2px 0 0 var(--primary);}
+.blk-mail-item .av{width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--primary-foreground);flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+.blk-mail-item .meta{flex:1;min-width:0;}
+.blk-mail-item .row1{display:flex;justify-content:space-between;gap:6px;}
+.blk-mail-item .from{font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.blk-mail-item .time{font-size:10.5px;color:var(--muted-foreground);flex:none;}
+.blk-mail-item .subject{font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.blk-mail-item .teaser{font-size:11.5px;color:var(--muted-foreground);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.blk-mail-item.unread .from{color:var(--foreground);}
+.blk-mail-item .dot-unread{width:7px;height:7px;border-radius:50%;background:var(--primary);flex:none;margin-top:4px;}
+.blk-mail-view{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--background);}
+.blk-mail-view-head{padding:16px 20px;border-bottom:1px solid var(--border);flex:none;}
+.blk-mail-view-head h4{margin:0 0 6px;font-size:16px;}
+.blk-mail-view-head .from-line{font-size:12.5px;color:var(--muted-foreground);}
+.blk-mail-view-head .from-line b{color:var(--foreground);}
+.blk-mail-view-body{padding:20px;overflow-y:auto;font-size:13px;color:var(--foreground);white-space:pre-wrap;flex:1;}
+.blk-mail-view-actions{display:flex;gap:8px;padding:12px 20px;border-top:1px solid var(--border);}
+.blk-mail-view-actions button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--card);border-radius:8px;padding:7px 12px;font-size:12.5px;color:var(--foreground);cursor:pointer;}
+.blk-mail-view-actions button:hover{background:var(--accent);}
+.blk-mail-view-actions button svg{width:14px;height:14px;}
+.blk-mail-empty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted-foreground);font-size:13px;}
+
+/* replacement (swap) variant */
+.blk-nav-stack{position:relative;flex:1;overflow:hidden;}
+.blk-view{position:absolute;inset:0;padding:10px 8px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .22s ease;display:flex;flex-direction:column;gap:2px;}
+.blk-view.is-active{opacity:1;pointer-events:auto;}
+.blk-swap-trigger{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:8px;border:none;background:none;color:var(--foreground);font-size:13px;cursor:pointer;text-align:left;}
+.blk-swap-trigger:hover{background:var(--accent);}
+.blk-swap-trigger svg{width:16px;height:16px;flex:none;color:var(--muted-foreground);}
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-sidebar-06-p5.txt

@@ -1,0 +1,30 @@
+# AK DESIGN — COMPOSANT Cercle de progression SVG — PARTIE 2/3 (suite directe de comp-alphakorner-load-progress-ring.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-load-progress-ring-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<title>Cercle de progression SVG — Alpha Korner</title><style>:root{--ak-pring-size: clamp(150px, 28vmin, 240px);--ak-pring-c1: #10b981;--ak-pring-c2: #06b6d4;--ak-pring-track: rgba(255,255,255,.07);--ak-pring-ease: cubic-bezier(.22,1,.36,1)}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow-x:hidden;background:radial-gradient(900px 600px at 50% 45%,#0d1a17,#0a0a0b 65%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e7e7ea}.ak-pring{position:relative;width:var(--ak-pring-size);aspect-ratio:1;border:0;padding:0;background:none;color:inherit;cursor:pointer;border-radius:50%;font:inherit;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.ak-pring:hover{transform:scale(1.04)}.ak-pring:active{transform:scale(.97)}.ak-pring:focus-visible{outline:2px solid var(--ak-pring-c2);outline-offset:8px}.ak-pring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}.ak-pring__track{fill:none;stroke:var(--ak-pring-track);stroke-width:8}.ak-pring__arc{fill:none;stroke:url(#ak-pring-grad);stroke-width:8;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;filter:drop-shadow(0 0 6px rgba(16,185,129,.55));transition:stroke-dashoffset .25s linear}.ak-pring__ticks{fill:none;stroke:#ffffff1f;stroke-width:2;stroke-dasharray:1 7.17}.ak-pring__center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}.ak-pring__val{font-size:calc(var(--ak-pring-size)*.22);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}.ak-pring__val small{font-size:.45em;font-weight:600;color:#7dd3c0;margin-left:2px}.ak-pring__lbl{margin-top:8px;font-size:calc(var(--ak-pring-size)*.055);letter-spacing:.22em;text-transform:uppercase;color:#7b8a86}.ak-pring.is-done .ak-pring__arc{filter:drop-shadow(0 0 14px rgba(16,185,129,.9))}.ak-pring.is-done .ak-pring__lbl{color:var(--ak-pring-c1)}.ak-pring.is-done{animation:ak-pring-pop .6s var(--ak-pring-ease)}@keyframes ak-pring-pop{40%{transform:scale(1.07)}}.ak-pring-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ak-pring-hint{margin-top:22px;font-size:12px;color:#5f6b68;text-align:center}.ak-pring-wrap{display:flex;flex-direction:column;align-items:center}@media(prefers-reduced-motion:reduce){.ak-pring__arc{transition:none}.ak-pring.is-done{animation:none}}
+</style></head>
+<body>
+<main class="ak-pring-wrap">
+<button class="ak-pring" type="button" aria-label="Relancer la progression">
+<svg viewBox="0 0 120 120" aria-hidden="true">
+<defs>
+<linearGradient id="ak-pring-grad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#10b981"/>
+<stop offset="1" stop-color="#06b6d4"/>
+</linearGradient>
+</defs>
+<circle class="ak-pring__ticks" cx="60" cy="60" r="44"/>
+<circle class="ak-pring__track" cx="60" cy="60" r="52"/>
+<circle class="ak-pring__arc" cx="60" cy="60" r="52"/>
+</svg>
+<span class="ak-pring__center">
+<span class="ak-pring__val"><span class="ak-pring__num">0</span><small>%</small></span>
+<span class="ak-pring__lbl">Chargement</span>
+</span>
+</button>
+<!-- Barre de progression accessible (valeurs mises à jour en JS) -->
+<span class="ak-pring-sr" role="progressbar" aria-label="Progression du chargement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span>
+<p class="ak-pring-hint">Cliquez pour relancer</p>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-load-progress-ring-p3.txt

@@ -1,0 +1,30 @@
+# AK DESIGN — COMPOSANT Grille de métriques financières — PARTIE 3/3 (suite directe de comp-alphakorner-oxygen-financial-metrics-grid-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+:ui-monospace,monospace;border:1px solid}.oxy-fmg-pill.up{color:#34d399;background:#10b9811a;border-color:#10b98133}.oxy-fmg-pill.down{color:#fb7185;background:#f43f5e1a;border-color:#f43f5e33}.oxy-fmg-value{margin-top:16px;font-family:ui-monospace,monospace;font-size:26px;font-weight:700;color:#fafafa;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Financial Metrics Grid</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/financial-metrics-grid.tsx</code> — grille responsive de métriques financières (TVL, volume, frais, APY) avec pastilles de variation colorées et effet de survol.</p>
+</div>
+<div class="reui-section">
+<h2>Démo</h2>
+<p class="reui-section-desc">Grille de 4 métriques par défaut, cliquables (log console), responsive 4 → 2 → 1 colonnes.</p>
+<div class="reui-panel oxy-fmg-stage">
+<div class="oxy-fmg" id="oxy-fmg-grid"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Autre jeu de métriques</h2>
+<div class="reui-panel oxy-fmg-stage">
+<div class="oxy-fmg" id="oxy-fmg-grid-2"></div>
+</div>
+</div>
+</div><script>(function(){"use strict";function arrowSvg(up){return up?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7M7 7h10v10"/></svg>':'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 7 7 17M17 17H7V7"/></svg>'}function renderGrid(el,metrics){el.innerHTML=metrics.map(function(m){var isUp=m.isPositive!==!1;return'<div class="oxy-fmg-card" data-id="'+m.id+'"><div class="oxy-fmg-top"><span class="oxy-fmg-label">'+m.label+"</span>"+(m.change?'<span class="oxy-fmg-pill '+(isUp?"up":"down")+'">'+arrowSvg(isUp)+"<span>"+m.change+"</span></span>":"")+'</div><div class="oxy-fmg-value">'+m.value+"</div></div>"}).join(""),el.querySelectorAll(".oxy-fmg-card").forEach(function(card){card.addEventListener("click",function(){card.style.transform="scale(.98)",setTimeout(function(){card.style.transform=""},120)})})}renderGrid(document.getElementById("oxy-fmg-grid"),[{id:"tvl",label:"Total Value Locked",value:"$1.48B",change:"+4.2%",isPositive:!0},{id:"volume",label:"24h Volume",value:"$384.2M",change:"+12.8%",isPositive:!0},{id:"fees",label:"Protocol Fees (24h)",value:"$412.9K",change:"-1.5%",isPositive:!1},{id:"apy",label:"Network Staking APY",value:"7.84%",change:"+0.15%",isPositive:!0}]),renderGrid(document.getElementById("oxy-fmg-grid-2"),[{id:"mcap",label:"Market Cap",value:"$92.1B",change:"+2.1%",isPositive:!0},{id:"holders",label:"Token Holders",value:"1.2M",change:"+0.8%",isPositive:!0},{id:"txns",label:"Transactions (24h)",value:"48.9M",change:"-3.4%",isPositive:!1},{id:"validators",label:"Active Validators",value:"1,847",isPositive:!0}])})();
+</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

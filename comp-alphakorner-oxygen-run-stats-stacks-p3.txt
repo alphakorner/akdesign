@@ -1,0 +1,27 @@
+# AK DESIGN — COMPOSANT Pile de statistiques 3D — PARTIE 3/3 (suite directe de comp-alphakorner-oxygen-run-stats-stacks-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+xy-hint{font-size:12px;color:var(--muted-foreground);text-align:center;margin-top:6px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Run Stats Stacks</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/run-stats-stacks.tsx</code> — pile de cartes de statistiques de transaction Solana en perspective 3D, qui se déploie verticalement au clic pour révéler chaque lot (volume, frais, statut).</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Cliquez n'importe où dans la zone pour empiler/déplier les cartes.</p>
+<div class="reui-panel">
+<div class="oxy-rss">
+<div class="oxy-rss-stage" id="oxy-rss-stage"></div>
+</div>
+<p class="oxy-hint">4 lots de transactions — cliquez pour basculer entre l'empilement 3D et la vue dépliée.</p>
+</div>
+</div>
+</div><script>(function(){"use strict";var BATCHES=[{volume:"$10,290",fee:"0.00005 SOL",status:"Confirmed"},{volume:"$12,750",fee:"0.00005 SOL",status:"Confirmed"},{volume:"$8,430",fee:"0.00005 SOL",status:"Finalized"},{volume:"$15,620",fee:"0.00005 SOL",status:"Confirmed"}],CARD_HEIGHT=70,GAP=8,isOpen=!1,reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,stage=document.getElementById("oxy-rss-stage");stage.innerHTML=BATCHES.map(function(b,i){return'<div class="oxy-rss-card" data-idx="'+i+'"><div class="oxy-rss-row"><div class="oxy-rss-col"><span class="k">Volume</span><span class="v">'+b.volume+'</span></div><div class="oxy-rss-col"><span class="k">Priority Fee</span><span class="v">'+b.fee+'</span></div><div class="oxy-rss-col"><span class="k">Status</span><span class="v">'+b.status+"</span></div></div></div>"}).join("");var cards=stage.querySelectorAll(".oxy-rss-card");function applyLayout(){cards.forEach(function(card,i){if(isOpen){var y=(i-1.5)*(CARD_HEIGHT+GAP);card.style.transform="translateY("+y+"px) translateZ(0px)"}else{var yc=(i-1.5)*10,z=reduceMotion?0:i*35;card.style.transform="translateY("+yc+"px) translateZ("+z+"px)"}card.style.zIndex=String(100-i)})}applyLayout(),stage.addEventListener("click",function(){isOpen=!isOpen,applyLayout()})})();
+</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+</body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

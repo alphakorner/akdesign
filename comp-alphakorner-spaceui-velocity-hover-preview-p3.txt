@@ -1,0 +1,38 @@
+# AK DESIGN — COMPOSANT Aperçu à vélocité (hover) — PARTIE 3/4 (suite directe de comp-alphakorner-spaceui-velocity-hover-preview-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-velocity-hover-preview-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+rflow:hidden;box-shadow:0 18px 34px -12px #00000059;opacity:0;will-change:transform,opacity}.su-vhp-preview .img{position:absolute;inset:0;background-size:cover;background-position:center}.su-vhp-preview .trail{position:absolute;inset:0;border-radius:14px;filter:blur(6px)}.su-vhp-preview .label{position:absolute;left:10px;bottom:8px;color:#fff;font-size:11px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.6)}@media(prefers-reduced-motion:reduce){.su-vhp-item:hover,.su-vhp-item[data-active=true]{transform:none}.su-vhp-preview{transition:opacity .15s ease}}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Aperçu à vélocité (hover)</h1>
+<p>Composant original inspiré de l'intention visuelle d'un composant « PRO » de Space UI (spaceui.one) : une liste dont le survol fait apparaître un aperçu flottant qui suit le curseur, étiré selon la vitesse du mouvement (effet de traînée). Recréation propre en Canvas 2D + JS vanilla, sans dépendance.</p>
+</div>
+<div class="reui-section">
+<h2>Démonstration</h2>
+<p class="reui-section-desc">Survolez un élément de la liste : l'aperçu suit le curseur et se déforme légèrement selon la vitesse de déplacement.</p>
+<div class="reui-panel">
+<div class="su-vhp" id="vhp-root">
+<div class="su-vhp-list" id="vhp-list"></div>
+<div class="su-vhp-canvas-host">
+<div class="su-vhp-preview" id="vhp-preview">
+<div class="trail" id="vhp-trail"></div>
+<div class="img" id="vhp-img"></div>
+<div class="label" id="vhp-label"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Comportement</h2>
+<div class="reui-grid-3">
+<div class="reui-panel"><div class="reui-mini-label">Suivi amorti</div>L'aperçu suit le curseur avec un lissage (lerp) plutôt qu'un positionnement brut, pour un mouvement fluide.</div>
+<div class="reui-panel"><div class="reui-mini-label">Traînée de vélocité</div>Une copie floutée décalée dans le sens du mouvement simule une traînée qui s'accentue avec la vitesse.</div>
+<div class="reui-panel"><div class="reui-mini-label">Accessibilité</div><code>prefers-reduced-motion</code> désactive l'amorti et la traînée : l'aperçu apparaît simplement en fondu.</div>
+</div>
+</div>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-velocity-hover-preview-p4.txt

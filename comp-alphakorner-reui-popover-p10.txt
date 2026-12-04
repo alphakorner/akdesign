@@ -1,0 +1,33 @@
+# AK DESIGN — COMPOSANT Popover — PARTIE 10/10 (suite directe de comp-alphakorner-reui-popover-p9.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+pover=null;
+var closeActive=`+closeActive.toString()+`;
+var computePosition=`+computePosition.toString()+`;
+var openPopover=`+openPopover.toString()+`;
+var wireInteractive=`+wireInteractive.toString()+`;
+document.addEventListener('click', function(e){ if(activePopover && !activePopover.el.contains(e.target) && !activePopover.trigger.contains(e.target)){ closeActive(); } });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeActive(); });
+window.addEventListener('scroll', function(){ if(activePopover) activePopover.reposition(); }, true);
+window.addEventListener('resize', function(){ if(activePopover) activePopover.reposition(); });
+document.querySelectorAll('[data-content-id]').forEach(function(btn){ var tplId='tpl-'+btn.getAttribute('data-content-id'); var side = btn.getAttribute('data-content-id')==='pc-tour' ? 'top' : 'bottom'; var align = (btn.getAttribute('data-content-id')==='pc-settings' || btn.getAttribute('data-content-id')==='pc-media') ? 'end' : 'start'; btn.addEventListener('click', function(e){ e.stopPropagation(); if(activePopover && activePopover.trigger===btn){ closeActive(); return; } openPopover(btn, function(){ var tpl=document.getElementById(tplId); var frag=tpl.content.cloneNode(true); var wrap=document.createElement('div'); wrap.appendChild(frag); wireInteractive(wrap); return wrap; }, {side:side, align:align, wAuto:true}); }); });`;function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+<script>
+`+POPOVER_ENGINE+`
+<\/script>
+</body>
+</html>`}document.querySelectorAll("#cas-usage-grid .reui-variant-block").forEach(function(block){var name=block.getAttribute("data-variant-name"),demo=block.querySelector(".reui-variant-demo"),srcTag=block.querySelector(".reui-variant-source");srcTag.textContent=standaloneVariantDoc(name,demo.innerHTML.trim())});function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}window.akxCopyVariant=function(btn){var block=btn.closest(".reui-variant-block"),srcEl=block.querySelector(".reui-variant-source"),code=srcEl.textContent.trim();akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

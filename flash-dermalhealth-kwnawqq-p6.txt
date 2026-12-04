@@ -1,82 +1,161 @@
-# AK DESIGN — SITE FLASH Medical / Biology Hero section: GSAP — PARTIE 6/6 (suite directe de flash-dermalhealth-kwnawqq-p5.txt)
+# AK DESIGN — SITE FLASH Medical / Biology Hero section: GSAP — PARTIE 6/12 (suite directe de flash-dermalhealth-kwnawqq-p5.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-dermalhealth-kwnawqq-p7.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-      gsap.to(".bg-text", {
-        x: x * -20,
-        duration: 1.4,
-        ease: "power3.out",
-        overwrite: "auto" });
-
-    });
+/* ════════════════════════════════════════════════
+     RESPONSIVE
+     ════════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .header-cta .cta-arrows {
+    display: none;
   }
-  // ─── CARD HOVER MICRO ───
-  document.querySelectorAll(".clay-card").forEach(card => {
-    card.addEventListener("mousemove", e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      gsap.to(card, {
-        rotateY: x * 4,
-        rotateX: -y * 4,
-        duration: 0.5,
-        ease: "power2.out",
-        transformPerspective: 900 });
 
-    });
-    card.addEventListener("mouseleave", () => {
-      gsap.to(card, {
-        rotateY: 0,
-        rotateX: 0,
-        duration: 0.7,
-        ease: "elastic.out(1,.6)" });
-
-    });
-  });
-  // ─── HEADER NAV PILL: animated indicator ───
-  const pills = document.querySelectorAll(".nav-pill");
-  pills.forEach(p => {
-    p.addEventListener("click", e => {
-      e.preventDefault();
-      pills.forEach(x => x.classList.remove("active"));
-      p.classList.add("active");
-    });
-  });
-  // Magnetic effect on header CTA
-  const cta = document.querySelector(".header-cta");
-  if (cta && !window.matchMedia("(pointer: coarse)").matches) {
-    cta.addEventListener("mousemove", e => {
-      const r = cta.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) / r.width;
-      const y = (e.clientY - r.top - r.height / 2) / r.height;
-      gsap.to(cta, {
-        x: x * 6,
-        y: y * 6,
-        duration: 0.4,
-        ease: "power2.out" });
-
-    });
-    cta.addEventListener("mouseleave", () => {
-      gsap.to(cta, {
-        x: 0,
-        y: 0,
-        duration: 0.6,
-        ease: "elastic.out(1,.5)" });
-
-    });
+  .nav-pill {
+    padding: 8px 14px;
+    font-size: 13.5px;
   }
-  // Resource list: change active on click
-  const resItems = document.querySelectorAll(".res-item");
-  resItems.forEach(item => {
-    item.addEventListener("click", e => {
-      e.preventDefault();
-      resItems.forEach(r => r.classList.remove("active"));
-      item.classList.add("active");
-    });
-  });
-})();
-//# sourceURL=pen.js
-</script>
-</body>
-</html>
-===== FIN DU CODE =====
+
+  .badge {
+    left: 8px;
+    top: 200px;
+    transform: scale(0.9);
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-pills {
+    display: none;
+  }
+
+  .resource-list {
+    margin-left: 0;
+    max-width: 100%;
+  }
+
+  .bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-cluster,
+  .treatments {
+    margin: 0 auto;
+    max-width: 500px;
+  }
+
+  .footer-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    justify-items: center;
+  }
+
+  .badge {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: 18px 0;
+  }
+
+  .bg-text {
+    font-size: clamp(110px, 28vw, 200px);
+  }
+
+  .wave-wrap {
+    right: -250px;
+    opacity: 0.85;
+  }
+}
+
+@media (max-width: 540px) {
+  .page {
+    padding: 16px 16px 40px;
+  }
+
+  .title {
+    font-size: clamp(38px, 12vw, 62px);
+  }
+
+  .paren-group {
+    font-size: clamp(38px, 12vw, 62px);
+  }
+
+  .header {
+    padding: 8px 10px;
+  }
+
+  .logo .logo-text {
+    display: none;
+  }
+
+  .cta-text {
+    display: none;
+  }
+
+  .header-cta {
+    padding: 6px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.st0 {
+                  fill: #000000;
+                }
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter+Tight:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+
+<div class="page">
+
+  <!-- ─── WAVE PNG + ATMOSPHERIC GLOW ─── -->
+  <div class="wave-glow"></div>
+  <div class="wave-glow b"></div>
+  <div class="wave-wrap" id="wave">
+    <img src="https://cdn.shopify.com/s/files/1/0185/5999/1872/files/blue_strand_transparent.png?v=1778949964" alt="Flowing blue and teal data ribbon" onerror="this.style.display='none'">
+  </div>
+
+  <!-- ─── BACKGROUND GIANT TEXT ─── -->
+  <div class="bg-text" aria-hidden="true">FUTURE&nbsp;MEDICINE</div>
+
+  <!-- ─── HEADER ─── -->
+  <header class="header" role="banner">
+    <a class="logo" href="#" aria-label="SmartCare Solutions home">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <!-- Plus / cross / pulse hybrid -->
+          <path d="M4 12h6m4 0h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M12 4v6m0 4v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="2" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="a">SmartCare</span>
+        <span class="b">Solutions</span>
+      </div>
+    </a>
+
+    <nav class="nav-pills" aria-label="Primary">
+      <a class="nav-pill active" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 11 L12 3 L21 11" />
+          <path d="M5 9 V21 H19 V9" />
+        </svg>
+        Home
+      </a>
+      <a class="nav-pill" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="2" />
+          <path d="M8 9 H16 M8 13 H16 M8 17 H12" />
+        </svg>
+        Articles
+      </a>
+      <a class="nav-pill" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 18 L9 12 L13 16 L20 7" />
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-dermalhealth-kwnawqq-p7.txt

@@ -1,4 +1,4 @@
-# AK DESIGN — SITE FLASH Assistant Chat UI — PARTIE 1/5
+# AK DESIGN — SITE FLASH Assistant Chat UI — PARTIE 1/11
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-vymmpvy-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -100,80 +100,5 @@
     .drawer-profile h3 { color: #fff; font-size: 18px; font-weight: 500; }
     .drawer-profile p { color: var(--primary-neon); font-size: 13px; margin-top: 4px; }
 
-    .drawer-nav { display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .drawer-item {
-      display: flex; align-items: center; gap: 16px; padding: 16px;
-      border-radius: 16px; color: rgba(255,255,255,0.7);
-      font-size: 16px; transition: 0.2s; cursor: pointer;
-    }
-    .drawer-item:active { background: rgba(255,255,255,0.05); color: #fff; }
-    .drawer-item svg { width: 20px; height: 20px; fill: currentColor; }
-    .drawer-item.active-nav { background: var(--card-dark); color: #fff; border: 1px solid rgba(255,255,255,0.05); }
-
-    .drawer-footer { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
-    .drawer-item.logout { color: #ff4b4b; }
-
-    /* =========================================
-       SCREEN 1: HOME SCREEN
-       ========================================= */
-    .screen-view { display: none; flex-direction: column; height: 100%; z-index: 1; position: relative; animation: fadeIn 0.3s ease; }
-    #home-screen { display: flex; padding: 40px 24px 24px 24px; }
-
-    .home-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-    .profile-img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.1); cursor: pointer; transition: 0.2s;}
-    .profile-img:active { transform: scale(0.9); }
-
-    .greeting { margin-bottom: 24px; }
-    .greeting p { color: rgba(255, 255, 255, 0.75); font-size: 14px; margin-bottom: 8px; }
-    .greeting h1 { color: #fff; font-size: 28px; font-weight: 400; line-height: 1.2; max-width: 280px; }
-
-    /* Action Cards Grid - Made Smaller */
-    .action-cards {
-      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 85px 85px; 
-      gap: 12px; margin-bottom: 28px; height: auto;
-    }
-    .card { border-radius: 20px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: transform 0.2s; }
-    .card:active { transform: scale(0.95); }
-    .card-icon-wrapper { width: 32px; height: 32px; border-radius: 50%; background: rgba(0, 0, 0, 0.15); display: flex; justify-content: center; align-items: center; }
-    .card-icon-wrapper svg { width: 16px; height: 16px; fill: #000; }
-    .card-header { display: flex; justify-content: space-between; align-items: flex-start; }
-    .arrow-icon { width: 18px; height: 18px; fill: #000; opacity: 0.5; }
-
-    .card.talk-bot { grid-row: 1 / span 2; background: var(--primary-neon); box-shadow: 0 10px 40px rgba(198, 244, 50, 0.15); padding: 20px 16px; }
-    .card.talk-bot h2 { font-size: 24px; color: #000; line-height: 1.1; font-weight: 400; margin-top: auto; }
-    .card.chat-bot { background: var(--card-purple); justify-content: space-between; gap: 8px; }
-    .card.search-img { background: var(--card-pink); justify-content: space-between; gap: 8px; }
-    .card.chat-bot h3, .card.search-img h3 { font-size: 14px; font-weight: 500; color: #000; line-height: 1.2; }
-
-    /* History Section */
-    .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .history-header h3 { color: rgba(255, 255, 255, 0.75); font-size: 16px; font-weight: 500; }
-    .history-header span { color: rgba(255, 255, 255, 0.5); font-size: 13px; cursor: pointer; }
-
-    .history-list { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding-bottom: 20px; flex: 1; }
-    .history-list::-webkit-scrollbar { display: none; }
-    .history-item { background: var(--card-dark); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; }
-    .hist-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
-    .hist-icon.neon { background: var(--primary-neon); }
-    .hist-icon.purple { background: var(--card-purple); }
-    .hist-icon.pink { background: var(--card-pink); }
-    .hist-icon svg { width: 16px; height: 16px; fill: #000; }
-    .hist-text { color: rgba(255, 255, 255, 0.75); font-size: 13px; flex-grow: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .more-btn { width: 18px; height: 18px; fill: #fff; opacity: 0.5; cursor: pointer; }
-
-    /* =========================================
-       SCREEN: PROFILE PAGE
-       ========================================= */
-    #profile-screen { padding: 40px 24px 24px 24px; }
-    .profile-top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
-    
-    .profile-card {
-      display: flex; flex-direction: column; align-items: center;
-      margin-bottom: 32px; text-align: center;
-    }
-    .profile-avatar-wrap { position: relative; margin-bottom: 16px; }
-    .profile-avatar-wrap img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary-neon); }
-    .edit-badge {
-      position: absolute; bottom: 0; right: 0; background: var(--card-dark); border: 2px solid var(--bg-dark);
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-vymmpvy-p2.txt

@@ -1,93 +1,47 @@
-# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 9/15 (suite directe de flash-mindset-changer-ypwejrm-p8.txt)
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 9/34 (suite directe de flash-mindset-changer-ypwejrm-p8.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p10.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                        <button onClick={seedDatabase} className="bg-orange-600 text-white px-4 py-2 rounded-lg font-bold">Seed Database (Upload Mock Data)</button>
-                    </div>
-                </div>
-            </main>
-        );
+        const oldHeroSlidesData = [ { id: '1', offer: 'Limited Time Offer 30% Off', title: 'Experience Pure Sound - Your Perfect Headphones Awaits!', imageUrl: 'https://quickcart.greatstack.in/_next/static/media/header_headphone_image.cb07f9d4.png', cta1: 'Buy now', cta2: 'Find more' }, { id: '3', offer: 'Hurry up only few lefts!', title: 'Next-Level Gaming Starts Here – Discover PlayStation 5 Today!', imageUrl: 'https://quickcart.greatstack.in/_next/static/media/header_playstation_image.f40d654c.png', cta1: 'Shop Now', cta2: 'Explore Deals' }, { id: '5', offer: 'Exclusive Deal 40% Off', title: 'Power Meets Elegance - Apple MacBook Pro is Here for you!', imageUrl: 'https://quickcart.greatstack.in/_next/static/media/header_macbook_image.2135a26c.png', cta1: 'Order Now', cta2: 'Learn More' } ];
 
-        const ContactPage = () => (
-            <main className="max-w-screen-xl mx-auto px-4 my-12">
-                <div className="text-center">
-                    <h1 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white">Contact Us</h1>
-                    <p className="mt-4 text-base md:text-lg text-gray-600 dark:text-gray-400">We'd love to hear from you! Please fill out the form below to get in touch.</p>
-                </div>
-                <form className="max-w-xl mx-auto mt-10 space-y-5">
-                    <div><label htmlFor="name" className="sr-only">Your Name</label><input id="name" type="text" placeholder="Your Name" className="w-full px-5 py-4 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-lg focus:ring-2 focus:ring-orange-500 outline-none transition-shadow" /></div>
-                    <div><label htmlFor="email" className="sr-only">Your Email</label><input id="email" type="email" placeholder="Your Email" className="w-full px-5 py-4 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-lg focus:ring-2 focus:ring-orange-500 outline-none transition-shadow" /></div>
-                    <div><label htmlFor="message" className="sr-only">Your Message</label><textarea id="message" placeholder="Your Message" rows={5} className="w-full px-5 py-4 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-lg focus:ring-2 focus:ring-orange-500 outline-none transition-shadow" /></div>
-                    <button type="submit" className="w-full py-4 bg-orange-600 text-white font-bold rounded-lg hover:bg-orange-700 transition-colors shadow-md">Send Message</button>
-                </form>
-            </main>
-        );
-
-        // ... [Rest of components WishlistPage, SearchPage, Hero, etc. logic is fine]
-        // Keeping components the same but passing down firebase connected props in App.
-
-        const WishlistPage = ({ wishlist, onToggleWishlist, onProductSelect }) => (
-            <main className="max-w-screen-xl mx-auto px-4 my-12">
-                <h1 className="text-3xl md:text-4xl font-bold mb-8 text-center text-gray-900 dark:text-white">My Wishlist</h1>
-                {wishlist.length === 0 ? <div className="text-center py-16 bg-gray-50 dark:bg-gray-800 rounded-xl"><p className="text-gray-500 dark:text-gray-400 text-lg">Your wishlist is currently empty.</p></div> : <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">{wishlist.map(p => <ProductCard key={p.id} product={p} onProductSelect={onProductSelect} onToggleWishlist={onToggleWishlist} wishlist={wishlist} />)}</div>}
-            </main>
-        );
-        
-        const SearchPage = ({ products, onProductSelect, onToggleWishlist, wishlist }) => {
-            const [query, setQuery] = useState('');
-            const searchInputRef = useRef(null);
-            useEffect(() => { searchInputRef.current?.focus(); }, []);
+        // --- HOOKS ---
+        const useProductFilterSort = (initialProducts) => {
+            const [activeCategory, setActiveCategory] = useState('All');
+            const [sortOption, setSortOption] = useState('default');
+            const [priceRange, setPriceRange] = useState({min: '', max: ''});
+            const [searchQuery, setSearchQuery] = useState('');
             
-            const filteredProducts = useMemo(() => {
-                if (query.trim().length < 2) return [];
-                const lowerQuery = query.toLowerCase();
-                // Safe checks for potentially missing fields
-                return products.filter(p => p.name.toLowerCase().includes(lowerQuery) || p.description?.toLowerCase().includes(lowerQuery) || p.longDescription?.toLowerCase().includes(lowerQuery) || Object.values(p.specs || {}).some(s => s.toLowerCase().includes(lowerQuery)));
-            }, [query, products]);
+            // Only calc categories if products exist
+            const uniqueCategories = useMemo(() => initialProducts ? ['All', ...new Set(initialProducts.map(p => p.specs?.category || 'General'))] : ['All'], [initialProducts]);
+            
+            const displayedProducts = useMemo(() => {
+                if(!initialProducts) return [];
+                let filtered = activeCategory !== 'All' ? initialProducts.filter(p => p.specs?.category === activeCategory) : [...initialProducts];
+                
+                const min = parseFloat(priceRange.min) || 0;
+                const max = parseFloat(priceRange.max) || Infinity;
+                filtered = filtered.filter(p => p.price >= min && p.price <= max);
 
-            return (
-                <main className="max-w-screen-xl mx-auto px-4 my-12 min-h-[60vh]">
-                    <div className="relative max-w-2xl mx-auto"><label htmlFor="search-input" className="sr-only">Search</label><input id="search-input" ref={searchInputRef} type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search for products, brands, or categories..." className="w-full p-4 pl-12 text-lg border-2 border-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-white rounded-full focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none shadow-sm transition-all" /><div className="absolute left-4 top-1/2 -translate-y-1/2"><SearchIcon c="w-6 h-6 text-gray-400" /></div></div>
-                    {query.trim().length < 2 ? (
-                        <div className="text-center mt-12">
-                            <h3 className="text-lg font-semibold mb-6 text-gray-900 dark:text-white">Trending Searches</h3>
-                            <div className="flex flex-wrap justify-center gap-3">{['AirPods', 'PlayStation', 'MacBook', 'Camera'].map(term => <button key={term} onClick={() => setQuery(term)} className="px-5 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">{term}</button>)}</div>
-                            <h3 className="text-lg font-semibold mt-16 mb-6 text-gray-900 dark:text-white">Popular Right Now</h3>
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">{products.slice(0, 4).map(p => <ProductCard key={p.id} product={p} onProductSelect={onProductSelect} onToggleWishlist={onToggleWishlist} wishlist={wishlist} />)}</div>
-                        </div>
-                    ) : (
-                        <div className="mt-12">{filteredProducts.length > 0 ? <div><p className="text-gray-500 dark:text-gray-400 mb-6">Found {filteredProducts.length} results for "{query}"</p><div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">{filteredProducts.map(p => <ProductCard key={p.id} product={p} onProductSelect={onProductSelect} onToggleWishlist={onToggleWishlist} wishlist={wishlist} highlight={query} />)}</div></div> : <div className="text-center py-16"><p className="text-gray-500 dark:text-gray-400 text-lg">No products found for "{query}".</p></div>}</div>
-                    )}
-                </main>
-            );
+                if (searchQuery.trim()) {
+                    filtered = filtered.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+                }
+
+                switch (sortOption) {
+                    case 'price-asc': filtered.sort((a, b) => a.price - b.price); break;
+                    case 'price-desc': filtered.sort((a, b) => b.price - a.price); break;
+                    case 'name-asc': filtered.sort((a, b) => a.name.localeCompare(b.name)); break;
+                    case 'name-desc': filtered.sort((a, b) => b.name.localeCompare(a.name)); break;
+                    case 'rating-desc': filtered.sort((a, b) => b.rating - a.rating); break;
+                } 
+                return filtered;
+            }, [initialProducts, activeCategory, sortOption, priceRange, searchQuery]);
+            
+            return { displayedProducts, uniqueCategories, activeCategory, setActiveCategory, sortOption, setSortOption, priceRange, setPriceRange, searchQuery, setSearchQuery };
         };
-        
-        const Hero = ({ products, onProductSelect }) => {
-            const [currentSlide, setCurrentSlide] = useState(0);
-            const slideInterval = useRef(null);
-            const nextSlide = useCallback(() => setCurrentSlide(p => (p + 1) % oldHeroSlidesData.length), []);
 
-            useEffect(() => { slideInterval.current = setInterval(nextSlide, 5000); return () => clearInterval(slideInterval.current); }, [nextSlide]);
-            const handleDotClick = (index) => { setCurrentSlide(index); clearInterval(slideInterval.current); slideInterval.current = setInterval(nextSlide, 5000); };
-
-            // Link carousel to actual products from DB if possible, or fallback to mock behavior
-            const getProductForSlide = (slideId) => {
-                 // Trying to match based on the old ID logic
-                 return products.find(p => p.id === slideId) || null;
-            }
-
-            return (
-                <section className="relative mt-4 md:mt-6 overflow-hidden" aria-label="Hero Carousel">
-                    <div className="flex transition-transform duration-700 ease-in-out" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
-                        {oldHeroSlidesData.map((slide) => {
-                            const product = getProductForSlide(slide.id);
-                            return (
-                                <div key={slide.id} className="min-w-full box-border cursor-pointer" onClick={() => product && onProductSelect(product)}>
-                                    <div className="flex flex-col-reverse md:flex-row items-center justify-between bg-[#E6E9F2] dark:bg-gray-800 py-8 md:py-12 md:px-14 px-5 rounded-xl min-h-[400px] md:min-h-[450px] transition-colors duration-200">
-                                        <div className="md:pl-8 mt-8 md:mt-0 text-center md:text-left flex-1">
-                                            <p className="text-orange-600 font-medium pb-2 text-sm md:text-base">{slide.offer}</p>
-                                            <h1 className="max-w-lg text-3xl md:text-5xl font-bold leading-tight text-gray-900 dark:text-white">{slide.title}</h1>
-                                            <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start mt-8 space-y-3 sm:space-y-0 sm:space-x-4">
-                                                <button className="w-full sm:w-auto px-8 py-3 bg-orange-600 rounded-full text-white font-medium hover:bg-orange-700 transition-colors shadow-sm">{slide.cta1}</button>
+        // --- COMPONENTS ---
+        const SearchIcon = ({ c = "w-5 h-5" }) => <svg aria-hidden="true" className={c} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>;
+        const AccountIcon = ({ c = "w-5 h-5" }) => <svg aria-hidden="true" className={c} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>;
+        const ProfileIcon = ({ c = "w-8 h-8", src = null }) => src ? <img src={src} className={`${c} rounded-full object-cover`} alt="Profile" /> : <svg aria-hidden="true" className={c} viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#8b5cf6" /><path d="M16 17.3c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="white" /></svg>;
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p10.txt

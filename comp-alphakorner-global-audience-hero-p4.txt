@@ -1,8 +1,39 @@
-# AK DESIGN — COMPOSANT Global Audience — Hero Globe Traduction — PARTIE 4/4 (suite directe de comp-alphakorner-global-audience-hero-p3.txt)
+# AK DESIGN — COMPOSANT Global Audience — Hero Globe Traduction — PARTIE 4/8 (suite directe de comp-alphakorner-global-audience-hero-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-global-audience-hero-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-initialLongitudeRad,y:initialLatitudeRad},target={x:initialLongitudeRad,y:initialLatitudeRad},velocity={x:0,y:0},isDragging=!1,isHovering=!1,lastX=0,lastY=0,raf=null,lerpFactor=smoothingN===0?1:mapLinear(smoothingN,0,1,.4,.03),velocityDecay=mapLinear(smoothingN,0,1,.7,.96),threshold=.01;function animate(){var needsRender=!1;!isDragging&&rotationSpeed!==0&&(!opts.stopOnHover||!isHovering)&&(target.x+=rotationSpeed*.01),!isDragging&&smoothingN>0&&(Math.abs(velocity.x)>threshold||Math.abs(velocity.y)>threshold?(target.x+=velocity.x,target.y+=velocity.y,target.y=Math.max(-Math.PI/2,Math.min(Math.PI/2,target.y)),velocity.x*=velocityDecay,velocity.y*=velocityDecay):(velocity.x=0,velocity.y=0));var dx=target.x-rotation.x,dy=target.y-rotation.y;(Math.abs(dx)>threshold||Math.abs(dy)>threshold||rotationSpeed!==0||isDragging)&&(rotation.x+=dx*lerpFactor,rotation.y+=dy*lerpFactor,rotation.y=Math.max(-Math.PI/2,Math.min(Math.PI/2,rotation.y)),globeGroup.rotation.y=rotation.x,globeGroup.rotation.x=rotation.y,needsRender=!0),(needsRender||rotationSpeed!==0||isDragging)&&renderer.render(scene,camera),raf=requestAnimationFrame(animate)}raf=requestAnimationFrame(animate);function pointerDown(clientX,clientY){isDragging=!0,velocity.x=0,velocity.y=0,lastX=clientX,lastY=clientY}function pointerMove(clientX,clientY){if(isDragging){var sens=mapDragSpeedUiToSensitivity(opts.dragSpeed||5),dx=clientX-lastX,dy=clientY-lastY;target.x+=dx*sens,target.y+=dy*sens,target.y=Math.max(-Math.PI/2,Math.min(Math.PI/2,target.y)),velocity.x=dx*sens*.3,velocity.y=dy*sens*.3,lastX=clientX,lastY=clientY}}function pointerUp(){isDragging=!1}canvas.addEventListener("mousedown",function(e){pointerDown(e.clientX,e.clientY)}),window.addEventListener("mousemove",function(e){pointerMove(e.clientX,e.clientY)}),window.addEventListener("mouseup",pointerUp),canvas.addEventListener("mousemove",function(e){if(opts.stopOnHover){var rect=canvas.getBoundingClientRect();isHovering=e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom}}),canvas.addEventListener("mouseleave",function(){isHovering=!1}),canvas.addEventListener("touchstart",function(e){var t=e.touches[0];pointerDown(t.clientX,t.clientY)},{passive:!0}),canvas.addEventListener("touchmove",function(e){var t=e.touches[0];pointerMove(t.clientX,t.clientY)},{passive:!0}),canvas.addEventListener("touchend",pointerUp),new ResizeObserver(function(){var nw=host.clientWidth||420,nh=host.clientHeight||420;camera.aspect=nw/nh,camera.updateProjectionMatrix(),renderer.setSize(nw,nh),renderer.render(scene,camera)}).observe(host)}function boot(){var host=document.getElementById("h17GlobeHost");if(window.THREE){initGlobe(window.THREE,host);return}var tag=document.getElementById("three-lib"),done=!1;function ok(){!done&&window.THREE&&(done=!0,initGlobe(window.THREE,host))}function retry(){if(!done){var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js",s.onload=ok,document.head.appendChild(s)}}tag&&(tag.addEventListener("load",ok),tag.addEventListener("error",retry)),setTimeout(function(){!window.THREE&&!done&&retry()},4e3)}document.readyState==="complete"||document.readyState==="interactive"?boot():document.addEventListener("DOMContentLoaded",boot)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+lay:none}}.h17-cta-block{display:flex;width:100%;max-width:280px;flex-direction:column;align-items:center;gap:16px;opacity:0;transform:translateY(16px);animation:h17-fade-up .4s var(--ease-out) .47s forwards}@media(min-width:1024px){.h17-cta-block{align-items:flex-start}}.h17-sub-desktop{display:none;margin:0;font-size:14px;line-height:1.4;letter-spacing:-.28px;color:var(--h17-sub)}@media(min-width:1024px){.h17-sub-desktop{display:block}}.h17-cta{position:relative;display:inline-flex;min-height:44px;align-items:center;justify-content:center;border-radius:999px;padding:12px 16px;font-family:var(--h17-font-ui);font-size:16px;font-weight:500;letter-spacing:-.32px;color:#060e08;text-decoration:none;touch-action:manipulation;transition:transform .2s ease;cursor:pointer;border:none;background-image:linear-gradient(180deg,#ffffff54,#fff0),linear-gradient(90deg,#f0f0f0 0% 100%);box-shadow:0 2px 2.5px #0000001a,0 9px 4.5px #00000017,0 19px 6px #0000000d,inset 0 1px 1px #fff,inset 0 -1.5px #0000001a}@media(hover:hover)and (pointer:fine){.h17-cta:hover{transform:scale(1.02)}}.h17-cta:focus-visible{outline:2px solid #fff;outline-offset:2px}@keyframes h17-fade-up{to{opacity:1;transform:translateY(0)}}@keyframes h17-fade-in{to{opacity:1}}@media(prefers-reduced-motion:reduce){.h17-section,.h17-flags,.h17-globe-stage,.h17-heading-block,.h17-cta-block{animation:none;opacity:1;transform:none}.h17-flag-track,.h17-pill{animation:none}.card-orbit-border:before,.card-orbit-border:after{animation:none;--orbit-angle:120deg}.h17-cta{transition:none}}
+</style></head>
+<body>
+<main class="h17-main">
+<section class="h17-section" aria-label="Your content deserves a global audience">
+<div class="h17-bg-fx" aria-hidden="true"></div>
+<div class="h17-card">
+<div class="card-orbit-border">
+<div class="card-orbit-border__inner">
+<div class="h17-stage">
+<div class="h17-flags-row-wrap">
+<!-- Marquee de drapeaux (pastilles) -->
+<div class="h17-flags" id="h17Flags" aria-hidden="true"></div>
+<!-- Globe Three.js -->
+<div class="h17-globe-stage">
+<div class="h17-globe-host" id="h17GlobeHost"></div>
+</div>
+</div>
+</div>
+<div class="h17-content">
+<div class="h17-heading-block">
+<h1 class="h17-h1">Your Content Deserves a Global Audience.</h1>
+<p class="h17-sub-mobile">Translate speech into 150+ languages with AI voices that sound natural, and are ready in minutes</p>
+</div>
+<div class="h17-cta-block">
+<p class="h17-sub-desktop">Translate speech into 150+ languages with AI voices that sound natural, and are ready in minutes</p>
+<a href="#start" class="h17-cta">Get started for free</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-global-audience-hero-p5.txt

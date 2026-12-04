@@ -1,0 +1,24 @@
+# AK DESIGN — COMPOSANT Spinner — PARTIE 5/6 (suite directe de comp-alphakorner-kibo-spinner-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-spinner-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+c19.3 0 32.1-40 51.4-40C88.6 30 95 43.3 95 50s-6.4 20-19.3 20C56.4 70 43.6 30 24.3 30z" fill="none" stroke="currentColor" stroke-dasharray="205.27 51.32" stroke-linecap="round" stroke-width="10" style="transform:scale(.8);transform-origin:50px 50px;"><animate attributeName="stroke-dashoffset" dur="2s" keyTimes="0;1" repeatCount="indefinite" values="0;256.59"/></path></svg></span>';default:return'<span class="kib-sp-throbber" style="display:inline-flex;color:'+color+';">'+svgOpen(size)+'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="42 14" stroke-linecap="round"/></svg></span>'}}var live=document.getElementById("kib-sp-live");function renderLive(){var variant=document.getElementById("kib-ctl-variant").value,size=parseInt(document.getElementById("kib-ctl-size").value,10),color=document.getElementById("kib-ctl-color").value;live.innerHTML=iconMarkup(variant,size,color)+'<code style="font-size:11.5px;color:var(--muted-foreground);">variant="'+variant+'" size='+size+"</code>"}["kib-ctl-variant","kib-ctl-size","kib-ctl-color"].forEach(function(id){document.getElementById(id).addEventListener("input",renderLive),document.getElementById(id).addEventListener("change",renderLive)}),renderLive();function standaloneSpinnerDoc(variant){return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spinner \u2014 `+variant+`</title>
+<style>
+body{margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:#fff;color:#0a0a0a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+@keyframes kib-spin{to{transform:rotate(360deg);}}
+.kib-sp-throbber,.kib-sp-pinwheel,.kib-sp-circle-filled .kib-sp-cf-fg,.kib-sp-circle-filled .kib-sp-cf-bg{animation:kib-spin 1s linear infinite;}
+.kib-sp-circle-filled{position:relative;display:inline-block;}
+.kib-sp-circle-filled .kib-sp-cf-bg{position:absolute;inset:0;opacity:.2;transform:rotate(180deg);}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;}}
+</style>
+</head>
+<body>
+`+iconMarkup(variant,32,"currentColor")+`
+</body>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-spinner-p6.txt

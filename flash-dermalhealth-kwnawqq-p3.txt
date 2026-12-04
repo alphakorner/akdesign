@@ -1,318 +1,215 @@
-# AK DESIGN — SITE FLASH Medical / Biology Hero section: GSAP — PARTIE 3/6 (suite directe de flash-dermalhealth-kwnawqq-p2.txt)
+# AK DESIGN — SITE FLASH Medical / Biology Hero section: GSAP — PARTIE 3/12 (suite directe de flash-dermalhealth-kwnawqq-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-dermalhealth-kwnawqq-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-  background: var(--card-soft);
-  border: 1px solid var(--line-2);
-  font-size: 12px;
-  color: var(--text-2);
-  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.4);
 }
 
-.tag svg {
-  width: 13px;
-  height: 13px;
-  color: var(--mute);
-}
-
-/* ════════════════════════════════════════════════
-     FOOTER ROW: social + discover
-     ════════════════════════════════════════════════ */
-.footer-row {
-  position: relative;
-  z-index: 6;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  align-items: center;
-  margin-top: 20px;
-}
-
-.social {
-  display: inline-flex;
-  gap: 10px;
-}
-
-.social-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--card);
-  border: 1px solid var(--line);
-  display: grid;
-  place-items: center;
-  color: var(--text);
-  box-shadow: 0 1px 0 white inset, 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s, background 0.3s, color 0.3s;
-}
-
-.social-btn:hover {
-  background: var(--text);
-  color: white;
-  transform: translateY(-3px) scale(1.05);
-}
-
-.social-btn svg {
-  width: 16px;
-  height: 16px;
-}
-
-.discover {
-  justify-self: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  color: var(--text-2);
-  font-size: 13.5px;
-}
-
-.discover .arrow-down {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--card);
-  border: 1px solid var(--line);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  animation: bounce 1.8s ease-in-out infinite;
-}
-
-.discover .arrow-down svg {
+.cta-dot svg {
   width: 14px;
   height: 14px;
 }
 
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
+.cta-text {
+  font-size: 14.5px;
+  font-weight: 500;
+  padding-right: 4px;
+}
 
-  50% {
-    transform: translateY(6px);
-  }
+.cta-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+  color: var(--mute);
+}
+
+.cta-arrows svg {
+  width: 14px;
+  height: 14px;
 }
 
 /* ════════════════════════════════════════════════
-     RESPONSIVE
+     HERO
      ════════════════════════════════════════════════ */
-@media (max-width: 1100px) {
-  .header-cta .cta-arrows {
-    display: none;
-  }
-
-  .nav-pill {
-    padding: 8px 14px;
-    font-size: 13.5px;
-  }
-
-  .badge {
-    left: 8px;
-    top: 200px;
-    transform: scale(0.9);
-  }
+.hero {
+  position: relative;
+  z-index: 5;
+  padding: 60px 0 40px;
 }
 
-@media (max-width: 900px) {
-  .nav-pills {
-    display: none;
-  }
-
-  .resource-list {
-    margin-left: 0;
-    max-width: 100%;
-  }
-
-  .bottom {
-    grid-template-columns: 1fr;
-  }
-
-  .doctor-cluster,
-  .treatments {
-    margin: 0 auto;
-    max-width: 500px;
-  }
-
-  .footer-row {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    justify-items: center;
-  }
-
-  .badge {
-    position: relative;
-    left: auto;
-    top: auto;
-    margin: 18px 0;
-  }
-
-  .bg-text {
-    font-size: clamp(110px, 28vw, 200px);
-  }
-
-  .wave-wrap {
-    right: -250px;
-    opacity: 0.85;
-  }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+  margin-bottom: 14px;
 }
 
-@media (max-width: 540px) {
-  .page {
-    padding: 16px 16px 40px;
-  }
-
-  .title {
-    font-size: clamp(38px, 12vw, 62px);
-  }
-
-  .paren-group {
-    font-size: clamp(38px, 12vw, 62px);
-  }
-
-  .header {
-    padding: 8px 10px;
-  }
-
-  .logo .logo-text {
-    display: none;
-  }
-
-  .cta-text {
-    display: none;
-  }
-
-  .header-cta {
-    padding: 6px;
-  }
-
-  .info-grid {
-    grid-template-columns: 1fr;
-  }
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
 }
 
-.st0 {
-                  fill: #000000;
-                }
-</style>
-</head>
-<body>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter+Tight:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+.eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-left: 4px;
+}
 
+/* TITLE */
+.title {
+  font-family: var(--font);
+  font-size: clamp(16px, 4vw, 92px);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0;
+  position: relative;
+  z-index: 4;
+}
 
-<div class="page">
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 22px);
+  flex-wrap: wrap;
+}
 
-  <!-- ─── WAVE PNG + ATMOSPHERIC GLOW ─── -->
-  <div class="wave-glow"></div>
-  <div class="wave-glow b"></div>
-  <div class="wave-wrap" id="wave">
-    <img src="https://cdn.shopify.com/s/files/1/0185/5999/1872/files/blue_strand_transparent.png?v=1778949964" alt="Flowing blue and teal data ribbon" onerror="this.style.display='none'">
-  </div>
+.title-line.has-desc {
+  align-items: center;
+}
 
-  <!-- ─── BACKGROUND GIANT TEXT ─── -->
-  <div class="bg-text" aria-hidden="true">FUTURE&nbsp;MEDICINE</div>
+.title-desc {
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(11px, 0.95vw, 14px);
+  line-height: 1.35;
+  color: var(--text-2);
+  max-width: 24ch;
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0;
+  align-self: center;
+}
 
-  <!-- ─── HEADER ─── -->
-  <header class="header" role="banner">
-    <a class="logo" href="#" aria-label="SmartCare Solutions home">
-      <div class="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none">
-          <!-- Plus / cross / pulse hybrid -->
-          <path d="M4 12h6m4 0h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M12 4v6m0 4v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-          <circle cx="12" cy="12" r="2" fill="currentColor" />
-        </svg>
-      </div>
-      <div class="logo-text">
-        <span class="a">SmartCare</span>
-        <span class="b">Solutions</span>
-      </div>
-    </a>
+.paren-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font);
+  line-height: 0.94;
+}
 
-    <nav class="nav-pills" aria-label="Primary">
-      <a class="nav-pill active" href="#">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 11 L12 3 L21 11" />
-          <path d="M5 9 V21 H19 V9" />
-        </svg>
-        Home
-      </a>
-      <a class="nav-pill" href="#">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="4" width="16" height="16" rx="2" />
-          <path d="M8 9 H16 M8 13 H16 M8 17 H12" />
-        </svg>
-        Articles
-      </a>
-      <a class="nav-pill" href="#">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 18 L9 12 L13 16 L20 7" />
-          <path d="M14 7 H20 V13" />
-        </svg>
-        Predictive Analytics
-      </a>
-      <a class="nav-pill" href="#">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <circle cx="9" cy="11" r="2" />
-          <path d="M21 17 L15 12 L4 19" />
-        </svg>
-        Image analysis
-      </a>
-    </nav>
+.paren-group .paren {
+  color: var(--text);
+  display: inline-block;
+  transform: translateY(-2%);
+  font-weight: 400;
+}
 
-    <a class="header-cta" href="#" aria-label="Start now">
-      <span class="cta-text">Start now</span>
-      <span class="cta-dot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 17 L17 7" />
-          <path d="M8 7 H17 V16" />
-        </svg>
-      </span>
-      <span class="cta-arrows" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 6 L15 12 L9 18" />
-        </svg>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 6 L15 12 L9 18" />
-        </svg>
-      </span>
-    </a>
-  </header>
+.avatar-group {
+  display: flex;
+}
 
-  <!-- ─── HERO ─── -->
-  <section class="hero">
-    <span class="eyebrow">Personalized treatment plans</span>
+.avatar-group img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid white;
+  margin-left: -15px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
 
-    <h1 class="title">
-      <div class="title-line title-line-1">
-        <span class="word">AI-POWERED MEDICINE:</span>
-      </div>
-      <div class="title-line has-desc">
-        <p class="title-desc">With AI-powered diagnostics, we aim to enhance the accuracy and efficiency of disease detection</p>
-        <span class="paren-group">
-          <span class="paren">(</span>
-          <span class="avatar-group" aria-hidden="true">
-            <img src="https://i.pravatar.cc/100?img=47" alt="User 1">
-            <img src="https://i.pravatar.cc/100?img=47" alt="User 1">
-            <img src="https://i.pravatar.cc/100?img=47" alt="User 1">
+/* Icon tiles */
+.icon-tile {
+  width: 50px;
+  height: 50px;
+  border-radius: 100px;
+  background: var(--tile);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fafaf7;
+  box-shadow: 0 24px 40px -16px rgba(0, 0, 0, 0.5),
+    0 10px 20px -6px rgba(0, 0, 0, 0.32), 0 3px 6px -1px rgba(0, 0, 0, 0.18),
+    inset 0 2px 0 rgba(255, 255, 255, 0.12), inset 0 -3px 6px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  z-index: 10;
+  transition: box-shadow 0.5s cubic-bezier(0.6, 0, 0.2, 1);
+  will-change: transform;
+}
+.icon-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    transparent 35%,
+    transparent 70%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+.icon-tile:hover {
+  box-shadow: 0 32px 50px -16px rgba(0, 0, 0, 0.6),
+    0 14px 26px -6px rgba(0, 0, 0, 0.38), 0 4px 8px -1px rgba(0, 0, 0, 0.2),
+    inset 0 2px 0 rgba(255, 255, 255, 0.15), inset 0 -3px 6px rgba(0, 0, 0, 0.5);
+}
 
-          </span>
-          <span class="icon-tile dna-icon">
+/* Positions */
+.tile-1 {
+  left: 12%;
+  top: 8%;
+}
 
-            <svg height="30px" width="30px" version="1.1" id="_x32_" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve">
-              <style type="text/css">
-                .st0 {
-                  fill: #000000;
-                }
-              </style>
-              <g>
-                <path class="st0" d="M351.815,128.59c-1.797-18.117-1.44-34.865,2.855-50.696c2.162-7.924,5.319-15.645,9.774-23.276
-		c4.473-7.649,10.264-15.209,17.77-22.715l12.327-12.328L374.975,0l-12.336,12.319c-11.554,11.553-20.056,23.72-25.98,36.34
-		c-8.929,18.962-11.989,38.893-11.767,58.842c0.187,19.967,3.504,40.041,7.321,60.204c2.49,13.136,4.642,25.775,5.843,37.844
-		c1.805,18.117,1.441,34.874-2.864,50.696c-2.152,7.916-5.31,15.644-9.774,23.284c-4.474,7.64-10.264,15.191-17.77,22.698v0.009
-		h0.009l-5.417,5.416c-1.449,1.441-2.882,2.82-4.349,4.145l-88.637-88.637c-4.376,4.82-8.068,9.748-11.216,14.915l85.134,85.124
+.hero-desc-right {
+  width: fit-content;
+  text-align: left;
+  font-size: 0.9rem;
+  color: var(--text-dark, black);
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.future-tag {
+  font-family: var(--font);
+  font-weight: 500;
+  font-size: clamp(11px, 0.9vw, 13px);
+  line-height: 1.35;
+  color: var(--text-2);
+  align-self: center;
+  margin-left: 4px;
+}
+
+/* CIRCULAR BADGE */
+.badge {
+  position: absolute;
+  left: 16px;
+  top: 250px;
+  width: 100px;
+  height: 100px;
+  z-index: 6;
+  margin-block-start: 3rem;
+}
+
+.badge .ring {
+  position: absolute;
+  inset: 0;
+  animation: spin 18s linear infinite;
+}
+
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-dermalhealth-kwnawqq-p4.txt

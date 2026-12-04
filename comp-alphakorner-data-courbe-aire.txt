@@ -1,4 +1,4 @@
-# AK DESIGN — COMPOSANT Courbe aire dégradée — PARTIE 1/2
+# AK DESIGN — COMPOSANT Courbe aire dégradée — PARTIE 1/4
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-data-courbe-aire-p2.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
@@ -22,24 +22,5 @@ Crée une courbe en SVG fait main dans une carte sombre #121215 (rayon 20px) : l
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Courbe avec aire en dégradé</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>:root{--ak-dline-bg:#0a0a0b;--ak-dline-panel:#121215;--ak-dline-line:rgba(255,255,255,.07);--ak-dline-text:#f4f4f5;--ak-dline-sub:#a1a1aa;--ak-dline-muted:#71717a;--ak-dline-c:#199e70;--ak-dline-c2:#5eead4;--ak-dline-ease:cubic-bezier(.22,1,.36,1)}*{box-sizing:border-box}html,body{height:100%;margin:0}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 14px;background:radial-gradient(900px 520px at 80% -10%,rgba(25,158,112,.16),transparent 60%),var(--ak-dline-bg);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ak-dline-text)}.ak-dline{width:min(900px,100%);padding:22px;border-radius:20px;border:1px solid var(--ak-dline-line);background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 140px),var(--ak-dline-panel);box-shadow:0 30px 80px -30px #000c}.ak-dline__head{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}.ak-dline__kicker{margin:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ak-dline-sub)}.ak-dline__live{width:8px;height:8px;border-radius:50%;background:var(--ak-dline-c);box-shadow:0 0 #199e7099;animation:ak-dline-pulse 2s infinite}@keyframes ak-dline-pulse{70%{box-shadow:0 0 0 8px #199e7000}to{box-shadow:0 0 #199e7000}}.ak-dline__big{margin:6px 0 0;font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.ak-dline__big small{font-size:13px;font-weight:500;color:var(--ak-dline-sub);letter-spacing:0;margin-left:8px}.ak-dline__seg{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:#ffffff0a;border:1px solid var(--ak-dline-line)}.ak-dline__seg button{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500;color:var(--ak-dline-sub);transition:background .25s,color .2s}.ak-dline__seg button:hover{color:var(--ak-dline-text)}.ak-dline__seg button[aria-pressed=true]{background:#199e702e;color:#6ee7b7}.ak-dline__seg button:focus-visible{outline:2px solid var(--ak-dline-c);outline-offset:2px}.ak-dline__plot{position:relative;height:clamp(230px,38vw,300px);touch-action:pan-y}.ak-dline__plot svg{display:block;width:100%;height:100%;overflow:visible}.ak-dline__grid line{stroke:var(--ak-dline-line)}.ak-dline__axis text{fill:var(--ak-dline-muted);font-size:11.5px;font-variant-numeric:tabular-nums}.ak-dline__stroke{fill:none;stroke:url(#ak-dline-s);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}.ak-dline.is-anim .ak-dline__stroke{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:ak-dline-draw 1.4s var(--ak-dline-ease) forwards}@keyframes ak-dline-draw{to{stroke-dashoffset:0}}.ak-dline__area{fill:url(#ak-dline-a)}.ak-dline.is-anim .ak-dline__area{animation:ak-dline-fade 1.2s .35s var(--ak-dline-ease) both}@keyframes ak-dline-fade{0%{opacity:0;transform:translateY(14px)}}.ak-dline__cross{stroke:#ffffff47;stroke-dasharray:3 4;opacity:0;transition:opacity .15s}.ak-dline__dot{fill:var(--ak-dline-c);stroke:var(--ak-dline-panel);stroke-width:3;opacity:0;transition:opacity .15s}.ak-dline__halo{fill:#199e7040;opacity:0;transition:opacity .15s}.ak-dline__plot.is-hover .ak-dline__cross,.ak-dline__plot.is-hover .ak-dline__dot,.ak-dline__plot.is-hover .ak-dline__halo{opacity:1}.ak-dline__plot:focus-visible{outline:2px solid var(--ak-dline-c);outline-offset:6px;border-radius:8px}.ak-dline__tip{position:absolute;left:0;top:0;pointer-events:none;padding:9px 12px;border-radius:10px;background:#18181cf7;border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 30px -10px #000c;font-size:12.5px;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 16px));transition:opacity .15s}.ak-dline__plot.is-hover .ak-dline__tip{opacity:1}.ak-dline__tip b{display:block;font-size:15px;font-variant-numeric:tabular-nums}.ak-dline__tip span{color:var(--ak-dline-sub)}@media(prefers-reduced-motion:reduce){.ak-dline *{animation:none!important;transition:none!important}.ak-dline .ak-dline__stroke{stroke-dasharray:none}}
-</style></head>
-<body>
-<section class="ak-dline is-anim" aria-labelledby="ak-dline-k">
-<div class="ak-dline__head">
-<div>
-<p class="ak-dline__kicker" id="ak-dline-k"><span class="ak-dline__live" aria-hidden="true"></span>Visiteurs uniques · boutique Nacre</p>
-<p class="ak-dline__big"><span class="ak-dline__sum">—</span><small class="ak-dline__range"></small></p>
-</div>
-<div class="ak-dline__seg" role="group" aria-label="Période">
-<button type="button" data-n="7" aria-pressed="false">7 j</button>
-<button type="button" data-n="30" aria-pressed="true">30 j</button>
-<button type="button" data-n="90" aria-pressed="false">90 j</button>
-</div>
-</div>
-<div class="ak-dline__plot" tabindex="0" aria-label="Courbe des visiteurs, utilisez les flèches pour parcourir les jours">
-<svg role="img" aria-hidden="true"></svg>
-<div class="ak-dline__tip" role="tooltip"></div>
-</div>
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-data-courbe-aire-p2.txt

@@ -1,0 +1,31 @@
+# AK DESIGN — COMPOSANT Slider de levier de trading — PARTIE 3/5 (suite directe de comp-alphakorner-oxygen-leverage-slider-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-leverage-slider-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+font)}.oxy-leverage-head{display:flex;align-items:center;justify-content:space-between}.oxy-leverage-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-foreground)}.oxy-leverage-value{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;color:#0ea5e9;padding:2px 8px;border-radius:6px;background:#0ea5e91a;border:1px solid rgba(14,165,233,.2)}.oxy-leverage-track-wrap{position:relative;display:flex;align-items:center;width:100%;height:20px;cursor:pointer;touch-action:none}.oxy-leverage-track{position:relative;height:8px;width:100%;border-radius:999px;background:var(--border);overflow:hidden}.oxy-leverage-range{position:absolute;left:0;top:0;height:100%;background:#0ea5e9;border-radius:999px;transition:none}.oxy-leverage-thumb{position:absolute;top:50%;width:20px;height:20px;border-radius:999px;background:var(--background);border:2px solid #0ea5e9;box-shadow:0 2px 6px #00000026;transform:translate(-50%,-50%);cursor:grab;transition:transform .1s}.oxy-leverage-thumb:active{cursor:grabbing;transform:translate(-50%,-50%) scale(1.12)}.oxy-leverage-thumb:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,#0ea5e9 45%,transparent)}.oxy-leverage-foot{display:flex;align-items:center;justify-content:space-between;font-family:ui-monospace,monospace;font-size:11px;color:var(--muted-foreground);padding-top:2px}.oxy-leverage-foot button{background:none;border:none;color:inherit;cursor:pointer;padding:0;font:inherit;transition:color .12s}.oxy-leverage-foot button:hover{color:var(--foreground)}.oxy-leverage-marks{position:relative;height:0}@media(prefers-reduced-motion:reduce){.oxy-leverage-thumb{transition:none!important}}p.oxy-attr{text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Leverage Slider</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/leverage-slider.tsx</code> — slider de levier de trading, glissable à la souris/tactile, cliquable sur la piste, navigable au clavier (flèches, Home, End, PageUp/Down), avec raccourcis min/max cliquables.</p>
+</div>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-section-desc">Faites glisser le curseur, cliquez sur la piste, utilisez les flèches clavier une fois le curseur focalisé, ou cliquez sur les bornes min/max.</div>
+<div class="reui-controls">
+<div class="reui-control"><label>Min</label><input type="number" id="ctl-min" value="1" style="width:70px;"></div>
+<div class="reui-control"><label>Max</label><input type="number" id="ctl-max" value="100" style="width:70px;"></div>
+<div class="reui-control"><label>Pas</label><input type="number" id="ctl-step" value="1" min="1" style="width:70px;"></div>
+</div>
+<div class="reui-panel" style="display:flex;justify-content:center;">
+<div id="live-leverage"></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Variantes</h2>
+<div class="reui-grid-3" id="variant-container"></div>
+</div>
+<p class="oxy-attr">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-leverage-slider-p4.txt

@@ -1,176 +1,45 @@
-# AK DESIGN — SITE FLASH Michael Smith — Portfolio '26 — PARTIE 5/5 (suite directe de flash-mindset-changer-ggjgowq-p4.txt)
+# AK DESIGN — SITE FLASH Michael Smith — Portfolio '26 — PARTIE 5/11 (suite directe de flash-mindset-changer-ggjgowq-p4.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ggjgowq-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-            // Word cycler function
-            function cycleWords() {
-                words.forEach((w, i) => {
-                    w.className = 'word-start';
-                    if (i === currentWord) {
-                        w.className = 'word-enter';
-                    } else if (i === (currentWord - 1 + words.length) % words.length && performance.now() - startTime > 100) {
-                        w.className = 'word-leave';
-                    }
-                });
-                currentWord = (currentWord + 1) % words.length;
-            }
+                <a href="#" class="gsap-fade-up group block relative col-span-1 md:col-span-7 bg-surface border border-stroke rounded-3xl overflow-hidden aspect-[4/3] md:aspect-auto md:min-h-[400px]">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Motion">
+                    <div class="absolute inset-0 halftone opacity-20"></div>
+                    <div class="absolute inset-0 bg-bg/0 group-hover:bg-bg/70 group-hover:backdrop-blur-sm transition-all duration-500 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <div class="accent-border-ring rounded-full">
+                            <div class="bg-white text-black px-6 py-3 rounded-full relative z-10 text-sm font-medium shadow-xl">
+                                View — <span class="font-display italic">Automotive Motion</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
 
-            // Initial UI entrances
-            setTimeout(() => {
-                loadingLabel.style.opacity = '1';
-                loadingLabel.style.transform = 'translateY(0)';
-                cycleWords();
-            }, 100);
+                <a href="#" class="gsap-fade-up group block relative col-span-1 md:col-span-5 bg-surface border border-stroke rounded-3xl overflow-hidden aspect-[4/3] md:aspect-auto md:min-h-[400px]">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Architecture">
+                    <div class="absolute inset-0 halftone opacity-20"></div>
+                    <div class="absolute inset-0 bg-bg/0 group-hover:bg-bg/70 group-hover:backdrop-blur-sm transition-all duration-500 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <div class="accent-border-ring rounded-full">
+                            <div class="bg-white text-black px-6 py-3 rounded-full relative z-10 text-sm font-medium shadow-xl">
+                                View — <span class="font-display italic">Urban Architecture</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
 
-            const wordInterval = setInterval(cycleWords, 900);
+                <a href="#" class="gsap-fade-up group block relative col-span-1 md:col-span-5 bg-surface border border-stroke rounded-3xl overflow-hidden aspect-[4/3] md:aspect-auto md:min-h-[400px]">
+                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Perspective">
+                    <div class="absolute inset-0 halftone opacity-20"></div>
+                    <div class="absolute inset-0 bg-bg/0 group-hover:bg-bg/70 group-hover:backdrop-blur-sm transition-all duration-500 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <div class="accent-border-ring rounded-full">
+                            <div class="bg-white text-black px-6 py-3 rounded-full relative z-10 text-sm font-medium shadow-xl">
+                                View — <span class="font-display italic">Human Perspective</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
 
-            // Counter and Progress Bar Loop
-            function updateLoader(currentTime) {
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / DURATION, 1);
-                const count = Math.floor(progress * 100);
-
-                counterEl.innerText = String(count).padStart(3, "0");
-                progressEl.style.transform = `scaleX(${progress})`;
-
-                if (progress < 1) {
-                    requestAnimationFrame(updateLoader);
-                } else {
-                    clearInterval(wordInterval);
-                    finishLoading();
-                }
-            }
-            requestAnimationFrame(updateLoader);
-
-            function finishLoading() {
-                setTimeout(() => {
-                    loadingScreen.style.opacity = '0';
-                    setTimeout(() => {
-                        loadingScreen.style.display = 'none';
-                        initHeroAnimations();
-                    }, 500);
-                }, 400);
-            }
-
-
-            /* ========================================================
-               2. HERO ANIMATIONS & ROLE CYCLER
-               ======================================================== */
-            function initHeroAnimations() {
-                const tl = gsap.timeline();
-                tl.to(".name-reveal", { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" }, 0.1)
-                  .to(".blur-in", { opacity: 1, filter: "blur(0px)", y: 0, duration: 1, stagger: 0.1, ease: "power3.out" }, 0.3);
-            }
-
-            // Roles cycler
-            const roles = ["Creative", "Fullstack", "Founder", "Scholar"];
-            let roleIndex = 0;
-            const roleEl = document.getElementById('role-text');
-            
-            setInterval(() => {
-                roleIndex = (roleIndex + 1) % roles.length;
-                
-                // Remove animation class, change text, force reflow, add class again to retrigger
-                roleEl.classList.remove('animate-role-fade');
-                void roleEl.offsetWidth; 
-                roleEl.innerText = roles[roleIndex];
-                roleEl.classList.add('animate-role-fade');
-            }, 2000);
-
-
-            /* ========================================================
-               3. HLS VIDEO SETUP
-               ======================================================== */
-            const videoUrl = "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8";
-            function setupVideo(selector) {
-                const video = document.querySelector(selector);
-                if (!video) return;
-                if (Hls.isSupported()) {
-                    const hls = new Hls();
-                    hls.loadSource(videoUrl);
-                    hls.attachMedia(video);
-                } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-                    video.src = videoUrl;
-                }
-            }
-            setupVideo('#hero-video');
-            setupVideo('#footer-video');
-
-
-            /* ========================================================
-               4. SCROLL INTERACTIONS (GSAP)
-               ======================================================== */
-            
-            // Navbar drop shadow on scroll
-            const navPill = document.getElementById('nav-pill');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 100) {
-                    navPill.classList.add('shadow-md', 'shadow-black/20');
-                } else {
-                    navPill.classList.remove('shadow-md', 'shadow-black/20');
-                }
-            });
-
-            // Fade Up elements on scroll
-            gsap.utils.toArray('.gsap-fade-up').forEach(element => {
-                gsap.fromTo(element, 
-                    { opacity: 0, y: 30 },
-                    { 
-                        opacity: 1, 
-                        y: 0, 
-                        duration: 1, 
-                        ease: "power3.out",
-                        scrollTrigger: {
-                            trigger: element,
-                            start: "top bottom-=100px",
-                            toggleActions: "play none none none"
-                        }
-                    }
-                );
-            });
-
-            // Parallax Section (Desktop only)
-            if (window.matchMedia("(min-width: 768px)").matches) {
-                ScrollTrigger.create({
-                    trigger: "#parallax-section",
-                    pin: "#parallax-center",
-                    start: "top top",
-                    end: "bottom bottom",
-                    pinSpacing: false
-                });
-
-                gsap.to(".parallax-col-1", {
-                    y: "-150vh",
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: "#parallax-section",
-                        start: "top top",
-                        end: "bottom top",
-                        scrub: true
-                    }
-                });
-
-                gsap.to(".parallax-col-2", {
-                    y: "-100vh",
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: "#parallax-section",
-                        start: "top top",
-                        end: "bottom top",
-                        scrub: true
-                    }
-                });
-            }
-
-            // Marquee Animation
-            gsap.to(".marquee-track", {
-                xPercent: -50,
-                ease: "none",
-                duration: 20,
-                repeat: -1
-            });
-        });
-</script>
-</body>
-</html>
-===== FIN DU CODE =====
+                <a href="#" class="gsap-fade-up group block relative col-span-1 md:col-span-7 bg-surface border border-stroke rounded-3xl overflow-hidden aspect-[4/3] md:aspect-auto md:min-h-[400px]">
+                    <img src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=1200&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Identity">
+                    <div class="absolute inset-0 halftone opacity-20"></div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ggjgowq-p6.txt

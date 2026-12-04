@@ -1,0 +1,28 @@
+# AK DESIGN — COMPOSANT Interrupteur liquide — PARTIE 4/5 (suite directe de comp-alphakorner-spaceui-liquid-switch-p3.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-liquid-switch-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+</div><script>(function(){"use strict";var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,MIN_X=5,MAX_X=51,THRESHOLD=28;function makeSwitch(btn,opts){opts=opts||{};var thumb=btn.querySelector(".su-lsw-thumb"),checked=btn.classList.contains("on"),x=checked?MAX_X:MIN_X,targetX=x,velocity=0,dragging=!1,moved=!1,grabOffset=null,startClientX=0,hovered=!1;function relX(clientX){var rect=btn.getBoundingClientRect(),scale=rect.width/(btn.offsetWidth||rect.width)||1;return(clientX-rect.left)/scale}function setChecked(next,announce){checked=next,btn.classList.toggle("on",checked),btn.classList.toggle("off",!checked),btn.setAttribute("aria-checked",String(checked)),announce&&opts.onChange&&opts.onChange(checked)}function stretchAmount(){return parseFloat(opts.stretchCtl?opts.stretchCtl.value:"36")/100}function tick(){var stiffness=.34,damping=.72;if(opts.speedCtl){var s=parseFloat(opts.speedCtl.value);stiffness=.14+s/100*.34}dragging?velocity=0:(velocity+=(targetX-x)*stiffness,velocity*=damping,x+=velocity);var stretchFactor=reduced?1:1+Math.min(.4,Math.abs(velocity)/6)*stretchAmount();thumb.style.transform="translateX("+x+"px) scaleX("+stretchFactor+") scaleY("+1/stretchFactor+")"+(hovered&&!reduced?" scale(1.03)":""),requestAnimationFrame(tick)}requestAnimationFrame(tick);function toggle(){setChecked(!checked,!0),targetX=checked?MAX_X:MIN_X}btn.addEventListener("pointerdown",function(e){if(!btn.disabled){dragging=!0,moved=!1,grabOffset=null,startClientX=e.clientX;try{btn.setPointerCapture(e.pointerId)}catch{}}}),btn.addEventListener("pointermove",function(e){if(dragging&&(Math.abs(e.clientX-startClientX)>3&&(moved=!0),!!moved)){var rx=relX(e.clientX);grabOffset===null&&(grabOffset=rx-x),x=Math.min(MAX_X,Math.max(MIN_X,rx-grabOffset)),targetX=x;var next=x>THRESHOLD;next!==checked&&setChecked(next,!0)}});function up(e){if(dragging){dragging=!1;try{btn.releasePointerCapture(e.pointerId)}catch{}if(!moved)toggle();else{var next=x>THRESHOLD;setChecked(next,!0),targetX=next?MAX_X:MIN_X}}}btn.addEventListener("pointerup",up),btn.addEventListener("pointercancel",up),btn.addEventListener("pointerenter",function(){hovered=!0}),btn.addEventListener("pointerleave",function(){hovered=!1}),btn.addEventListener("keydown",function(e){(e.key===" "||e.key==="Enter")&&(e.preventDefault(),toggle())})}var liveBtn=document.getElementById("lsw-live"),stretchCtl=document.getElementById("lsw-stretch"),speedCtl=document.getElementById("lsw-speed");makeSwitch(liveBtn,{stretchCtl,speedCtl}),Array.prototype.forEach.call(document.querySelectorAll(".su-lsw[data-init], .su-lsw:not(#lsw-live):not([data-init])"),function(btn){btn!==liveBtn&&makeSwitch(btn,{})});var LSW_ENGINE_JS=`var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var MIN_X=5, MAX_X=51, THRESHOLD=28;
+`+makeSwitch.toString()+`
+document.querySelectorAll(".su-lsw").forEach(function(btn){ makeSwitch(btn,{}); });`;function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+<script>
+(function(){
+"use strict";
+`+LSW_ENGINE_JS+`
+})();
+<\/script>
+</body>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-spaceui-liquid-switch-p5.txt

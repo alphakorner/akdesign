@@ -1,0 +1,48 @@
+# AK DESIGN — COMPOSANT Comparaison avant/après — PARTIE 3/4 (suite directe de comp-alphakorner-kibo-comparison-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-comparison-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<p>Port HTML/CSS/JS autonome de <code>kibo-ui/comparison</code> — slider avant/après avec poignée déplaçable (glisser), révélant plus ou moins le calque "après" via <code>clip-path</code>.</p>
+</div>
+<div class="reui-section">
+<h2>Mode glisser (drag)</h2>
+<p class="reui-section-desc">Cliquez-glissez la poignée, ou glissez au doigt sur mobile.</p>
+<div class="reui-panel">
+<div class="kib-cmp" id="kib-cmp-drag" data-mode="drag">
+<div class="kib-cmp-layer kib-cmp-before">Avant</div>
+<div class="kib-cmp-layer kib-cmp-after" id="kib-cmp-drag-after" style="clip-path:inset(0 50% 0 0);">Après</div>
+<span class="kib-cmp-tag left">Avant</span>
+<span class="kib-cmp-tag right">Après</span>
+<div class="kib-cmp-handle" id="kib-cmp-drag-handle" style="left:50%;">
+<div class="kib-cmp-handle-line"></div>
+<div class="kib-cmp-handle-grip">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 7 4 12l4 5M16 7l4 5-4 5"/></svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Mode survol (hover)</h2>
+<p class="reui-section-desc">La position du curseur pilote directement le curseur de comparaison, sans clic.</p>
+<div class="reui-grid-2">
+<div class="reui-panel">
+<div class="kib-cmp kib-cmp-hover" id="kib-cmp-hover" data-mode="hover">
+<div class="kib-cmp-layer kib-cmp-before" style="background:linear-gradient(135deg,#0891b2,#0e7490 60%,#164e63);">Sans filtre</div>
+<div class="kib-cmp-layer kib-cmp-after" id="kib-cmp-hover-after" style="clip-path:inset(0 50% 0 0);background:linear-gradient(135deg,#22c55e,#15803d 60%,#052e16);">Avec filtre</div>
+<div class="kib-cmp-handle" id="kib-cmp-hover-handle" style="left:50%;">
+<div class="kib-cmp-handle-line"></div>
+</div>
+</div>
+</div>
+<div class="reui-panel">
+<div class="reui-mini-label">À propos de ce mode</div>
+<p style="color:var(--muted-foreground);font-size:13px;margin:0;">En mode <code>hover</code>, le calque « après » suit la souris tant qu'elle survole le cadre — utile pour une démonstration rapide sans interaction de glissement à maintenir.</p>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";function clamp(v,min,max){return Math.min(Math.max(v,min),max)}function setPosition(pct,handle,afterLayer){handle.style.left=pct+"%",afterLayer.style.clipPath="inset(0 "+(100-pct)+"% 0 0)"}function initDrag(rootId,handleId,afterId){var root=document.getElementById(rootId),handle=document.getElementById(handleId),after=document.getElementById(afterId),dragging=!1;function update(clientX){var rect=root.getBoundingClientRect(),pct=clamp((clientX-rect.left)/rect.width*100,0,100);setPosition(pct,handle,after)}function pointerDown(e){dragging=!0,update(e.clientX),root.setPointerCapture&&root.setPointerCapture(e.pointerId)}function pointerMove(e){dragging&&update(e.clientX)}function pointerUp(){dragging=!1}root.addEventListener("pointerdown",pointerDown),root.addEventListener("pointermove",pointerMove),root.addEventListener("pointerup",pointerUp),root.addEventListener("pointercancel",pointerUp),root.addEventListener("pointerleave",function(){dragging=!1}),root.tabIndex=0,root.addEventListener("keydown",function(e){var current=parseFloat(handle.style.left)||50;e.key==="ArrowLeft"&&(setPosition(clamp(current-5,0,100),handle,after),e.preventDefault()),e.key==="ArrowRight"&&(setPosition(clamp(current+5,0,100),handle,after),e.preventDefault())})}function initHover(rootId,handleId,afterId){var root=document.getElementById(rootId),handle=document.getElementById(handleId),after=document.getElementById(afterId);root.addEventListener("pointermove",function(e){var rect=root.getBoundingClientRect(),pct=clamp((e.clientX-rect.left)/rect.width*100,0,100);setPosition(pct,handle,after)}),root.addEventListener("pointerleave",function(){setPosition(50,handle,after)})}initDrag("kib-cmp-drag","kib-cmp-drag-handle","kib-cmp-drag-after"),initHover("kib-cmp-hover","kib-cmp-hover-handle","kib-cmp-hover-after")})();
+</script></body>
+</html>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-comparison-p4.txt

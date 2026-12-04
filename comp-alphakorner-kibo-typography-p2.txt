@@ -1,40 +1,7 @@
-# AK DESIGN — COMPOSANT Typography — PARTIE 2/2 (suite directe de comp-alphakorner-kibo-typography.txt)
+# AK DESIGN — COMPOSANT Typography — PARTIE 2/4 (suite directe de comp-alphakorner-kibo-typography.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-typography-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-<li>Le composant reste utilisable au clavier (tabulation, flèches, Échap).</li>
-<li><code>prefers-reduced-motion</code> est respecté pour toute animation.</li>
-<li>Aucune requête réseau superflue — tout ce qui peut être inline le reste.</li>
-</ul>
-<h3>Cas particulier : les formulaires de contact</h3>
-<p>Sur <span class="kib-large">Alsa Services</span> comme sur <span class="kib-large">Volt&amp;Go</span>, le formulaire de contact reste le point de conversion le plus sensible. Un ordre de priorité simple&nbsp;:</p>
-<ol>
-<li>Champ nom + téléphone toujours visibles, jamais derrière un accordéon.</li>
-<li>Validation en direct, message d'erreur explicite (pas de <kbd>required</kbd> silencieux).</li>
-<li>Confirmation visuelle immédiate après envoi.</li>
-</ol>
-<h3>Un exemple de configuration</h3>
-<p>Voici un extrait typique de variables CSS que je réutilise d'un projet à l'autre&nbsp;:</p><pre><code>:root{
-  --primary: #2563eb;
-  --radius: 0.65rem;
-  --font: -apple-system, "Segoe UI", sans-serif;
-}</code></pre><p>Rien de spectaculaire, mais ça tient dans le temps — <span class="kib-small">et ça, un client ne le voit jamais directement, mais le ressent.</span></p>
-<blockquote>« Un site qui se charge vite et qui ne bug jamais vaut mieux qu'un site magnifique qui plante une fois sur dix. » — retour d'un client restaurateur, après six mois d'utilisation.</blockquote>
-<h2>Comparatif rapide des approches</h2>
-<table>
-<thead><tr><th>Approche</th><th>Poids</th><th>Maintenance</th><th align="center">Recommandé</th></tr></thead>
-<tbody>
-<tr><td>Framework JS complet</td><td>Élevé</td><td>Complexe</td><td align="center">Rarement</td></tr>
-<tr><td>HTML/CSS/JS vanilla</td><td>Faible</td><td>Simple</td><td align="center">Oui</td></tr>
-<tr><td>No-code générique</td><td>Variable</td><td>Dépend du service</td><td align="center">Selon le cas</td></tr>
-</tbody>
-</table>
-<hr>
-<p class="kib-muted">Article de démonstration — Bibliothèque de composants Alpha Korner, portage du composant <code>typography</code>.</p>
-</article>
-</div>
-</div>
-</div><script>(function(){"use strict";var article=document.getElementById("kib-typo-article"),buttons=document.querySelectorAll(".kib-scale-btn");buttons.forEach(function(btn){btn.addEventListener("click",function(){buttons.forEach(function(b){b.classList.remove("kib-active")}),btn.classList.add("kib-active"),article.classList.remove("kib-scale-sm","kib-scale-lg");var scale=btn.dataset.scale;scale==="sm"&&article.classList.add("kib-scale-sm"),scale==="lg"&&article.classList.add("kib-scale-lg")})})})();
-</script></body>
-</html>
-===== FIN DU CODE =====
-<<<FIN
+<title>Typography — Bibliothèque de composants</title><style>:root{--background:#ffffff;--foreground:#0a0a0a;--card:#ffffff;--card-foreground:#0a0a0a;--muted:#f4f4f5;--muted-foreground:#71717a;--border:#e4e4e7;--input:#e4e4e7;--ring:#2563eb;--primary:#2563eb;--primary-foreground:#ffffff;--secondary:#f1f5f9;--secondary-foreground:#0f172a;--accent:#f4f4f5;--accent-foreground:#18181b;--destructive:#dc2626;--radius:.65rem;--font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}}:root[data-theme=dark]{--background:#0a0a0a;--foreground:#fafafa;--card:#111113;--card-foreground:#fafafa;--muted:#18181b;--muted-foreground:#a1a1aa;--border:#27272a;--input:#27272a;--ring:#3b82f6;--primary:#3b82f6;--primary-foreground:#0a0a0a;--secondary:#27272a;--secondary-foreground:#fafafa;--accent:#1f1f23;--accent-foreground:#fafafa;--destructive:#f87171}*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.5;padding:24px 16px 64px}.reui-wrap{max-width:1040px;margin:0 auto}.reui-page-header{margin-bottom:28px}.reui-page-header h1{font-size:22px;font-weight:700;margin:0 0 6px}.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px}.reui-section{margin-bottom:40px}.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px}.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px}.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:28px}.reui-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.kib-scale-btn{border:1px solid var(--input);background:var(--background);color:var(--foreground);padding:6px 14px;border-radius:8px;font-size:12.5px;font-family:var(--font);cursor:pointer;font-weight:600}.kib-scale-btn:hover{background:var(--muted)}.kib-scale-btn.kib-active{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.kib-typo{max-width:65ch;color:var(--foreground)}.kib-typo h1{font-size:2.25rem;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0}.kib-typo h2{font-size:1.6rem;line-height:1.25;font-weight:700;letter-spacing:-.015em;border-bottom:1px solid var(--border);padding-bottom:.5rem;margin-top:2.4rem}.kib-typo h2:first-child{margin-top:0}.kib-typo h3{font-size:1.28rem;line-height:1.3;font-weight:700;letter-spacing:-.01em;margin-top:2.2rem}.kib-typo h4{font-size:1.08rem;line-height:1.35;font-weight:700;margin-top:1.9rem}.kib-typo h1+p,.kib-typo h2+p,.kib-typo h3+p,.kib-typo h4+p{margin-top:0}.kib-typo p{line-height:1.75;margin:1.15rem 0 0}.kib-typo li{line-height:1.75}.kib-typo a{font-weight:500;color:var(--primary);text-decoration:underline;text-underline-offset:3px}.kib-typo blockquote{margin:1.15rem 0 0;border-left:3px solid var(--border);padding-left:1.1rem;font-style:italic;color:var(--muted-foreground)}.kib-typo table{margin:1.15rem 0;width:100%;border-collapse:collapse;font-size:.92em}.kib-typo thead tr{border-top:1px solid var(--border)}.kib-typo th{border:1px solid var(--border);padding:.5rem .8rem;text-align:left;font-weight:700;background:var(--muted)}.kib-typo tbody tr{border-top:1px solid var(--border)}.kib-typo tbody tr:nth-child(2n){background:var(--muted)}.kib-typo td{border:1px solid var(--border);padding:.5rem .8rem}.kib-typo ul{margin:1.15rem 0 0 1.4rem;list-style:disc}.kib-typo ol{margin:1.15rem 0 0 1.4rem;list-style:decimal}.kib-typo ul>li,.kib-typ
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-typography-p3.txt

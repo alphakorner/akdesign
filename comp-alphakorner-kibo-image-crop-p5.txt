@@ -1,0 +1,8 @@
+# AK DESIGN — COMPOSANT Recadrage d'image interactif — PARTIE 5/5 (suite directe de comp-alphakorner-kibo-image-crop-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+clampToStage(crop),render()}function onUp(){handle.releasePointerCapture(ev.pointerId),handle.removeEventListener("pointermove",onMove),handle.removeEventListener("pointerup",onUp)}handle.addEventListener("pointermove",onMove),handle.addEventListener("pointerup",onUp)})}),document.querySelectorAll("[data-ratio]").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll("[data-ratio]").forEach(function(b){b.classList.remove("kib-active")}),btn.classList.add("kib-active");var val=btn.getAttribute("data-ratio");if(aspect=val==="free"?null:parseFloat(val),aspect){var r=stageRect(),w=crop.w,h=w/aspect,cx=crop.x+crop.w/2,cy=crop.y+crop.h/2;crop={x:cx-w/2,y:cy-h/2,w,h},crop=clampToStage(crop),render()}})}),document.getElementById("crop-reset").addEventListener("click",function(){document.querySelectorAll("[data-ratio]").forEach(function(b){b.classList.remove("kib-active")}),document.querySelector('[data-ratio="free"]').classList.add("kib-active"),aspect=null,initCrop(),resultEl.classList.remove("kib-show")}),document.getElementById("crop-apply").addEventListener("click",function(){var r=stageRect(),scale=NATURAL_W/r.width,nw=Math.round(crop.w*scale),nh=Math.round(crop.h*scale);resultEl.textContent="Export simul\xE9 : "+nw+" \xD7 "+nh+" px",resultEl.classList.add("kib-show")}),window.addEventListener("resize",function(){var r=stageRect();crop=clampToStage(crop),render()}),initCrop()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

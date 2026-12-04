@@ -1,13 +1,41 @@
-# AK DESIGN — COMPOSANT Sélecteur radio liquide — PARTIE 3/3 (suite directe de comp-alphakorner-oxygen-liquid-radio-p2.txt)
+# AK DESIGN — COMPOSANT Sélecteur radio liquide — PARTIE 3/6 (suite directe de comp-alphakorner-oxygen-liquid-radio-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-liquid-radio-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-<p style="font-size:11.5px;color:var(--muted-foreground);margin:0;">Le filtre <code>feTurbulence</code> + <code>feDisplacementMap</code> déforme légèrement les bords de la pastille active pour un rendu verre/liquide, visible surtout sur fond contrasté.</p>
+p{position:relative;display:inline-grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:0;font-size:12px;font-weight:700}.oxy-liquid-fill{position:absolute;inset-block:0;width:33.333%;border-radius:8px;background:color-mix(in srgb,var(--background) 80%,transparent);left:0;box-shadow:0 0 6px #00000008,0 2px 6px #00000014,inset 3px 3px .5px -3px #000000e6,inset -3px -3px .5px -3px #000000d9,inset 1px 1px 1px -.5px #0009,inset -1px -1px 1px -.5px #0009,inset 0 0 6px 6px #0000001f,inset 0 0 2px 2px #0000000f,0 0 12px #ffffff26;transition:transform .35s cubic-bezier(.16,1,.3,1);filter:url(#oxy-radio-glass)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .oxy-liquid-fill{box-shadow:0 0 8px #00000008,0 2px 6px #00000014,inset 3px 3px .5px -3.5px #ffffff17,inset -3px -3px .5px -3.5px #ffffffd9,inset 1px 1px 1px -.5px #fff9,inset -1px -1px 1px -.5px #fff9,inset 0 0 6px 6px #ffffff1f,inset 0 0 2px 2px #ffffff0f,0 0 12px #00000026}}:root[data-theme=dark] .oxy-liquid-fill{box-shadow:0 0 8px #00000008,0 2px 6px #00000014,inset 3px 3px .5px -3.5px #ffffff17,inset -3px -3px .5px -3.5px #ffffffd9,inset 1px 1px 1px -.5px #fff9,inset -1px -1px 1px -.5px #fff9,inset 0 0 6px 6px #ffffff1f,inset 0 0 2px 2px #ffffff0f,0 0 12px #00000026}.oxy-liquid-group[data-state=usdc] .oxy-liquid-fill{transform:translate(100%)}.oxy-liquid-group[data-state=bonk] .oxy-liquid-fill{transform:translate(200%)}.oxy-liquid-group.has-focus .oxy-liquid-fill{outline:2px solid color-mix(in srgb,var(--ring) 70%,transparent)}.oxy-liquid-label{position:relative;z-index:2;display:inline-flex;height:100%;min-width:2.5rem;cursor:pointer;user-select:none;align-items:center;justify-content:center;white-space:nowrap;padding:0 14px;transition:color .2s ease;color:color-mix(in srgb,var(--muted-foreground) 70%,transparent)}.oxy-liquid-label.active{color:var(--foreground)}.oxy-liquid-label input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.oxy-demo-card{background:var(--muted);border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:center}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Liquid Radio</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/liquid-radio.tsx</code> — sélecteur radio à 3 options (SOL/USDC/BONK) avec un pastille liquide/verre qui glisse entre les items via un filtre SVG de déplacement (feTurbulence + feDisplacementMap).</p>
+</div>
+<!-- Filtre SVG partagé (feTurbulence + feDisplacementMap = effet verre liquide) -->
+<svg class="pointer-events-none" style="position:absolute;height:0;width:0;overflow:hidden;opacity:0;" aria-hidden="true">
+<defs>
+<filter id="oxy-radio-glass" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1" result="turbulence" />
+<feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise" />
+<feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="12" xChannelSelector="R" yChannelSelector="B" result="displaced" />
+</filter>
+</defs>
+</svg>
+<div class="reui-section">
+<h2>Explorateur interactif</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Token sélectionné</label>
+<select id="ctl-token">
+<option value="sol" selected>SOL</option>
+<option value="usdc">USDC</option>
+<option value="bonk">BONK</option>
+</select>
 </div>
 </div>
-</div>
-<p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</div><script>(function(){"use strict";function selectInGroup(group,label){group.setAttribute("data-state",label.dataset.value),group.querySelectorAll(".oxy-liquid-label").forEach(function(l){var active=l===label;l.classList.toggle("active",active);var input=l.querySelector("input");input&&(input.checked=active)})}function wireGroup(group){group.querySelectorAll(".oxy-liquid-label").forEach(function(label){label.addEventListener("click",function(e){e.preventDefault(),selectInGroup(group,label),group.dispatchEvent(new CustomEvent("oxy-liquid-change",{detail:label.dataset.value}))}),label.setAttribute("tabindex","0"),label.addEventListener("keydown",function(e){(e.key===" "||e.key==="Enter")&&(e.preventDefault(),selectInGroup(group,label),group.dispatchEvent(new CustomEvent("oxy-liquid-change",{detail:label.dataset.value})))})})}document.querySelectorAll(".oxy-liquid-group").forEach(wireGroup);var liveGroup=document.getElementById("live-liquid"),liveStatus=document.getElementById("live-liquid-status"),ctlToken=document.getElementById("ctl-token");liveGroup.addEventListener("oxy-liquid-change",function(e){liveStatus.textContent=e.detail,ctlToken.value=e.detail}),ctlToken.addEventListener("change",function(){var label=liveGroup.querySelector('.oxy-liquid-label[data-value="'+ctlToken.value+'"]');label&&(selectInGroup(liveGroup,label),liveStatus.textContent=ctlToken.value)})})();function akxCopyToClipboard(text,cb){function akxFallbackCopy(){try{var ta=document.createElement("textarea");ta.value=text,ta.style.position="fixed",ta.style.top="-9999px",ta.style.left="-9999px",ta.style.opacity="0",document.body.appendChild(ta),ta.focus(),ta.select(),document.execCommand("copy"),document.body.removeChild(ta)}catch{}cb&&cb()}navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(function(){cb&&cb()},akxFallbackCopy):akxFallbackCopy()}function akxCopyVariant(btn){var block=btn.closest(".reui-variant-block"),src=block.querySelector(".reui-variant-source"),code=src.textContent.trim().replace(/&lt;(\/?)([a-zA-Z][a-zA-Z0-9-]*)/g,"<$1$2").replace(/&gt;/g,">");akxCopyToClipboard(code,function(){var old=btn.textContent;btn.textContent="\u2713 Copi\xE9 !",btn.classList.add("copied"),setTimeout(function(){btn.textContent=old,btn.classList.remove("copied")},1600)})}
-</script></body>
-</html>
-===== FIN DU CODE =====
+<div class="reui-panel oxy-demo-card">
+<div class="oxy-liquid-outer">
+<div class="oxy-liquid-group" id="live-liquid" data-state="sol">
+<div class="oxy-liquid-fill"></div>
+<label class="oxy-liquid-label active" data-value="sol">SOL<input type="radio" name="live-liquid-token" value="sol" checked></label>
+<label class="oxy-liquid-label" data-value="usdc">USDC<input type="radio" name="live-liquid-token" value="usdc"></label>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-liquid-radio-p4.txt

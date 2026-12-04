@@ -1,0 +1,181 @@
+# AK DESIGN — SITE FLASH Scroll Driven Portal Layout — PARTIE 12/13 (suite directe de flash-jh3y-jjvrgwr-p11.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-jh3y-jjvrgwr-p13.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scroller">
+        <div class="content">
+          <div class="panel">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ring ring--under">
+        <img src="https://assets.codepen.io/605876/portal-ring.png" alt="" />
+      </div>
+      <div class="ring ring--over">
+        <img src="https://assets.codepen.io/605876/portal-ring.png" alt="" />
+      </div>
+    </header>
+    <main>
+      <section>
+        <h2>Pretty rad.</h2>
+      </section>
+    </main>
+    <footer>ʕ•ᴥ•ʔ jhey &copy; 2024</footer>
+<script type="module">
+/**
+* ONLY REQUIRED WHERE CSS SCROLL-DRIVEN ANIMATIONS
+* ARE NOT SUPPORTED
+*/
+
+import gsap from 'https://esm.sh/gsap@3.12.0';
+import ScrollTrigger from 'https://esm.sh/gsap@3.12.0/ScrollTrigger';
+
+if (!CSS.supports('animation-timeline: scroll()')) {
+  const SPAN = 'max(45vw, 260px)';
+  const CONFIG = [
+  {
+    x: (index, el) => {
+      return Math.max(260, window.innerWidth * 0.45) * -1;
+    },
+    y: -10,
+    r: -8,
+    h: 160,
+    w: (index, el) => {
+      return Math.max(320, el.parentNode.offsetWidthi * 0.55);
+    } },
+
+  {
+    x: (index, el) => {
+      return Math.max(260, window.innerWidth * 0.45) * 1;
+    },
+    y: -50,
+    r: 15,
+    h: 360,
+    w: (index, el) => {
+      return Math.max(220, el.parentNode.offsetWidth * 0.3);
+    } },
+
+  {
+    x: (index, el) => {
+      return Math.max(260, window.innerWidth * 0.45) * -1;
+    },
+    y: -30,
+    r: 6,
+    h: 300,
+    w: (index, el) => {
+      return Math.max(330, el.parentNode.offsetWidth * 0.55);
+    } },
+
+  {
+    x: (index, el) => {
+      return Math.max(260, window.innerWidth * 0.45) * 1;
+    },
+    y: -30,
+    r: -5,
+    h: 400,
+    w: (index, el) => {
+      return Math.max(305, el.parentNode.offsetWidth * 0.45);
+    } },
+
+  {
+    x: (index, el) => {
+      return Math.max(260, window.innerWidth * 0.45) * -1;
+    },
+    y: -45,
+    r: -20,
+    h: 525,
+    w: (index, el) => {
+      return Math.max(160, el.parentNode.offsetWidth * 0.3);
+    } },
+
+  {
+    x: (index, el) => {
+      return Math.max(260, window.innerWidth * 0.45) * 1;
+    },
+    y: 10,
+    r: 10,
+    h: 160,
+    w: (index, el) => {
+      return Math.max(320, el.parentNode.offsetWidth * 0.55);
+    } }];
+
+
+
+  gsap.registerPlugin(ScrollTrigger);
+  console.info('gsap: ScrollTrigger registered');
+
+  gsap.set('.hero', { position: 'absolute' });
+
+  const cards = document.querySelectorAll('.card');
+
+  for (const [index, card] of [...cards].entries()) {
+    if (CONFIG[index]) {
+      gsap.from(card, {
+        x: CONFIG[index].x,
+        yPercent: CONFIG[index].y,
+        height: `${CONFIG[index].h}%`,
+        rotate: CONFIG[index].r,
+        width: CONFIG[index].w,
+        scrollTrigger: {
+          trigger: '.scroller',
+          start: 'top bottom',
+          end: 'top 50%',
+          scrub: true } });
+
+
+    }
+  }
+
+  gsap.from(
+  [
+  '.card__content',
+  '.card--two .card__column:last-of-type',
+  '.card--three .card__column:last-of-type',
+  '.card--five .card__column:last-of-type'],
+
+  {
+    y: '-100cqh',
+    scrollTrigger: {
+      trigger: '.scroller',
+      start: 'top 80%',
+      end: 'top top',
+      scrub: true } });
+
+
+
+  gsap.from(['.card__avatar img', '.password svg'], {
+    opacity: 0,
+    scrollTrigger: {
+      trigger: '.scroller',
+      start: 'top 50%',
+      end: 'top top',
+      scrub: true } });
+
+
+  gsap.from(['.card--five .card__dummy', '.card--six .card__dummy'], {
+    width: (index, el) => el.parentNode.offsetWidth * 0.26,
+    scrollTrigger: {
+      trigger: '.scroller',
+      start: 'top 80%',
+      end: 'top top',
+      scrub: true } });
+
+
+  gsap.from(['.card--one .card__avatar', '.card--four .card__avatar'], {
+    scale: 2,
+    scrollTrigger: {
+      trigger: '.scroller',
+      start: 'top bottom',
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-jh3y-jjvrgwr-p13.txt

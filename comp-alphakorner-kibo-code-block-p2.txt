@@ -1,43 +1,50 @@
-# AK DESIGN — COMPOSANT Bloc de code multi-fichiers — PARTIE 2/2 (suite directe de comp-alphakorner-kibo-code-block.txt)
+# AK DESIGN — COMPOSANT Bloc de code multi-fichiers — PARTIE 2/4 (suite directe de comp-alphakorner-kibo-code-block.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-code-block-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-</div><script>(function(){"use strict";function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}var LANG_DEFS={tsx:{comment:"\\/\\/.*",string:"\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*'|`(?:[^`\\\\]|\\\\.)*`",number:"\\b\\d+(?:\\.\\d+)?\\b",keywords:["const","let","var","function","return","if","else","for","while","import","export","default","from","class","extends","new","this","typeof","async","await","try","catch","finally","switch","case","break","continue","interface","type","public","private","static","void","null","undefined","true","false","of","in"]},css:{comment:"\\/\\*[^*]*\\*\\/",string:`"(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*'`,number:"\\b\\d+(?:\\.\\d+)?(?:px|rem|em|%|vh|vw|s|ms)?\\b",keywords:["important","hover","focus","active","before","after","root","calc","var"]},json:{comment:null,string:'"(?:[^"\\\\]|\\\\.)*"',number:"-?\\b\\d+(?:\\.\\d+)?\\b",keywords:["true","false","null"]},bash:{comment:"#.*",string:`"(?:[^"\\\\]|\\\\.)*"|'[^']*'`,number:"\\b\\d+\\b",keywords:["echo","cd","mkdir","export","if","then","fi","for","do","done","npm","npx","git","run","install","sudo","curl"]}};function buildRegex(def){var parts=[];return parts.push(def.comment?"("+def.comment+")":"(?!)"),parts.push("("+def.string+")"),parts.push("("+def.number+")"),parts.push("\\b("+def.keywords.join("|")+")\\b"),new RegExp(parts.join("|"),"g")}function highlightLine(line,lang){for(var def=LANG_DEFS[lang]||LANG_DEFS.tsx,escaped=esc(line),re=buildRegex(def),out="",last=0,m;m=re.exec(escaped);)out+=escaped.slice(last,m.index),m[1]!==void 0?out+='<span class="tok-comment">'+m[1]+"</span>":m[2]!==void 0?out+='<span class="tok-string">'+m[2]+"</span>":m[3]!==void 0?out+='<span class="tok-number">'+m[3]+"</span>":m[4]!==void 0&&(out+='<span class="tok-keyword">'+m[4]+"</span>"),last=re.lastIndex;return out+=escaped.slice(last),out||"&nbsp;"}function fileIcon(lang){var colors={tsx:"#61dafb",css:"#2965f1",json:"#f2c94c",bash:"#8b949e"};return'<span class="kib-codeblock-tab-dot" style="background:'+(colors[lang]||"#8b949e")+';"></span>'}function renderCodeBlock(container,files){var active=0;function renderBody(){var f=files[active],lines=f.code.split(`
-`),html="";lines.forEach(function(line,i){html+='<div class="kib-code-line"><span class="kib-code-num">'+(i+1)+'</span><span class="kib-code-content">'+highlightLine(line,f.lang)+"</span></div>"}),container.querySelector(".kib-codeblock-body").innerHTML=html}function renderTabs(){var tabsHtml="";files.forEach(function(f,i){tabsHtml+='<button type="button" class="kib-codeblock-tab'+(i===active?" kib-active":"")+'" data-idx="'+i+'">'+fileIcon(f.lang)+esc(f.name)+"</button>"}),container.querySelector(".kib-codeblock-header").innerHTML=tabsHtml+'<button type="button" class="kib-codeblock-copy" aria-label="Copier"><svg viewBox="0 0 24 24" class="icon-copy"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>',container.querySelectorAll(".kib-codeblock-tab").forEach(function(tab){tab.addEventListener("click",function(){active=parseInt(tab.getAttribute("data-idx"),10),renderTabs(),renderBody()})});var copyBtn=container.querySelector(".kib-codeblock-copy");copyBtn.addEventListener("click",function(){var code=files[active].code,done=function(){copyBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>',setTimeout(function(){copyBtn.innerHTML='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'},1600)};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(code).then(done,done):done()})}container.innerHTML='<div class="kib-codeblock-header"></div><div class="kib-codeblock-body"></div>',renderTabs(),renderBody()}var files1=[{name:"app.tsx",lang:"tsx",code:`import { useState } from "react";
+.reui-page-header p{color:var(--muted-foreground);margin:0;font-size:13.5px;}
+.reui-section{margin-bottom:40px;}
+.reui-section h2{font-size:15px;font-weight:600;margin:0 0 4px;}
+.reui-section .reui-section-desc{color:var(--muted-foreground);font-size:12.5px;margin:0 0 14px;}
+.reui-panel{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:20px;}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
 
-// Composant principal de la page
-export function App() {
-  const [count, setCount] = useState(0);
-
-  return (
-    <button onClick={() => setCount(count + 1)}>
-      Clics : {count}
-    </button>
-  );
-}`},{name:"styles.css",lang:"css",code:`/* Styles du bouton principal */
-.button {
-  background: var(--primary);
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-size: 14px;
-  transition: opacity 0.2s;
-}
-
-.button:hover {
-  opacity: 0.9;
-}`},{name:"config.json",lang:"json",code:`{
-  "name": "alpha-korner",
-  "version": "1.0.0",
-  "private": true,
-  "strict": true,
-  "port": 3000
-}`}];renderCodeBlock(document.getElementById("cb-1"),files1);var files2=[{name:"deploy.sh",lang:"bash",code:`#!/bin/bash
-# D\xE9ploiement rapide sur GitHub Pages
-npm install
-npm run build
-git add .
-git commit -m "deploy: build 42"
-git push origin main`}];renderCodeBlock(document.getElementById("cb-2"),files2)})();
-</script></body>
-</html>
-===== FIN DU CODE =====
+/* ===== Code Block (port de code-block/index.tsx + server.tsx) ===== */
+.kib-codeblock{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#0d1117;color:#c9d1d9;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+:root:not([data-theme="dark"]) .kib-codeblock{background:#0d1117;color:#c9d1d9;}
+.kib-codeblock-header{display:flex;align-items:center;border-bottom:1px solid #21262d;background:#161b22;padding:4px;gap:2px;overflow-x:auto;}
+.kib-codeblock-tab{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:7px;font-size:12px;color:#8b949e;cursor:pointer;border:none;background:transparent;font-family:var(--font);white-space:nowrap;flex-shrink:0;}
+.kib-codeblock-tab:hover{color:#c9d1d9;background:#1f2732;}
+.kib-codeblock-tab.kib-active{background:#0d1117;color:#e6edf3;font-weight:600;}
+.kib-codeblock-tab-dot{width:7px;height:7px;border-radius:999px;flex-shrink:0;}
+.kib-codeblock-copy{margin-left:auto;flex-shrink:0;border:none;background:transparent;color:#8b949e;cursor:pointer;width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-right:4px;}
+.kib-codeblock-copy:hover{background:#1f2732;color:#e6edf3;}
+.kib-codeblock-copy svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;}
+.kib-codeblock-body{overflow-x:auto;font-size:12.5px;}
+.kib-code-line{display:flex;}
+.kib-code-line:hover{background:rgba(255,255,255,.03);}
+.kib-code-num{flex-shrink:0;width:38px;text-align:right;padding:0 12px 0 0;color:#484f58;user-select:none;}
+.kib-code-content{flex:1;white-space:pre;padding-right:16px;}
+.kib-code-content .tok-comment{color:#8b949e;font-style:italic;}
+.kib-code-content .tok-string{color:#a5d6ff;}
+.kib-code-content .tok-number{color:#79c0ff;}
+.kib-code-content .tok-keyword{color:#ff7b72;}
+.kib-codeblock-body{padding:10px 0;}
+.kib-copied-toast{position:relative;}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Code Block</h1>
+<p>Port HTML/CSS/JS autonome de <code>code-block/index.tsx</code> + <code>server.tsx</code> — bloc de code multi-fichiers avec onglets, coloration syntaxique simple (tokenizer regex), numéros de ligne et copie en un clic.</p>
+</div>
+<div class="reui-section">
+<h2>Bloc de code multi-fichiers</h2>
+<div class="kib-codeblock" id="cb-1"></div>
+</div>
+<div class="reui-section">
+<h2>Fichier unique (bash)</h2>
+<div class="kib-codeblock" id="cb-2"></div>
+</div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-kibo-code-block-p3.txt

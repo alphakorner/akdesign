@@ -1,61 +1,7 @@
-# AK DESIGN — COMPOSANT Date Selector — PARTIE 2/4 (suite directe de comp-alphakorner-reui-date-selector.txt)
+# AK DESIGN — COMPOSANT Date Selector — PARTIE 2/9 (suite directe de comp-alphakorner-reui-date-selector.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-date-selector-p3.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-(--radius-md);background:var(--background);color:var(--foreground);font-size:12.5px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}.reui-ds-trigger:hover{background:var(--accent)}.reui-ds-trigger svg{width:14px;height:14px;color:var(--muted-foreground)}.reui-popover-wrap{position:relative;display:inline-block}.reui-popover-abs{position:absolute;top:calc(100% + 6px);left:0;z-index:50;opacity:0;transform:scale(.97) translateY(-4px);pointer-events:none;transition:opacity .1s,transform .1s}.reui-popover-abs.show{opacity:1;transform:none;pointer-events:auto}.reui-overlay{position:fixed;inset:0;background:#0000008c;z-index:60;display:none;align-items:center;justify-content:center}.reui-overlay.show{display:flex}.reui-grid-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}.reui-card{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:14px}.reui-card h3{font-size:12.5px;font-weight:600;margin:0 0 4px}.reui-card p.desc{margin:0 0 10px;color:var(--muted-foreground);font-size:11.5px}@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}.reui-variant-block{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:14px}.reui-variant-demo{display:flex;align-items:center;justify-content:center;min-height:40px}.reui-variant-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)}.reui-variant-label{font-size:11px;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.03em}.reui-variant-copy-btn{font-size:11.5px;padding:6px 10px;border-radius:7px;border:1px solid var(--border);background:var(--background);color:var(--foreground);cursor:pointer;white-space:nowrap;flex-shrink:0}.reui-variant-copy-btn:hover{background:var(--muted)}.reui-variant-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
-</style></head>
-<body>
-<div class="reui-shell">
-<div class="reui-header">
-<div>
-<h1>Date Selector</h1>
-<p>Port du Date Selector ReUI : onglets de période (Jour / Mois / Trimestre / Semestre / Année), opérateurs de filtre, navigation clavier et grilles de sélection.</p>
-</div>
-<button class="reui-theme-btn" id="themeBtn" type="button">🌙 Thème</button>
-</div>
-<h2 class="reui-h2">Configurateur</h2>
-<div style="display:flex;justify-content:center">
-<div class="reui-ds" id="liveDS"></div>
-</div>
-<h2 class="reui-h2">Cas d'usage notables</h2>
-<p style="color:var(--muted-foreground);font-size:12px;margin:-8px 0 14px;">Chaque bloc est autonome — bouton « Copier cette variante » pour récupérer uniquement ce cas précis.</p>
-<div class="reui-grid-gallery" id="cas-usage-grid">
-<div class="reui-card reui-variant-block" data-variant-name="Dans une popover">
-<h3>Dans une popover</h3>
-<p class="desc">c-date-selector-2</p>
-<div class="reui-variant-demo">
-<div class="reui-popover-wrap">
-<button class="reui-ds-trigger" id="popTrigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="popLabel">Sélectionner une date</span></button>
-<div class="reui-popover-abs" id="popPanel"></div>
-</div>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Popover</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-card reui-variant-block" data-variant-name="Dans une boîte de dialogue">
-<h3>Dans une boîte de dialogue</h3>
-<p class="desc">c-date-selector-3</p>
-<div class="reui-variant-demo"><button class="reui-btn" id="dlgTrigger">Ouvrir le sélecteur</button></div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Boîte de dialogue</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-<div class="reui-card reui-variant-block" data-variant-name="Dans un menu déroulant">
-<h3>Dans un menu déroulant</h3>
-<p class="desc">c-date-selector-4</p>
-<div class="reui-variant-demo" style="flex-direction:column;align-items:stretch;">
-<div class="reui-popover-wrap">
-<button class="reui-ds-trigger" id="ddTrigger">Période <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-<div class="reui-popover-abs" id="ddPanel" style="min-width:160px;background:var(--popover);border-radius:10px;box-shadow:0 0 0 1px color-mix(in oklch,var(--foreground) 10%,transparent),0 10px 30px -10px rgba(0,0,0,.4);padding:4px">
-<div style="display:flex;flex-direction:column">
-<button class="reui-dd-opt" data-v="today" style="border:0;background:none;text-align:left;padding:7px 10px;font-size:12.5px;border-radius:6px;cursor:pointer;color:var(--foreground)">Aujourd'hui</button>
-<button class="reui-dd-opt" data-v="week" style="border:0;background:none;text-align:left;padding:7px 10px;font-size:12.5px;border-radius:6px;cursor:pointer;color:var(--foreground)">Cette semaine</button>
-<button class="reui-dd-opt" data-v="month" style="border:0;background:none;text-align:left;padding:7px 10px;font-size:12.5px;border-radius:6px;cursor:pointer;color:var(--foreground)">Ce mois</button>
-<button class="reui-dd-opt" data-v="quarter" style="border:0;background:none;text-align:left;padding:7px 10px;font-size:12.5px;border-radius:6px;cursor:pointer;color:var(--foreground)">Ce trimestre</button>
-</div>
-</div>
-</div>
-<p style="margin:8px 0 0;font-size:11.5px;color:var(--muted-foreground)">Choix actuel : <b id="ddChoice">—</b></p>
-</div>
-<div class="reui-variant-footer"><span class="reui-variant-label">Menu déroulant</span><button type="button" class="reui-variant-copy-btn" onclick="akxCopyVariant(this)">📋 Copier cette variante</button></div><script type="text/plain" class="reui-variant-source"></script></div>
-</div>
-</div>
-<div class="reui-overlay" id="dlgOverlay">
-<div id="dlgDS"></div>
-<<<FIN
+<title>ReUI — Date Selector</title><style>:root{--radius:.625rem;--radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);--background:oklch(1 0 0);--foreground:oklch(.145 0 0);--card:oklch(1 0 0);--card-foreground:oklch(.145 0 0);--popover:oklch(1 0 0);--popover-foreground:oklch(.145 0 0);--primary:oklch(.205 0 0);--primary-foreground:oklch(.985 0 0);--secondary:oklch(.97 0 0);--secondary-foreground:oklch(.205 0 0);--muted:oklch(.97 0 0);--muted-foreground:oklch(.556 0 0);--accent:oklch(.97 0 0);--accent-foreground:oklch(.205 0 0);--destructive:oklch(.577 .245 27.325);--destructive-foreground:#991b1b;--success:#10b981;--success-foreground:#065f46;--info:#8b5cf6;--info-foreground:#4c1d95;--warning:#eab308;--warning-foreground:#713f12;--border:oklch(.922 0 0);--input:oklch(.922 0 0);--ring:oklch(.708 0 0);--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:oklch(.145 0 0);--foreground:oklch(.985 0 0);--card:oklch(.205 0 0);--card-foreground:oklch(.985 0 0);--popover:oklch(.269 0 0);--popover-foreground:oklch(.985 0 0);--primary:oklch(.922 0 0);--primary-foreground:oklch(.205 0 0);--secondary:oklch(.269 0 0);--secondary-foreground:oklch(.985 0 0);--muted:oklch(.269 0 0);--muted-foreground:oklch(.708 0 0);--accent:oklch(.371 0 0);--accent-foreground:oklch(.985 0 0);--destructive:oklch(.704 .191 22.216);--destructive-foreground:#fca5a5;--success:#34d399;--success-foreground:#a7f3d0;--info:#a78bfa;--info-foreground:#ddd6fe;--warning:#facc15;--warning-foreground:#fef08a;--border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0)}}:root[data-theme=dark]{--background:oklch(.145 0 0);--foreground:oklch(.985 0 0);--card:oklch(.205 0 0);--card-foreground:oklch(.985 0 0);--popover:oklch(.269 0 0);--popover-foreground:oklch(.985 0 0);--primary:oklch(.922 0 0);--primary-foreground:oklch(.205 0 0);--secondary:oklch(.269 0 0);--secondary-foreground:oklch(.985 0 0);--muted:oklch(.269 0 0);--muted-foreground:oklch(.708 0 0);--accent:oklch(.371 0 0);--accent-foreground:oklch(.985 0 0);--destructive:oklch(.704 .191 22.216);--destructive-foreground:#fca5a5;--success:#34d399;--success-foreground:#a7f3d0;--info:#a78bfa;--info-foreground:#ddd6fe;--warning:#facc15;--warning-foreground:#fef08a;--border:oklch(1 0 0/10%);--input:oklch(1 0 0/15%);--ring:oklch(.556 0 0)}*,*:before,*:after{box-sizing:border-box}html,body{margin:0}body{background:var(--background);color:var(--foreground);font-family:var(--font);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}.reui-shell{max-width:1080px;margin:0 auto;padding:36px 20px 140px}.reui-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px;flex-wrap:wrap}.reui-header h1{font-size:22px;font-weight:600;margin:0 0 6px}.reui-header p{margin:0;color:var(--muted-foreground);font-size:13px;max-width:640px}.reui-theme-btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:var(--radius-md);height:32px;padding:0 12px;font-size:12.5px;font-weight:500;cursor:pointer}.reui-theme-btn:hover{background:var(--accent)}h2.reui-h2{font-size:14px;font-weight:600;margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}.reui-panel{display:flex;flex-wrap:wrap;gap:20px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);margin-bottom:16px;align-items:flex-end}.reui-field{display:flex;flex-direction:column;gap:6px;min-width:110px}.reui-field label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}.reui-seg{display:inline-flex;border:1px solid var(--input);border-radius:var(--radius-sm);overflow:hidden;flex-wrap:wrap}.reui-seg button{border:0;background:var(--background);color:var(--foreground);font-size:12px;padding:5px
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
 # → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-reui-date-selector-p3.txt

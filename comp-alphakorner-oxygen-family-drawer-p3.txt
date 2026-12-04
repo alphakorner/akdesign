@@ -1,9 +1,21 @@
-# AK DESIGN — COMPOSANT Tiroir de gestion (Family Drawer) — PARTIE 3/3 (suite directe de comp-alphakorner-oxygen-family-drawer-p2.txt)
+# AK DESIGN — COMPOSANT Tiroir de gestion (Family Drawer) — PARTIE 3/6 (suite directe de comp-alphakorner-oxygen-family-drawer-p2.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-family-drawer-p4.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-rawer.classList.remove("open"),setTimeout(function(){currentView="default",paint(currentView)},300)}openBtn.addEventListener("click",openDrawer),closeBtn.addEventListener("click",closeDrawer),overlay.addEventListener("click",closeDrawer),document.addEventListener("keydown",function(e){e.key==="Escape"&&isOpen&&closeDrawer()})})();
-</script><p style="text-align:center;font-size:.7rem;color:var(--muted-foreground);margin-top:2rem;">Inspiré de <a href="https://github.com/Subhan-code/oxygen-ui-solana" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Oxygen UI (Solana)</a></p>
-</body>
-</html>
-===== FIN DU CODE =====
+gn-items:center;justify-content:center}.oxy-fd-trigger{height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font-weight:600;font-size:14px;cursor:pointer;font-family:var(--font);box-shadow:0 1px 2px #0000000a}.oxy-fd-trigger:hover{background:var(--muted)}.oxy-fd-overlay{position:absolute;inset:0;background:#0000004d;backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:5}.oxy-fd-overlay.open{opacity:1;pointer-events:auto}.oxy-fd-drawer{position:absolute;left:50%;bottom:16px;transform:translate(-50%,24px) scale(.98);width:min(361px,calc(100% - 32px));max-width:361px;border-radius:36px;background:var(--card);box-shadow:0 20px 60px #00000040;opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.26,.08,.25,1),opacity .3s cubic-bezier(.26,.08,.25,1);z-index:6;overflow:hidden}.oxy-fd-drawer.open{opacity:1;pointer-events:auto;transform:translate(-50%) scale(1)}.oxy-fd-close{position:absolute;top:26px;right:28px;width:32px;height:32px;border-radius:999px;background:var(--muted);color:var(--muted-foreground);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;transition:transform .12s}.oxy-fd-close:hover{transform:scale(.9)}.oxy-fd-body{padding:10px 24px 48px;transition:opacity .2s ease}.oxy-fd-body.fading{opacity:0}.oxy-fd-view-header h2{font-size:19px;font-weight:600;margin:0;color:var(--foreground)}.oxy-fd-options-header{display:flex;align-items:center;height:72px;border-bottom:1px solid var(--border);margin-bottom:16px;padding-left:8px}.oxy-fd-options{display:flex;flex-direction:column;gap:12px}.oxy-fd-opt-btn{display:flex;align-items:center;gap:15px;height:48px;border-radius:16px;background:var(--muted);border:none;padding:0 16px;font-size:16px;font-weight:600;color:var(--foreground);cursor:pointer;font-family:var(--font);transition:transform .1s}.oxy-fd-opt-btn:active{transform:scale(.96)}.oxy-fd-opt-btn.danger{background:color-mix(in srgb,var(--destructive) 12%,transparent);color:var(--destructive)}.oxy-fd-header-block{margin-top:8px;padding:0 8px}.oxy-fd-header-block h2{margin:10px 0 0;font-size:21px;font-weight:600;color:var(--foreground)}.oxy-fd-header-block p{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--muted-foreground);font-weight:500}.oxy-fd-bullets{list-style:none;margin:20px 0 0;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:14px;padding:20px 0 0 8px}.oxy-fd-bullets li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--muted-foreground)}.oxy-fd-bullets svg{flex-shrink:0;color:var(--muted-foreground)}.oxy-fd-actions{display:flex;gap:14px;margin-top:24px;padding:0 8px}.oxy-fd-btn2{flex:1;height:48px;border-radius:999px;border:none;font-size:17px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font);transition:transform .1s}.oxy-fd-btn2:active{transform:scale(.96)}.oxy-fd-btn2.cancel{background:var(--muted);color:var(--foreground)}.oxy-fd-btn2.blue{background:#4dafff;color:#fff}.oxy-fd-btn2.red{background:#ff3f40;color:#fff}.oxy-hint{font-size:12px;color:var(--muted-foreground);text-align:center;margin-top:10px}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>Family Drawer</h1>
+<p>Port HTML/CSS/JS autonome de <code>ui/family-drawer.tsx</code> — tiroir modal style "Family" avec navigation multi-vues (Options / Clé privée / Phrase de récupération / Confirmation de suppression), animation de hauteur fluide et fermeture par overlay.</p>
+</div>
+<div class="reui-section">
+<h2>Démo interactive</h2>
+<p class="reui-section-desc">Cliquez sur « Manage Wallet » pour ouvrir le tiroir, puis naviguez entre les vues.</p>
+<div class="reui-panel">
+<div class="oxy-fd-stage">
+<button class="oxy-fd-trigger" id="oxy-fd-open">Manage Wallet</button>
+<div class="oxy-fd-overlay" id="oxy-fd-overlay"></div>
 <<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-family-drawer-p4.txt

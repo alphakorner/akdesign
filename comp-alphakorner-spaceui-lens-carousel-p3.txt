@@ -1,0 +1,26 @@
+# AK DESIGN — COMPOSANT Galerie à effet loupe — PARTIE 3/3 (suite directe de comp-alphakorner-spaceui-lens-carousel-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+<h1>Lens Carousel</h1>
+<p>Port HTML/CSS/JS autonome de la galerie <code>block/lens-carousel.tsx</code> — galerie verticale défilante avec effet de loupe (lentille circulaire qui suit le curseur et zoome le contenu via <code>transform-origin</code> + <code>clip-path</code>), remplace la couche WebGL d'origine, images externes remplacées par des dégradés CSS.</p>
+</div>
+<div class="reui-section">
+<h2>Galerie</h2>
+<p class="reui-section-desc">Déplacez le curseur sur les visuels pour activer la loupe. Faites défiler verticalement pour voir les autres visuels.</p>
+<div class="reui-panel" style="padding:0;">
+<div class="su-lens-stage" id="ls-stage">
+<span class="su-lens-brand">Alpha Korner — Portfolio</span>
+<div class="su-lens-scroll" id="ls-scroll">
+<div class="su-lens-list" id="ls-list"></div>
+</div>
+<div class="su-lens-zoom" id="ls-zoom">
+<div class="su-lens-list" id="ls-list-zoom" style="transform-origin:0 0;"></div>
+</div>
+</div>
+</div>
+</div>
+</div><script>(function(){"use strict";var PALETTES=[["#F0E6EB","#B05A49"],["#8FAAD7","#B0CDF2"],["#D0AE93","#FAEDCE"],["#EDF5F8","#C8D5DA"],["#EDEDEE","#332D2D"],["#FAF7EE","#EBCA94"]],TITLES=["Strass&Go","Alpha Wheel","ZYRA Protocol","Cin\xE9Go","AURA","BadBowl Strasbourg"],stage=document.getElementById("ls-stage"),scrollEl=document.getElementById("ls-scroll"),list=document.getElementById("ls-list"),zoom=document.getElementById("ls-zoom"),listZoom=document.getElementById("ls-list-zoom"),K=2.1;TITLES.forEach(function(title,i){var pal=PALETTES[i%PALETTES.length],html='<div class="su-lens-item" style="background:linear-gradient(150deg,'+pal[0]+","+pal[1]+');"><span class="su-lens-caption">'+title+"</span></div>";list.insertAdjacentHTML("beforeend",html),listZoom.insertAdjacentHTML("beforeend",html)});var listWidth=0;function measure(){listWidth=scrollEl.clientWidth,listZoom.style.width=listWidth+"px"}measure(),window.addEventListener("resize",measure);function updateLens(clientX,clientY){var stageRect=stage.getBoundingClientRect(),scrollRect=scrollEl.getBoundingClientRect(),sx=clientX-stageRect.left,sy=clientY-stageRect.top;zoom.style.left=sx-90+"px",zoom.style.top=sy-90+"px";var px=clientX-scrollRect.left,py=clientY-scrollRect.top+scrollEl.scrollTop;listZoom.style.transform="scale("+K+")",listZoom.style.left=90-px*K+"px",listZoom.style.top=90-py*K+"px"}var lastX=null,lastY=null;stage.addEventListener("pointermove",function(e){zoom.classList.add("active"),lastX=e.clientX,lastY=e.clientY,updateLens(lastX,lastY)}),stage.addEventListener("pointerleave",function(){zoom.classList.remove("active"),lastX=null,lastY=null}),scrollEl.addEventListener("scroll",function(){lastX!==null&&updateLens(lastX,lastY)},{passive:!0})})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

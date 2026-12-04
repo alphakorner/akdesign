@@ -1,0 +1,19 @@
+# AK DESIGN — COMPOSANT Carte d'identité wallet Solana — PARTIE 8/9 (suite directe de comp-alphakorner-oxygen-solana-identity-card-p7.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-solana-identity-card-p9.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+ssList.remove("oxy-sic-active")}),b.classList.add("oxy-sic-active"),setRangeOpen(!1)})}),document.addEventListener("click",function(e){el.contains(e.target)||setRangeOpen(!1)});var copyBtn=el.querySelector('[data-action="copy"]');copyBtn.addEventListener("click",function(){var addr=opts.address||"7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU";navigator.clipboard&&navigator.clipboard.writeText(addr).catch(function(){}),copyBtn.innerHTML=ICONS.check,copyBtn.classList.add("oxy-sic-copied"),setTimeout(function(){copyBtn.innerHTML=ICONS.qr,copyBtn.classList.remove("oxy-sic-copied")},2e3)});var toast=el.querySelector('[data-role="toast"]');return el.querySelectorAll(".oxy-sic-actionbtn").forEach(function(b){b.addEventListener("click",function(){var name=b.getAttribute("data-action-name");toast.textContent="Triggered "+name+" action",toast.classList.add("oxy-sic-show"),setTimeout(function(){toast.classList.remove("oxy-sic-show")},1500)})}),el}function authorSvg(seed){var hue=seed*61%360;return'<svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="16" fill="hsl('+hue+',55%,40%)"/><circle cx="20" cy="16" r="6.5" fill="rgba(255,255,255,.85)"/><path d="M6 35c0-7.2 6.3-11.2 14-11.2S34 27.8 34 35" fill="rgba(255,255,255,.85)"/></svg>'}var demo=build(document.getElementById("sic-demo"),{seed:1});function refreshDemo(){build(document.getElementById("sic-demo"),{seed:1,handle:document.getElementById("ctl-handle").value||"@oxygenui",totalFiatBalance:document.getElementById("ctl-balance").value||"$0.00"})}["ctl-handle","ctl-balance"].forEach(function(id){document.getElementById(id).addEventListener("input",refreshDemo)}),build(document.getElementById("sic-small"),{seed:2,handle:"@newwallet",totalFiatBalance:"$142.08",dayChangeFiat:"+$1.20",dayChangePercent:"+0.85%",assets:[{symbol:"SOL",name:"Solana",amount:"0.58 SOL",fiatValue:"$142.08",change:"+$1.20",isPositive:!0}]}),build(document.getElementById("sic-negative"),{seed:3,handle:"@trader.sol",totalFiatBalance:"$8,204.11",dayChangeFiat:"-$212.44",dayChangePercent:"-2.52%",assets:[{symbol:"SOL",name:"Solana",amount:"12.4 SOL",fiatValue:"$3,002.10",change:"-$180.10",isPositive:!1},{symbol:"USDC",name:"USDC",amount:"5,201.99 USDC",fiatValue:"$5,201.99",change:"-$32.34",isPositive:!1}]}),build(document.getElementById("sic-emoji"),{seed:4,handle:"@degen42",useAvatarImg:!1,avatarEmoji:"\u{1F680}",totalFiatBalance:"$920.44",dayChangeFiat:"+$44.10",dayChangePercent:"+5.03%"});function standaloneVariantDoc(name,innerHtml){var fullCss=document.querySelector("style").textContent;return`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>`+name+`</title>
+<style>
+`+fullCss+`
+</style>
+</head>
+<body style="margin:0;padding:40px;display:flex;align-items:center;justify-content:center;background:var(--background);color:var(--foreground);font-family:var(--font, -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);">
+`+innerHtml+`
+</body>
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-oxygen-solana-identity-card-p9.txt

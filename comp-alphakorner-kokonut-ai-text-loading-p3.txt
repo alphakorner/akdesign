@@ -1,0 +1,44 @@
+# AK DESIGN — COMPOSANT Texte de chargement IA — PARTIE 3/3 (suite directe de comp-alphakorner-kokonut-ai-text-loading-p2.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+>>>DÉBUT
+opacity:1;transform:translateY(0)}}
+</style></head>
+<body>
+<div class="reui-wrap">
+<div class="reui-page-header">
+<h1>AI Text Loading</h1>
+<p>Port HTML/CSS/JS autonome de <code>ai-text-loading.tsx</code> — texte qui simule une génération IA en cours, avec un effet de dégradé qui balaye le texte en boucle et une rotation de messages ("Réflexion…", "Analyse…", "Génération…").</p>
+</div>
+<div class="reui-section">
+<h2>Réglages</h2>
+<div class="reui-controls">
+<div class="reui-control"><label>Intervalle</label>
+<select id="kok-interval">
+<option value="900">Rapide (0,9 s)</option>
+<option value="1500" selected>Normal (1,5 s)</option>
+<option value="2500">Lent (2,5 s)</option>
+</select>
+</div>
+</div>
+<h2>Variante 1 — Dégradé qui balaye + rotation de textes</h2>
+<div class="reui-panel">
+<div class="kok-stage"><div class="kok-shimmer-text" id="kok-shimmer">Réflexion en cours…</div></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Variante 2 — Points de suspension animés</h2>
+<div class="reui-panel">
+<div class="kok-stage"><div class="kok-variant2">Génération<span class="kok-dot-anim"><span>.</span><span>.</span><span>.</span></span></div></div>
+</div>
+</div>
+<div class="reui-section">
+<h2>Variante 3 — Streaming mot à mot</h2>
+<div class="reui-panel">
+<div class="kok-stage"><div class="kok-variant3" id="kok-stream"></div></div>
+</div>
+</div>
+</div><script>(function(){"use strict";var TEXTS=["R\xE9flexion en cours\u2026","Analyse\u2026","Traitement\u2026","Calcul\u2026","Presque termin\xE9\u2026"],idx=0,el=document.getElementById("kok-shimmer"),select=document.getElementById("kok-interval"),timer=null,reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;function rotate(){idx=(idx+1)%TEXTS.length,el.classList.remove("kok-fade-swap"),el.offsetWidth,el.textContent=TEXTS[idx],el.classList.add("kok-fade-swap")}function startTimer(){clearInterval(timer),timer=setInterval(rotate,parseInt(select.value,10))}startTimer(),select.addEventListener("change",startTimer);var STREAM_SENTENCE="Alpha Korner con\xE7oit des plateformes web et des applications propuls\xE9es par l'IA pour les commerces de Strasbourg.",streamEl=document.getElementById("kok-stream"),streamWords=STREAM_SENTENCE.split(" "),streamTimer=null;function runStream(){streamEl.innerHTML="";var i=0;function step(){if(i>=streamWords.length){streamTimer=setTimeout(runStream,1600);return}var span=document.createElement("span");span.className="kok-word",span.textContent=streamWords[i],span.style.animationDelay="0s",streamEl.appendChild(span),i++,streamTimer=setTimeout(step,reduced?0:160)}step()}runStream()})();
+</script></body>
+</html>
+===== FIN DU CODE =====
+<<<FIN

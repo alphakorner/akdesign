@@ -1,0 +1,33 @@
+# AK DESIGN — COMPOSANT Dialogue avec téléchargement d'avatar — PARTIE 5/6 (suite directe de comp-alphakorner-blocks-dialog-12-p4.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-12-p6.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+<span id="d12-avatar-btn-icon" style="display:inline-flex;"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+</button>
+</div>
+<p class="blk-d12-title">Télécharger une image</p>
+<p class="blk-d12-sub">Taille max : 1 Mo</p>
+<input type="file" accept="image/*" id="d12-file" style="display:none;">
+<button type="button" class="reui-btn" id="d12-add-btn" style="width:100%;">Ajouter une image</button>
+</div>
+<div class="blk-d12-fields">
+<div>
+<div class="blk-field">
+<label class="blk-label" for="d12-name">Nom de l'auteur<span class="req">*</span></label>
+<input class="blk-input" id="d12-name" value="Camille Dubois" required>
+</div>
+<div class="blk-field">
+<label class="blk-label" for="d12-role">Titre</label>
+<input class="blk-input" id="d12-role" value="Rédactrice indépendante">
+</div>
+</div>
+<div class="blk-d12-actions">
+<button class="reui-btn" type="button" data-close>Annuler</button>
+<button class="reui-btn solid" type="button" id="d12-save">Enregistrer les modifications</button>
+</div>
+</div>
+</div>
+</div>
+</dialog><script>(function(){"use strict";function blkWireDialog(dialog,opts){opts=opts||{};function reduceMotion(){return window.matchMedia("(prefers-reduced-motion: reduce)").matches}function open(){typeof dialog.showModal=="function"&&dialog.showModal(),requestAnimationFrame(function(){requestAnimationFrame(function(){dialog.classList.add("show")})}),opts.onOpen&&opts.onOpen()}function close(){dialog.classList.remove("show");var delay=reduceMotion()?0:160;setTimeout(function(){try{dialog.close()}catch{}},delay),opts.onClose&&opts.onClose()}return dialog.querySelectorAll("[data-close]").forEach(function(btn){btn.addEventListener("click",function(e){e.preventDefault(),close()})}),dialog.addEventListener("cancel",function(e){e.preventDefault(),close()}),dialog.addEventListener("click",function(e){var rect=dialog.getBoundingClientRect(),inside=e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom;inside||close()}),{open,close}}var D12_MAX_SIZE=1048576,d12HasImage=!1,D12_PLUS='<svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',D12_X='<svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';function d12SetImage(dataUrl){var img=document.getElementById("d12-avatar-img"),fallback=document.getElementById("d12-avatar-fallback"),btnIcon=document.getElementById("d12-avatar-btn-icon");dataUrl?(img.src=dataUrl,img.style.display="block",fallback.style.display="none",btnIcon.innerHTML=D12_X,document.getElementById("d12-avatar-btn").setAttribute("aria-label","Supprimer l'image"),d12HasImage=!0):(img.removeAttribute("src"),img.style.display="none",fallback.style.display="",btnIcon.innerHTML=D12_PLUS,document.getElementById("d12-avatar-btn").setAttribute("aria-label","Ajouter une image"),d12HasImage=!1)}document.getElementById("d12-file").addEventListener("change",function(e){var file=e.target.files&&e.target.files[0];if(file){if(file.size>D12_MAX_SIZE){alert("La taille du fichier d\xE9passe la limite de 1 Mo"),e.target.value="";return}var reader=new FileReader;reader.onload=function(ev){d12SetImage(ev.target.result)},reader.readAsDataURL(file)}});function d12TriggerFile(){document.getElementById("d12-file").click()}document.getElementById("d12-avatar-btn").addEventListener("click",function(){d12HasImage?(d12SetImage(null),document.getElementById("d12-file").value=""):d12Tri
+<<<FIN (coupure en milieu de ligne : recolle la partie suivante directement, sans retour à la ligne)
+# → Partie suivante : https://alphakorner.github.io/akdesign/comp-alphakorner-blocks-dialog-12-p6.txt

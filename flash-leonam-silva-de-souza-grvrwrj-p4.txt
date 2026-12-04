@@ -1,221 +1,189 @@
-# AK DESIGN — SITE FLASH Movie Website Landing Page Example — PARTIE 4/7 (suite directe de flash-leonam-silva-de-souza-grvrwrj-p3.txt)
+# AK DESIGN — SITE FLASH Movie Website Landing Page Example — PARTIE 4/15 (suite directe de flash-leonam-silva-de-souza-grvrwrj-p3.txt)
 # Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
 # SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-leonam-silva-de-souza-grvrwrj-p5.txt  (lis TOUTES les parties avant d'utiliser le code)
 >>>DÉBUT
-                                    <span>7.4</span>
-                                </div>
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 20%, #000a);
+    }
 
-                                <div class="play">
-                                    <ion-icon name="play-circle-outline"></ion-icon>
-                                </div>
-                            </div>
-                        </div>
+    .category-card .name, .category-card .total{
+        position: absolute;
+        bottom: 20px;
+        color: var(--white);
+        z-index: 20;
+    }
 
-                        <div class="card-body">
-                            <h3 class="card-title">Spider-Man: Homecoming</h3>
+        .category-card .name{
+            left: 20px;
+            font-size: 20px;
+        }
 
-                            <div class="card-info">
-                                <span class="genre">Action/Adventure</span>
-                                <span class="year">2017</span>
-                            </div>
-                        </div>
-                    </div>
+            .category-card:hover .name{ color: var(--light-azure);}
 
-                    <div class="movie-card">
-                        <div class="card-head">
-                            <img src="https://i.postimg.cc/Kv3HBGtL/matrix.jpg" alt="movie" class="card-img">
+        .category-card .total{
+            right: 20px;
+            font-size: 18px;
+            background: var(--oxford-blue-50);
+            padding: 5px 8px;
+            border-radius: 8px;
+        }
 
-                            <div class="card-overlay">
+/*LIVE SECTION*/
 
-                                <div class="bookmark">
-                                    <ion-icon name="bookmark"></ion-icon>
-                                </div>
+.live{ margin-bottom: 60px;}
 
-                                <div class="rating">
-                                    <ion-icon name="star-outline"></ion-icon>
-                                    <span>5.6</span>
-                                </div>
+.live-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
 
-                                <div class="play">
-                                    <ion-icon name="play-circle-outline"></ion-icon>
-                                </div>
-                            </div>
-                        </div>
+.live-card{ cursor: pointer;}
 
-                        <div class="card-body">
-                            <h3 class="card-title">The Matrix Ressurections</h3>
+    .live-card .card-head{
+        position: relative;
+        height: 250px;
+        border-radius: 20px;
+        margin-bottom: 15px;
+        overflow: hidden;
+    }
 
-                            <div class="card-info">
-                                <span class="genre">Sci-fi/Action</span>
-                                <span class="year">2021</span>
-                            </div>
-                        </div>
-                    </div>
+        .live-card .card-head::after{
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 20%, #000a);
+        }
 
-                    <div class="movie-card">
-                        <div class="card-head">
-                            <img src="https://i.postimg.cc/c4YNZM9V/eternals.jpg" alt="movie" class="card-img">
+        .live-card:hover .card-img{ transform: scale(1.1);}
 
-                            <div class="card-overlay">
+    .live-card .live-badge, .live-card .total-viewers{
+        position: absolute;
+        left: 30px;
+        border-radius: 10px;
+        padding: 5px 10px;
+        z-index: 10;
+    }
 
-                                <div class="bookmark">
-                                    <ion-icon name="bookmark"></ion-icon>
-                                </div>
+        .live-card .live-badge{
+            top: 30px;
+            font-size: var(--font-size-extra-small);
+            font-weight: var(--fw5);
+            background: var(--live-indicator);
+        }
 
-                                <div class="rating">
-                                    <ion-icon name="star-outline"></ion-icon>
-                                    <span>6.3</span>
-                                </div>
+        .live-card .total-viewers{
+            bottom: 30px;
+            font-size: 15px;
+            font-weight: var(--fw6);
+            background: var(--oxford-blue-50);
+        }
 
-                                <div class="play">
-                                    <ion-icon name="play-circle-outline"></ion-icon>
-                                </div>
-                            </div>
-                        </div>
+    .live-card .play{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(.8);
+        opacity: 0;
+        z-index: 10;
+    }
 
-                        <div class="card-body">
-                            <h3 class="card-title">Eternals</h3>
+        .live-card:hover .play{ 
+            transform: translate(-50%, -50%) scale(1); 
+            opacity: 1;
+        }
 
-                            <div class="card-info">
-                                <span class="genre">Adventure/Action</span>
-                                <span class="year">2021</span>
-                            </div>
-                        </div>
-                    </div>
+        .live-card .play ion-icon{
+            font-size: 60px;
+            --ionicon-stroke-width: 20px;
+        }
+       
+    .live-card .card-body{
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+    }
 
-                    <div class="movie-card">
-                        <div class="card-head">
-                            <img src="https://i.postimg.cc/Y9jJP1LD/dune.jpg" alt="movie" class="card-img">
+    .live-card .avatar{
+        width: 40px;
+        border-radius: 10px;
+        margin-right: 15px;
+    }
 
-                            <div class="card-overlay">
+    .live-card .card-title{
+        font-size: var(--font-size-large);
+        font-weight: var(--fw5);
+    }
 
-                                <div class="bookmark">
-                                    <ion-icon name="bookmark"></ion-icon>
-                                </div>
+        .live-card:hover .card-title{ color: var(--light-azure);}
 
-                                <div class="rating">
-                                    <ion-icon name="star-outline"></ion-icon>
-                                    <span>8.0</span>
-                                </div>
+/*FOOTER*/
 
-                                <div class="play">
-                                    <ion-icon name="play-circle-outline"></ion-icon>
-                                </div>
-                            </div>
-                        </div>
+footer{
+    background: var(--rich-blank-fogra-30);
+    padding: 80px var(--padding-x) 40px;
+}
 
-                        <div class="card-body">
-                            <h3 class="card-title">Dune: Part One</h3>
+.footer-content{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--oxford-blue-50);
+    padding-bottom: 80px;
+}
 
-                            <div class="card-info">
-                                <span class="genre">Sci-fi/Adventure</span>
-                                <span class="year">2021</span>
-                            </div>
-                        </div>
-                    </div>
+.footer-brand{
+    max-width: 250px;
+    margin-right: 130px;
+}
 
-                    <div class="movie-card">
-                        <div class="card-head">
-                            <img src="https://i.postimg.cc/q7NwVQQK/1917.jpg" alt="movie" class="card-img">
+.footer-logo{
+    width: 100px;
+    margin-bottom: 30px;
+}
 
-                            <div class="card-overlay">
+.slogan{
+    font-size: var(--font-size-small);
+    line-height: 20px;
+    margin-bottom: 20px;
+}
 
-                                <div class="bookmark">
-                                    <ion-icon name="bookmark"></ion-icon>
-                                </div>
+.social-link a { display: inline-block;}
 
-                                <div class="rating">
-                                    <ion-icon name="star-outline"></ion-icon>
-                                    <span>8.2</span>
-                                </div>
+.social-link ion-icon{
+    font-size: 25px;
+    margin-right: 20px;
+}
 
-                                <div class="play">
-                                    <ion-icon name="play-circle-outline"></ion-icon>
-                                </div>
-                            </div>
-                        </div>
+.footer-links{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 50px;
+    align-items: flex-end;
+}
 
-                        <div class="card-body">
-                            <h3 class="card-title">1917</h3>
+.link-heading{ margin-bottom: 20px;}
 
-                            <div class="card-info">
-                                <span class="genre">War/Drama</span>
-                                <span class="year">2021</span>
-                            </div>
-                        </div>
-                    </div>
+.link-item{ font-size: var(--font-size-small);}
 
-                    <div class="movie-card">
-                        <div class="card-head">
-                            <img src="https://i.postimg.cc/d1vhmV70/shang-chi.jpg" alt="movie" class="card-img">
+    ul .link-item:not(:last-child) { margin-bottom: 10px;}
 
-                            <div class="card-overlay">
+    .link-item:hover a{ color: var(--light-azure);}
 
-                                <div class="bookmark">
-                                    <ion-icon name="bookmark"></ion-icon>
-                                </div>
+.footer-copyright{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+}
 
-                                <div class="rating">
-                                    <ion-icon name="star-outline"></ion-icon>
-                                    <span>7.4</span>
-                                </div>
+    .footer-copyright p, .wrapper a{ font-size: var(--font-size-small);}
 
-                                <div class="play">
-                                    <ion-icon name="play-circle-outline"></ion-icon>
-                                </div>
-                            </div>
-                        </div>
+        .wrapper a:hover { color: var(--light-azure);}
 
-                        <div class="card-body">
-                            <h3 class="card-title">Shang-Chi and the Legend of the Ten Rings</h3>
-
-                            <div class="card-info">
-                                <span class="genre">Action/Fantasy</span>
-                                <span class="year">2021</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="movie-card">
-                        <div class="card-head">
-                            <img src="https://i.postimg.cc/L6r638wM/casino-royale.jpg" alt="movie" class="card-img">
-
-                            <div class="card-overlay">
-
-                                <div class="bookmark">
-                                    <ion-icon name="bookmark"></ion-icon>
-                                </div>
-
-                                <div class="rating">
-                                    <ion-icon name="star-outline"></ion-icon>
-                                    <span>8.0</span>
-                                </div>
-
-                                <div class="play">
-                                    <ion-icon name="play-circle-outline"></ion-icon>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="card-body">
-                            <h3 class="card-title">Casino Royale</h3>
-
-                            <div class="card-info">
-                                <span class="genre">Action/Adventure</span>
-                                <span class="year">2006</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="movie-card">
-                        <div class="card-head">
-                            <img src="https://i.postimg.cc/Gt6rKXMj/dark-knight.jpg" alt="movie" class="card-img">
-
-                            <div class="card-overlay">
-
-                                <div class="bookmark">
-                                    <ion-icon name="bookmark"></ion-icon>
-                                </div>
+        .wrapper a:not(:last-child) { margin-right: 50px;}
 
 <<<FIN
 # → Partie suivante : https://alphakorner.github.io/akdesign/flash-leonam-silva-de-souza-grvrwrj-p5.txt

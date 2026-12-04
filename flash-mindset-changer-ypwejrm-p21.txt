@@ -1,0 +1,43 @@
+# AK DESIGN — SITE FLASH Pure Sound — Headphones — PARTIE 21/34 (suite directe de flash-mindset-changer-ypwejrm-p20.txt)
+# Les parties se recollent bout à bout, SANS rien ajouter ni retirer, entre les lignes >>>DÉBUT et <<<FIN.
+# SUITE OBLIGATOIRE : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p22.txt  (lis TOUTES les parties avant d'utiliser le code)
+>>>DÉBUT
+                            <div className="flex flex-wrap justify-center gap-3">{['AirPods', 'PlayStation', 'MacBook', 'Camera'].map(term => <button key={term} onClick={() => setQuery(term)} className="px-5 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">{term}</button>)}</div>
+                            <h3 className="text-lg font-semibold mt-16 mb-6 text-gray-900 dark:text-white">Popular Right Now</h3>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">{products.slice(0, 4).map(p => <ProductCard key={p.id} product={p} onProductSelect={onProductSelect} onToggleWishlist={onToggleWishlist} wishlist={wishlist} />)}</div>
+                        </div>
+                    ) : (
+                        <div className="mt-12">{filteredProducts.length > 0 ? <div><p className="text-gray-500 dark:text-gray-400 mb-6">Found {filteredProducts.length} results for "{query}"</p><div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">{filteredProducts.map(p => <ProductCard key={p.id} product={p} onProductSelect={onProductSelect} onToggleWishlist={onToggleWishlist} wishlist={wishlist} highlight={query} />)}</div></div> : <div className="text-center py-16"><p className="text-gray-500 dark:text-gray-400 text-lg">No products found for "{query}".</p></div>}</div>
+                    )}
+                </main>
+            );
+        };
+        
+        const Hero = ({ products, onProductSelect }) => {
+            const [currentSlide, setCurrentSlide] = useState(0);
+            const slideInterval = useRef(null);
+            const nextSlide = useCallback(() => setCurrentSlide(p => (p + 1) % oldHeroSlidesData.length), []);
+
+            useEffect(() => { slideInterval.current = setInterval(nextSlide, 5000); return () => clearInterval(slideInterval.current); }, [nextSlide]);
+            const handleDotClick = (index) => { setCurrentSlide(index); clearInterval(slideInterval.current); slideInterval.current = setInterval(nextSlide, 5000); };
+
+            // Link carousel to actual products from DB if possible, or fallback to mock behavior
+            const getProductForSlide = (slideId) => {
+                 // Trying to match based on the old ID logic
+                 return products.find(p => p.id === slideId) || null;
+            }
+
+            return (
+                <section className="relative mt-4 md:mt-6 overflow-hidden" aria-label="Hero Carousel">
+                    <div className="flex transition-transform duration-700 ease-in-out" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
+                        {oldHeroSlidesData.map((slide) => {
+                            const product = getProductForSlide(slide.id);
+                            return (
+                                <div key={slide.id} className="min-w-full box-border cursor-pointer" onClick={() => product && onProductSelect(product)}>
+                                    <div className="flex flex-col-reverse md:flex-row items-center justify-between bg-[#E6E9F2] dark:bg-gray-800 py-8 md:py-12 md:px-14 px-5 rounded-xl min-h-[400px] md:min-h-[450px] transition-colors duration-200">
+                                        <div className="md:pl-8 mt-8 md:mt-0 text-center md:text-left flex-1">
+                                            <p className="text-orange-600 font-medium pb-2 text-sm md:text-base">{slide.offer}</p>
+                                            <h1 className="max-w-lg text-3xl md:text-5xl font-bold leading-tight text-gray-900 dark:text-white">{slide.title}</h1>
+                                            <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start mt-8 space-y-3 sm:space-y-0 sm:space-x-4">
+<<<FIN
+# → Partie suivante : https://alphakorner.github.io/akdesign/flash-mindset-changer-ypwejrm-p22.txt
